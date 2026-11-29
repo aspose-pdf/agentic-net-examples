@@ -8,7 +8,7 @@ parent: ../agents.md
 
 # AGENTS - facades-metadata
 
-> **Facades metadata** in PDF using C# / .NET -- **39** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades metadata** in PDF using C# / .NET -- **163** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 ## Persona
 
@@ -23,20 +23,25 @@ See the root [agents.md](../agents.md) for repository-wide conventions and bound
 
 ## Required Namespaces
 
-- `using Aspose.Pdf.Facades;` (37/39 files) ← category-specific
-- `using Aspose.Pdf;` (11/39 files)
-- `using Aspose.Pdf.LogicalStructure;` (1/39 files)
-- `using Aspose.Pdf.Tagged;` (1/39 files)
-- `using Aspose.Pdf.Text;` (1/39 files)
-- `using System;` (39/39 files)
-- `using System.IO;` (39/39 files)
-- `using System.Text.Json;` (2/39 files)
-- `using System.Threading.Tasks;` (2/39 files)
-- `using System.Collections.Generic;` (1/39 files)
-- `using System.Linq;` (1/39 files)
-- `using System.Text;` (1/39 files)
-- `using System.Text.Json.Serialization;` (1/39 files)
-- `using System.Text.RegularExpressions;` (1/39 files)
+- `using Aspose.Pdf.Facades;` (156/163 files) ← category-specific
+- `using Aspose.Pdf;` (65/163 files)
+- `using Aspose.Pdf.LogicalStructure;` (1/163 files)
+- `using Aspose.Pdf.Tagged;` (1/163 files)
+- `using Aspose.Pdf.Text;` (1/163 files)
+- `using System;` (163/163 files)
+- `using System.IO;` (163/163 files)
+- `using System.Text;` (17/163 files)
+- `using System.Collections.Generic;` (14/163 files)
+- `using System.Xml.Linq;` (10/163 files)
+- `using System.Text.Json;` (7/163 files)
+- `using System.Linq;` (5/163 files)
+- `using System.Reflection;` (2/163 files)
+- `using System.Threading.Tasks;` (2/163 files)
+- `using System.Xml;` (2/163 files)
+- `using System.Collections;` (1/163 files)
+- `using System.Globalization;` (1/163 files)
+- `using System.Text.Json.Serialization;` (1/163 files)
+- `using System.Text.RegularExpressions;` (1/163 files)
 
 ## Common Code Pattern
 
@@ -53,40 +58,40 @@ tool.Save("output.pdf");
 
 | File | Title | Key APIs | Description |
 |------|-------|----------|-------------|
+| [add-and-retrieve-custom-pdf-metadata](./add-and-retrieve-custom-pdf-metadata.cs) | Add and Retrieve Custom PDF Metadata (Owner) | `PdfFileInfo`, `SetMetaInfo`, `GetMetaInfo` | Demonstrates loading a PDF with PdfFileInfo, adding a custom metadata entry, retrieving it, and s... |
 | [add-custom-metadata-field-to-pdf](./add-custom-metadata-field-to-pdf.cs) | Update PDF Metadata with a Version Field | `PdfFileInfo`, `SetMetaInfo`, `Save` | Loads an existing PDF, adds or updates a custom metadata entry named "Version" while preserving a... |
 | [add-custom-metadata-reviewedby-to-pdf](./add-custom-metadata-reviewedby-to-pdf.cs) | Add Custom 'ReviewedBy' Metadata to PDF | `PdfFileInfo`, `SetMetaInfo`, `Save` | Shows how to add a custom metadata field named "ReviewedBy" to a PDF using Aspose.Pdf.Facades Pdf... |
+| [add-custom-metadata-to-pdf-export-header-json](./add-custom-metadata-to-pdf-export-header-json.cs) | Add Custom Metadata to PDF and Export Header to JSON | `PdfFileInfo`, `BindPdf`, `SetMetaInfo` | The example demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, add a custom meta... |
+| [add-custom-metadata-to-pdf-export-json](./add-custom-metadata-to-pdf-export-json.cs) | Add Custom Metadata to PDF and Export as JSON | `PdfFileInfo`, `Header`, `Save` | Demonstrates loading a PDF with PdfFileInfo, adding custom metadata entries to the Header hashtab... |
 | [add-custom-metadata-to-pdf](./add-custom-metadata-to-pdf.cs) | Add Custom Metadata to PDF using PdfFileInfo | `PdfFileInfo`, `SetMetaInfo`, `Save` | Demonstrates how to add a custom metadata entry to a PDF file with Aspose.Pdf.Facades PdfFileInfo... |
-| [add-department-metadata-to-pdfs](./add-department-metadata-to-pdfs.cs) | Add Custom Department Metadata to PDFs | `PdfFileInfo`, `SetMetaInfo`, `Save` | Demonstrates looping through PDF files, adding a custom "Department" metadata field with Aspose.P... |
-| [add-lastupdated-metadata-to-pdf](./add-lastupdated-metadata-to-pdf.cs) | Add Custom 'LastUpdated' Metadata to PDF | `PdfFileInfo`, `SetMetaInfo`, `Save` | Shows how to set a custom metadata field with the current UTC timestamp using Aspose.Pdf.Facades ... |
-| [apply-metadata-changes-to-multiple-pdfs-in-paralle...](./apply-metadata-changes-to-multiple-pdfs-in-parallel.cs) | Parallel Batch Update of PDF Metadata | `PdfFileInfo`, `BindPdf`, `Title` | Demonstrates how to apply metadata changes to multiple PDF files concurrently using the Task Para... |
-| [audit-pdf-metadata-to-csv](./audit-pdf-metadata-to-csv.cs) | Capture, Update, and Audit PDF Metadata with CSV | `PdfFileInfo`, `BindPdf`, `Document` | The example reads a PDF's original metadata using PdfFileInfo, updates the metadata via Document.... |
-| [backup-and-update-pdf-metadata](./backup-and-update-pdf-metadata.cs) | Backup PDFs and Update Metadata with PdfFileInfo | `PdfFileInfo`, `Title`, `Author` | Creates a backup copy of each PDF in a folder, then uses Aspose.Pdf.Facades.PdfFileInfo to modify... |
-| [convert-pdf-to-pdfa-1b-using-pdffileinfo](./convert-pdf-to-pdfa-1b-using-pdffileinfo.cs) | Convert PDF to PDF/A‑1b Compliance | `Document`, `Convert`, `PdfFormat` | Shows how to load a PDF with Aspose.Pdf and convert it to PDF/A‑1b archival format using the Docu... |
-| [export-pdf-metadata-to-json](./export-pdf-metadata-to-json.cs) | Export PDF Metadata to JSON | `PdfFileInfo`, `Title`, `Author` | Iterates over PDF files in a folder, extracts their document information with Aspose.Pdf.Facades.... |
-| [handle-readonly-file-errors-when-saving-pdf-metada...](./handle-readonly-file-errors-when-saving-pdf-metadata.cs) | Update PDF Metadata with Read‑Only File Handling | `PdfFileInfo`, `SaveNewInfo` | Demonstrates how to modify PDF document information using Aspose.Pdf.Facades and gracefully handl... |
-| [import-json-metadata-to-pdf](./import-json-metadata-to-pdf.cs) | Import JSON Metadata and Apply to PDFs | `PdfFileInfo`, `BindPdf`, `Save` | Reads a JSON file containing PDF metadata entries and applies the specified title, author, subjec... |
-| [list-custom-pdf-metadata-keys](./list-custom-pdf-metadata-keys.cs) | Retrieve Custom PDF Metadata Keys Alphabetically | `Document`, `DocumentInfo`, `Keys` | The example loads a PDF, filters out standard metadata entries, and lists all custom metadata key... |
-| [load-pdf-retrieve-file-info-and-save](./load-pdf-retrieve-file-info-and-save.cs) | Read PDF Metadata and Add a Page using Aspose.Pdf | `PdfFileInfo`, `Document`, `Add` | Shows how to retrieve PDF file information with PdfFileInfo and modify the document by adding a b... |
-| [merge-xmp-metadata-with-pdf-fileinfo](./merge-xmp-metadata-with-pdf-fileinfo.cs) | Merge XMP Metadata Packet into PDF Document | `Document`, `Metadata`, `RegisterNamespaceUri` | Shows how to load an XMP packet, extract simple properties, register a custom namespace, and merg... |
-| [read-custom-pdf-metadata-existence-check](./read-custom-pdf-metadata-existence-check.cs) | Read Custom PDF Metadata Safely | `Document`, `DocumentInfo`, `ContainsKey` | Shows how to load a PDF with Aspose.Pdf, verify the presence of a custom metadata key, and read i... |
-| [read-pdf-author-metadata](./read-pdf-author-metadata.cs) | Read PDF Author Metadata with PdfFileInfo | `PdfFileInfo`, `Author`, `Dispose` | Demonstrates how to open a PDF file using Aspose.Pdf.Facades.PdfFileInfo and retrieve the Author ... |
-| [read-pdf-creator-metadata](./read-pdf-creator-metadata.cs) | Read PDF Creator Metadata with PdfFileInfo | `PdfFileInfo`, `Creator`, `Dispose` | Shows how to use Aspose.Pdf.Facades.PdfFileInfo to access the Creator metadata field of a PDF doc... |
-| [read-pdf-metadata-with-null-handling](./read-pdf-metadata-with-null-handling.cs) | Read PDF Metadata with Null Handling | `PdfFileInfo`, `GetMetaInfo` | Shows how to read standard PDF metadata using Aspose.Pdf.Facades.PdfFileInfo and gracefully handl... |
-| [read-pdf-modification-date](./read-pdf-modification-date.cs) | Read PDF Modification Date with PdfFileInfo | `PdfFileInfo`, `ModDate` | Shows how to obtain the ModDate metadata from a PDF using Aspose.Pdf.Facades.PdfFileInfo, parse t... |
-| [read-pdf-title-metadata-log](./read-pdf-title-metadata-log.cs) | Read PDF Title Metadata and Write to Log | `PdfFileInfo`, `Title`, `Dispose` | Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to read the Title metadata from a PDF file... |
-| [read-pdf-version](./read-pdf-version.cs) | Read PDF Version Number Using Aspose.Pdf | `Document`, `Version`, `PdfFileInfo` | Shows how to load a PDF file and retrieve its version string with Aspose.Pdf's Document class (op... |
-| [read-update-pdf-metadata](./read-update-pdf-metadata.cs) | Update PDF Metadata with PdfFileInfo | `PdfFileInfo`, `Title`, `Author` | Demonstrates how to open a PDF, read its existing metadata, modify Title, Author, and Subject, an... |
-| [remove-custom-pdf-metadata-entry](./remove-custom-pdf-metadata-entry.cs) | Clear Obsolete Custom Metadata Field from PDF | `PdfFileInfo`, `BindPdf`, `SetMetaInfo` | Demonstrates how to bind a PDF with PdfFileInfo, remove a specific custom metadata entry by setti... |
-| [retrieve-custom-pdf-metadata-reviewedby](./retrieve-custom-pdf-metadata-reviewedby.cs) | Retrieve Custom PDF Metadata (ReviewedBy) with Aspose.Pdf | `PdfFileInfo`, `GetMetaInfo` | Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to read a custom metadata entry named "Rev... |
-| [retrieve-custom-pdf-metadata](./retrieve-custom-pdf-metadata.cs) | Retrieve Custom PDF Metadata (ProjectCode) using Aspose.Pdf | `PdfFileInfo`, `GetMetaInfo` | Demonstrates how to read a custom metadata entry named "ProjectCode" from a PDF file using Aspose... |
-| [retrieve-pdf-keywords-metadata](./retrieve-pdf-keywords-metadata.cs) | Read PDF Keywords Metadata with PdfFileInfo | `PdfFileInfo`, `Keywords` | Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to retrieve the Keywords metadata field fr... |
-| [set-pdf-creator-metadata](./set-pdf-creator-metadata.cs) | Set Custom Creator Metadata in PDF | `PdfFileInfo`, `ctor`, `Creator` | Demonstrates how to assign a custom Creator value to a PDF using Aspose.Pdf.Facades.PdfFileInfo a... |
-| [set-pdf-keywords-metadata](./set-pdf-keywords-metadata.cs) | Set PDF Keywords Metadata Using PdfFileInfo | `PdfFileInfo`, `BindPdf`, `Save` | Demonstrates how to assign the Keywords metadata field of a PDF document using Aspose.Pdf.Facades... |
-| [set-pdf-language-property](./set-pdf-language-property.cs) | Set PDF Language Property Using Tagged Content | `PdfFileInfo`, `Document`, `ITaggedContent` | Demonstrates how to read basic PDF metadata with PdfFileInfo and set the document language to "en... |
-| ... | | | *and 9 more files* |
+| [add-custom-metadata-to-pdf__v2](./add-custom-metadata-to-pdf__v2.cs) | Add Custom Metadata to PDF using PdfFileInfo | `PdfFileInfo`, `SetMetaInfo`, `Save` | Demonstrates loading a PDF with PdfFileInfo, adding a custom metadata entry, and saving the updat... |
+| [add-custom-metadata-to-pdf__v3](./add-custom-metadata-to-pdf__v3.cs) | Add Custom Metadata to PDF using PdfFileInfo | `PdfFileInfo`, `SetMetaInfo`, `Save` | Demonstrates loading a PDF with PdfFileInfo, adding custom metadata entries, and saving the updat... |
+| [add-custom-metadata-to-pdf__v4](./add-custom-metadata-to-pdf__v4.cs) | Add Custom Metadata to PDF and Export to Text | `PdfFileInfo`, `BindPdf`, `SetMetaInfo` | Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it, and wr... |
+| [add-custom-metadata-to-pdf__v5](./add-custom-metadata-to-pdf__v5.cs) | Add Custom Metadata to PDF and Verify | `PdfFileInfo`, `SetMetaInfo`, `GetMetaInfo` | Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it for ver... |
+| [add-custom-metadata-to-pdf__v6](./add-custom-metadata-to-pdf__v6.cs) | Add Custom Metadata to PDF and Export to Text | `PdfFileInfo`, `SetMetaInfo`, `GetMetaInfo` | Loads a PDF with PdfFileInfo, sets a custom metadata entry "Department" to "R&D", saves the PDF, ... |
+| [add-custom-metadata-to-pdf__v7](./add-custom-metadata-to-pdf__v7.cs) | Add Custom Metadata to PDF and Export to Text | `PdfFileInfo`, `SetMetaInfo`, `GetMetaInfo` | Demonstrates how to load a PDF with PdfFileInfo, set a custom metadata entry, retrieve all metada... |
+| [add-custom-metadata-to-pdf__v8](./add-custom-metadata-to-pdf__v8.cs) | Add Custom Metadata to PDF and Export to Text | `PdfFileInfo`, `SetMetaInfo`, `GetMetaInfo` | Demonstrates loading a PDF with PdfFileInfo, adding or updating a custom metadata entry, retrievi... |
+| [add-custom-xmp-metadata-report](./add-custom-xmp-metadata-report.cs) | Add Custom XMP Metadata and Create a PDF Report | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Demonstrates how to bind a PDF to the XMP metadata facade, register a custom namespace, add a cus... |
+| [add-custom-xmp-metadata-to-pdf__v10](./add-custom-xmp-metadata-to-pdf__v10.cs) | Add Custom XMP Metadata to PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Demonstrates how to bind an existing PDF to the PdfXmpMetadata facade, register a custom namespac... |
+| [add-custom-xmp-metadata-to-pdf__v11](./add-custom-xmp-metadata-to-pdf__v11.cs) | Add Custom XMP Metadata to PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Shows how to bind a PDF to a PdfXmpMetadata object, register a custom namespace, add or replace a... |
+| [add-custom-xmp-metadata-to-pdf__v12](./add-custom-xmp-metadata-to-pdf__v12.cs) | Add Custom XMP Metadata to PDF | `Document`, `Metadata`, `RegisterNamespaceUri` | Shows how to load a PDF, register a custom XMP namespace, add a new XMP metadata property, and sa... |
+| [add-custom-xmp-metadata-to-pdf__v13](./add-custom-xmp-metadata-to-pdf__v13.cs) | Add Custom XMP Metadata to PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Shows how to bind a PDF to PdfXmpMetadata, register a custom namespace, add a new XMP property, a... |
+| [add-custom-xmp-metadata-to-pdf__v14](./add-custom-xmp-metadata-to-pdf__v14.cs) | Add Custom XMP Metadata to PDF using PdfXmpMetadata | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Shows how to bind a PDF with the PdfXmpMetadata facade, register a custom namespace, add or repla... |
+| [add-custom-xmp-metadata-to-pdf__v15](./add-custom-xmp-metadata-to-pdf__v15.cs) | Add Custom XMP Metadata to PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Shows how to bind a PDF to a PdfXmpMetadata object, register a custom namespace, add two custom X... |
+| [add-custom-xmp-metadata-to-pdf__v16](./add-custom-xmp-metadata-to-pdf__v16.cs) | Add Custom XMP Metadata to PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Loads a PDF, registers a custom XMP namespace, adds two custom metadata properties, and saves the... |
+| [add-custom-xmp-metadata-to-pdf__v17](./add-custom-xmp-metadata-to-pdf__v17.cs) | Add Custom XMP Metadata to PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Shows how to bind a PDF with PdfXmpMetadata, register a custom XMP namespace, add and retrieve a ... |
+| [add-custom-xmp-metadata-to-pdf__v18](./add-custom-xmp-metadata-to-pdf__v18.cs) | Add Custom XMP Metadata to PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Shows how to bind a PDF with PdfXmpMetadata, register a custom namespace, add and retrieve a cust... |
+| [add-custom-xmp-metadata-to-pdf__v19](./add-custom-xmp-metadata-to-pdf__v19.cs) | Add Custom XMP Metadata to PDF and Retrieve It | `Document`, `PdfXmpMetadata`, `XmpValue` | Demonstrates how to bind XMP metadata to a PDF, register a custom namespace, add and retrieve cus... |
+| [add-custom-xmp-metadata-to-pdf__v2](./add-custom-xmp-metadata-to-pdf__v2.cs) | Add Custom XMP Metadata to a PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Demonstrates how to bind a PDF to the XMP metadata handler, register a custom namespace, add cust... |
+| [add-custom-xmp-metadata-to-pdf__v20](./add-custom-xmp-metadata-to-pdf__v20.cs) | Add Custom XMP Metadata to a PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Demonstrates how to bind XMP metadata to a PDF, register a custom namespace, add and retrieve cus... |
+| [add-custom-xmp-metadata-to-pdf__v21](./add-custom-xmp-metadata-to-pdf__v21.cs) | Add Custom XMP Metadata to PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Shows how to bind a PDF, register a custom XMP namespace, add and retrieve custom metadata entrie... |
+| [add-custom-xmp-metadata-to-pdf__v22](./add-custom-xmp-metadata-to-pdf__v22.cs) | Add Custom XMP Metadata to PDF using PdfXmpMetadata | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Loads a PDF, binds it to PdfXmpMetadata, registers a custom namespace, adds three XMP metadata en... |
+| [add-custom-xmp-metadata-to-pdf__v3](./add-custom-xmp-metadata-to-pdf__v3.cs) | Add Custom XMP Metadata to PDF and List All Properties | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfXmpMetadata, register a custom namespace,... |
+| [add-custom-xmp-metadata-to-pdf__v4](./add-custom-xmp-metadata-to-pdf__v4.cs) | Add Custom XMP Metadata to PDF | `PdfXmpMetadata`, `BindPdf`, `RegisterNamespaceURI` | Shows how to bind a PDF, register a custom XMP namespace, add custom XMP entries, and export the ... |
+| ... | | | *and 133 more files* |
 
 ## Category Statistics
-- Total examples: 39
+- Total examples: 163
 
 ## General Tips
 - See parent [AGENTS.md](../AGENTS.md) for:
@@ -97,5 +102,5 @@ tool.Save("output.pdf");
 - Review code examples in this folder for facades-metadata patterns
 
 <!-- AUTOGENERATED:START -->
-Updated: 2026-11-10 | Run: `20261110_230722_0632b6`
+Updated: 2026-11-29 | Run: `20261129_063156_dac6b8`
 <!-- AUTOGENERATED:END -->
