@@ -1,0 +1,1326 @@
+{
+  "category": "facades-protection",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-11-30T12:49:18Z",
+  "examples": {
+    "inspect-pdf-security-json-report": {
+      "title": "Inspect PDF Security and Generate JSON Report",
+      "filename": "inspect-pdf-security-json-report.cs",
+      "description": "Shows how to use Aspose.Pdf.Facades.PdfFileInfo to read a PDF's security settings (password type, open and edit passwords) and write the results to a JSON file.",
+      "tags": [
+        "pdf",
+        "security",
+        "inspection",
+        "json",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasOpenPassword",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71646"
+    },
+    "check-pdf-password-protection-csv": {
+      "title": "Check PDF for Password Protection and Export Result to CSV",
+      "filename": "check-pdf-password-protection-csv.cs",
+      "description": "Loads a PDF, uses Aspose.Pdf.Facades.PdfFileInfo to detect if the document is encrypted (password‑protected), and writes the file name and protection status to a CSV file.",
+      "tags": [
+        "pdf",
+        "password-protection",
+        "csv",
+        "aspose-pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.IsEncrypted"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71650"
+    },
+    "check-pdf-edit-password-save-xml": {
+      "title": "Check PDF Edit Password and Save Result to XML",
+      "filename": "check-pdf-edit-password-save-xml.cs",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf, use PdfFileInfo to determine if the document has an edit password, and record the result in an XML file.",
+      "tags": [
+        "pdf",
+        "password",
+        "xml",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71651"
+    },
+    "retrieve-pdf-password-type": {
+      "title": "Retrieve PDF Password Type and Save to Text File",
+      "filename": "retrieve-pdf-password-type.cs",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades, read its PasswordType (None, UserPassword, OwnerPassword, Both), and write the result to a plain‑text file.",
+      "tags": [
+        "pdf",
+        "password",
+        "aspose",
+        "facade",
+        "metadata"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "PdfFileInfo.PasswordType",
+        "PdfFileInfo (constructor)"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71652"
+    },
+    "check-pdf-encryption-status__v6": {
+      "title": "Check PDF Encryption Status and Write to File",
+      "filename": "check-pdf-encryption-status__v6.cs",
+      "description": "Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfFileInfo, determine if it is encrypted, and save the boolean result to a text file.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "aspose",
+        "facade",
+        "fileinfo"
+      ],
+      "apis_used": [
+        "PdfFileInfo",
+        "PdfFileInfo.IsEncrypted"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71684"
+    },
+    "extract-pdf-password-type-to-json": {
+      "title": "Extract PDF Password Type and Save as JSON Metadata",
+      "filename": "extract-pdf-password-type-to-json.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileInfo, read its PasswordType enumeration, and write the information to a JSON metadata file.",
+      "tags": [
+        "pdf",
+        "password",
+        "metadata",
+        "json",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType",
+        "Aspose.Pdf.Facades.PasswordType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71685"
+    },
+    "check-pdf-open-password-csv-report": {
+      "title": "Check PDF Open Password and Generate CSV Report",
+      "filename": "check-pdf-open-password-csv-report.cs",
+      "description": "Binds each PDF to PdfFileInfo, evaluates the HasOpenPassword property, and writes the outcome to a CSV file.",
+      "tags": [
+        "pdf",
+        "password",
+        "csv",
+        "aspose",
+        "security"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasOpenPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71686"
+    },
+    "check-pdf-edit-password": {
+      "title": "Check PDF Edit Password Using PdfFileInfo",
+      "filename": "check-pdf-edit-password.cs",
+      "description": "Demonstrates how to bind a PDF to a PdfFileInfo object, evaluate whether it has an edit (owner) password, and write the result to a plain‑text file.",
+      "tags": [
+        "pdf",
+        "password",
+        "protection",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71687"
+    },
+    "retrieve-pdf-password-type-summary": {
+      "title": "Retrieve PDF Password Type and Save Summary as XML",
+      "filename": "retrieve-pdf-password-type-summary.cs",
+      "description": "The example binds a PDF file to PdfFileInfo, reads its PasswordType (None, User, Owner, Both) and writes an XML summary containing the file name and password type.",
+      "tags": [
+        "pdf",
+        "security",
+        "password",
+        "xml",
+        "summary"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71692"
+    },
+    "check-pdf-edit-password-json": {
+      "title": "Check PDF for Edit Password and Write JSON Status",
+      "filename": "check-pdf-edit-password-json.cs",
+      "description": "Loads a PDF, binds it to PdfFileInfo to inspect security, determines if an edit (owner) password is set, and writes the boolean result to a JSON file.",
+      "tags": [
+        "pdf",
+        "security",
+        "password",
+        "json",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71693"
+    },
+    "retrieve-pdf-password-flags": {
+      "title": "Retrieve PDF Open and Edit Password Flags",
+      "filename": "retrieve-pdf-password-flags.cs",
+      "description": "The example loads a PDF, binds it to a PdfFileInfo object, and checks whether the document has an open password and an edit (owner) password. The results are saved as a formatted JSON file.",
+      "tags": [
+        "pdf",
+        "password",
+        "security",
+        "aspose-pdf",
+        "json"
+      ],
+      "apis_used": [
+        "PdfFileInfo",
+        "PdfFileInfo.BindPdf",
+        "PdfFileInfo.HasOpenPassword",
+        "PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71695"
+    },
+    "extract-pdf-security-info-to-csv": {
+      "title": "Extract PDF Security Information and Write to CSV",
+      "filename": "extract-pdf-security-info-to-csv.cs",
+      "description": "Demonstrates how to bind a PDF file to Aspose.Pdf.Facades.PdfFileInfo, read its encryption and password details, and output the results into a CSV summary file.",
+      "tags": [
+        "pdf",
+        "security",
+        "csv",
+        "aspose-pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.IsEncrypted",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasOpenPassword",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71696"
+    },
+    "detect-pdf-open-password": {
+      "title": "Detect Open Password Requirement in PDF",
+      "filename": "detect-pdf-open-password.cs",
+      "description": "The example loads a PDF, binds it to PdfFileInfo to inspect its security settings, and writes a message to a text file if the document requires an open password.",
+      "tags": [
+        "pdf",
+        "security",
+        "password",
+        "aspose.pdf",
+        "file-check"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasOpenPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71697"
+    },
+    "check-pdf-edit-password-json__v2": {
+      "title": "Check PDF for Edit Password and Write JSON Message",
+      "filename": "check-pdf-edit-password-json__v2.cs",
+      "description": "Shows how to bind a PDF with PdfFileInfo, detect if an edit password is required, and output a JSON file containing a notification message.",
+      "tags": [
+        "pdf",
+        "password",
+        "json",
+        "aspose-pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71698"
+    },
+    "retrieve-pdf-password-classification": {
+      "title": "Retrieve PDF Password Classification with PdfFileInfo",
+      "filename": "retrieve-pdf-password-classification.cs",
+      "description": "Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfFileInfo, read its PasswordType (None, User, Owner, Both) and write the result to a plain‑text file.",
+      "tags": [
+        "pdf",
+        "security",
+        "password",
+        "classification",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71699"
+    },
+    "extract-pdf-security-flags-to-json": {
+      "title": "Extract PDF Security Flags and Save to JSON",
+      "filename": "extract-pdf-security-flags-to-json.cs",
+      "description": "Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfFileInfo, read its open‑ and edit‑password protection flags, and write those flags to a JSON configuration file.",
+      "tags": [
+        "pdf",
+        "security",
+        "aspose",
+        "json",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasOpenPassword",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71700"
+    },
+    "append-pdf-password-type-to-summary-csv": {
+      "title": "Append PDF Password Type to Summary CSV",
+      "filename": "append-pdf-password-type-to-summary-csv.cs",
+      "description": "Demonstrates how to bind a PDF file to PdfFileInfo, retrieve its PasswordType, and append the result to an existing CSV summary file.",
+      "tags": [
+        "pdf",
+        "metadata",
+        "password",
+        "csv",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71703"
+    },
+    "list-pdf-files-requiring-open-password": {
+      "title": "List PDF Files Requiring an Open Password",
+      "filename": "list-pdf-files-requiring-open-password.cs",
+      "description": "Scans a folder for PDF files, uses Aspose.Pdf.Facades.PdfFileInfo to detect PDFs that are protected with an open password, and writes the paths of those files to a text report.",
+      "tags": [
+        "pdf",
+        "password",
+        "protection",
+        "aspose",
+        "file-info"
+      ],
+      "apis_used": [
+        "PdfFileInfo",
+        "PdfFileInfo.BindPdf",
+        "PdfFileInfo.HasOpenPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71705"
+    },
+    "list-pdfs-needing-edit-password": {
+      "title": "List PDFs Requiring Edit Password to CSV",
+      "filename": "list-pdfs-needing-edit-password.cs",
+      "description": "The example scans a folder for PDF files, binds each to PdfFileInfo, checks the HasEditPassword flag, and writes a CSV listing the files that require an edit password.",
+      "tags": [
+        "pdf",
+        "protection",
+        "edit-password",
+        "csv",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasEditPassword",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasOpenPassword",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasOwnerPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71706"
+    },
+    "get-pdf-password-type-summary": {
+      "title": "Get PDF Password Type and Write Summary",
+      "filename": "get-pdf-password-type-summary.cs",
+      "description": "The example loads a PDF, binds it to PdfFileInfo to read its PasswordType (None, User, Owner) and writes this information to a simple text summary file.",
+      "tags": [
+        "pdf",
+        "password",
+        "metadata",
+        "summary",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71707"
+    },
+    "load-pdf-bind-pdffileinfo-output-passwordtype-and-hasopenpassword-into-a-json-status-file": {
+      "title": "Load Pdf Bind Pdffileinfo Output Passwordtype And Hasopenpassword Into A Json Status File",
+      "filename": "load-pdf-bind-pdffileinfo-output-passwordtype-and-hasopenpassword-into-a-json-status-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71708"
+    },
+    "check-pdf-edit-password-csv": {
+      "title": "Check PDF Edit Password and Log Result to CSV",
+      "filename": "check-pdf-edit-password-csv.cs",
+      "description": "Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfFileInfo, determine if it has an edit (modification) password, and append the result to a CSV report.",
+      "tags": [
+        "pdf",
+        "security",
+        "edit-password",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71709"
+    },
+    "detect-pdf-password-type-to-csv": {
+      "title": "Detect PDF Password Type and Log to CSV",
+      "filename": "detect-pdf-password-type-to-csv.cs",
+      "description": "The example loads a PDF, binds it to a PdfFileInfo object to inspect its security settings, retrieves the password type, and appends a CSV line containing the file name and password type.",
+      "tags": [
+        "pdf",
+        "security",
+        "password",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71711"
+    },
+    "check-pdf-open-password": {
+      "title": "Check if PDF Has an Open Password",
+      "filename": "check-pdf-open-password.cs",
+      "description": "Demonstrates how to bind a PDF to PdfFileInfo, evaluate its HasOpenPassword property, and write the result to a JSON file.",
+      "tags": [
+        "pdf",
+        "password",
+        "protection",
+        "json",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasOpenPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71713"
+    },
+    "check-pdf-edit-password__v2": {
+      "title": "Check PDF for Edit (Owner) Password",
+      "filename": "check-pdf-edit-password__v2.cs",
+      "description": "Shows how to bind a PDF with PdfFileInfo, evaluate the HasEditPassword property, and output the result to a JSON file.",
+      "tags": [
+        "pdf",
+        "security",
+        "password",
+        "aspose",
+        "json"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71714"
+    },
+    "map-pdf-files-to-password-types": {
+      "title": "Map PDF Files to Their Password Types",
+      "filename": "map-pdf-files-to-password-types.cs",
+      "description": "Shows how to bind each PDF with PdfFileInfo, read its PasswordType enum, and write a JSON file that maps file names to their password protection type.",
+      "tags": [
+        "pdf",
+        "password",
+        "metadata",
+        "json",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71716"
+    },
+    "read-pdf-password-type-to-json": {
+      "title": "Read PDF Password Type and Save to JSON",
+      "filename": "read-pdf-password-type-to-json.cs",
+      "description": "Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to obtain the password protection type of a PDF document and write that information to a JSON file.",
+      "tags": [
+        "pdf",
+        "password",
+        "json",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71722"
+    },
+    "check-pdf-encryption-status__v7": {
+      "title": "Check PDF Encryption Status with PdfFileInfo",
+      "filename": "check-pdf-encryption-status__v7.cs",
+      "description": "Demonstrates how to load a PDF using Aspose.Pdf.Facades, read its IsEncrypted property, and write the result to a text file.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "facades",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "PdfFileInfo",
+        "PdfFileInfo.IsEncrypted"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71728"
+    },
+    "read-pdf-password-type-to-xml": {
+      "title": "Read PDF Password Type and Save to XML",
+      "filename": "read-pdf-password-type-to-xml.cs",
+      "description": "Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to obtain the password protection type of a PDF file and write that information to an XML document.",
+      "tags": [
+        "pdf",
+        "password",
+        "metadata",
+        "xml",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.PasswordType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71729"
+    },
+    "read-pdf-password-flags-to-csv": {
+      "title": "Read PDF Password Flags and Export to CSV",
+      "filename": "read-pdf-password-flags-to-csv.cs",
+      "description": "Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to check if a PDF has an open or edit password and write those flags to a CSV file.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "password",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "PdfFileInfo.HasOpenPassword",
+        "PdfFileInfo.HasEditPassword"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71730"
+    },
+    "check-pdf-open-password__v2": {
+      "title": "Check if PDF Requires Open Password",
+      "filename": "check-pdf-open-password__v2.cs",
+      "description": "Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to determine whether a PDF is encrypted and therefore needs an open password, then writes the result to a text file.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "password",
+        "metadata",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.IsEncrypted"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71736"
+    },
+    "check-pdf-edit-password__v3": {
+      "title": "Check if PDF Requires Edit (Owner) Password",
+      "filename": "check-pdf-edit-password__v3.cs",
+      "description": "Loads a PDF, uses Aspose.Pdf.Facades.PdfFileInfo to detect whether an edit/owner password is required, and writes the boolean result to a text file.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "owner-password",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.IsEncrypted",
+        "Aspose.Pdf.Facades.PdfFileInfo.IsOwnerPasswordSet"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71737"
+    },
+    "read-pdf-encryption-info": {
+      "title": "Read PDF Encryption Info and Save to JSON",
+      "filename": "read-pdf-encryption-info.cs",
+      "description": "Demonstrates how to load a PDF, retrieve its encryption status and password type using Aspose.Pdf.Facades.PdfFileInfo, and write the information to a JSON file.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "metadata",
+        "json",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "PdfFileInfo",
+        "PdfFileInfo.IsEncrypted",
+        "PdfFileInfo.PasswordType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71742"
+    },
+    "read-pdf-password-properties-csv": {
+      "title": "Read PDF Password Properties and Export to CSV",
+      "filename": "read-pdf-password-properties-csv.cs",
+      "description": "Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to check if a PDF has an open or edit password and write the results to a CSV file.",
+      "tags": [
+        "pdf",
+        "password",
+        "csv",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "PdfFileInfo",
+        "PdfFileInfo(string)",
+        "PdfFileInfo.HasOpenPassword",
+        "PdfFileInfo.HasEditPassword",
+        "PdfFileInfo.Dispose"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71743"
+    },
+    "apply-print-permission-to-pdf": {
+      "title": "Apply Print Permission to PDF Using DocumentPrivilege",
+      "filename": "apply-print-permission-to-pdf.cs",
+      "description": "Demonstrates how to restrict all PDF permissions except printing by creating a DocumentPrivilege object, enabling the print flag, and applying it with PdfFileSecurity.SetPrivilege.",
+      "tags": [
+        "pdf",
+        "security",
+        "permissions",
+        "print",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileSecurity",
+        "Aspose.Pdf.Facades.PdfFileSecurity.SetPrivilege",
+        "Aspose.Pdf.Facades.DocumentPrivilege",
+        "Aspose.Pdf.Facades.DocumentPrivilege.ForbidAll",
+        "Aspose.Pdf.Facades.DocumentPrivilege.AllowPrint"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71750"
+    },
+    "set-copy-permission-pdf": {
+      "title": "Set Copy Permission on PDF Using DocumentPrivilege",
+      "filename": "set-copy-permission-pdf.cs",
+      "description": "Demonstrates how to forbid all PDF privileges, enable the copy permission, and apply the settings using the PdfFileSecurity facade.",
+      "tags": [
+        "pdf",
+        "security",
+        "privilege",
+        "copy",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileSecurity",
+        "Aspose.Pdf.Facades.DocumentPrivilege",
+        "Aspose.Pdf.Facades.PdfFileSecurity.SetPrivilege",
+        "Aspose.Pdf.Facades.DocumentPrivilege.ForbidAll",
+        "Aspose.Pdf.Facades.DocumentPrivilege.AllowCopy"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71751"
+    },
+    "encrypt-pdf-with-permissions": {
+      "title": "Encrypt PDF with Permissions Using Aspose.Pdf",
+      "filename": "encrypt-pdf-with-permissions.cs",
+      "description": "Loads a PDF, applies AES‑256 encryption with specific permissions (printing and content extraction), and saves the modified file.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "permissions",
+        "aspose.pdf",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71752"
+    },
+    "encrypt-pdf-with-print-and-copy-permissions": {
+      "title": "Encrypt PDF with Print and Copy Permissions",
+      "filename": "encrypt-pdf-with-print-and-copy-permissions.cs",
+      "description": "Demonstrates loading a PDF, configuring permissions to allow printing and content extraction, applying AES‑256 encryption, and saving the protected document.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "permissions",
+        "aes256",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71753"
+    },
+    "encrypt-pdf-allow-print": {
+      "title": "Encrypt PDF with Password and Allow Printing",
+      "filename": "encrypt-pdf-allow-print.cs",
+      "description": "Demonstrates loading a PDF, applying user and owner passwords, enabling only printing permission, and saving the secured document.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "permissions",
+        "aspose-pdf",
+        "password-protection"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71755"
+    },
+    "encrypt-pdf-with-passwords-and-copy-permission__v2": {
+      "title": "Encrypt PDF with Passwords and Allow Copy",
+      "filename": "encrypt-pdf-with-passwords-and-copy-permission__v2.cs",
+      "description": "Shows how to load a PDF, apply AES‑256 encryption with user and owner passwords, enable content extraction (copy) permission, and save the secured document.",
+      "tags": [
+        "pdf encryption",
+        "password protection",
+        "permissions",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.CryptoAlgorithm"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71756"
+    },
+    "protect-pdf-with-print-only-permission": {
+      "title": "Protect PDF with User Password and Print‑Only Permission",
+      "filename": "protect-pdf-with-print-only-permission.cs",
+      "description": "Loads a PDF, encrypts it using a user password while allowing only printing, and saves the protected document.",
+      "tags": [
+        "encryption",
+        "permissions",
+        "print",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.Permissions",
+        "Aspose.Pdf.Security.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71758"
+    },
+    "encrypt-pdf-with-passwords-and-permissions__v2": {
+      "title": "Encrypt PDF with User and Owner Passwords and Set Permissions",
+      "filename": "encrypt-pdf-with-passwords-and-permissions__v2.cs",
+      "description": "Demonstrates loading a PDF, applying user and owner passwords, configuring copy and print permissions, and saving the secured document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "permissions",
+        "aspose-pdf",
+        "security"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.CryptoAlgorithm"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71760"
+    },
+    "enable-copy-permission-pdf": {
+      "title": "Enable Copy Permission on PDF without Password",
+      "filename": "enable-copy-permission-pdf.cs",
+      "description": "Demonstrates loading a PDF, applying an encryption with no passwords, and enabling the AllowCopy (ExtractContent) permission, then saving the result.",
+      "tags": [
+        "pdf",
+        "permissions",
+        "encryption",
+        "copy",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71761"
+    },
+    "restrict-pdf-permissions-to-print-only": {
+      "title": "Restrict PDF Permissions to Printing Only",
+      "filename": "restrict-pdf-permissions-to-print-only.cs",
+      "description": "The example loads a PDF, encrypts it with permissions that forbid all actions except printing, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "permissions",
+        "print",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71762"
+    },
+    "restrict-pdf-permissions-allow-copy": {
+      "title": "Restrict PDF Permissions and Allow Copy",
+      "filename": "restrict-pdf-permissions-allow-copy.cs",
+      "description": "Loads a PDF, applies security that forbids all actions except content extraction (copy), and saves the updated document.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "permissions",
+        "copy",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71765"
+    },
+    "set-full-change-permissions-on-pdf": {
+      "title": "Set Full Change Permissions on a PDF and Save",
+      "filename": "set-full-change-permissions-on-pdf.cs",
+      "description": "Loads a PDF, applies the highest level of change privileges using Aspose.Pdf security APIs with AES‑256 encryption, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "permissions",
+        "encryption",
+        "aspose-pdf",
+        "security"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.Permissions",
+        "Aspose.Pdf.Security.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71766"
+    },
+    "protect-pdf-with-password-and-permissions": {
+      "title": "Protect PDF with Password and Permissions",
+      "filename": "protect-pdf-with-password-and-permissions.cs",
+      "description": "Demonstrates loading a PDF, applying AES‑256 encryption with user and owner passwords, granting only copy and print permissions, and saving the protected document.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "permissions",
+        "password-protection",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71767"
+    },
+    "apply-copy-permission-to-pdf": {
+      "title": "Apply Copy Permission to PDF Using Aspose.Pdf",
+      "filename": "apply-copy-permission-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, restricting all permissions except copy (extract content) using Aspose.Pdf's encryption API, and saving the secured document.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "permissions",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71768"
+    },
+    "apply-pdf-permissions-disable-print-enable-copy": {
+      "title": "Apply PDF Permissions: Enable Copy, Disable Print",
+      "filename": "apply-pdf-permissions-disable-print-enable-copy.cs",
+      "description": "Demonstrates loading a PDF, setting security permissions to allow content extraction while disabling printing, and saving the protected document.",
+      "tags": [
+        "pdf",
+        "security",
+        "permissions",
+        "encryption",
+        "aspose.pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71769"
+    },
+    "protect-pdf-print-only-permission": {
+      "title": "Protect PDF with Print‑Only Permission",
+      "filename": "protect-pdf-print-only-permission.cs",
+      "description": "Demonstrates loading a PDF, applying AES‑256 encryption with user and owner passwords, and restricting permissions to allow only printing before saving the protected file.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "permissions",
+        "print",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71771"
+    },
+    "apply-print-and-copy-permissions-to-pdf": {
+      "title": "Apply Print and Copy Permissions to PDF",
+      "filename": "apply-print-and-copy-permissions-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, setting document privileges to allow printing and content extraction, encrypting with AES‑256, and saving the updated file.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "permissions",
+        "aspose.pdf",
+        "aes256"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71772"
+    },
+    "encrypt-pdf-set-copy-permission": {
+      "title": "Encrypt PDF and Set Copy Permission with Aspose.Pdf",
+      "filename": "encrypt-pdf-set-copy-permission.cs",
+      "description": "Demonstrates loading a PDF, applying encryption with an owner password, and configuring permissions to allow content modification and copying, then saving the protected document.",
+      "tags": [
+        "encryption",
+        "permissions",
+        "pdf",
+        "aspose.pdf",
+        "security"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71773"
+    },
+    "remove-usage-rights-from-pdf": {
+      "title": "Remove Usage Rights from PDF",
+      "filename": "remove-usage-rights-from-pdf.cs",
+      "description": "Shows how to load a PDF with PdfFileSignature, detect Adobe usage rights, remove them if present, and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "usage-rights",
+        "remove",
+        "Aspose.Pdf",
+        "signature"
+      ],
+      "apis_used": [
+        "PdfFileSignature",
+        "PdfFileSignature.BindPdf",
+        "PdfFileSignature.ContainsUsageRights",
+        "PdfFileSignature.RemoveUsageRights",
+        "PdfFileSignature.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71774"
+    },
+    "remove-usage-rights-from-pdf__v2": {
+      "title": "Remove Usage Rights from PDF using PdfFileSignature",
+      "filename": "remove-usage-rights-from-pdf__v2.cs",
+      "description": "Demonstrates how to load a PDF, check for embedded usage rights, remove them if present, and save the updated document using Aspose.Pdf's PdfFileSignature facade.",
+      "tags": [
+        "pdf",
+        "usage-rights",
+        "remove",
+        "signature",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileSignature",
+        "Aspose.Pdf.Facades.PdfFileSignature.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileSignature.ContainsUsageRights",
+        "Aspose.Pdf.Facades.PdfFileSignature.RemoveUsageRights",
+        "Aspose.Pdf.Facades.PdfFileSignature.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71775"
+    },
+    "remove-usage-rights-from-pdf__v3": {
+      "title": "Remove Usage Rights from PDF using PdfFileSignature",
+      "filename": "remove-usage-rights-from-pdf__v3.cs",
+      "description": "Demonstrates how to bind an existing PDF with the PdfFileSignature facade, remove any embedded usage rights, and save the resulting document.",
+      "tags": [
+        "pdf",
+        "usage-rights",
+        "remove",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "PdfFileSignature",
+        "PdfFileSignature.BindPdf",
+        "PdfFileSignature.RemoveUsageRights",
+        "PdfFileSignature.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71776"
+    },
+    "remove-usage-rights-from-pdf__v4": {
+      "title": "Remove Usage Rights from PDF and Save Cleaned Document",
+      "filename": "remove-usage-rights-from-pdf__v4.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileSignature, detect and remove any usage rights, and then save the cleaned PDF using the core Document API.",
+      "tags": [
+        "pdf",
+        "usage-rights",
+        "remove",
+        "facade",
+        "clean"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileSignature",
+        "Aspose.Pdf.Facades.PdfFileSignature.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileSignature.ContainsUsageRights",
+        "Aspose.Pdf.Facades.PdfFileSignature.RemoveUsageRights",
+        "Aspose.Pdf.Facades.PdfFileSignature.Save",
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71777"
+    },
+    "load-pdf-bind-pdffilesignature-remove-usage-rights-using-removeusagerights-save-cleaned.pdf": {
+      "title": "Load Pdf Bind Pdffilesignature Remove Usage Rights Using Removeusagerights Save Cleaned.Pdf",
+      "filename": "load-pdf-bind-pdffilesignature-remove-usage-rights-using-removeusagerights-save-cleaned.pdf.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71778"
+    },
+    "remove-usage-rights-from-pdf__v5": {
+      "title": "Remove Usage Rights from PDF using PdfFileSignature",
+      "filename": "remove-usage-rights-from-pdf__v5.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileSignature, detect existing usage rights, remove them if present, and save the resulting document.",
+      "tags": [
+        "pdf",
+        "usage-rights",
+        "signature",
+        "remove",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileSignature",
+        "Aspose.Pdf.Facades.PdfFileSignature.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileSignature.ContainsUsageRights",
+        "Aspose.Pdf.Facades.PdfFileSignature.RemoveUsageRights",
+        "Aspose.Pdf.Facades.PdfFileSignature.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71779"
+    },
+    "detect-and-remove-pdf-usage-rights": {
+      "title": "Detect and Remove PDF Usage Rights",
+      "filename": "detect-and-remove-pdf-usage-rights.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileSignature, check for extended usage rights, remove them if present, and save the resulting PDF without those rights.",
+      "tags": [
+        "pdf",
+        "usage-rights",
+        "remove",
+        "aspose-pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileSignature",
+        "Aspose.Pdf.Facades.PdfFileSignature.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileSignature.ContainsUsageRights",
+        "Aspose.Pdf.Facades.PdfFileSignature.RemoveUsageRights",
+        "Aspose.Pdf.Facades.PdfFileSignature.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71780"
+    },
+    "remove-pdf-usage-rights": {
+      "title": "Remove PDF Usage Rights with Aspose.Pdf",
+      "filename": "remove-pdf-usage-rights.cs",
+      "description": "Demonstrates how to load a PDF, detect embedded usage rights using PdfFileSignature, remove those rights if present, and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "usage-rights",
+        "remove",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfFileSignature",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Facades.PdfFileSignature.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileSignature.ContainsUsageRights",
+        "Aspose.Pdf.Facades.PdfFileSignature.RemoveUsageRights"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71781"
+    },
+    "remove-usage-rights-from-pdf__v6": {
+      "title": "Remove Usage Rights from PDF",
+      "filename": "remove-usage-rights-from-pdf__v6.cs",
+      "description": "Demonstrates how to load a PDF, bind it with PdfFileSignature, remove any usage rights, and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "usage-rights",
+        "remove",
+        "signature",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "PdfFileSignature",
+        "PdfFileSignature.BindPdf",
+        "PdfFileSignature.RemoveUsageRights",
+        "PdfFileSignature.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-11-30T12:49:18Z",
+      "status": "verified",
+      "task_id": "71782"
+    }
+  }
+}
