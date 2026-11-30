@@ -1,0 +1,35 @@
+using System;
+using System.IO;
+using Aspose.Pdf.Facades;
+
+class Program
+{
+    static void Main()
+    {
+        const string targetPath = "target.pdf";
+        const string sourcePath = "source.pdf";
+        const string resultPath = "result.pdf";
+
+        // Verify that the input files exist
+        if (!File.Exists(targetPath))
+        {
+            Console.Error.WriteLine($"Target file not found: {targetPath}");
+            return;
+        }
+        if (!File.Exists(sourcePath))
+        {
+            Console.Error.WriteLine($"Source file not found: {sourcePath}");
+            return;
+        }
+
+        // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly
+        PdfFileEditor editor = new PdfFileEditor();
+
+        // Insert pages 5‑7 from source.pdf into target.pdf at page 35
+        // The overload signature is:
+        // Insert(string inputFile, int insertLocation, string portFile, int startPage, int endPage, string outputFile)
+        editor.Insert(targetPath, 35, sourcePath, 5, 7, resultPath);
+
+        Console.WriteLine($"Pages inserted successfully. Result saved to '{resultPath}'.");
+    }
+}
