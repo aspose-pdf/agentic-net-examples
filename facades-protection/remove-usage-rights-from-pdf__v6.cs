@@ -1,0 +1,40 @@
+using System;
+using System.IO;
+using Aspose.Pdf.Facades;
+
+class Program
+{
+    static void Main()
+    {
+        const string inputPath  = "input.pdf";
+        const string outputPath = "cleaned.pdf";
+
+        if (!File.Exists(inputPath))
+        {
+            Console.Error.WriteLine($"File not found: {inputPath}");
+            return;
+        }
+
+        try
+        {
+            // PdfFileSignature implements IDisposable, so wrap it in a using block.
+            using (PdfFileSignature signature = new PdfFileSignature())
+            {
+                // Load the PDF document.
+                signature.BindPdf(inputPath);
+
+                // Directly remove any usage rights without checking first.
+                signature.RemoveUsageRights();
+
+                // Save the cleaned PDF.
+                signature.Save(outputPath);
+            }
+
+            Console.WriteLine($"Usage rights removed. Clean PDF saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
+    }
+}
