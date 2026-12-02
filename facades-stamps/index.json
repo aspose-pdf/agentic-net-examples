@@ -1,7 +1,7 @@
 {
   "category": "facades-stamps",
-  "nuget_version": "26.10.0",
-  "last_updated": "2026-11-12T06:15:02Z",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-02T06:45:13Z",
   "examples": {
     "add-multi-line-text-watermark-facade": {
       "title": "Add Multi-Line Text Watermark to PDF",
@@ -1204,6 +1204,4673 @@
       "generated_at": "2026-11-12T06:15:02Z",
       "status": "verified",
       "task_id": "22326"
+    },
+    "extract-stamp-image-from-pdf": {
+      "title": "Extract Stamp Image from PDF Page",
+      "filename": "extract-stamp-image-from-pdf.cs",
+      "description": "Shows how to bind a PDF with PdfContentEditor, retrieve stamps on the first page, extract the image from a stamp, and save it as a PNG file.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "PdfContentEditor"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.StampInfo",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75528"
+    },
+    "extract-stamp-image-from-pdf-page": {
+      "title": "Extract Stamp Image from PDF Page",
+      "filename": "extract-stamp-image-from-pdf-page.cs",
+      "description": "Demonstrates how to bind a PDF with PdfContentEditor, retrieve stamp annotations on a specific page, and save the stamp's image to a PNG file.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image-extraction",
+        "Aspose.Pdf",
+        "PdfContentEditor"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.StampInfo",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75529"
+    },
+    "extract-stamp-images-from-pdf-page": {
+      "title": "Extract Stamp Images from a PDF Page",
+      "filename": "extract-stamp-images-from-pdf-page.cs",
+      "description": "Shows how to bind a PDF with PdfContentEditor, retrieve stamps on page 3, and save each stamp's image as a PNG file.",
+      "tags": [
+        "pdf",
+        "stamps",
+        "image",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.StampInfo",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75530"
+    },
+    "extract-stamp-image-from-pdf-page__v2": {
+      "title": "Extract Stamp Image from PDF Page",
+      "filename": "extract-stamp-image-from-pdf-page__v2.cs",
+      "description": "Shows how to bind a PDF with PdfContentEditor, retrieve stamp annotations on a specific page, and save the stamp's image to an external file.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image-extraction",
+        "Aspose.Pdf",
+        "PdfContentEditor"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.StampInfo",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75531"
+    },
+    "extract-stamp-images-from-pdf-page__v2": {
+      "title": "Extract Stamp Images from a PDF Page",
+      "filename": "extract-stamp-images-from-pdf-page__v2.cs",
+      "description": "Shows how to bind a PDF with PdfContentEditor, retrieve all stamps on a given page, and save each stamp's image as a PNG file.",
+      "tags": [
+        "pdf",
+        "stamps",
+        "image-extraction",
+        "aspose-pdf",
+        "pdfcontenteditor"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.StampInfo",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75532"
+    },
+    "extract-stamp-image-from-pdf-page__v3": {
+      "title": "Extract Stamp Image from PDF Page",
+      "filename": "extract-stamp-image-from-pdf-page__v3.cs",
+      "description": "Shows how to bind a PDF with PdfContentEditor, retrieve stamp annotations on a given page, and save the stamp's image to an external file.",
+      "tags": [
+        "pdf",
+        "stamps",
+        "image-extraction",
+        "aspose-pdf",
+        "pdfcontenteditor"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.PdfContentEditor.Close",
+        "Aspose.Pdf.Facades.PdfFileInfo.NumberOfPages",
+        "Aspose.Pdf.Facades.PdfFileInfo.Close",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75533"
+    },
+    "extract-stamp-image-from-pdf-page__v4": {
+      "title": "Extract Stamp Image from PDF Page",
+      "filename": "extract-stamp-image-from-pdf-page__v4.cs",
+      "description": "Shows how to bind a PDF to PdfContentEditor, retrieve stamp annotations on a given page, extract the image from a stamp, and save it as a PNG file.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image-extraction",
+        "aspose-pdf",
+        "pdfcontenteditor"
+      ],
+      "apis_used": [
+        "PdfContentEditor",
+        "PdfContentEditor.BindPdf",
+        "PdfContentEditor.GetStamps",
+        "StampInfo",
+        "StampInfo.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75534"
+    },
+    "extract-stamp-image-from-pdf-page__v5": {
+      "title": "Extract Stamp Image from PDF Page",
+      "filename": "extract-stamp-image-from-pdf-page__v5.cs",
+      "description": "Shows how to bind a PDF with PdfContentEditor, retrieve stamps on a specific page, and save the stamp's image as a PNG file.",
+      "tags": [
+        "pdf",
+        "stamps",
+        "image-extraction",
+        "aspose.pdf",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.StampInfo",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75535"
+    },
+    "extract-stamp-image-from-pdf-page-9": {
+      "title": "Extract Stamp Image from PDF Page 9",
+      "filename": "extract-stamp-image-from-pdf-page-9.cs",
+      "description": "Demonstrates how to bind a PDF with PdfContentEditor, retrieve stamp annotations on a specific page, and save the stamp's image to a PNG file.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "PdfContentEditor"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.PdfContentEditor.Close",
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.NumberOfPages",
+        "Aspose.Pdf.Facades.StampInfo",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75536"
+    },
+    "extract-stamp-image-from-pdf-page__v6": {
+      "title": "Extract Stamp Image from PDF Page Using PdfContentEditor",
+      "filename": "extract-stamp-image-from-pdf-page__v6.cs",
+      "description": "Demonstrates binding a PDF with PdfContentEditor, retrieving stamps on a specific page, and saving the stamp's image to a file.",
+      "tags": [
+        "pdf",
+        "stamps",
+        "image-extraction",
+        "aspose.pdf",
+        "pdfcontenteditor"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.StampInfo",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75537"
+    },
+    "bind-pdf-to-pdfcontenteditor-get-stamps-on-page-12-extract-stampinfo.image-save-image-file": {
+      "title": "Bind Pdf To Pdfcontenteditor Get Stamps On Page 12 Extract Stampinfo.Image Save Image File",
+      "filename": "bind-pdf-to-pdfcontenteditor-get-stamps-on-page-12-extract-stampinfo.image-save-image-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75539"
+    },
+    "using-pdffilestamp-load-a-pdf-bind-a-png-image-rotate-the-stamp-45-degrees-on-page-3-and-save": {
+      "title": "Using Pdffilestamp Load A Pdf Bind A Png Image Rotate The Stamp 45 Degrees On Page 3 And Save",
+      "filename": "using-pdffilestamp-load-a-pdf-bind-a-png-image-rotate-the-stamp-45-degrees-on-page-3-and-save.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75585"
+    },
+    "stamp-pdf-center-page-using-pdffilestamp": {
+      "title": "Stamp PDF at Page Center Using PdfFileStamp",
+      "filename": "stamp-pdf-center-page-using-pdffilestamp.cs",
+      "description": "Demonstrates loading a PDF, obtaining a specific page's dimensions, setting the stamp origin to the page's center, and applying a stamp to that page using the PdfFileStamp facade.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "center",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindPdf",
+        "Stamp.SetOrigin",
+        "Stamp.Pages",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75589"
+    },
+    "apply-image-stamp-to-pdf-page": {
+      "title": "Apply Image Stamp to Specific PDF Page",
+      "filename": "apply-image-stamp-to-pdf-page.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create an image stamp sized 50x150 points, place it on page 9, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "page9"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75591"
+    },
+    "apply-image-stamp-to-specific-pdf-pages": {
+      "title": "Apply Image Stamp to Specific PDF Pages",
+      "filename": "apply-image-stamp-to-specific-pdf-pages.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, create an ImageStamp, place it as a foreground stamp on pages 1, 3, and 5, and save the stamped document.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "aspose-pdf",
+        "foreground",
+        "page-range"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Drawing.HorizontalAlignment",
+        "Aspose.Pdf.Drawing.VerticalAlignment",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75592"
+    },
+    "apply-image-stamp-background-to-pdf-pages": {
+      "title": "Apply Image Stamp as Background to PDF Pages",
+      "filename": "apply-image-stamp-background-to-pdf-pages.cs",
+      "description": "Demonstrates loading a PDF, creating an ImageStamp set as a background, applying it to pages 2 through 4, and saving the modified document using Aspose.Pdf.",
+      "tags": [
+        "image-stamp",
+        "background",
+        "pdf",
+        "Aspose.Pdf",
+        "page-range"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Drawing.HorizontalAlignment",
+        "Aspose.Pdf.Drawing.VerticalAlignment",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75593"
+    },
+    "add-image-stamp-to-pdf-pages": {
+      "title": "Add Image Stamp to PDF Pages",
+      "filename": "add-image-stamp-to-pdf-pages.cs",
+      "description": "The example loads a PDF document, creates an ImageStamp with alignment and opacity settings, applies the stamp to pages 1‑3, and saves the modified PDF.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "aspose-pdf",
+        "page-range",
+        "watermark"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Drawing.HorizontalAlignment",
+        "Aspose.Pdf.Drawing.VerticalAlignment",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75594"
+    },
+    "apply-background-foreground-stamps": {
+      "title": "Apply Background and Foreground Stamps to PDF Pages",
+      "filename": "apply-background-foreground-stamps.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, adding an image as a background stamp on page 1 and a foreground stamp on page 2, then saving the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "background",
+        "foreground",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.IsBackground",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75595"
+    },
+    "add-rotated-image-stamps-to-pdf-page": {
+      "title": "Add Rotated Image Stamps to a PDF Page",
+      "filename": "add-rotated-image-stamps-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, adding two image stamps with different rotations on page 3, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "rotation",
+        "Aspose.Pdf",
+        "PdfFileStamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75596"
+    },
+    "rotate-image-stamp-on-page": {
+      "title": "Rotate Image Stamp on a Specific PDF Page",
+      "filename": "rotate-image-stamp-on-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding an image stamp, rotating it 45 degrees, applying it only to page 4, and saving the result.",
+      "tags": [
+        "image-stamp",
+        "rotation",
+        "pdf",
+        "Aspose.Pdf",
+        "page-specific"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75597"
+    },
+    "stamp-image-on-page-5-at-origin": {
+      "title": "Add Image Stamp to Page 5 at (0,0)",
+      "filename": "stamp-image-on-page-5-at-origin.cs",
+      "description": "Loads a PDF, retrieves the size of page 5, places an image stamp with its origin at the lower‑left corner (0,0) of that page, and saves the modified PDF.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "page-size",
+        "coordinates",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Document",
+        "Page",
+        "ImageStamp",
+        "PageInfo",
+        "AddStamp",
+        "Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75598"
+    },
+    "add-image-stamp-top-right-page-6": {
+      "title": "Add Image Stamp to Top‑Right Corner of Page 6",
+      "filename": "add-image-stamp-top-right-page-6.cs",
+      "description": "Loads a PDF, obtains the size of page 6, places an image stamp aligned to the top‑right corner of that page, and saves the stamped document.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "page-size",
+        "top-right",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page.Rect",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.HorizontalAlignment",
+        "Aspose.Pdf.VerticalAlignment",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75599"
+    },
+    "center-stamp-on-pdf-page": {
+      "title": "Center a Stamp on a Specific PDF Page using PdfFileStamp",
+      "filename": "center-stamp-on-pdf-page.cs",
+      "description": "Shows how to load a PDF, calculate the center coordinates for a 100×50 stamp on page 7, and apply the stamp with Aspose.Pdf.Facades.PdfFileStamp.",
+      "tags": [
+        "stamp",
+        "center",
+        "pdf",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75600"
+    },
+    "stamp-image-on-odd-pages": {
+      "title": "Stamp Image on Odd Pages of a PDF",
+      "filename": "stamp-image-on-odd-pages.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp, and applying it to all odd-numbered pages before saving the modified document.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "odd-pages",
+        "aspose-pdf",
+        "stamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Text.HorizontalAlignment",
+        "Aspose.Pdf.Text.VerticalAlignment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75608"
+    },
+    "apply-image-stamp-to-even-pages": {
+      "title": "Apply Image Stamp to Even Pages of a PDF",
+      "filename": "apply-image-stamp-to-even-pages.cs",
+      "description": "Demonstrates loading a PDF, selecting all even‑numbered pages, applying an image stamp with custom opacity and position, and saving the result using Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "even-pages",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75609"
+    },
+    "apply-background-stamp-rotation-page-8": {
+      "title": "Apply Background Stamp with Rotation to Specific PDF Page",
+      "filename": "apply-background-stamp-rotation-page-8.cs",
+      "description": "Demonstrates loading a PDF, creating a background stamp from page 8, rotating it 270°, applying it to page 8 of the same document, and saving the stamped PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "background",
+        "rotation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.IsBackground",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75610"
+    },
+    "apply-rotated-foreground-stamp-to-page": {
+      "title": "Apply a Rotated Foreground Stamp to a Specific PDF Page",
+      "filename": "apply-rotated-foreground-stamp-to-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, configuring a Stamp to be foreground, rotating it 270° and applying it only to page 9, then saving the stamped PDF.",
+      "tags": [
+        "stamp",
+        "rotation",
+        "foreground",
+        "specific-page",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.Rotation"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75611"
+    },
+    "enlarge-image-stamp-on-page": {
+      "title": "Enlarge Image Stamp on Specific PDF Page",
+      "filename": "enlarge-image-stamp-on-page.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create an image stamp, enlarge its dimensions, apply it only to page 10, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "enlarge",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "Stamp.SetImageSize",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75612"
+    },
+    "shrink-image-stamp-on-pdf-page": {
+      "title": "Shrink Image Stamp on Specific PDF Page",
+      "filename": "shrink-image-stamp-on-pdf-page.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, add an image stamp that is resized smaller than the original, apply it only to page 11, and save the updated document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "resize",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "Stamp.SetOrigin",
+        "Stamp.SetImageSize",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75613"
+    },
+    "apply-stamp-mid-height-page-12": {
+      "title": "Apply Stamp at Half Height on a Specific PDF Page",
+      "filename": "apply-stamp-mid-height-page-12.cs",
+      "description": "Demonstrates loading a PDF, calculating the page height, setting a stamp origin at (0, pageHeight/2) for page 12, and saving the stamped document using Aspose.Pdf.Facades.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "page-position",
+        "Aspose.Pdf",
+        "PdfFileStamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75614"
+    },
+    "stamp-pdf-page-center-bottom": {
+      "title": "Stamp PDF Page at Center Bottom Using PdfFileStamp",
+      "filename": "stamp-pdf-page-center-bottom.cs",
+      "description": "Demonstrates loading a PDF, calculating the midpoint of page 13, and applying a stamp at that position using PdfFileStamp. The result is saved as a new PDF file.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "page",
+        "Aspose.Pdf",
+        "PdfFileStamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75615"
+    },
+    "center-stamp-on-page-14": {
+      "title": "Center a Stamp on Page 14 of a PDF",
+      "filename": "center-stamp-on-page-14.cs",
+      "description": "Shows how to load a PDF, compute the centre of page 14, and apply a stamp whose origin is set to that centre using Aspose.Pdf.Facades.PdfFileStamp.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "center",
+        "page14",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75616"
+    },
+    "rotate-background-image-stamp-page-15": {
+      "title": "Add Rotated Background Image Stamp to a Specific PDF Page",
+      "filename": "rotate-background-image-stamp-page-15.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating an image stamp, rotating it 45°, setting it as a background, applying it to page 15, and saving the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "background",
+        "page-15"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.Stamp.IsBackground"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75617"
+    },
+    "rotate-image-stamp-on-pdf-page": {
+      "title": "Rotate Image Stamp on Specific PDF Page",
+      "filename": "rotate-image-stamp-on-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating an image stamp, rotating it 45° and applying it to page 16 as a foreground element, then saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "image",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.Stamp.IsBackground"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75618"
+    },
+    "apply-image-stamp-first-page": {
+      "title": "Apply Image Stamp to First Page of PDF",
+      "filename": "apply-image-stamp-first-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating an image stamp, positioning it on the first page, and saving the stamped PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "first-page",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Document",
+        "Stamp.BindImage",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75619"
+    },
+    "apply-image-stamp-to-last-page": {
+      "title": "Apply Image Stamp to Last Page of PDF",
+      "filename": "apply-image-stamp-to-last-page.cs",
+      "description": "Shows how to retrieve the total page count with PdfFileInfo and add an ImageStamp only to the last page of a PDF document before saving it.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "last-page",
+        "aspose-pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75620"
+    },
+    "apply-image-stamp-to-middle-page": {
+      "title": "Apply Image Stamp to Middle Page of PDF",
+      "filename": "apply-image-stamp-to-middle-page.cs",
+      "description": "Demonstrates loading a PDF, determining its middle page, and stamping an image onto that page using Aspose.Pdf.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "middle-page",
+        "Aspose.Pdf",
+        "stamping"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75621"
+    },
+    "stamp-pdf-10-percent-page-17": {
+      "title": "Stamp PDF at 10% of Page Size on a Specific Page",
+      "filename": "stamp-pdf-10-percent-page-17.cs",
+      "description": "Demonstrates loading a PDF, calculating a position that is 10 % of the page width and height, and applying a stamp to page 17 using PdfFileStamp.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "position",
+        "Aspose.Pdf",
+        "page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageInfo",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75622"
+    },
+    "add-image-stamp-to-page-18-at-90-percent": {
+      "title": "Add Image Stamp to Page 18 at 90% Position",
+      "filename": "add-image-stamp-to-page-18-at-90-percent.cs",
+      "description": "Demonstrates using Aspose.Pdf.Facades.PdfFileStamp to place an image stamp on page 18 of a PDF, positioning it at 90% of the page width and height, and saving the stamped document.",
+      "tags": [
+        "stamp",
+        "image",
+        "pdf",
+        "page-18",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75623"
+    },
+    "apply-half-width-text-stamp-page-19": {
+      "title": "Apply a Half-Width Text Stamp to Page 19 of a PDF",
+      "filename": "apply-half-width-text-stamp-page-19.cs",
+      "description": "Loads a PDF, calculates half of the width of page 19, creates a text stamp of that size, and applies it to page 19 using PdfFileStamp.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "text",
+        "page-19",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75624"
+    },
+    "apply-quarter-height-stamp-to-page-20": {
+      "title": "Apply Quarter-Height Stamp to Page 20 of a PDF",
+      "filename": "apply-quarter-height-stamp-to-page-20.cs",
+      "description": "Demonstrates using Aspose.Pdf.Facades.Stamp with PdfFileStamp to place a stamp sized to one‑quarter of the page height on a specific page (page 20) and save the modified PDF.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "facades",
+        "page-height",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75625"
+    },
+    "add-image-stamp-to-specific-pdf-page": {
+      "title": "Add Image Stamp to Specific PDF Page",
+      "filename": "add-image-stamp-to-specific-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating an image stamp, setting its origin and size, applying it to page 21, and saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "page21"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "Stamp.SetOrigin",
+        "Stamp.SetImageSize",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75626"
+    },
+    "rotate-image-stamp-on-pdf-page__v2": {
+      "title": "Rotate and Apply Image Stamp to Specific PDF Page",
+      "filename": "rotate-image-stamp-on-pdf-page__v2.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create an image stamp, rotate it 120 degrees, place it on page 22, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "image",
+        "aspose"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp",
+        "Stamp.BindImage",
+        "Stamp.Rotation",
+        "Stamp.PageNumber",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75627"
+    },
+    "rotate-image-stamp-on-pdf-page__v3": {
+      "title": "Rotate Image Stamp on Specific PDF Page",
+      "filename": "rotate-image-stamp-on-pdf-page__v3.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, applying an image stamp rotated 210° to page 23, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "image",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75628"
+    },
+    "apply-rotated-image-stamp-to-pdf-page": {
+      "title": "Apply Rotated Image Stamp to PDF Page",
+      "filename": "apply-rotated-image-stamp-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding an image as a stamp, rotating it 300 degrees, applying it only to page 24, and saving the modified PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "image",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "Stamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save",
+        "Stamp.BindImage",
+        "Stamp.SetOrigin",
+        "Stamp.Rotation"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75629"
+    },
+    "add-image-stamp-to-pdf-page-25": {
+      "title": "Add Image Stamp to PDF Page 25",
+      "filename": "add-image-stamp-to-pdf-page-25.cs",
+      "description": "Loads a PDF, creates an image stamp with no rotation, applies it only to page 25, and saves the stamped document.",
+      "tags": [
+        "stamp",
+        "image",
+        "pdf",
+        "page-25",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75630"
+    },
+    "apply-background-stamp-to-all-pdf-pages": {
+      "title": "Apply Background Stamp to All PDF Pages",
+      "filename": "apply-background-stamp-to-all-pdf-pages.cs",
+      "description": "Shows how to use Aspose.Pdf.Facades.Stamp with IsBackground set to true to stamp every page of a PDF and save the modified document.",
+      "tags": [
+        "stamp",
+        "background",
+        "pdf",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.Stamp",
+        "Stamp.BindPdf",
+        "Stamp.IsBackground",
+        "Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75631"
+    },
+    "apply-image-stamp-foreground-to-pdf": {
+      "title": "Apply Image Stamp to PDF Pages as Foreground",
+      "filename": "apply-image-stamp-foreground-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating an ImageStamp with Background set to false, applying it to every page, and saving the result.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "foreground",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.HorizontalAlignment",
+        "Aspose.Pdf.Drawing.VerticalAlignment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75632"
+    },
+    "stamp-png-image-onto-specific-pdf-page": {
+      "title": "Stamp PNG Image onto Specific PDF Page",
+      "filename": "stamp-png-image-onto-specific-pdf-page.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, bind a PNG image as a stamp, apply it to page 26, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "Stamp.SetOrigin",
+        "Stamp.Pages",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75633"
+    },
+    "stamp-jpeg-image-on-pdf-page-27": {
+      "title": "Add JPEG Stamp to PDF Page 27",
+      "filename": "stamp-jpeg-image-on-pdf-page-27.cs",
+      "description": "Loads a PDF, binds a JPEG image as a stamp, applies it to page 27, and saves the stamped PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75634"
+    },
+    "stamp-bmp-image-on-specific-pdf-page": {
+      "title": "Stamp BMP Image on Specific PDF Page",
+      "filename": "stamp-bmp-image-on-specific-pdf-page.cs",
+      "description": "Shows how to load a PDF, bind a BMP image as a stamp, position it on page 28, and save the modified document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "bmp",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindImage",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75635"
+    },
+    "add-custom-sized-stamp-to-pdf-page": {
+      "title": "Add Custom-Sized Stamp to PDF Page",
+      "filename": "add-custom-sized-stamp-to-pdf-page.cs",
+      "description": "Shows how to use Aspose.Pdf.Facades PdfFileStamp to bind a PDF, create a stamp from a source page, set its size to 500 × 200 points, apply it to page 29, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "aspose-pdf",
+        "page-29",
+        "custom-size"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save",
+        "Stamp",
+        "Stamp.BindPdf",
+        "Stamp.SetImageSize",
+        "Stamp.SetOrigin"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75636"
+    },
+    "apply-100x100-stamp-to-page-30": {
+      "title": "Apply a 100x100 Stamp to Page 30 of a PDF",
+      "filename": "apply-100x100-stamp-to-page-30.cs",
+      "description": "Shows how to load a PDF, configure a 100 × 100 point stamp from another PDF, apply it only to page 30, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "Aspose.Pdf",
+        "page-30",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75637"
+    },
+    "add-stamp-to-pdf-page-at-coordinates": {
+      "title": "Add Stamp to PDF Page at Specific Coordinates",
+      "filename": "add-stamp-to-pdf-page-at-coordinates.cs",
+      "description": "Demonstrates how to load a PDF, create a stamp from a specific page, set its origin to (10,10) on page 31, and save the stamped document using Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "coordinates",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75638"
+    },
+    "stamp-pdf-specific-page-origin": {
+      "title": "Stamp PDF on Specific Page with Custom Origin",
+      "filename": "stamp-pdf-specific-page-origin.cs",
+      "description": "Demonstrates loading a PDF, calculating a custom stamp origin based on page size, and applying a stamp only to page 32 using Aspose.Pdf.Facades.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "page",
+        "origin",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75639"
+    },
+    "center-stamp-on-pdf-page__v2": {
+      "title": "Center Stamp on Specific PDF Page",
+      "filename": "center-stamp-on-pdf-page__v2.cs",
+      "description": "Demonstrates how to load a PDF, calculate the centre of a given page, create a stamp from that page, set its origin to the centre, and save the modified document using PdfFileStamp.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "center",
+        "Aspose.Pdf",
+        "PdfFileStamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75640"
+    },
+    "rotate-resize-pdf-stamp-page": {
+      "title": "Rotate and Resize PDF Stamp on Specific Page",
+      "filename": "rotate-resize-pdf-stamp-page.cs",
+      "description": "Demonstrates loading a PDF, applying a stamp from another PDF, rotating it 60°, resizing it to 250 × 150 points, and placing the stamp on page 34.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "size",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindPdf",
+        "Stamp.Rotation",
+        "Stamp.SetImageSize",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75641"
+    },
+    "rotate-position-pdf-stamp-page-35": {
+      "title": "Rotate and Position a PDF Stamp on a Specific Page",
+      "filename": "rotate-position-pdf-stamp-page-35.cs",
+      "description": "Shows how to load a PDF, create a stamp from a page, set its origin, rotate it 120°, apply it only to page 35, and save the stamped document.",
+      "tags": [
+        "stamp",
+        "rotation",
+        "position",
+        "page-select",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "Stamp.SetOrigin",
+        "Stamp.Rotation",
+        "Stamp.Pages",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75642"
+    },
+    "rotate-background-stamp-page-36": {
+      "title": "Rotate and Apply Background Stamp to Specific PDF Page",
+      "filename": "rotate-background-stamp-page-36.cs",
+      "description": "Shows how to load a PDF, bind a stamp file, set it as a background, rotate it 180°, apply it only to page 36, and save the stamped document.",
+      "tags": [
+        "stamp",
+        "rotation",
+        "background",
+        "page-specific",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75643"
+    },
+    "rotate-image-stamp-on-pdf-page__v4": {
+      "title": "Rotate Image Stamp on a Specific PDF Page",
+      "filename": "rotate-image-stamp-on-pdf-page__v4.cs",
+      "description": "Demonstrates how to load a PDF with PdfFileStamp, apply a rotated image stamp to page 37 in the foreground, and save the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "image",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75644"
+    },
+    "apply-image-stamp-to-specific-pdf-pages__v2": {
+      "title": "Apply Image Stamp to Specific PDF Pages",
+      "filename": "apply-image-stamp-to-specific-pdf-pages__v2.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create an image stamp, assign it to pages 2, 4, 6, and 8, and save the resulting stamped PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "pages",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.BindImage"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75645"
+    },
+    "apply-image-stamp-to-specific-pdf-pages__v3": {
+      "title": "Apply Image Stamp to Specific PDF Pages",
+      "filename": "apply-image-stamp-to-specific-pdf-pages__v3.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, create an ImageStamp, apply it to selected pages (1,3,5,7,9), and save the stamped document.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "Aspose.Pdf",
+        "page-selection",
+        "watermark"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Drawing.HorizontalAlignment",
+        "Aspose.Pdf.Drawing.VerticalAlignment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75646"
+    },
+    "apply-full-page-stamp-to-specific-pdf-page": {
+      "title": "Apply Full-Page Stamp to a Specific PDF Page",
+      "filename": "apply-full-page-stamp-to-specific-pdf-page.cs",
+      "description": "Demonstrates how to load a PDF, retrieve the dimensions of page 38, create a stamp that covers the entire page, and apply it only to that page using Aspose.Pdf.Facades.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "page",
+        "Aspose",
+        "full-page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75647"
+    },
+    "apply-half-size-stamp-to-page": {
+      "title": "Apply Half-Size Stamp to Specific PDF Page",
+      "filename": "apply-half-size-stamp-to-page.cs",
+      "description": "Demonstrates loading a PDF, retrieving page 39 dimensions, creating a stamp sized to half the page, centering it on that page, and saving the stamped document.",
+      "tags": [
+        "stamp",
+        "page",
+        "size",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75648"
+    },
+    "apply-page-background-stamp": {
+      "title": "Apply PDF Page as Background Stamp on a Specific Page",
+      "filename": "apply-page-background-stamp.cs",
+      "description": "Demonstrates how to use PdfFileStamp to stamp a PDF page onto another page as a background, positioning it at the lower‑left corner and saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "background",
+        "Aspose.Pdf",
+        "page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.Stamp.IsBackground",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75649"
+    },
+    "add-stamp-to-specific-pdf-page": {
+      "title": "Add Stamp to Specific PDF Page at Origin (0,0)",
+      "filename": "add-stamp-to-specific-pdf-page.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create a Stamp bound to the same page, set its origin to (0,0), mark it as foreground, apply it only to page 41, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "page-position",
+        "foreground",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.Stamp.IsBackground",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75650"
+    },
+    "apply-rotated-background-stamp-to-page": {
+      "title": "Apply Rotated Background Stamp to Specific PDF Page",
+      "filename": "apply-rotated-background-stamp-to-page.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create a Stamp bound to a PDF page, set its origin, rotate it 45°, mark it as background, apply it only to page 42, and save the stamped document.",
+      "tags": [
+        "stamp",
+        "rotation",
+        "background",
+        "specific-page",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "Stamp.SetOrigin",
+        "Stamp.Rotation",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75651"
+    },
+    "rotate-image-stamp-on-pdf-page__v5": {
+      "title": "Rotate and Place Image Stamp on Specific PDF Page",
+      "filename": "rotate-image-stamp-on-pdf-page__v5.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create an image stamp, rotate it 45°, set its origin to (100,100), apply it to page 43 as a foreground element, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "image",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75652"
+    },
+    "apply-rotated-stamp-to-pdf-page": {
+      "title": "Apply Rotated 250x250 Stamp to a PDF Page",
+      "filename": "apply-rotated-stamp-to-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, create a 250 × 250 TextStamp rotated 90°, and add it to page 44 before saving the document.",
+      "tags": [
+        "stamp",
+        "rotation",
+        "page",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Page.AddStamp"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75653"
+    },
+    "apply-rotated-image-stamp-to-pdf-page__v2": {
+      "title": "Apply Rotated Image Stamp to Specific PDF Page",
+      "filename": "apply-rotated-image-stamp-to-pdf-page__v2.cs",
+      "description": "Demonstrates loading a PDF, creating an image stamp from a source page, setting its size, rotating it 180°, applying it only to page 45, and saving the stamped document.",
+      "tags": [
+        "stamp",
+        "rotation",
+        "page-specific",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "Stamp.SetImageSize",
+        "Stamp.Rotation",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75654"
+    },
+    "apply-rotated-stamp-to-specific-pdf-page": {
+      "title": "Apply Rotated Stamp to a Specific PDF Page",
+      "filename": "apply-rotated-stamp-to-specific-pdf-page.cs",
+      "description": "Demonstrates how to create a stamp from a PDF page, set its size and rotation, target it to page 46, and apply it to the same document using Aspose.Pdf.Facades.",
+      "tags": [
+        "stamp",
+        "rotation",
+        "pdf",
+        "Aspose",
+        "page-specific"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Stamp.BindPdf",
+        "Stamp.SetImageSize",
+        "Stamp.Rotation",
+        "Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75655"
+    },
+    "apply-stamp-to-specific-pdf-pages": {
+      "title": "Apply Stamp to Specific PDF Pages Using PdfFileStamp",
+      "filename": "apply-stamp-to-specific-pdf-pages.cs",
+      "description": "Demonstrates loading a source PDF, configuring a Stamp to affect pages 1, 2, and 3, applying it with PdfFileStamp, and saving the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "Aspose.Pdf",
+        "pages",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "Stamp.Pages",
+        "Stamp.IsBackground",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75656"
+    },
+    "apply-image-stamp-to-specific-pdf-pages__v4": {
+      "title": "Apply Image Stamp to Specific PDF Pages",
+      "filename": "apply-image-stamp-to-specific-pdf-pages__v4.cs",
+      "description": "The example loads a PDF, creates an image stamp, applies it to pages 4, 5, and 6, and saves the stamped document.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "specific-pages",
+        "Aspose.Pdf",
+        "watermark"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Drawing.HorizontalAlignment",
+        "Aspose.Pdf.Drawing.VerticalAlignment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75657"
+    },
+    "stamp-specific-pages-pdf": {
+      "title": "Stamp Specific Pages of a PDF",
+      "filename": "stamp-specific-pages-pdf.cs",
+      "description": "Demonstrates how to load a PDF, configure a stamp to apply only to pages 7‑10, and save the stamped document using Aspose.Pdf.Facades.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "pages",
+        "Aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75658"
+    },
+    "apply-text-stamp-to-specific-pdf-pages__v2": {
+      "title": "Apply Text Stamp to Specific PDF Pages",
+      "filename": "apply-text-stamp-to-specific-pdf-pages__v2.cs",
+      "description": "Creates a temporary PDF with a \"Confidential\" text stamp and uses PdfFileStamp with a Facades.Stamp to overlay that stamp on pages 11‑15 of an existing PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "pages",
+        "text",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75659"
+    },
+    "apply-stamp-to-specific-pdf-pages__v2": {
+      "title": "Apply Stamp to Specific PDF Pages",
+      "filename": "apply-stamp-to-specific-pdf-pages__v2.cs",
+      "description": "Shows how to load a PDF, configure a Stamp facade for pages 16‑20, apply it with PdfFileStamp, and save the stamped document.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "pages",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75660"
+    },
+    "rotate-text-stamp-on-page": {
+      "title": "Rotate Text Stamp on Specific PDF Page",
+      "filename": "rotate-text-stamp-on-page.cs",
+      "description": "Shows how to create a temporary PDF with a rotated text stamp and apply it to page 21 of another PDF using PdfFileStamp.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "facades",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.TextStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75661"
+    },
+    "rotate-image-stamp-on-specific-pdf-page": {
+      "title": "Rotate Image Stamp on Specific PDF Page",
+      "filename": "rotate-image-stamp-on-specific-pdf-page.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create an image stamp, rotate it 60 degrees, apply it only to page 22, and save the modified PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "Stamp.Rotation",
+        "Stamp.Pages",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75662"
+    },
+    "rotate-text-stamp-on-page__v2": {
+      "title": "Rotate Text Stamp on Specific PDF Page",
+      "filename": "rotate-text-stamp-on-page__v2.cs",
+      "description": "Shows how to create a text stamp rotated 120° and apply it to page 23 of an existing PDF using PdfFileStamp.",
+      "tags": [
+        "stamp",
+        "rotation",
+        "pdf",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.TextStamp",
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75663"
+    },
+    "rotate-stamp-on-pdf-page": {
+      "title": "Rotate and Apply Stamp to a Specific PDF Page",
+      "filename": "rotate-stamp-on-pdf-page.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create a stamp from a page, rotate it 150 degrees, apply it only to page 24, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "page-specific",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindPdf",
+        "Stamp.Rotation",
+        "Stamp.Pages",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75664"
+    },
+    "rotate-text-stamp-on-pdf-page": {
+      "title": "Rotate Text Stamp on Specific PDF Page",
+      "filename": "rotate-text-stamp-on-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a text stamp, rotating it 210° on page 25, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.Stamp.BindTextState",
+        "Aspose.Pdf.Text.TextState"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75665"
+    },
+    "rotate-pdf-stamp-on-page": {
+      "title": "Rotate and Apply PDF Stamp on Specific Page",
+      "filename": "rotate-pdf-stamp-on-page.cs",
+      "description": "Shows how to load a PDF, bind a stamp PDF, rotate the stamp 240 degrees, apply it only to page 26, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "specific-page",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "Stamp.Rotation",
+        "Stamp.Pages",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75666"
+    },
+    "rotate-pdf-stamp-on-page__v2": {
+      "title": "Rotate and Apply PDF Stamp on Specific Page",
+      "filename": "rotate-pdf-stamp-on-page__v2.cs",
+      "description": "Shows how to load a PDF, bind a single‑page stamp PDF, rotate the stamp by 300°, apply it only to page 27, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "page",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "Stamp.Rotation",
+        "Stamp.Pages",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75667"
+    },
+    "rotate-text-stamp-on-pdf-page__v2": {
+      "title": "Rotate Text Stamp on Specific PDF Page",
+      "filename": "rotate-text-stamp-on-pdf-page__v2.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create a formatted text stamp, rotate it 330 degrees on page 28, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "aspose",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.Stamp.BindLogo",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.Stamp.Pages"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75668"
+    },
+    "stamp-pdf-page-at-custom-origin": {
+      "title": "Stamp PDF Page at Custom Origin Using PdfFileStamp",
+      "filename": "stamp-pdf-page-at-custom-origin.cs",
+      "description": "Loads a PDF, retrieves the height of page 29, sets a stamp origin 50 units from the left and 50 units from the top edge, applies the stamp to page 29, and saves the stamped document using the PdfFileStamp facade.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "origin",
+        "facade",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Document",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindPdf",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75669"
+    },
+    "stamp-text-on-specific-pdf-page": {
+      "title": "Stamp Text on Specific PDF Page at Custom Position",
+      "filename": "stamp-text-on-specific-pdf-page.cs",
+      "description": "Demonstrates loading a PDF, calculating the X coordinate from the page width, creating a text stamp, positioning it at (pageWidth-50, 50) on page 30, and saving the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "text",
+        "position",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindLogo",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75670"
+    },
+    "set-stamp-origin-on-specific-page": {
+      "title": "Set Stamp Origin on a Specific PDF Page",
+      "filename": "set-stamp-origin-on-specific-page.cs",
+      "description": "Shows how to load a PDF, calculate a quarter‑page offset, create a stamp, position it on page 31, and save the stamped document using Aspose.Pdf.Facades.",
+      "tags": [
+        "stamp",
+        "origin",
+        "page",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageInfo",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75671"
+    },
+    "set-stamp-origin-on-page-32": {
+      "title": "Set Stamp Origin on a Specific PDF Page",
+      "filename": "set-stamp-origin-on-page-32.cs",
+      "description": "Demonstrates loading a PDF, calculating a stamp position at three‑quarters of the page width and height on page 32, and saving the document with the stamp applied.",
+      "tags": [
+        "stamp",
+        "position",
+        "pdf",
+        "Aspose.Pdf",
+        "page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75672"
+    },
+    "apply-scaled-pdf-stamp-to-page": {
+      "title": "Apply a Scaled PDF Stamp to a Specific Page",
+      "filename": "apply-scaled-pdf-stamp-to-page.cs",
+      "description": "Shows how to load a PDF, compute one‑third of a page's width and height, create a stamp of that size, and apply it only to page 33 using the PdfFileStamp facade.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "facades",
+        "page-size",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "Stamp.SetImageSize",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75673"
+    },
+    "apply-sized-image-stamp-to-pdf-page": {
+      "title": "Apply Sized Image Stamp to a PDF Page",
+      "filename": "apply-sized-image-stamp-to-pdf-page.cs",
+      "description": "Loads a PDF, computes half the page width and a quarter of the page height for page 34, creates an image stamp of that size, and saves the document with the stamp applied.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "page",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75674"
+    },
+    "apply-pdf-page-stamp-200x200-page-35": {
+      "title": "Apply 200x200 Stamp to PDF Page 35",
+      "filename": "apply-pdf-page-stamp-200x200-page-35.cs",
+      "description": "Demonstrates how to use Aspose.Pdf.Facades.PdfFileStamp to bind a PDF page as a stamp, set its size to 200 × 200 points, apply it only to page 35, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "page",
+        "size",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "Stamp.SetOrigin",
+        "Stamp.SetImageSize",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75675"
+    },
+    "apply-sized-stamp-to-pdf-page": {
+      "title": "Apply Sized Stamp to a PDF Page",
+      "filename": "apply-sized-stamp-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF, creating a stamp from another page, setting its size to 300 × 300 points, applying it to page 36, and saving the result.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "Aspose",
+        "image-size",
+        "page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75676"
+    },
+    "add-image-stamp-to-specific-pdf-page__v2": {
+      "title": "Add Image Stamp to Specific PDF Page",
+      "filename": "add-image-stamp-to-specific-pdf-page__v2.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create an image stamp sized 400x400 points, apply it only to page 37, and save the stamped PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "page-specific"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "Stamp.SetImageSize",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75677"
+    },
+    "apply-background-stamp-to-page-38": {
+      "title": "Apply Background Stamp to Page 38 of a PDF",
+      "filename": "apply-background-stamp-to-page-38.cs",
+      "description": "Demonstrates how to use Aspose.Pdf.Facades.PdfFileStamp to add a background stamp taken from page 38 of the same document, applying it only to that page and saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "background",
+        "page",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.IsBackground",
+        "Aspose.Pdf.Facades.Stamp.Rotation"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75678"
+    },
+    "apply-foreground-stamp-to-page": {
+      "title": "Apply Foreground Stamp to Specific PDF Page",
+      "filename": "apply-foreground-stamp-to-page.cs",
+      "description": "Demonstrates loading a PDF, configuring a Stamp with IsBackground set to false and zero rotation, applying it only to page 39, and saving the modified document.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "foreground",
+        "rotation",
+        "page-39"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.IsBackground",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75679"
+    },
+    "stamp-tiff-image-on-specific-pdf-page": {
+      "title": "Stamp TIFF Image on Specific PDF Page",
+      "filename": "stamp-tiff-image-on-specific-pdf-page.cs",
+      "description": "Demonstrates loading a PDF, binding a TIFF image as a stamp, applying it only to page 40, and saving the modified PDF.",
+      "tags": [
+        "stamp",
+        "tiff",
+        "pdf",
+        "page",
+        "facade"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "Stamp",
+        "Stamp.BindImage",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75680"
+    },
+    "stamp-gif-on-pdf-page": {
+      "title": "Stamp GIF Image on a Specific PDF Page",
+      "filename": "stamp-gif-on-pdf-page.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, bind a GIF image as a stamp, apply it to page 41, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "gif",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75681"
+    },
+    "add-png-image-stamp-to-specific-pdf-page": {
+      "title": "Add PNG Image Stamp to Specific PDF Page",
+      "filename": "add-png-image-stamp-to-specific-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding a PNG image as a stamp, setting its size to 150x150 points, applying it to page 42, and saving the result.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "Aspose.Pdf",
+        "page-42",
+        "stamp"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp",
+        "Stamp.BindImage",
+        "Stamp.SetImageSize",
+        "Stamp.Pages",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75682"
+    },
+    "add-jpeg-stamp-to-specific-pdf-page": {
+      "title": "Add JPEG Stamp to Specific PDF Page",
+      "filename": "add-jpeg-stamp-to-specific-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding a JPEG image as a stamp, positioning it at (200,200) on page 43, and saving the resulting PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75683"
+    },
+    "apply-rotated-bmp-stamp-to-pdf-page": {
+      "title": "Apply Rotated BMP Stamp to Specific PDF Page",
+      "filename": "apply-rotated-bmp-stamp-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding a BMP image as a stamp, rotating it 45° and applying it only to page 44, then saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "rotation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.Stamp.Pages"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75684"
+    },
+    "apply-background-image-stamp-to-page": {
+      "title": "Apply Background Image Stamp to Specific PDF Page",
+      "filename": "apply-background-image-stamp-to-page.cs",
+      "description": "Shows how to bind a PNG image as a background stamp on a chosen PDF page using PdfFileStamp and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "background",
+        "image",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.IsBackground",
+        "Aspose.Pdf.Facades.Stamp.Pages"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75685"
+    },
+    "add-image-stamp-to-specific-pdf-page__v3": {
+      "title": "Add Image Stamp to Specific PDF Page",
+      "filename": "add-image-stamp-to-specific-pdf-page__v3.cs",
+      "description": "Demonstrates loading a PDF, binding a JPEG image as a stamp, setting it to appear in front of content on page 46, and saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "aspose",
+        "page-46"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75686"
+    },
+    "add-bmp-image-stamp-to-specific-pdf-page": {
+      "title": "Add BMP Image Stamp to Specific PDF Page",
+      "filename": "add-bmp-image-stamp-to-specific-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding a BMP image as a stamp, setting its size, applying it to page 47, and saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindImage",
+        "Stamp.SetImageSize",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75687"
+    },
+    "add-image-stamp-to-pdf-page-center": {
+      "title": "Add Image Stamp to PDF Page Center",
+      "filename": "add-image-stamp-to-pdf-page-center.cs",
+      "description": "Demonstrates how to load a PDF with PdfFileStamp, bind a PNG image as a stamp, position it at the center of a specific page (page 48), and save the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "center",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75688"
+    },
+    "add-jpeg-image-stamp-to-specific-page": {
+      "title": "Add JPEG Image Stamp to Specific PDF Page",
+      "filename": "add-jpeg-image-stamp-to-specific-page.cs",
+      "description": "Demonstrates loading a PDF, obtaining a page's height, and stamping a JPEG image at (0, pageHeight/2) on page 49 using PdfFileStamp.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "Aspose.Pdf",
+        "page-height",
+        "stamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75689"
+    },
+    "add-bmp-image-stamp-to-pdf-page": {
+      "title": "Add BMP Image Stamp to a Specific PDF Page",
+      "filename": "add-bmp-image-stamp-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp from a BMP file, positioning it at the horizontal center of page 50, and saving the stamped document.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "page-position",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.PageInfo.Width",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75690"
+    },
+    "apply-rotated-image-stamp-to-pdf-page__v3": {
+      "title": "Apply Rotated Image Stamp to a Specific PDF Page as Background",
+      "filename": "apply-rotated-image-stamp-to-pdf-page__v3.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, bind a PNG image as a stamp, rotate it 90°, set it as a background, and apply it only to page 51 before saving the output.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "rotation",
+        "background",
+        "specific-page"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "Stamp",
+        "Stamp.BindImage",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75691"
+    },
+    "add-jpeg-image-stamp-to-specific-pdf-page": {
+      "title": "Add JPEG Image Stamp to Specific PDF Page with Rotation",
+      "filename": "add-jpeg-image-stamp-to-specific-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding a JPEG image as a stamp, rotating it 180°, placing it in the foreground on page 52, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "rotation",
+        "page-52"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "Stamp.Rotation",
+        "Stamp.IsBackground",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75692"
+    },
+    "add-rotated-bmp-stamp-to-pdf-page-background": {
+      "title": "Add Rotated BMP Stamp as Background to PDF Page",
+      "filename": "add-rotated-bmp-stamp-to-pdf-page-background.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding a BMP image as a stamp, rotating it 270°, setting it as a background on page 53, and saving the resulting PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "background",
+        "rotation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75693"
+    },
+    "add-png-stamp-to-pdf-page": {
+      "title": "Add PNG Stamp to a Specific PDF Page",
+      "filename": "add-png-stamp-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding a PNG image as a stamp, rotating it 360°, setting it as a foreground element, and applying it only to page 54 before saving the result.",
+      "tags": [
+        "stamp",
+        "image",
+        "pdf",
+        "rotation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.Stamp.IsBackground",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75694"
+    },
+    "add-jpeg-image-stamp-to-specific-pdf-page__v2": {
+      "title": "Add JPEG Image Stamp to Specific PDF Page",
+      "filename": "add-jpeg-image-stamp-to-specific-pdf-page__v2.cs",
+      "description": "Demonstrates how to load a PDF with PdfFileStamp, bind a JPEG image as a stamp, set its size and position, target page 55, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75695"
+    },
+    "add-bmp-image-stamp-to-specific-pdf-page__v2": {
+      "title": "Add BMP Image Stamp to Specific PDF Page",
+      "filename": "add-bmp-image-stamp-to-specific-pdf-page__v2.cs",
+      "description": "Demonstrates loading a PDF, creating an ImageStamp from a BMP file, positioning it at (200,200) with size 200x500 on page 56, and saving the stamped PDF using Aspose.Pdf.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "bmp",
+        "positioning",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.HorizontalAlignment",
+        "Aspose.Pdf.VerticalAlignment",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75696"
+    },
+    "add-rotated-png-stamp-to-specific-pdf-page": {
+      "title": "Add Rotated PNG Stamp to Specific PDF Page",
+      "filename": "add-rotated-png-stamp-to-specific-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding a PNG image as a stamp, setting its size, rotating it 45°, applying it to page 57, and saving the output.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "rotation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75697"
+    },
+    "add-rotated-jpeg-stamp-to-pdf-page": {
+      "title": "Add Rotated JPEG Stamp to PDF Page",
+      "filename": "add-rotated-jpeg-stamp-to-pdf-page.cs",
+      "description": "Demonstrates using Aspose.Pdf.Facades.PdfFileStamp to bind a PDF, create an image stamp from a JPEG, set its size, rotate it 90 degrees, apply it to page 58, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "rotation",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp",
+        "Stamp.BindImage",
+        "Stamp.SetImageSize",
+        "Stamp.Rotation",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75698"
+    },
+    "stamp-bmp-image-on-pdf-page-rotate": {
+      "title": "Stamp BMP Image on Specific PDF Page with Rotation",
+      "filename": "stamp-bmp-image-on-pdf-page-rotate.cs",
+      "description": "Demonstrates how to load a PDF with PdfFileStamp, bind a BMP image as a stamp, set its size to 250x250 points, rotate it 180 degrees, and apply it only to page 59 before saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "rotation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75699"
+    },
+    "add-png-stamp-rotate-page-60": {
+      "title": "Add PNG Stamp to a Specific PDF Page with Rotation",
+      "filename": "add-png-stamp-rotate-page-60.cs",
+      "description": "Demonstrates how to load a PDF, bind a PNG image as a stamp, set its size, rotate it 270 degrees, apply it to page 60, and save the result using Aspose.Pdf.Facades.",
+      "tags": [
+        "stamp",
+        "png",
+        "rotation",
+        "page",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75700"
+    },
+    "add-jpeg-image-stamp-to-specific-pdf-page__v3": {
+      "title": "Add JPEG Image Stamp to Specific PDF Page",
+      "filename": "add-jpeg-image-stamp-to-specific-pdf-page__v3.cs",
+      "description": "Demonstrates loading a PDF, binding a JPEG image as a stamp, setting its size and rotation, applying it only to page 61, and saving the stamped PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75701"
+    },
+    "apply-image-stamp-to-specific-pdf-page": {
+      "title": "Apply Image Stamp to Specific PDF Page",
+      "filename": "apply-image-stamp-to-specific-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding a PNG image as a stamp, setting its size, applying it to page 62, and saving the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "facades",
+        "aspose"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "Stamp.SetImageSize",
+        "Stamp.Pages",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75702"
+    },
+    "stamp-pdf-with-origin-on-specific-pages": {
+      "title": "Stamp PDF with Origin on Specific Pages",
+      "filename": "stamp-pdf-with-origin-on-specific-pages.cs",
+      "description": "Demonstrates how to create a stamp from a PDF page, set its origin coordinates, apply it to selected pages of another PDF, and save the resulting document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "origin",
+        "page-selection",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75703"
+    },
+    "apply-text-stamp-to-all-pdf-pages": {
+      "title": "Apply Text Stamp to All PDF Pages",
+      "filename": "apply-text-stamp-to-all-pdf-pages.cs",
+      "description": "Creates a one‑page PDF containing the word “Confidential” and uses Aspose.Pdf.Facades.Stamp with PdfFileStamp to apply this stamp to every page of an existing PDF, saving the result as textStampAll.pdf.",
+      "tags": [
+        "stamp",
+        "watermark",
+        "pdf",
+        "aspose",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75704"
+    },
+    "apply-pdf-page-stamp-to-all-pages": {
+      "title": "Add PDF Page Stamp to All Pages at Specified Position",
+      "filename": "apply-pdf-page-stamp-to-all-pages.cs",
+      "description": "Demonstrates using Aspose.Pdf.Facades.Stamp to bind a page from a source PDF, set its origin to (200,300), and apply it as a foreground stamp to every page of a target PDF, then saving the result.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "origin",
+        "facade",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75705"
+    },
+    "rotate-pdf-stamp-to-all-pages": {
+      "title": "Rotate and Apply PDF Stamp to All Pages",
+      "filename": "rotate-pdf-stamp-to-all-pages.cs",
+      "description": "Demonstrates creating a stamp from a source PDF page, rotating it 60°, and applying it to every page of another PDF using PdfFileStamp.",
+      "tags": [
+        "stamp",
+        "rotation",
+        "pdf",
+        "facade",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75706"
+    },
+    "apply-page-stamp-to-selected-pdf-pages": {
+      "title": "Apply Page Stamp to Selected PDF Pages",
+      "filename": "apply-page-stamp-to-selected-pdf-pages.cs",
+      "description": "Demonstrates using Aspose.Pdf.Facades.Stamp with PdfFileStamp to bind a stamp page from another PDF and apply it to specific pages (2, 4, 6) of a target PDF, then saving the result.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "selected-pages",
+        "Aspose.Pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75707"
+    },
+    "apply-pdf-page-stamp-to-selected-pages": {
+      "title": "Apply PDF Page Stamp to Selected Pages",
+      "filename": "apply-pdf-page-stamp-to-selected-pages.cs",
+      "description": "Shows how to bind a page from a separate PDF as a stamp, set its origin, apply it to specific pages of a source PDF, and save the stamped document using Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "pages",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75708"
+    },
+    "rotate-selected-pdf-pages": {
+      "title": "Rotate Selected PDF Pages Using PdfFileStamp",
+      "filename": "rotate-selected-pdf-pages.cs",
+      "description": "Shows how to bind a PDF, create a stamp from existing pages, rotate specific pages by 45 degrees, and save the modified document with Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "rotation",
+        "stamp",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save",
+        "Stamp.BindPdf",
+        "Stamp.Rotation"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75709"
+    },
+    "add-page-numbers-to-all-pdf-pages": {
+      "title": "Add Page Numbers to All PDF Pages",
+      "filename": "add-page-numbers-to-all-pdf-pages.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileStamp, add sequential page numbers to every page using default formatting, and save the stamped document.",
+      "tags": [
+        "page-number",
+        "pdf",
+        "stamp",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddPageNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.FormattedText"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75710"
+    },
+    "add-roman-uppercase-page-numbers": {
+      "title": "Add Roman Uppercase Page Numbers to PDF",
+      "filename": "add-roman-uppercase-page-numbers.cs",
+      "description": "Shows how to bind a PDF, set the numbering style to uppercase Roman numerals, add page numbers to every page, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "page-numbering",
+        "roman-numerals",
+        "Aspose.Pdf",
+        "stamping"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.NumberingStyle",
+        "PdfFileStamp.StartingNumber",
+        "PdfFileStamp.AddPageNumber",
+        "PdfFileStamp.Save",
+        "Document"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75711"
+    },
+    "add-page-numbers-starting-from-5": {
+      "title": "Add Page Numbers Starting from 5 Using PdfFileStamp",
+      "filename": "add-page-numbers-starting-from-5.cs",
+      "description": "Demonstrates how to bind a PDF, set the starting page number to 5, add page numbers to all pages, and save the stamped document using Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "page-number",
+        "stamp",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.StartingNumber",
+        "PdfFileStamp.AddPageNumber",
+        "PdfFileStamp.Save",
+        "PdfFileInfo.NumberOfPages"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75712"
+    },
+    "add-roman-numeral-page-numbers-start-10": {
+      "title": "Add Roman Numeral Page Numbers Starting at 10",
+      "filename": "add-roman-numeral-page-numbers-start-10.cs",
+      "description": "Shows how to bind a PDF with PdfFileStamp, set the starting page number to 10, use uppercase Roman numeral numbering, add page numbers to all pages, and save the stamped PDF.",
+      "tags": [
+        "pdf",
+        "pagenumber",
+        "roman-numerals",
+        "stamp",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.StartingNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.NumberingStyle",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddPageNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75713"
+    },
+    "add-page-numbers-to-pdf__v2": {
+      "title": "Add Page Numbers to PDF Using PdfFileStamp",
+      "filename": "add-page-numbers-to-pdf__v2.cs",
+      "description": "Shows how to bind a PDF, add default‑style page numbers to pages 1‑3, and save the modified document using Aspose.Pdf's PdfFileStamp.",
+      "tags": [
+        "pdf",
+        "page-number",
+        "stamp",
+        "aspose-pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddPageNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75714"
+    },
+    "add-roman-numeral-page-numbers__v2": {
+      "title": "Add Uppercase Roman Numeral Page Numbers with PdfFileStamp",
+      "filename": "add-roman-numeral-page-numbers__v2.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileStamp, set the numbering style to uppercase Roman numerals, add page numbers to the first pages, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "page-numbering",
+        "roman-numerals",
+        "stamping",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.NumberingStyle",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddPageNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75715"
+    },
+    "add-page-numbers-starting-at-3": {
+      "title": "Add Page Numbers Starting at 3 to First Three Pages",
+      "filename": "add-page-numbers-starting-at-3.cs",
+      "description": "Shows how to bind a PDF with PdfFileStamp, set a custom starting number for page numbering, add page numbers to a specific range (pages 1‑3), and save the stamped document.",
+      "tags": [
+        "page-numbering",
+        "pdf-stamp",
+        "Aspose.Pdf",
+        "starting-number",
+        "range"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.StartingNumber",
+        "FormattedText",
+        "PdfFileStamp.AddPageNumber",
+        "PdfFileStamp.Save",
+        "PdfFileStamp.Close"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75716"
+    },
+    "add-image-stamp-and-page-numbers": {
+      "title": "Add Image Stamp and Page Numbers to PDF",
+      "filename": "add-image-stamp-and-page-numbers.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileStamp, apply an image stamp to every page, add default page numbers, and save the resulting document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "pagenumber",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Document",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.AddPageNumber"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75717"
+    },
+    "add-text-stamp-and-page-numbers": {
+      "title": "Add Text Stamp and Page Numbers to PDF",
+      "filename": "add-text-stamp-and-page-numbers.cs",
+      "description": "Demonstrates how to create a formatted text stamp, bind it to a PDF, apply it to selected pages, and add automatic page numbers using Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "page-number",
+        "watermark",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.Stamp.BindLogo",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddPageNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75718"
+    },
+    "bind-pdf-page-as-stamp-to-all-pages": {
+      "title": "Bind PDF Page as Stamp and Apply to All Pages",
+      "filename": "bind-pdf-page-as-stamp-to-all-pages.cs",
+      "description": "Demonstrates using Aspose.Pdf.Facades.Stamp to bind the first page of a source PDF and apply it as a stamp to every page of a target PDF, then saving the result.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "bind",
+        "pages",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Stamp.BindPdf",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75719"
+    },
+    "apply-pdf-page-stamp-to-selected-pages__v2": {
+      "title": "Apply PDF Page as Stamp to Selected Pages",
+      "filename": "apply-pdf-page-stamp-to-selected-pages__v2.cs",
+      "description": "Demonstrates creating a stamp from page 2 of a PDF and applying it to pages 3, 5, and 7, then saving the result as a new PDF.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "pages",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75720"
+    },
+    "stamp-pdf-with-page-origin": {
+      "title": "Stamp PDF with Page from Another PDF at Specific Origin",
+      "filename": "stamp-pdf-with-page-origin.cs",
+      "description": "Demonstrates how to use Aspose.Pdf.Facades to bind a source PDF page as a stamp, set its origin coordinates, apply it to all pages of a target PDF, and save the result.",
+      "tags": [
+        "stamp",
+        "pdf",
+        "origin",
+        "Aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindPdf",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75721"
+    },
+    "rotate-page4-stamp-apply-all-pages": {
+      "title": "Rotate PDF Page 4 as Stamp and Apply to All Pages",
+      "filename": "rotate-page4-stamp-apply-all-pages.cs",
+      "description": "Demonstrates how to bind a specific page of a PDF as a stamp, rotate it 45°, and apply it to every page of the document using PdfFileStamp.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "Aspose.Pdf",
+        "page4"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75722"
+    },
+    "add-page-numbers-with-origin": {
+      "title": "Add Page Numbers with Origin to PDF using PdfFileStamp",
+      "filename": "add-page-numbers-with-origin.cs",
+      "description": "Demonstrates how to bind a PDF, count its pages, and stamp page numbers at a specific origin (50,50) on every page, then save the result.",
+      "tags": [
+        "pdf",
+        "pagenumber",
+        "stamp",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddPageNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Document"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75723"
+    },
+    "add-rotated-page-number-stamps": {
+      "title": "Add Rotated Page Number Stamps to PDF",
+      "filename": "add-rotated-page-number-stamps.cs",
+      "description": "Demonstrates loading a PDF, iterating through all pages, creating a TextStamp with a 45° rotation for the page number, and saving the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "page-number",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Text.FontStyles",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75725"
+    },
+    "rotate-page-number-stamp-selected-pages": {
+      "title": "Rotate Page Number Stamp on Selected PDF Pages",
+      "filename": "rotate-page-number-stamp-selected-pages.cs",
+      "description": "Shows how to bind a PDF, create a text stamp, rotate it 90° and apply it only to specific pages before saving the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "selected-pages",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindLogo",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75726"
+    },
+    "add-page-number-background-stamp": {
+      "title": "Add Page Number Background Stamp to All PDF Pages",
+      "filename": "add-page-number-background-stamp.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileStamp, create a formatted page-number stamp, set it as a background, and apply it to every page.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "page-number",
+        "background",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.Stamp.BindLogo",
+        "Aspose.Pdf.Facades.Stamp.IsBackground",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75727"
+    },
+    "add-page-number-background-stamp__v2": {
+      "title": "Add Page Number Background Stamp to Selected PDF Pages",
+      "filename": "add-page-number-background-stamp__v2.cs",
+      "description": "Demonstrates how to bind a PDF, create a formatted text stamp with the page number, set it as a background on specific pages, and save the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "page-number",
+        "background",
+        "Aspose"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "FormattedText",
+        "Stamp",
+        "Stamp.BindLogo",
+        "Stamp.IsBackground",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75728"
+    },
+    "add-page-numbers-starting-at-zero": {
+      "title": "Add Page Numbers Starting at Zero to PDF",
+      "filename": "add-page-numbers-starting-at-zero.cs",
+      "description": "Shows how to bind a PDF with PdfFileStamp, add page numbers that start from 0 on every page, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "pagenumber",
+        "stamp",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddPageNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75729"
+    },
+    "add-page-numbers-starting-at-100": {
+      "title": "Add Page Numbers Starting at 100 to PDF",
+      "filename": "add-page-numbers-starting-at-100.cs",
+      "description": "Shows how to bind a PDF with PdfFileStamp, optionally select pages, add a page number stamp that starts at 100, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "pagenumber",
+        "stamp",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddPageNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.PdfFileStamp.Pages"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75730"
+    },
+    "add-roman-numeral-page-numbers__v3": {
+      "title": "Add Roman Numeral Page Numbers to PDF",
+      "filename": "add-roman-numeral-page-numbers__v3.cs",
+      "description": "Shows how to bind a PDF, set uppercase Roman numeral page numbering, and save the stamped file using Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "page-number",
+        "roman-numerals",
+        "stamp",
+        "aspose"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.NumberingStyle",
+        "PdfFileStamp.StartingNumber",
+        "PdfFileStamp.AddPageNumber",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75731"
+    },
+    "add-roman-numeral-page-numbers__v4": {
+      "title": "Add Roman Numeral Page Numbers to PDF Pages",
+      "filename": "add-roman-numeral-page-numbers__v4.cs",
+      "description": "Shows how to bind a PDF, obtain its page count, and stamp uppercase Roman numeral page numbers on a selected page range using Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "page-number",
+        "roman-numerals",
+        "stamping",
+        "aspose"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileInfo",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddPageNumber",
+        "PdfFileStamp.Save",
+        "NumberingStyle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75732"
+    },
+    "add-roman-numeral-page-numbers-start-5": {
+      "title": "Add Roman Numeral Page Numbers Starting at 5",
+      "filename": "add-roman-numeral-page-numbers-start-5.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileStamp, set uppercase Roman numeral page numbering starting at 5, and save the stamped PDF.",
+      "tags": [
+        "pdf",
+        "pagenumber",
+        "roman-numerals",
+        "aspose",
+        "stamping"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.NumberingStyle",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddPageNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75733"
+    },
+    "add-roman-uppercase-page-numbers__v2": {
+      "title": "Add Roman Uppercase Page Numbers with Origin to PDF",
+      "filename": "add-roman-uppercase-page-numbers__v2.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileStamp, set Roman‑uppercase page numbering, specify an origin point, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "page-numbering",
+        "roman-numerals",
+        "stamp",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddPageNumber",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.NumberingStyle"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75734"
+    },
+    "add-text-stamp-to-all-pdf-pages": {
+      "title": "Add Text Stamp to All PDF Pages",
+      "filename": "add-text-stamp-to-all-pdf-pages.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create a formatted text stamp, apply it to every page, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "watermark",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "Stamp",
+        "FormattedText",
+        "Stamp.BindLogo",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75735"
+    },
+    "add-text-stamp-to-specific-pdf-pages": {
+      "title": "Add Text Stamp to Specific PDF Pages",
+      "filename": "add-text-stamp-to-specific-pdf-pages.cs",
+      "description": "Demonstrates loading a PDF, creating a semi‑transparent red text stamp, applying it to pages 2 and 5, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "text",
+        "watermark",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Text.Color.FromRgb",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75736"
+    },
+    "add-image-stamp-to-all-pdf-pages": {
+      "title": "Add Image Stamp to All PDF Pages",
+      "filename": "add-image-stamp-to-all-pdf-pages.cs",
+      "description": "Shows how to load a PDF, create an ImageStamp, apply it to every page, and save the resulting stamped PDF.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "watermark",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75737"
+    },
+    "add-image-stamp-to-specific-pdf-pages": {
+      "title": "Add Image Stamp to Specific PDF Pages",
+      "filename": "add-image-stamp-to-specific-pdf-pages.cs",
+      "description": "Demonstrates loading a PDF, creating an image stamp, and applying it to selected pages (1, 3, 5) before saving the stamped document.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "pages",
+        "aspose-pdf",
+        "watermark"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Drawing.HorizontalAlignment",
+        "Aspose.Pdf.Drawing.VerticalAlignment",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75738"
+    },
+    "add-rotated-image-stamp-to-all-pdf-pages": {
+      "title": "Add Rotated Image Stamp to All PDF Pages",
+      "filename": "add-rotated-image-stamp-to-all-pdf-pages.cs",
+      "description": "Demonstrates loading a PDF, creating an image stamp rotated 45°, applying it to every page using PdfFileStamp, and saving the stamped document.",
+      "tags": [
+        "image-stamp",
+        "rotation",
+        "pdf",
+        "Aspose.Pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75739"
+    },
+    "add-background-text-stamp-to-pdf": {
+      "title": "Add Background Text Stamp to All PDF Pages",
+      "filename": "add-background-text-stamp-to-pdf.cs",
+      "description": "Loads a PDF, creates a red Arial text stamp as a background, applies it to every page, and saves the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "background",
+        "text",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Color",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75740"
+    },
+    "add-rotated-text-stamp-to-pdf": {
+      "title": "Add Rotated Text Stamp to PDF",
+      "filename": "add-rotated-text-stamp-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a TextStamp with a 30° rotation, positioning it at (50,50) on the first page, and saving the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "text",
+        "rotation",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75741"
+    },
+    "add-image-stamp-quality-80-to-pdf": {
+      "title": "Add Image Stamp with Quality 80 to PDF",
+      "filename": "add-image-stamp-quality-80-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, re‑encoding an image to JPEG at quality 80, applying the image stamp to all pages, and saving the result.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "quality",
+        "aspose-pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75742"
+    },
+    "add-image-stamp-to-pdf-pages__v2": {
+      "title": "Add Image Stamp to Specific PDF Pages",
+      "filename": "add-image-stamp-to-pdf-pages__v2.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, configuring an image stamp, applying it to pages 2‑4, and saving the result. Highlights that JPEG quality control is not directly available via the Stamp class.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "Aspose.Pdf",
+        "PdfFileStamp",
+        "pages"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75743"
+    },
+    "add-text-stamp-odd-pages-background": {
+      "title": "Add Background Text Stamp to Odd Pages of a PDF",
+      "filename": "add-text-stamp-odd-pages-background.cs",
+      "description": "Demonstrates loading a PDF, creating a semi‑transparent text stamp, applying it as a background to every odd‑numbered page, and saving the stamped document.",
+      "tags": [
+        "text-stamp",
+        "background",
+        "odd-pages",
+        "Aspose.Pdf",
+        "watermark"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Text.Color",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75744"
+    },
+    "add-image-stamp-to-even-pages": {
+      "title": "Add Image Stamp to Even Pages of a PDF",
+      "filename": "add-image-stamp-to-even-pages.cs",
+      "description": "Demonstrates using Aspose.Pdf.Facades to place an image stamp on all even-numbered pages of a PDF, setting its position and saving the modified document.",
+      "tags": [
+        "image-stamp",
+        "even-pages",
+        "pdf",
+        "Aspose.Pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75745"
+    },
+    "add-image-stamp-to-middle-page": {
+      "title": "Add Image Stamp to Middle Page of PDF",
+      "filename": "add-image-stamp-to-middle-page.cs",
+      "description": "Shows how to load a PDF, determine its middle page, apply a 180° rotated image stamp to that page using PdfFileStamp, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "rotation",
+        "middle-page",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.NumberOfPages",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75746"
+    },
+    "add-text-stamp-with-background": {
+      "title": "Add Text Stamp with Background to PDF",
+      "filename": "add-text-stamp-with-background.cs",
+      "description": "Loads a PDF, creates a text stamp at a specific origin with a background flag, and saves the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "text",
+        "background",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.Stamp.BindLogo",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75747"
+    },
+    "add-image-stamp-to-pdf": {
+      "title": "Add Image Stamp to PDF with Background",
+      "filename": "add-image-stamp-to-pdf.cs",
+      "description": "Shows how to load a PDF, apply an image stamp at a specific origin with compression quality and background placement, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "background",
+        "compression",
+        "aspose"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75748"
+    },
+    "add-rotated-text-stamp-to-specific-pdf-pages": {
+      "title": "Add Rotated Text Stamp to Specific PDF Pages",
+      "filename": "add-rotated-text-stamp-to-specific-pdf-pages.cs",
+      "description": "Demonstrates loading a PDF, creating a red bold text stamp, rotating it 90°, applying it to pages 3‑7, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text-stamp",
+        "rotation",
+        "page-range",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Text.FontStyles",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75749"
+    },
+    "add-image-stamp-to-specific-pdf-pages__v2": {
+      "title": "Add Image Stamp to Specific PDF Pages",
+      "filename": "add-image-stamp-to-specific-pdf-pages__v2.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, configuring an image stamp with compression quality, applying it to pages 1, 4, and 7, and saving the result.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "aspose",
+        "pdf-stamping",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.BindImage"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75750"
+    },
+    "apply-text-and-image-stamps-to-pdf": {
+      "title": "Apply Text and Image Stamps to PDF",
+      "filename": "apply-text-and-image-stamps-to-pdf.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, add a text watermark to every page, place an image stamp on a specific page, and save the combined document.",
+      "tags": [
+        "text-stamp",
+        "image-stamp",
+        "pdf",
+        "watermark",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Text.FontRepository.FindFont"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75751"
+    },
+    "add-image-and-text-stamps-with-layers": {
+      "title": "Add Image and Text Stamps with Background/Foreground Layers",
+      "filename": "add-image-and-text-stamps-with-layers.cs",
+      "description": "Demonstrates loading a PDF, applying a foreground image stamp and a background rotated text stamp, and saving the resulting layered PDF.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "text",
+        "layer"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save",
+        "Stamp",
+        "Stamp.BindImage",
+        "Stamp.BindLogo",
+        "FormattedText"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75752"
+    },
+    "add-rotated-image-stamp-to-pdf-page": {
+      "title": "Add Rotated Image Stamp to Specific PDF Page",
+      "filename": "add-rotated-image-stamp-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating an image stamp, rotating it 270°, applying it to page 3, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "rotation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75753"
+    },
+    "add-text-stamp-to-specific-pdf-pages__v2": {
+      "title": "Add Text Stamp to Specific PDF Pages",
+      "filename": "add-text-stamp-to-specific-pdf-pages__v2.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a formatted text stamp, applying it to pages 2, 4, and 6 in the foreground, and saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "text",
+        "aspnet",
+        "foreground"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.BindLogo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75754"
+    },
+    "add-image-stamp-to-specific-pdf-pages__v3": {
+      "title": "Add Image Stamp to Specific PDF Pages",
+      "filename": "add-image-stamp-to-specific-pdf-pages__v3.cs",
+      "description": "Shows how to load a PDF, create an image stamp positioned at (20,30), apply it to pages 1‑3, and save the modified document.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "pages",
+        "Aspose.Pdf",
+        "stamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Drawing.HorizontalAlignment",
+        "Aspose.Pdf.Drawing.VerticalAlignment",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75755"
+    },
+    "add-rotated-text-stamp-to-all-pdf-pages": {
+      "title": "Add Rotated Text Stamp to All PDF Pages",
+      "filename": "add-rotated-text-stamp-to-all-pdf-pages.cs",
+      "description": "Shows how to load a PDF, create a formatted text stamp, rotate it 15 degrees, apply it to every page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "rotation",
+        "text",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.Stamp.BindLogo",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75756"
+    },
+    "add-image-stamp-quality-100": {
+      "title": "Add Image Stamp with Quality 100 to PDF Pages",
+      "filename": "add-image-stamp-quality-100.cs",
+      "description": "Demonstrates loading a PDF, creating an ImageStamp with maximum quality, applying it to every page, and saving the result.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "aspose-pdf",
+        "quality",
+        "stamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.HorizontalAlignment",
+        "Aspose.Pdf.Drawing.VerticalAlignment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75757"
+    },
+    "add-text-stamp-to-specific-pdf-pages__v3": {
+      "title": "Add Text Stamp to Specific PDF Pages",
+      "filename": "add-text-stamp-to-specific-pdf-pages__v3.cs",
+      "description": "Shows how to load a PDF, create a formatted text stamp, apply it to pages 1 and 10 at a given origin, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "text",
+        "Aspose.Pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Text.FormattedText",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save",
+        "Stamp.BindLogo",
+        "Stamp.SetOrigin"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75758"
+    },
+    "add-image-stamp-to-specific-pdf-pages__v4": {
+      "title": "Add Image Stamp to Specific PDF Pages",
+      "filename": "add-image-stamp-to-specific-pdf-pages__v4.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, adding an image stamp to pages 2 and 8 with a 60-degree rotation, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "pages",
+        "rotation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.Rotation",
+        "Aspose.Pdf.Facades.Stamp.Pages",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75759"
+    },
+    "add-text-and-image-stamps-to-all-pdf-pages": {
+      "title": "Add Text and Image Stamps to All PDF Pages",
+      "filename": "add-text-and-image-stamps-to-all-pdf-pages.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, applying a text watermark and an image stamp to every page, configuring stamp quality, and saving the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "watermark",
+        "image",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.BindLogo",
+        "Aspose.Pdf.Facades.Stamp.BindImage"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75760"
+    },
+    "add-text-stamp-to-specific-pdf-pages__v4": {
+      "title": "Add Text Stamp to Specific PDF Pages",
+      "filename": "add-text-stamp-to-specific-pdf-pages__v4.cs",
+      "description": "Shows how to load a PDF, place a text stamp on pages 4 through 9 at a defined origin, and save the modified document.",
+      "tags": [
+        "pdf",
+        "text-stamp",
+        "page-range",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.TextStamp",
+        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75761"
+    },
+    "add-rotated-image-stamp-to-specific-pdf-pages": {
+      "title": "Add Rotated Image Stamp to Specific PDF Pages",
+      "filename": "add-rotated-image-stamp-to-specific-pdf-pages.cs",
+      "description": "Demonstrates loading a PDF, applying an image stamp with a 120° rotation to pages 5‑7, and saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "rotation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.Stamp.BindImage"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75762"
+    },
+    "add-text-stamp-to-specific-pdf-page": {
+      "title": "Add Text Stamp to Specific PDF Page",
+      "filename": "add-text-stamp-to-specific-pdf-page.cs",
+      "description": "Shows how to load a PDF, place a foreground text stamp at coordinates (200,100) on page 2, and save the modified document.",
+      "tags": [
+        "pdf",
+        "text-stamp",
+        "aspose-pdf",
+        "page-2",
+        "foreground"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75763"
+    },
+    "add-image-stamp-with-quality-to-pdf-page": {
+      "title": "Add Image Stamp with JPEG Quality to a PDF Page",
+      "filename": "add-image-stamp-with-quality-to-pdf-page.cs",
+      "description": "Loads a PDF, creates an image stamp with JPEG quality 55, positions it at (80,120) on page 4, and saves the stamped document as a new PDF.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "Aspose.Pdf",
+        "page-4",
+        "jpeg-quality"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75764"
+    },
+    "extract-stamp-images-from-pdf-page__v3": {
+      "title": "Extract Stamp Images from a PDF Page",
+      "filename": "extract-stamp-images-from-pdf-page__v3.cs",
+      "description": "Shows how to bind a PDF with PdfContentEditor, retrieve stamps on a specific page, and save each stamp's image as a PNG file.",
+      "tags": [
+        "pdf",
+        "stamps",
+        "image-extraction",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "PdfContentEditor",
+        "PdfContentEditor.BindPdf",
+        "PdfContentEditor.GetStamps",
+        "StampInfo",
+        "StampInfo.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75538"
+    },
+    "extract-stamp-image-from-pdf-page__v7": {
+      "title": "Extract Stamp Image from PDF Page",
+      "filename": "extract-stamp-image-from-pdf-page__v7.cs",
+      "description": "Shows how to bind a PDF with PdfContentEditor, retrieve stamps on a given page, extract the stamp's image, and save it as a PNG file.",
+      "tags": [
+        "pdf",
+        "stamps",
+        "image-extraction",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.StampInfo",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75540"
+    },
+    "extract-stamp-images-from-pdf-page__v4": {
+      "title": "Extract Stamp Images from a Specific PDF Page",
+      "filename": "extract-stamp-images-from-pdf-page__v4.cs",
+      "description": "Demonstrates how to bind a PDF with PdfContentEditor, retrieve stamps on page 14, and save each stamp's image as a PNG file.",
+      "tags": [
+        "pdf",
+        "stamps",
+        "image-extraction",
+        "aspose.pdf",
+        "pdfcontenteditor"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.PdfContentEditor.Close",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75541"
+    },
+    "extract-stamp-images-from-pdf-page__v5": {
+      "title": "Extract Stamp Images from a PDF Page",
+      "filename": "extract-stamp-images-from-pdf-page__v5.cs",
+      "description": "Demonstrates how to bind a PDF with PdfContentEditor, retrieve stamp objects on a specific page, extract their Image property, and save each stamp as a PNG file.",
+      "tags": [
+        "pdf",
+        "stamps",
+        "image-extraction",
+        "Aspose.Pdf",
+        "PdfContentEditor"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.GetStamps",
+        "Aspose.Pdf.Facades.StampInfo",
+        "Aspose.Pdf.Facades.StampInfo.Image"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75542"
+    },
+    "apply-image-stamp-to-first-page": {
+      "title": "Apply Image Stamp to First Page of PDF",
+      "filename": "apply-image-stamp-to-first-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, create an ImageStamp as a foreground stamp, add it to page 1, and save the modified document.",
+      "tags": [
+        "image-stamp",
+        "pdf",
+        "foreground",
+        "Aspose.Pdf",
+        "page-1"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.HorizontalAlignment",
+        "Aspose.Pdf.VerticalAlignment",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75583"
+    },
+    "apply-image-stamp-background-to-pdf-page": {
+      "title": "Apply Image Stamp as Background to PDF Page",
+      "filename": "apply-image-stamp-background-to-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, add an image stamp as a background on page 2, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "background",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Drawing.HorizontalAlignment",
+        "Aspose.Pdf.Drawing.VerticalAlignment",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75584"
+    },
+    "apply-rotated-jpeg-image-stamp-to-pdf-page": {
+      "title": "Apply Rotated JPEG Image Stamp to PDF Page",
+      "filename": "apply-rotated-jpeg-image-stamp-to-pdf-page.cs",
+      "description": "Loads a PDF, binds a JPEG image as an ImageStamp, rotates it 90 degrees, stamps it on page 4, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image-stamp",
+        "rotation",
+        "aspnet",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.ImageStamp.RotateAngle",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75586"
+    },
+    "add-rotated-bmp-stamp-to-pdf-page": {
+      "title": "Add Rotated BMP Stamp to a Specific PDF Page",
+      "filename": "add-rotated-bmp-stamp-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, binding a BMP image as a stamp, rotating it 180 degrees, applying it to page 5, and saving the result.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "image",
+        "rotation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "PdfFileStamp.BindPdf",
+        "Stamp.BindImage",
+        "Stamp.Rotation",
+        "Stamp.Pages",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75587"
+    },
+    "apply-stamp-to-specific-pdf-page": {
+      "title": "Apply Stamp to Specific PDF Page",
+      "filename": "apply-stamp-to-specific-pdf-page.cs",
+      "description": "Loads a PDF, creates a stamp from the first page, positions it at (100,200) on page 6, and saves the stamped document.",
+      "tags": [
+        "pdf",
+        "stamp",
+        "position",
+        "page",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75588"
+    },
+    "apply-image-stamp-to-specific-pdf-page__v2": {
+      "title": "Apply Image Stamp to Specific PDF Page",
+      "filename": "apply-image-stamp-to-specific-pdf-page__v2.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, configure an image stamp of 200x100 points, apply it only to page 8, and save the modified document.",
+      "tags": [
+        "stamp",
+        "image",
+        "pdf",
+        "Aspose.Pdf",
+        "page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T06:45:13Z",
+      "status": "verified",
+      "task_id": "75590"
     }
   }
 }

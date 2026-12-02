@@ -8,7 +8,7 @@ parent: ../agents.md
 
 # AGENTS - facades-stamps
 
-> **Facades stamps** in PDF using C# / .NET -- **50** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades stamps** in PDF using C# / .NET -- **239** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 ## Persona
 
@@ -23,36 +23,43 @@ See the root [agents.md](../agents.md) for repository-wide conventions and bound
 
 ## Required Namespaces
 
-- `using Aspose.Pdf;` (47/50 files) ← category-specific
-- `using Aspose.Pdf.Text;` (27/50 files) ← category-specific
-- `using Aspose.Pdf.Facades;` (18/50 files)
-- `using Aspose.Pdf.Drawing;` (6/50 files)
-- `using Aspose.Pdf.Forms;` (3/50 files)
-- `using Aspose.Pdf.Annotations;` (1/50 files)
-- `using System;` (50/50 files)
-- `using System.IO;` (50/50 files)
-- `using System.Drawing;` (1/50 files)
+- `using Aspose.Pdf.Facades;` (181/239 files) ← category-specific
+- `using Aspose.Pdf;` (143/239 files) ← category-specific
+- `using Aspose.Pdf.Text;` (44/239 files)
+- `using Aspose.Pdf.Drawing;` (19/239 files)
+- `using Aspose.Pdf.Forms;` (3/239 files)
+- `using Aspose.Pdf.Annotations;` (1/239 files)
+- `using System;` (239/239 files)
+- `using System.IO;` (236/239 files)
+- `using System.Drawing;` (30/239 files)
+- `using System.Drawing.Imaging;` (15/239 files)
+- `using System.Linq;` (6/239 files)
+- `using System.Text;` (1/239 files)
 
 ## Common Code Pattern
 
-Most files follow this pattern:
+Most files in this category use `PdfFileStamp` from `Aspose.Pdf.Facades`:
 
 ```csharp
-using (Document doc = new Document("input.pdf"))
-{
-    // ... operations ...
-    doc.Save("output.pdf");
-}
+PdfFileStamp tool = new PdfFileStamp();
+tool.BindPdf("input.pdf");
+// ... PdfFileStamp operations ...
+tool.Save("output.pdf");
 ```
 
 ## Files in this folder
 
 | File | Title | Key APIs | Description |
 |------|-------|----------|-------------|
+| [add-background-text-stamp-to-pdf](./add-background-text-stamp-to-pdf.cs) | Add Background Text Stamp to All PDF Pages | `PdfFileStamp`, `Stamp`, `TextState` | Loads a PDF, creates a red Arial text stamp as a background, applies it to every page, and saves ... |
 | [add-background-watermark-to-specific-pdf-pages](./add-background-watermark-to-specific-pdf-pages.cs) | Add Background Text Watermark to Selected PDF Pages | `TextStamp`, `Document`, `AddStamp` | Demonstrates how to create a semi‑transparent background text stamp and apply it to pages 2 throu... |
+| [add-bmp-image-stamp-to-pdf-page](./add-bmp-image-stamp-to-pdf-page.cs) | Add BMP Image Stamp to a Specific PDF Page | `Document`, `ImageStamp`, `Width` | Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp from a BMP file, positioning i... |
+| [add-bmp-image-stamp-to-specific-pdf-page](./add-bmp-image-stamp-to-specific-pdf-page.cs) | Add BMP Image Stamp to Specific PDF Page | `Stamp`, `PdfFileStamp`, `BindImage` | Demonstrates loading a PDF with PdfFileStamp, binding a BMP image as a stamp, setting its size, a... |
+| [add-bmp-image-stamp-to-specific-pdf-page__v2](./add-bmp-image-stamp-to-specific-pdf-page__v2.cs) | Add BMP Image Stamp to Specific PDF Page | `Document`, `ImageStamp`, `HorizontalAlignment` | Demonstrates loading a PDF, creating an ImageStamp from a BMP file, positioning it at (200,200) w... |
 | [add-confidential-text-and-logo-stamp](./add-confidential-text-and-logo-stamp.cs) | Add Image and Text Stamps to PDF Pages | `Document`, `ImageStamp`, `TextStamp` | Demonstrates how to place a company logo image and a bold 'Confidential' text stamp on every page... |
 | [add-creation-date-stamp](./add-creation-date-stamp.cs) | Add Creation Date Stamp to PDF Pages | `Document`, `Page`, `TextStamp` | Shows how to read a PDF's creation date and add it as a text stamp in the top‑left corner of each... |
 | [add-custom-border-stamp-to-pdf](./add-custom-border-stamp-to-pdf.cs) | Apply Custom Border Stamp to PDF Pages | `Document`, `Page`, `TextAnnotation` | Shows how to add a text annotation with a colored, thick border to each page of a PDF to highligh... |
+| [add-custom-sized-stamp-to-pdf-page](./add-custom-sized-stamp-to-pdf-page.cs) | Add Custom-Sized Stamp to PDF Page | `PdfFileStamp`, `BindPdf`, `AddStamp` | Shows how to use Aspose.Pdf.Facades PdfFileStamp to bind a PDF, create a stamp from a source page... |
 | [add-dynamic-text-stamp-to-pdf](./add-dynamic-text-stamp-to-pdf.cs) | Add Dynamic Text Stamp to PDF Pages | `Document`, `TextStamp`, `AddStamp` | Demonstrates creating a TextStamp with dynamic content using string interpolation and applying it... |
 | [add-file-name-header-stamp-to-pdf](./add-file-name-header-stamp-to-pdf.cs) | Add File Name Header Stamp to PDF | `Document`, `TextStamp`, `FontRepository` | Demonstrates how to create a text stamp that shows the source PDF's file name and add it as a cen... |
 | [add-footer-date-stamp-to-last-pdf-page](./add-footer-date-stamp-to-last-pdf-page.cs) | Add Footer Date Stamp to Last PDF Page | `Document`, `TextStamp`, `TextState` | Shows how to insert a footer stamp with the current date (MM-dd-yyyy) on the last page of a PDF u... |
@@ -60,29 +67,24 @@ using (Document doc = new Document("input.pdf"))
 | [add-footer-with-page-count](./add-footer-with-page-count.cs) | Add Footer Stamp with Page Count to PDF | `Document`, `Page`, `TextStamp` | Shows how to add a footer text stamp that automatically displays the current page number and tota... |
 | [add-header-barcode-stamp](./add-header-barcode-stamp.cs) | Add Header Barcode Stamp to PDF Pages | `Document`, `Rectangle`, `TextBoxField` | Shows how to create a header stamp that inserts a dynamically generated barcode image on each pag... |
 | [add-header-stamp-to-pdf-pages](./add-header-stamp-to-pdf-pages.cs) | Add Header Stamp to All PDF Pages | `Document`, `Page`, `TextStamp` | Shows how to load a PDF with Aspose.Pdf, create a TextStamp as a header, and apply it to every pa... |
+| [add-image-and-text-stamps-with-layers](./add-image-and-text-stamps-with-layers.cs) | Add Image and Text Stamps with Background/Foreground Layers | `PdfFileStamp`, `BindPdf`, `AddStamp` | Demonstrates loading a PDF, applying a foreground image stamp and a background rotated text stamp... |
+| [add-image-stamp-and-page-numbers](./add-image-stamp-and-page-numbers.cs) | Add Image Stamp and Page Numbers to PDF | `PdfFileStamp`, `Stamp`, `Document` | Demonstrates how to bind a PDF with PdfFileStamp, apply an image stamp to every page, add default... |
+| [add-image-stamp-quality-100](./add-image-stamp-quality-100.cs) | Add Image Stamp with Quality 100 to PDF Pages | `Document`, `ImageStamp`, `AddStamp` | Demonstrates loading a PDF, creating an ImageStamp with maximum quality, applying it to every pag... |
+| [add-image-stamp-quality-80-to-pdf](./add-image-stamp-quality-80-to-pdf.cs) | Add Image Stamp with Quality 80 to PDF | `PdfFileStamp`, `Stamp`, `BindPdf` | Demonstrates loading a PDF with PdfFileStamp, re‑encoding an image to JPEG at quality 80, applyin... |
+| [add-image-stamp-to-all-pdf-pages](./add-image-stamp-to-all-pdf-pages.cs) | Add Image Stamp to All PDF Pages | `ImageStamp`, `Document`, `Page` | Shows how to load a PDF, create an ImageStamp, apply it to every page, and save the resulting sta... |
+| [add-image-stamp-to-even-pages](./add-image-stamp-to-even-pages.cs) | Add Image Stamp to Even Pages of a PDF | `Document`, `PdfFileStamp`, `Stamp` | Demonstrates using Aspose.Pdf.Facades to place an image stamp on all even-numbered pages of a PDF... |
+| [add-image-stamp-to-middle-page](./add-image-stamp-to-middle-page.cs) | Add Image Stamp to Middle Page of PDF | `PdfFileInfo`, `NumberOfPages`, `PdfFileStamp` | Shows how to load a PDF, determine its middle page, apply a 180° rotated image stamp to that page... |
+| [add-image-stamp-to-page-18-at-90-percent](./add-image-stamp-to-page-18-at-90-percent.cs) | Add Image Stamp to Page 18 at 90% Position | `Document`, `Rectangle`, `Stamp` | Demonstrates using Aspose.Pdf.Facades.PdfFileStamp to place an image stamp on page 18 of a PDF, p... |
+| [add-image-stamp-to-pdf-page-25](./add-image-stamp-to-pdf-page-25.cs) | Add Image Stamp to PDF Page 25 | `Stamp`, `PdfFileStamp`, `BindImage` | Loads a PDF, creates an image stamp with no rotation, applies it only to page 25, and saves the s... |
+| [add-image-stamp-to-pdf-page-center](./add-image-stamp-to-pdf-page-center.cs) | Add Image Stamp to PDF Page Center | `Document`, `Stamp`, `BindImage` | Demonstrates how to load a PDF with PdfFileStamp, bind a PNG image as a stamp, position it at the... |
+| [add-image-stamp-to-pdf-pages](./add-image-stamp-to-pdf-pages.cs) | Add Image Stamp to PDF Pages | `Document`, `ImageStamp`, `HorizontalAlignment` | The example loads a PDF document, creates an ImageStamp with alignment and opacity settings, appl... |
+| [add-image-stamp-to-pdf-pages__v2](./add-image-stamp-to-pdf-pages__v2.cs) | Add Image Stamp to Specific PDF Pages | `PdfFileStamp`, `Stamp`, `BindImage` | Demonstrates loading a PDF with PdfFileStamp, configuring an image stamp, applying it to pages 2‑... |
+| [add-image-stamp-to-pdf](./add-image-stamp-to-pdf.cs) | Add Image Stamp to PDF with Background | `PdfFileStamp`, `Stamp`, `BindPdf` | Shows how to load a PDF, apply an image stamp at a specific origin with compression quality and b... |
 | [add-image-stamp-to-pdfs-preserve-filenames](./add-image-stamp-to-pdfs-preserve-filenames.cs) | Add Image Stamp to PDFs and Save to Output Folder | `Document`, `ImageStamp`, `AddStamp` | The example loads each PDF from a source folder, applies an image stamp to every page, and saves ... |
-| [add-lower-roman-page-numbers-odd-pages](./add-lower-roman-page-numbers-odd-pages.cs) | Add Lower-Roman Page Numbers to Odd Pages | `Document`, `Page`, `TextStamp` | Demonstrates how to add page numbers in lower‑case Roman numerals to only the odd pages of a PDF ... |
-| [add-multi-line-colored-header-stamp](./add-multi-line-colored-header-stamp.cs) | Add Multi-Line Colored Header Stamp to PDF | `Document`, `TextStamp`, `FindFont` | Shows how to create a multi-line header stamp with different font colors using Aspose.Pdf and app... |
-| [add-multi-line-text-watermark-facade](./add-multi-line-text-watermark-facade.cs) | Add Multi-Line Text Watermark to PDF | `FormattedText`, `AddNewLineText`, `Stamp` | Demonstrates how to create a multi‑line text watermark using FormattedText and apply it to every ... |
-| [add-multi-line-text-watermark-with-line-spacing](./add-multi-line-text-watermark-with-line-spacing.cs) | Add Multi-Line Text Watermark with Custom Line Spacing | `Document`, `TextStamp`, `TextState` | Loads a PDF, creates a multi-line TextStamp, sets line spacing to 1.5 × font size, and applies a ... |
-| [add-multi-line-text-watermark](./add-multi-line-text-watermark.cs) | Add Multi‑Line Watermark with Varying Font Sizes | `Document`, `Page`, `WatermarkArtifact` | Loads a PDF and adds three centered watermark lines—"CONFIDENTIAL", "Do Not Distribute", and "Int... |
-| [add-multi-line-watermark-custom-font](./add-multi-line-watermark-custom-font.cs) | Add Multi‑Line Watermark with Custom Font Size and Color to ... | `Document`, `Page`, `TextStamp` | Demonstrates loading a PDF from a memory stream, creating a multi‑line text stamp with custom fon... |
-| [add-page-number-stamp-leading-zeros](./add-page-number-stamp-leading-zeros.cs) | Add Page Number Stamps with Leading Zeros | `Document`, `Page`, `TextStamp` | Demonstrates how to add Arabic numeral page‑number stamps with leading zeros to every page of a P... |
-| [add-page-number-stamp-to-pdf](./add-page-number-stamp-to-pdf.cs) | Add Dynamic Page Number Text Stamp to PDF | `Document`, `AddStamp`, `TextStamp` | Demonstrates how to create a TextStamp with the {page_number} placeholder and apply it to every p... |
-| [add-qr-code-stamp-from-pdf-metadata](./add-qr-code-stamp-from-pdf-metadata.cs) | Add QR Code Stamp from PDF Metadata | `Document`, `DocumentInfo`, `Page` | Shows how to extract a PDF's metadata, generate a QR‑code barcode from it, and place the barcode ... |
-| [add-repeating-background-watermark-image](./add-repeating-background-watermark-image.cs) | Add Repeating Background Image Stamp to PDF | `Document`, `ImageStamp`, `AddStamp` | Demonstrates how to create a single ImageStamp and apply it as a semi‑transparent background wate... |
-| [add-right-aligned-logo-stamp-to-pdf](./add-right-aligned-logo-stamp-to-pdf.cs) | Add Right-Aligned Logo Stamp to PDF | `Document`, `ImageStamp`, `AddStamp` | Demonstrates how to load a PDF, create an image stamp for a logo, align it to the right margin, a... |
-| [add-semi-transparent-background-stamp](./add-semi-transparent-background-stamp.cs) | Add Background Image Stamp with 30% Opacity | `Document`, `ImageStamp`, `Page` | Demonstrates how to place an image stamp behind the content of each PDF page with 30% opacity, co... |
-| [add-transparent-confidential-text-stamp](./add-transparent-confidential-text-stamp.cs) | Add Transparent Text Stamp to Selected PDF Pages | `Document`, `TextStamp`, `FindFont` | Shows how to place a semi‑transparent text stamp (e.g., CONFIDENTIAL) on specific pages of a PDF ... |
-| [apply-custom-line-height-stamp](./apply-custom-line-height-stamp.cs) | Apply Text Stamp with Custom Line Height to PDF | `Document`, `TextState`, `TextStamp` | Demonstrates adding a multi‑line text watermark to every page of a PDF using a TextStamp with cus... |
-| [apply-external-pdf-template-stamp](./apply-external-pdf-template-stamp.cs) | Apply External PDF Stamp to Third Page | `Stamp`, `PdfFileStamp`, `BindPdf` | Demonstrates how to create a PdfFileStamp from an external PDF template and apply it only to the ... |
-| [apply-image-stamp-to-all-pdf-pages__v2](./apply-image-stamp-to-all-pdf-pages__v2.cs) | Apply Image Stamp to All PDF Pages | `Document`, `ImageStamp`, `AddStamp` | Shows how to load a PDF, create an ImageStamp, and efficiently apply the stamp to every page usin... |
-| [apply-pdf-page-stamp-as-background](./apply-pdf-page-stamp-as-background.cs) | Apply PDF Page Stamp as Background to All Pages | `Document`, `Page`, `PdfPageStamp` | Shows how to load a source PDF and a stamp PDF, create a PdfPageStamp from the stamp page, set it... |
-| [apply-rotated-image-stamp-to-pdf-pages](./apply-rotated-image-stamp-to-pdf-pages.cs) | Apply Rotated Image Stamp to PDF Pages | `Document`, `ImageStamp`, `AddStamp` | Demonstrates how to add an image stamp rotated by 30 degrees to the bottom‑right corner of every ... |
-| ... | | | *and 20 more files* |
+| ... | | | *and 209 more files* |
 
 ## Category Statistics
-- Total examples: 50
+- Total examples: 239
 
 ## Category-Specific Tips
 
@@ -124,5 +126,5 @@ using (Document doc = new Document("input.pdf"))
 - Review code examples in this folder for facades-stamps patterns
 
 <!-- AUTOGENERATED:START -->
-Updated: 2026-11-11 | Run: `20261111_221500_fa849f`
+Updated: 2026-12-01 | Run: `20261201_224506_232e7d`
 <!-- AUTOGENERATED:END -->
