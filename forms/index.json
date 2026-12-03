@@ -1,0 +1,4796 @@
+{
+  "category": "forms",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-03T16:42:57Z",
+  "examples": {
+    "flatten-pdf-form-fields__v3": {
+      "title": "Flatten PDF Form Fields",
+      "filename": "flatten-pdf-form-fields__v3.cs",
+      "description": "Loads a PDF document, flattens all interactive form fields into static page content, and saves the flattened PDF.",
+      "tags": [
+        "pdf",
+        "form",
+        "flatten",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Form.Flatten",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "71438"
+    },
+    "create-empty-pdf-with-acroform": {
+      "title": "Create Empty PDF with AcroForm",
+      "filename": "create-empty-pdf-with-acroform.cs",
+      "description": "Shows how to create a new PDF document, add a page to ensure it is not completely empty, keep the automatically instantiated empty AcroForm, and save the file.",
+      "tags": [
+        "pdf",
+        "acroform",
+        "create",
+        "aspose.pdf",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72773"
+    },
+    "add-template-page-to-acroform-pdf": {
+      "title": "Add Template Page to AcroForm PDF",
+      "filename": "add-template-page-to-acroform-pdf.cs",
+      "description": "Shows how to load an existing AcroForm PDF, duplicate its first page as a template for a second record, and save the modified document.",
+      "tags": [
+        "acroform",
+        "template",
+        "pdf",
+        "pages",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72774"
+    },
+    "fill-acroform-fields-sample-data": {
+      "title": "Fill AcroForm Fields in PDF with Sample Data",
+      "filename": "fill-acroform-fields-sample-data.cs",
+      "description": "Demonstrates loading a PDF that contains AcroForm fields, populating each field with example values based on its type, and saving the result as a new PDF.",
+      "tags": [
+        "pdf",
+        "acroform",
+        "form-filling",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72775"
+    },
+    "import-acroform-data-from-xml__v2": {
+      "title": "Import AcroForm Data from XML into PDF",
+      "filename": "import-acroform-data-from-xml__v2.cs",
+      "description": "Demonstrates loading an XML file, mapping its field values to matching AcroForm fields in a PDF, and saving the updated document.",
+      "tags": [
+        "acroform",
+        "xml",
+        "import",
+        "pdf",
+        "forms"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ComboBoxField"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72776"
+    },
+    "export-acroform-data-to-json": {
+      "title": "Export AcroForm Data from PDF to JSON",
+      "filename": "export-acroform-data-to-json.cs",
+      "description": "Shows how to read AcroForm fields from a PDF with Aspose.Pdf and write the collected values to a formatted JSON file.",
+      "tags": [
+        "pdf",
+        "acroform",
+        "export",
+        "json",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.SignatureField"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72777"
+    },
+    "import-json-data-into-pdf-acroform__v2": {
+      "title": "Import JSON Data into PDF AcroForm Fields",
+      "filename": "import-json-data-into-pdf-acroform__v2.cs",
+      "description": "Shows how to read a JSON file, map its key‑value pairs to AcroForm fields in a PDF using Aspose.Pdf, and save the resulting document.",
+      "tags": [
+        "json",
+        "acroform",
+        "pdf",
+        "fill-form",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.Form.Fields"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72778"
+    },
+    "export-acroform-data-to-fdf": {
+      "title": "Export AcroForm Data to FDF",
+      "filename": "export-acroform-data-to-fdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, checking its existence, and exporting the AcroForm field values to an FDF file.",
+      "tags": [
+        "AcroForm",
+        "FDF",
+        "Export",
+        "Aspose.Pdf",
+        "Forms"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.AcroForm"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72779"
+    },
+    "import-fdf-data-into-pdf__v2": {
+      "title": "Import FDF Data into PDF AcroForm",
+      "filename": "import-fdf-data-into-pdf__v2.cs",
+      "description": "Shows how to read a simple FDF file, match its field values to the corresponding AcroForm fields in a PDF, and save the updated document.",
+      "tags": [
+        "FDF",
+        "AcroForm",
+        "Import",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.Field.Value"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72780"
+    },
+    "export-acroform-data-to-xfdf__v2": {
+      "title": "Export AcroForm Data to XFDF",
+      "filename": "export-acroform-data-to-xfdf__v2.cs",
+      "description": "Shows how to load a PDF containing an AcroForm and export its form field values to an XFDF file using Aspose.Pdf.",
+      "tags": [
+        "AcroForm",
+        "XFDF",
+        "Export",
+        "Aspose.Pdf",
+        "Forms"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.ExportAnnotationsToXfdf"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72781"
+    },
+    "import-xfdf-data-into-pdf": {
+      "title": "Import XFDF Data into PDF AcroForm",
+      "filename": "import-xfdf-data-into-pdf.cs",
+      "description": "Shows how to load a PDF, parse an XFDF file, map its field values to the PDF's AcroForm fields, and save the updated document.",
+      "tags": [
+        "xfdf",
+        "acroform",
+        "pdf",
+        "import",
+        "aspose.pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.FieldCollection"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72782"
+    },
+    "remove-acroform-fields-from-pdf": {
+      "title": "Remove AcroForm Fields from PDF",
+      "filename": "remove-acroform-fields-from-pdf.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, delete all AcroForm (form) fields, and save the cleaned document as a new file.",
+      "tags": [
+        "pdf",
+        "acroform",
+        "form-fields",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.FormField",
+        "Aspose.Pdf.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72783"
+    },
+    "remove-specific-acroform-fields": {
+      "title": "Remove Specific AcroForm Fields from PDF",
+      "filename": "remove-specific-acroform-fields.cs",
+      "description": "Shows how to load a PDF, delete the \"Signature\" and \"Date\" AcroForm fields, and save the modified document as a new PDF.",
+      "tags": [
+        "acroform",
+        "field-removal",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72784"
+    },
+    "set-textbox-maxlen": {
+      "title": "Set Max Length of PDF TextBox Field",
+      "filename": "set-textbox-maxlen.cs",
+      "description": "Shows how to retrieve a TextBox form field from a PDF, set its maximum character length to 10 using the MaxLen property, and save the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "maxlength",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.TextBoxField.MaxLen",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72785"
+    },
+    "change-acroform-field-font": {
+      "title": "Change AcroForm Field Font to Helvetica",
+      "filename": "change-acroform-field-font.cs",
+      "description": "Shows how to set the default appearance of a TextBoxField in an AcroForm to Helvetica (size 12, black) and save the modified PDF.",
+      "tags": [
+        "acroform",
+        "font",
+        "pdf",
+        "textfield",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.DefaultAppearance",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.Form"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72786"
+    },
+    "load-pdf-with-dynamic-xfa-form": {
+      "title": "Load PDF with Dynamic XFA Form and Save Unchanged",
+      "filename": "load-pdf-with-dynamic-xfa-form.cs",
+      "description": "Demonstrates loading a PDF that contains a dynamic XFA form using Aspose.Pdf and saving it without any modifications.",
+      "tags": [
+        "xfa",
+        "pdf",
+        "load",
+        "save",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72787"
+    },
+    "fill-xfa-form-fields": {
+      "title": "Fill XFA Form Fields in PDF with Sample Values",
+      "filename": "fill-xfa-form-fields.cs",
+      "description": "Demonstrates how to enumerate XFA form fields in a PDF, assign sample data to each field, and save the updated document.",
+      "tags": [
+        "xfa",
+        "form",
+        "fill",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.XfaForm",
+        "Aspose.Pdf.Forms.XfaForm.FieldNames",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72788"
+    },
+    "set-xfa-fields-in-pdf": {
+      "title": "Set XFA Fields in PDF",
+      "filename": "set-xfa-fields-in-pdf.cs",
+      "description": "Loads a PDF document, assigns values to XFA form fields using the indexer syntax, and saves the updated file as xfa_set.pdf.",
+      "tags": [
+        "XFA",
+        "form-fields",
+        "Aspose.Pdf",
+        "C#",
+        "PDF"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.XfaForm"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72789"
+    },
+    "convert-xfa-to-acroform": {
+      "title": "Convert XFA Form to AcroForm",
+      "filename": "convert-xfa-to-acroform.cs",
+      "description": "Shows how to load a PDF containing an XFA form, change it to a standard AcroForm by setting Form.Type and ignoring the needs‑rendering warning, and then save the updated PDF.",
+      "tags": [
+        "xfa",
+        "acroform",
+        "conversion",
+        "pdf",
+        "aspose.pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Form.Type",
+        "Aspose.Pdf.Forms.FormType",
+        "Aspose.Pdf.Forms.Form.IgnoreNeedsRendering"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72791"
+    },
+    "create-acroform-pdf-with-text-field": {
+      "title": "Create AcroForm PDF with a Text Field and Max Length",
+      "filename": "create-acroform-pdf-with-text-field.cs",
+      "description": "Demonstrates how to generate a PDF containing an AcroForm, add a TextBoxField named \"CustomerName\" with a maximum length of 20 characters, and save the document.",
+      "tags": [
+        "acroform",
+        "textboxfield",
+        "maxlen",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72792"
+    },
+    "create-acroform-checkbox-symbol": {
+      "title": "Create AcroForm PDF with Symbol Checkbox",
+      "filename": "create-acroform-checkbox-symbol.cs",
+      "description": "Demonstrates how to create a PDF with an AcroForm, add a checkbox field named \"Agree\", set its visual font to Symbol, and save the document.",
+      "tags": [
+        "acroform",
+        "checkbox",
+        "symbol-font",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Forms.DefaultAppearance",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72793"
+    },
+    "populate-pdf-acroform-from-json": {
+      "title": "Populate PDF AcroForm from JSON and Modify a Field",
+      "filename": "populate-pdf-acroform-from-json.cs",
+      "description": "The example loads a PDF containing an AcroForm, fills its fields using name/value pairs from a JSON file, updates a specific field, and saves the result as a new PDF.",
+      "tags": [
+        "pdf",
+        "acroform",
+        "json",
+        "form-filling",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.Form.HasField",
+        "Aspose.Pdf.Forms.Form.Item",
+        "Aspose.Pdf.Forms.Field.Value"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72794"
+    },
+    "export-import-pdf-form-data-json": {
+      "title": "Export and Import PDF Form Data Using JSON",
+      "filename": "export-import-pdf-form-data-json.cs",
+      "description": "Demonstrates loading a PDF with an AcroForm, exporting its field values to a JSON file, importing modified JSON back into the form, and saving the updated PDF.",
+      "tags": [
+        "pdf",
+        "acroform",
+        "json",
+        "export",
+        "import"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Form.ExportToJson",
+        "Aspose.Pdf.Form.ImportFromJson",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72795"
+    },
+    "fill-xfa-pdf-form-from-json": {
+      "title": "Fill XFA PDF Form Using JSON Data",
+      "filename": "fill-xfa-pdf-form-from-json.cs",
+      "description": "Demonstrates loading an XFA‑based PDF, reading field values from a JSON file, populating the XFA form fields, and saving the result as a new PDF.",
+      "tags": [
+        "XFA",
+        "form-filling",
+        "JSON",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.XFA",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72796"
+    },
+    "export-import-xfdf-form-data": {
+      "title": "Export and Import XFDF Form Data in a PDF",
+      "filename": "export-import-xfdf-form-data.cs",
+      "description": "Demonstrates how to export AcroForm data from a PDF to XFDF, modify a field value, import the updated XFDF back into the PDF, and save the result.",
+      "tags": [
+        "xfdf",
+        "acroform",
+        "pdf",
+        "form-data",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.ExportAnnotationsToXfdf",
+        "Aspose.Pdf.Document.ImportAnnotationsFromXfdf",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72798"
+    },
+    "extract-xfa-form-field-names": {
+      "title": "Extract XFA Form Field Names from PDF",
+      "filename": "extract-xfa-form-field-names.cs",
+      "description": "Demonstrates loading a PDF with an XFA form, retrieving all XFA field names, writing them to a text file, and saving the unchanged PDF.",
+      "tags": [
+        "XFA",
+        "form-fields",
+        "Aspose.Pdf",
+        "PDF",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.XFA",
+        "Aspose.Pdf.XFA.FieldNames",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72799"
+    },
+    "create-numeric-textbox-field-pdf": {
+      "title": "Create Numeric TextBox Field in AcroForm PDF",
+      "filename": "create-numeric-textbox-field-pdf.cs",
+      "description": "Demonstrates how to create an AcroForm PDF, add a numeric TextBoxField named \"Quantity\" with a maximum length of 5 characters, and save the document.",
+      "tags": [
+        "AcroForm",
+        "TextBoxField",
+        "Numeric",
+        "Aspose.Pdf",
+        "PDF"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72801"
+    },
+    "create-pdf-with-textbox-form-field": {
+      "title": "Create PDF with TextBox Form Field",
+      "filename": "create-pdf-with-textbox-form-field.cs",
+      "description": "Shows how to create a new PDF, add a TextBox form field named 'CustomerName' with the value 'Alice', apply basic styling, and save the document as CustomerForm.pdf.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Forms.DefaultAppearance",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72802"
+    },
+    "add-email-textbox-form-field": {
+      "title": "Add Email TextBox Form Field to PDF",
+      "filename": "add-email-textbox-form-field.cs",
+      "description": "Shows how to create a new PDF, insert a TextBox form field named 'Email' with a tooltip, and save the document as EmailForm.pdf using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72803"
+    },
+    "create-pdf-with-textbox-form-fields": {
+      "title": "Create PDF with TextBox Form Fields",
+      "filename": "create-pdf-with-textbox-form-fields.cs",
+      "description": "Shows how to create a new PDF document, add TextBox form fields for address and phone, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form-fields",
+        "textbox",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72804"
+    },
+    "add-gender-radio-button-to-pdf": {
+      "title": "Add Gender Radio Button Field to PDF",
+      "filename": "add-gender-radio-button-to-pdf.cs",
+      "description": "Demonstrates how to create a new PDF document, add a radio button group for gender selection with \"Male\" and \"Female\" options, and save the file.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "csharp",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.RadioButtonField.AddOption",
+        "Aspose.Pdf.Forms.RadioButtonField.Selected",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72805"
+    },
+    "create-pdf-payment-method-radio-buttons": {
+      "title": "Create PDF with Payment Method Radio Buttons",
+      "filename": "create-pdf-payment-method-radio-buttons.cs",
+      "description": "Demonstrates how to create a PDF, add a radio button field with multiple options, set a default selection, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "radio-button",
+        "form",
+        "aspose.pdf",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.RadioButtonField.AddOption",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72806"
+    },
+    "add-captioned-radio-button-to-pdf": {
+      "title": "Add Captioned Radio Button to PDF Form",
+      "filename": "add-captioned-radio-button-to-pdf.cs",
+      "description": "Demonstrates creating a PDF, adding a radio button option with a visible caption using its widget annotation, and saving the document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "caption",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.RadioButtonOptionField",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72807"
+    },
+    "create-pdf-with-checkbox-fields": {
+      "title": "Create PDF with Checkbox Form Fields",
+      "filename": "create-pdf-with-checkbox-fields.cs",
+      "description": "Demonstrates how to generate a PDF, add grouped checkbox fields (OptionA, OptionB, OptionC), set the checked state for specific options, and save the document.",
+      "tags": [
+        "pdf",
+        "checkbox",
+        "form",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.FormCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72808"
+    },
+    "add-checked-checkbox-to-pdf": {
+      "title": "Add a Checked Checkbox Form Field to a PDF",
+      "filename": "add-checked-checkbox-to-pdf.cs",
+      "description": "Demonstrates how to create a new PDF document, add a checkbox form field named 'Subscribe', set it to checked, and save the file.",
+      "tags": [
+        "pdf",
+        "checkbox",
+        "form-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72809"
+    },
+    "add-country-combobox-to-pdf": {
+      "title": "Add Country ComboBox to PDF",
+      "filename": "add-country-combobox-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF document, place a ComboBox form field named \"Country\" on a page, populate it with options, and save the file.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72810"
+    },
+    "add-language-combobox-to-pdf": {
+      "title": "Add Language ComboBox to PDF",
+      "filename": "add-language-combobox-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF document, add a ComboBox form field named 'Language' with English, Spanish, and French options, set the default selection, and save the file.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Forms.ComboBoxField.Selected",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72811"
+    },
+    "add-listbox-form-field-to-pdf__v6": {
+      "title": "Add ListBox Form Field to PDF",
+      "filename": "add-listbox-form-field-to-pdf__v6.cs",
+      "description": "Shows how to create a new PDF, insert a ListBox form field named \"Colors\" with the options Red, Green, and Blue, and save the file as ColorList.pdf.",
+      "tags": [
+        "listbox",
+        "form",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.AddOption",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72812"
+    },
+    "add-listbox-to-pdf": {
+      "title": "Add ListBox Form Field to PDF and Select an Item",
+      "filename": "add-listbox-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF, insert a ListBox form field with options, set a selected entry, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "listbox",
+        "form-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.AddOption",
+        "Aspose.Pdf.Forms.ListBoxField.Selected",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72813"
+    },
+    "create-and-sign-pdf-with-signature-field": {
+      "title": "Create and Sign PDF with a Signature Field",
+      "filename": "create-and-sign-pdf-with-signature-field.cs",
+      "description": "Demonstrates how to create a new PDF, add a signature field named 'Approval', generate a self‑signed certificate in memory, and apply a PKCS#7 digital signature using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "digital-signature",
+        "signature-field",
+        "aspose-pdf",
+        "self-signed-certificate"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72814"
+    },
+    "add-date-textbox-field-to-pdf": {
+      "title": "Add Date TextBox Form Field to PDF",
+      "filename": "add-date-textbox-field-to-pdf.cs",
+      "description": "Demonstrates how to create a new PDF, add a TextBox form field named \"Date\" with a tooltip, set its appearance, and save the document.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "textbox",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.Border",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72815"
+    },
+    "update-textbox-field-in-pdf-form": {
+      "title": "Update TextBox Field in PDF Form",
+      "filename": "update-textbox-field-in-pdf-form.cs",
+      "description": "Demonstrates loading a PDF form, locating a TextBoxField named 'Name', setting its value to 'Bob', and saving the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.FormField",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72816"
+    },
+    "set-pdf-checkbox-checked": {
+      "title": "Set PDF Checkbox Field to Checked",
+      "filename": "set-pdf-checkbox-checked.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating a checkbox form field by name, marking it as checked, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "checkbox",
+        "aspose.pdf",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.Form"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72817"
+    },
+    "set-listbox-selection-in-pdf-form": {
+      "title": "Set ListBox Selection in PDF Form",
+      "filename": "set-listbox-selection-in-pdf-form.cs",
+      "description": "Shows how to load a PDF, locate a ListBox form field, set its selected item, and save the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "listbox",
+        "selection",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.ListBoxField.SelectedItems",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72818"
+    },
+    "set-radio-button-value-in-pdf-form": {
+      "title": "Set Radio Button Value in PDF Form",
+      "filename": "set-radio-button-value-in-pdf-form.cs",
+      "description": "Demonstrates loading a PDF, locating a radio button form field, setting its selected value, and saving the updated document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.RadioButtonField.Value"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72819"
+    },
+    "add-tooltip-to-pdf-form-field": {
+      "title": "Add Tooltip to PDF Form Field",
+      "filename": "add-tooltip-to-pdf-form-field.cs",
+      "description": "Shows how to load a PDF, locate the 'PhoneNumber' form field, set its tooltip using the AlternateName property, and save the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "tooltip",
+        "field",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72820"
+    },
+    "create-pdf-form-with-textbox-checkbox-combobox": {
+      "title": "Create PDF Form with TextBox, Checkbox, and ComboBox",
+      "filename": "create-pdf-form-with-textbox-checkbox-combobox.cs",
+      "description": "Demonstrates how to create a new PDF document, add AcroForm fields (a text box, a checkbox, and a combo box), set their default values, and save the file.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "checkbox",
+        "combobox"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72821"
+    },
+    "create-pdf-with-checkboxes": {
+      "title": "Create PDF with Checkboxes and Set Default Selections",
+      "filename": "create-pdf-with-checkboxes.cs",
+      "description": "Demonstrates how to generate a PDF, add three checkbox form fields, set the checked state for specific boxes, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "checkbox",
+        "form-fields",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72822"
+    },
+    "add-radio-button-field-to-pdf": {
+      "title": "Add Radio Button Field to PDF",
+      "filename": "add-radio-button-field-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF document, add a radio‑button form field with \"Free\" and \"Premium\" options, set a default selection, and save the file.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.RadioButtonField.AddOption",
+        "Aspose.Pdf.Forms.RadioButtonField.Selected",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72823"
+    },
+    "add-combobox-form-field-to-pdf": {
+      "title": "Add ComboBox Form Field to PDF",
+      "filename": "add-combobox-form-field-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF, insert a ComboBox form field named 'Department' with options, pre‑select an item, and save the document.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Forms.ComboBoxField.Selected",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72824"
+    },
+    "add-listbox-to-pdf-form__v2": {
+      "title": "Add ListBox to PDF Form",
+      "filename": "add-listbox-to-pdf-form__v2.cs",
+      "description": "Shows how to create a PDF, insert a ListBox form field with options, set a default selection, and save the document using Aspose.Pdf.",
+      "tags": [
+        "listbox",
+        "pdf-form",
+        "aspose-pdf",
+        "csharp",
+        "form-field"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.AddOption",
+        "Aspose.Pdf.Forms.ListBoxField.Selected",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72825"
+    },
+    "set-textboxfield-value-tooltip": {
+      "title": "Set TextBoxField Value and Tooltip in PDF Form",
+      "filename": "set-textboxfield-value-tooltip.cs",
+      "description": "Demonstrates loading a PDF, locating a TextBoxField named 'EmployeeID', assigning a value and a tooltip, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textboxfield",
+        "tooltip",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.TextBoxField.Value",
+        "Aspose.Pdf.Forms.TextBoxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72826"
+    },
+    "set-listbox-selection-in-pdf-form__v2": {
+      "title": "Set ListBox Selection in PDF Form",
+      "filename": "set-listbox-selection-in-pdf-form__v2.cs",
+      "description": "Loads a PDF form, locates the ListBox field named \"Rating\", selects the fifth item, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "listbox",
+        "selection",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.ListBoxField.SelectedItems",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72827"
+    },
+    "set-radio-button-value-in-pdf-form__v2": {
+      "title": "Set Radio Button Value in PDF Form",
+      "filename": "set-radio-button-value-in-pdf-form__v2.cs",
+      "description": "Demonstrates loading a PDF, locating a RadioButtonField named 'TravelMode', setting its value to 'Air', and saving the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.RadioButtonField.Value"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72828"
+    },
+    "add-textbox-form-field-to-pdf": {
+      "title": "Add TextBox Form Field to PDF",
+      "filename": "add-textbox-form-field-to-pdf.cs",
+      "description": "Demonstrates how to create a new PDF document, place a TextBox form field with a tooltip on a page, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "textbox",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72829"
+    },
+    "add-priority-radio-button-to-pdf": {
+      "title": "Add Radio Button Field to PDF Form",
+      "filename": "add-priority-radio-button-to-pdf.cs",
+      "description": "Demonstrates creating a PDF, adding a radio‑button group named 'Priority' with High, Medium, and Low options, setting the default selection, and saving the document.",
+      "tags": [
+        "pdf",
+        "radio-button",
+        "form",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.RadioButtonField.AddOption",
+        "Aspose.Pdf.Forms.RadioButtonField.Selected",
+        "Aspose.Pdf.Forms.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72830"
+    },
+    "create-pdf-with-grouped-checkboxes": {
+      "title": "Create PDF with Grouped Checkboxes and Set Default Selection",
+      "filename": "create-pdf-with-grouped-checkboxes.cs",
+      "description": "Demonstrates how to generate a new PDF, add three checkbox form fields (OptionX, OptionY, OptionZ), set OptionY as checked by default, and save the document.",
+      "tags": [
+        "pdf",
+        "checkbox",
+        "form-fields",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72831"
+    },
+    "add-currency-combobox-to-pdf": {
+      "title": "Add Currency ComboBox to PDF",
+      "filename": "add-currency-combobox-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF document, add a ComboBox form field with currency options, set a default value, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form",
+        "aspose-pdf",
+        "currency"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72832"
+    },
+    "add-listbox-to-pdf-select-item": {
+      "title": "Add ListBox Form Field to PDF and Preselect an Option",
+      "filename": "add-listbox-to-pdf-select-item.cs",
+      "description": "Creates a new PDF, adds a ListBox form field named 'Departments' with three options, selects the third option, and saves the document as DepartmentList.pdf.",
+      "tags": [
+        "listbox",
+        "form-field",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.AddOption",
+        "Aspose.Pdf.Forms.ListBoxField.Selected",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72833"
+    },
+    "create-pdf-with-digital-signature": {
+      "title": "Create PDF with a Digital Signature Field and Sign It",
+      "filename": "create-pdf-with-digital-signature.cs",
+      "description": "Demonstrates how to generate a PDF, add a signature field, configure PKCS#7 signing using a self‑signed certificate, and save the signed document.",
+      "tags": [
+        "pdf",
+        "digital-signature",
+        "signature-field",
+        "certificate",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7",
+        "Aspose.Pdf.Forms.SignatureField.Sign",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72834"
+    },
+    "set-textbox-value-tooltip-pdf-form": {
+      "title": "Set TextBox Field Value and Tooltip in PDF Form",
+      "filename": "set-textbox-value-tooltip-pdf-form.cs",
+      "description": "Demonstrates loading a PDF, locating a TextBox form field, assigning a value and a tooltip, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72835"
+    },
+    "set-radio-button-value-tooltip": {
+      "title": "Set Radio Button Value and Tooltip in PDF Form",
+      "filename": "set-radio-button-value-tooltip.cs",
+      "description": "Loads a PDF, finds a radio button field, selects the \"Satisfied\" option, adds a tooltip, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.RadioButtonOptionCollection",
+        "Aspose.Pdf.Forms.RadioButtonOption",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72836"
+    },
+    "set-combobox-selection-in-pdf-form": {
+      "title": "Set ComboBox Selection in PDF Form",
+      "filename": "set-combobox-selection-in-pdf-form.cs",
+      "description": "Demonstrates loading a PDF, locating a ComboBox form field by name, setting its selected value, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "combobox",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.FormField"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72837"
+    },
+    "set-listbox-selected-item-in-pdf-form": {
+      "title": "Set ListBox Selected Item in PDF Form",
+      "filename": "set-listbox-selected-item-in-pdf-form.cs",
+      "description": "The example loads a PDF document, retrieves the ListBox form field named 'Categories', sets its selected item to the fourth entry, and saves the updated PDF.",
+      "tags": [
+        "pdf",
+        "form",
+        "listbox",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.SelectedItems"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72838"
+    },
+    "sign-pdf-signature-field-with-tooltip": {
+      "title": "Sign PDF Signature Field and Add Tooltip",
+      "filename": "sign-pdf-signature-field-with-tooltip.cs",
+      "description": "The example loads a PDF, locates the signature field named 'Signer', sets a tooltip via the AlternateName property, applies a PKCS#7 digital signature, and saves the signed document.",
+      "tags": [
+        "pdf",
+        "digital-signature",
+        "signature-field",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7",
+        "Aspose.Pdf.Forms.SignatureField.Sign",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72839"
+    },
+    "create-pdf-with-email-textbox-field": {
+      "title": "Create PDF with Email TextBox Form Field",
+      "filename": "create-pdf-with-email-textbox-field.cs",
+      "description": "Shows how to generate a PDF, add a TextBoxField named 'Email' with a tooltip and default value, and save the file.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "aspnet",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72840"
+    },
+    "create-pdf-with-radio-button": {
+      "title": "Create PDF with Radio Button Field",
+      "filename": "create-pdf-with-radio-button.cs",
+      "description": "Shows how to generate a PDF, add a radio button group named 'Delivery' with 'Standard' and 'Express' options, set the default selection, and save the document.",
+      "tags": [
+        "pdf",
+        "radio-button",
+        "form",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72841"
+    },
+    "add-weekday-checkboxes-to-pdf": {
+      "title": "Add Weekday Checkbox Fields to PDF",
+      "filename": "add-weekday-checkboxes-to-pdf.cs",
+      "description": "Demonstrates creating a PDF document, adding grouped checkbox form fields for Monday, Tuesday and Wednesday, setting their checked states, and saving the file.",
+      "tags": [
+        "pdf",
+        "checkbox",
+        "form-fields",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72842"
+    },
+    "create-pdf-with-combobox-size-selection": {
+      "title": "Create PDF with Size ComboBox and Preselect Large",
+      "filename": "create-pdf-with-combobox-size-selection.cs",
+      "description": "Demonstrates how to generate a PDF, add a ComboBox form field named 'Size' with options Small, Medium, Large, pre‑select the Large option, and save the document.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Forms.ComboBoxField.Selected",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72843"
+    },
+    "add-listbox-form-field-to-pdf__v7": {
+      "title": "Add ListBox Form Field to PDF and Set Selected Item",
+      "filename": "add-listbox-form-field-to-pdf__v7.cs",
+      "description": "Demonstrates how to create a PDF, add a ListBox form field with multiple language options, select a default item, and save the document using Aspose.Pdf for .NET.",
+      "tags": [
+        "listbox",
+        "form-field",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.AddOption",
+        "Aspose.Pdf.Forms.ListBoxField.Selected",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72844"
+    },
+    "create-pdf-with-signature-field": {
+      "title": "Create PDF with Signature Field and Tooltip",
+      "filename": "create-pdf-with-signature-field.cs",
+      "description": "Demonstrates how to generate a PDF, add a signature form field named 'Approval', set a tooltip, and save the document as ApprovedSignature.pdf.",
+      "tags": [
+        "pdf",
+        "signature",
+        "form",
+        "tooltip",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Form.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72845"
+    },
+    "set-textboxfield-value-in-pdf-form": {
+      "title": "Set TextBoxField Value in PDF Form",
+      "filename": "set-textboxfield-value-in-pdf-form.cs",
+      "description": "Demonstrates loading a PDF, locating a TextBoxField named 'Comments', setting its value, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textboxfield",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.TextBoxField.Value"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72846"
+    },
+    "disable-checkbox-add-tooltip": {
+      "title": "Disable Checkbox Field and Add Tooltip in PDF",
+      "filename": "disable-checkbox-add-tooltip.cs",
+      "description": "Demonstrates loading a PDF, locating a checkbox form field, unchecking it, setting a tooltip via the AlternateName property, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "checkbox",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Forms.CheckboxField.Checked",
+        "Aspose.Pdf.Forms.CheckboxField.AlternateName"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72847"
+    },
+    "select-listbox-item-in-pdf-form": {
+      "title": "Select ListBox Item in PDF Form",
+      "filename": "select-listbox-item-in-pdf-form.cs",
+      "description": "Loads a PDF form, selects the first option of the ListBox field named \"Sizes\", and saves the updated PDF as a new file.",
+      "tags": [
+        "pdf",
+        "form",
+        "listbox",
+        "selection",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.ListBoxField.SelectedItems",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72848"
+    },
+    "set-radio-button-value-and-tooltip": {
+      "title": "Set Radio Button Value and Tooltip in PDF Form",
+      "filename": "set-radio-button-value-and-tooltip.cs",
+      "description": "Loads a PDF form, selects the \"CreditCard\" option of a radio button field named \"Method\", adds a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.Option",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72849"
+    },
+    "add-address-textbox-form-field": {
+      "title": "Add TextBox Form Field to PDF",
+      "filename": "add-address-textbox-form-field.cs",
+      "description": "Demonstrates creating a PDF document, adding a TextBox form field named 'Address' with a tooltip and default value, and saving the file as AddressForm.pdf.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "textbox",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72850"
+    },
+    "add-radio-button-field-to-pdf__v2": {
+      "title": "Add Radio Button Field to PDF",
+      "filename": "add-radio-button-field-to-pdf__v2.cs",
+      "description": "Demonstrates how to create a PDF document, add a radio button form field with \"Positive\" and \"Negative\" options, set a default selection, and save the file.",
+      "tags": [
+        "pdf",
+        "radio-button",
+        "form",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.RadioButtonField.AddOption",
+        "Aspose.Pdf.Forms.RadioButtonField.Selected",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72851"
+    },
+    "add-agree-disagree-checkboxes": {
+      "title": "Add Agree/Disagree Checkboxes to a PDF",
+      "filename": "add-agree-disagree-checkboxes.cs",
+      "description": "Demonstrates how to create a PDF, add two checkbox form fields (Agree and Disagree), pre‑check the Agree box, and save the document.",
+      "tags": [
+        "pdf",
+        "checkbox",
+        "form-fields",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72852"
+    },
+    "add-country-combobox-to-pdf__v2": {
+      "title": "Add Country ComboBox to PDF",
+      "filename": "add-country-combobox-to-pdf__v2.cs",
+      "description": "Demonstrates how to create a PDF document, add a ComboBox form field with country options, set a default selection, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form",
+        "aspnet",
+        "acrofom"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Forms.ComboBoxField.Selected",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72853"
+    },
+    "add-listbox-form-field-to-pdf__v8": {
+      "title": "Add ListBox Form Field to PDF",
+      "filename": "add-listbox-form-field-to-pdf__v8.cs",
+      "description": "Demonstrates how to create a PDF, add a ListBox form field with options, select an item, and save the document using Aspose.Pdf for .NET.",
+      "tags": [
+        "listbox",
+        "form-field",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.AddOption",
+        "Aspose.Pdf.Forms.ListBoxField.SelectedItems",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72854"
+    },
+    "create-pdf-signature-field-in-memory": {
+      "title": "Create PDF with Signature Field and Sign Using In-Memory Certificate",
+      "filename": "create-pdf-signature-field-in-memory.cs",
+      "description": "Demonstrates how to generate a PDF, add a signature field named \"Approval\" with a tooltip, and sign it using a self‑signed certificate stored in memory.",
+      "tags": [
+        "signature",
+        "pdf",
+        "pkcs7",
+        "certificate",
+        "forms"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72855"
+    },
+    "set-textbox-value-and-tooltip": {
+      "title": "Set TextBox Field Value and Tooltip in PDF Form",
+      "filename": "set-textbox-value-and-tooltip.cs",
+      "description": "Loads a PDF form, finds the TextBoxField named \"Username\", sets its value to \"admin\" and adds a tooltip via the AlternateName property, then saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.TextBoxField.Value",
+        "Aspose.Pdf.Forms.TextBoxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72856"
+    },
+    "set-radio-button-value-and-tooltip__v2": {
+      "title": "Set Radio Button Value and Tooltip in PDF Form",
+      "filename": "set-radio-button-value-and-tooltip__v2.cs",
+      "description": "Loads a PDF, selects a specific option in a radio button form field, adds a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.Option",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.RadioButtonField.AlternateName"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72857"
+    },
+    "set-combobox-selection-tooltip": {
+      "title": "Set ComboBox Selection and Tooltip in PDF Form",
+      "filename": "set-combobox-selection-tooltip.cs",
+      "description": "Loads a PDF, finds a ComboBox form field named \"Theme\", selects the \"Dark\" option, adds a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "forms",
+        "combobox",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.Option",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72858"
+    },
+    "set-checkbox-field-tooltip": {
+      "title": "Set Checkbox Field and Tooltip in PDF Form",
+      "filename": "set-checkbox-field-tooltip.cs",
+      "description": "Loads a PDF, finds a checkbox form field, checks it, assigns a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "checkbox",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72859"
+    },
+    "set-listbox-selection-tooltip": {
+      "title": "Set ListBox Selection and Tooltip in PDF Form",
+      "filename": "set-listbox-selection-tooltip.cs",
+      "description": "Loads a PDF, finds a ListBox form field, sets its selected item, adds a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "listbox",
+        "pdf-form",
+        "selection",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72860"
+    },
+    "sign-pdf-field-add-tooltip": {
+      "title": "Sign PDF Signature Field and Add Tooltip",
+      "filename": "sign-pdf-field-add-tooltip.cs",
+      "description": "Loads a PDF, locates a signature field named 'Signer', sets a tooltip via the AlternateName property, applies a PKCS#7 digital signature, and saves the signed document.",
+      "tags": [
+        "pdf",
+        "digital-signature",
+        "signature-field",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7",
+        "Aspose.Pdf.Forms.SignatureCustomAppearance",
+        "Aspose.Pdf.Forms.SignatureField.Sign"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72861"
+    },
+    "add-phone-textbox-form-field": {
+      "title": "Add Phone TextBox Form Field to PDF",
+      "filename": "add-phone-textbox-form-field.cs",
+      "description": "Demonstrates how to create a PDF document, add a TextBox form field named 'Phone' with a tooltip and default value, and save the file.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72862"
+    },
+    "add-subscription-radio-button-to-pdf": {
+      "title": "Add Subscription Radio Button Group to PDF",
+      "filename": "add-subscription-radio-button-to-pdf.cs",
+      "description": "Demonstrates creating a PDF, adding a radio button field with three subscription options, setting a default selection, and saving the document.",
+      "tags": [
+        "pdf",
+        "forms",
+        "radiobutton",
+        "csharp",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.RadioButtonField.AddOption",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72863"
+    },
+    "create-pdf-with-grouped-checkboxes__v2": {
+      "title": "Create PDF with Grouped Checkboxes and Labels",
+      "filename": "create-pdf-with-grouped-checkboxes__v2.cs",
+      "description": "Demonstrates how to generate a PDF, add multiple checkbox form fields, set their checked state, and add text labels using Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "checkbox",
+        "form-fields",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Form"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72864"
+    },
+    "add-language-combobox-to-pdf__v2": {
+      "title": "Add Language ComboBox to PDF",
+      "filename": "add-language-combobox-to-pdf__v2.cs",
+      "description": "Demonstrates how to create a PDF document, insert a ComboBox form field with language options, set a default selection, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form",
+        "csharp",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72865"
+    },
+    "add-and-sign-pdf-signature-field": {
+      "title": "Add and Sign a Signature Field in PDF",
+      "filename": "add-and-sign-pdf-signature-field.cs",
+      "description": "The example creates a PDF document, adds a signature field named 'Contract', sets a tooltip, configures signing parameters using a self‑signed certificate, signs the field, and saves the signed PDF.",
+      "tags": [
+        "signature",
+        "pdf",
+        "forms",
+        "digital-signature",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7",
+        "Aspose.Pdf.Forms.SignatureField.Sign",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72866"
+    },
+    "update-email-textboxfield-tooltip": {
+      "title": "Update Email TextBoxField Value and Tooltip in PDF Form",
+      "filename": "update-email-textboxfield-tooltip.cs",
+      "description": "Demonstrates how to load a PDF, locate a TextBoxField named 'Email', set its value, add a tooltip via the AlternateName property, and save the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textboxfield",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.TextBoxField.Value",
+        "Aspose.Pdf.Forms.TextBoxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72867"
+    },
+    "set-checkbox-field-tooltip__v2": {
+      "title": "Set Checkbox Field and Tooltip in PDF Form",
+      "filename": "set-checkbox-field-tooltip__v2.cs",
+      "description": "Loads a PDF form, checks a checkbox field named \"Recommend\", adds a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "checkbox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.CheckboxField.Checked",
+        "Aspose.Pdf.Forms.CheckboxField.AlternateName"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72868"
+    },
+    "set-listbox-selected-item-tooltip": {
+      "title": "Set ListBox Selected Item and Tooltip in PDF Form",
+      "filename": "set-listbox-selected-item-tooltip.cs",
+      "description": "Demonstrates loading a PDF, locating a ListBox form field, selecting an item by index, adding a tooltip via the AlternateName property, and saving the updated document.",
+      "tags": [
+        "listbox",
+        "pdf-form",
+        "tooltip",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form.HasField",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.SelectedItems",
+        "Aspose.Pdf.Forms.ListBoxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72869"
+    },
+    "set-radiobutton-value-tooltip-pdf": {
+      "title": "Set RadioButton Field Value and Tooltip in PDF",
+      "filename": "set-radiobutton-value-tooltip-pdf.cs",
+      "description": "Demonstrates loading a PDF, locating a radio button form field, setting its selected value to 'PayPal', adding a tooltip via the AlternateName property, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.RadioButtonField.Value",
+        "Aspose.Pdf.Forms.RadioButtonField.AlternateName"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72870"
+    },
+    "add-textbox-form-field-to-pdf__v2": {
+      "title": "Add TextBox Form Field to PDF",
+      "filename": "add-textbox-form-field-to-pdf__v2.cs",
+      "description": "Demonstrates how to create a PDF document, add a TextBox form field with a tooltip and default value, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "textbox",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.Form.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72871"
+    },
+    "add-radio-button-field-to-pdf__v3": {
+      "title": "Add Radio Button Field to PDF",
+      "filename": "add-radio-button-field-to-pdf__v3.cs",
+      "description": "Demonstrates how to create a PDF document, add a radio button group with three options, set a default selection, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.RadioButtonField.AddOption",
+        "Aspose.Pdf.Forms.RadioButtonField.Selected",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72872"
+    },
+    "add-checkbox-fields-to-pdf": {
+      "title": "Add Checkbox Fields to PDF and Set Default Selection",
+      "filename": "add-checkbox-fields-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF, add multiple checkbox form fields with labels, set one checkbox as checked, and save the document using Aspose.PDF for .NET.",
+      "tags": [
+        "checkbox",
+        "form",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72873"
+    },
+    "add-department-combobox-to-pdf": {
+      "title": "Add Department ComboBox Form Field to PDF",
+      "filename": "add-department-combobox-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF document, add a ComboBox form field with predefined options, set a default selection, and save the file using Aspose.PDF for .NET.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Forms.ComboBoxField.Selected",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72874"
+    },
+    "add-listbox-to-pdf-select-role": {
+      "title": "Add ListBox Form Field to PDF and Preselect a Role",
+      "filename": "add-listbox-to-pdf-select-role.cs",
+      "description": "Demonstrates how to create a PDF, add a ListBox form field with role options, set the default selected item, and save the document using Aspose.Pdf.",
+      "tags": [
+        "listbox",
+        "pdf-form",
+        "aspnet",
+        "aspdf",
+        "form-field"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.AddOption",
+        "Aspose.Pdf.Forms.ListBoxField.Selected",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72875"
+    },
+    "add-signature-field-with-tooltip": {
+      "title": "Add Signature Field with Tooltip to PDF",
+      "filename": "add-signature-field-with-tooltip.cs",
+      "description": "Demonstrates how to create a new PDF, add a signature form field named 'Approval', set its tooltip via AlternateName, and save the document as ApprovedSignature.pdf.",
+      "tags": [
+        "signature",
+        "form",
+        "tooltip",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72876"
+    },
+    "update-textboxfield-value-tooltip": {
+      "title": "Update TextBoxField Value and Tooltip in PDF Form",
+      "filename": "update-textboxfield-value-tooltip.cs",
+      "description": "Demonstrates loading a PDF, locating a TextBoxField named \"FirstName\", setting its value to \"John\", adding a tooltip via the AlternateName property, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textboxfield",
+        "tooltip",
+        "aspose.pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.TextBoxField.Value",
+        "Aspose.Pdf.Forms.TextBoxField.AlternateName"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72877"
+    },
+    "set-pdf-checkbox-tooltip": {
+      "title": "Set PDF Checkbox as Checked and Add Tooltip",
+      "filename": "set-pdf-checkbox-tooltip.cs",
+      "description": "Demonstrates loading a PDF, locating a checkbox form field, marking it as checked, assigning a tooltip via the AlternateName property, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "checkbox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72878"
+    },
+    "set-shipping-combobox-express": {
+      "title": "Set Shipping ComboBox to Express in PDF Form",
+      "filename": "set-shipping-combobox-express.cs",
+      "description": "Loads a PDF form, finds the 'Shipping' ComboBox field, sets its selected value to 'Express' and adds a tooltip via the AlternateName property, then saves the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "combobox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72879"
+    },
+    "set-listbox-selection-and-tooltip": {
+      "title": "Set ListBox Selection and Tooltip in PDF Form",
+      "filename": "set-listbox-selection-and-tooltip.cs",
+      "description": "Demonstrates loading a PDF, locating a ListBox form field, setting its selected item, adding a tooltip via the AlternateName property, and saving the updated document.",
+      "tags": [
+        "listbox",
+        "pdf-form",
+        "selection",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.SelectedItems",
+        "Aspose.Pdf.Forms.ListBoxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72880"
+    },
+    "sign-pdf-form-field-set-tooltip": {
+      "title": "Sign PDF Form Field and Set Tooltip",
+      "filename": "sign-pdf-form-field-set-tooltip.cs",
+      "description": "Loads a PDF, locates a signature form field, sets a tooltip via the AlternateName property, applies a PKCS#7 digital signature, and saves the signed document.",
+      "tags": [
+        "pdf",
+        "digital-signature",
+        "form-field",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7",
+        "Aspose.Pdf.Forms.SignatureField.Sign",
+        "Aspose.Pdf.Forms.SignatureField.AlternateName"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72881"
+    },
+    "add-textboxfield-with-tooltip-to-pdf": {
+      "title": "Add TextBoxField with Tooltip to PDF",
+      "filename": "add-textboxfield-with-tooltip-to-pdf.cs",
+      "description": "Creates a new PDF document, adds a TextBoxField named 'ProjectID' with a tooltip and default value, and saves it as ProjectIDForm.pdf.",
+      "tags": [
+        "pdf",
+        "form",
+        "textboxfield",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72882"
+    },
+    "create-pdf-with-radio-button__v2": {
+      "title": "Create PDF with Radio Button Form Field",
+      "filename": "create-pdf-with-radio-button__v2.cs",
+      "description": "Shows how to generate a PDF, add a radio button field named 'Status' with 'Open' and 'Closed' options, set the default selection, and save the document.",
+      "tags": [
+        "pdf",
+        "radio-button",
+        "form-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.RadioButtonField.AddOption",
+        "Aspose.Pdf.Forms.RadioButtonField.Selected",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72883"
+    },
+    "create-pdf-with-grouped-yes-no-checkboxes": {
+      "title": "Create PDF with Grouped Yes/No Checkboxes",
+      "filename": "create-pdf-with-grouped-yes-no-checkboxes.cs",
+      "description": "Shows how to generate a PDF, add two checkbox fields (Yes and No) that share a logical group, set the Yes checkbox as checked, and save the document.",
+      "tags": [
+        "pdf",
+        "checkbox",
+        "form",
+        "group",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Forms.Form.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72884"
+    },
+    "add-priority-combobox-to-pdf": {
+      "title": "Add Priority ComboBox to PDF",
+      "filename": "add-priority-combobox-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF document, add a ComboBox form field named \"Priority\" with options Low, Medium, High, set the default selection, and save the file.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.Form.Add",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72885"
+    },
+    "add-signature-field-with-tooltip__v2": {
+      "title": "Add Signature Field with Tooltip to PDF",
+      "filename": "add-signature-field-with-tooltip__v2.cs",
+      "description": "Demonstrates how to create a PDF, add a signature form field named 'Approval', set a tooltip via the AlternateName property, and save the document.",
+      "tags": [
+        "signature",
+        "form",
+        "tooltip",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72886"
+    },
+    "fill-pdf-textbox-field-add-tooltip": {
+      "title": "Fill PDF TextBox Field and Add Tooltip",
+      "filename": "fill-pdf-textbox-field-add-tooltip.cs",
+      "description": "The example loads an existing PDF form, locates a TextBoxField named 'Title', sets its displayed value, assigns a tooltip via the AlternateName property, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "tooltip",
+        "fill"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.TextBoxField.Value",
+        "Aspose.Pdf.Forms.TextBoxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72887"
+    },
+    "set-radiobutton-value-tooltip": {
+      "title": "Set RadioButton Value and Tooltip in PDF Form",
+      "filename": "set-radiobutton-value-tooltip.cs",
+      "description": "Demonstrates loading a PDF, locating a RadioButtonField, setting its selected value, adding a tooltip via AlternateName, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "tooltip",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.RadioButtonField.Value",
+        "Aspose.Pdf.Forms.RadioButtonField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72888"
+    },
+    "set-combobox-value-and-tooltip": {
+      "title": "Set ComboBox Value and Tooltip in PDF Form",
+      "filename": "set-combobox-value-and-tooltip.cs",
+      "description": "Demonstrates loading a PDF, locating a ComboBox form field, adding an option if missing, selecting it, setting a tooltip via AlternateName, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "combobox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.Option",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72889"
+    },
+    "unset-checkbox-add-tooltip-pdf-form": {
+      "title": "Unset Checkbox and Add Tooltip to PDF Form",
+      "filename": "unset-checkbox-add-tooltip-pdf-form.cs",
+      "description": "Loads a PDF, accesses a checkbox form field, clears its checked state, sets a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "checkbox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.FormField"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72890"
+    },
+    "set-listbox-selection-tooltip__v2": {
+      "title": "Set ListBox Selection and Tooltip in PDF Form",
+      "filename": "set-listbox-selection-tooltip__v2.cs",
+      "description": "Loads a PDF, accesses a ListBox form field, selects an item, sets a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "listbox",
+        "pdf-form",
+        "selection",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.ListBoxField.SelectedItems",
+        "Aspose.Pdf.Forms.ListBoxField.AlternateName"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72891"
+    },
+    "sign-pdf-form-field-with-tooltip": {
+      "title": "Add Tooltip and Sign PDF Signature Field",
+      "filename": "sign-pdf-form-field-with-tooltip.cs",
+      "description": "The example loads a PDF, finds a signature form field named 'Signer', sets a tooltip via the AlternateName property, applies a PKCS#7 digital signature using a PFX certificate, and saves the signed document.",
+      "tags": [
+        "pdf",
+        "digital-signature",
+        "form-field",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7",
+        "Aspose.Pdf.Forms.SignatureCustomAppearance",
+        "Aspose.Pdf.Forms.SignatureField.Sign",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72892"
+    },
+    "add-address-textbox-form-field__v2": {
+      "title": "Add Address TextBox Form Field to PDF",
+      "filename": "add-address-textbox-form-field__v2.cs",
+      "description": "Demonstrates how to create a new PDF, add a TextBox form field named 'Address' with a tooltip and default value, and save the document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "aspose-pdf",
+        "address"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72893"
+    },
+    "create-pdf-with-delivery-radio-button": {
+      "title": "Create PDF with Delivery Radio Button Options",
+      "filename": "create-pdf-with-delivery-radio-button.cs",
+      "description": "Demonstrates how to generate a PDF, add a radio button field named 'Delivery' with 'Standard' and 'Overnight' options, set a default selection, and save the document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72894"
+    },
+    "create-pdf-with-grouped-checkboxes__v3": {
+      "title": "Create PDF with Grouped Checkboxes",
+      "filename": "create-pdf-with-grouped-checkboxes__v3.cs",
+      "description": "Shows how to generate a PDF, add two checkbox fields (OptionA and OptionB), set OptionA as checked, and save the file.",
+      "tags": [
+        "pdf",
+        "checkbox",
+        "form",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72895"
+    },
+    "add-language-combobox-to-pdf__v3": {
+      "title": "Add Language ComboBox to PDF",
+      "filename": "add-language-combobox-to-pdf__v3.cs",
+      "description": "Demonstrates how to create a PDF document, add a ComboBox form field named 'Language' with English, Spanish, and German options, set German as the default selection, and save the file.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Forms.ComboBoxField.Selected",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72896"
+    },
+    "add-listbox-form-field-to-pdf__v9": {
+      "title": "Add ListBox Form Field to PDF and Set Default Selection",
+      "filename": "add-listbox-form-field-to-pdf__v9.cs",
+      "description": "Demonstrates how to create a PDF, add a ListBox form field with items, select the first item, and save the document using Aspose.Pdf.",
+      "tags": [
+        "listbox",
+        "form-field",
+        "pdf",
+        "aspose-pdf",
+        "acroform"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.AddOption",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Forms.ListBoxField.Selected",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72897"
+    },
+    "create-pdf-with-signature-field__v2": {
+      "title": "Create PDF with Signature Field and Tooltip",
+      "filename": "create-pdf-with-signature-field__v2.cs",
+      "description": "Shows how to generate a new PDF, add a signature form field named 'Signature' with a tooltip, and save the document.",
+      "tags": [
+        "pdf",
+        "signature",
+        "form-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72898"
+    },
+    "set-textbox-field-value-and-tooltip": {
+      "title": "Set TextBox Field Value and Tooltip in PDF Form",
+      "filename": "set-textbox-field-value-and-tooltip.cs",
+      "description": "Demonstrates loading a PDF form, locating a TextBoxField, assigning a value and a tooltip (alternate name), and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.TextBoxField.Value",
+        "Aspose.Pdf.Forms.TextBoxField.AlternateName"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72899"
+    },
+    "set-radio-button-value-and-tooltip__v3": {
+      "title": "Set Radio Button Value and Tooltip in PDF Form",
+      "filename": "set-radio-button-value-and-tooltip__v3.cs",
+      "description": "Demonstrates loading a PDF form, selecting a radio button option, adding a tooltip via the AlternateName property, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.RadioButtonField.Value",
+        "Aspose.Pdf.Forms.RadioButtonField.AlternateName"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72900"
+    },
+    "set-pdf-checkbox-and-tooltip": {
+      "title": "Set PDF Checkbox and Add Tooltip",
+      "filename": "set-pdf-checkbox-and-tooltip.cs",
+      "description": "Loads a PDF form, checks a checkbox field named \"Agree\", assigns a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "checkbox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Forms.CheckboxField.Checked",
+        "Aspose.Pdf.Forms.CheckboxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72901"
+    },
+    "set-combobox-selection-tooltip__v2": {
+      "title": "Set ComboBox Selection and Tooltip in PDF Form",
+      "filename": "set-combobox-selection-tooltip__v2.cs",
+      "description": "Loads a PDF, finds a ComboBox form field, ensures the option \"Item3\" exists, selects it, adds a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "combobox",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.Option",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Forms.ComboBoxField.Value",
+        "Aspose.Pdf.Forms.ComboBoxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72902"
+    },
+    "set-listbox-selection-tooltip__v3": {
+      "title": "Set ListBox Selection and Tooltip in PDF Form",
+      "filename": "set-listbox-selection-tooltip__v3.cs",
+      "description": "Demonstrates loading a PDF form, selecting an item in a ListBox field, adding a tooltip via the AlternateName property, and saving the updated document.",
+      "tags": [
+        "listbox",
+        "pdf-form",
+        "selection",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.SelectedItems",
+        "Aspose.Pdf.Forms.ListBoxField.AlternateName"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72903"
+    },
+    "sign-pdf-form-field-with-tooltip__v2": {
+      "title": "Sign PDF Form Field with PKCS7 and Tooltip",
+      "filename": "sign-pdf-form-field-with-tooltip__v2.cs",
+      "description": "Loads a PDF, locates a signature form field, adds a tooltip via the AlternateName property, applies a PKCS#7 digital signature using a certificate, and saves the signed document.",
+      "tags": [
+        "pdf",
+        "digital-signature",
+        "form-field",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72904"
+    },
+    "create-pdf-with-textbox-form-field__v2": {
+      "title": "Create PDF with TextBox Form Field",
+      "filename": "create-pdf-with-textbox-form-field__v2.cs",
+      "description": "Demonstrates how to create a PDF document, add a TextBox form field with a tooltip and default value, and save the file.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "tooltip",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72905"
+    },
+    "add-radio-button-field-to-pdf__v4": {
+      "title": "Add Radio Button Field to PDF",
+      "filename": "add-radio-button-field-to-pdf__v4.cs",
+      "description": "Shows how to create a PDF, add a radio button group named 'Payment' with options Cash, Card, and Online, set the default selection, and save the document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.RadioButtonField.AddOption",
+        "Aspose.Pdf.Forms.RadioButtonField.Selected",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72906"
+    },
+    "create-grouped-checkboxes-pdf": {
+      "title": "Create Grouped Checkboxes and Set Default Selection in PDF",
+      "filename": "create-grouped-checkboxes-pdf.cs",
+      "description": "Demonstrates how to add multiple CheckboxField objects to a PDF form, set one as checked by default, and save the document using Aspose.Pdf.",
+      "tags": [
+        "checkbox",
+        "form",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72907"
+    },
+    "add-combobox-to-pdf": {
+      "title": "Add ComboBox Form Field to PDF",
+      "filename": "add-combobox-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF document, add a ComboBox form field with region options, set a default selection, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form",
+        "combobox",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.Form.Add",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72908"
+    },
+    "add-listbox-form-field-to-pdf__v10": {
+      "title": "Add ListBox Form Field to PDF and Preselect an Item",
+      "filename": "add-listbox-form-field-to-pdf__v10.cs",
+      "description": "Demonstrates how to create a PDF, insert a ListBox form field with options, set a default selected item, and save the document using Aspose.Pdf.",
+      "tags": [
+        "listbox",
+        "form-field",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Forms.ListBoxField.AddOption",
+        "Aspose.Pdf.Forms.ListBoxField.Selected",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72909"
+    },
+    "create-pdf-with-digital-signature__v2": {
+      "title": "Create PDF with Digital Signature Field",
+      "filename": "create-pdf-with-digital-signature__v2.cs",
+      "description": "Demonstrates how to create a new PDF, add a signature field named 'Approval', configure a PKCS#7 digital signature using a certificate, and save the signed document.",
+      "tags": [
+        "pdf",
+        "digital-signature",
+        "signature-field",
+        "aspose-pdf",
+        "certificate"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Forms.SignatureField.Sign",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72910"
+    },
+    "update-pdf-form-textbox-value-tooltip": {
+      "title": "Update PDF Form TextBox Value and Tooltip",
+      "filename": "update-pdf-form-textbox-value-tooltip.cs",
+      "description": "The example loads an existing PDF, accesses the TextBox form field named 'Amount', sets its value to '1000' and adds a tooltip via the AlternateName property, then saves the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.TextBoxField.Value",
+        "Aspose.Pdf.TextBoxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72911"
+    },
+    "set-pdf-checkbox-and-tooltip__v2": {
+      "title": "Set PDF Checkbox and Add Tooltip",
+      "filename": "set-pdf-checkbox-and-tooltip__v2.cs",
+      "description": "Loads a PDF, finds a checkbox form field named \"Completed\", marks it as checked, adds a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "checkbox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.CheckboxField.Checked",
+        "Aspose.Pdf.CheckboxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72912"
+    },
+    "set-radiobutton-value-and-tooltip": {
+      "title": "Set RadioButton Value and Tooltip in PDF Form",
+      "filename": "set-radiobutton-value-and-tooltip.cs",
+      "description": "Demonstrates loading a PDF, locating a RadioButtonField, setting its selected value, adding a tooltip via the AlternateName property, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "radiobutton",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.RadioButtonField",
+        "Aspose.Pdf.Forms.RadioButtonField.Value",
+        "Aspose.Pdf.Forms.RadioButtonField.AlternateName"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72913"
+    },
+    "set-combobox-selection-and-tooltip": {
+      "title": "Set ComboBox Selection and Tooltip in PDF Form",
+      "filename": "set-combobox-selection-and-tooltip.cs",
+      "description": "Loads a PDF form, selects (or adds) a specific option in a ComboBox field, sets a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "combobox",
+        "tooltip",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Forms.Option",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Forms.ComboBoxField.Selected",
+        "Aspose.Pdf.Forms.ComboBoxField.AlternateName",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72914"
+    },
+    "set-listbox-selection-tooltip__v4": {
+      "title": "Set ListBox Selection and Tooltip in PDF Form",
+      "filename": "set-listbox-selection-tooltip__v4.cs",
+      "description": "Loads a PDF form, selects the first item of a ListBox field, assigns a tooltip via the AlternateName property, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "listbox",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ListBoxField",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.ListBoxField.SelectedItems"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72915"
+    },
+    "sign-pdf-form-field-with-tooltip__v3": {
+      "title": "Sign PDF Form Field and Add Tooltip",
+      "filename": "sign-pdf-form-field-with-tooltip__v3.cs",
+      "description": "Loads a PDF, finds the signature field named 'Signer', sets a tooltip via the AlternateName property, applies a PKCS#7 digital signature using a certificate, and saves the signed document.",
+      "tags": [
+        "pdf-signature",
+        "form-field",
+        "tooltip",
+        "pkcs7",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.PKCS7",
+        "Aspose.Pdf.Forms.SignatureField.Sign",
+        "Aspose.Pdf.Forms.SignatureField.AlternateName"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72916"
+    },
+    "add-textboxfield-with-tooltip-to-pdf__v2": {
+      "title": "Add TextBoxField with Tooltip to PDF",
+      "filename": "add-textboxfield-with-tooltip-to-pdf__v2.cs",
+      "description": "Creates a new PDF, adds a TextBoxField named 'OrderID' with a tooltip and default value, and saves the document as OrderForm.pdf.",
+      "tags": [
+        "pdf",
+        "textboxfield",
+        "form",
+        "tooltip",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72917"
+    },
+    "add-textbox-form-field-to-pdf__v3": {
+      "title": "Add TextBox Form Field to PDF",
+      "filename": "add-textbox-form-field-to-pdf__v3.cs",
+      "description": "Demonstrates how to create a PDF document, add a TextBox form field with a tooltip and default value, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "textbox",
+        "acroform",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72918"
+    },
+    "add-status-combobox-to-pdf": {
+      "title": "Add Status ComboBox Form Field to PDF",
+      "filename": "add-status-combobox-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF document, add a ComboBox form field with predefined options, set a default selection, and save the file using Aspose.PDF for .NET.",
+      "tags": [
+        "pdf",
+        "combobox",
+        "form-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ComboBoxField",
+        "Aspose.Pdf.Document.Form.Add",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
+        "Aspose.Pdf.Forms.ComboBoxField.Selected"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72919"
+    },
+    "read-textboxfield-max-length-to-file": {
+      "title": "Read TextBoxField Max Length from PDF and Save to File",
+      "filename": "read-textboxfield-max-length-to-file.cs",
+      "description": "Demonstrates how to load a PDF, locate a TextBoxField named 'textbox2', read its MaxLen property, and write the value to a text file.",
+      "tags": [
+        "pdf",
+        "form",
+        "textboxfield",
+        "maxlen",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Forms.FormField",
+        "Aspose.Pdf.Forms.TextBoxField.MaxLen"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72921"
+    },
+    "set-font-appearance-for-pdf-form-field": {
+      "title": "Set Font and Appearance for a PDF Form Field",
+      "filename": "set-font-appearance-for-pdf-form-field.cs",
+      "description": "Loads a PDF, locates the Comic Sans MS font (fallback to Arial), sets the DefaultAppearance of the TextBoxField named \"nameField\" to 10‑point black, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "font",
+        "defaultappearance",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Annotations.DefaultAppearance",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72922"
+    },
+    "set-font-color-addressfield": {
+      "title": "Change Font and Color of a PDF Form TextBox Field",
+      "filename": "set-font-color-addressfield.cs",
+      "description": "Loads a PDF, accesses the TextBox form field named \"addressField\", sets its default appearance to Arial 12pt blue, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "font",
+        "color",
+        "defaultappearance"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Annotations.DefaultAppearance",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Form"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72923"
+    },
+    "delete-form-field-from-pdf__v3": {
+      "title": "Delete a Form Field from PDF",
+      "filename": "delete-form-field-from-pdf__v3.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, remove the form field named \"checkbox1\", and save the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "delete",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Document.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72924"
+    },
+    "remove-typewriter-form-text-page-two": {
+      "title": "Remove Typewriter Form Text from PDF Page Using TextFragmentAbsorber",
+      "filename": "remove-typewriter-form-text-page-two.cs",
+      "description": "The example loads a PDF, captures all text fragments on the second page with TextFragmentAbsorber, clears their text to erase typewriter form entries, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "text",
+        "forms",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72926"
+    },
+    "clear-typewriter-form-text-on-page": {
+      "title": "Clear Typewriter Form Text on Specific PDF Page",
+      "filename": "clear-typewriter-form-text-on-page.cs",
+      "description": "Shows how to clear the values of TextBox (typewriter) form fields and erase visible text fragments on page three of a PDF using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "forms",
+        "clear-text",
+        "textfragmentabsorber",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72927"
+    },
+    "delete-typewriter-fields-page-5": {
+      "title": "Delete Typewriter TextBox Fields on Page 5",
+      "filename": "delete-typewriter-fields-page-5.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating TextBox (typewriter) form fields on a specific page, removing them, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "forms",
+        "field-removal",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72928"
+    },
+    "clear-form-fields-from-page": {
+      "title": "Clear All Form Fields from a Specific PDF Page",
+      "filename": "clear-form-fields-from-page.cs",
+      "description": "Demonstrates loading a PDF, checking for at least four pages, clearing all form fields on page four, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "forms",
+        "clear",
+        "pages",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Resources",
+        "Aspose.Pdf.Forms",
+        "Aspose.Pdf.Forms.Clear"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72929"
+    },
+    "remove-form-fields-from-page__v2": {
+      "title": "Remove All Form Fields from a Specific PDF Page",
+      "filename": "remove-form-fields-from-page__v2.cs",
+      "description": "Loads a PDF, removes every form field located on page six, and saves the cleaned document.",
+      "tags": [
+        "pdf",
+        "forms",
+        "remove",
+        "page",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72930"
+    },
+    "export-form-field-names-first-page": {
+      "title": "Export Form Field Names from First Page to Text File",
+      "filename": "export-form-field-names-first-page.cs",
+      "description": "Loads a PDF, extracts the names of form fields that reside on the first page, writes those names to a text file, and saves the (unchanged) PDF.",
+      "tags": [
+        "forms",
+        "pdf",
+        "export",
+        "field-names",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.Form.Fields"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72931"
+    },
+    "list-form-field-names-page3-csv": {
+      "title": "List Form Field Names on Page 3 to CSV",
+      "filename": "list-form-field-names-page3-csv.cs",
+      "description": "Loads a PDF, extracts the names of form fields that reside on page three, and writes those names to a CSV file.",
+      "tags": [
+        "pdf",
+        "forms",
+        "field-extraction",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.FieldCollection",
+        "Aspose.Pdf.Document.Form"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72932"
+    },
+    "extract-textbox-max-length-metadata": {
+      "title": "Extract TextBox Max Length and Save as Metadata",
+      "filename": "extract-textbox-max-length-metadata.cs",
+      "description": "Loads a PDF, reads the MaxLen property of a TextBox form field named \"summary\", writes the value to a JSON metadata file, and saves the unchanged PDF.",
+      "tags": [
+        "pdf",
+        "form-fields",
+        "metadata",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.TextBoxField.MaxLen"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72936"
+    },
+    "apply-defaultappearance-to-signature-field": {
+      "title": "Apply DefaultAppearance to a PDF Signature Field",
+      "filename": "apply-defaultappearance-to-signature-field.cs",
+      "description": "Loads a PDF, locates a signature form field, sets its appearance to Courier New, size 11, gray using DefaultAppearance, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "signature",
+        "form",
+        "defaultappearance",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.SignatureField",
+        "Aspose.Pdf.Forms.DefaultAppearance",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72937"
+    },
+    "delete-datepicker-form-field": {
+      "title": "Delete a DatePicker Form Field from a PDF",
+      "filename": "delete-datepicker-form-field.cs",
+      "description": "Loads a PDF, removes a DatePicker form field using the Form.Delete method, and saves the updated PDF.",
+      "tags": [
+        "pdf",
+        "form",
+        "delete",
+        "datepicker",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72938"
+    },
+    "remove-typewriter-form-text-page-7": {
+      "title": "Remove Typewriter Form Text from Page 7",
+      "filename": "remove-typewriter-form-text-page-7.cs",
+      "description": "Demonstrates loading a PDF, extracting all text fragments on page 7 with TextFragmentAbsorber, clearing their content, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text-removal",
+        "forms",
+        "aspose-pdf",
+        "page7"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72940"
+    },
+    "clear-text-in-form-on-page-8": {
+      "title": "Clear Text in Form Fields on a Specific PDF Page",
+      "filename": "clear-text-in-form-on-page-8.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, using TextFragmentAbsorber to capture all text fragments on page 8, clearing their text, and saving the result.",
+      "tags": [
+        "pdf",
+        "text",
+        "form",
+        "page",
+        "clear"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72941"
+    },
+    "remove-form-fields-from-page-ten": {
+      "title": "Remove Form Fields from Page Ten in a PDF",
+      "filename": "remove-form-fields-from-page-ten.cs",
+      "description": "Loads a PDF, finds AcroForm fields located on page 10, deletes those fields using the forms collection, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "forms",
+        "delete",
+        "page",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72942"
+    },
+    "clear-form-fields-page-11": {
+      "title": "Clear Form Fields from a Specific PDF Page",
+      "filename": "clear-form-fields-page-11.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating widget annotations on page 11, deleting those form fields from the document's form collection, and saving the cleaned PDF.",
+      "tags": [
+        "pdf",
+        "forms",
+        "aspose.pdf",
+        "delete-fields",
+        "page-11"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.WidgetAnnotation",
+        "Aspose.Pdf.Forms.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72943"
+    },
+    "generate-form-fields-page-12-report": {
+      "title": "Generate Report of PDF Form Fields on Page 12",
+      "filename": "generate-form-fields-page-12-report.cs",
+      "description": "Loads a PDF, enumerates all form fields, extracts those located on page 12, writes their names and types to a text report, and saves the unchanged PDF.",
+      "tags": [
+        "pdf",
+        "forms",
+        "aspose",
+        "field-report",
+        "page-12"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Document.Form.Fields",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72944"
+    },
+    "set-default-appearance-textbox-field": {
+      "title": "Set Default Appearance of a PDF TextBox Form Field",
+      "filename": "set-default-appearance-textbox-field.cs",
+      "description": "Loads a PDF, finds the \"city\" text box form field, and changes its default appearance to Helvetica, size 10, orange color, then saves the document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "defaultappearance",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.DefaultAppearance",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72945"
+    },
+    "set-textbox-field-appearance": {
+      "title": "Set Font, Size, and Color for a PDF TextBox Field",
+      "filename": "set-textbox-field-appearance.cs",
+      "description": "Loads a PDF, locates a TextBox form field, applies Georgia 12‑pt purple font using DefaultAppearance, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "appearance",
+        "font"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form.HasField",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Annotations.DefaultAppearance",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72946"
+    },
+    "apply-impact-font-to-pdf-form-field": {
+      "title": "Apply Impact Font to PDF Form Field",
+      "filename": "apply-impact-font-to-pdf-form-field.cs",
+      "description": "The example loads a PDF, retrieves the text box form field named \"company\", sets its DefaultAppearance to use the Impact font at size 9 in black, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "font",
+        "default-appearance",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Annotations.DefaultAppearance",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Form"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72948"
+    },
+    "remove-form-field-from-pdf__v12": {
+      "title": "Remove a Form Field from a PDF",
+      "filename": "remove-form-field-from-pdf__v12.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, checking for a specific form field, deleting it using the Form.Delete method, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "delete-field",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Form.Delete",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.FormFieldCollection"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72949"
+    },
+    "remove-text-from-page-13-pdf": {
+      "title": "Remove Text from Page 13 Using TextFragmentAbsorber",
+      "filename": "remove-text-from-page-13-pdf.cs",
+      "description": "Demonstrates loading a PDF, extracting all text fragments on page 13 with TextFragmentAbsorber, clearing their content, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text",
+        "page",
+        "aspose-pdf",
+        "forms"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72951"
+    },
+    "remove-text-from-page-14": {
+      "title": "Remove All Text from Page 14 of a PDF",
+      "filename": "remove-text-from-page-14.cs",
+      "description": "Demonstrates loading a PDF, extracting all text fragments on page 14 with TextFragmentAbsorber, removing them, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text-removal",
+        "aspose-pdf",
+        "page-14",
+        "textfragmentabsorber"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.Page.Paragraphs.Remove",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72952"
+    },
+    "clear-form-fields-from-page-16": {
+      "title": "Clear Form Fields from a Specific PDF Page",
+      "filename": "clear-form-fields-from-page-16.cs",
+      "description": "Shows how to load a PDF, locate all form fields on page 16, delete them using the Form.Delete method, and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "forms",
+        "delete",
+        "page-16",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72953"
+    },
+    "list-form-field-names-page-17": {
+      "title": "List Form Field Names on Page 17 of a PDF",
+      "filename": "list-form-field-names-page-17.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, extract the names of form fields that belong to page 17, and write those names to a text file.",
+      "tags": [
+        "pdf",
+        "forms",
+        "field-names",
+        "aspose-pdf",
+        "page-17"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.Field.FullName",
+        "Aspose.Pdf.Forms.Field.PartialName",
+        "Aspose.Pdf.Forms.Field.PageIndex"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72954"
+    },
+    "set-birthdate-field-appearance": {
+      "title": "Set Default Appearance of a PDF Form Field",
+      "filename": "set-birthdate-field-appearance.cs",
+      "description": "Loads a PDF, locates the 'birthDate' text box form field, and changes its default font to Calibri size 10 with a dark blue color before saving the document.",
+      "tags": [
+        "pdf",
+        "form",
+        "default-appearance",
+        "font",
+        "color"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.DefaultAppearance",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72955"
+    },
+    "read-notes-field-max-length": {
+      "title": "Read TextBox Field Max Length and Save to File",
+      "filename": "read-notes-field-max-length.cs",
+      "description": "Loads a PDF, locates a TextBox form field named \"notes\", retrieves its maximum character limit, writes that limit to a text file, and saves the PDF.",
+      "tags": [
+        "pdf",
+        "form",
+        "textbox",
+        "maxlength",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.TextBoxField.MaxLen",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72957"
+    },
+    "set-default-appearance-for-pdf-form-field": {
+      "title": "Set Default Appearance for PDF Form Field",
+      "filename": "set-default-appearance-for-pdf-form-field.cs",
+      "description": "Loads a PDF, retrieves the TextBox form field named 'addressLine2', applies a Tahoma font (size 8) with brown color via DefaultAppearance, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "default-appearance",
+        "font",
+        "color"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Annotations.DefaultAppearance",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72958"
+    },
+    "remove-form-field-from-pdf__v13": {
+      "title": "Remove a Form Field from a PDF",
+      "filename": "remove-form-field-from-pdf__v13.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, deleting a specific form field using the Form.Delete method, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "delete",
+        "aspose",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72959"
+    },
+    "clear-text-from-page-18": {
+      "title": "Clear Text from Page 18 Using TextFragmentAbsorber",
+      "filename": "clear-text-from-page-18.cs",
+      "description": "Demonstrates how to load a PDF, target page 18, capture all text fragments with TextFragmentAbsorber, clear their content, and save the modified document.",
+      "tags": [
+        "pdf",
+        "text-absorption",
+        "clear-text",
+        "aspose-pdf",
+        "forms"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Accept"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72961"
+    },
+    "remove-text-from-specific-pdf-page": {
+      "title": "Remove Text from a Specific PDF Page Using TextFragmentAbsorber",
+      "filename": "remove-text-from-specific-pdf-page.cs",
+      "description": "Demonstrates loading a PDF, targeting page 19, extracting all text fragments with TextFragmentAbsorber, removing them from the page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text-removal",
+        "aspose",
+        "page-specific",
+        "forms"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.Page.Paragraphs.Remove",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72962"
+    },
+    "remove-form-fields-from-specific-pdf-page": {
+      "title": "Remove Form Fields from Specific PDF Page",
+      "filename": "remove-form-fields-from-specific-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, locate all form fields on page 26, delete those fields, and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "forms",
+        "delete-fields",
+        "page-26",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.Form.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72963"
+    },
+    "export-pdf-form-field-names-page-to-csv": {
+      "title": "Export PDF Form Field Names from a Specific Page to CSV",
+      "filename": "export-pdf-form-field-names-page-to-csv.cs",
+      "description": "Loads a PDF, selects form fields that belong to page 22, and writes their names to a CSV file.",
+      "tags": [
+        "pdf",
+        "forms",
+        "csv",
+        "aspose",
+        "field-extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.FieldCollection",
+        "Aspose.Pdf.Document.Form"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72964"
+    },
+    "set-form-field-default-appearance": {
+      "title": "Set Form Field Default Appearance (Font, Size, Color)",
+      "filename": "set-form-field-default-appearance.cs",
+      "description": "Loads a PDF, accesses a text box form field named \"accountNumber\", and sets its DefaultAppearance to use the Symbol font, size 10, and magenta color before saving the document.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "default-appearance",
+        "font",
+        "color"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Annotations.DefaultAppearance",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72965"
+    },
+    "retrieve-textbox-maxlen-write-file": {
+      "title": "Retrieve TextBox Max Length and Write to File",
+      "filename": "retrieve-textbox-maxlen-write-file.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, get the MaxLen property of a TextBox form field named \"securityQuestion\", save that limit to a text file, and then save the PDF.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "maxlength",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.TextBoxField.MaxLen",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72967"
+    },
+    "set-textboxfield-appearance-defaultappearance": {
+      "title": "Set TextBoxField Appearance Using DefaultAppearance",
+      "filename": "set-textboxfield-appearance-defaultappearance.cs",
+      "description": "Loads a PDF, retrieves the TextBox form field named \"username\", and changes its font to Lucida Console, size to 9, and color to teal via the DefaultAppearance property, then saves the modified document.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "defaultappearance",
+        "font",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Annotations.DefaultAppearance",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Form"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72968"
+    },
+    "delete-form-field-from-pdf__v4": {
+      "title": "Delete a Form Field from a PDF",
+      "filename": "delete-form-field-from-pdf__v4.cs",
+      "description": "Shows how to load a PDF, remove a specific form field using Aspose.Pdf's Form.Delete method, and save the modified document.",
+      "tags": [
+        "pdf",
+        "form",
+        "delete-field",
+        "aspose.pdf",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Form.Delete",
+        "Aspose.Pdf.Form.this[string]"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72969"
+    },
+    "clear-typewriter-form-text-page-23": {
+      "title": "Clear Typewriter Form Text on Page 23",
+      "filename": "clear-typewriter-form-text-page-23.cs",
+      "description": "Demonstrates loading a PDF, locating page 23, extracting all text fragments with TextFragmentAbsorber, clearing their content, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "forms",
+        "text",
+        "page",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72971"
+    },
+    "remove-text-from-specific-pdf-page__v2": {
+      "title": "Remove Text from a Specific PDF Page Using TextFragmentAbsorber",
+      "filename": "remove-text-from-specific-pdf-page__v2.cs",
+      "description": "Demonstrates how to load a PDF, use TextFragmentAbsorber to capture all text fragments on page 24, clear their content, and save the modified document.",
+      "tags": [
+        "pdf",
+        "text-removal",
+        "aspose.pdf",
+        "textfragmentabsorber",
+        "page-24"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72972"
+    },
+    "create-pdf-import-form-fields-from-json": {
+      "title": "Create PDF and Import Form Fields from JSON",
+      "filename": "create-pdf-import-form-fields-from-json.cs",
+      "description": "Shows how to generate an empty PDF, add a page, and import AcroForm fields from a JSON file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "forms",
+        "import",
+        "json",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Form.ImportFromJson",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72983"
+    },
+    "create-pdf-import-form-fields-from-json__v2": {
+      "title": "Create PDF and Import Form Fields from JSON",
+      "filename": "create-pdf-import-form-fields-from-json__v2.cs",
+      "description": "Shows how to create an empty PDF, add a blank page, and import form fields from a JSON file stream using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form",
+        "json",
+        "import",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Form.ImportFromJson",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72984"
+    },
+    "create-pdf-import-form-fields-from-json__v3": {
+      "title": "Create PDF and Import Form Fields from JSON",
+      "filename": "create-pdf-import-form-fields-from-json__v3.cs",
+      "description": "Shows how to create an empty PDF, add a page, and populate its AcroForm with field values read from a JSON MemoryStream.",
+      "tags": [
+        "pdf",
+        "form",
+        "json",
+        "import",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Forms.Form.ImportFromJson",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72985"
+    },
+    "import-pdf-form-fields-from-json": {
+      "title": "Import PDF Form Fields from JSON",
+      "filename": "import-pdf-form-fields-from-json.cs",
+      "description": "Demonstrates loading a PDF, reading field values from a JSON file, and populating the matching form fields in the PDF before saving the result.",
+      "tags": [
+        "pdf",
+        "form",
+        "json",
+        "import",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72986"
+    },
+    "import-form-field-from-json-to-pdf": {
+      "title": "Import PDF Form Field Value from JSON",
+      "filename": "import-form-field-from-json-to-pdf.cs",
+      "description": "Loads a PDF, reads a JSON file stream, finds a specific form field by its name, sets the field value from the JSON data, and saves the updated PDF.",
+      "tags": [
+        "pdf",
+        "form-fields",
+        "json",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72987"
+    },
+    "import-json-data-into-pdf-form-fields": {
+      "title": "Import JSON Data into PDF Form Fields with Source Tracking",
+      "filename": "import-json-data-into-pdf-form-fields.cs",
+      "description": "Loads a PDF template, reads field values from a JSON file, assigns them to matching text box form fields, and records the source using the AlternateName property.",
+      "tags": [
+        "pdf",
+        "form",
+        "json",
+        "import",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Document.Form",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Forms.TextBoxField.Value",
+        "Aspose.Pdf.Forms.TextBoxField.AlternateName"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72989"
+    },
+    "import-json-value-into-pdf-form-field": {
+      "title": "Import JSON Value into PDF Form Field",
+      "filename": "import-json-value-into-pdf-form-field.cs",
+      "description": "Shows how to load a PDF, read a value from a JSON file stream, and set a specified form field using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form",
+        "json",
+        "field",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Forms.RadioButtonOptionField",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72990"
+    },
+    "import-json-field-value-into-pdf-form": {
+      "title": "Import JSON Field Value into PDF Form Field",
+      "filename": "import-json-field-value-into-pdf-form.cs",
+      "description": "Loads a PDF, reads a field value from a JSON MemoryStream, and sets the value of a specified AcroForm text box field before saving the document.",
+      "tags": [
+        "pdf",
+        "form",
+        "json",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.Form"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "72991"
+    },
+    "import-form-fields-from-json": {
+      "title": "Import Form Fields from JSON into PDF",
+      "filename": "import-form-fields-from-json.cs",
+      "description": "Demonstrates loading a PDF, reading a JSON file with form data (exported with WriteIndented), importing the data into the PDF form, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "json",
+        "import",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Forms.Form.ImportFromJson",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "73001"
+    },
+    "import-pdf-form-fields-from-json__v2": {
+      "title": "Import PDF Form Fields from JSON",
+      "filename": "import-pdf-form-fields-from-json__v2.cs",
+      "description": "Loads a JSON file with form field names and values, applies those values to the corresponding fields in an existing PDF (including password fields), and saves the updated document.",
+      "tags": [
+        "pdf",
+        "form",
+        "json",
+        "import",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.Field",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.CheckboxField",
+        "Aspose.Pdf.Forms.RadioButtonField"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "73002"
+    },
+    "create-next-page-button-on-pdf": {
+      "title": "Create Next Page Button on PDF",
+      "filename": "create-next-page-button-on-pdf.cs",
+      "description": "Shows how to load a PDF, add a ButtonField on a specific page, assign a GoToAction to navigate to the next page, and save the updated document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "form",
+        "button",
+        "gotoaction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ButtonField",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.DefaultAppearance",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "73964"
+    },
+    "add-button-field-first-page-action": {
+      "title": "Add a Button Field with First Page GoTo Action to PDF",
+      "filename": "add-button-field-first-page-action.cs",
+      "description": "Loads an existing PDF, creates a button form field named \"First\", sets its border and color, assigns a GoToAction to navigate to the first page, adds the button to the form, and saves the modified document.",
+      "tags": [
+        "buttonfield",
+        "gotoaction",
+        "pdf-form",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ButtonField",
+        "Aspose.Pdf.Forms.Border",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "73965"
+    },
+    "add-submit-button-next-page-action": {
+      "title": "Add Submit Button with Next Page Action to PDF",
+      "filename": "add-submit-button-next-page-action.cs",
+      "description": "Loads an existing PDF, creates a button form field named \"Submit\" on page 22, sets its visual appearance, and assigns a GoToAction that navigates to the next page when the button is clicked.",
+      "tags": [
+        "pdf",
+        "button",
+        "form",
+        "gotoaction",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ButtonField",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Form.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "73975"
+    },
+    "extract-buttonfield-alternate-names": {
+      "title": "Extract ButtonField AlternateNames from a PDF Page",
+      "filename": "extract-buttonfield-alternate-names.cs",
+      "description": "Loads a PDF, selects page 26, gathers the AlternateName values of all ButtonField annotations on that page, and writes them to a JSON file.",
+      "tags": [
+        "pdf",
+        "forms",
+        "annotations",
+        "buttonfield",
+        "json"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Forms.ButtonField",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Page.Annotations"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "73978"
+    },
+    "flatten-pdf-form-fields__v4": {
+      "title": "Flatten PDF Form Fields",
+      "filename": "flatten-pdf-form-fields__v4.cs",
+      "description": "Loads a PDF document, flattens all interactive form fields into static content, and saves the resulting PDF.",
+      "tags": [
+        "pdf",
+        "form-fields",
+        "flatten",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.FormField",
+        "Aspose.Pdf.FormField.Flatten()",
+        "Aspose.Pdf.Document.Save()"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "75822"
+    },
+    "flatten-all-form-fields": {
+      "title": "Flatten All Form Fields in a PDF",
+      "filename": "flatten-all-form-fields.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, flattening each form field so it becomes part of the page content, and saving the resulting document.",
+      "tags": [
+        "pdf",
+        "form-fields",
+        "flatten",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Field.Flatten",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T16:42:57Z",
+      "status": "verified",
+      "task_id": "75832"
+    }
+  }
+}
