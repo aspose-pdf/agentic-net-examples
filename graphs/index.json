@@ -1,0 +1,2928 @@
+{
+  "category": "graphs",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-03T21:02:32Z",
+  "examples": {
+    "create-pdf-with-graph-rectangle": {
+      "title": "Create PDF with Graph and Rectangle",
+      "filename": "create-pdf-with-graph-rectangle.cs",
+      "description": "Demonstrates how to create a PDF document, add a page, insert a 400x300 Graph, draw a rectangle inside it, and save the file as output.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "drawing",
+        "rectangle",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73243"
+    },
+    "set-graph-border-to-red-and-save-pdf": {
+      "title": "Set Graph Border to Red and Save PDF",
+      "filename": "set-graph-border-to-red-and-save-pdf.cs",
+      "description": "Shows how to create a Graph object, apply a red border on all sides, add it to a PDF page, and save the modified document.",
+      "tags": [
+        "graph",
+        "border",
+        "color",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73244"
+    },
+    "add-arc-to-pdf-graph": {
+      "title": "Create an Arc Shape in a PDF",
+      "filename": "add-arc-to-pdf-graph.cs",
+      "description": "Shows how to generate a PDF, add a Graph, draw an Arc with specified center, radius, start and sweep angles, and save the document.",
+      "tags": [
+        "arc",
+        "graph",
+        "pdf",
+        "drawing",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Arc",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73245"
+    },
+    "set-arc-color-blue-graph": {
+      "title": "Set Arc Color to Blue and Add to Graph in PDF",
+      "filename": "set-arc-color-blue-graph.cs",
+      "description": "Demonstrates how to create an Arc shape, set its stroke color to blue via GraphInfo, add it to a Graph, and save the PDF document using Aspose.Pdf.",
+      "tags": [
+        "arc",
+        "graph",
+        "color",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Arc",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73246"
+    },
+    "fill-arc-with-green-color": {
+      "title": "Fill Arc with Green Color in PDF",
+      "filename": "fill-arc-with-green-color.cs",
+      "description": "Shows how to create a Graph container, add an Arc shape, set its interior fill to green using GraphInfo.FillColor, and save the resulting PDF.",
+      "tags": [
+        "arc",
+        "fillcolor",
+        "graph",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Arc",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73247"
+    },
+    "add-circle-to-pdf": {
+      "title": "Add Circle to PDF using Aspose.Pdf",
+      "filename": "add-circle-to-pdf.cs",
+      "description": "Demonstrates how to draw a circle with a specific center and radius on a PDF page using Aspose.Pdf's Graph and Circle classes, then saves the document.",
+      "tags": [
+        "pdf",
+        "circle",
+        "graph",
+        "drawing",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73248"
+    },
+    "create-circle-orange-stroke-pdf": {
+      "title": "Create Circle with Orange Stroke in PDF",
+      "filename": "create-circle-orange-stroke-pdf.cs",
+      "description": "Shows how to add a Graph to a PDF page, draw a Circle shape, set its stroke color to orange, and save the resulting document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "circle",
+        "color",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73249"
+    },
+    "fill-circle-with-purple-color": {
+      "title": "Create a Purple Filled Circle in PDF",
+      "filename": "fill-circle-with-purple-color.cs",
+      "description": "Demonstrates how to draw a circle shape, set its fill color using GraphInfo.FillColor, add it to a Graph container, and save the PDF document.",
+      "tags": [
+        "pdf",
+        "circle",
+        "fill-color",
+        "graph",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73250"
+    },
+    "add-diagonal-line-to-pdf": {
+      "title": "Add a Diagonal Line to a PDF Page",
+      "filename": "add-diagonal-line-to-pdf.cs",
+      "description": "Shows how to open an existing PDF, draw a line from (50,50) to (350,350) using Aspose.Pdf.Drawing.Graph and Line, and save the modified document.",
+      "tags": [
+        "pdf",
+        "drawing",
+        "line",
+        "aspose-pdf",
+        "graph"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73251"
+    },
+    "create-drawing-graph-with-arc-and-circle": {
+      "title": "Create Drawing Graph with Arc and Circle",
+      "filename": "create-drawing-graph-with-arc-and-circle.cs",
+      "description": "Shows how to create a drawing graph, add an Arc and a Circle shape, and save the PDF using Aspose.Pdf.",
+      "tags": [
+        "graph",
+        "arc",
+        "circle",
+        "pdf",
+        "drawing"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Arc",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73252"
+    },
+    "draw-arc-red-border-blue-fill": {
+      "title": "Draw Arc with Red Border and Blue Fill",
+      "filename": "draw-arc-red-border-blue-fill.cs",
+      "description": "Demonstrates how to create a PDF, add a Graph container, draw an Arc with a red stroke and blue fill, and save the document using Aspose.Pdf.",
+      "tags": [
+        "arc",
+        "graph",
+        "drawing",
+        "pdf",
+        "color"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Arc",
+        "Aspose.Pdf.Drawing.GraphInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73253"
+    },
+    "add-circle-green-border-yellow-fill": {
+      "title": "Add Circle with Green Border and Yellow Fill to PDF",
+      "filename": "add-circle-green-border-yellow-fill.cs",
+      "description": "Loads an existing PDF, creates a Graph container, draws a circle with a green stroke and yellow fill, adds it to the first page, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "circle",
+        "drawing",
+        "shape",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73254"
+    },
+    "insert-gray-line-into-pdf": {
+      "title": "Insert Gray Line into PDF",
+      "filename": "insert-gray-line-into-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a Graph, adding a gray line shape to a page, and saving the modified document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73255"
+    },
+    "create-pdf-with-colored-arcs": {
+      "title": "Create PDF with Colored Arcs",
+      "filename": "create-pdf-with-colored-arcs.cs",
+      "description": "Demonstrates how to create a Graph, add multiple Arc shapes with different start angles and colors, and save the result as a PDF using Aspose.Pdf.",
+      "tags": [
+        "graph",
+        "arc",
+        "pdf",
+        "aspose-pdf",
+        "drawing"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Arc",
+        "Aspose.Pdf.Drawing.BorderInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73256"
+    },
+    "create-pdf-with-circles-graph": {
+      "title": "Create PDF with Circles Using Aspose.Pdf Graph",
+      "filename": "create-pdf-with-circles-graph.cs",
+      "description": "Demonstrates how to create a PDF document, add a Graph that spans the page, draw two circles with different styles, and save the result.",
+      "tags": [
+        "pdf",
+        "graph",
+        "circle",
+        "drawing",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.MarginInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73257"
+    },
+    "create-pdf-with-arc-circle-line": {
+      "title": "Create PDF with Arc, Circle, and Line using Graph",
+      "filename": "create-pdf-with-arc-circle-line.cs",
+      "description": "Shows how to combine an Arc, a Circle, and a Line in a Graph object and save the result as a PDF with Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "shapes",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Arc",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73258"
+    },
+    "create-circle-with-text-pdf": {
+      "title": "Create a PDF with a Circle Shape and Centered Text",
+      "filename": "create-circle-with-text-pdf.cs",
+      "description": "Shows how to generate a PDF, add a Graph, draw a Circle shape with centered text, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "circle",
+        "shape",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73259"
+    },
+    "add-blue-circle-with-text-to-pdf": {
+      "title": "Create a PDF with a Blue Circle and Text",
+      "filename": "add-blue-circle-with-text-to-pdf.cs",
+      "description": "The example creates a PDF document, draws a blue-filled circle using the Graph and Circle classes, places a white \"Hello World\" text inside the circle, and saves the file.",
+      "tags": [
+        "pdf",
+        "circle",
+        "graph",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Drawing.Position",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73260"
+    },
+    "add-arc-to-pdf": {
+      "title": "Create an Arc Shape in a PDF Document",
+      "filename": "add-arc-to-pdf.cs",
+      "description": "Demonstrates how to generate a PDF, add a Graph, draw an Arc with a start angle of 45° and a sweep of 90°, and save the document using Aspose.Pdf.",
+      "tags": [
+        "arc",
+        "graph",
+        "pdf",
+        "drawing",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Arc",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73261"
+    },
+    "add-cyan-circle-to-pdf": {
+      "title": "Add a Cyan Circle to a PDF",
+      "filename": "add-cyan-circle-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF, draw a filled cyan circle using Aspose.Pdf.Drawing, and save the document.",
+      "tags": [
+        "pdf",
+        "circle",
+        "drawing",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73262"
+    },
+    "create-drawing-graph-pdf": {
+      "title": "Create Drawing Graph in PDF",
+      "filename": "create-drawing-graph-pdf.cs",
+      "description": "Demonstrates how to create a Graph with shapes and text, add it to a PDF page using Aspose.Pdf, and save the document.",
+      "tags": [
+        "graph",
+        "drawing",
+        "pdf",
+        "shapes",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73263"
+    },
+    "add-maroon-line-shape-to-pdf": {
+      "title": "Add Maroon Line Shape to PDF",
+      "filename": "add-maroon-line-shape-to-pdf.cs",
+      "description": "Shows how to create a PDF document, add a Graph, draw a line shape with maroon color, and save the file using Aspose.Pdf.",
+      "tags": [
+        "line",
+        "shape",
+        "graph",
+        "color",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73264"
+    },
+    "set-graph-border-navy": {
+      "title": "Set Graph Border to Navy and Save PDF",
+      "filename": "set-graph-border-navy.cs",
+      "description": "Creates a PDF document, adds a graph with a navy-colored border on all sides, and saves the file.",
+      "tags": [
+        "graph",
+        "border",
+        "color",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73265"
+    },
+    "add-lime-filled-arc-with-olive-border": {
+      "title": "Add Lime-Filled Arc with Olive Border to PDF",
+      "filename": "add-lime-filled-arc-with-olive-border.cs",
+      "description": "Shows how to draw an arc shape with a lime fill and olive border using Aspose.Pdf and save the resulting PDF document.",
+      "tags": [
+        "arc",
+        "shape",
+        "color",
+        "pdf",
+        "drawing"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Arc",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73266"
+    },
+    "add-magenta-border-circle-to-pdf": {
+      "title": "Add a Magenta Border Circle to PDF",
+      "filename": "add-magenta-border-circle-to-pdf.cs",
+      "description": "Shows how to load an existing PDF, create a Graph, add a Circle shape with a magenta stroke and transparent fill, and save the modified document.",
+      "tags": [
+        "pdf",
+        "circle",
+        "graph",
+        "border",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73267"
+    },
+    "create-filled-pink-arc": {
+      "title": "Create a Filled Pink Arc in PDF",
+      "filename": "create-filled-pink-arc.cs",
+      "description": "Shows how to draw a full-circle arc, apply a pink fill color, and save the resulting PDF using Aspose.Pdf.",
+      "tags": [
+        "arc",
+        "fill-color",
+        "pdf",
+        "drawing",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Arc",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73268"
+    },
+    "add-circle-with-border-to-pdf": {
+      "title": "Add Circle with Border to PDF",
+      "filename": "add-circle-with-border-to-pdf.cs",
+      "description": "Demonstrates creating a PDF document, adding a Graph, drawing a Circle shape with a 120‑point radius and a dark gray border, and saving the file.",
+      "tags": [
+        "pdf",
+        "circle",
+        "graph",
+        "shape",
+        "border"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73269"
+    },
+    "draw-triangle-graph-pdf": {
+      "title": "Draw Triangle with Graph in PDF",
+      "filename": "draw-triangle-graph-pdf.cs",
+      "description": "Shows how to create a PDF document, add a Graph object, draw three Line shapes to form a triangle, and save the result.",
+      "tags": [
+        "pdf",
+        "graph",
+        "drawing",
+        "triangle",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73270"
+    },
+    "add-circle-no-fill-to-pdf": {
+      "title": "Add Circle Shape with No Fill to PDF",
+      "filename": "add-circle-no-fill-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF, add a Graph container, draw a circle with a dark green border and transparent fill, and save the document.",
+      "tags": [
+        "pdf",
+        "circle",
+        "graph",
+        "shape",
+        "drawing"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Circle",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73271"
+    },
+    "create-pdf-with-simple-curve-graph": {
+      "title": "Create PDF with Simple Curve Graph",
+      "filename": "create-pdf-with-simple-curve-graph.cs",
+      "description": "Shows how to generate a PDF, add a 400×300 graph containing a Bezier curve, and save it as GraphCurve1.pdf using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Drawing.BorderInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73272"
+    },
+    "create-graph-with-border-and-curve": {
+      "title": "Create Graph with Border and Curve in PDF",
+      "filename": "create-graph-with-border-and-curve.cs",
+      "description": "Demonstrates how to generate a PDF, add a 500×200 graph with a solid black border and a blue Bézier curve, and save it as GraphBorderCurve.pdf.",
+      "tags": [
+        "graph",
+        "border",
+        "curve",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73273"
+    },
+    "create-pdf-with-filled-curve": {
+      "title": "Create PDF with a Filled Blue Curve",
+      "filename": "create-pdf-with-filled-curve.cs",
+      "description": "Demonstrates how to generate a PDF, add a 300×300 graph, define a cubic Bezier curve, fill it with blue color, and save the document as FilledCurve.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "filled",
+        "border"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73274"
+    },
+    "create-pdf-with-red-curve-graph": {
+      "title": "Create PDF with Red Curve Graph",
+      "filename": "create-pdf-with-red-curve-graph.cs",
+      "description": "Demonstrates how to generate a PDF, add a 250×400 graph, draw a red Bezier curve on it, and save the document as RedCurve.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "aspose-pdf",
+        "red"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73275"
+    },
+    "create-pdf-with-dashed-line-graph": {
+      "title": "Create PDF with Dashed Line Graph",
+      "filename": "create-pdf-with-dashed-line-graph.cs",
+      "description": "Shows how to generate a PDF, add a 350×400 Graph, draw a line with dash pattern 3 2 inside it, and save the document as DashedLine.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dashed-line",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.BorderInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73276"
+    },
+    "add-green-dashed-line-to-pdf-graph": {
+      "title": "Add Green Dashed Line to PDF Graph",
+      "filename": "add-green-dashed-line-to-pdf-graph.cs",
+      "description": "Creates a PDF document, adds a 400 × 250 graph, draws a green dashed line with a dash phase of 1, and saves the file as GreenDashedLine.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dashed-line",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73277"
+    },
+    "create-pdf-with-dashed-graph-border": {
+      "title": "Create PDF with Dashed Graph Border",
+      "filename": "create-pdf-with-dashed-graph-border.cs",
+      "description": "Shows how to generate a PDF, add a 450 × 300 graph, apply a dash array of 5 5 to its border, and save the file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dashed-line",
+        "border",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.GraphInfo.DashArray",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73278"
+    },
+    "create-pdf-with-two-colored-curves": {
+      "title": "Create PDF with Two Colored Curves",
+      "filename": "create-pdf-with-two-colored-curves.cs",
+      "description": "Shows how to generate a PDF, insert a 200 × 200 graph, and draw two line curves in different colors using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line-curve",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73279"
+    },
+    "create-pdf-with-yellow-filled-curve": {
+      "title": "Create PDF with Yellow Filled Curve",
+      "filename": "create-pdf-with-yellow-filled-curve.cs",
+      "description": "Shows how to generate a PDF, add a 600×400 graph, draw a closed Bezier curve, fill it with yellow, and save the file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "fill",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73280"
+    },
+    "add-graph-border-blue-line-pdf": {
+      "title": "Add Graph with Border and Blue Line to PDF",
+      "filename": "add-graph-border-blue-line-pdf.cs",
+      "description": "Demonstrates how to create a PDF, insert a 300×500 graph, apply a black border, draw a horizontal blue line, and save the document as BlueLineBorder.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "border",
+        "line",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73281"
+    },
+    "create-pdf-with-custom-curve-graph": {
+      "title": "Create PDF with Custom Curve Graph",
+      "filename": "create-pdf-with-custom-curve-graph.cs",
+      "description": "Shows how to generate a PDF, add a 350 × 250 graph, draw a custom Bézier curve using specific coordinates, and save the file as CustomCurve.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "aspose-pdf",
+        "bezier"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.BorderInfo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73282"
+    },
+    "add-bordered-graph-to-pdf": {
+      "title": "Add Bordered Graph to PDF",
+      "filename": "add-bordered-graph-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF, insert a 400×400 graph with a black border, and save it as BorderedGraph.pdf using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "border",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73283"
+    },
+    "create-pdf-with-dashed-line-graph__v2": {
+      "title": "Create PDF with Dashed Line Graph",
+      "filename": "create-pdf-with-dashed-line-graph__v2.cs",
+      "description": "Demonstrates how to generate a PDF, add a 500 × 300 graph, draw a horizontal line with a dash pattern of 2 on / 1 off, and save the document as Dash21Line.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dash-array",
+        "line",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73284"
+    },
+    "create-pdf-with-green-filled-curve": {
+      "title": "Create PDF with Green Filled Curve Graph",
+      "filename": "create-pdf-with-green-filled-curve.cs",
+      "description": "Demonstrates how to generate a PDF, add a 250×250 graph, draw a Bezier curve and fill it with solid green using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "fill",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73285"
+    },
+    "create-pdf-with-graph-black-dashed-line": {
+      "title": "Create PDF with Graph and Black Dashed Line",
+      "filename": "create-pdf-with-graph-black-dashed-line.cs",
+      "description": "Demonstrates how to create a PDF, add a 450×350 graph, draw a black line with dash phase 0, and save the document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73286"
+    },
+    "create-pdf-with-dual-color-curves": {
+      "title": "Create PDF with Dual Color Curves Graph",
+      "filename": "create-pdf-with-dual-color-curves.cs",
+      "description": "Shows how to generate a PDF, add a 300×400 graph, draw two curves with different colors, and save the file as DualColorCurves.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "color",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73287"
+    },
+    "add-dashed-lines-graph-pdf": {
+      "title": "Create a Graph with Dashed Lines in PDF",
+      "filename": "add-dashed-lines-graph-pdf.cs",
+      "description": "Demonstrates how to add a sized graph with a border and two lines using custom dash patterns, then save the result as a PDF.",
+      "tags": [
+        "graph",
+        "dash-lines",
+        "pdf",
+        "border",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Line"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73288"
+    },
+    "create-pdf-with-red-bezier-curve": {
+      "title": "Create PDF with Red Bezier Curve",
+      "filename": "create-pdf-with-red-bezier-curve.cs",
+      "description": "Demonstrates how to generate a PDF, add a 350×300 graph, draw a red Bezier curve, and save the document as RedLineCurve.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "bezier",
+        "curve",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73289"
+    },
+    "create-pdf-blue-dashed-line-graph": {
+      "title": "Create PDF with Blue Dashed Line in Graph",
+      "filename": "create-pdf-blue-dashed-line-graph.cs",
+      "description": "Shows how to generate a PDF, add a 400 × 250 graph, draw a blue dashed line with dash phase 2 inside the graph, and save the file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73290"
+    },
+    "add-red-filled-curve-with-border": {
+      "title": "Add Red Filled Curve with Border to PDF",
+      "filename": "add-red-filled-curve-with-border.cs",
+      "description": "Demonstrates how to create a PDF, insert a 500×400 graph, apply a black border, and draw a red filled Bezier curve inside the graph.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "border",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Curve"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73291"
+    },
+    "create-pdf-with-green-dashed-line-graph": {
+      "title": "Create PDF with Green Dashed Line Graph",
+      "filename": "create-pdf-with-green-dashed-line-graph.cs",
+      "description": "Demonstrates how to generate a PDF, add a 300×300 graph, draw a green line with a 3‑3 dash pattern, and save it as GreenDashLine.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dashed-line",
+        "color",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73292"
+    },
+    "create-pdf-blue-curve-graph": {
+      "title": "Create PDF with Custom Blue Bézier Curve Graph",
+      "filename": "create-pdf-blue-curve-graph.cs",
+      "description": "Demonstrates how to generate a PDF, add a 450 × 250 graph, draw a blue cubic Bézier curve with custom coordinates, and save the document as a PDF file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "bezier",
+        "curve",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73293"
+    },
+    "create-graph-with-dashed-lines": {
+      "title": "Create Graph with Dashed Lines in PDF",
+      "filename": "create-graph-with-dashed-lines.cs",
+      "description": "Demonstrates adding a 350×350 graph with a border to a PDF, drawing two lines with different dash patterns, and saving the document as TwoSimpleDashLines.pdf.",
+      "tags": [
+        "graph",
+        "dash-lines",
+        "pdf",
+        "Aspose.Pdf",
+        "drawing"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.BorderInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73294"
+    },
+    "add-yellow-filled-curve-black-outline": {
+      "title": "Add Yellow Filled Curve with Black Outline to PDF",
+      "filename": "add-yellow-filled-curve-black-outline.cs",
+      "description": "Demonstrates creating a PDF, adding a 400×300 graph, drawing a Bezier curve filled with yellow and outlined in black, and saving the document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "fill",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73295"
+    },
+    "create-pdf-gold-dashed-line-graph": {
+      "title": "Create PDF with Gold Dashed Line Graph",
+      "filename": "create-pdf-gold-dashed-line-graph.cs",
+      "description": "Demonstrates how to generate a PDF, add a 250×400 graph, draw a gold line with a 9‑1 dash pattern, and save the document as GoldDashLine.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73296"
+    },
+    "create-cyan-curve-with-border": {
+      "title": "Create a Cyan Curve with Border in PDF",
+      "filename": "create-cyan-curve-with-border.cs",
+      "description": "Shows how to add a 300×350 Graph with a black border to a PDF page, draw a cyan Bezier curve inside it, and save the result as a PDF file.",
+      "tags": [
+        "graph",
+        "curve",
+        "pdf",
+        "border",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73297"
+    },
+    "create-pdf-graph-maroon-dashed-line": {
+      "title": "Create PDF with Graph and Maroon Dashed Line",
+      "filename": "create-pdf-graph-maroon-dashed-line.cs",
+      "description": "The example creates a PDF document, adds a 450×250 graph, draws a maroon line with a dash phase of 6 inside the graph, and saves the file as MaroonDashPhase6Line.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73298"
+    },
+    "create-pdf-with-green-red-curves": {
+      "title": "Create PDF with Green and Red Curves Graph",
+      "filename": "create-pdf-with-green-red-curves.cs",
+      "description": "Shows how to generate a PDF, add a 350 × 300 graph, draw two line series colored green and red, and save the file as GreenRedCurves.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line-chart",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73299"
+    },
+    "add-pink-dashed-line-to-pdf-graph": {
+      "title": "Add Pink Dashed Line to PDF Graph",
+      "filename": "add-pink-dashed-line-to-pdf-graph.cs",
+      "description": "This example shows how to create a PDF, add a 400×300 graph, draw a pink line with a 2‑4 dash pattern inside the graph, and save the file as PinkDashLine.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dashed-line",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73300"
+    },
+    "add-teal-dashed-line-to-pdf-graph": {
+      "title": "Add Teal Dashed Line to a PDF Graph",
+      "filename": "add-teal-dashed-line-to-pdf-graph.cs",
+      "description": "Demonstrates how to create a PDF, add a 250×350 graph, draw a teal line with a dash pattern and phase offset, and save the document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73302"
+    },
+    "add-magenta-curve-to-pdf-graph": {
+      "title": "Add Magenta Curve to PDF Graph",
+      "filename": "add-magenta-curve-to-pdf-graph.cs",
+      "description": "Demonstrates how to create a PDF, insert a 300×300 graph, draw a magenta curve using custom coordinates, and save the document as a PDF file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "drawing",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.BorderInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73303"
+    },
+    "add-teal-filled-curve-no-border": {
+      "title": "Add Teal Filled Curve without Border to PDF Graph",
+      "filename": "add-teal-filled-curve-no-border.cs",
+      "description": "Demonstrates how to create a PDF, add a 400×250 graph, draw a curve filled with teal color and no border, and save the document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "fill",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73304"
+    },
+    "silver-dashed-line-graph-pdf": {
+      "title": "Add Silver Dashed Line and Chart Graph to PDF",
+      "filename": "silver-dashed-line-graph-pdf.cs",
+      "description": "Demonstrates creating a PDF, inserting a 250 × 250 graph with a simple bar shape, and drawing a silver dashed line (dash pattern 8 2) inside the graph, then saving as SilverDashLine82.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dashed-line",
+        "aspose-pdf",
+        "chart"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73305"
+    },
+    "create-pdf-with-cyan-bezier-curve": {
+      "title": "Create PDF with Cyan Bezier Curve",
+      "filename": "create-pdf-with-cyan-bezier-curve.cs",
+      "description": "Demonstrates how to create a PDF, add a 350 × 300 graph, draw a cyan Bezier curve using custom coordinates, and save the document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "bezier",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73306"
+    },
+    "orange-filled-curve-gray-outline": {
+      "title": "Create PDF with Orange Filled Curve and Gray Outline",
+      "filename": "orange-filled-curve-gray-outline.cs",
+      "description": "Demonstrates how to add a 400×250 graph with a border to a PDF, draw a Bezier curve filled with orange and outlined in gray, and save the result as a PDF file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "fill",
+        "border"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73307"
+    },
+    "create-pdf-graph-gold-dashed-line": {
+      "title": "Create PDF with Graph and Gold Dashed Line",
+      "filename": "create-pdf-graph-gold-dashed-line.cs",
+      "description": "Shows how to generate a PDF, add a 300 × 350 graph, draw rectangle bars, and insert a gold dashed line with a 10‑2 dash pattern, then save the document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dashed-line",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73308"
+    },
+    "add-teal-filled-curve-no-border__v2": {
+      "title": "Add Teal Filled Curve without Border to PDF Graph",
+      "filename": "add-teal-filled-curve-no-border__v2.cs",
+      "description": "Demonstrates creating a 250×300 graph, adding a cubic Bezier curve filled with teal color, removing its border, and saving the result as a PDF.",
+      "tags": [
+        "graph",
+        "curve",
+        "fill",
+        "teal",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73309"
+    },
+    "add-maroon-dashed-line-to-pdf-graph": {
+      "title": "Add Maroon Dashed Line to PDF Graph",
+      "filename": "add-maroon-dashed-line-to-pdf-graph.cs",
+      "description": "Creates a PDF, adds a 350 × 250 graph, draws a maroon line with a dash pattern and a phase offset of 13, and saves it as MaroonDashPhase13Line.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73310"
+    },
+    "filled-cyan-orange-curves-pdf": {
+      "title": "Create PDF with Filled Cyan and Orange Curves",
+      "filename": "filled-cyan-orange-curves-pdf.cs",
+      "description": "Demonstrates how to generate a PDF, add a 400×300 graph, draw two closed Line shapes filled with cyan and orange colors, and save the document as a PDF file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "filled-curve",
+        "color",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73311"
+    },
+    "violet-dashed-line-graph": {
+      "title": "Create PDF with Violet Dashed Line in a Graph",
+      "filename": "violet-dashed-line-graph.cs",
+      "description": "Demonstrates how to generate a PDF, add a 300 × 250 graph, draw a violet line with a dash pattern (11,3) inside the graph, and save the document as a PDF file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73312"
+    },
+    "create-graph-cyan-curve-border": {
+      "title": "Create Graph with Cyan Curve and Border in PDF",
+      "filename": "create-graph-cyan-curve-border.cs",
+      "description": "Shows how to add a 250×350 Graph with a black border and a cyan cubic Bezier curve to a PDF document using Aspose.Pdf, then save the file.",
+      "tags": [
+        "graph",
+        "curve",
+        "pdf",
+        "border",
+        "cubic-bezier"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.GraphInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73313"
+    },
+    "olive-dash-phase14-line-graph": {
+      "title": "Add Olive Dashed Line to PDF Graph",
+      "filename": "olive-dash-phase14-line-graph.cs",
+      "description": "Demonstrates creating a PDF, adding a 400×250 graph, drawing an olive-colored line with a dash pattern and dash phase of 14, and saving the document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73314"
+    },
+    "gray-filled-graph-no-border": {
+      "title": "Create Gray Filled Graph without Border in PDF",
+      "filename": "gray-filled-graph-no-border.cs",
+      "description": "Shows how to generate a PDF, add a 350 × 300 graph, fill it with gray, draw a closed Bezier curve without a border, and save the file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "filled-curve",
+        "gray",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Curve"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73315"
+    },
+    "create-pdf-bar-chart-navy-dashed-line": {
+      "title": "Create PDF with Bar Chart and Navy Dashed Line",
+      "filename": "create-pdf-bar-chart-navy-dashed-line.cs",
+      "description": "The example demonstrates how to generate a PDF, add a 300×300 bar chart using the Graph class, and draw a navy colored dashed line with a 12‑4 dash pattern.",
+      "tags": [
+        "pdf",
+        "graph",
+        "bar-chart",
+        "dashed-line",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73316"
+    },
+    "create-250x250-graph-teal-dashed-line": {
+      "title": "Create a 250×250 Graph with Teal Dashed Line",
+      "filename": "create-250x250-graph-teal-dashed-line.cs",
+      "description": "Shows how to add a 250×250 Graph to a PDF page, draw a teal line with a 13‑5 dash pattern, and save the document as a PDF.",
+      "tags": [
+        "graph",
+        "dashed-line",
+        "teal",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73317"
+    },
+    "create-300x300-graph-teal-dashed-line": {
+      "title": "Create 300×300 Graph with Teal Dashed Line in PDF",
+      "filename": "create-300x300-graph-teal-dashed-line.cs",
+      "description": "Demonstrates how to add a 300×300 graph to a PDF, draw a horizontal teal line with a dash pattern of 18‑6, and save the document.",
+      "tags": [
+        "graph",
+        "dashed-line",
+        "teal",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73318"
+    },
+    "add-pink-filled-curve-gray-outline": {
+      "title": "Add Pink Filled Curve with Gray Outline to PDF",
+      "filename": "add-pink-filled-curve-gray-outline.cs",
+      "description": "Demonstrates how to create a PDF, insert a graph of size 250 × 350 points, and draw a Bezier curve filled with pink color and outlined in gray.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "fill",
+        "outline"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73319"
+    },
+    "add-maroon-dashed-line-to-pdf-graph__v2": {
+      "title": "Add Maroon Dashed Line to PDF Graph",
+      "filename": "add-maroon-dashed-line-to-pdf-graph__v2.cs",
+      "description": "Demonstrates how to create a PDF, add a 400×250 graph, draw a maroon horizontal line with a dash pattern and phase offset, and save the document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73320"
+    },
+    "magenta-filled-curve-no-border": {
+      "title": "Add Magenta Filled Curve without Border to PDF",
+      "filename": "magenta-filled-curve-no-border.cs",
+      "description": "Demonstrates how to create a PDF, add a 300×250 graph, and draw a magenta‑filled Bézier curve with no border using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "fill",
+        "borderless"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73321"
+    },
+    "add-olive-dashed-line-to-pdf-graph": {
+      "title": "Add Olive Dashed Line to a PDF Graph",
+      "filename": "add-olive-dashed-line-to-pdf-graph.cs",
+      "description": "Demonstrates how to create a PDF, add a 350×300 Graph container, draw an olive-colored line with a 20‑10 dash pattern, and save the document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73322"
+    },
+    "create-graph-with-orange-curve": {
+      "title": "Create Graph with Orange Curve and Border in PDF",
+      "filename": "create-graph-with-orange-curve.cs",
+      "description": "Shows how to add a 250×300 Graph to a PDF page, draw an orange Bezier curve with a colored line and optional border, and save the document as a PDF.",
+      "tags": [
+        "graph",
+        "curve",
+        "border",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73323"
+    },
+    "add-teal-dashed-line-to-pdf-graph__v2": {
+      "title": "Add Teal Dashed Line to PDF Graph",
+      "filename": "add-teal-dashed-line-to-pdf-graph__v2.cs",
+      "description": "The example creates a PDF document, adds a 400×250 graph, draws a teal line with a dash pattern and a dash phase of 21, and saves the file as TealDashPhase21Line.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color.FromRgb",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73324"
+    },
+    "create-pdf-graph-silver-dash-line": {
+      "title": "Create PDF with Graph and Silver Dashed Line",
+      "filename": "create-pdf-graph-silver-dash-line.cs",
+      "description": "The example generates a PDF document, adds a 300×350 graph containing axes, three colored bars, and a silver dashed line with a 22‑11 dash pattern, then saves it as SilverDashLine2211.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dashed-line",
+        "aspose-pdf",
+        "silver"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73325"
+    },
+    "add-gold-filled-curve-no-border": {
+      "title": "Add Gold Filled Curve without Border to PDF",
+      "filename": "add-gold-filled-curve-no-border.cs",
+      "description": "Demonstrates how to create a PDF, insert a 350×250 graph, and draw a gold‑filled Bézier curve with no border using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "curve",
+        "fill",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Drawing.GraphInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73326"
+    },
+    "add-navy-dashed-line-to-graph": {
+      "title": "Add Navy Dashed Line to a 250×250 Graph",
+      "filename": "add-navy-dashed-line-to-graph.cs",
+      "description": "Demonstrates how to create a 250×250 graph, draw a navy line with a 23‑12 dash pattern, and save the result as a PDF using Aspose.Pdf.",
+      "tags": [
+        "graph",
+        "dash-line",
+        "pdf",
+        "aspose-pdf",
+        "drawing"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73327"
+    },
+    "create-graph-teal-curve-border": {
+      "title": "Create a 300×300 Graph with Teal Curve and Border",
+      "filename": "create-graph-teal-curve-border.cs",
+      "description": "Shows how to add a 300×300 graph with a black border to a PDF page, draw a custom teal curve inside the graph, and save the document as a PDF.",
+      "tags": [
+        "graph",
+        "curve",
+        "border",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73328"
+    },
+    "create-pdf-with-gold-dashed-line-graph": {
+      "title": "Create PDF with Gold Dashed Line in Graph",
+      "filename": "create-pdf-with-gold-dashed-line-graph.cs",
+      "description": "Shows how to generate a PDF, add a 400×300 graph, draw a gold line with a dash pattern and a dash phase of 24, and save the document as a PDF file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73329"
+    },
+    "add-teal-filled-curve-no-border__v3": {
+      "title": "Add a Teal Filled Curve without Border to a 250×350 Graph",
+      "filename": "add-teal-filled-curve-no-border__v3.cs",
+      "description": "Demonstrates how to create a 250×350 graph in a PDF, insert a teal‑filled Bezier curve without a stroke, and save the document using Aspose.Pdf.",
+      "tags": [
+        "graph",
+        "curve",
+        "fill",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73330"
+    },
+    "create-pdf-coral-dashed-line-graph": {
+      "title": "Create PDF with Coral Dashed Line in Graph",
+      "filename": "create-pdf-coral-dashed-line-graph.cs",
+      "description": "The example creates a PDF document, adds a 350×300 graph, draws a coral‑colored line with a dash pattern of 24 on / 8 off, and saves the file as CoralDashLine248.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dash",
+        "line",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73331"
+    },
+    "create-pdf-graph-red-dashed-line": {
+      "title": "Create PDF with Graph and Red Dashed Line",
+      "filename": "create-pdf-graph-red-dashed-line.cs",
+      "description": "Shows how to generate a PDF, add a 300 × 250 graph container, and draw a red dashed line (dash pattern 25 on, 5 off) using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dashed-line",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73332"
+    },
+    "add-blue-dashed-line-to-pdf-graph": {
+      "title": "Add Blue Dashed Line to PDF Graph",
+      "filename": "add-blue-dashed-line-to-pdf-graph.cs",
+      "description": "The example creates a PDF document, adds a 300×250 graph, draws a blue line with a dash pattern of 5 on / 25 off, and saves the file as BlueDashLine525.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.GraphInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73333"
+    },
+    "create-graph-cyan-filled-curve-black-outline": {
+      "title": "Create a 400×300 Graph with Cyan Filled Curve and Black Outline",
+      "filename": "create-graph-cyan-filled-curve-black-outline.cs",
+      "description": "Demonstrates adding a 400×300 Graph to a PDF, drawing a Bezier curve filled with cyan and outlined in black, and saving the document.",
+      "tags": [
+        "graph",
+        "curve",
+        "fill",
+        "outline",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73334"
+    },
+    "create-pdf-teal-dashed-line-graph": {
+      "title": "Create PDF with Teal Dashed Line in Graph",
+      "filename": "create-pdf-teal-dashed-line-graph.cs",
+      "description": "Shows how to generate a PDF, add a 250 × 300 graph, draw a teal line with a dash phase of 26 inside the graph, and save the file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "line",
+        "dash",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73335"
+    },
+    "add-magenta-filled-curve-no-border": {
+      "title": "Add Magenta Filled Curve without Border to a PDF Graph",
+      "filename": "add-magenta-filled-curve-no-border.cs",
+      "description": "Demonstrates how to create a 350×250 graph in a PDF, insert a magenta filled Bezier curve with no border, and save the document using Aspose.Pdf.",
+      "tags": [
+        "graph",
+        "curve",
+        "fill",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Curve",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73336"
+    },
+    "add-gold-dashed-line-to-graph-pdf": {
+      "title": "Add Gold Dashed Line to a 300×300 Graph in PDF",
+      "filename": "add-gold-dashed-line-to-graph-pdf.cs",
+      "description": "Demonstrates how to create a PDF, insert a 300 × 300 graph, draw a gold dashed line inside it, and save the document using Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "graph",
+        "dashed-line",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73337"
+    },
+    "orange-filled-curve-no-border": {
+      "title": "Create PDF with Orange Filled Curve and No Border",
+      "filename": "orange-filled-curve-no-border.cs",
+      "description": "Demonstrates how to generate a PDF, add a 250 × 250 graph, and draw an orange filled curve without a border using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "filled-curve",
+        "color-fill",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Line",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73338"
+    },
+    "create-pdf-red-rectangle-graph": {
+      "title": "Create PDF with a Red Rectangle Using Graph",
+      "filename": "create-pdf-red-rectangle-graph.cs",
+      "description": "Demonstrates how to generate a PDF document, add a Graph as a drawing surface, and place a solid red rectangle inside it using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "rectangle",
+        "drawing",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Rectangle"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73339"
+    },
+    "create-blue-to-green-gradient-rectangle-pdf": {
+      "title": "Create a Blue-to-Green Gradient Rectangle in PDF",
+      "filename": "create-blue-to-green-gradient-rectangle-pdf.cs",
+      "description": "Demonstrates how to generate a PDF document containing a Graph with a rectangle filled using a blue‑to‑green axial gradient with Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "gradient",
+        "rectangle",
+        "graph",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.GradientAxialShading",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Drawing.Point"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73340"
+    },
+    "create-transparent-rectangle-pdf-graph": {
+      "title": "Create PDF with a Semi-Transparent Rectangle using Graph",
+      "filename": "create-transparent-rectangle-pdf-graph.cs",
+      "description": "Demonstrates how to add a semi‑transparent red rectangle to a PDF page by using the Aspose.Pdf Graph object and Color.FromArgb for alpha blending.",
+      "tags": [
+        "pdf",
+        "graph",
+        "transparent",
+        "rectangle",
+        "color"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Color.FromArgb",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73341"
+    },
+    "create-pdf-blue-ellipse-with-text": {
+      "title": "Create PDF with Blue Ellipse and Text",
+      "filename": "create-pdf-blue-ellipse-with-text.cs",
+      "description": "Demonstrates how to generate a PDF, add a Graph canvas, draw a blue ellipse and place a 'Hello World' text fragment inside it using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "ellipse",
+        "text",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Drawing.Position",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73342"
+    },
+    "create-gradient-ellipse-pdf": {
+      "title": "Create Red-to-Yellow Gradient Ellipse in PDF",
+      "filename": "create-gradient-ellipse-pdf.cs",
+      "description": "Demonstrates how to draw an ellipse with a red‑to‑yellow axial gradient fill using Aspose.Pdf's Graph API and save it as a PDF file.",
+      "tags": [
+        "gradient",
+        "ellipse",
+        "graph",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.GradientAxialShading"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73343"
+    },
+    "create-pdf-with-dashed-bordered-ellipse": {
+      "title": "Create PDF with Dashed Bordered Ellipse",
+      "filename": "create-pdf-with-dashed-bordered-ellipse.cs",
+      "description": "The example creates a PDF document, adds a Graph positioned on the page, draws an ellipse with a cyan fill and a black dashed border, and saves the file as BorderedEllipse.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "ellipse",
+        "border",
+        "dash"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73344"
+    },
+    "create-pdf-multiple-rectangles": {
+      "title": "Create PDF with Multiple Overlapping Rectangles",
+      "filename": "create-pdf-multiple-rectangles.cs",
+      "description": "Demonstrates how to use Aspose.Pdf's Graph object to draw several solid‑color rectangles with distinct Z‑order and save the result as a PDF file.",
+      "tags": [
+        "pdf",
+        "graph",
+        "rectangle",
+        "z-order",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73345"
+    },
+    "multi-gradient-ellipses-pdf": {
+      "title": "Create PDF with Multiple Gradient-Filled Ellipses",
+      "filename": "multi-gradient-ellipses-pdf.cs",
+      "description": "Demonstrates how to add a Graph to a PDF page and draw three ellipses with axial gradient fills at different positions, then save the document.",
+      "tags": [
+        "pdf",
+        "graph",
+        "ellipse",
+        "gradient",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.GradientAxialShading",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73346"
+    },
+    "create-pdf-graph-zindex-5": {
+      "title": "Create PDF with Graph ZIndex Set to 5",
+      "filename": "create-pdf-graph-zindex-5.cs",
+      "description": "Demonstrates creating a PDF, adding a Graph with ZIndex=5 to bring it to the front, drawing overlapping rectangle and ellipse shapes, and saving the document.",
+      "tags": [
+        "graph",
+        "zindex",
+        "shapes",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73347"
+    },
+    "vertical-gradient-rectangle-pdf": {
+      "title": "Create PDF with Vertical Gradient Rectangle",
+      "filename": "vertical-gradient-rectangle-pdf.cs",
+      "description": "Demonstrates how to add a Graph to a PDF page, draw a rectangle with a vertical white‑to‑light‑gray axial gradient fill, and save the document.",
+      "tags": [
+        "pdf",
+        "gradient",
+        "rectangle",
+        "graph",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.GradientAxialShading",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73348"
+    },
+    "create-pdf-bordered-green-rectangle": {
+      "title": "Create PDF with Bordered Green Rectangle",
+      "filename": "create-pdf-bordered-green-rectangle.cs",
+      "description": "Demonstrates how to use Aspose.Pdf's Graph object to draw a rectangle with a green fill and black border, add it to a page, and save the document as a PDF.",
+      "tags": [
+        "pdf",
+        "graph",
+        "rectangle",
+        "shape",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73349"
+    },
+    "transparent-blue-ellipse-graph": {
+      "title": "Create Transparent Blue Ellipse in PDF Graph",
+      "filename": "transparent-blue-ellipse-graph.cs",
+      "description": "Demonstrates how to add a graph to a PDF page and draw an ellipse with a semi‑transparent blue fill using Color.FromArgb. The example saves the result as TransparentBlueEllipse.pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "ellipse",
+        "transparent",
+        "color"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73350"
+    },
+    "add-positioned-orange-rectangle": {
+      "title": "Add Positioned Orange Rectangle to PDF",
+      "filename": "add-positioned-orange-rectangle.cs",
+      "description": "Demonstrates how to create a PDF, place a Graph at specific coordinates, and draw a solid orange rectangle inside it.",
+      "tags": [
+        "graph",
+        "rectangle",
+        "position",
+        "color",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Color.FromRgb",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73351"
+    },
+    "two-graphs-colored-rectangles": {
+      "title": "Create PDF with Two Graphs and Colored Rectangles Using Z-Order",
+      "filename": "two-graphs-colored-rectangles.cs",
+      "description": "Demonstrates adding multiple Graph objects to a PDF page, drawing rectangles with different fill colors, and controlling their rendering order with ZIndex.",
+      "tags": [
+        "graph",
+        "rectangle",
+        "z-index",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73352"
+    },
+    "create-pdf-with-yellow-ellipse": {
+      "title": "Create PDF with Yellow Ellipse and Alert Text",
+      "filename": "create-pdf-with-yellow-ellipse.cs",
+      "description": "Shows how to use Aspose.Pdf to add a Graph, draw a yellow-filled ellipse, place centered \"Alert\" text inside it, and save the result as a PDF.",
+      "tags": [
+        "pdf",
+        "graph",
+        "ellipse",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73353"
+    },
+    "gradient-cyan-magenta-rectangle-pdf": {
+      "title": "Create Gradient Cyan‑to‑Magenta Rectangle in PDF Graph",
+      "filename": "gradient-cyan-magenta-rectangle-pdf.cs",
+      "description": "Demonstrates how to add a Graph to a PDF page and fill a rectangle shape with a horizontal cyan‑to‑magenta axial gradient using Aspose.Pdf.",
+      "tags": [
+        "gradient",
+        "rectangle",
+        "graph",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.GradientAxialShading",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Point"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73354"
+    },
+    "gradient-border-ellipse-pdf": {
+      "title": "Create Gradient Filled Ellipse with Border in PDF",
+      "filename": "gradient-border-ellipse-pdf.cs",
+      "description": "Demonstrates how to generate a PDF, add a Graph, draw an ellipse with a blue‑to‑white axial gradient fill and a 2‑point black border, and save the document.",
+      "tags": [
+        "ellipse",
+        "gradient",
+        "graph",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.GradientAxialShading",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Drawing.Point"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73355"
+    },
+    "create-pdf-with-magenta-rectangle": {
+      "title": "Create PDF with Magenta Rectangle Using Graph",
+      "filename": "create-pdf-with-magenta-rectangle.cs",
+      "description": "Demonstrates how to generate a PDF document, add a full‑page Graph, and draw a rectangle with a magenta fill and black border.",
+      "tags": [
+        "pdf",
+        "graph",
+        "rectangle",
+        "color",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73356"
+    },
+    "create-transparent-red-ellipse": {
+      "title": "Create Transparent Red Ellipse in PDF",
+      "filename": "create-transparent-red-ellipse.cs",
+      "description": "Demonstrates adding a Graph to a PDF page and drawing an ellipse with a 50% transparent red fill using Color.FromArgb.",
+      "tags": [
+        "pdf",
+        "graph",
+        "ellipse",
+        "transparent",
+        "color"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73357"
+    },
+    "create-pdf-with-yellow-rectangle": {
+      "title": "Create PDF with Yellow Filled Rectangle and Black Border",
+      "filename": "create-pdf-with-yellow-rectangle.cs",
+      "description": "Demonstrates how to generate a PDF, add a full‑page Graph, and draw a rectangle shape with a yellow fill and black border.",
+      "tags": [
+        "pdf",
+        "graph",
+        "rectangle",
+        "color",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73358"
+    },
+    "create-pdf-dashed-magenta-rectangle": {
+      "title": "Create PDF with Dashed Magenta Rectangle",
+      "filename": "create-pdf-dashed-magenta-rectangle.cs",
+      "description": "Demonstrates how to generate a PDF, add a Graph, and draw a rectangle with a magenta fill and a black dashed border using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "rectangle",
+        "dash",
+        "fill"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Color.FromRgb",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73359"
+    },
+    "create-cyan-ellipse-with-black-border-pdf": {
+      "title": "Create PDF with Cyan Ellipse and Black Border",
+      "filename": "create-cyan-ellipse-with-black-border-pdf.cs",
+      "description": "Demonstrates how to generate a PDF containing a graph with an ellipse that has a cyan fill and a black border using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "ellipse",
+        "fill-color",
+        "border"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73360"
+    },
+    "magenta-dashed-ellipse-pdf": {
+      "title": "Create PDF with Magenta Dashed Ellipse",
+      "filename": "magenta-dashed-ellipse-pdf.cs",
+      "description": "Demonstrates how to add a Graph to a PDF page and draw an ellipse with a magenta fill and a dashed border using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "ellipse",
+        "color",
+        "dash"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73361"
+    },
+    "alpha-transparent-rectangles-graph": {
+      "title": "Create Alpha Transparent Rectangles in PDF Graph",
+      "filename": "alpha-transparent-rectangles-graph.cs",
+      "description": "Demonstrates how to add a Graph to a PDF page and draw three overlapping rectangles with different alpha transparency using Color.FromArgb.",
+      "tags": [
+        "pdf",
+        "graph",
+        "alpha",
+        "transparency",
+        "rectangle"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73362"
+    },
+    "transparent-border-ellipse": {
+      "title": "Create Transparent Border Ellipse in PDF",
+      "filename": "transparent-border-ellipse.cs",
+      "description": "Shows how to add a Graph to a PDF page and draw an ellipse whose fill and border are both set to transparent using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "graph",
+        "ellipse",
+        "transparent",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Drawing.MarginInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73363"
+    },
+    "positioned-graph-with-shapes": {
+      "title": "Create Positioned Graph with Shapes in PDF",
+      "filename": "positioned-graph-with-shapes.cs",
+      "description": "Demonstrates how to add a Graph object at a specific location on a PDF page, populate it with rectangle, ellipse, and line shapes, and save the document.",
+      "tags": [
+        "graph",
+        "shapes",
+        "positioning",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.Line"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73364"
+    },
+    "create-pdf-locked-graph-shapes": {
+      "title": "Create PDF with Locked Graph and Shapes",
+      "filename": "create-pdf-locked-graph-shapes.cs",
+      "description": "Demonstrates how to create a Graph, lock its position using IsChangePosition, add rectangle and ellipse shapes, and save the result as a PDF file.",
+      "tags": [
+        "graph",
+        "shapes",
+        "lock-position",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Drawing.Ellipse",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T21:02:32Z",
+      "status": "verified",
+      "task_id": "73365"
+    }
+  }
+}
