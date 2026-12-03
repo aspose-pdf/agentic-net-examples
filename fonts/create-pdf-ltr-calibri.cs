@@ -1,0 +1,33 @@
+using System;
+using Aspose.Pdf;
+using Aspose.Pdf.Text;
+
+class Program
+{
+    static void Main()
+    {
+        // Create a new PDF document
+        using (Document doc = new Document())
+        {
+            // Set the document reading direction to Left‑to‑Right (default)
+            doc.Direction = Direction.L2R;
+
+            // Add a new page to the document
+            Page page = doc.Pages.Add();
+
+            // Create a text fragment with sample content
+            TextFragment fragment = new TextFragment("Hello, Aspose.Pdf!");
+
+            // Set the font of the text fragment to Calibri
+            fragment.TextState.Font = FontRepository.FindFont("Calibri");
+
+            // Add the text fragment to the page
+            page.Paragraphs.Add(fragment);
+
+            // Save the PDF as LTRCalibri.pdf
+            doc.Save("LTRCalibri.pdf");
+        }
+
+        Console.WriteLine("PDF created and saved as LTRCalibri.pdf");
+    }
+}
