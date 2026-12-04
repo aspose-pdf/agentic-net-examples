@@ -1,0 +1,1008 @@
+{
+  "category": "javascript",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-04T16:37:44Z",
+  "examples": {
+    "set-document-open-javascript-in-pdf": {
+      "title": "Set Document Open JavaScript in PDF",
+      "filename": "set-document-open-javascript-in-pdf.cs",
+      "description": "Loads a PDF file, assigns a new document‑level JavaScript action (the InitScript) using Aspose.PDF, and saves the updated PDF.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose",
+        "openaction",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Annotations"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73498"
+    },
+    "remove-initscript-javascript-from-pdf": {
+      "title": "Remove InitScript JavaScript from PDF",
+      "filename": "remove-initscript-javascript-from-pdf.cs",
+      "description": "Loads a PDF using Aspose.Pdf, removes the JavaScript entry with key \"InitScript\", and saves the updated document.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose.pdf",
+        "remove",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.Document.JavaScript.Remove",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73499"
+    },
+    "add-javascript-openaction-to-pdf": {
+      "title": "Add JavaScript OpenAction to PDF",
+      "filename": "add-javascript-openaction-to-pdf.cs",
+      "description": "Creates a new PDF, adds a blank page, assigns a JavaScript alert as the document's OpenAction, and saves the file.",
+      "tags": [
+        "javascript",
+        "openaction",
+        "pdf",
+        "aspose",
+        "alert"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73500"
+    },
+    "add-expiry-script-to-pdf": {
+      "title": "Add Expiry JavaScript to PDF",
+      "filename": "add-expiry-script-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, embedding a JavaScript action that closes the document after a specified expiry date, and saving the modified file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "expiry",
+        "aspose-pdf",
+        "open-action"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73501"
+    },
+    "add-document-level-javascripts-to-pdf": {
+      "title": "Add Document-Level JavaScripts to PDF",
+      "filename": "add-document-level-javascripts-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, adding two document‑level JavaScript actions identified by keys, and saving the modified file.",
+      "tags": [
+        "javascript",
+        "document-level",
+        "aspose-pdf",
+        "pdf-modification",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document..ctor",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.JavaScriptCollection",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73502"
+    },
+    "combine-pdf-javascript-scripts": {
+      "title": "Combine PDF JavaScript Scripts",
+      "filename": "combine-pdf-javascript-scripts.cs",
+      "description": "The example loads a PDF with Aspose.Pdf, reads JavaScript actions named \"ScriptA\" and \"ScriptB\", concatenates them, stores the result under a new key \"Combined\", and saves the modified document.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose-pdf",
+        "script",
+        "concatenate"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.JavaScriptCollection",
+        "Aspose.Pdf.JavaScriptCollection.this[]",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73503"
+    },
+    "replace-document-level-javascript": {
+      "title": "Replace Document-Level JavaScript in a PDF",
+      "filename": "replace-document-level-javascript.cs",
+      "description": "Loads a PDF, sets a new document‑level JavaScript action, and saves the updated file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose-pdf",
+        "document-action",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73504"
+    },
+    "remove-javascript-script-from-pdf": {
+      "title": "Remove JavaScript Script from PDF by Key",
+      "filename": "remove-javascript-script-from-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, checking for a JavaScript entry by its key, removing it if present, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose",
+        "csharp",
+        "remove"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.JavaScriptCollection.Remove",
+        "Aspose.Pdf.JavaScriptCollection.Keys"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73505"
+    },
+    "add-javascript-openaction-to-pdf__v2": {
+      "title": "Add JavaScript OpenAction to PDF",
+      "filename": "add-javascript-openaction-to-pdf__v2.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, assigning a JavaScript action that runs when the document is opened, and saving the modified file.",
+      "tags": [
+        "javascript",
+        "openaction",
+        "pdf",
+        "aspose-pdf",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73506"
+    },
+    "embed-expiry-javascript-in-pdf": {
+      "title": "Embed Expiry JavaScript in PDF",
+      "filename": "embed-expiry-javascript-in-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, adding a JavaScript action that closes the document after a specified expiry date, and saving the modified file.",
+      "tags": [
+        "javascript",
+        "expiry",
+        "pdf",
+        "aspose-pdf",
+        "openaction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Annotations"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73507"
+    },
+    "add-document-level-javascript-to-pdf": {
+      "title": "Add Document-Level JavaScript to PDF",
+      "filename": "add-document-level-javascript-to-pdf.cs",
+      "description": "Loads an existing PDF, defines a custom JavaScript function, assigns it as the document's OpenAction, and saves the modified file.",
+      "tags": [
+        "javascript",
+        "openaction",
+        "pdf",
+        "aspose.pdf",
+        "document-script"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document(string)",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73508"
+    },
+    "add-openaction-javascript-to-pdf": {
+      "title": "Add OpenAction JavaScript to PDF with Aspose.Pdf",
+      "filename": "add-openaction-javascript-to-pdf.cs",
+      "description": "The example loads a PDF, enumerates any existing JavaScript entries, adds a new script as the document's OpenAction, and saves the modified file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose",
+        "openaction",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.JavascriptAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73509"
+    },
+    "add-javascript-and-link-annotation-to-pdf": {
+      "title": "Add JavaScript Actions and Link Annotation to PDF",
+      "filename": "add-javascript-and-link-annotation-to-pdf.cs",
+      "description": "The example loads an existing PDF, sets a document‑level JavaScript action that runs when the file is opened, adds a clickable rectangle annotation that triggers JavaScript, and saves the modified document.",
+      "tags": [
+        "javascript",
+        "annotation",
+        "link",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.JavascriptAction",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73513"
+    },
+    "update-pdf-expiry-date-script": {
+      "title": "Update PDF Expiry Date JavaScript",
+      "filename": "update-pdf-expiry-date-script.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating document‑level JavaScript, replacing an expiry‑date value with a new future date, and saving the updated file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose-pdf",
+        "date-replacement",
+        "automation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.JavaScriptCollection",
+        "Aspose.Pdf.JavaScriptCollection.Keys"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73514"
+    },
+    "remove-javascript-from-pdf__v3": {
+      "title": "Remove JavaScript from PDF",
+      "filename": "remove-javascript-from-pdf__v3.cs",
+      "description": "Loads a PDF, enumerates any embedded JavaScript actions via Document.JavaScript.Keys, removes each script, and saves the cleaned PDF.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose.pdf",
+        "csharp",
+        "cleanup"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.JavaScriptCollection",
+        "Aspose.Pdf.JavaScriptCollection.Keys",
+        "Aspose.Pdf.JavaScriptCollection.Remove",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73515"
+    },
+    "add-openaction-javascript-set-pdf-title": {
+      "title": "Add OpenAction JavaScript to Set PDF Title",
+      "filename": "add-openaction-javascript-set-pdf-title.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, attach a JavaScript action that changes the document title via the OpenAction, and save the updated file.",
+      "tags": [
+        "javascript",
+        "openaction",
+        "pdf",
+        "title",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document (constructor)"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73516"
+    },
+    "disable-pdf-printing-openaction": {
+      "title": "Disable PDF Printing via OpenAction JavaScript",
+      "filename": "disable-pdf-printing-openaction.cs",
+      "description": "Loads a PDF, embeds JavaScript that overrides the print function to disable printing, assigns it as the document's OpenAction, and saves the modified file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "openaction",
+        "printing",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73517"
+    },
+    "add-open-action-javascript-to-pdf": {
+      "title": "Add Open Action JavaScript to PDF",
+      "filename": "add-open-action-javascript-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, adding a document‑level JavaScript action that alerts the current page number, and saving the modified file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "open-action",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.Dispose"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73518"
+    },
+    "add-document-level-javascript-to-pdf__v2": {
+      "title": "Add Document-Level JavaScript to PDF",
+      "filename": "add-document-level-javascript-to-pdf__v2.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, attach a document‑level JavaScript action that defines a global variable, and save the updated file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose",
+        "csharp",
+        "document-action"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73520"
+    },
+    "update-initscript-alert-message-pdf": {
+      "title": "Update InitScript Alert Message in PDF",
+      "filename": "update-initscript-alert-message-pdf.cs",
+      "description": "Loads a PDF, reads the JavaScript entry named \"InitScript\", replaces the alert text, writes the modified script back, and saves the document.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose.pdf",
+        "initscript",
+        "modification"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.JavaScriptCollection",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73521"
+    },
+    "remove-javascript-entry-from-pdf": {
+      "title": "Remove Specific JavaScript Entry from PDF",
+      "filename": "remove-javascript-entry-from-pdf.cs",
+      "description": "Loads a PDF with Aspose.Pdf, lists all JavaScript entries, removes the entry named \"ObsoleteScript\" if it exists, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose-pdf",
+        "remove",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.JavaScriptCollection.Keys",
+        "Aspose.Pdf.JavaScriptCollection.Remove"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73522"
+    },
+    "add-javascript-open-action-to-pdf__v3": {
+      "title": "Add JavaScript Open Action to PDF",
+      "filename": "add-javascript-open-action-to-pdf__v3.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, assign a JavaScript action that runs when the document opens, and save the updated file.",
+      "tags": [
+        "javascript",
+        "open-action",
+        "pdf",
+        "aspose-pdf",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73523"
+    },
+    "add-expiry-javascript-to-pdf": {
+      "title": "Add Expiry JavaScript to PDF",
+      "filename": "add-expiry-javascript-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, embedding a JavaScript action that automatically closes the document after five minutes, and saving the modified file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "expiry",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Annotations"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73524"
+    },
+    "add-document-level-javascript-to-pdf__v3": {
+      "title": "Add Document-Level JavaScript to PDF",
+      "filename": "add-document-level-javascript-to-pdf__v3.cs",
+      "description": "Loads an existing PDF, attaches a JavaScript action that writes a message to the PDF console, and saves the modified file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose",
+        "openaction",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document..ctor(string)",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73526"
+    },
+    "replace-openaction-with-javascript-alert": {
+      "title": "Replace PDF OpenAction with JavaScript Alert",
+      "filename": "replace-openaction-with-javascript-alert.cs",
+      "description": "The example loads a PDF, removes any existing OpenAction that contains JavaScript, adds a new JavaScript OpenAction that displays a welcome alert, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "openaction",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73527"
+    },
+    "add-hidden-form-field-with-javascript": {
+      "title": "Add Hidden Form Field and Open‑Document JavaScript to PDF",
+      "filename": "add-hidden-form-field-with-javascript.cs",
+      "description": "Demonstrates loading a PDF, creating a hidden text box form field, attaching a document‑level JavaScript action that sets the field value on open, and saving the result.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "form-field",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73528"
+    },
+    "add-document-level-javascript-to-pdf__v4": {
+      "title": "Add Document-Level JavaScript to PDF",
+      "filename": "add-document-level-javascript-to-pdf__v4.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, attaching a document‑level JavaScript action that calculates a checksum, and saving the modified file.",
+      "tags": [
+        "javascript",
+        "checksum",
+        "open-action",
+        "aspose-pdf",
+        "pdf-modify"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Load",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73529"
+    },
+    "add-javascript-open-action-to-pdf__v4": {
+      "title": "Add JavaScript Open Action to PDF",
+      "filename": "add-javascript-open-action-to-pdf__v4.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, assign a JavaScript action that changes the viewer's background color when the document opens, and save the modified file.",
+      "tags": [
+        "javascript",
+        "open-action",
+        "pdf",
+        "aspose-pdf",
+        "background-color"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73530"
+    },
+    "add-javascript-zoom-link-to-pdf-page": {
+      "title": "Add JavaScript Zoom Link to PDF Page",
+      "filename": "add-javascript-zoom-link-to-pdf-page.cs",
+      "description": "Loads a PDF, adds a link annotation on the third page that runs JavaScript to set the view zoom, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "annotation",
+        "link",
+        "zoom"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Annotations.HighlightingMode",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73531"
+    },
+    "add-custom-menu-item-to-pdf": {
+      "title": "Add Custom Menu Item to PDF via JavaScript",
+      "filename": "add-custom-menu-item-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, injecting a JavaScript OpenAction that registers a custom Tools menu item, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "menu",
+        "aspose-pdf",
+        "openaction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73532"
+    },
+    "duplicate-pdf-javascript-action": {
+      "title": "Duplicate PDF Document JavaScript OpenAction",
+      "filename": "duplicate-pdf-javascript-action.cs",
+      "description": "Loads a PDF, extracts the document‑level JavaScript OpenAction, creates a copy of the script, attaches it as a page‑level OnOpen action, and saves the modified file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose",
+        "openaction",
+        "duplicate"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.Page.Actions.OnOpen",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73533"
+    },
+    "remove-named-javascript-from-pdf": {
+      "title": "Remove Named JavaScript from PDF using Aspose.Pdf",
+      "filename": "remove-named-javascript-from-pdf.cs",
+      "description": "Loads a PDF, removes the JavaScript entry named \"ScriptA_Copy\" via reflection on the Document.Names collection, and saves the updated file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose-pdf",
+        "reflection",
+        "script-removal"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Names",
+        "Aspose.Pdf.Names.JavaScript",
+        "Aspose.Pdf.Names"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73534"
+    },
+    "add-print-dialog-javascript-to-pdf": {
+      "title": "Add Print Dialog JavaScript to PDF",
+      "filename": "add-print-dialog-javascript-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, assigning a document‑level JavaScript action that opens the print dialog when the file is opened, and saving the modified PDF.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "print",
+        "aspose-pdf",
+        "document-action"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73535"
+    },
+    "add-javascript-open-action-to-pdf__v5": {
+      "title": "Add JavaScript Open Action to PDF",
+      "filename": "add-javascript-open-action-to-pdf__v5.cs",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf, assign a JavaScript action that sets viewer preferences (zoom and full‑screen mode) to run on document open, and save the modified file.",
+      "tags": [
+        "javascript",
+        "open-action",
+        "viewer-preferences",
+        "aspose-pdf",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73537"
+    },
+    "list-js-keys-add-openaction-script": {
+      "title": "List JavaScript Keys and Add OpenAction Script to PDF",
+      "filename": "list-js-keys-add-openaction-script.cs",
+      "description": "Shows how to load a PDF, enumerate its existing JavaScript entries, add a new OpenAction JavaScript that alerts each key, and save the updated document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "aspose-pdf",
+        "openaction",
+        "enumerate"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.JavaScript"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73538"
+    },
+    "add-expiry-javascript-to-pdf__v2": {
+      "title": "Add Expiry JavaScript to PDF to Auto-Close After Date",
+      "filename": "add-expiry-javascript-to-pdf__v2.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, attaching a JavaScript OpenAction that closes the document after a specified expiry date, and saving the modified file.",
+      "tags": [
+        "javascript",
+        "expiry",
+        "openaction",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Annotations"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73539"
+    },
+    "add-document-level-javascript-to-pdf__v5": {
+      "title": "Add Document-Level JavaScript to PDF",
+      "filename": "add-document-level-javascript-to-pdf__v5.cs",
+      "description": "Loads an existing PDF, embeds a reusable JavaScript utility function at the document level using the OpenAction property, and saves the modified file.",
+      "tags": [
+        "javascript",
+        "document-level",
+        "pdf",
+        "aspose-pdf",
+        "openaction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73541"
+    },
+    "export-pdf-javascript-to-js": {
+      "title": "Export PDF JavaScript Script to .js File",
+      "filename": "export-pdf-javascript-to-js.cs",
+      "description": "Loads a PDF, extracts the JavaScript script identified by a specific key, writes it to a .js file, and saves the (potentially unchanged) PDF.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "export",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.Document.JavaScript.Keys",
+        "Aspose.Pdf.Document.JavaScript.get_Item"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73542"
+    },
+    "add-javascript-open-action-modify-metadata": {
+      "title": "Add JavaScript Open Action to Modify PDF Metadata",
+      "filename": "add-javascript-open-action-modify-metadata.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, assigning a JavaScript action that updates the document's Title and Author metadata when the file is opened, and saving the modified PDF.",
+      "tags": [
+        "javascript",
+        "metadata",
+        "open-action",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Document.OpenAction",
+        "Document.Save",
+        "Document(string)"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73543"
+    },
+    "replace-openaction-javascript-disclaimer": {
+      "title": "Replace PDF OpenAction JavaScript with Disclaimer",
+      "filename": "replace-openaction-javascript-disclaimer.cs",
+      "description": "Loads a PDF, removes any existing JavaScript open action, adds a new script that displays a disclaimer alert, and saves the modified document.",
+      "tags": [
+        "javascript",
+        "openaction",
+        "pdf",
+        "aspose-pdf",
+        "disclaimer"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73545"
+    },
+    "add-javascript-link-toggle-field-visibility": {
+      "title": "Create JavaScript Link Annotation to Toggle PDF Form Field Visibility",
+      "filename": "add-javascript-link-toggle-field-visibility.cs",
+      "description": "Loads a PDF, adds a link annotation on the first page, and assigns a JavaScript action that toggles the visibility of a form field named \"myField\". The modified PDF is then saved.",
+      "tags": [
+        "javascript",
+        "link-annotation",
+        "field-visibility",
+        "aspose-pdf",
+        "pdf-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.JavascriptAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73546"
+    },
+    "add-document-level-javascript-to-pdf__v6": {
+      "title": "Add Document-Level JavaScript to PDF",
+      "filename": "add-document-level-javascript-to-pdf__v6.cs",
+      "description": "Shows how to load a PDF, add a named document‑level JavaScript entry, set an OpenAction to run the script on opening, and save the modified file.",
+      "tags": [
+        "javascript",
+        "pdf",
+        "aspose.pdf",
+        "document-level",
+        "openaction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73495"
+    },
+    "extract-initscript-javascript-from-pdf": {
+      "title": "Extract InitScript JavaScript from PDF",
+      "filename": "extract-initscript-javascript-from-pdf.cs",
+      "description": "Loads a PDF file, retrieves the JavaScript associated with the \"InitScript\" key, and saves it to a text file. Demonstrates basic use of Aspose.Pdf to access embedded scripts.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "extract",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document(string)",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.Document.JavaScript.get_Item",
+        "Aspose.Pdf.Document.Dispose"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73496"
+    },
+    "export-pdf-javascript-keys-to-json": {
+      "title": "Export PDF JavaScript Keys to JSON",
+      "filename": "export-pdf-javascript-keys-to-json.cs",
+      "description": "Loads a PDF, extracts all JavaScript entry names from the document, and writes them to a formatted JSON file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "json",
+        "export",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.JavaScript",
+        "Aspose.Pdf.JavaScriptCollection",
+        "Aspose.Pdf.JavaScriptCollection.Keys",
+        "Aspose.Pdf.Document.Load"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T16:37:44Z",
+      "status": "verified",
+      "task_id": "73497"
+    }
+  }
+}
