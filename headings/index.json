@@ -1,0 +1,952 @@
+{
+  "category": "headings",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-04T02:41:02Z",
+  "examples": {
+    "add-table-of-contents-page-to-pdf": {
+      "title": "Add Table of Contents Page to PDF",
+      "filename": "add-table-of-contents-page-to-pdf.cs",
+      "description": "Demonstrates inserting a blank page at the beginning of a PDF, configuring TocInfo for a Table of Contents, optionally adding headings, and saving the updated document.",
+      "tags": [
+        "toc",
+        "pdf",
+        "aspose",
+        "document",
+        "heading"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.TocInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.Text.TabLeaderType",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Insert"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "71455"
+    },
+    "add-toc-with-custom-title-to-pdf": {
+      "title": "Add Table of Contents with Custom Title to PDF",
+      "filename": "add-toc-with-custom-title-to-pdf.cs",
+      "description": "Loads an existing PDF, inserts a new first page, configures a TocInfo object with a custom title and formatting, and saves the document with an automatically generated table of contents.",
+      "tags": [
+        "toc",
+        "pdf",
+        "aspose",
+        "document",
+        "heading"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.TocInfo",
+        "Aspose.Pdf.Text.TabLeaderType"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "71456"
+    },
+    "add-hierarchical-toc-to-pdf": {
+      "title": "Add Hierarchical Table of Contents to PDF",
+      "filename": "add-hierarchical-toc-to-pdf.cs",
+      "description": "Demonstrates how to create a multi‑level outline (TOC) in a PDF using Aspose.Pdf by adding Chapter and sub‑section headings with destinations and saving the result.",
+      "tags": [
+        "toc",
+        "outline",
+        "pdf",
+        "hierarchical",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.OutlineCollection",
+        "Aspose.Pdf.OutlineItemCollection",
+        "Aspose.Pdf.XYZExplicitDestination",
+        "Aspose.Pdf.Page"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "71457"
+    },
+    "hide-toc-page-numbers": {
+      "title": "Hide TOC Page Numbers in PDF",
+      "filename": "hide-toc-page-numbers.cs",
+      "description": "Shows how to hide page numbers in a PDF's Table of Contents by setting TocInfo.IsShowPageNumbers to false and then saving the modified document.",
+      "tags": [
+        "toc",
+        "page-numbers",
+        "aspose.pdf",
+        "document",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.TocInfo",
+        "Aspose.Pdf.TocInfo.IsShowPageNumbers",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "71458"
+    },
+    "customize-toc-line-dash-style": {
+      "title": "Customize TOC Line Dash Style in PDF",
+      "filename": "customize-toc-line-dash-style.cs",
+      "description": "Shows how to insert a Table of Contents page, configure its line dash style using TocInfo.LineDash, and add headings that appear in the TOC before saving the PDF.",
+      "tags": [
+        "toc",
+        "line-dash",
+        "aspose.pdf",
+        "pdf-generation",
+        "heading"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.TocInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.TabLeaderType",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "71459"
+    },
+    "set-custom-toc-tab-leader": {
+      "title": "Set Custom Tab Leader Style for PDF Table of Contents",
+      "filename": "set-custom-toc-tab-leader.cs",
+      "description": "Demonstrates how to insert a TOC page, configure a custom tab‑leader (dash) for TOC entries, and save the updated PDF using Aspose.Pdf.",
+      "tags": [
+        "toc",
+        "tab-leader",
+        "pdf",
+        "aspose",
+        "heading"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.TocInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.Text.TabLeaderType",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "71460"
+    },
+    "create-custom-toc-with-prefix": {
+      "title": "Create Custom Table of Contents with Prefix and No Page Numbers",
+      "filename": "create-custom-toc-with-prefix.cs",
+      "description": "Demonstrates how to insert a manual Table of Contents page into an existing PDF, add entries with a custom \"Sec.\" prefix, hide page numbers, and link each entry to its target page using Aspose.Pdf.",
+      "tags": [
+        "toc",
+        "pdf",
+        "link-annotation",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "71479"
+    },
+    "create-pdf-floating-box-numbered-heading": {
+      "title": "Create PDF with Floating Box and Numbered Heading",
+      "filename": "create-pdf-floating-box-numbered-heading.cs",
+      "description": "The example creates a PDF document, adds an absolute positioned floating box with internal margins, places a level‑1 heading inside it, enables automatic Arabic numeral numbering, and saves the file.",
+      "tags": [
+        "pdf",
+        "floating-box",
+        "heading",
+        "numbering",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.Text.TextSegment",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.NumberingStyle",
+        "Aspose.Pdf.BorderInfo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75899"
+    },
+    "add-numbered-headings-with-uniform-margins": {
+      "title": "Add Numbered Headings with Uniform Margins to PDF",
+      "filename": "add-numbered-headings-with-uniform-margins.cs",
+      "description": "Loads an existing PDF, applies the same margin on all sides, inserts two auto‑numbered headings using different numbering styles, and saves the modified document.",
+      "tags": [
+        "headings",
+        "numbering",
+        "margins",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75900"
+    },
+    "add-numbered-headings-with-floating-box": {
+      "title": "Add Numbered Headings and Floating Box to PDF",
+      "filename": "add-numbered-headings-with-floating-box.cs",
+      "description": "The example creates a PDF document, adds a level‑1 auto‑numbered heading directly on the page, then places a level‑2 heading with lower‑roman numbering inside a floating box, and saves the file.",
+      "tags": [
+        "heading",
+        "numbering",
+        "floating-box",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.BorderInfo",
+        "Aspose.Pdf.Text.ParagraphPositioningMode"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75901"
+    },
+    "create-pdf-with-margins-and-numbered-heading": {
+      "title": "Create PDF with Margins and Numbered Heading",
+      "filename": "create-pdf-with-margins-and-numbered-heading.cs",
+      "description": "Demonstrates how to create a PDF, set left and right margins, add a level‑1 heading with automatic Arabic numeral numbering, and save the document.",
+      "tags": [
+        "pdf",
+        "margin",
+        "heading",
+        "numbering",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75902"
+    },
+    "set-page-size-add-heading-floating-box": {
+      "title": "Set Page Size, Add Heading, and Insert Floating Box",
+      "filename": "set-page-size-add-heading-floating-box.cs",
+      "description": "Demonstrates how to change a PDF page to A4 size, add a styled heading, place a floating side‑note box, and save the document using Aspose.Pdf.",
+      "tags": [
+        "page-size",
+        "heading",
+        "floating-box",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.PageInfo",
+        "Aspose.Pdf.PageSize",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FloatingBox",
+        "Aspose.Pdf.Text.FontRepository"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75903"
+    },
+    "add-numbered-heading-floating-box-adjust-margins": {
+      "title": "Add Numbered Heading in Floating Box and Adjust Page Margins",
+      "filename": "add-numbered-heading-floating-box-adjust-margins.cs",
+      "description": "The example loads an existing PDF, updates the page margins, creates a numbered heading using a TextFragment, places it inside a FloatingBox positioned absolutely on the first page, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "heading",
+        "margin",
+        "floating-box",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.Drawing.FloatingBox",
+        "Aspose.Pdf.ParagraphPositioningMode"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75904"
+    },
+    "create-pdf-numbered-headings-margins": {
+      "title": "Create PDF with Numbered Headings and Custom Margins",
+      "filename": "create-pdf-numbered-headings-margins.cs",
+      "description": "Demonstrates how to create a PDF, set page margins, and add three headings each using a different numbering style before saving the document.",
+      "tags": [
+        "pdf",
+        "headings",
+        "numbering",
+        "margins",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75905"
+    },
+    "create-pdf-with-heading-and-margins": {
+      "title": "Create PDF with Heading and Custom Margins",
+      "filename": "create-pdf-with-heading-and-margins.cs",
+      "description": "Shows how to create a PDF document, set page margins, add a centered bold heading using a TextFragment, and save the file.",
+      "tags": [
+        "pdf",
+        "heading",
+        "margin",
+        "textfragment",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75906"
+    },
+    "add-numbered-heading-floating-box": {
+      "title": "Add Numbered Heading Inside a Floating Box Matching Page Margins",
+      "filename": "add-numbered-heading-floating-box.cs",
+      "description": "Loads an existing PDF, creates a floating box that fits within the current page margins, inserts a level‑1 heading with automatic Arabic numbering, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "heading",
+        "floating-box",
+        "numbering",
+        "margins"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.NumberingStyle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75907"
+    },
+    "custom-page-size-numbered-headings": {
+      "title": "Create PDF with Custom Page Size and Numbered Headings",
+      "filename": "custom-page-size-numbered-headings.cs",
+      "description": "Demonstrates how to create a PDF, set a custom page size and uniform margins, add headings with different numbering styles, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "custom-page-size",
+        "headings",
+        "numbering-style",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page.SetPageSize",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75908"
+    },
+    "pdf-with-toc-custom-dash": {
+      "title": "Create PDF with Table of Contents and Custom Dash Leaders",
+      "filename": "pdf-with-toc-custom-dash.cs",
+      "description": "Demonstrates how to insert a Table of Contents page, configure three heading levels with custom dash separators, and add headings that automatically appear in the TOC using Aspose.Pdf.",
+      "tags": [
+        "toc",
+        "headings",
+        "aspose-pdf",
+        "custom-dash",
+        "pdf-generation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.TocInfo",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextSegment",
+        "Aspose.Pdf.Text.TabLeaderType"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "71480"
+    },
+    "set-toc-title-show-page-numbers": {
+      "title": "Set Table of Contents Title and Show Page Numbers in PDF",
+      "filename": "set-toc-title-show-page-numbers.cs",
+      "description": "Loads a PDF with Aspose.Pdf, uses reflection to access the TocInfo object, sets its Title to \"Index\" and enables page numbers, then saves the updated document.",
+      "tags": [
+        "toc",
+        "title",
+        "page-numbers",
+        "aspose-pdf",
+        "reflection"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.TocInfo",
+        "Aspose.Pdf.TocInfo.Title",
+        "Aspose.Pdf.TocInfo.IsShowPageNumbers"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "71481"
+    },
+    "create-pdf-uniform-margins-heading": {
+      "title": "Create PDF with Uniform Margins and Heading",
+      "filename": "create-pdf-uniform-margins-heading.cs",
+      "description": "Demonstrates how to create a PDF document, set uniform page margins, add a heading using a TextFragment, and save the file.",
+      "tags": [
+        "pdf",
+        "margin",
+        "heading",
+        "textfragment",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75879"
+    },
+    "create-pdf-with-headings-numbering": {
+      "title": "Create PDF with Headings and Custom Numbering Styles",
+      "filename": "create-pdf-with-headings-numbering.cs",
+      "description": "Demonstrates how to instantiate an Aspose.Pdf.Document, set left and right margins, add headings with different NumberingStyle values, and save the PDF.",
+      "tags": [
+        "pdf",
+        "headings",
+        "margin",
+        "numbering",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75880"
+    },
+    "custom-page-size-margins-roman-heading": {
+      "title": "Create PDF with Custom Page Size, Margins and Roman Numeral Heading",
+      "filename": "custom-page-size-margins-roman-heading.cs",
+      "description": "Demonstrates how to set a custom page size and margins, add a level‑1 heading with automatic Roman‑numeral numbering, and save the document as a PDF using Aspose.Pdf.",
+      "tags": [
+        "custom-page-size",
+        "margins",
+        "heading",
+        "numbering",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.PageInfo",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75881"
+    },
+    "floating-box-with-heading": {
+      "title": "Create Floating Box with Heading Using Tagged PDF",
+      "filename": "floating-box-with-heading.cs",
+      "description": "Shows how to add a floating box that matches the page margins, insert a heading inside it using the tagged PDF API, and save the resulting PDF.",
+      "tags": [
+        "floating-box",
+        "heading",
+        "tagged-pdf",
+        "annotation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.SquareAnnotation",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.HeaderElement",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75882"
+    },
+    "add-headings-numbering-styles": {
+      "title": "Add Headings with Different Numbering Styles to PDF",
+      "filename": "add-headings-numbering-styles.cs",
+      "description": "Demonstrates how to add a new page, set its margins, and insert three headings each using a distinct NumberingStyle, then save the PDF.",
+      "tags": [
+        "headings",
+        "numbering-style",
+        "margins",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75883"
+    },
+    "create-pdf-uniform-margins-floating-box": {
+      "title": "Create PDF with Uniform Margins and Heading in Floating Box",
+      "filename": "create-pdf-uniform-margins-floating-box.cs",
+      "description": "Demonstrates creating a PDF, applying the same margins to all pages, adding a heading inside an absolute‑positioned floating box, and saving the document.",
+      "tags": [
+        "pdf",
+        "margin",
+        "floating-box",
+        "heading",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.ParagraphPositioningMode"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75884"
+    },
+    "custom-page-size-numbered-heading": {
+      "title": "Create PDF with Custom Page Size and Numbered Heading",
+      "filename": "custom-page-size-numbered-heading.cs",
+      "description": "Demonstrates how to create a PDF, set custom page dimensions, add a level‑1 heading with automatic Arabic numbering, and save the document.",
+      "tags": [
+        "pdf",
+        "custom-page-size",
+        "heading",
+        "numbering",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.Text.TextSegment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Text.FontRepository"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75885"
+    },
+    "add-numbered-heading-to-pdf": {
+      "title": "Add Numbered Heading to PDF with Custom Margins",
+      "filename": "add-numbered-heading-to-pdf.cs",
+      "description": "Loads an existing PDF, sets page margins, creates a level‑1 heading with Arabic numbering, applies font styling, inserts it on the first page, and saves the updated document.",
+      "tags": [
+        "heading",
+        "margin",
+        "numbering",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Text.FontStyles",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75886"
+    },
+    "add-heading-to-pdf": {
+      "title": "Add Heading to PDF with NumberingStyle",
+      "filename": "add-heading-to-pdf.cs",
+      "description": "Demonstrates creating a PDF, adding a heading using a TextFragment, applying basic styling, referencing the NumberingStyle enum, and saving the document.",
+      "tags": [
+        "pdf",
+        "heading",
+        "textfragment",
+        "numberingstyle",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75887"
+    },
+    "create-heading-with-numbering-floating-box": {
+      "title": "Create Heading with Numbering in a Floating Box and Set Page Margins",
+      "filename": "create-heading-with-numbering-floating-box.cs",
+      "description": "Shows how to set page margins, add a floating box, insert a level‑1 heading with automatic Arabic numbering, and save the PDF using Aspose.Pdf.",
+      "tags": [
+        "heading",
+        "floating-box",
+        "page-margins",
+        "numbering",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Drawing.FloatingBox",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75888"
+    },
+    "create-pdf-custom-page-size-numbered-headings": {
+      "title": "Create PDF with Custom Page Size and Numbered Headings",
+      "filename": "create-pdf-custom-page-size-numbered-headings.cs",
+      "description": "Demonstrates how to create a PDF, set custom page dimensions, add headings with different numbering styles, and save the document.",
+      "tags": [
+        "pdf",
+        "heading",
+        "numbering",
+        "page-size",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75889"
+    },
+    "adjust-pdf-margins-add-numbered-heading": {
+      "title": "Adjust PDF Margins and Add Numbered Heading",
+      "filename": "adjust-pdf-margins-add-numbered-heading.cs",
+      "description": "Demonstrates how to set custom left, right, top, and bottom margins for all pages of a PDF, then add a bold numbered heading on the first page using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "margins",
+        "heading",
+        "numbering",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Position"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75890"
+    },
+    "add-numbered-heading-floating-box__v2": {
+      "title": "Add Numbered Heading Inside a Floating Box to PDF",
+      "filename": "add-numbered-heading-floating-box__v2.cs",
+      "description": "Shows how to create a PDF, place a floating box at an absolute position, add a heading with Arabic numbering style, and save the document.",
+      "tags": [
+        "heading",
+        "floating-box",
+        "numbering-style",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.NumberingStyle",
+        "Aspose.Pdf.ParagraphPositioningMode",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75891"
+    },
+    "create-pdf-with-custom-heading-numbering": {
+      "title": "Create PDF with Custom Heading Numbering Styles",
+      "filename": "create-pdf-with-custom-heading-numbering.cs",
+      "description": "Shows how to set page margins, add headings with different NumberingStyle values (decimal, upper‑roman, lower‑letter), and save the PDF using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "heading",
+        "numbering",
+        "margins",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75892"
+    },
+    "custom-page-size-numbered-headings-floating-box": {
+      "title": "Custom Page Size with Numbered Headings and Floating Box",
+      "filename": "custom-page-size-numbered-headings-floating-box.cs",
+      "description": "The example creates a PDF with a custom page size, adds a level‑1 heading using Arabic numeral numbering, and places a level‑2 heading with Roman numeral numbering inside an absolute positioned floating box.",
+      "tags": [
+        "custom-page-size",
+        "heading-numbering",
+        "floating-box",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page.SetPageSize",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.ParagraphPositioningMode",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75893"
+    },
+    "add-numbered-heading-to-pdf__v2": {
+      "title": "Add Numbered Heading to PDF",
+      "filename": "add-numbered-heading-to-pdf__v2.cs",
+      "description": "Loads an existing PDF, creates a level‑1 Heading with Roman numeral numbering, inserts it at the start of the first page, and saves the modified document.",
+      "tags": [
+        "heading",
+        "numbering",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Insert"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75894"
+    },
+    "create-pdf-heading-floating-box": {
+      "title": "Create PDF with Heading and Margin-Aligned Floating Box",
+      "filename": "create-pdf-heading-floating-box.cs",
+      "description": "Demonstrates how to generate a PDF, set uniform page margins, add an automatically numbered heading, and place a floating text box (TextStamp) that aligns with those margins.",
+      "tags": [
+        "pdf",
+        "heading",
+        "margin",
+        "floating-box",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.FontRepository"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75895"
+    },
+    "add-numbered-headings-to-pdf": {
+      "title": "Add Numbered Headings to a PDF Document",
+      "filename": "add-numbered-headings-to-pdf.cs",
+      "description": "Demonstrates how to create a PDF, set its page size, add Heading objects with different NumberingStyle values, and save the document.",
+      "tags": [
+        "headings",
+        "numbering",
+        "pdf",
+        "aspose-pdf",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75896"
+    },
+    "set-margins-add-numbered-heading": {
+      "title": "Set Page Margins and Add Numbered Heading to PDF",
+      "filename": "set-margins-add-numbered-heading.cs",
+      "description": "Demonstrates how to set top and bottom margins on a PDF page, create a heading with Arabic numbering, insert it at the start of the page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "margin",
+        "heading",
+        "numbering",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageInfo.Margin",
+        "Aspose.Pdf.Text.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Paragraphs.Insert",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75897"
+    },
+    "create-numbered-headings-pdf": {
+      "title": "Create Numbered Headings in a PDF",
+      "filename": "create-numbered-headings-pdf.cs",
+      "description": "Shows how to add level‑1 headings with automatic Arabic numbering to a PDF document using Aspose.Pdf and then save the file.",
+      "tags": [
+        "heading",
+        "numbering",
+        "pdf",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Heading",
+        "Aspose.Pdf.Text.NumberingStyle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T02:41:02Z",
+      "status": "verified",
+      "task_id": "75898"
+    }
+  }
+}
