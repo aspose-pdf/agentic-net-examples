@@ -1,0 +1,441 @@
+{
+  "category": "optimization",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-05T20:44:49Z",
+  "examples": {
+    "optimize-pdf-for-web-delivery": {
+      "title": "Optimize PDF for Web Delivery (Linearization)",
+      "filename": "optimize-pdf-for-web-delivery.cs",
+      "description": "Loads a PDF, applies Aspose.Pdf's Optimize method to linearize the document for faster web viewing, and saves the result as WebOptimized.pdf.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "linearization",
+        "web",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Optimize",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75811"
+    },
+    "optimize-pdf-resources": {
+      "title": "Optimize PDF Resources to Reduce File Size",
+      "filename": "optimize-pdf-resources.cs",
+      "description": "Loads a PDF document, calls OptimizeResources to shrink images, fonts and other resources, and saves the optimized file.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "resources",
+        "compression",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75812"
+    },
+    "remove-unused-objects-from-pdf": {
+      "title": "Remove Unused Objects from PDF",
+      "filename": "remove-unused-objects-from-pdf.cs",
+      "description": "Demonstrates how to load a PDF, configure OptimizationOptions to remove unused objects, apply the optimization, and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "unused-objects",
+        "aspnet",
+        "cleanup"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75813"
+    },
+    "remove-unused-streams-from-pdf": {
+      "title": "Remove Unused Streams from PDF",
+      "filename": "remove-unused-streams-from-pdf.cs",
+      "description": "Demonstrates enabling RemoveUnusedStreams in OptimizationOptions, applying OptimizeResources on a PDF document, and saving the optimized file.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "remove-unused-streams",
+        "csharp",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75814"
+    },
+    "optimize-pdf-link-duplicate-streams": {
+      "title": "Optimize PDF by Linking Duplicate Streams",
+      "filename": "optimize-pdf-link-duplicate-streams.cs",
+      "description": "Demonstrates loading a PDF, enabling the LinkDuplicateStreams option, optimizing resources, and saving the resulting file.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "duplicate-streams",
+        "aspose-pdf",
+        "resource-optimization"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Optimization.OptimizationOptions.LinkDuplicateStreams"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75815"
+    },
+    "reuse-page-content-optimization": {
+      "title": "Reuse Page Content Streams in PDF Optimization",
+      "filename": "reuse-page-content-optimization.cs",
+      "description": "Demonstrates how to open a PDF, enable reuse of page content streams via OptimizationOptions, run OptimizeResources, and save the optimized document.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "reuse",
+        "resources",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.OptimizationOptions.AllowReusePageContent",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75816"
+    },
+    "load-pdf-configure-imagecompressionoptions.compressimages-true-imagequality-50-optimize-and-save-compressedimages.pdf": {
+      "title": "Load Pdf Configure Imagecompressionoptions.Compressimages True Imagequality 50 Optimize And Save Compressedimages.Pdf",
+      "filename": "load-pdf-configure-imagecompressionoptions.compressimages-true-imagequality-50-optimize-and-save-compressedimages.pdf.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75817"
+    },
+    "reuse-page-content-optimization__v2": {
+      "title": "Reuse Page Content Streams with PDF Optimization",
+      "filename": "reuse-page-content-optimization__v2.cs",
+      "description": "Demonstrates how to enable reuse of page content streams in a PDF by setting OptimizationOptions.AllowReusePageContent and applying OptimizeResources, then saving the optimized file.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "reuse",
+        "resources",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75827"
+    },
+    "compress-pdf-images-quality-50": {
+      "title": "Compress PDF Images to Quality 50",
+      "filename": "compress-pdf-images-quality-50.cs",
+      "description": "Demonstrates loading a PDF, configuring image compression to 50% quality using Aspose.Pdf's OptimizationOptions, and saving the optimized document.",
+      "tags": [
+        "pdf",
+        "image-compression",
+        "optimization",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.ImageCompressionOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75828"
+    },
+    "resize-pdf-images-to-300-dpi": {
+      "title": "Resize PDF Images to 300 DPI Using OptimizeResources",
+      "filename": "resize-pdf-images-to-300-dpi.cs",
+      "description": "Shows how to open a PDF, down‑sample its images to roughly 300 DPI with Document.OptimizeResources, and save the optimized file.",
+      "tags": [
+        "pdf",
+        "image-resize",
+        "dpi",
+        "optimize",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75829"
+    },
+    "compress-pdf-images-flate": {
+      "title": "Compress PDF Images with Flate (ZIP) Compression",
+      "filename": "compress-pdf-images-flate.cs",
+      "description": "Loads a PDF, configures OptimizationOptions to compress all images using Flate (ZIP) compression, and saves the optimized file as FlateImages.pdf.",
+      "tags": [
+        "pdf",
+        "image-compression",
+        "optimization",
+        "flate",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.ImageCompressionOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75830"
+    },
+    "optimize-pdf-for-web": {
+      "title": "Optimize PDF for Web (Fast Web View)",
+      "filename": "optimize-pdf-for-web.cs",
+      "description": "Demonstrates opening a PDF with Aspose.Pdf, applying the Optimize() method to enable Fast Web View for web delivery, and saving the optimized document.",
+      "tags": [
+        "pdf",
+        "optimize",
+        "web",
+        "fast-web-view",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Optimize",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75835"
+    },
+    "reduce-pdf-file-size": {
+      "title": "Reduce PDF File Size by Optimizing Resources",
+      "filename": "reduce-pdf-file-size.cs",
+      "description": "Loads a PDF document, calls OptimizeResources to compress images, fonts and other resources, and saves the reduced-size file.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "resources",
+        "size-reduction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75836"
+    },
+    "compress-pdf-images-quality": {
+      "title": "Compress PDF Images with Specified Quality",
+      "filename": "compress-pdf-images-quality.cs",
+      "description": "Demonstrates how to open a PDF, enable image compression, set the image quality to 50%, optimize the document resources, and save the compressed file.",
+      "tags": [
+        "pdf",
+        "compression",
+        "image-quality",
+        "optimization",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.ImageCompressionOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75837"
+    },
+    "optimize-pdf-resources-remove-unused-objects": {
+      "title": "Optimize PDF Resources (Remove Unused Objects & Link Duplicate Streams)",
+      "filename": "optimize-pdf-resources-remove-unused-objects.cs",
+      "description": "Demonstrates loading a PDF, configuring OptimizationOptions to delete unused objects and merge identical streams, applying the optimizations, and saving the reduced file.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "remove-unused-objects",
+        "duplicate-streams",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75838"
+    },
+    "resize-pdf-images-optimization": {
+      "title": "Resize PDF Images Using Optimization Options",
+      "filename": "resize-pdf-images-optimization.cs",
+      "description": "Demonstrates how to open a PDF, enable image resizing with a maximum resolution of 300 DPI, optimize the document resources, and save the result.",
+      "tags": [
+        "pdf",
+        "image-resize",
+        "optimization",
+        "compression",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.ImageCompressionOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75818"
+    },
+    "compress-pdf-images-flate-encoding": {
+      "title": "Compress PDF Images with Flate Encoding",
+      "filename": "compress-pdf-images-flate-encoding.cs",
+      "description": "Demonstrates loading a PDF, configuring ImageCompressionOptions to use Flate encoding, optimizing resources, and saving the result.",
+      "tags": [
+        "pdf",
+        "image-compression",
+        "flate",
+        "optimization",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.ImageCompressionOptions",
+        "Aspose.Pdf.Optimization.ImageEncoding",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75819"
+    },
+    "remove-unused-objects-from-pdf__v2": {
+      "title": "Remove Unused Objects from PDF",
+      "filename": "remove-unused-objects-from-pdf__v2.cs",
+      "description": "Demonstrates how to load a PDF, configure OptimizationOptions to remove unused objects, apply the optimization, and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "remove-unused-objects",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75824"
+    },
+    "remove-unused-streams-from-pdf__v2": {
+      "title": "Remove Unused Streams from PDF",
+      "filename": "remove-unused-streams-from-pdf__v2.cs",
+      "description": "Loads a PDF, configures OptimizationOptions to remove unused streams, applies OptimizeResources, and saves the optimized document.",
+      "tags": [
+        "pdf",
+        "optimization",
+        "unused-streams",
+        "Aspose.Pdf",
+        "resource-optimization"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Optimization"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75825"
+    },
+    "link-duplicate-streams-optimization": {
+      "title": "Link Duplicate Streams During PDF Optimization",
+      "filename": "link-duplicate-streams-optimization.cs",
+      "description": "Demonstrates how to enable linking of duplicate streams in a PDF by setting OptimizationOptions.LinkDuplicateStreams and applying OptimizeResources, then saving the optimized document.",
+      "tags": [
+        "pdf-optimization",
+        "duplicate-streams",
+        "linking",
+        "aspose-pdf",
+        "resource-optimization"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.OptimizationOptions.LinkDuplicateStreams",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T20:44:49Z",
+      "status": "verified",
+      "task_id": "75826"
+    }
+  }
+}
