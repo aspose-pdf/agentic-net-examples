@@ -1,0 +1,1853 @@
+{
+  "category": "links",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-05T02:40:58Z",
+  "examples": {
+    "create-link-annotation-remote-pdf": {
+      "title": "Create Link Annotation with Remote PDF Action",
+      "filename": "create-link-annotation-remote-pdf.cs",
+      "description": "Demonstrates how to add a link annotation on page 3 of a PDF that opens an external PDF using a GoToRemoteAction, then saves the modified document.",
+      "tags": [
+        "link",
+        "annotation",
+        "remote-action",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToRemoteAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Annotations.Add"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73579"
+    },
+    "extract-link-annotations-rectangles": {
+      "title": "Extract Link Annotations and Their Rectangles from PDF",
+      "filename": "extract-link-annotations-rectangles.cs",
+      "description": "The example opens a PDF, iterates through each page, finds LinkAnnotation objects, extracts their rectangle coordinates, and writes the data to a JSON file.",
+      "tags": [
+        "pdf",
+        "annotations",
+        "links",
+        "extraction",
+        "json"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73580"
+    },
+    "update-link-annotation-to-remote-pdf": {
+      "title": "Update Link Annotation to Remote PDF",
+      "filename": "update-link-annotation-to-remote-pdf.cs",
+      "description": "Loads a PDF, finds the first LinkAnnotation, replaces its action with a GoToRemoteAction that opens a different PDF, and saves the result.",
+      "tags": [
+        "linkannotation",
+        "goto-remote-action",
+        "pdf",
+        "annotations",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToRemoteAction",
+        "Aspose.Pdf.ExtendedBoolean",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73581"
+    },
+    "add-multiple-link-annotations-with-different-borders": {
+      "title": "Add Multiple Link Annotations with Different Borders to a PDF Page",
+      "filename": "add-multiple-link-annotations-with-different-borders.cs",
+      "description": "Demonstrates how to add several LinkAnnotation objects with distinct border styles and colors to the second page of a PDF and then save the updated document.",
+      "tags": [
+        "link-annotation",
+        "border-style",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73582"
+    },
+    "add-goto-link-annotation-xyz-destination__v2": {
+      "title": "Add GoTo Link Annotation with XYZ Destination",
+      "filename": "add-goto-link-annotation-xyz-destination__v2.cs",
+      "description": "Demonstrates how to add a link annotation to a PDF page that uses a GoToAction with an XYZ explicit destination to jump to page 5 at specific coordinates.",
+      "tags": [
+        "link-annotation",
+        "goto-action",
+        "xyz-destination",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Annotations.XYZExplicitDestination"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73583"
+    },
+    "add-link-annotation-goto-uri-to-pdf-page": {
+      "title": "Add Link Annotation with GoToURIAction to PDF Page",
+      "filename": "add-link-annotation-goto-uri-to-pdf-page.cs",
+      "description": "Demonstrates how to place a clickable link annotation on a specific PDF page that opens a web URL using a GoToURIAction, then saves the updated document.",
+      "tags": [
+        "link",
+        "annotation",
+        "goto-uri",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Page.Annotations.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73586"
+    },
+    "extract-link-annotations-to-csv": {
+      "title": "Extract Link Annotations and Their Action Types to CSV",
+      "filename": "extract-link-annotations-to-csv.cs",
+      "description": "Loads a PDF, iterates through its pages to find LinkAnnotation objects, retrieves the type of each annotation's Action, and writes the results to a CSV file.",
+      "tags": [
+        "link-annotation",
+        "action-type",
+        "csv",
+        "aspose-pdf",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.Action"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73587"
+    },
+    "create-link-annotation-goto-remote": {
+      "title": "Create Link Annotation with GoToRemoteAction to Open a Local PDF",
+      "filename": "create-link-annotation-goto-remote.cs",
+      "description": "Demonstrates how to add a clickable link annotation to a PDF page that opens another local PDF file using a GoToRemoteAction, then saves the modified document.",
+      "tags": [
+        "link-annotation",
+        "goto-remote",
+        "pdf",
+        "aspose-pdf",
+        "navigation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToRemoteAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Annotations.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73588"
+    },
+    "change-link-annotation-border-color": {
+      "title": "Change Link Annotation Border Color in PDF",
+      "filename": "change-link-annotation-border-color.cs",
+      "description": "Shows how to locate a LinkAnnotation on the first page of a PDF, modify its border color, and save the updated document using Aspose.Pdf.",
+      "tags": [
+        "link-annotation",
+        "border-color",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73589"
+    },
+    "update-link-annotations-to-new-url": {
+      "title": "Update Link Annotations to New URL in PDF",
+      "filename": "update-link-annotations-to-new-url.cs",
+      "description": "Shows how to iterate through a PDF's link annotations, replace each annotation's action with a GoToURIAction that points to a new web address, and save the modified document.",
+      "tags": [
+        "link",
+        "annotation",
+        "uri",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73590"
+    },
+    "extract-link-annotation-bounds-xml": {
+      "title": "Extract Link Annotation Bounds to XML",
+      "filename": "extract-link-annotation-bounds-xml.cs",
+      "description": "Loads a PDF, iterates through its pages to find LinkAnnotation objects, extracts their rectangle bounds, and writes the information to an XML file.",
+      "tags": [
+        "pdf",
+        "annotations",
+        "link",
+        "xml",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73592"
+    },
+    "update-pdf-link-destination-page": {
+      "title": "Update PDF Link Destination to a Different Page",
+      "filename": "update-pdf-link-destination-page.cs",
+      "description": "Loads a PDF, finds all link annotations, replaces their action with a GoToAction that points to a specified page, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "link",
+        "gotoaction",
+        "annotation",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73593"
+    },
+    "add-remote-link-annotation-to-pdf__v2": {
+      "title": "Add Remote Link Annotation to PDF",
+      "filename": "add-remote-link-annotation-to-pdf__v2.cs",
+      "description": "Shows how to create a LinkAnnotation with a GoToRemoteAction that points to a PDF file in a subfolder, add it to a page, and save the updated document.",
+      "tags": [
+        "link",
+        "annotation",
+        "goto-remote",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToRemoteAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73594"
+    },
+    "extract-launch-action-targets": {
+      "title": "Extract Launch Action Targets from PDF Link Annotations",
+      "filename": "extract-launch-action-targets.cs",
+      "description": "Loads a PDF, iterates through all pages to find LinkAnnotations with a LaunchAction, extracts the target file/path, and writes the list to a JSON file.",
+      "tags": [
+        "pdf",
+        "annotations",
+        "link",
+        "launch-action",
+        "json"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.LaunchAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73595"
+    },
+    "add-remote-link-annotation-to-pdf__v3": {
+      "title": "Add Remote Link Annotation to PDF Page",
+      "filename": "add-remote-link-annotation-to-pdf__v3.cs",
+      "description": "Demonstrates how to place a LinkAnnotation on page three that opens an external PDF using a GoToRemoteAction, and then saves the updated document.",
+      "tags": [
+        "link",
+        "annotation",
+        "goto-remote",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.GoToRemoteAction",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Annotations.BorderStyle",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73596"
+    },
+    "replace-link-annotation-action-with-uri": {
+      "title": "Replace LinkAnnotation Action with GoToURIAction",
+      "filename": "replace-link-annotation-action-with-uri.cs",
+      "description": "Loads a PDF, finds a LinkAnnotation by its rectangle coordinates, replaces its existing action with a GoToURIAction pointing to a URL, and saves the modified document.",
+      "tags": [
+        "link-annotation",
+        "go-to-uri",
+        "pdf",
+        "aspose-pdf",
+        "annotations"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73597"
+    },
+    "update-link-annotation-remote-pdf": {
+      "title": "Update Link Annotation to Remote PDF with GoToRemoteAction",
+      "filename": "update-link-annotation-remote-pdf.cs",
+      "description": "Loads a PDF, finds the first link annotation, replaces its action with a GoToRemoteAction that points to another PDF file, and saves the updated document.",
+      "tags": [
+        "link",
+        "annotation",
+        "goto-remote",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToRemoteAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73598"
+    },
+    "extract-link-annotations-report": {
+      "title": "Extract Link Annotations and Generate PDF Report",
+      "filename": "extract-link-annotations-report.cs",
+      "description": "The example loads a PDF, iterates through its pages, extracts all LinkAnnotation objects and their associated actions (GoTo, GoToRemote, URI), and writes a plain‑text summary report.",
+      "tags": [
+        "link-annotations",
+        "pdf",
+        "report",
+        "aspose-pdf",
+        "go-to-action"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Annotations.GoToRemoteAction",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.XYZExplicitDestination"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73599"
+    },
+    "count-link-annotations": {
+      "title": "Count Link Annotations in a PDF",
+      "filename": "count-link-annotations.cs",
+      "description": "Loads a PDF, iterates through all pages, counts the LinkAnnotation objects, and writes the total count to a text file.",
+      "tags": [
+        "link",
+        "annotation",
+        "count",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Page.Annotations"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73600"
+    },
+    "create-link-annotation-goto-action": {
+      "title": "Create Link Annotation with GoTo Action to a Specific Page Position",
+      "filename": "create-link-annotation-goto-action.cs",
+      "description": "Demonstrates how to add a clickable link annotation that jumps to page two at coordinates (50,750) using a GoToAction with XYZExplicitDestination, and then saves the PDF.",
+      "tags": [
+        "link-annotation",
+        "goto-action",
+        "pdf",
+        "aspose-pdf",
+        "destination"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Destinations.XYZExplicitDestination",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73601"
+    },
+    "extract-link-annotation-actions": {
+      "title": "Extract Link Annotation Actions to CSV",
+      "filename": "extract-link-annotation-actions.cs",
+      "description": "The example opens a PDF, iterates through each page's link annotations, retrieves the concrete Action type for each link, and writes a CSV file mapping page numbers and annotation indexes to those actions.",
+      "tags": [
+        "pdf",
+        "annotations",
+        "link",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.Action"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73602"
+    },
+    "add-link-annotation-remote-action": {
+      "title": "Add Link Annotation with Border and Remote GoTo Action",
+      "filename": "add-link-annotation-remote-action.cs",
+      "description": "Demonstrates how to place a link annotation with a colored border on a PDF page and assign a GoToRemoteAction that opens another PDF at a specific page.",
+      "tags": [
+        "link",
+        "annotation",
+        "goto-remote",
+        "border",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Annotations.GoToRemoteAction",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73603"
+    },
+    "extract-pdf-link-annotations-to-json": {
+      "title": "Extract PDF Link Annotations to JSON",
+      "filename": "extract-pdf-link-annotations-to-json.cs",
+      "description": "Loads a PDF, iterates through its pages to find LinkAnnotation objects, extracts their rectangle coordinates and target URLs, and writes the collected data to a JSON file.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotations",
+        "json",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73604"
+    },
+    "update-pdf-link-to-page-8": {
+      "title": "Update PDF Link Annotation to GoTo Page 8",
+      "filename": "update-pdf-link-to-page-8.cs",
+      "description": "Demonstrates locating a LinkAnnotation in a PDF, assigning a GoToAction that navigates to page 8, and saving the updated document.",
+      "tags": [
+        "link",
+        "gotoaction",
+        "annotation",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73605"
+    },
+    "add-https-link-annotation-to-pdf__v2": {
+      "title": "Add HTTPS Link Annotation to PDF",
+      "filename": "add-https-link-annotation-to-pdf__v2.cs",
+      "description": "Shows how to create a clickable link annotation that opens a secure HTTPS URL, customize its border color, and save the modified PDF using Aspose.Pdf.",
+      "tags": [
+        "link",
+        "annotation",
+        "pdf",
+        "https",
+        "border"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Annotations.BorderStyle"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73606"
+    },
+    "add-multiple-link-annotations-go-to-uri": {
+      "title": "Add Multiple Link Annotations with GoToURIAction to PDF Pages",
+      "filename": "add-multiple-link-annotations-go-to-uri.cs",
+      "description": "The example opens an existing PDF, adds a LinkAnnotation with a GoToURIAction on two different pages, and saves the modified document.",
+      "tags": [
+        "link",
+        "annotation",
+        "goto-uri",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Annotations.Add"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73607"
+    },
+    "extract-link-uris-from-pdf-page": {
+      "title": "Extract Link URIs from PDF Page",
+      "filename": "extract-link-uris-from-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, access a specific page, filter LinkAnnotation objects, retrieve their URI actions, and write the extracted URLs to a text file.",
+      "tags": [
+        "pdf",
+        "link-annotation",
+        "uri",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73608"
+    },
+    "count-link-annotations-page": {
+      "title": "Count Link Annotations on a Specific PDF Page",
+      "filename": "count-link-annotations-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, select page 2, count the LinkAnnotation objects on that page, and write a summary file with the total count.",
+      "tags": [
+        "pdf",
+        "link-annotation",
+        "page",
+        "summary",
+        "count"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Page.Annotations"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73609"
+    },
+    "extract-link-annotations-page3-to-csv": {
+      "title": "Extract Link URLs from Page 3 to CSV",
+      "filename": "extract-link-annotations-page3-to-csv.cs",
+      "description": "Loads a PDF, selects page 3, extracts all LinkAnnotation URLs (GoToURIAction) and writes them to a CSV file.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotation",
+        "extraction",
+        "csv"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73610"
+    },
+    "extract-link-annotations-to-xml": {
+      "title": "Extract Link Annotations from PDF Page to XML",
+      "filename": "extract-link-annotations-to-xml.cs",
+      "description": "Loads a PDF, reads all LinkAnnotation objects on page 4, extracts their target URI and rectangle, and writes the data to an XML file.",
+      "tags": [
+        "pdf",
+        "link-annotation",
+        "xml",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73611"
+    },
+    "extract-link-annotations-page-5": {
+      "title": "Extract Link Annotation Rectangles from Page 5",
+      "filename": "extract-link-annotations-page-5.cs",
+      "description": "Loads a PDF, accesses page 5, extracts all link annotations, and writes their rectangle coordinates to a text file.",
+      "tags": [
+        "pdf",
+        "link-annotation",
+        "rectangle",
+        "aspose-pdf",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73612"
+    },
+    "extract-links-page6-to-csv": {
+      "title": "Extract Links from PDF Page 6 to CSV",
+      "filename": "extract-links-page6-to-csv.cs",
+      "description": "Loads a PDF, retrieves page 6, extracts all URI link annotations, and writes them to a CSV file with page number, link index, and URL.",
+      "tags": [
+        "pdf",
+        "links",
+        "extraction",
+        "csv",
+        "annotations"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73613"
+    },
+    "extract-link-annotations-by-domain": {
+      "title": "Extract and Group PDF Link Annotations by Domain",
+      "filename": "extract-link-annotations-by-domain.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, extracting LinkAnnotation URIs from a specific page, grouping them by their domain, and writing a text report.",
+      "tags": [
+        "pdf",
+        "annotations",
+        "links",
+        "aspose-pdf",
+        "grouping"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73616"
+    },
+    "extract-links-page-10-to-csv": {
+      "title": "Extract Links from Page 10 of a PDF to CSV",
+      "filename": "extract-links-page-10-to-csv.cs",
+      "description": "Loads a PDF, accesses page 10, iterates over link annotations to retrieve external URLs and internal page destinations, and writes the results to a CSV file with an index and destination column.",
+      "tags": [
+        "links",
+        "pdf",
+        "csv",
+        "annotations",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.GoToAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73617"
+    },
+    "load-a-pdf-extract-links-from-page-11-and-create-a-json-file-mapping-number-to-uris": {
+      "title": "Load A Pdf Extract Links From Page 11 And Create A Json File Mapping Number To Uris",
+      "filename": "load-a-pdf-extract-links-from-page-11-and-create-a-json-file-mapping-number-to-uris.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73618"
+    },
+    "create-internal-hyperlink-to-page-five": {
+      "title": "Create Internal PDF Hyperlink to Page Five",
+      "filename": "create-internal-hyperlink-to-page-five.cs",
+      "description": "Loads a PDF, adds an invisible target paragraph on page 5 and a visible link on page 1 using LocalHyperlink, then saves the document with the internal hyperlink.",
+      "tags": [
+        "internal-link",
+        "hyperlink",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.LocalHyperlink",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73642"
+    },
+    "add-local-hyperlink-to-pdf": {
+      "title": "Add Local Hyperlink to PDF Using TextFragment and LinkAnnotation",
+      "filename": "add-local-hyperlink-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a visible TextFragment hyperlink, attaching a LinkAnnotation with a GoToAction to page 15, and saving the modified document.",
+      "tags": [
+        "hyperlink",
+        "pdf",
+        "textfragment",
+        "annotation",
+        "gotoaction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73643"
+    },
+    "add-local-hyperlink-to-page-20": {
+      "title": "Add Local Hyperlink to Page 20 in PDF",
+      "filename": "add-local-hyperlink-to-page-20.cs",
+      "description": "Demonstrates loading a PDF, creating a TextFragment as visible link text, adding a LinkAnnotation with a GoToAction to navigate to page 20, and saving the modified document.",
+      "tags": [
+        "hyperlink",
+        "annotation",
+        "local-destination",
+        "Aspose.Pdf",
+        "pdf-modification"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73644"
+    },
+    "add-hyperlink-to-pdf-page-hide-border": {
+      "title": "Add Hyperlink to PDF Page and Hide Its Border",
+      "filename": "add-hyperlink-to-pdf-page-hide-border.cs",
+      "description": "Loads a PDF, creates a link annotation on page 7 that navigates to the same page, hides the annotation border, and saves the updated document.",
+      "tags": [
+        "hyperlink",
+        "annotation",
+        "page-navigation",
+        "border",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Annotations.Border"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73645"
+    },
+    "add-external-hyperlinks-to-pdf-pages": {
+      "title": "Add External Hyperlinks to PDF Pages",
+      "filename": "add-external-hyperlinks-to-pdf-pages.cs",
+      "description": "Shows how to load a PDF, create LinkAnnotation objects with GoToURIAction on different pages, and save the modified document.",
+      "tags": [
+        "pdf",
+        "hyperlink",
+        "annotation",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.Border"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73646"
+    },
+    "add-hyperlink-annotation-no-border": {
+      "title": "Add Hyperlink Annotation with No Border to PDF",
+      "filename": "add-hyperlink-annotation-no-border.cs",
+      "description": "Demonstrates loading a PDF, creating a link annotation that points to an external URL, setting its border width to zero, and saving the updated document.",
+      "tags": [
+        "hyperlink",
+        "annotation",
+        "border",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToRemoteAction",
+        "Aspose.Pdf.Annotations.Border"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73647"
+    },
+    "add-link-and-freetext-annotations-hide-borders": {
+      "title": "Add Link and Free Text Annotations with Hidden Borders to PDF",
+      "filename": "add-link-and-freetext-annotations-hide-borders.cs",
+      "description": "Demonstrates loading a PDF, adding a LinkAnnotation with a GoToURIAction and a FreeTextAnnotation, hiding their borders, and saving the modified document.",
+      "tags": [
+        "linkannotation",
+        "freetextannotation",
+        "border",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.FreeTextAnnotation",
+        "Aspose.Pdf.Annotations.DefaultAppearance",
+        "Aspose.Pdf.Annotations.Border"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73648"
+    },
+    "remove-hyperlink-borders-page-5": {
+      "title": "Remove Hyperlink Borders on PDF Page 5",
+      "filename": "remove-hyperlink-borders-page-5.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating page 5, iterating its link annotations, setting the border width to zero to hide the hyperlink borders, and saving the modified document.",
+      "tags": [
+        "link-annotation",
+        "border",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73649"
+    },
+    "remove-hyperlink-borders-page-8": {
+      "title": "Remove Hyperlink Annotation Borders on Page 8",
+      "filename": "remove-hyperlink-borders-page-8.cs",
+      "description": "Demonstrates how to load a PDF, locate hyperlink (LinkAnnotation) annotations on the eighth page, set their border width to zero to hide the visible border, and save the modified document.",
+      "tags": [
+        "hyperlink",
+        "annotation",
+        "border",
+        "Aspose.Pdf",
+        "page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73650"
+    },
+    "extract-hyperlink-text-page2-to-csv": {
+      "title": "Extract Hyperlink Text from Page 2 and Save to CSV",
+      "filename": "extract-hyperlink-text-page2-to-csv.cs",
+      "description": "Loads a PDF, extracts the visible text of each link annotation on the second page, retrieves its target URI, and writes the link text and URL pairs to a CSV file.",
+      "tags": [
+        "pdf",
+        "hyperlink",
+        "annotation",
+        "csv",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73656"
+    },
+    "extract-pdf-page-links-to-markdown": {
+      "title": "Extract Hyperlinks from PDF Page to Markdown",
+      "filename": "extract-pdf-page-links-to-markdown.cs",
+      "description": "Loads a PDF, extracts hyperlink destinations and their displayed text from page six, and writes them as a markdown list.",
+      "tags": [
+        "pdf",
+        "hyperlink",
+        "markdown",
+        "text-extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Text.TextAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73657"
+    },
+    "extract-hyperlink-annotations-page1": {
+      "title": "Extract Hyperlink Annotations from First PDF Page",
+      "filename": "extract-hyperlink-annotations-page1.cs",
+      "description": "Loads a PDF, selects all LinkAnnotation objects on page 1, and writes their rectangle coordinates (llx, lly, urx, ury) to a JSON file.",
+      "tags": [
+        "pdf",
+        "hyperlink",
+        "annotation",
+        "json",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73658"
+    },
+    "count-link-annotations__v2": {
+      "title": "Count Link Annotations in a PDF",
+      "filename": "count-link-annotations__v2.cs",
+      "description": "Loads a PDF, iterates through its pages, counts all LinkAnnotation objects, and writes the total to a text report.",
+      "tags": [
+        "link",
+        "annotation",
+        "pdf",
+        "count",
+        "report"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Page.Annotations"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73660"
+    },
+    "extract-pdf-hyperlinks-report": {
+      "title": "Extract Hyperlinks from PDF and Create Text Report",
+      "filename": "extract-pdf-hyperlinks-report.cs",
+      "description": "The example loads a PDF file, scans each page for link annotations, extracts the target URLs, and writes them to a plain‑text report.",
+      "tags": [
+        "pdf",
+        "hyperlink",
+        "extraction",
+        "report",
+        "annotations"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73661"
+    },
+    "extract-hyperlink-text-page-10": {
+      "title": "Extract Hyperlink Texts from Page 10 of a PDF",
+      "filename": "extract-hyperlink-text-page-10.cs",
+      "description": "Loads a PDF, iterates over link annotations on page 10, extracts the visible text of each hyperlink, and saves the concatenated results to a text file.",
+      "tags": [
+        "pdf",
+        "hyperlink",
+        "extraction",
+        "annotations",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextExtractionOptions",
+        "Aspose.Pdf.Text.TextSearchOptions"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73662"
+    },
+    "extract-link-annotations-report__v2": {
+      "title": "Extract Link Annotations and Export to Text Report",
+      "filename": "extract-link-annotations-report__v2.cs",
+      "description": "Loads a PDF, iterates through its pages to find LinkAnnotation objects, extracts their action details, and writes a plain‑text report summarizing each link.",
+      "tags": [
+        "link",
+        "annotation",
+        "pdf",
+        "report",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Annotations.GoToRemoteAction",
+        "Aspose.Pdf.Annotations.LaunchAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73584"
+    },
+    "update-pdf-link-destination": {
+      "title": "Update PDF Link Destination to Another Page",
+      "filename": "update-pdf-link-destination.cs",
+      "description": "Shows how to locate a LinkAnnotation in a PDF, replace its action with a GoToAction that points to a different page, and save the updated document.",
+      "tags": [
+        "link",
+        "annotation",
+        "gotoaction",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73585"
+    },
+    "add-link-annotation-goto-page-10": {
+      "title": "Add GoTo Link Annotation to PDF Page",
+      "filename": "add-link-annotation-goto-page-10.cs",
+      "description": "Demonstrates how to create a LinkAnnotation that navigates to page 10 using a GoToAction with an XYZExplicitDestination, and then saves the modified PDF.",
+      "tags": [
+        "link",
+        "annotation",
+        "goto",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.XYZExplicitDestination",
+        "Aspose.Pdf.Annotations.GoToAction"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73591"
+    },
+    "extract-links-from-pdf-page7": {
+      "title": "Extract Links from Page 7 of a PDF",
+      "filename": "extract-links-from-pdf-page7.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, access page 7, extract hyperlink annotations, and serialize the URLs to a JSON binary file.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotations",
+        "extraction",
+        "serialization"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73614"
+    },
+    "extract-pdf-link-annotations-to-markdown": {
+      "title": "Extract Link Annotations from PDF Page to Markdown",
+      "filename": "extract-pdf-link-annotations-to-markdown.cs",
+      "description": "Loads a PDF, selects page 8, extracts all link annotations that contain external URI actions, and saves them as a markdown list of hyperlinks.",
+      "tags": [
+        "pdf",
+        "annotations",
+        "links",
+        "markdown",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73615"
+    },
+    "extract-link-annotation-rectangles-page-12": {
+      "title": "Extract Link Annotation Rectangles from PDF Page 12",
+      "filename": "extract-link-annotation-rectangles-page-12.cs",
+      "description": "Shows how to load a PDF, retrieve all link annotations on page 12, and write their rectangle coordinates to a text file.",
+      "tags": [
+        "pdf",
+        "link-annotation",
+        "rectangle",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.AnnotationCollection"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73619"
+    },
+    "extract-link-action-types-page-13": {
+      "title": "Extract Link Action Types from Page 13 of a PDF",
+      "filename": "extract-link-action-types-page-13.cs",
+      "description": "Loads a PDF, selects page 13, extracts all link annotations and writes each link's action type to a text file.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotations",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation.Action"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73620"
+    },
+    "extract-link-uris-from-pdf-page__v2": {
+      "title": "Extract and Sort Link Annotation URIs from PDF Page",
+      "filename": "extract-link-uris-from-pdf-page__v2.cs",
+      "description": "Loads a PDF, retrieves all LinkAnnotation objects on page 14, extracts their target URIs, sorts them alphabetically, and writes the list to a text file.",
+      "tags": [
+        "pdf",
+        "link-annotation",
+        "uri",
+        "extraction",
+        "sorting"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73621"
+    },
+    "extract-pdf-page-links-to-xml": {
+      "title": "Extract PDF Page Links to XML",
+      "filename": "extract-pdf-page-links-to-xml.cs",
+      "description": "Loads a PDF, extracts all URI link annotations from page 15, and writes each link's URI and rectangle to an XML file.",
+      "tags": [
+        "pdf",
+        "links",
+        "extraction",
+        "xml",
+        "annotations"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73622"
+    },
+    "extract-link-annotations-page-17": {
+      "title": "Extract Link Annotations from PDF Page to JSON",
+      "filename": "extract-link-annotations-page-17.cs",
+      "description": "Loads a PDF, extracts all external link annotations on page 17, and writes their URIs and rectangle coordinates to a JSON file.",
+      "tags": [
+        "pdf",
+        "link",
+        "annotation",
+        "json",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73623"
+    },
+    "extract-pdf-page-links-summary": {
+      "title": "Extract Links from PDF Page 18 and Summarize to Text",
+      "filename": "extract-pdf-page-links-summary.cs",
+      "description": "Loads a PDF, selects page 18, extracts all hyperlink annotations (both external URLs and internal destinations), and writes a summary file with the total count and each link target.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotations",
+        "extraction",
+        "summary"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.GoToAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73624"
+    },
+    "load-a-pdf-use-annotationselector-to-target-linkannotation-on-page-19-extract-uris-and-save-them-to-links_page19.txt": {
+      "title": "Load A Pdf Use Annotationselector To Target Linkannotation On Page 19 Extract Uris And Save Them To Links_Page19.Txt",
+      "filename": "load-a-pdf-use-annotationselector-to-target-linkannotation-on-page-19-extract-uris-and-save-them-to-links_page19.txt.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73625"
+    },
+    "hide-annotation-borders-pdf": {
+      "title": "Hide Borders of Link and FreeText Annotations",
+      "filename": "hide-annotation-borders-pdf.cs",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf, iterate over its annotations, and hide the visual borders of LinkAnnotation and FreeTextAnnotation by setting the border width to zero before saving.",
+      "tags": [
+        "pdf",
+        "annotation",
+        "border",
+        "link",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.FreeTextAnnotation",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73640"
+    },
+    "add-hyperlink-annotation-no-border__v2": {
+      "title": "Add Hyperlink Annotation without Border to PDF",
+      "filename": "add-hyperlink-annotation-no-border__v2.cs",
+      "description": "Demonstrates loading a PDF, creating a LinkAnnotation with a GoToURIAction, setting its border width to zero to hide the border, and saving the modified document.",
+      "tags": [
+        "hyperlink",
+        "annotation",
+        "border",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Annotations.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73641"
+    },
+    "extract-hyperlink-annotations-page-3": {
+      "title": "Extract Hyperlink Annotations from PDF Page 3",
+      "filename": "extract-hyperlink-annotations-page-3.cs",
+      "description": "Loads a PDF, checks for a third page, extracts all hyperlink (LinkAnnotation) rectangles and their target URLs, and writes the data to a JSON file.",
+      "tags": [
+        "pdf",
+        "hyperlink",
+        "annotation",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73659"
+    },
+    "extract-pdf-link-annotations-to-csv": {
+      "title": "Extract PDF Link Annotations to CSV",
+      "filename": "extract-pdf-link-annotations-to-csv.cs",
+      "description": "Loads a PDF, scans pages 20‑22 for link annotations with URI actions, and writes each link's index and URL to a CSV file.",
+      "tags": [
+        "pdf",
+        "links",
+        "csv",
+        "aspose",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.Annotation"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73626"
+    },
+    "extract-pdf-link-annotations-by-action": {
+      "title": "Extract PDF Link Annotations by Action Type to XML",
+      "filename": "extract-pdf-link-annotations-by-action.cs",
+      "description": "Loads a PDF, extracts all LinkAnnotation objects from page 23, groups them by the concrete action type (e.g., GoToURIAction, GoToAction) and writes the details to an XML file.",
+      "tags": [
+        "pdf",
+        "link",
+        "annotation",
+        "xml",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Annotations.GoToRemoteAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73627"
+    },
+    "extract-external-links-from-pdf-page": {
+      "title": "Extract External Links from a Specific PDF Page",
+      "filename": "extract-external-links-from-pdf-page.cs",
+      "description": "Loads a PDF, selects page 24, extracts all external URI links from link annotations, and outputs them as a JSON array with the link and page number.",
+      "tags": [
+        "pdf",
+        "links",
+        "extraction",
+        "aspose-pdf",
+        "json"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73628"
+    },
+    "extract-link-uris-from-page-25": {
+      "title": "Extract Link URIs from a Specific PDF Page",
+      "filename": "extract-link-uris-from-page-25.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, accessing page 25, extracting the URIs of LinkAnnotation objects, and writing them to a text file.",
+      "tags": [
+        "pdf",
+        "link-annotation",
+        "uri",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73629"
+    },
+    "extract-pdf-link-annotation-uris": {
+      "title": "Extract Link Annotation URLs from PDF",
+      "filename": "extract-pdf-link-annotation-uris.cs",
+      "description": "Loads a PDF file, iterates through each page, finds LinkAnnotation objects with a GoToURIAction, and outputs the collected URIs as a JSON array.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotations",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73630"
+    },
+    "extract-pdf-links-to-text": {
+      "title": "Extract Hyperlink URIs from PDF Pages",
+      "filename": "extract-pdf-links-to-text.cs",
+      "description": "Loads a PDF, scans the first three pages for link annotations, extracts their target URIs, and writes the URLs to a text file.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotations",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73631"
+    },
+    "extract-pdf-link-annotations-to-csv__v2": {
+      "title": "Extract PDF Link Annotations to CSV",
+      "filename": "extract-pdf-link-annotations-to-csv__v2.cs",
+      "description": "Loads a PDF file, iterates through its pages, extracts hyperlink annotations (URI actions), and writes the link number, page index, and URI to a CSV file.",
+      "tags": [
+        "pdf",
+        "links",
+        "csv",
+        "annotations",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73632"
+    },
+    "extract-duplicate-link-uris": {
+      "title": "Extract and Report Duplicate Link URIs from PDF",
+      "filename": "extract-duplicate-link-uris.cs",
+      "description": "Loads a PDF, scans all pages for link annotations, counts each URI case‑insensitively, and writes a plain‑text report of any URIs that appear more than once.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotations",
+        "duplicate",
+        "report"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73633"
+    },
+    "extract-link-annotations-summary": {
+      "title": "Extract Link Annotations and Summarize per PDF Page",
+      "filename": "extract-link-annotations-summary.cs",
+      "description": "Loads a PDF, counts the LinkAnnotation objects on each page, and writes a text file summarizing the number of links per page.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotations",
+        "summary",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Document.Pages"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73634"
+    },
+    "extract-pdf-link-annotations-to-markdown__v2": {
+      "title": "Extract PDF Link Annotations to Markdown",
+      "filename": "extract-pdf-link-annotations-to-markdown__v2.cs",
+      "description": "Loads a PDF, extracts all link annotations on each page, and generates a markdown file with a heading per page and a list of the links.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotations",
+        "markdown",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.GoToAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73635"
+    },
+    "extract-pdf-link-annotations": {
+      "title": "Extract PDF Link Annotations to a Text File",
+      "filename": "extract-pdf-link-annotations.cs",
+      "description": "Loads a PDF, iterates through all pages to find link annotations, resolves each link's destination (URL, internal page, remote file, etc.) and writes the page number and destination to a plain‑text file.",
+      "tags": [
+        "pdf",
+        "links",
+        "annotations",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.UriAction",
+        "Aspose.Pdf.Annotations.GoToAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73636"
+    },
+    "extract-link-annotation-action-types": {
+      "title": "Extract Link Annotation Action Types from PDF",
+      "filename": "extract-link-annotation-action-types.cs",
+      "description": "Loads a PDF, iterates through its pages, selects LinkAnnotation objects, records each link's concrete action type, and writes the list to a text file.",
+      "tags": [
+        "pdf",
+        "annotations",
+        "link",
+        "action",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.Action"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73637"
+    },
+    "add-external-hyperlink-to-pdf": {
+      "title": "Add External Hyperlink to PDF with LinkAnnotation",
+      "filename": "add-external-hyperlink-to-pdf.cs",
+      "description": "Shows how to load a PDF, create a LinkAnnotation that points to an external URL using GoToURIAction, add it to a page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "hyperlink",
+        "annotation",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73638"
+    },
+    "add-free-text-and-link-annotations": {
+      "title": "Add Free‑Text and Link Annotations with Hyperlink to PDF",
+      "filename": "add-free-text-and-link-annotations.cs",
+      "description": "Demonstrates loading a PDF, placing a free‑text annotation and a clickable link annotation on the same rectangle, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "annotation",
+        "link",
+        "free-text",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.DefaultAppearance",
+        "Aspose.Pdf.Annotations.FreeTextAnnotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.Border"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T02:40:58Z",
+      "status": "verified",
+      "task_id": "73639"
+    }
+  }
+}
