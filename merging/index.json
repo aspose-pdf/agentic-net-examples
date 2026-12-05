@@ -1,0 +1,315 @@
+{
+  "category": "merging",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-05T03:11:26Z",
+  "examples": {
+    "create-tagged-pdf-with-span": {
+      "title": "Create Tagged PDF with Span Element",
+      "filename": "create-tagged-pdf-with-span.cs",
+      "description": "Demonstrates how to generate a PDF with tagged content, create a Span element, and append it to the document's root structure, resulting in BDC operators in the saved file.",
+      "tags": [
+        "tagged-pdf",
+        "span",
+        "aspose-pdf",
+        "pdf-structure",
+        "tagging"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.ITaggedContent.SetLanguage",
+        "Aspose.Pdf.Tagged.ITaggedContent.SetTitle",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateSpanElement",
+        "Aspose.Pdf.Tagged.SpanElement",
+        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Tagged.StructureElement.AppendChild",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71387"
+    },
+    "add-span-to-tagged-pdf": {
+      "title": "Add Span Element to Tagged PDF",
+      "filename": "add-span-to-tagged-pdf.cs",
+      "description": "Demonstrates loading a PDF, accessing its tagged content, creating a Span element, appending it to the root structure, and saving the updated tagged PDF.",
+      "tags": [
+        "tagged-pdf",
+        "span",
+        "aspose-pdf",
+        "csharp",
+        "pdf-structure"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Tagged.SpanElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateSpanElement",
+        "Aspose.Pdf.Tagged.StructureElement.AppendChild",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71388"
+    },
+    "merge-two-pdfs-with-aspose-pdf": {
+      "title": "Merge Two PDFs with Aspose.Pdf",
+      "filename": "merge-two-pdfs-with-aspose-pdf.cs",
+      "description": "Demonstrates loading two PDF files, appending the pages of the second document to the first using Document.Pages.Add, and saving the merged result.",
+      "tags": [
+        "pdf",
+        "merge",
+        "aspose-pdf",
+        "document",
+        "pages"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71539"
+    },
+    "merge-multiple-pdfs": {
+      "title": "Merge Multiple PDFs into a Single Document",
+      "filename": "merge-multiple-pdfs.cs",
+      "description": "Shows how to load three PDF files, append their pages to a target document using Aspose.Pdf, and save the combined PDF.",
+      "tags": [
+        "pdf",
+        "merge",
+        "pages",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71540"
+    },
+    "merge-pdfs-insert-blank-page": {
+      "title": "Merge PDFs and Insert a Blank Page After Page Five",
+      "filename": "merge-pdfs-insert-blank-page.cs",
+      "description": "Demonstrates loading two PDF files, merging them into one document, inserting a blank page after the fifth page, and saving the result using Aspose.Pdf.",
+      "tags": [
+        "merge",
+        "blank-page",
+        "pdf",
+        "aspose-pdf",
+        "pages"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.PageCollection.Insert",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71541"
+    },
+    "merge-pdfs-add-text-stamp__v3": {
+      "title": "Merge PDFs and Add Text Stamp to First Page",
+      "filename": "merge-pdfs-add-text-stamp__v3.cs",
+      "description": "Demonstrates loading two PDF files, merging them by appending pages, adding a centered text stamp to the first page, and saving the resulting document.",
+      "tags": [
+        "pdf",
+        "merge",
+        "stamp",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71542"
+    },
+    "merge-pdfs-add-local-link": {
+      "title": "Merge PDFs and Add Local Page Link",
+      "filename": "merge-pdfs-add-local-link.cs",
+      "description": "Shows how to merge two PDF files and create a clickable link on the first page that jumps to the third page of the merged document.",
+      "tags": [
+        "pdf-merge",
+        "link-annotation",
+        "goto-action",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71543"
+    },
+    "merge-pdfs-add-date-stamp": {
+      "title": "Merge PDFs and Add Date Stamp",
+      "filename": "merge-pdfs-add-date-stamp.cs",
+      "description": "Shows how to merge two PDF documents using Document.Pages.Add, apply a formatted text stamp with the current merge date to each page, and save the combined PDF.",
+      "tags": [
+        "pdf-merge",
+        "text-stamp",
+        "date-stamp",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71555"
+    },
+    "merge-pdfs-with-blank-pages": {
+      "title": "Merge PDFs and Insert Blank Pages",
+      "filename": "merge-pdfs-with-blank-pages.cs",
+      "description": "Demonstrates how to merge three PDF files into a single document using Aspose.Pdf, inserting a blank page after each original PDF before saving the result.",
+      "tags": [
+        "pdf-merge",
+        "blank-page",
+        "aspose-pdf",
+        "csharp",
+        "document-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71556"
+    },
+    "merge-pdfs-add-full-page-link": {
+      "title": "Merge PDFs and Add Full-Page Link to Last Page",
+      "filename": "merge-pdfs-add-full-page-link.cs",
+      "description": "Shows how to merge two PDF documents using Aspose.Pdf, create a link annotation that covers the entire first page and points to the last page, and save the combined file.",
+      "tags": [
+        "pdf-merge",
+        "link-annotation",
+        "go-to-action",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Pages.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71562"
+    },
+    "merge-pdfs-add-source-stamp": {
+      "title": "Merge PDFs and Add Source File Stamp",
+      "filename": "merge-pdfs-add-source-stamp.cs",
+      "description": "Shows how to merge two PDF documents with Aspose.Pdf, place a text stamp on the first page that displays the source file names, and save the combined PDF.",
+      "tags": [
+        "pdf-merge",
+        "text-stamp",
+        "aspose-pdf",
+        "document",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.TextStamp",
+        "Aspose.Pdf.TextStamp.TextState",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71563"
+    },
+    "merge-pdfs-add-page-count-stamp": {
+      "title": "Merge PDFs and Add Total Page Count Stamp",
+      "filename": "merge-pdfs-add-page-count-stamp.cs",
+      "description": "Demonstrates how to merge two PDF documents, calculate the combined page count, and place a text stamp with that count on the last page before saving the result.",
+      "tags": [
+        "pdf-merge",
+        "text-stamp",
+        "page-count",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.TextStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71564"
+    },
+    "merge-pdfs-insert-blank-page__v2": {
+      "title": "Merge PDFs and Insert Blank Page Before Last Page",
+      "filename": "merge-pdfs-insert-blank-page__v2.cs",
+      "description": "Demonstrates how to merge two PDF documents using Aspose.Pdf, insert a blank page before the final page, and save the combined file.",
+      "tags": [
+        "pdf",
+        "merge",
+        "blank-page",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.PageCollection.Insert",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T03:11:26Z",
+      "status": "verified",
+      "task_id": "71568"
+    }
+  }
+}
