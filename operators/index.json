@@ -1,0 +1,605 @@
+{
+  "category": "operators",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-05T19:34:49Z",
+  "examples": {
+    "insert-gsave-grestore-operators": {
+      "title": "Insert GSave and GRestore Operators on PDF Pages",
+      "filename": "insert-gsave-grestore-operators.cs",
+      "description": "Demonstrates wrapping each page's content stream with GSave and GRestore operators using Aspose.Pdf and then saving the updated PDF.",
+      "tags": [
+        "gsave",
+        "grestore",
+        "content-stream",
+        "pdf-modification",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Contents",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73413"
+    },
+    "position-image-with-concatenatematrix-do": {
+      "title": "Position Image with ConcatenateMatrix and Do Operators",
+      "filename": "position-image-with-concatenatematrix-do.cs",
+      "description": "Demonstrates how to place an image at a specific location in a PDF by inserting a ConcatenateMatrix operator before the Do operator, then saves the document.",
+      "tags": [
+        "image",
+        "position",
+        "pdf",
+        "concatenatematrix",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73414"
+    },
+    "insert-rotated-image-into-pdf": {
+      "title": "Insert Rotated Image into PDF using Graphics Operators",
+      "filename": "insert-rotated-image-into-pdf.cs",
+      "description": "Demonstrates adding an image to an existing PDF page, rotating it with a transformation matrix, and correctly managing graphics state using GSave and GRestore operators.",
+      "tags": [
+        "image",
+        "rotation",
+        "pdf",
+        "graphics-operators",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Operators.GRestore"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73415"
+    },
+    "place-image-with-concatenatematrix-do": {
+      "title": "Place Image on PDF Page Using ConcatenateMatrix and Do Operators",
+      "filename": "place-image-with-concatenatematrix-do.cs",
+      "description": "Demonstrates how to add an image to a PDF page, translate its position with the ConcatenateMatrix operator, draw it using the Do operator, and save the document.",
+      "tags": [
+        "image",
+        "pdf",
+        "operators",
+        "translation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73416"
+    },
+    "add-image-to-pdf-with-transformation-matrix": {
+      "title": "Add Image to PDF with Transformation Matrix",
+      "filename": "add-image-to-pdf-with-transformation-matrix.cs",
+      "description": "Demonstrates loading an external image into a PDF, positioning and scaling it using a ConcatenateMatrix operator, drawing it with a Do operator, and saving the document.",
+      "tags": [
+        "image",
+        "pdf",
+        "transformation",
+        "concatenatematrix",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73417"
+    },
+    "insert-image-with-gsave-grestore": {
+      "title": "Insert Image Using GSave and GRestore Operators",
+      "filename": "insert-image-with-gsave-grestore.cs",
+      "description": "Demonstrates how to wrap page content with GSave/GRestore operators, add an image to the page resources, draw it using a Do operator, and save the modified PDF.",
+      "tags": [
+        "pdf",
+        "image",
+        "gsave",
+        "grestore",
+        "operators"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73418"
+    },
+    "embed-image-using-low-level-pdf-operators": {
+      "title": "Embed Image Using Low-Level PDF Operators",
+      "filename": "embed-image-using-low-level-pdf-operators.cs",
+      "description": "Demonstrates adding an image to a PDF page by inserting it into the page resources and drawing it with low‑level graphics operators (GSave, ConcatenateMatrix, Do, GRestore) using Aspose.Pdf.",
+      "tags": [
+        "image",
+        "pdf",
+        "operators",
+        "embedding",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73419"
+    },
+    "insert-image-with-gsave-grestore__v2": {
+      "title": "Insert Image with GSave and GRestore Operators",
+      "filename": "insert-image-with-gsave-grestore__v2.cs",
+      "description": "Shows how to add an image to a PDF page, encapsulating the drawing commands between GSave and GRestore operators and applying a transformation matrix before saving the document.",
+      "tags": [
+        "image",
+        "gsave",
+        "grestore",
+        "transformation",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73420"
+    },
+    "create-xform-and-place-on-pdf-page": {
+      "title": "Create XForm and Place on PDF Page",
+      "filename": "create-xform-and-place-on-pdf-page.cs",
+      "description": "Demonstrates how to create a Form XObject (XForm) with Aspose.Pdf, define its drawing using PDF operators, register it in the page resources, and render it on a PDF page.",
+      "tags": [
+        "xform",
+        "form-xobject",
+        "pdf-operators",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XForm.CreateNewForm",
+        "Aspose.Pdf.Operators.SetRGBColor",
+        "Aspose.Pdf.Operators.Re",
+        "Aspose.Pdf.Operators.Fill",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73421"
+    },
+    "create-xform-draw-do-operator": {
+      "title": "Create XForm and Render with Do Operator",
+      "filename": "create-xform-draw-do-operator.cs",
+      "description": "Demonstrates how to create a Form XObject (XForm), draw graphics into it using low‑level PDF operators, register it as a resource, and render it on a page with the Do operator.",
+      "tags": [
+        "xform",
+        "form-xobject",
+        "pdf-operators",
+        "aspose-pdf",
+        "drawing"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XForm",
+        "Aspose.Pdf.Operators.SetRGBColor",
+        "Aspose.Pdf.Operators.Re",
+        "Aspose.Pdf.Operators.Fill",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Operators.ConcatenateMatrix"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73422"
+    },
+    "create-xform-with-transformation-pdf": {
+      "title": "Create and Place XForm with Transformation in PDF",
+      "filename": "create-xform-with-transformation-pdf.cs",
+      "description": "Demonstrates how to create a form XObject (XForm), add drawing operators to its content, register it in page resources, and place it on a page using a transformation matrix before saving the PDF.",
+      "tags": [
+        "xform",
+        "form-xobject",
+        "transformation-matrix",
+        "drawing",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XForm",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Operators.SetRGBColor",
+        "Aspose.Pdf.Operators.Re",
+        "Aspose.Pdf.Operators.Fill"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73423"
+    },
+    "create-draw-xform-with-matrix": {
+      "title": "Create and Draw an XForm with a Transformation Matrix",
+      "filename": "create-draw-xform-with-matrix.cs",
+      "description": "Demonstrates how to create a form XObject (XForm), add low‑level text operators to it, register it in page resources, and draw it on a PDF page using a ConcatenateMatrix transformation and the Do operator.",
+      "tags": [
+        "xform",
+        "form-xobject",
+        "matrix",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.XForm",
+        "Aspose.Pdf.Operators.BT",
+        "Aspose.Pdf.Operators.SelectFont",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73424"
+    },
+    "insert-custom-pdf-operators": {
+      "title": "Insert Custom PDF Operators into a Page",
+      "filename": "insert-custom-pdf-operators.cs",
+      "description": "Demonstrates how to access a page's content stream, insert low‑level PDF graphics operators (q, rg, re, f, Q) using Aspose.Pdf.Operators, and save the updated PDF.",
+      "tags": [
+        "pdf",
+        "operators",
+        "content-stream",
+        "aspnet",
+        "graphics"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.OperatorCollection",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Operators.SetRGBColor",
+        "Aspose.Pdf.Operators.Re",
+        "Aspose.Pdf.Operators.Fill"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73433"
+    },
+    "remove-fill-operators-from-pdf": {
+      "title": "Remove Fill Operators from PDF Content Streams",
+      "filename": "remove-fill-operators-from-pdf.cs",
+      "description": "Shows how to load a PDF, iterate through each page's content stream, delete fill‑related operators (f, f*, B) and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "operators",
+        "content-stream",
+        "cleanup",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.OperatorCollection",
+        "Aspose.Pdf.Operators.Fill",
+        "Aspose.Pdf.Operators.EOFill",
+        "Aspose.Pdf.Operators.FillStroke",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73434"
+    },
+    "remove-closepathstroke-operators": {
+      "title": "Remove ClosePathStroke Operators from PDF Pages",
+      "filename": "remove-closepathstroke-operators.cs",
+      "description": "Shows how to load a PDF, iterate through each page's operator collection, delete all ClosePathStroke operators, and save the modified document.",
+      "tags": [
+        "pdf",
+        "operators",
+        "closepathstroke",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.OperatorCollection",
+        "Aspose.Pdf.Operators.ClosePathStroke",
+        "Aspose.Pdf.OperatorCollection.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73435"
+    },
+    "add-xform-to-pdf-page-with-gsave-grestore": {
+      "title": "Add XForm to PDF Page and Wrap with GSave/GRestore",
+      "filename": "add-xform-to-pdf-page-with-gsave-grestore.cs",
+      "description": "The example loads an existing PDF, creates a form XObject (XForm) containing a blue rectangle, registers it in the page resources, and draws it on the page wrapped with GSave and GRestore operators before saving the document.",
+      "tags": [
+        "xform",
+        "pdf",
+        "operators",
+        "gsave",
+        "grestore"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XForm",
+        "Aspose.Pdf.Operators.SetRGBColor",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73425"
+    },
+    "create-use-xform-pdf": {
+      "title": "Create and Use XForm (Form XObject) in PDF",
+      "filename": "create-use-xform-pdf.cs",
+      "description": "Shows how to create a form XObject, add drawing operators wrapped with GSave/GRestore, register it in page resources, and place it on a page using Aspose.Pdf.",
+      "tags": [
+        "xform",
+        "form-xobject",
+        "graphics-state",
+        "aspdf",
+        "pdf-creation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XForm",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Operators.SetRGBColor",
+        "Aspose.Pdf.Operators.Re",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73426"
+    },
+    "scale-pdf-pages-with-gsave-concatenatematrix": {
+      "title": "Scale PDF Pages with GSave, ConcatenateMatrix, and GRestore",
+      "filename": "scale-pdf-pages-with-gsave-concatenatematrix.cs",
+      "description": "Loads a PDF, wraps each page's content stream with GSave and GRestore operators, inserts a ConcatenateMatrix operator to uniformly scale the page content, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "scaling",
+        "graphics-state",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73427"
+    },
+    "wrap-page-content-gsave-grestore-remove-stroke": {
+      "title": "Wrap Page Content with GSave/GRestore and Remove Stroke Operators",
+      "filename": "wrap-page-content-gsave-grestore-remove-stroke.cs",
+      "description": "Shows how to insert GSave and GRestore operators around each page's content stream and delete all Stroke operators using Aspose.Pdf.",
+      "tags": [
+        "gsave",
+        "grestore",
+        "stroke",
+        "operator",
+        "pdf-modification"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.OperatorCollection",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Operators.Stroke",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73428"
+    },
+    "remove-stroke-operators-from-pdf": {
+      "title": "Remove Stroke Operators from PDF Pages",
+      "filename": "remove-stroke-operators-from-pdf.cs",
+      "description": "Shows how to access each page's operator collection, delete all Stroke operators, and save the resulting cleaned PDF using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "operators",
+        "stroke",
+        "cleanup",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.OperatorCollection",
+        "Aspose.Pdf.Operators.Stroke",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73429"
+    },
+    "remove-fill-stroke-operators": {
+      "title": "Remove Fill and Stroke Operators from PDF Pages",
+      "filename": "remove-fill-stroke-operators.cs",
+      "description": "Demonstrates how to open a PDF, iterate through each page's content operators, delete any Fill or Stroke operators, and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "operators",
+        "cleanup",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.OperatorCollection",
+        "Aspose.Pdf.Operators.Fill",
+        "Aspose.Pdf.Operators.Stroke",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73430"
+    },
+    "remove-stroke-closepathstroke-fill-operators": {
+      "title": "Remove Stroke, ClosePathStroke, and Fill Operators from PDF Page",
+      "filename": "remove-stroke-closepathstroke-fill-operators.cs",
+      "description": "Shows how to load a PDF, iterate over a page's content operators, delete Stroke, ClosePathStroke, and Fill operators, and save the updated document.",
+      "tags": [
+        "pdf",
+        "operators",
+        "stroke",
+        "fill",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.OperatorCollection",
+        "Aspose.Pdf.Operators.Stroke",
+        "Aspose.Pdf.Operators.ClosePathStroke",
+        "Aspose.Pdf.Operators.Fill",
+        "Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73431"
+    },
+    "remove-closepathstroke-fill-operators": {
+      "title": "Remove ClosePathStroke and Fill Operators from PDF Pages",
+      "filename": "remove-closepathstroke-fill-operators.cs",
+      "description": "Shows how to load a PDF, iterate through each page's content stream, delete the ClosePathStroke and Fill drawing operators, and save the modified document.",
+      "tags": [
+        "pdf",
+        "operators",
+        "content-stream",
+        "aspose-pdf",
+        "remove"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.OperatorCollection",
+        "Aspose.Pdf.Operators.Operator",
+        "Aspose.Pdf.Operators.ClosePathStroke",
+        "Aspose.Pdf.Operators.Fill",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73432"
+    },
+    "insert-rotated-image-into-pdf__v2": {
+      "title": "Insert Rotated Image into PDF using GSave and ConcatenateMatrix",
+      "filename": "insert-rotated-image-into-pdf__v2.cs",
+      "description": "Demonstrates how to save the graphics state, apply a rotation matrix, draw an image with the Do operator, and then restore the state before saving the PDF.",
+      "tags": [
+        "pdf",
+        "image",
+        "rotation",
+        "gsave",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Operators.GRestore"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-05T19:34:49Z",
+      "status": "verified",
+      "task_id": "73436"
+    }
+  }
+}
