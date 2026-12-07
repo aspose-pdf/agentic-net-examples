@@ -1,0 +1,698 @@
+{
+  "category": "portfolios",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-07T05:20:36Z",
+  "examples": {
+    "create-pdf-portfolio-with-attachments__v2": {
+      "title": "Create PDF Portfolio with File Attachments",
+      "filename": "create-pdf-portfolio-with-attachments__v2.cs",
+      "description": "Demonstrates how to build a PDF portfolio using Aspose.Pdf, attach multiple files with descriptions, and save the result as a single PDF document.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "attachment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Collection",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74302"
+    },
+    "add-word-document-to-pdf-portfolio__v2": {
+      "title": "Add Word Document to PDF Portfolio with Description",
+      "filename": "add-word-document-to-pdf-portfolio__v2.cs",
+      "description": "Shows how to create a new PDF Portfolio, attach a Word file as a portfolio entry, set its description, and save the portfolio.",
+      "tags": [
+        "pdf-portfolio",
+        "attachment",
+        "description",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Collection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74303"
+    },
+    "add-excel-file-to-pdf-portfolio": {
+      "title": "Add Excel File to PDF Portfolio",
+      "filename": "add-excel-file-to-pdf-portfolio.cs",
+      "description": "Shows how to embed an Excel file into a PDF portfolio, set a custom description, and save the portfolio as a PDF using Aspose.Pdf.",
+      "tags": [
+        "pdf-portfolio",
+        "excel-embed",
+        "aspose-pdf",
+        "file-attachment",
+        "metadata"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.DocumentInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74304"
+    },
+    "create-pdf-portfolio-multiple-files": {
+      "title": "Create PDF Portfolio with Multiple File Types",
+      "filename": "create-pdf-portfolio-multiple-files.cs",
+      "description": "Demonstrates how to build a PDF portfolio, embed different file types (Word, Excel, image) with distinct descriptions, and save the collection as a single PDF file.",
+      "tags": [
+        "pdf-portfolio",
+        "file-attachment",
+        "aspose-pdf",
+        "csharp",
+        "document-collection"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Collection.Add"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74305"
+    },
+    "create-pdf-portfolio-unicode-image": {
+      "title": "Create PDF Portfolio with Unicode Image",
+      "filename": "create-pdf-portfolio-unicode-image.cs",
+      "description": "Shows how to create a PDF portfolio, embed an image file whose name contains non‑ASCII characters, and save the PDF using Aspose.Pdf.",
+      "tags": [
+        "pdf-portfolio",
+        "unicode",
+        "embed-file",
+        "image",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Collection.Add"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74306"
+    },
+    "create-pdf-portfolio-embed-extract": {
+      "title": "Create PDF Portfolio, Embed File with Empty Description, and Extract Files",
+      "filename": "create-pdf-portfolio-embed-extract.cs",
+      "description": "Demonstrates how to create a PDF portfolio, add an embedded file with an empty description, save the document, and then extract all embedded files from the portfolio.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embed",
+        "extract",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.EmbeddedFiles"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74307"
+    },
+    "create-pdf-portfolio-with-embedded-file": {
+      "title": "Create PDF Portfolio with Embedded File and Unicode Name",
+      "filename": "create-pdf-portfolio-with-embedded-file.cs",
+      "description": "Demonstrates how to create a PDF portfolio, embed a file with a description and a Unicode display name, and save the resulting PDF using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embedding",
+        "unicode",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.EmbeddedFilesCollection",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.FileSpecification.UnicodeName"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74308"
+    },
+    "create-pdf-portfolio-with-long-description": {
+      "title": "Create PDF Portfolio with Long Description and Extract Files",
+      "filename": "create-pdf-portfolio-with-long-description.cs",
+      "description": "Demonstrates how to build a PDF portfolio, embed a file with a multi‑line description, and then extract all embedded files using Aspose.Pdf.",
+      "tags": [
+        "pdf-portfolio",
+        "file-embedding",
+        "extraction",
+        "long-description",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Info"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74309"
+    },
+    "create-extract-pdf-portfolio": {
+      "title": "Create and Extract PDF Portfolio (Embedded Files)",
+      "filename": "create-extract-pdf-portfolio.cs",
+      "description": "Demonstrates how to embed multiple files into a PDF portfolio using Aspose.Pdf, save the document, then reopen it to extract each embedded file back to disk.",
+      "tags": [
+        "portfolio",
+        "embedded-files",
+        "pdf",
+        "extraction",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Collection.Add",
+        "Aspose.Pdf.FileSpecification.Contents"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74310"
+    },
+    "create-pdf-portfolio-extract-embedded-pdfs": {
+      "title": "Create PDF Portfolio and Extract Embedded PDFs",
+      "filename": "create-pdf-portfolio-extract-embedded-pdfs.cs",
+      "description": "Demonstrates how to build a PDF portfolio by embedding multiple files with Aspose.Pdf and then extract only the embedded PDF files from the portfolio.",
+      "tags": [
+        "pdf-portfolio",
+        "attachment",
+        "extraction",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.FileSpecification.Contents"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74311"
+    },
+    "create-pdf-portfolio-with-embedded-files": {
+      "title": "Create PDF Portfolio with Embedded Files and Descriptions",
+      "filename": "create-pdf-portfolio-with-embedded-files.cs",
+      "description": "Demonstrates how to build a PDF portfolio, embed multiple files with distinct descriptions, and save the result as a single PDF document.",
+      "tags": [
+        "pdf-portfolio",
+        "embedded-files",
+        "file-specification",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Collection",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74312"
+    },
+    "add-text-file-to-pdf-portfolio": {
+      "title": "Add Text File to PDF Portfolio with Description",
+      "filename": "add-text-file-to-pdf-portfolio.cs",
+      "description": "Demonstrates how to create a PDF portfolio, embed a text file into it, set a custom description for the embedded file, and save the resulting PDF.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "file-embedding",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.FileSpecification.Contents"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74313"
+    },
+    "add-file-to-pdf-portfolio-extract-description": {
+      "title": "Add File to PDF Portfolio and Extract Its Description",
+      "filename": "add-file-to-pdf-portfolio-extract-description.cs",
+      "description": "Demonstrates how to embed a file into a PDF portfolio using Aspose.Pdf, assign a description, and then read that description back and write it to a text file.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embed",
+        "description",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Collection.Add"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74314"
+    },
+    "create-pdf-portfolio-with-unicode-filename": {
+      "title": "Create PDF Portfolio with Unicode File Name and Extract Files",
+      "filename": "create-pdf-portfolio-with-unicode-filename.cs",
+      "description": "Demonstrates how to embed a file whose name contains Unicode characters (emoji) into a PDF portfolio, save it, and then extract the embedded files back to the file system.",
+      "tags": [
+        "pdf-portfolio",
+        "unicode",
+        "emoji",
+        "file-attachment",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Collection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.EmbeddedFiles"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74315"
+    },
+    "extract-embedded-file-names-from-pdf-portfolio": {
+      "title": "Extract Embedded File Names from PDF Portfolio",
+      "filename": "extract-embedded-file-names-from-pdf-portfolio.cs",
+      "description": "Loads a PDF portfolio, enumerates its embedded files, and writes each file name to a text file.",
+      "tags": [
+        "pdf-portfolio",
+        "embedded-files",
+        "aspose-pdf",
+        "file-extraction",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFilesCollection",
+        "Aspose.Pdf.FileSpecification"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74316"
+    },
+    "delete-all-embedded-files-from-pdf-portfolio": {
+      "title": "Delete All Embedded Files from PDF Portfolio",
+      "filename": "delete-all-embedded-files-from-pdf-portfolio.cs",
+      "description": "Shows how to remove every embedded file from a PDF portfolio using the EmbeddedFiles collection and save the resulting empty portfolio.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embedded-files",
+        "delete",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFileCollection.Delete",
+        "Aspose.Pdf.EmbeddedFileCollection.Count",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74317"
+    },
+    "extract-unicode-names-from-pdf-portfolio": {
+      "title": "Extract Unicode Names of Embedded Files from PDF Portfolio",
+      "filename": "extract-unicode-names-from-pdf-portfolio.cs",
+      "description": "Loads a PDF portfolio, enumerates its embedded files and writes each file's UnicodeName (or fallback Name) to a UTF‑8 text file.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embedded-files",
+        "unicode",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification.UnicodeName",
+        "Aspose.Pdf.FileSpecification.Name"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74318"
+    },
+    "list-embedded-file-names-in-pdf-portfolio": {
+      "title": "List Embedded File Names in PDF Portfolio",
+      "filename": "list-embedded-file-names-in-pdf-portfolio.cs",
+      "description": "Loads a PDF portfolio, enumerates each embedded file, and writes both its UnicodeName and Name to a text report.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embedded-files",
+        "report",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification.UnicodeName",
+        "Aspose.Pdf.FileSpecification.Name"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74319"
+    },
+    "extract-embedded-file-names-from-pdf-portfolio__v2": {
+      "title": "Extract Embedded File Names from PDF Portfolio",
+      "filename": "extract-embedded-file-names-from-pdf-portfolio__v2.cs",
+      "description": "Loads a PDF portfolio, reads the Name property of each embedded file, and writes the list of file names to a text file.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embedded-files",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Document.EmbeddedFiles",
+        "FileSpecification.Name",
+        "Document.EmbeddedFiles.Count"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74320"
+    },
+    "extract-embedded-files-from-pdf-portfolio__v3": {
+      "title": "Extract Embedded Files from PDF Portfolio",
+      "filename": "extract-embedded-files-from-pdf-portfolio__v3.cs",
+      "description": "Shows how to load a PDF portfolio using Aspose.Pdf, iterate its EmbeddedFiles collection, and save each embedded file into a folder named after the portfolio title or file name.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "extraction",
+        "embedded-files",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.DocumentInfo",
+        "Aspose.Pdf.EmbeddedFilesCollection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.FileSpecification.Contents"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74321"
+    },
+    "pdf-portfolio-embedded-file-sizes-report": {
+      "title": "Generate Report of Embedded File Sizes in a PDF Portfolio",
+      "filename": "pdf-portfolio-embedded-file-sizes-report.cs",
+      "description": "Loads a PDF portfolio, enumerates its embedded files, and writes each file's size in bytes to a text report.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embedded-files",
+        "size-report",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecificationCollection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.FileSpecification.Params",
+        "Aspose.Pdf.FileSpecification.Contents"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74322"
+    },
+    "extract-embedded-files-hash-pdf-portfolio": {
+      "title": "Extract Embedded Files from PDF Portfolio and Compute SHA256 Hashes",
+      "filename": "extract-embedded-files-hash-pdf-portfolio.cs",
+      "description": "Loads a PDF portfolio, extracts each embedded file, computes its SHA256 hash, and writes the filename‑hash pairs to a text file.",
+      "tags": [
+        "pdf-portfolio",
+        "embedded-files",
+        "sha256",
+        "hashing",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.FileSpecification.Name",
+        "Aspose.Pdf.FileSpecification.Contents"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74323"
+    },
+    "list-embedded-file-names-from-pdf-portfolio": {
+      "title": "List Embedded File Names from PDF Portfolio",
+      "filename": "list-embedded-file-names-from-pdf-portfolio.cs",
+      "description": "Demonstrates how to open a PDF portfolio, enumerate its embedded files, and write each file's name to a text file.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embedded-files",
+        "aspnet",
+        "file-io"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.EmbeddedFilesCollection"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74324"
+    },
+    "extract-embedded-file-names-from-pdf-portfolio__v3": {
+      "title": "Extract Embedded File Names from PDF Portfolio",
+      "filename": "extract-embedded-file-names-from-pdf-portfolio__v3.cs",
+      "description": "Demonstrates how to read attachment filenames from a PDF Portfolio using Aspose.Pdf and write them to a text file.",
+      "tags": [
+        "pdf-portfolio",
+        "embedded-files",
+        "aspose-pdf",
+        "file-extraction",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document..ctor(string)",
+        "Aspose.Pdf.EmbeddedFilesCollection",
+        "Aspose.Pdf.EmbeddedFilesCollection.Count",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.FileSpecification.Name"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74325"
+    },
+    "generate-csv-report-embedded-files": {
+      "title": "Generate CSV Report of Embedded Files in a PDF",
+      "filename": "generate-csv-report-embedded-files.cs",
+      "description": "The example loads a PDF, iterates through its embedded file collection, extracts each file's name and size, and writes the information to a CSV report.",
+      "tags": [
+        "pdf",
+        "embedded-files",
+        "csv",
+        "report",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification.Name",
+        "Aspose.Pdf.FileSpecification.Params",
+        "Aspose.Pdf.FileSpecification.Contents"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74326"
+    },
+    "extract-embedded-file-names": {
+      "title": "Extract Embedded File Names from PDF",
+      "filename": "extract-embedded-file-names.cs",
+      "description": "Demonstrates how to iterate over a PDF's EmbeddedFileCollection using Aspose.Pdf, retrieve each embedded file's name, and write the names to a text file.",
+      "tags": [
+        "pdf",
+        "embedded-files",
+        "aspose-pdf",
+        "csharp",
+        "file-extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.EmbeddedFileCollection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.FileSpecification.Name"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74327"
+    },
+    "extract-embedded-files-from-pdf-portfolio__v4": {
+      "title": "Extract Embedded Files from PDF Portfolio",
+      "filename": "extract-embedded-files-from-pdf-portfolio__v4.cs",
+      "description": "Demonstrates how to load a PDF portfolio using Aspose.Pdf, enumerate its embedded files, and save each file to a specified output folder.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embedded-files",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification.Name",
+        "Aspose.Pdf.FileSpecification.Contents"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74328"
+    },
+    "extract-embedded-files-from-pdf": {
+      "title": "Extract Embedded Files from PDF",
+      "filename": "extract-embedded-files-from-pdf.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, enumerate its embedded files collection, and write each file to disk using the original file name extracted via Path.GetFileName.",
+      "tags": [
+        "pdf",
+        "embedded-files",
+        "extraction",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFileCollection",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.FileSpecification.Name",
+        "Aspose.Pdf.FileSpecification.Contents"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74329"
+    },
+    "count-embedded-files-in-pdf": {
+      "title": "Count Embedded Files in PDF",
+      "filename": "count-embedded-files-in-pdf.cs",
+      "description": "Shows how to retrieve the EmbeddedFileCollection from a PDF using Aspose.Pdf, count the embedded files, and write the count to a text file.",
+      "tags": [
+        "embedded-files",
+        "pdf",
+        "count",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFileCollection",
+        "Aspose.Pdf.EmbeddedFileCollection.Count",
+        "Aspose.Pdf.Document.Dispose"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74330"
+    },
+    "extract-embedded-files-from-pdf-portfolio__v5": {
+      "title": "Extract Embedded Files from PDF Portfolio Using Unicode Names",
+      "filename": "extract-embedded-files-from-pdf-portfolio__v5.cs",
+      "description": "Loads a PDF portfolio, iterates through its embedded FileSpecification objects, and saves each attached file to a directory, preferring the UnicodeName when it is available.",
+      "tags": [
+        "pdf",
+        "portfolio",
+        "embedded-files",
+        "extraction",
+        "unicode"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification.UnicodeName",
+        "Aspose.Pdf.FileSpecification.Contents"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T05:20:36Z",
+      "status": "verified",
+      "task_id": "74331"
+    }
+  }
+}
