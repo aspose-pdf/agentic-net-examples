@@ -1,0 +1,915 @@
+{
+  "category": "privacy",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-07T08:38:36Z",
+  "examples": {
+    "sanitize-pdf-remove-hidden-data__v2": {
+      "title": "Sanitize PDF to Remove Hidden Data",
+      "filename": "sanitize-pdf-remove-hidden-data__v2.cs",
+      "description": "Loads a PDF, applies the HiddenDataSanitizer with all sanitization options enabled to strip hidden data, and saves the sanitized PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "hidden-data",
+        "privacy",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions.All",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document..ctor(string)"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75839"
+    },
+    "sanitize-pdf-hidden-data": {
+      "title": "Sanitize PDF to Remove Hidden Data",
+      "filename": "sanitize-pdf-hidden-data.cs",
+      "description": "Shows how to use Aspose.Pdf's HiddenDataSanitizer with all sanitization options to strip hidden information from a PDF and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "hidden-data",
+        "privacy",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions.All",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75840"
+    },
+    "sanitize-pdf-remove-annotations": {
+      "title": "Sanitize PDF by Removing Annotations",
+      "filename": "sanitize-pdf-remove-annotations.cs",
+      "description": "Loads a PDF, configures hidden‑data sanitization to strip all annotations, sanitizes the document, and saves the cleaned PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "annotations",
+        "privacy",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document..ctor"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75841"
+    },
+    "sanitize-pdf-remove-javascript-actions": {
+      "title": "Sanitize PDF by Removing JavaScript and Actions",
+      "filename": "sanitize-pdf-remove-javascript-actions.cs",
+      "description": "Loads a PDF, configures HiddenDataSanitizationOptions to strip all JavaScript and action objects, sanitizes the document, and saves the cleaned PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "javascript",
+        "hidden-data",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75842"
+    },
+    "remove-pdf-metadata": {
+      "title": "Remove PDF Metadata Using Hidden Data Sanitizer",
+      "filename": "remove-pdf-metadata.cs",
+      "description": "Demonstrates loading a PDF, configuring HiddenDataSanitizationOptions to strip metadata, sanitizing the document, and saving the cleaned file.",
+      "tags": [
+        "pdf",
+        "metadata",
+        "sanitization",
+        "privacy",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75843"
+    },
+    "remove-pdf-attachments-hidden-data-sanitizer": {
+      "title": "Remove PDF Attachments Using Hidden Data Sanitizer",
+      "filename": "remove-pdf-attachments-hidden-data-sanitizer.cs",
+      "description": "Demonstrates loading a PDF, configuring HiddenDataSanitizationOptions to strip embedded attachments, applying the sanitizer, and saving the cleaned document.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "attachments",
+        "privacy",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75844"
+    },
+    "sanitize-pdf-remove-hidden-data__v3": {
+      "title": "Sanitize PDF to Remove Hidden Data and JavaScript",
+      "filename": "sanitize-pdf-remove-hidden-data__v3.cs",
+      "description": "The example loads a PDF, deletes any embedded files, configures hidden-data sanitization to strip JavaScript actions, sanitizes the document, and saves the cleaned PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "privacy",
+        "hidden-data",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75845"
+    },
+    "flatten-pdf-forms-hidden-data-sanitizer": {
+      "title": "Flatten PDF Form Fields Using Hidden Data Sanitizer",
+      "filename": "flatten-pdf-forms-hidden-data-sanitizer.cs",
+      "description": "Loads a PDF, configures HiddenDataSanitizationOptions to flatten all form fields, sanitizes the document with HiddenDataSanitizer, and saves the sanitized PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "flatten-forms",
+        "aspose.pdf",
+        "hidden-data"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75846"
+    },
+    "sanitize-pdf-flatten-layers": {
+      "title": "Sanitize PDF by Flattening Layers",
+      "filename": "sanitize-pdf-flatten-layers.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, configuring HiddenDataSanitizationOptions to flatten optional content layers, sanitizing the document, and saving the sanitized PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "flatten-layers",
+        "hidden-data",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75847"
+    },
+    "flatten-forms-layers-sanitize-pdf": {
+      "title": "Flatten Forms and Layers and Sanitize PDF",
+      "filename": "flatten-forms-layers-sanitize-pdf.cs",
+      "description": "Loads a PDF, flattens interactive form fields and optional content layers, removes embedded files, sanitizes hidden data such as JavaScript, and saves the cleaned document.",
+      "tags": [
+        "pdf",
+        "flatten",
+        "sanitize",
+        "forms",
+        "layers"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Layer",
+        "Aspose.Pdf.EmbeddedFiles",
+        "Aspose.Pdf.HiddenDataSanitizer",
+        "Aspose.Pdf.HiddenDataSanitizationOptions"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75848"
+    },
+    "sanitize-pdf-convert-pages-to-images": {
+      "title": "Sanitize PDF by Converting Pages to Images",
+      "filename": "sanitize-pdf-convert-pages-to-images.cs",
+      "description": "Loads a PDF, sanitizes hidden data by converting each page to a 150 DPI image, and saves the cleaned PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "image-conversion",
+        "hidden-data",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75849"
+    },
+    "sanitize-pdf-remove-annotations__v2": {
+      "title": "Sanitize PDF by Removing Annotations",
+      "filename": "sanitize-pdf-remove-annotations__v2.cs",
+      "description": "Loads a PDF, uses Aspose.Pdf's HiddenDataSanitizer to strip hidden data like annotations, and saves the cleaned PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "annotations",
+        "hidden-data",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75850"
+    },
+    "sanitize-pdf-remove-annotations__v3": {
+      "title": "Sanitize PDF by Removing Annotations",
+      "filename": "sanitize-pdf-remove-annotations__v3.cs",
+      "description": "Loads a PDF, clears all annotations on each page to sanitize the document, and saves the cleaned PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "annotations",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75851"
+    },
+    "sanitize-pdf-convert-pages-to-images__v2": {
+      "title": "Sanitize PDF by Converting Pages to Images",
+      "filename": "sanitize-pdf-convert-pages-to-images__v2.cs",
+      "description": "Loads a PDF, renders each page to a PNG image at 150 DPI, and rebuilds a new PDF containing only those images, effectively sanitizing the document.",
+      "tags": [
+        "pdf",
+        "sanitize",
+        "image",
+        "conversion",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Devices.Resolution",
+        "Aspose.Pdf.Devices.PngDevice",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75852"
+    },
+    "sanitize-pdf-to-images-300-dpi": {
+      "title": "Sanitize PDF by Rendering Pages to 300 DPI Images",
+      "filename": "sanitize-pdf-to-images-300-dpi.cs",
+      "description": "Loads a PDF, converts each page to a 300‑DPI PNG image, stamps the image onto a new blank page to remove original content, and saves the sanitized PDF.",
+      "tags": [
+        "pdf",
+        "sanitize",
+        "image",
+        "aspose-pdf",
+        "dpi"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Devices.PngDevice",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Page.Add",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75853"
+    },
+    "compress-sanitize-pdf-high-image-compression": {
+      "title": "Compress and Sanitize PDF with High Image Compression",
+      "filename": "compress-sanitize-pdf-high-image-compression.cs",
+      "description": "Demonstrates loading a PDF, applying high‑level image compression without rasterising pages, sanitizing hidden data, and saving the optimized document.",
+      "tags": [
+        "pdf",
+        "compression",
+        "sanitization",
+        "image",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.ImageCompressionOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75854"
+    },
+    "low-compression-image-optimization-and-sanitization": {
+      "title": "Low Compression Image Optimization and PDF Sanitization",
+      "filename": "low-compression-image-optimization-and-sanitization.cs",
+      "description": "The example loads a PDF, applies low‑compression (high‑quality) image optimization using OptimizationOptions, sanitizes hidden data with HiddenDataSanitizer, and saves the cleaned document.",
+      "tags": [
+        "pdf",
+        "image-compression",
+        "sanitization",
+        "optimization",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75855"
+    },
+    "sanitize-pdf-remove-annotations-metadata": {
+      "title": "Sanitize PDF by Removing Annotations and Metadata",
+      "filename": "sanitize-pdf-remove-annotations-metadata.cs",
+      "description": "Loads a PDF, removes all annotations and metadata using hidden‑data sanitization, and saves the cleaned file.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "metadata",
+        "annotations",
+        "privacy"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75856"
+    },
+    "sanitize-pdf-remove-attachments-javascript": {
+      "title": "Sanitize PDF by Removing Attachments and JavaScript",
+      "filename": "sanitize-pdf-remove-attachments-javascript.cs",
+      "description": "Loads a PDF, configures hidden‑data sanitization to strip both embedded attachments and JavaScript/actions, then saves the cleaned document.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "attachments",
+        "javascript",
+        "security"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75857"
+    },
+    "remove-hidden-data-and-flatten-pdf-forms": {
+      "title": "Remove Hidden Data and Flatten PDF Forms",
+      "filename": "remove-hidden-data-and-flatten-pdf-forms.cs",
+      "description": "Loads a PDF, sanitizes it by removing hidden data such as JavaScript, actions, and embedded files, then flattens all form fields to static content before saving the cleaned document.",
+      "tags": [
+        "pdf",
+        "privacy",
+        "sanitization",
+        "flatten-forms",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.EmbeddedFiles",
+        "Aspose.Pdf.Form",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75858"
+    },
+    "sanitize-pdf-convert-pages-to-images__v3": {
+      "title": "Sanitize PDF and Convert Pages to 200 DPI Images",
+      "filename": "sanitize-pdf-convert-pages-to-images__v3.cs",
+      "description": "Loads a PDF, renders each page to a 200 DPI JPEG image (discarded), removes annotations, metadata and private information, then saves the sanitized PDF.",
+      "tags": [
+        "pdf",
+        "sanitize",
+        "image-conversion",
+        "metadata",
+        "optimization"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Devices.JpegDevice",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.RemoveMetadata",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75859"
+    },
+    "rasterize-pdf-pages-and-sanitize": {
+      "title": "Rasterize PDF Pages to Images and Sanitize PDF",
+      "filename": "rasterize-pdf-pages-and-sanitize.cs",
+      "description": "Loads a PDF, converts each page to a 72‑DPI JPEG image, rebuilds a new PDF with those images, removes annotations and private metadata, and saves the sanitized document.",
+      "tags": [
+        "pdf",
+        "rasterization",
+        "sanitization",
+        "image",
+        "optimization"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Devices.JpegDevice",
+        "Aspose.Pdf.Devices.Resolution",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Optimization.OptimizationOptions"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75860"
+    },
+    "sanitize-pdf-hidden-data-preserve-layers": {
+      "title": "Sanitize PDF Hidden Data While Preserving Layers",
+      "filename": "sanitize-pdf-hidden-data-preserve-layers.cs",
+      "description": "Loads a PDF, creates a HiddenDataSanitizationOptions object with all features enabled, disables layer flattening, sanitizes the document to remove hidden data, and saves the cleaned PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "hidden-data",
+        "layers",
+        "privacy"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions.All",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75861"
+    },
+    "sanitize-pdf-remove-hidden-data-keep-forms": {
+      "title": "Remove Hidden Data from PDF While Preserving Form Fields",
+      "filename": "sanitize-pdf-remove-hidden-data-keep-forms.cs",
+      "description": "The example loads a PDF, configures hidden‑data sanitization to strip all hidden information but keeps form fields intact, and saves the sanitized document.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "hidden-data",
+        "forms",
+        "privacy"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75862"
+    },
+    "sanitize-pdf-hidden-data-preserve-attachments": {
+      "title": "Sanitize PDF Hidden Data While Preserving Attachments",
+      "filename": "sanitize-pdf-hidden-data-preserve-attachments.cs",
+      "description": "Loads a PDF, configures hidden‑data sanitization to keep attachments, sanitizes the document, and saves the cleaned file. Demonstrates using Aspose.Pdf's HiddenDataSanitizer with custom options.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "hidden-data",
+        "attachments",
+        "privacy"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions.All",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75863"
+    },
+    "sanitize-pdf-preserve-metadata": {
+      "title": "Sanitize PDF While Preserving Metadata",
+      "filename": "sanitize-pdf-preserve-metadata.cs",
+      "description": "Loads a PDF, sanitizes hidden data using Aspose.Pdf's HiddenDataSanitizer with metadata removal disabled, and saves the cleaned document.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "metadata",
+        "privacy"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75864"
+    },
+    "sanitize-pdf-hidden-data-high-compression": {
+      "title": "Sanitize PDF Hidden Data with High Image Compression",
+      "filename": "sanitize-pdf-hidden-data-high-compression.cs",
+      "description": "Loads a PDF, applies high image compression, removes hidden metadata and other concealed content using Aspose.Pdf's HiddenDataSanitizer, and saves the sanitized document.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "metadata",
+        "compression",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.FileAttachmentAnnotation",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75865"
+    },
+    "sanitize-pdf-with-low-compression-image-optimization": {
+      "title": "Sanitize PDF and Apply Low Compression Image Optimization",
+      "filename": "sanitize-pdf-with-low-compression-image-optimization.cs",
+      "description": "The example loads a PDF, compresses its images with high quality (low compression) using OptimizationOptions, then removes hidden data such as metadata, JavaScript, and embedded files via HiddenDataSanitizer, and saves the sanitized document.",
+      "tags": [
+        "pdf",
+        "image-compression",
+        "hidden-data-sanitization",
+        "privacy",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.ImageCompressionOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75866"
+    },
+    "sanitize-pdf-convert-pages-to-images__v4": {
+      "title": "Sanitize PDF by Converting Pages to Images (200 DPI)",
+      "filename": "sanitize-pdf-convert-pages-to-images__v4.cs",
+      "description": "Loads a PDF, rasterizes each page to a 200 DPI JPEG image, inserts the images into a new PDF document, and saves the sanitized result.",
+      "tags": [
+        "pdf",
+        "sanitize",
+        "rasterize",
+        "image",
+        "dpi"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Devices.JpegDevice",
+        "Aspose.Pdf.Devices.Resolution",
+        "Aspose.Pdf.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75867"
+    },
+    "sanitize-pdf-convert-pages-to-images__v5": {
+      "title": "Sanitize PDF by Converting Pages to Images (96 DPI)",
+      "filename": "sanitize-pdf-convert-pages-to-images__v5.cs",
+      "description": "Loads a PDF, configures hidden‑data sanitization to convert each page to an image at 96 DPI, sanitizes the document, and saves the sanitized PDF.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "image-conversion",
+        "hidden-data",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75868"
+    },
+    "flatten-forms-layers-sanitize-pdf__v2": {
+      "title": "Flatten Forms and Layers, Then Sanitize PDF",
+      "filename": "flatten-forms-layers-sanitize-pdf__v2.cs",
+      "description": "Loads a PDF, flattens interactive form fields and optional‑content groups (layers), removes embedded files, sanitizes hidden data, and saves the cleaned document.",
+      "tags": [
+        "pdf",
+        "flatten",
+        "sanitize",
+        "forms",
+        "layers"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Layer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75869"
+    },
+    "remove-annotations-flatten-forms-sanitize-pdf": {
+      "title": "Remove Annotations, Flatten Forms, and Sanitize PDF",
+      "filename": "remove-annotations-flatten-forms-sanitize-pdf.cs",
+      "description": "Loads a PDF, clears all annotations, flattens form fields into static content, sanitizes hidden data, and saves the cleaned document.",
+      "tags": [
+        "pdf",
+        "annotations",
+        "form-flattening",
+        "sanitization",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Form.Flatten",
+        "Aspose.Pdf.Security.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75870"
+    },
+    "sanitize-pdf-remove-javascript-flatten-layers": {
+      "title": "Sanitize PDF by Removing JavaScript and Flattening Layers",
+      "filename": "sanitize-pdf-remove-javascript-flatten-layers.cs",
+      "description": "Shows how to load a PDF, configure hidden‑data sanitization to strip JavaScript/actions and flatten optional‑content layers, and then save the cleaned document.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "javascript",
+        "layers",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75871"
+    },
+    "sanitize-pdf-remove-metadata-convert-pages-to-images": {
+      "title": "Sanitize PDF by Removing Metadata and Converting Pages to Images",
+      "filename": "sanitize-pdf-remove-metadata-convert-pages-to-images.cs",
+      "description": "Loads a PDF, removes all document and XMP metadata, rasterizes each page to a 150 DPI PNG image, clears annotations, and saves the sanitized PDF.",
+      "tags": [
+        "metadata",
+        "sanitization",
+        "rasterize",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Devices.PngDevice",
+        "Aspose.Pdf.Devices.Resolution",
+        "Aspose.Pdf.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75872"
+    },
+    "sanitize-pdf-remove-attachments-convert-to-images": {
+      "title": "Sanitize PDF by Removing Attachments and Converting Pages to Images",
+      "filename": "sanitize-pdf-remove-attachments-convert-to-images.cs",
+      "description": "Loads a PDF, removes any embedded attachments, converts each page to a 300 DPI image, and saves the sanitized document.",
+      "tags": [
+        "pdf sanitization",
+        "remove attachments",
+        "image conversion",
+        "Aspose.Pdf",
+        "privacy"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75873"
+    },
+    "sanitize-pdf-high-compression": {
+      "title": "Sanitize PDF and Apply High Image Compression",
+      "filename": "sanitize-pdf-high-compression.cs",
+      "description": "Loads a PDF, aggressively compresses embedded images, removes search index and private information, and saves the sanitized document.",
+      "tags": [
+        "pdf",
+        "sanitization",
+        "compression",
+        "privacy",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
+        "Aspose.Pdf.Security.HiddenDataSanitizer",
+        "Aspose.Pdf.Security.HiddenDataSanitizer.Sanitize",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75874"
+    },
+    "optimize-and-sanitize-pdf": {
+      "title": "Optimize and Sanitize PDF with Image Compression",
+      "filename": "optimize-and-sanitize-pdf.cs",
+      "description": "Shows how to load a PDF, enable all optimization options, lower image quality for higher compression, remove private information and metadata, and save the sanitized document.",
+      "tags": [
+        "pdf-optimization",
+        "image-compression",
+        "metadata-removal",
+        "sanitization",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions.All",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Page.Annotations.Clear",
+        "Aspose.Pdf.Document.RemoveMetadata",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75875"
+    },
+    "sanitize-pdf-remove-annotations__v4": {
+      "title": "Sanitize PDF by Removing All Annotations",
+      "filename": "sanitize-pdf-remove-annotations__v4.cs",
+      "description": "Loads a PDF file, clears all page annotations to sanitize the document, and saves the cleaned PDF.",
+      "tags": [
+        "pdf",
+        "sanitize",
+        "annotations",
+        "aspose-pdf",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Annotations"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75877"
+    },
+    "rasterize-pdf-to-sanitized-pdf": {
+      "title": "Rasterize PDF Pages and Save Sanitized PDF",
+      "filename": "rasterize-pdf-to-sanitized-pdf.cs",
+      "description": "Loads a PDF, rasterizes each page to a JPEG image at 200 DPI, embeds the images into a new PDF, and saves the resulting sanitized document.",
+      "tags": [
+        "pdf",
+        "rasterization",
+        "sanitize",
+        "image",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Devices.Resolution",
+        "Aspose.Pdf.Devices.JpegDevice",
+        "Aspose.Pdf.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-07T08:38:36Z",
+      "status": "verified",
+      "task_id": "75878"
+    }
+  }
+}
