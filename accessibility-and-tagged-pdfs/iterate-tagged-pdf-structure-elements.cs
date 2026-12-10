@@ -1,3 +1,11 @@
+// Iterate Tagged PDF Structure Elements and Log Details
+//
+// The example loads a PDF, accesses its tagged content, and recursively walks the structure tree to
+// output each element's tag name, language, and title (ActualText).
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

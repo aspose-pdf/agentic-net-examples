@@ -1,3 +1,10 @@
+// Remove Third Page from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, delete the third page when present, and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

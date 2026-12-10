@@ -1,3 +1,10 @@
+// Add Header Element to a Tagged PDF
+//
+// Shows how to load a PDF, create a level‑1 header structure element via ITaggedContent, attach it
+// to the document's structure tree, and save the file as a tagged PDF for accessibility.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

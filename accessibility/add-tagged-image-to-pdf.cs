@@ -1,3 +1,10 @@
+// Add Tagged Image to Existing PDF
+//
+// Loads a PDF while preserving its existing tag structure, creates a new Figure tag for an inserted
+// image, adds the image to the first page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Compare PDF Pages and Save Difference as PNG
+//
+// Loads two PDF files, compares selected pages using Aspose.Pdf's graphical comparer, and saves the
+// visual difference as a PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

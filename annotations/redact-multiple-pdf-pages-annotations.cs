@@ -1,3 +1,10 @@
+// Redact Multiple PDF Pages Using Annotations
+//
+// Loads a PDF, adds redaction annotations on different pages, invokes Redact() for each annotation,
+// and saves the redacted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

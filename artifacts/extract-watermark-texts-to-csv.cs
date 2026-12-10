@@ -1,3 +1,10 @@
+// Extract Watermark Texts from PDF Page to CSV
+//
+// Loads a PDF, reads all WatermarkArtifact texts from the first page, and writes them into a CSV
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

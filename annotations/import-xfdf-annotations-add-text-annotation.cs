@@ -1,3 +1,10 @@
+// Import XFDF Annotations and Add Text Annotation to PDF
+//
+// The example loads a PDF, adds a manual text annotation, imports additional annotations from an
+// XFDF string via a MemoryStream, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

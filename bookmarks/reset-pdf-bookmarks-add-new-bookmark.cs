@@ -1,3 +1,10 @@
+// Reset PDF Bookmarks and Add a New Top-Level Bookmark
+//
+// The example loads a PDF, removes all existing bookmarks (outlines), creates a new top-level
+// bookmark pointing to page 1, and saves the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

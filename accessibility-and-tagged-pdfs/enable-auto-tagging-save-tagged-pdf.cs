@@ -1,3 +1,11 @@
+// Automatic PDF/UA Tagging and Save
+//
+// Demonstrates how to enable Aspose.Pdf automatic tagging (PDF/UA conversion), set the document
+// language and title, and save the file as a tagged, accessible PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

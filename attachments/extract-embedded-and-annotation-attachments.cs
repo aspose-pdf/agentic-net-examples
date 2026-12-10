@@ -1,3 +1,10 @@
+// Extract Embedded and Annotation Attachments from PDF
+//
+// Shows how to load a PDF containing EmbeddedFiles and FileAttachmentAnnotation objects and save
+// all extracted attachments into a single output directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

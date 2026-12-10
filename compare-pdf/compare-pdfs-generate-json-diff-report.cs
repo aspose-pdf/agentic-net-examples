@@ -1,3 +1,10 @@
+// Generate JSON Diff Report from PDF Comparison
+//
+// Demonstrates how to compare two PDFs with Aspose.Pdf, create a visual side‑by‑side result,
+// extract text diff operations per page, and serialize them into a JSON report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

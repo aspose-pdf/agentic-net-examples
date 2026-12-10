@@ -1,3 +1,10 @@
+// Save PDF with Incremental Update to Append Pages
+//
+// Shows how to copy an existing PDF, open it with a read/write FileStream, append pages from
+// another PDF, and save using Aspose.Pdf's incremental update mode.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

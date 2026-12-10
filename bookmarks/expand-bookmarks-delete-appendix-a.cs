@@ -1,3 +1,10 @@
+// Expand All Bookmarks and Delete a Specific Bookmark
+//
+// The example loads a PDF, expands every bookmark in the outline tree, removes the bookmark titled
+// "Appendix A", and saves the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

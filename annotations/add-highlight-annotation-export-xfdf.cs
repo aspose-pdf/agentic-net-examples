@@ -1,3 +1,10 @@
+// Add Highlight Annotation and Export to XFDF
+//
+// Demonstrates loading a PDF, adding a yellow highlight annotation to the first page, exporting all
+// annotations to XFDF using a MemoryStream, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

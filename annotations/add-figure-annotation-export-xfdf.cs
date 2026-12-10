@@ -1,3 +1,10 @@
+// Add Figure Annotation and Export to XFDF
+//
+// Demonstrates loading a PDF, adding a square (figure) annotation, exporting all annotations to
+// XFDF via a MemoryStream, and saving the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

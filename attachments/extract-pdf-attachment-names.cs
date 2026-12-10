@@ -1,3 +1,10 @@
+// Extract PDF Attachment Names to a Comma‑Separated List
+//
+// Loads a PDF, reads the names of all embedded file attachments, and writes them as a
+// comma‑separated list to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

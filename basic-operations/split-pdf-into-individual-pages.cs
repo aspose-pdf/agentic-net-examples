@@ -1,3 +1,10 @@
+// Split PDF into Individual Page PDFs in Separate Folders
+//
+// Shows how to open a PDF with Aspose.Pdf, iterate through each page, create a new single‑page
+// document, and save each page as a separate PDF inside its own folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

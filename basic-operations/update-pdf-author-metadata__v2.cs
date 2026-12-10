@@ -1,3 +1,10 @@
+// Update PDF Author Metadata
+//
+// Loads a PDF file, sets its Author metadata to the current user name, and saves the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

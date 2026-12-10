@@ -1,3 +1,11 @@
+// Add Internal Page Link Annotation to PDF
+//
+// Demonstrates how to create a link annotation that navigates to another page within the same PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

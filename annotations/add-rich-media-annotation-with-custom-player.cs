@@ -1,3 +1,10 @@
+// Add Rich Media Annotation with Custom Player to PDF
+//
+// Shows how to place a RichMediaAnnotation on a specific PDF page and attach a custom SWF player,
+// using reflection to handle version differences.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

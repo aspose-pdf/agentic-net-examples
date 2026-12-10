@@ -1,3 +1,10 @@
+// Add Multiple Watermark Artifacts to a PDF Page
+//
+// The example loads a PDF, accesses page five, adds two WatermarkArtifact objects to the page's
+// ArtifactCollection, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add FreeText Annotation at Located Text Position
+//
+// The example searches for a specific string in a PDF using TextFragmentAbsorber, then places a
+// FreeTextAnnotation over the found text and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

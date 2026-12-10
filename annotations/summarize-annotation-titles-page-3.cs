@@ -1,3 +1,10 @@
+// Summarize Annotation Titles on Page 3
+//
+// Loads a PDF, extracts the Title property from all markup annotations on the third page, creates a
+// FreeTextAnnotation containing those titles, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

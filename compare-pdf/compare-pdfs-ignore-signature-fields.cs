@@ -1,3 +1,10 @@
+// Compare PDFs While Ignoring Digital Signature Fields
+//
+// Demonstrates how to compare two PDF documents using Aspose.Pdf while treating digital signature
+// fields as unchanged regions, by excluding them from text and form‑field comparisons.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

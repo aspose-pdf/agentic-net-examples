@@ -1,3 +1,10 @@
+// Add Magenta Underline Annotation to the Word "Confidential"
+//
+// Loads a PDF, searches for the word "Confidential", adds a magenta underline annotation with
+// author information, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

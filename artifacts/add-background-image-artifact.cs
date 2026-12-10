@@ -1,3 +1,10 @@
+// Add Background Image Artifact to PDF Page
+//
+// Shows how to load a PDF, create a BackgroundArtifact from an image stream, add it to the first
+// page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

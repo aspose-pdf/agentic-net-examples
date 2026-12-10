@@ -1,3 +1,10 @@
+// Batch Encrypt PDFs with Password
+//
+// Demonstrates how to encrypt every PDF in a folder using a user and owner password, and save the
+// encrypted files to a separate output directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Compare Two PDFs and Log Text Differences by Page
+//
+// Shows how to compare two PDF files page‑by‑page using Aspose.Pdf, extract each page's text with
+// TextAbsorber, and write page count or text mismatches to a log file for auditing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

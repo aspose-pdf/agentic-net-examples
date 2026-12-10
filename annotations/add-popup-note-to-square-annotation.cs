@@ -1,3 +1,10 @@
+// Add Popup Note to a Square Annotation in a PDF
+//
+// Demonstrates how to create a square annotation, attach a popup note to it, and save the modified
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

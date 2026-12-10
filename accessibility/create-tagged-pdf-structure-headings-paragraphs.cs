@@ -1,3 +1,10 @@
+// Create Tagged PDF Structure with Headings and Paragraphs
+//
+// Demonstrates how to build a two‑level structure tree with headings (H1, H2) and paragraphs using
+// Aspose.Pdf's tagging API, then save the PDF as an accessible document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

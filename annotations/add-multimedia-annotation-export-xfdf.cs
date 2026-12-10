@@ -1,3 +1,10 @@
+// Add Multimedia Annotation and Export Annotations to XFDF
+//
+// Demonstrates loading a PDF, adding a screen (video/audio) annotation, exporting all annotations
+// to XFDF using a MemoryStream, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Caret Annotations to Multiple PDF Pages
+//
+// Shows how to load a PDF, create distinct CaretAnnotation objects on pages 1, 2 and 3 with unique
+// titles and contents, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

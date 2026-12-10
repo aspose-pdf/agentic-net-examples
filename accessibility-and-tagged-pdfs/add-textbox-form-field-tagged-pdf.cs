@@ -1,3 +1,11 @@
+// Add Tagged Form Field and Structure Element to PDF
+//
+// Demonstrates how to create a text box form field, register it in the AcroForm, and link it to a
+// /Form structure element for PDF accessibility tagging.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

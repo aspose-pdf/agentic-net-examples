@@ -1,3 +1,10 @@
+// Export Root Structure Element IDs to CSV
+//
+// Loads a tagged PDF, retrieves the root structure element, iterates its direct child elements, and
+// writes each element's ID to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

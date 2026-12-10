@@ -1,3 +1,10 @@
+// Add Section with Paragraph and Span to Tagged PDF
+//
+// Loads an existing tagged PDF, creates a new Div (section) containing a paragraph with a span of
+// text, attaches it to the document's structure tree, and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

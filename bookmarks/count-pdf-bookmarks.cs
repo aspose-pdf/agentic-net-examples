@@ -1,3 +1,10 @@
+// Count PDF Bookmarks and Save Total
+//
+// Loads a PDF, recursively counts all outline bookmarks, and writes the total number to a text file
+// while leaving the PDF unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

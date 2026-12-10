@@ -1,3 +1,10 @@
+// Change Highlight Annotation Color on a PDF Page
+//
+// Demonstrates loading a PDF, locating highlight annotations on page two, changing their color to
+// orange, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

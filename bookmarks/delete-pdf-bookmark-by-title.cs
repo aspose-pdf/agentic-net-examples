@@ -1,3 +1,10 @@
+// Delete a PDF Bookmark by Title
+//
+// Shows how to load a PDF, remove a bookmark with a specific title using OutlineCollection.Delete,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Redact PDF Area with Overlay Text
+//
+// Loads a PDF, creates a RedactionAnnotation on a defined rectangle, sets the overlay text to
+// "Confidential" with repeat enabled, adds it to the first page, and saves the redacted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

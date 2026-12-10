@@ -1,3 +1,10 @@
+// Add Text, Highlight and Figure Annotations and Delete Highlight in PDF
+//
+// The example loads a PDF, adds a text fragment, a highlight annotation and a square (figure)
+// annotation, then removes the highlight by its index and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add and Retrieve File Attachment in PDF
+//
+// Shows how to load a PDF, attach a file using FileSpecification, save the document, and then
+// retrieve the attachment from the EmbeddedFiles collection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

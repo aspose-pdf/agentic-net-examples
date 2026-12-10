@@ -1,3 +1,10 @@
+// Extract Embedded File from PDF by Index
+//
+// Shows how to retrieve an embedded file from a PDF using a 1‑based index, copy its contents, and
+// save it to a specified folder with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

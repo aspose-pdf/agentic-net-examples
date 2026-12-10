@@ -1,3 +1,10 @@
+// Extract File Attachments from PDF
+//
+// Shows how to locate FileAttachmentAnnotation objects in a PDF document and save their embedded
+// files to a specified folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

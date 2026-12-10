@@ -1,3 +1,10 @@
+// Add Polygon Annotation to PDF
+//
+// Demonstrates loading a PDF, creating a polygon annotation with a title, border and fill colors,
+// opacity, and saving the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

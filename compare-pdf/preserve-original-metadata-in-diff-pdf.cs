@@ -1,3 +1,10 @@
+// Compare PDFs and Preserve Metadata in Diff Document
+//
+// Loads two PDF files, copies the original PDF's metadata to a new diff PDF, compares page counts
+// and page‑by‑page text, and creates a diff PDF that highlights any differences.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

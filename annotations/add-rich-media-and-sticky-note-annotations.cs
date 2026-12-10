@@ -1,3 +1,11 @@
+// Add Rich Media and Sticky Note Annotations, Then Remove Sticky Note
+//
+// The example loads a PDF, adds a Rich Media annotation with embedded video (using reflection for
+// version‑independent support) and a sticky‑note annotation, then removes the sticky note and saves
+// the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

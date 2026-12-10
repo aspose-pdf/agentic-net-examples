@@ -1,3 +1,10 @@
+// Remove All Bookmarks from a PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, clear its outline collection to delete all bookmarks,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

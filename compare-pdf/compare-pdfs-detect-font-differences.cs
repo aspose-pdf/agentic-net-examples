@@ -1,3 +1,10 @@
+// Compare PDFs and Detect Font Differences
+//
+// Shows how to use Aspose.Pdf to compare two PDF files, count font‑related diff operations, and
+// optionally create a side‑by‑side visual diff PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

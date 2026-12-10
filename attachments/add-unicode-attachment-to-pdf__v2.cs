@@ -1,3 +1,10 @@
+// Add Unicode Attachment to PDF and Verify Name Preservation
+//
+// Demonstrates how to embed a file with a Unicode name into a PDF using Aspose.Pdf, then reopen the
+// document to confirm the name is preserved.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

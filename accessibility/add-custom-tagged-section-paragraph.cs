@@ -1,3 +1,10 @@
+// Add Custom Tagged Section and Paragraph to PDF
+//
+// Demonstrates loading a tagged PDF, creating a new Div (section) and a Paragraph with a custom
+// tag, attaching them to the logical structure tree, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

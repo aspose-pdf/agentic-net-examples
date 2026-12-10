@@ -1,3 +1,10 @@
+// Remove a List Item from PDF Tagged Structure
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, access its logical structure, locate a List
+// element, remove a child element using RemoveChild, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

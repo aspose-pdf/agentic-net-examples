@@ -1,3 +1,10 @@
+// Apply Font Styling to Tagged Text in PDF
+//
+// Demonstrates loading a PDF, creating tagged paragraph and span elements, and applying font, size,
+// style, and color using StructureTextState before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

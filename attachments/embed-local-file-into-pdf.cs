@@ -1,3 +1,10 @@
+// Embed a Local File into a PDF
+//
+// Demonstrates how to create a PDF, embed a local file as an attachment using FileSpecification,
+// and save the resulting document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

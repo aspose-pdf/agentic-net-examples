@@ -1,3 +1,10 @@
+// Add HTTPS Link Annotation to PDF
+//
+// Demonstrates loading a PDF, creating a LinkAnnotation with a GoToURIAction that points to a
+// secure HTTPS URL, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

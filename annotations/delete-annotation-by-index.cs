@@ -1,3 +1,10 @@
+// Delete Annotation by Index on Specific PDF Page
+//
+// Shows how to open a PDF, validate a page and annotation index, delete a specific annotation on
+// page 2, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

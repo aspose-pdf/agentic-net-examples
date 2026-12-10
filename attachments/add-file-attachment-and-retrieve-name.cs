@@ -1,3 +1,10 @@
+// Add File Attachment to PDF and Retrieve Its Name
+//
+// Demonstrates how to load a PDF, embed a file attachment with a description, retrieve the
+// attachment's logical name via the EmbeddedFiles collection, and save that name to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

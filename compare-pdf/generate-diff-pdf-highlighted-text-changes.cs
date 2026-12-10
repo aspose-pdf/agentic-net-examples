@@ -1,3 +1,10 @@
+// Generate Diff PDF and Verify Highlight Colors
+//
+// Creates a diff PDF that highlights text changes using Aspose.Pdf's comparison feature, then
+// checks that all highlight annotations use the default yellow color.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

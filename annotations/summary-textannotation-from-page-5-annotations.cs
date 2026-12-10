@@ -1,3 +1,10 @@
+// Create Summary TextAnnotation from Page 5 Annotations
+//
+// The example loads a PDF, extracts the titles of all markup annotations on page five, and adds a
+// new TextAnnotation that summarizes those titles.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

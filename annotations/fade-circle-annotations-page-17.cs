@@ -1,3 +1,10 @@
+// Fade Circle Annotations on Page 17
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating CircleAnnotation objects on page 17, setting
+// their opacity to 0.3, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

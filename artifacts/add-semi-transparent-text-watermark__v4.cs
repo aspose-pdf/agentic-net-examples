@@ -1,3 +1,10 @@
+// Add Semi-Transparent Text Watermark to All PDF Pages
+//
+// Shows how to load a PDF, create a WatermarkArtifact with styled, semi‑transparent text, attach it
+// to every page, and save the watermarked document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

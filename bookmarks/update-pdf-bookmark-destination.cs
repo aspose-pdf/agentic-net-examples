@@ -1,3 +1,10 @@
+// Update PDF Bookmark Destination
+//
+// Loads a PDF, finds a bookmark named "References", changes its destination to page 48, and saves
+// the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

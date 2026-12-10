@@ -1,3 +1,10 @@
+// Add Paragraph Element to Tagged PDF
+//
+// Shows how to load a PDF, create a paragraph structure element via ITaggedContent, attach it to
+// the tagged structure tree, and save the PDF with updated accessibility information.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

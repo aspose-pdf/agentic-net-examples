@@ -1,3 +1,10 @@
+// Add Alt Text to PDF Images
+//
+// Loads a PDF, iterates through each image on every page, sets descriptive alternative text that
+// includes keywords, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

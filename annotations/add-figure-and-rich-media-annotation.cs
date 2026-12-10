@@ -1,3 +1,10 @@
+// Add Figure and Rich Media Annotation to a PDF
+//
+// Demonstrates how to load a PDF, insert a tagged Figure element for accessibility, and place a
+// Rich Media (multimedia) annotation on page 9, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

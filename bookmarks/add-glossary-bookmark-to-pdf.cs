@@ -1,3 +1,10 @@
+// Add Glossary Bookmark to PDF
+//
+// Demonstrates loading a PDF, creating a top‑level bookmark that points to page 45, setting it to
+// open on launch, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

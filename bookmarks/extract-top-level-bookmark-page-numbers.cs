@@ -1,3 +1,10 @@
+// Extract Top-Level Bookmark Page Numbers from PDF
+//
+// Loads a PDF, reads the page number of each top‑level bookmark (outline) and writes those numbers
+// to a text file while leaving the PDF unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

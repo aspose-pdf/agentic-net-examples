@@ -1,3 +1,10 @@
+// Tag PDF Links for Accessibility and Generate a Report
+//
+// The example loads a PDF, accesses or creates its tagged content, finds link annotations, creates
+// corresponding LinkElements in the logical structure, and saves a modification report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

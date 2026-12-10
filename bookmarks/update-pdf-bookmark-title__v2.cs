@@ -1,3 +1,10 @@
+// Update PDF Bookmark Title
+//
+// Loads a PDF, retrieves the first top‑level bookmark, changes its title to "Preface", and saves
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

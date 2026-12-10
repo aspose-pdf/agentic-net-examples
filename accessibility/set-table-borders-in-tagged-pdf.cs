@@ -1,3 +1,10 @@
+// Set Table Borders in a Tagged PDF
+//
+// Loads a tagged PDF, recursively finds all TableElement objects in the structure tree, applies a
+// black 1‑point border to each table, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Table Row Vertical Alignment in Tagged PDF
+//
+// Demonstrates loading a tagged PDF, creating a table structure, setting the vertical alignment of
+// a table row via TableTRElement.VerticalAlignment, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

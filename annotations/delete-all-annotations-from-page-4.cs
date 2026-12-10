@@ -1,3 +1,10 @@
+// Delete All Annotations from Page 4
+//
+// Shows how to remove every annotation on a specific PDF page using Aspose.Pdf and then save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

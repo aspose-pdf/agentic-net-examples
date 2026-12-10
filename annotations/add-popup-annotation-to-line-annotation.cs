@@ -1,3 +1,10 @@
+// Add Popup Annotation to a Line Annotation
+//
+// Loads a PDF, creates a line annotation, attaches a popup annotation with custom contents, and
+// saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

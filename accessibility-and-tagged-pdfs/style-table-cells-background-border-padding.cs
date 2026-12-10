@@ -1,3 +1,11 @@
+// Style Table Cells with Background, Border, and Padding
+//
+// Shows how to create a PDF table with Aspose.Pdf and apply background color, border thickness, and
+// padding to each cell to improve visual accessibility.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

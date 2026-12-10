@@ -1,3 +1,10 @@
+// Add StrikeOut Annotation to Found Text in PDF
+//
+// Demonstrates how to locate a specific text fragment using TextFragmentAbsorber, create a
+// StrikeOutAnnotation at the fragment's coordinates, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Hidden Caret Annotation to PDF Page 4
+//
+// Demonstrates loading a PDF with Aspose.Pdf, creating a CaretAnnotation with a subject and the
+// Hidden flag on page 4, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

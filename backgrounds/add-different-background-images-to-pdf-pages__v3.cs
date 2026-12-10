@@ -1,3 +1,10 @@
+// Add Different Background Images to PDF Pages
+//
+// Shows how to apply a background image to the first page and a different background image to the
+// second page of an existing PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

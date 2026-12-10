@@ -1,3 +1,11 @@
+// Add Note Element to Paragraph in Tagged PDF
+//
+// Shows how to create a note element and attach it as a child of a paragraph in a tagged PDF to
+// provide supplemental information for accessibility.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

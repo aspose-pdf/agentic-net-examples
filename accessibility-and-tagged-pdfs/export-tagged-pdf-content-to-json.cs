@@ -1,3 +1,11 @@
+// Export Tagged PDF Content to JSON
+//
+// Shows how to read a PDF's logical (tagged) structure with Aspose.Pdf, build a hierarchical DTO,
+// and serialize the hierarchy to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

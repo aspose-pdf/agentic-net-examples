@@ -1,3 +1,10 @@
+// Handle InvalidPasswordException When Opening a PDF
+//
+// Demonstrates how to attempt opening a password‑protected PDF with Aspose.Pdf without providing a
+// password and catch the resulting InvalidPasswordException.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

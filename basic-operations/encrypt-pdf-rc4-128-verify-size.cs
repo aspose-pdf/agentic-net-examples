@@ -1,3 +1,10 @@
+// Encrypt PDF with 128‑bit RC4 and Verify Size Increase
+//
+// Shows how to encrypt an existing PDF using 128‑bit RC4 encryption with Aspose.Pdf and then
+// confirms that the encrypted file is slightly larger than the original.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

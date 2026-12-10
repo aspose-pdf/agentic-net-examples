@@ -1,3 +1,10 @@
+// Set Alternative Text for Images in a Tagged PDF
+//
+// Loads a PDF, verifies it is tagged, finds all image (Figure) elements in the logical structure
+// tree, assigns descriptive alternative text, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

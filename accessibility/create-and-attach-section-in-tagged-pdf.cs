@@ -1,3 +1,10 @@
+// Create and Attach a Section in a Tagged PDF
+//
+// Shows how to load a PDF, enable tagged content, create a new section element with a paragraph,
+// and save the updated accessible PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

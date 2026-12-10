@@ -1,3 +1,10 @@
+// Add Image with Alternative Text to Tagged PDF
+//
+// Shows how to load a PDF while preserving its existing tags, insert a new image, set alternative
+// text for accessibility, add a Figure element to the structure tree, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

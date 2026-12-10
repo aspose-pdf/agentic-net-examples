@@ -1,3 +1,10 @@
+// Add Accessibility Note to Tagged PDF
+//
+// Demonstrates loading a tagged PDF, creating a NoteElement, setting its text and alternative text,
+// appending it to the document's structure tree, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Validate PDF/UA Compliance and Generate XML Report
+//
+// Loads a PDF, checks if it is tagged, runs PDF/UA validation using Aspose.Pdf, and writes an XML
+// compliance report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

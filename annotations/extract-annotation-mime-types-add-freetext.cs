@@ -1,3 +1,11 @@
+// Extract Annotation MIME Types and Add FreeText Summary
+//
+// Loads a PDF, scans its annotations to collect MIME types from file attachments and rich media,
+// creates a FreeText annotation on the first page listing those types, and saves the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

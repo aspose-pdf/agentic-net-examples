@@ -1,3 +1,11 @@
+// Add Custom Tag to Paragraph in Tagged PDF
+//
+// Shows how to create a paragraph element in a tagged PDF, assign a custom tag name, set its text,
+// and attach it to the structure tree using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Compare Encrypted PDFs with Passwords
+//
+// Demonstrates loading password‑protected PDF files and performing a visual side‑by‑side comparison
+// using Aspose.Pdf's comparison API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

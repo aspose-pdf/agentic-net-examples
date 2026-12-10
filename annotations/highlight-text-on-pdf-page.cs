@@ -1,3 +1,10 @@
+// Highlight Text on PDF Page
+//
+// Loads a PDF, searches for a specific text string on page 2, creates a yellow highlight annotation
+// over the found text, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

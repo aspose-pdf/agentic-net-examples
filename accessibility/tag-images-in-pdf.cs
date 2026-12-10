@@ -1,3 +1,10 @@
+// Tag Images in a PDF for Accessibility
+//
+// Loads a PDF, verifies it is tagged, creates figure elements with alternative text for each image,
+// adds them to the logical structure tree, and saves the updated tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

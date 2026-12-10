@@ -1,3 +1,10 @@
+// Decrypt PDF with User Password using Aspose.Pdf
+//
+// Shows how to open an encrypted PDF by supplying the user password, remove its encryption, and
+// save the resulting unprotected file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

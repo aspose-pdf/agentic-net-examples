@@ -1,3 +1,10 @@
+// Adjust Text Fragment Position in PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating a text fragment on the first page, changing
+// its coordinates, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

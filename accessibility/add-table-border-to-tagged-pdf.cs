@@ -1,3 +1,10 @@
+// Add Border to Table in Tagged PDF
+//
+// Demonstrates loading a tagged PDF, locating the first visual table using TableAbsorber, applying
+// a visible border with a transparent SquareAnnotation, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

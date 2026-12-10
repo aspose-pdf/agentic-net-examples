@@ -1,3 +1,11 @@
+// Create Tagged PDF with Custom Structure Tree
+//
+// Loads an existing PDF, enables tagged content, sets language and title, builds a logical
+// structure tree with paragraph, figure, and table elements using AppendChild, and saves the tagged
+// PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

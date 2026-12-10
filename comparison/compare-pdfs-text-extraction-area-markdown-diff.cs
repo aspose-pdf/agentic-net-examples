@@ -1,3 +1,10 @@
+// Compare PDFs Text Within a Specified Area and Generate Markdown Diff
+//
+// The example loads two PDF files, defines a rectangular extraction area for text comparison,
+// compares the documents page by page, and saves the differences as a Markdown file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

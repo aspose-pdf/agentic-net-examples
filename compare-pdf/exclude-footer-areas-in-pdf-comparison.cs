@@ -1,3 +1,10 @@
+// Exclude Footer Areas from PDF Comparison
+//
+// Demonstrates how to perform a side‑by‑side PDF comparison while excluding the footer region by
+// adding rectangular excluded areas to the comparison options.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

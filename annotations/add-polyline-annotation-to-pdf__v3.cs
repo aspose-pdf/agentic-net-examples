@@ -1,3 +1,10 @@
+// Add Polyline Annotation to PDF
+//
+// Loads an existing PDF, creates a brown polyline annotation titled "Boundary" with a custom line
+// width, adds it to the first page, and saves the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

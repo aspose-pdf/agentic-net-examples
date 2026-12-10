@@ -1,3 +1,10 @@
+// List PDF Embedded Attachments and Create Summary
+//
+// Opens a PDF, enumerates all embedded file attachments, calculates their sizes, and writes a
+// concise summary to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

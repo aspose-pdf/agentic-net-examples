@@ -1,3 +1,10 @@
+// Import FreeText Annotation with Callout from XFDF
+//
+// Shows how to import a FreeText annotation that includes a callout line from an XFDF string into
+// an existing PDF document and then save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

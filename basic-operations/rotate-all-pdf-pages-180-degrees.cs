@@ -1,3 +1,10 @@
+// Rotate All PDF Pages 180 Degrees
+//
+// Demonstrates opening a PDF with Aspose.Pdf, rotating each page by 180 degrees, and saving the
+// result to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

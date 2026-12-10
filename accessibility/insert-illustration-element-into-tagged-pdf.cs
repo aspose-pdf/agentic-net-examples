@@ -1,3 +1,11 @@
+// Insert Illustration Element into Tagged PDF
+//
+// Demonstrates loading a PDF, enabling tagged content, setting language and title, creating a
+// FigureElement with alternative text, inserting it before paragraph elements, and saving the
+// updated tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

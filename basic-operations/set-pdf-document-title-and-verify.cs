@@ -1,3 +1,10 @@
+// Set PDF Document Title and Verify
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, set the document's Title metadata, save the file,
+// and then reopen it to confirm the title was persisted.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

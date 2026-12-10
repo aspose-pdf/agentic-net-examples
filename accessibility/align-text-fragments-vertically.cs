@@ -1,3 +1,10 @@
+// Align Text Fragments Vertically in a PDF
+//
+// Demonstrates loading a PDF, extracting all text fragments, moving each fragment to a common X
+// coordinate while preserving its Y position, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

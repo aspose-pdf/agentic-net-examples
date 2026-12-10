@@ -1,3 +1,11 @@
+// Print PDF Tagged Structure Outline
+//
+// Shows how to load a PDF with Aspose.Pdf, access its tagged content tree, retrieve the root
+// structure element, and recursively output the logical structure hierarchy as a plain‑text
+// outline.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

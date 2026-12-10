@@ -1,3 +1,10 @@
+// Add Background Image to First PDF Page
+//
+// Shows how to place a full‑page background image on the first page of a newly created PDF document
+// using Aspose.Pdf and then save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

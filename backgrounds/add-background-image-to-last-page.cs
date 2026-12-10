@@ -1,3 +1,10 @@
+// Add Background Image to Last Page of PDF
+//
+// Demonstrates how to attach a background image to the final page of a six‑page PDF using
+// Aspose.Pdf and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Tagged Structure Elements Text to Separate Files
+//
+// Loads a PDF, checks for tagged content, walks the logical structure tree and writes each
+// element's actual or alternative text to individual text files in an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

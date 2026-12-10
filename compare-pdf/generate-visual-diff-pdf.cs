@@ -1,3 +1,10 @@
+// Create Visual PDF Diff with GraphicalPdfComparer
+//
+// Demonstrates how to generate a visual difference PDF by loading two documents and using
+// Aspose.Pdf's GraphicalPdfComparer to produce a side‑by‑side diff output.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Reuse Image Across Multiple PDF Pages
+//
+// Demonstrates loading a PDF, adding an image to the document's resources once, and reusing that
+// shared image on five pages before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

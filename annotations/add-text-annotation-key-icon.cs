@@ -1,3 +1,10 @@
+// Add Text Annotation with Key Icon to PDF
+//
+// Shows how to create a TextAnnotation, set its Open property to false and its Icon to Key, add it
+// to a PDF page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

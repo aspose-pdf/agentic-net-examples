@@ -1,3 +1,10 @@
+// Encrypt PDF with Form Filling Permission Only
+//
+// Shows how to encrypt a PDF using Aspose.Pdf, allowing only form filling (ModifyContent) and
+// disabling content extraction and other actions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

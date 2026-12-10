@@ -1,3 +1,10 @@
+// Export PDF Tagged Structure Hierarchy to Text
+//
+// Loads a PDF, accesses its tagged content, retrieves the root structure element, and writes the
+// logical structure tree to an indented plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

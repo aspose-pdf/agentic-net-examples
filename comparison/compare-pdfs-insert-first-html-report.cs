@@ -1,3 +1,10 @@
+// Compare PDFs with Insert-First Priority and Generate HTML Report
+//
+// Loads two PDF files, sets the comparison to prioritize insert operations, performs a page‑by‑page
+// text comparison, and creates an HTML diff report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Assign Heading Tag to PDF Element Using Aspose.Pdf
+//
+// Loads a PDF, locates the first heading element in the logical structure tree, changes its tag to
+// a specific heading level (e.g., H2), and saves the updated tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

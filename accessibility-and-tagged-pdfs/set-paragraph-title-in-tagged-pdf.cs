@@ -1,3 +1,11 @@
+// Set Paragraph Title in Tagged PDF for Accessibility
+//
+// Demonstrates how to add a paragraph to a PDF's logical structure and assign a Title attribute for
+// accessibility using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

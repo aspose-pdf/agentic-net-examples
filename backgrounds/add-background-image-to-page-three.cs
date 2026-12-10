@@ -1,3 +1,10 @@
+// Add Background Image to Specific PDF Page
+//
+// Shows how to place a background image on the third page of an existing PDF while keeping all
+// other pages unchanged using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

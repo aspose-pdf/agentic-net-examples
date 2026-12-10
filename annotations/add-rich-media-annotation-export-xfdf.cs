@@ -1,3 +1,11 @@
+// Add Rich Media Annotation and Export Annotations to XFDF
+//
+// The example loads a PDF, creates a RichMedia (multimedia) annotation using reflection for version
+// compatibility, adds it to the first page, exports all annotations to XFDF via a MemoryStream, and
+// saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

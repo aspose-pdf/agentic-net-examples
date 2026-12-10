@@ -1,3 +1,10 @@
+// Remove All Attachments and Add a Stream Attachment to PDF
+//
+// Loads a PDF, deletes all embedded file attachments, creates a new attachment from a memory
+// stream, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

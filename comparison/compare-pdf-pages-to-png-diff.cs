@@ -1,3 +1,10 @@
+// Compare PDF Pages and Generate PNG Diff with Custom Threshold and Color
+//
+// Loads two PDF files, sets a 5% pixel change threshold and a custom red highlight color, then
+// compares the first pages and saves the visual differences as a PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color

@@ -1,3 +1,10 @@
+// Set Page Background Image with BackgroundArtifact
+//
+// Demonstrates how to load an image stream, create a BackgroundArtifact, assign the image as a page
+// background, and save the PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

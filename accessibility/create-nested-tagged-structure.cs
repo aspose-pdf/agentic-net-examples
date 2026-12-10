@@ -1,3 +1,10 @@
+// Create Nested Tagged Structure in PDF
+//
+// Shows how to load a PDF, build a three‑level heading and paragraph hierarchy using the
+// TaggedContent API, and save the document as an accessible tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

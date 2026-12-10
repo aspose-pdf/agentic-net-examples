@@ -1,3 +1,10 @@
+// Add Circle Annotation with Popup to PDF
+//
+// Demonstrates loading a PDF, creating a circle annotation with a light‑gray interior,
+// semi‑transparent fill, and a popup note, then saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

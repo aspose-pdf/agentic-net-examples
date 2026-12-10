@@ -1,3 +1,10 @@
+// Add Rich Media Annotation with Poster Image to PDF
+//
+// Demonstrates loading a PDF, creating a RichMediaAnnotation on page 3, assigning a poster image,
+// updating the annotation, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

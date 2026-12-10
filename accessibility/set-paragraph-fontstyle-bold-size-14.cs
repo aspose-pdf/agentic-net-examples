@@ -1,3 +1,10 @@
+// Set Paragraph FontStyle Bold and Size 14 via StructureTextState
+//
+// Demonstrates how to create a paragraph structure element in a tagged PDF, apply bold styling and
+// a 14‑point font size using the StructureTextState property, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

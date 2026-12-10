@@ -1,3 +1,10 @@
+// Append Paragraph to a Tagged PDF Section
+//
+// Demonstrates loading a tagged PDF, creating a ParagraphElement, appending it to a DivElement (or
+// root) in the logical structure, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

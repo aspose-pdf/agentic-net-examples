@@ -1,3 +1,10 @@
+// Tag PDF Pages with Paragraph Elements and Generate a Report
+//
+// The example loads a PDF, extracts plain text from each page, creates paragraph tags in the
+// logical structure tree, and writes a change report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

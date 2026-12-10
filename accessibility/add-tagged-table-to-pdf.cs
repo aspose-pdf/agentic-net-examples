@@ -1,3 +1,10 @@
+// Add Tagged Table to PDF for Accessibility
+//
+// Loads an existing PDF, creates a tagged table with header and body rows using the ITaggedContent
+// API, and saves the document, enhancing accessibility.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

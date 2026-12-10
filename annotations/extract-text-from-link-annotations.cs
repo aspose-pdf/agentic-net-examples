@@ -1,3 +1,10 @@
+// Extract Text from Link Annotations in PDF
+//
+// Loads a PDF, iterates through each page's link annotations, extracts the text inside the
+// annotation rectangle using TextAbsorber, and saves the results to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Add Remote GoTo Link Annotation to PDF
+//
+// Demonstrates loading a PDF, creating a LinkAnnotation that uses a GoToRemoteAction to open
+// another PDF at a specific page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

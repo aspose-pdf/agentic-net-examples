@@ -1,3 +1,10 @@
+// Create a Blue‑Highlighted PDF Visual Diff and Save as PNG
+//
+// Loads two PDF files, uses Aspose.Pdf's GraphicalPdfComparer to highlight differences in blue,
+// renders the first page diff to a PNG image, and saves it to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

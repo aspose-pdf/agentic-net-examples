@@ -1,3 +1,10 @@
+// Create GoTo Link Annotation with XYZ Destination
+//
+// The example loads an existing PDF, adds a link annotation on the first page that navigates to a
+// specific XYZ destination with a 150% zoom, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

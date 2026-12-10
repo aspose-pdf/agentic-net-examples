@@ -1,3 +1,10 @@
+// Count PDF Attachments and Save to Text File
+//
+// Loads a PDF, enumerates its embedded file attachments, counts them, and writes the attachment
+// count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

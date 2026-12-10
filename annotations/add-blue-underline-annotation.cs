@@ -1,3 +1,10 @@
+// Add Blue Underline Annotation to PDF
+//
+// Loads a PDF, creates an underline annotation titled "Review" with a blue color on the first page,
+// and saves the result as DraftUnderlined.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

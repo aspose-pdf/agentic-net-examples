@@ -1,3 +1,10 @@
+// Add Diagonal Line Annotation with Arrow to PDF
+//
+// Loads an existing PDF, creates a line annotation from (50,50) to (400,400) with an open arrow at
+// the end, and saves the result as DiagonalLine.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

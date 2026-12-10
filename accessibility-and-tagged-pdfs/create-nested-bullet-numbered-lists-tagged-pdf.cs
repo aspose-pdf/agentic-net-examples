@@ -1,3 +1,11 @@
+// Create Nested Bullet and Numbered List in PDF
+//
+// Demonstrates how to build a PDF with an outer bullet list that contains an indented numbered
+// sub‑list using Aspose.Pdf, and validates the list structure.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

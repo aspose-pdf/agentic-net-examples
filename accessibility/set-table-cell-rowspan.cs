@@ -1,3 +1,10 @@
+// Set Table Cell RowSpan in a Tagged PDF
+//
+// Loads a tagged PDF, locates the first table cell element, sets its RowSpan property to span
+// multiple rows, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

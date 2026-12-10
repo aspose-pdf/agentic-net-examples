@@ -1,3 +1,10 @@
+// Flat‑Text PDF Comparison with Delete‑First Priority and Markdown Output
+//
+// The example loads two PDF files, configures the comparison to prioritize delete operations,
+// performs a flat‑text page‑by‑page comparison, and writes the differences to a Markdown file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Add Background Image Watermark to PDF Pages
+//
+// Demonstrates how to apply a background image as a watermark to each page of a PDF using
+// Aspose.Pdf and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

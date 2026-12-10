@@ -1,3 +1,10 @@
+// Create Tagged PDF Form Field with AcroForm
+//
+// Demonstrates how to add an interactive text box to a PDF, register it in the AcroForm, associate
+// it with a /Form structure element, and update the tagged structure tree for accessibility.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

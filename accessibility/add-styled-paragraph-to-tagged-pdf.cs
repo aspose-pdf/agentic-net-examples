@@ -1,3 +1,11 @@
+// Add Styled Paragraph to a Tagged PDF
+//
+// Demonstrates loading a PDF, creating a paragraph element in the tagged structure, setting its
+// font size and style via StructureTextState, attaching it to the root element, and saving the
+// updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

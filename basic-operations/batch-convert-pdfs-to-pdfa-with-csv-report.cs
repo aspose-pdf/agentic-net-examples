@@ -1,3 +1,10 @@
+// Batch Convert PDFs to PDF/A-1b with CSV Log
+//
+// Demonstrates iterating over PDF files in a folder, converting each to PDF/A‑1b using Aspose.Pdf,
+// and logging the conversion result to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

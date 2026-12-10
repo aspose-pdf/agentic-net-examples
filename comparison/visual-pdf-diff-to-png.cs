@@ -1,3 +1,10 @@
+// Create Visual PDF Diff and Export Pages as PNG
+//
+// The example loads two PDF files, uses Aspose.Pdf's GraphicalPdfComparer with a 0.1 threshold to
+// generate a diff PDF, and then renders each diff page to separate PNG images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

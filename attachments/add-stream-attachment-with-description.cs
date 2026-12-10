@@ -1,3 +1,10 @@
+// Add Stream Attachment with Description to PDF and Export Descriptions
+//
+// Demonstrates how to embed a file into a PDF from a memory stream, set a custom description for
+// the attachment, save the updated PDF, and write all attachment descriptions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

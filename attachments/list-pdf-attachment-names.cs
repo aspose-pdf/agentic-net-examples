@@ -1,3 +1,10 @@
+// List PDF Attachment Names and Save to Text File
+//
+// Loads a PDF document, extracts the file names of all embedded attachments using
+// FileSpecification.Name, and writes the list to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

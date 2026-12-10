@@ -1,3 +1,11 @@
+// Replace Existing Note Annotation in PDF
+//
+// Shows how to locate a text annotation by its title, remove it, and add a new note annotation with
+// updated title and contents using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

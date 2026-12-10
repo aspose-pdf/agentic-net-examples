@@ -1,3 +1,10 @@
+// Add Accessible Text Box Form Field to a Tagged PDF
+//
+// Demonstrates how to create a text box form field, register it in the AcroForm, link it to a /Form
+// structure element, and save the PDF as a tagged document for accessibility.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

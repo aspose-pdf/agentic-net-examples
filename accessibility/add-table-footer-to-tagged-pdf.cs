@@ -1,3 +1,10 @@
+// Add Table Footer to a Tagged PDF
+//
+// Shows how to load a tagged PDF, locate or create a TableElement, add a table footer (TFoot) with
+// a row and cell, and save the document while preserving the accessibility structure.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

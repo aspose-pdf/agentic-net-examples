@@ -1,3 +1,10 @@
+// Add Tagged Section with Header and Paragraph to PDF
+//
+// Demonstrates how to load a PDF, access its tagged content, create a new section (DivElement) with
+// a header and paragraph, attach them to the structure tree, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

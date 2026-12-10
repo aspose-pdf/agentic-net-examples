@@ -1,3 +1,11 @@
+// Add File Attachment to PDF and Verify Embedded Files
+//
+// Loads an existing PDF, embeds a text file as an attachment using FileSpecification, saves the
+// document, then reopens it to enumerate embedded files and confirm that exactly one attachment is
+// present.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

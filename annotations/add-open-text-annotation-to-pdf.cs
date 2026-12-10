@@ -1,3 +1,10 @@
+// Add Open Text Annotation to PDF
+//
+// Demonstrates how to add a TextAnnotation with the Open property set to true on a PDF page and
+// save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

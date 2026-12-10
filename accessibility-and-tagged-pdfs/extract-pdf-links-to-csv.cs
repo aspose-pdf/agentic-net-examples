@@ -1,3 +1,11 @@
+// Extract PDF Links to CSV
+//
+// Shows how to open a PDF with Aspose.Pdf, iterate through pages and link annotations, collect the
+// destination URLs, and write them to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

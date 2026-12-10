@@ -1,3 +1,11 @@
+// Apply Custom Border Styles to PDF Table Cells
+//
+// Demonstrates how to create a table in a PDF and set different border widths and colors for cells
+// based on the row index, enhancing visual distinction.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

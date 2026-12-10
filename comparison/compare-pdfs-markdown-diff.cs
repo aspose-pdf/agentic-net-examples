@@ -1,3 +1,10 @@
+// Compare Two PDFs and Generate a Markdown Diff
+//
+// Loads two PDF files, performs a flat‑text comparison using Aspose.Pdf's TextPdfComparer, and
+// writes the differences to a Markdown file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

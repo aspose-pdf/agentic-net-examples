@@ -1,3 +1,10 @@
+// Compare Specific PDF Pages Using Side‑by‑Side Comparison
+//
+// Demonstrates how to compare selected pages of two PDFs by passing a page list to Aspose.Pdf's
+// side‑by‑side comparer and saving each diff result as a separate PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Top-Level Bookmark to PDF
+//
+// Loads a PDF, creates a top‑level bookmark named "Chapter Three" that points to page 60, and saves
+// the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

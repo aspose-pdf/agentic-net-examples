@@ -1,3 +1,10 @@
+// Set Different Background Images for PDF Pages
+//
+// Demonstrates how to add three pages to a PDF and assign a distinct background image to each page
+// using image streams.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

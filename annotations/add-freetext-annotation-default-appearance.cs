@@ -1,3 +1,10 @@
+// Add FreeText Annotation with Default Appearance to PDF
+//
+// Demonstrates how to create a FreeTextAnnotation, set its DefaultAppearance (font name, size,
+// color), add it to a PDF page, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

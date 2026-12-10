@@ -1,3 +1,10 @@
+// Add Styled Square Annotation to PDF
+//
+// Shows how to load a PDF, create a square annotation with a yellow interior and black border, set
+// the border width, and save the modified document as SquareStyled.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

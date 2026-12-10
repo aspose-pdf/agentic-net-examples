@@ -1,3 +1,10 @@
+// Rename a Child Bookmark in a PDF
+//
+// Demonstrates how to load a PDF, locate a top‑level bookmark and its child, rename the child
+// bookmark, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

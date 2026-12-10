@@ -1,3 +1,10 @@
+// Redact PDF Area with Light Blue Fill
+//
+// Loads a PDF, adds a RedactionAnnotation with a light‑blue fill color, applies the redaction, and
+// saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create Invisible FreeText Annotation in PDF
+//
+// Demonstrates how to add a FreeTextAnnotation to a PDF, set its Flags to Print | NoView so it is
+// not shown in viewers but still printable, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

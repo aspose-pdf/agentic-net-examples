@@ -1,3 +1,10 @@
+// Add Multiple Attachments with Same Name and Extract with Unique Names
+//
+// Creates a PDF, embeds several files that share the same filename, then extracts each attachment
+// and saves them with distinct generated names.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

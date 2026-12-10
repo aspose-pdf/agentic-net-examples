@@ -1,3 +1,10 @@
+// Tag a Text Fragment in a PDF with Aspose.Pdf
+//
+// Loads a PDF, finds a specific text fragment, creates a SpanElement in the logical structure tree,
+// tags the text for accessibility, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

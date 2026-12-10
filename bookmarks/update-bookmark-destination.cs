@@ -1,3 +1,10 @@
+// Modify PDF Bookmark Destination
+//
+// Demonstrates loading a PDF, accessing a bookmark by its index, changing its destination to a
+// specific page using XYZExplicitDestination, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

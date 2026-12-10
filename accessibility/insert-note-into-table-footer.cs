@@ -1,3 +1,10 @@
+// Insert Note Element into Table Footer of Tagged PDF
+//
+// Demonstrates how to load a tagged PDF, create a table with a footer, add a Note element to the
+// footer, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

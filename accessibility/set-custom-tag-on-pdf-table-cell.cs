@@ -1,3 +1,10 @@
+// Set Custom Tag on PDF Table Cell
+//
+// Loads a PDF, accesses its tagged structure, finds a table cell element, assigns a custom tag and
+// alternative text for accessibility, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

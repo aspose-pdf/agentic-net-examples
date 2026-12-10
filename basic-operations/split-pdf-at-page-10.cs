@@ -1,3 +1,10 @@
+// Split PDF into Two Parts at Page Ten
+//
+// Shows how to load a PDF with Aspose.Pdf, split it into two documents at page 10, and save each
+// part with descriptive filenames.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

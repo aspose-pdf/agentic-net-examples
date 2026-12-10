@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A‑1b with Embedded Fonts
+//
+// Shows how to load a PDF, convert it to PDF/A‑1b compliance (embedding any missing fonts), and
+// save the resulting archival‑ready file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

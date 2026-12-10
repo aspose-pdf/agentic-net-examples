@@ -1,3 +1,11 @@
+// Tag PDF for Accessibility: Images and Text Elements
+//
+// Demonstrates loading a PDF, enabling automatic tagging, adding alternative text to images, and
+// setting language and placeholder text for paragraph, header, and span elements before saving the
+// tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

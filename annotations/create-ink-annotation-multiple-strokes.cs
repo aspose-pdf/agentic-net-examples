@@ -1,3 +1,10 @@
+// Create Ink Annotation with Multiple Strokes
+//
+// Loads a PDF, builds an InkAnnotation containing three separate stroke arrays on page 18, sets a
+// border width of 1, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

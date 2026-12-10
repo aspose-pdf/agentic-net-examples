@@ -1,3 +1,10 @@
+// Set Column Span for Table Cell in Tagged PDF
+//
+// Loads a tagged PDF, locates a table cell element in the structure tree, sets its column span, and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

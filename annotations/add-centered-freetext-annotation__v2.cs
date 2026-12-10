@@ -1,3 +1,10 @@
+// Add Centered FreeText Annotation to PDF
+//
+// Demonstrates how to create a FreeTextAnnotation, set its text alignment to center, add it to a
+// PDF page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

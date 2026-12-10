@@ -1,3 +1,11 @@
+// Update Paragraph ActualText in a Tagged PDF
+//
+// Loads a tagged PDF, finds a paragraph by its title (using AlternativeText or ActualText), updates
+// the paragraph's ActualText for accessibility correction, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

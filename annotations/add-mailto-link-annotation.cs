@@ -1,3 +1,10 @@
+// Add Mailto Link Annotation to PDF
+//
+// Demonstrates loading a PDF, creating a LinkAnnotation with a GoToURIAction that opens a mailto
+// link, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

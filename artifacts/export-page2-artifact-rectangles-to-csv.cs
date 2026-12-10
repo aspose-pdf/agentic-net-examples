@@ -1,3 +1,10 @@
+// Export Page 2 Artifact Rectangles to CSV
+//
+// Loads a PDF, extracts the rectangle bounds of all artifacts on the second page, and writes them
+// to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.Globalization;
 using System.IO;

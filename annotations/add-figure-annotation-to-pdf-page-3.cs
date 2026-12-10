@@ -1,3 +1,10 @@
+// Add Figure Annotation to PDF Page 3
+//
+// Demonstrates loading a PDF, creating a square (figure) annotation with a colored border on page
+// 3, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

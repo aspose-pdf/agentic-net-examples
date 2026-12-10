@@ -1,3 +1,10 @@
+// Add Highlight Annotation to PDF
+//
+// Loads a PDF, creates a HighlightAnnotation with a custom title and color on the first page, and
+// saves the modified document as HighlightedInvoice.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

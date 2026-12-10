@@ -1,3 +1,11 @@
+// Retrieve Child Bookmark Count from PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating a top‑level bookmark named "Chapter One",
+// counting its direct child bookmarks, and writing the count to a text file while leaving the PDF
+// unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

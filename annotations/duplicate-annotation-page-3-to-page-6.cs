@@ -1,3 +1,10 @@
+// Copy Annotation from Page 3 to Page 6
+//
+// The example loads a PDF, retrieves an annotation by its index on page three, duplicates its
+// contents onto page six (handling TextAnnotation specially), and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

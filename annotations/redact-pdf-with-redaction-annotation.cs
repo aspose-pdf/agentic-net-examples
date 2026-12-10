@@ -1,3 +1,10 @@
+// Redact PDF Using RedactionAnnotation
+//
+// Loads a PDF, adds a redaction annotation to a page, applies the redaction, and saves the redacted
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

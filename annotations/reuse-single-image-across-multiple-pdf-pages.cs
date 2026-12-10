@@ -1,3 +1,10 @@
+// Reuse Single Image Across Multiple PDF Pages
+//
+// Shows how to load an existing PDF, ensure it has at least three pages, and place the same image
+// on each of the first three pages using XImageCollection.Add, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

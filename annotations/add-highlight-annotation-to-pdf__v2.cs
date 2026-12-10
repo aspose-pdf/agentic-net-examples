@@ -1,3 +1,11 @@
+// Add Highlight Annotation to PDF Text
+//
+// The example loads a PDF, searches for the phrase "Terms and Conditions" using a
+// TextFragmentAbsorber, creates a HighlightAnnotation over the found text, sets author and opacity,
+// and saves the result as HighlightedTerms.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

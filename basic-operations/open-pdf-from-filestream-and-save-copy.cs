@@ -1,3 +1,10 @@
+// Open PDF from FileStream and Save Copy
+//
+// Demonstrates how to open a PDF document using a FileStream with Aspose.Pdf and save it to another
+// file using the default PDF settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

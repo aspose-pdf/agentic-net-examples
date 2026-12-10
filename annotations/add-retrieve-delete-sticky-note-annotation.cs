@@ -1,3 +1,10 @@
+// Add, Retrieve, and Delete Sticky Note Annotation in PDF
+//
+// Shows how to load a PDF, add a text (sticky note) annotation, read its contents, remove it, and
+// save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

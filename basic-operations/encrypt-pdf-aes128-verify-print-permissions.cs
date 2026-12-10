@@ -1,3 +1,10 @@
+// Encrypt PDF with AES‑128 and Verify Print Permission
+//
+// Demonstrates how to encrypt a PDF using AES‑128, restrict permissions to high‑quality printing,
+// and verify the encryption and permission settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

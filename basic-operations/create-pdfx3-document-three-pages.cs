@@ -1,3 +1,10 @@
+// Create PDF/X‑3 Document with Three Pages
+//
+// Demonstrates how to create a new PDF, add three blank pages, convert it to PDF/X‑3 format with a
+// conversion log, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

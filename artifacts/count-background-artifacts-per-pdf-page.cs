@@ -1,3 +1,10 @@
+// Count Background Artifacts per PDF Page
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages, counting
+// BackgroundArtifact objects on each page, and writing a summary to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

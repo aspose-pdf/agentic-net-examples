@@ -1,3 +1,10 @@
+// Side‑by‑Side PDF Comparison without Additional Change Marks
+//
+// Loads two PDF files, disables the visual markers for additional changes, compares the documents
+// side‑by‑side, and saves the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

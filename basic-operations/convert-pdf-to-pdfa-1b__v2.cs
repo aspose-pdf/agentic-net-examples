@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A-1b Compliance
+//
+// Shows how to load a PDF with Aspose.Pdf, convert it to PDF/A‑1b compliance while generating a
+// conversion log, and save the compliant document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

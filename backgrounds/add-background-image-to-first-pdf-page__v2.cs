@@ -1,3 +1,10 @@
+// Add Background Image to First PDF Page
+//
+// Demonstrates loading an image stream, creating a BackgroundArtifact, assigning it to the first
+// page of a PDF, and saving the document with only that page having a background.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

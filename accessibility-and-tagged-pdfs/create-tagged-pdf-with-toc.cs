@@ -1,3 +1,11 @@
+// Create Tagged Table of Contents in PDF
+//
+// Demonstrates how to add a visual Table of Contents page and corresponding logical heading
+// structure to a PDF using Aspose.Pdf's tagged content API for accessibility.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

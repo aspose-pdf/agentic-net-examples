@@ -1,3 +1,10 @@
+// Clear Children of Section Elements in a Tagged PDF
+//
+// Shows how to load a PDF, access its logical structure, locate all Section (Sect) elements, remove
+// their child elements using ClearChilds, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

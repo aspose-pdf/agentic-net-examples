@@ -1,3 +1,10 @@
+// Add Figure Bookmark under Appendix A
+//
+// Loads a PDF, ensures a parent bookmark named "Appendix A" exists, adds a child bookmark "Figure
+// 1" that points to page 23, and saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

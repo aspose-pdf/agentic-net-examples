@@ -1,3 +1,10 @@
+// Add Link Element to Tagged PDF Table
+//
+// Shows how to load a tagged PDF, create a table structure, insert a link structure element inside
+// a table cell, add a visual link annotation, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

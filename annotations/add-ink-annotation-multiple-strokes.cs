@@ -1,3 +1,10 @@
+// Add Ink Annotation with Multiple Strokes to PDF
+//
+// Demonstrates how to load a PDF, create an InkAnnotation with two separate stroke point arrays,
+// configure a solid border of width 2, and save the result as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

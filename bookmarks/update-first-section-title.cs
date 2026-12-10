@@ -1,3 +1,10 @@
+// Update First Section Title Under Chapter One in a Tagged PDF
+//
+// Loads a tagged PDF, finds the header element "Chapter One", changes the text of its first child
+// element, and saves the document as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

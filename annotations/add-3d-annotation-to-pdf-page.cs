@@ -1,3 +1,10 @@
+// Add 3D Annotation to PDF Page
+//
+// Demonstrates how to embed a U3D/PRC 3‑D model into a PDF as a PDF3DAnnotation on a specific page
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

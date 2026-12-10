@@ -1,3 +1,10 @@
+// Add Comment Text Annotation to PDF
+//
+// Demonstrates loading a PDF, creating a TextAnnotation with the Comment icon, adding it to the
+// first page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

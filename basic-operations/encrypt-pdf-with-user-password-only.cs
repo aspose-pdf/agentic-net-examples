@@ -1,3 +1,10 @@
+// Encrypt PDF with User Password and Restricted Permissions
+//
+// Shows how to encrypt a PDF using Aspose.Pdf by applying a user password, allowing only printing
+// while disabling editing and content extraction.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

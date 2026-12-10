@@ -1,3 +1,10 @@
+// Encrypt PDF from Stream and Save to Stream
+//
+// Demonstrates loading a PDF from an input stream, applying AES‑256 encryption with user/owner
+// passwords and specific permissions, and writing the secured PDF back to an output stream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

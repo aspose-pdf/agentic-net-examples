@@ -1,3 +1,10 @@
+// Add Top-Level Bookmarks to PDF
+//
+// The example loads an existing PDF, creates three top‑level outline items (bookmarks) that
+// navigate to pages 3, 15, and 27, and saves the modified document as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

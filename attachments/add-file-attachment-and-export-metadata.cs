@@ -1,3 +1,10 @@
+// Add File Attachment to PDF and Export Metadata to CSV
+//
+// Demonstrates how to embed a file into a PDF using Aspose.Pdf, retrieve its embedded file
+// metadata, and write the information to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

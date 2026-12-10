@@ -1,3 +1,10 @@
+// Extract Artifact Subtypes from PDF Page 9 to CSV
+//
+// Loads a PDF, accesses the ninth page, iterates through its artifacts, and writes each artifact's
+// Subtype to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

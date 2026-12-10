@@ -1,3 +1,10 @@
+// Add StrikeOut Annotation with Opacity to PDF
+//
+// Demonstrates loading a PDF, creating a strike‑out annotation with author, opacity, title and
+// contents, adding it to the first page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Compare PDF Text and Export Markdown Diff (Exclude Tables)
+//
+// Loads two PDF files, performs a flat text comparison while ignoring tables, and writes the
+// differences to a Markdown file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

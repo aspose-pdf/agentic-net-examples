@@ -1,3 +1,11 @@
+// Add Caption to Image in Tagged PDF
+//
+// The example loads a PDF, verifies it has a logical structure, finds the first Figure (image)
+// element, creates a paragraph caption, inserts it as a child of the image tag, and saves the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

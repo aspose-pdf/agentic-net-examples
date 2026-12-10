@@ -1,3 +1,10 @@
+// Export Dashed Link Annotations to CSV
+//
+// Loads a PDF, finds LinkAnnotation objects whose border style is dashed, and writes their
+// rectangle coordinates to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

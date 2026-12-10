@@ -1,3 +1,10 @@
+// Apply Background Image to First Three PDF Pages
+//
+// Demonstrates how to attach a background image to the first three pages of a PDF document and save
+// the modified file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

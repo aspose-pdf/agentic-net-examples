@@ -1,3 +1,10 @@
+// Add Summary FreeTextAnnotation with Annotation Count to Page 6
+//
+// The example loads a PDF, counts the existing annotations on page six, creates a
+// FreeTextAnnotation summarizing that count, adds it to the page, and saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

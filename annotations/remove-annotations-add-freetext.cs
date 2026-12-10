@@ -1,3 +1,10 @@
+// Remove All Annotations and Add a FreeText Annotation
+//
+// Demonstrates how to clear all annotations from the first page of a PDF, create a
+// FreeTextAnnotation with custom appearance, add it to the page, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color in DefaultAppearance

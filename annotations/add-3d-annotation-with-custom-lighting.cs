@@ -1,3 +1,10 @@
+// Add 3D Annotation with Custom Lighting to PDF Page
+//
+// Demonstrates loading a PDF, creating a PDF3DAnnotation with a lighting scheme and render mode,
+// placing it on page 8, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

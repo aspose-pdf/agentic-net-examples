@@ -1,3 +1,10 @@
+// Extract PDF Bookmark Titles to Text File
+//
+// Loads a PDF, recursively traverses its outline (bookmarks) and writes each bookmark title to a
+// text file while leaving the PDF unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

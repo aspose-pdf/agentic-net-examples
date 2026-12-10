@@ -1,3 +1,10 @@
+// Extract Background Images from PDF Page
+//
+// Loads a PDF, accesses page three, iterates its artifacts, extracts any BackgroundArtifact images,
+// and saves them as PNG files to a specified folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

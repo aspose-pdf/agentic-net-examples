@@ -1,3 +1,10 @@
+// Compare Two PDFs Side-by-Side Ignoring Spaces
+//
+// Demonstrates loading two PDF documents, configuring side‑by‑side comparison options to show
+// change marks and ignore spaces, and saving the resulting comparison PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

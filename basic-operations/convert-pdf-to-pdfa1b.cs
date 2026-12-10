@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A-1b with Metadata Preservation
+//
+// Demonstrates converting an existing PDF to PDF/A-1b compliance using Aspose.Pdf, preserving
+// document metadata and optionally generating a conversion log.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

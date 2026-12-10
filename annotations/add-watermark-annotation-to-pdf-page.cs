@@ -1,3 +1,10 @@
+// Add Watermark Annotation with Opacity to PDF Page
+//
+// Demonstrates loading a PDF, creating a WatermarkAnnotation with 50% opacity and custom text on
+// page 9, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Open PDF and Verify Page Count
+//
+// Shows how to open a PDF file using Aspose.Pdf, retrieve the total page count, and perform a basic
+// verification that the document contains pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

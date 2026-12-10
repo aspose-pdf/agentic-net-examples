@@ -1,3 +1,10 @@
+// Split PDF into Sections by Page Ranges
+//
+// Demonstrates how to read page‑range definitions from a text file and create separate PDF files
+// for each range using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

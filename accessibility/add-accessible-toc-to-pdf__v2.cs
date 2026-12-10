@@ -1,3 +1,10 @@
+// Add Accessible Table of Contents to PDF
+//
+// Demonstrates how to create a tagged PDF, add a new page with a visible TOC title, build a
+// hierarchical accessible structure using Div and Header elements, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

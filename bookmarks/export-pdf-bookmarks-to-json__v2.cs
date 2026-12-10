@@ -1,3 +1,10 @@
+// Export PDF Bookmarks to JSON
+//
+// Loads a PDF, traverses its outline (bookmarks) to collect each title and destination, and writes
+// the data to a JSON file while leaving the PDF unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Add Sticky Note Annotation and Export to XFDF
+//
+// Demonstrates how to add a text (sticky note) annotation to a PDF, save the document, and then
+// export the annotations to XFDF using a memory stream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

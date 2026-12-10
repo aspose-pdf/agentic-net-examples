@@ -1,3 +1,10 @@
+// Add Header Element to Tagged PDF with Styling
+//
+// Demonstrates loading a PDF, creating a level‑1 header structure element, applying font size and
+// blue color via StructureTextState, and attaching it to the tagged structure tree before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

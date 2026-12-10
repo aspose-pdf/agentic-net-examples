@@ -1,3 +1,11 @@
+// Highlight 'Signature' Word in PDF with Annotation
+//
+// The example loads a PDF, searches for the word "Signature" on all pages, adds a highlight
+// annotation with author Alice and 0.9 opacity over each occurrence, and saves the result as
+// HighlightedSignature.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

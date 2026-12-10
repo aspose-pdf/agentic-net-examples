@@ -1,3 +1,10 @@
+// Add Background Image to PDF Page Using a Stream
+//
+// Demonstrates how to create a BackgroundArtifact, set its BackgroundImage from a file stream,
+// attach it to the third page of a PDF, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

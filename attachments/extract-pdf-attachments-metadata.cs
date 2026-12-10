@@ -1,3 +1,10 @@
+// Extract PDF Attachments Metadata to JSON
+//
+// The example opens a PDF with Aspose.Pdf, reads all embedded file attachments, captures their
+// names and sizes, and writes the information to a formatted JSON report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

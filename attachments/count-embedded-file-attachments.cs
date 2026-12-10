@@ -1,3 +1,10 @@
+// Count Embedded File Attachments in PDF
+//
+// Loads a PDF, iterates through each page's annotations, identifies FileAttachmentAnnotation
+// objects, and reports the total number of embedded file attachments.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

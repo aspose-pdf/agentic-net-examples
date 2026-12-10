@@ -1,3 +1,11 @@
+// Add a 3×4 Table to a Tagged PDF
+//
+// Shows how to create a three‑row by four‑column table in a tagged PDF, set alternative text for
+// accessibility, and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

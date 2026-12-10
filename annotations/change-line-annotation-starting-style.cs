@@ -1,3 +1,10 @@
+// Change Starting Style of Line Annotations to Square
+//
+// Demonstrates loading a PDF, locating line annotations on page 8, setting their starting line
+// style to a square, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

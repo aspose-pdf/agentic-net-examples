@@ -1,3 +1,10 @@
+// Extract Root Structure Child Types to CSV
+//
+// Demonstrates how to access a PDF's tagged content, retrieve the root structure element, collect
+// the type names of its immediate child elements, and write those names to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

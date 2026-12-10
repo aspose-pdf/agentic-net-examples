@@ -1,3 +1,10 @@
+// Remove a Paragraph Element from a Tagged PDF
+//
+// Loads a PDF, checks for tagged content, finds the first paragraph element in the logical
+// structure tree, removes it, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

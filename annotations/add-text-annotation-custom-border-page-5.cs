@@ -1,3 +1,10 @@
+// Add Text Annotation with Custom Border to Page 5
+//
+// Loads a PDF, creates a TextAnnotation on page 5 with a red border of custom width, and saves the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

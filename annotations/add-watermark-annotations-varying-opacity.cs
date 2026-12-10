@@ -1,3 +1,10 @@
+// Add Watermark Annotations with Varying Opacity to PDF Pages
+//
+// Demonstrates loading a PDF, creating WatermarkAnnotation objects with different opacity values
+// for pages 18‑20, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

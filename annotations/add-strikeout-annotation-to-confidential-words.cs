@@ -1,3 +1,10 @@
+// Add StrikeOut Annotations to Confidential Words in PDF
+//
+// Demonstrates how to locate the word 'confidential' in a PDF using TextFragmentAbsorber and apply
+// a strike‑out annotation to each occurrence, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

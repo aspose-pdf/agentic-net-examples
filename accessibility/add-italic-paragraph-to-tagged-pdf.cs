@@ -1,3 +1,10 @@
+// Add Italic Paragraph to Tagged PDF Structure
+//
+// Demonstrates loading a PDF, creating a paragraph structure element, setting its text to italic
+// via StructureTextState, and attaching it to the document's tagged structure tree.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

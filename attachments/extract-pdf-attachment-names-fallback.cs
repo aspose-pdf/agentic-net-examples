@@ -1,3 +1,10 @@
+// Extract PDF Attachment Names with Fallback
+//
+// Demonstrates how to read embedded file names from a PDF using Aspose.Pdf, generate fallback names
+// when the Name property is empty, and save the list to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

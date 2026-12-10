@@ -1,3 +1,10 @@
+// List Watermark Artifact Rectangles on PDF Page 2
+//
+// The example loads a PDF, verifies that a second page exists, enumerates WatermarkArtifact objects
+// on that page, and writes each artifact's rectangle coordinates to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

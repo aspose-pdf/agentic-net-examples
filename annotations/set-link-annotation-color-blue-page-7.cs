@@ -1,3 +1,10 @@
+// Set Link Annotation Color to Blue on Page 7
+//
+// Loads a PDF, finds the first LinkAnnotation on page 7, changes its color to blue, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

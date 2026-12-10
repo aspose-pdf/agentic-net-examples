@@ -1,3 +1,10 @@
+// Add Header Element to Tagged PDF
+//
+// Shows how to load a tagged PDF, create a HeaderElement, attach it to the structure tree, and save
+// the updated PDF with accessibility metadata.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

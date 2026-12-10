@@ -1,3 +1,10 @@
+// Set Different Background Colors for PDF Pages
+//
+// Shows how to create a PDF document, add two pages, and assign distinct background colors to each
+// page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

@@ -1,3 +1,10 @@
+// Embed File with Special-Character Description and Verify Integrity
+//
+// Shows how to create a FileSpecification whose description contains special characters, embed the
+// file into a PDF, and reload the PDF to confirm the description is preserved.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

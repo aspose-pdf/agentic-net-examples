@@ -1,3 +1,10 @@
+// Extract Paragraph Child Element IDs and Export to JSON
+//
+// The example loads a tagged PDF, finds the first paragraph (P) element, gathers the IDs of its
+// child structure elements, and writes the list to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

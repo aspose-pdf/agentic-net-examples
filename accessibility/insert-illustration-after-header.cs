@@ -1,3 +1,11 @@
+// Insert Illustration Element After Header in Tagged PDF
+//
+// Demonstrates how to load a PDF, ensure it is tagged, locate the first header element, create an
+// illustration element with alternative text, insert it after the header, and save the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

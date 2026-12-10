@@ -1,3 +1,10 @@
+// Remove Caption from Figure in Tagged PDF
+//
+// Demonstrates how to load a PDF, navigate its logical structure to locate a Figure element, remove
+// its Caption child, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

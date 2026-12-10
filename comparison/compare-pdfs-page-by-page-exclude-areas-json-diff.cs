@@ -1,3 +1,10 @@
+// Compare PDFs Page‑by‑Page with Excluded Areas and Save JSON Diff
+//
+// Loads two PDF files, defines exclusion rectangles for the first document, compares them page by
+// page using text comparison, and writes the differences to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Add File Attachment Annotation with Long Description to PDF
+//
+// Shows how to open a PDF, create a FileAttachmentAnnotation with a detailed description, embed a
+// file, and save the PDF while preserving the attachment.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

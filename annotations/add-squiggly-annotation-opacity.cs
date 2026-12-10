@@ -1,3 +1,10 @@
+// Add Squiggly Annotation with Opacity to PDF
+//
+// Demonstrates loading a PDF, creating a SquigglyAnnotation, setting its opacity, adding it to a
+// page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

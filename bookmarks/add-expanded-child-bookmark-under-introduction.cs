@@ -1,3 +1,10 @@
+// Add Expanded Child Bookmark under Introduction
+//
+// Loads a PDF, finds the "Introduction" bookmark, adds a child bookmark named "Note" with the Open
+// property set to true, and saves the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

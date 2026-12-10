@@ -1,3 +1,12 @@
+// Batch Convert PDFs to Tagged PDFs with Auto‑Tagging
+//
+// Shows how to iterate over a folder of untagged PDF files, enable Aspose.Pdf auto‑tagging, set
+// language and title for accessibility, and save the resulting tagged PDFs to a separate output
+// directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

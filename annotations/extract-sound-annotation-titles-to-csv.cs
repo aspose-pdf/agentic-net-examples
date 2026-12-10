@@ -1,3 +1,10 @@
+// Extract Sound Annotation Titles from PDF Page to CSV
+//
+// Loads a PDF, retrieves all SoundAnnotation objects on page 5, and writes their titles into a CSV
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Multiple Text Annotations to PDF Pages
+//
+// Demonstrates how to create and add several TextAnnotation objects with titles and contents to
+// different pages of a PDF document and then save the annotated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

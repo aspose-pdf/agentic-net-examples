@@ -1,3 +1,10 @@
+// Extract Child Bookmarks of a Specific Parent
+//
+// Loads a PDF, locates the bookmark named "Introduction" and writes the titles of its direct child
+// bookmarks to a text file, leaving the PDF unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

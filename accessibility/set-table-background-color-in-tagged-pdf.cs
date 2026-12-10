@@ -1,3 +1,10 @@
+// Set Table Background Color in a Tagged PDF
+//
+// Shows how to load a tagged PDF, create a TableElement, set its background color for
+// accessibility, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

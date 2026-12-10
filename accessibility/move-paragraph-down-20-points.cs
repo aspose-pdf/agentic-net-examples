@@ -1,3 +1,10 @@
+// Move Paragraph Element Down by 20 Points
+//
+// Shows how to locate a ParagraphElement in a tagged PDF, shift its position 20 points lower using
+// AdjustPosition, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

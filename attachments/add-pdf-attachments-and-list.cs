@@ -1,3 +1,10 @@
+// Add Attachments to a PDF and Export Their Names
+//
+// Demonstrates loading a PDF, embedding multiple files as attachments using Aspose.Pdf, saving the
+// updated document, and writing the attachment filenames to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

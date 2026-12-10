@@ -1,3 +1,10 @@
+// Extract Embedded Media from RichMedia Annotations
+//
+// Loads a PDF, locates RichMediaAnnotation objects on a specific page, and extracts each embedded
+// media stream to separate files on disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

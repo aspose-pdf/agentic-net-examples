@@ -1,3 +1,10 @@
+// Generate PDF Comparison Report with Aspose.Pdf
+//
+// Loads two PDF files, compares them using GraphicalPdfComparer, and saves a visual comparison
+// report as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

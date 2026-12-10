@@ -1,3 +1,10 @@
+// Remove RichMedia Annotations from a PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, access page 6, delete all RichMediaAnnotation objects,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

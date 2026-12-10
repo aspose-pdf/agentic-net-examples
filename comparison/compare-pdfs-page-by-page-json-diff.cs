@@ -1,3 +1,10 @@
+// Compare Two PDFs Page‑by‑Page and Generate JSON Diff
+//
+// Loads two PDF files, performs a text‑based page‑by‑page comparison using Aspose.Pdf, and writes
+// the differences to a JSON report file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

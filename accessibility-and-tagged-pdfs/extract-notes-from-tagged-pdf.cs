@@ -1,3 +1,11 @@
+// Extract PDF Note Annotations to Text File
+//
+// Demonstrates how to iterate through a PDF, collect all TextAnnotation (note) contents,
+// concatenate them, and save the result as a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Add Chapter One Bookmark to PDF
+//
+// Demonstrates loading a PDF, creating a top‑level bookmark that points to page 5, and saving the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

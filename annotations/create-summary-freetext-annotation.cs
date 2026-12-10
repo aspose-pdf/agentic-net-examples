@@ -1,3 +1,10 @@
+// Create Summary FreeTextAnnotation from Page Annotations
+//
+// The example reads all annotations on the second page of a PDF, extracts their titles or contents,
+// builds a summary string, and adds it as a FreeTextAnnotation to the same page before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

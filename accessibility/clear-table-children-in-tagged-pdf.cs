@@ -1,3 +1,10 @@
+// Clear Table Children in Tagged PDF
+//
+// Loads a PDF, checks if it is tagged, finds all table elements in the logical structure, removes
+// their child elements using ClearChilds, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

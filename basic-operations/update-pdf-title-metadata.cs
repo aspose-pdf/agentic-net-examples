@@ -1,3 +1,10 @@
+// Update PDF Title Metadata from Byte Array
+//
+// Shows how to load a PDF from a byte array, modify its Title metadata, and save the updated
+// document to disk using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

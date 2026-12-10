@@ -1,3 +1,10 @@
+// Add Pink Squiggly Annotation to Page 15
+//
+// Shows how to load a PDF, create a pink squiggly underline annotation with 0.6 opacity on page 15,
+// and save the modified document as SquigglyStyled.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

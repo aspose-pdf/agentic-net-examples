@@ -1,3 +1,10 @@
+// Encrypt PDF with User Password and Form-Fill Permission
+//
+// Shows how to encrypt a PDF using user and owner passwords, allow only form filling, and disable
+// printing with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
