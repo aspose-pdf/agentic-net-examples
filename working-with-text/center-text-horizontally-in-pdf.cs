@@ -1,3 +1,10 @@
+// Center Text Horizontally in a PDF
+//
+// Shows how to load an existing PDF, create a TextFragment, set its HorizontalAlignment to Center,
+// and save the document with the text centered on the page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

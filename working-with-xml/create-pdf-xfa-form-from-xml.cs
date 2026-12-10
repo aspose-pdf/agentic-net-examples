@@ -1,3 +1,11 @@
+// Create PDF Form Fields from XML and Set Default Values
+//
+// The example reads an XML definition of form fields, creates corresponding PDF form controls (text
+// box, checkbox, radio button, list box) on a template PDF, and assigns default values and
+// appearances.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

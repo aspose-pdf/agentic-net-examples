@@ -1,3 +1,10 @@
+// Case‑Insensitive Keyword Highlighting in PDF
+//
+// Demonstrates how to search for a keyword in a PDF without regard to case and highlight each
+// occurrence using Aspose.Pdf's TextFragment and color settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.RegularExpressions;

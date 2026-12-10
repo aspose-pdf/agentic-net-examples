@@ -1,3 +1,10 @@
+// Rotate Text in a PDF Form Field via Appearance Stream
+//
+// Demonstrates how to rotate the visual representation of a PDF text form field by modifying its
+// normal appearance XForm matrix and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

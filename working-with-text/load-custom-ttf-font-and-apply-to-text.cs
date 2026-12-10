@@ -1,3 +1,10 @@
+// Load Custom TrueType Font from Memory Stream
+//
+// Shows how to read a TrueType font into a memory stream, register it with FontRepository, and
+// apply it to a TextFragment's TextState for PDF creation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

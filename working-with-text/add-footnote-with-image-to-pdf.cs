@@ -1,3 +1,10 @@
+// Insert Image into PDF Footnote
+//
+// Demonstrates how to create a footnote on a PDF page, add descriptive text, and embed an image
+// within the footnote using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

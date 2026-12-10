@@ -1,3 +1,10 @@
+// Apply External CSS Stylesheets to PDF
+//
+// Demonstrates loading an XML/XHTML file that references external CSS files and converting it to a
+// styled PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

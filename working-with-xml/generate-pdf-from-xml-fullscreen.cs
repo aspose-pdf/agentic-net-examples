@@ -1,3 +1,10 @@
+// Enable Full‑Screen Viewer Mode for PDF Generated from XML
+//
+// Shows how to load an XML file into a PDF with Aspose.Pdf, set the viewer's page mode to
+// full‑screen using dynamic reflection for version‑agnostic support, and save the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

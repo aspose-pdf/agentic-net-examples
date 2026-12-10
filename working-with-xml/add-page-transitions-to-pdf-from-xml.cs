@@ -1,3 +1,10 @@
+// Generate PDF from XML with Full‑Screen Presentation Mode
+//
+// Loads an XML file into an Aspose.Pdf Document, sets the PDF to open in full‑screen presentation
+// mode, and saves the result as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

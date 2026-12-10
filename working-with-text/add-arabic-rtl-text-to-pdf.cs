@@ -1,3 +1,10 @@
+// Add Right-to-Left Arabic Text to PDF
+//
+// Loads an existing PDF, inserts an Arabic text fragment with right‑to‑left direction using a
+// Unicode font, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

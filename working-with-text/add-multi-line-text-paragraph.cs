@@ -1,3 +1,10 @@
+// Create Multi‑Line Text Paragraph in PDF
+//
+// Demonstrates how to build a multi‑line paragraph using TextFragment, configure its formatting and
+// margins, and add it to a PDF page with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

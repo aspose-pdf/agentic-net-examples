@@ -1,3 +1,10 @@
+// Create Internal Link to Page Using GoToAction
+//
+// Shows how to add a clickable text fragment that navigates to another page within the same PDF by
+// using a LinkAnnotation with a GoToAction.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

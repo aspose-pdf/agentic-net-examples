@@ -1,3 +1,10 @@
+// Embed Videos from XML into PDF as Screen Annotations
+//
+// Shows how to read video file references from an XML document and embed each video as a
+// ScreenAnnotation in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

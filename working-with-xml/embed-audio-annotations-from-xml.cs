@@ -1,3 +1,10 @@
+// Embed Audio Annotations from XML into PDF
+//
+// Shows how to parse an XML file that specifies audio clip positions and embed those clips as sound
+// annotations in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

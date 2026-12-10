@@ -1,3 +1,10 @@
+// Batch Convert XML Files to PDF
+//
+// Shows how to iterate over a directory of XML files, load each XML as a PDF using
+// Aspose.Pdf.XmlLoadOptions, and save the result as an individual PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace (contains Document, XmlLoadOptions)

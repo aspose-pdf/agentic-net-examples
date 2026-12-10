@@ -1,3 +1,10 @@
+// Append Disclaimer Text to First PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, create a TextFragment containing a disclaimer, and add
+// it to the first page's paragraph collection before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Populate PDF Form Fields from XML Records
+//
+// Loads an XML file, iterates over each Record element, and fills a PDF AcroForm with matching
+// field values, handling checkboxes specially, then saves a separate PDF for each record.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

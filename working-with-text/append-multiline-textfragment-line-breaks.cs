@@ -1,3 +1,10 @@
+// Append Multi-line TextFragment and Retrieve Line Break Information
+//
+// Demonstrates adding a multi-line TextFragment to a PDF page with Aspose.Pdf and inspecting its
+// TextSegment collection to determine where line breaks occur for custom rendering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

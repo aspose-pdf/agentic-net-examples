@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A‑2b via XML and Validate Compliance
+//
+// Demonstrates exporting a PDF to XML, converting the XML back to a PDF/A‑2b document, and
+// validating the resulting file for PDF/A‑2b compliance using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Repeat Table Header Rows on Each PDF Page
+//
+// Shows how to create a PDF table with a header row that repeats on every page when the table spans
+// multiple pages using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Simulate Kerning in PDF TextFragment
+//
+// Loads an existing PDF, adds a TextFragment with character spacing to simulate kerning, and saves
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

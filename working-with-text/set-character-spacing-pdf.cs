@@ -1,3 +1,10 @@
+// Set Character Spacing for Text in a PDF
+//
+// Demonstrates how to adjust the inter‑character gap by setting the CharacterSpacing property on a
+// TextState before adding a TextFragment to a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

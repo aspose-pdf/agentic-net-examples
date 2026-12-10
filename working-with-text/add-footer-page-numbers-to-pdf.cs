@@ -1,3 +1,10 @@
+// Insert Page Number Footer into PDF
+//
+// Demonstrates how to load an existing PDF, iterate through its pages, and add a footer with page
+// numbers using a TextFragment placeholder, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

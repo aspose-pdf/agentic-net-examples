@@ -1,3 +1,10 @@
+// Rotate a Text Paragraph in PDF
+//
+// Demonstrates creating a paragraph from multiple TextFragment objects and applying a 30‑degree
+// rotation to the entire line by setting the rotation on each fragment's TextState.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Batch Replace Multiple Strings in PDFs
+//
+// Shows how to iterate through PDF files in a folder and replace several specified strings with new
+// values using Aspose.Pdf's text absorption and replacement features.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

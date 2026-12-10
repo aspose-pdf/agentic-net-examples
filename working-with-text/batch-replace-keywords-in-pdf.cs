@@ -1,3 +1,10 @@
+// Batch Replace Text in PDF Using Aspose.Pdf and JSON Config
+//
+// Demonstrates how to read a JSON mapping of old and new strings and replace all occurrences of
+// each keyword across all pages of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

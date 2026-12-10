@@ -1,3 +1,10 @@
+// Add Text and Encrypt PDF with Password
+//
+// The example loads a PDF, adds a "Confidential" text fragment to the first page, then encrypts the
+// document with a user and owner password using AES‑256 and specific permissions before saving it.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

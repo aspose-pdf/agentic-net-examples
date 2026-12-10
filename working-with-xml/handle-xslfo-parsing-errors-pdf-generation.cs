@@ -1,3 +1,10 @@
+// Generate PDF from XML with Error Handling
+//
+// The example reads an XML file, extracts the text of the first <Message> element while handling
+// parsing errors, and creates a PDF containing that text using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

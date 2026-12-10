@@ -1,3 +1,10 @@
+// Replace 'Confidential' with 'Public' in PDF
+//
+// Shows how to locate a specific phrase in a PDF and replace it with another string using
+// Aspose.Pdf's TextFragmentAbsorber and TextSearchOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

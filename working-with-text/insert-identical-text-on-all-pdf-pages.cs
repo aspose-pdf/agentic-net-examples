@@ -1,3 +1,10 @@
+// Insert Identical Text on All PDF Pages
+//
+// Shows how to add the same plain text to every page of a PDF by iterating through the document's
+// Pages collection and inserting a TextFragment into each page's Paragraphs collection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

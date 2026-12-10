@@ -1,3 +1,10 @@
+// Embed Base64 Images from XML into PDF
+//
+// Loads an XML file, decodes Base64‑encoded image data, and places each image on a separate PDF
+// page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Convert XML to PDF using XSL‑FO with Aspose.Pdf
+//
+// Demonstrates how to transform an XML document into XSL‑FO with .NET's XslCompiledTransform and
+// then render the FO to a PDF using Aspose.Pdf's XslFoLoadOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

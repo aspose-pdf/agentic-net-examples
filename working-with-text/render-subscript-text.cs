@@ -1,3 +1,10 @@
+// Render Subscript Text in PDF with Aspose.Pdf
+//
+// Shows how to add subscript text to an existing PDF by creating a TextFragment, setting its font
+// and position (lowering the Y‑coordinate), and inserting it into a page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

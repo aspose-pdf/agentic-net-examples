@@ -1,3 +1,10 @@
+// Apply Custom OTF Font to TextFragment
+//
+// Shows how to load an OpenType (OTF) font, register it with Aspose.Pdf, and apply it to a
+// TextFragment for styled PDF text.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

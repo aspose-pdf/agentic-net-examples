@@ -1,3 +1,10 @@
+// Render SVG Elements from XML into PDF as Vector Graphics
+//
+// Shows how to extract <svg> nodes from an XML file, load each SVG with Aspose.Pdf preserving
+// vector graphics, and combine the resulting pages into a single PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

@@ -1,3 +1,10 @@
+// Convert PDF Pages to High-Resolution PNG Thumbnails
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, iterate through its pages, and render each page
+// as a high‑resolution PNG image suitable for thumbnails.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

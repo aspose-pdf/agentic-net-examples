@@ -1,3 +1,10 @@
+// Add Left-Aligned Text to PDF Page
+//
+// Shows how to load a PDF, create a TextFragment, set its HorizontalAlignment to Left, add it to a
+// page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

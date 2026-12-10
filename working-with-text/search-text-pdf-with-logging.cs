@@ -1,3 +1,10 @@
+// Search Text in PDF and Log Results
+//
+// The example opens a PDF, searches for a specified term using TextFragmentAbsorber, records the
+// number of occurrences, writes a simple log file, and then displays the log content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

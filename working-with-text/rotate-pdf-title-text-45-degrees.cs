@@ -1,3 +1,10 @@
+// Rotate PDF Title Text by 45 Degrees
+//
+// Shows how to identify large‑font text fragments (treated as titles) in a PDF and rotate them 45°
+// using Aspose.Pdf before saving the modified files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export PDF Pages to Images from XML
+//
+// Loads an XML (XFA/XDP) file into a PDF using Aspose.Pdf, then iterates through each page and
+// saves them as separate PNG image files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Header and Footer to PDF Using XML Templates
+//
+// Demonstrates loading a PDF with Aspose.Pdf, reading header/footer text from XML files, and
+// applying TextStamp objects as header and footer on each page before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

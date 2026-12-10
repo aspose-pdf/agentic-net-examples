@@ -1,3 +1,10 @@
+// Add a Table to a Footnote Using Tagged PDF Content
+//
+// Demonstrates how to use Aspose.Pdf's TaggedContent API to create a footnote-like DivElement, add
+// a paragraph, and embed a table within the footnote of an existing PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

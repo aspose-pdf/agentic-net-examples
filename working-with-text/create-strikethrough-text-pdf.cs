@@ -1,3 +1,10 @@
+// Create Strikethrough Text in PDF
+//
+// Shows how to enable the StrikeOut property of a TextFragment's TextState to render strikethrough
+// text and save the result as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

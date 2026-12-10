@@ -1,3 +1,10 @@
+// Apply Custom Color Scheme to PDF Elements
+//
+// Loads a PDF, converts HTML hex colors to Aspose.Pdf.Color, and applies foreground/background
+// colors to text fragments and link annotations using a simple heuristic.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

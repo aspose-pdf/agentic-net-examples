@@ -1,3 +1,10 @@
+// Set Font Size and Color for a TextFragment
+//
+// Demonstrates how to define font size and foreground color using the TextState of a TextFragment
+// and add it to a PDF page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

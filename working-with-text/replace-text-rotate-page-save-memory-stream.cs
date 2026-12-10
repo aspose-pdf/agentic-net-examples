@@ -1,3 +1,10 @@
+// Replace Text and Rotate PDF Page, Save to MemoryStream
+//
+// Demonstrates loading a PDF, replacing specific text, rotating the first page, and saving the
+// modified document into a MemoryStream using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

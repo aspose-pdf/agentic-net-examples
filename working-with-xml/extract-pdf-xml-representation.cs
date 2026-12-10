@@ -1,3 +1,10 @@
+// Extract PDF as XML using Aspose.Pdf
+//
+// Shows how to load a PDF file and save its XML representation by using Aspose.Pdf's
+// XmlSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace (contains XmlSaveOptions)

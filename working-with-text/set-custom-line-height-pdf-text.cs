@@ -1,3 +1,10 @@
+// Set Custom Line Spacing for Text in a PDF
+//
+// Shows how to assign a custom line height (line spacing) to a TextFragment using Aspose.Pdf's
+// TextState and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Profile Batch XML to PDF Conversion Performance
+//
+// Demonstrates how to measure and aggregate load and save times when converting XML files to PDF
+// using Aspose.Pdf, and identifies the primary performance bottleneck.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Diagnostics;

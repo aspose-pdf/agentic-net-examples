@@ -1,3 +1,10 @@
+// Generate PDF Table from XML Data
+//
+// Shows how to read tabular data from an XML file and create a PDF report with a formatted table
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

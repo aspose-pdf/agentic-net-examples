@@ -1,3 +1,10 @@
+// Create PDF Outline Hierarchy from XML
+//
+// Demonstrates how to read an XML structure and generate a matching hierarchical outline
+// (bookmarks) in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

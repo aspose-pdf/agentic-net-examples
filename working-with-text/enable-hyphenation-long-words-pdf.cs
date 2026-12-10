@@ -1,3 +1,10 @@
+// Enable Hyphenation When Adding Text to PDF
+//
+// The example loads a PDF, extracts its text, then adds a new TextFragment with hyphenation enabled
+// (using reflection for compatibility) and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Concurrent XML to PDF Generation with Aspose.Pdf
+//
+// Demonstrates thread‑safe, parallel processing of multiple XML files to create individual PDF
+// documents containing a title and a table using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

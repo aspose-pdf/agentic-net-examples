@@ -1,3 +1,10 @@
+// Add Rotated Text to Bottom‑Right of Last PDF Page
+//
+// Demonstrates how to use Aspose.Pdf's TextFragment to place rotated text at the bottom‑right
+// corner of the last page of a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

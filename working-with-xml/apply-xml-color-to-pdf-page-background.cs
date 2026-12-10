@@ -1,3 +1,10 @@
+// Apply XML-defined Background Color to PDF Pages
+//
+// Shows how to read a hex color value from an XML file, convert it to normalized RGB, and set it as
+// the background color for every page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

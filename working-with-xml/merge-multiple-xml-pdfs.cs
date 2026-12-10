@@ -1,3 +1,10 @@
+// Merge PDFs Generated from XML Files
+//
+// Loads each XML file as a PDF using Aspose.Pdf's XmlLoadOptions, appends its pages to a target
+// document, and saves a single merged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Document, XmlLoadOptions, etc.

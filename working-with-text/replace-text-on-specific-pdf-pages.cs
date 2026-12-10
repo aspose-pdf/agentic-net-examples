@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Pages
+//
+// Demonstrates how to replace a given string only within a defined page range of a PDF by iterating
+// pages and using TextFragmentAbsorber.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

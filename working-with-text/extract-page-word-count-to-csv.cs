@@ -1,3 +1,10 @@
+// Extract PDF Page Word Counts to CSV
+//
+// Shows how to use Aspose.Pdf to extract text from each page of a PDF, count the words, and output
+// per‑page word counts into a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

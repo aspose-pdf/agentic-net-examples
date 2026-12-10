@@ -1,3 +1,10 @@
+// Generate PDF Documents from XML Files
+//
+// Demonstrates loading XML files, extracting their content, and creating a PDF with Aspose.Pdf that
+// includes a title and the raw XML as text. Each PDF is saved to a specified output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

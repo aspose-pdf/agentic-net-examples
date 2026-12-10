@@ -1,3 +1,11 @@
+// Create PDF with Page Size and Orientation from XML Processing Instructions
+//
+// The example reads custom processing instructions in an XML file to determine page size and
+// orientation, then generates a PDF using Aspose.Pdf with the selected settings and adds a
+// descriptive text fragment.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

@@ -1,3 +1,10 @@
+// Add Clickable Text Link to PDF
+//
+// Shows how to insert a TextFragment onto a PDF page and attach a URI link annotation so the text
+// becomes a clickable hyperlink that opens a web address.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

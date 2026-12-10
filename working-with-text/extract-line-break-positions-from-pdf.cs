@@ -1,3 +1,10 @@
+// Extract Line Break Positions from PDF Text
+//
+// Shows how to extract text fragments from a PDF, group them by Y coordinate to identify lines, and
+// write each line's Y position and start/end X coordinates to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

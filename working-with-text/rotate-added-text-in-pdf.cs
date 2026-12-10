@@ -1,3 +1,10 @@
+// Rotate Text in PDF with Aspose.Pdf
+//
+// Shows how to add a text fragment to a PDF page and rotate it by setting the TextState.Rotation
+// (or TextMatrix) before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

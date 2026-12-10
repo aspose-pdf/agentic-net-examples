@@ -1,3 +1,10 @@
+// Adjust Word Spacing When Adding Text to PDF
+//
+// Shows how to configure the TextState.WordSpacing property of a TextFragment before placing it on
+// a PDF page, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

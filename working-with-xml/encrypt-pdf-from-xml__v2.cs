@@ -1,3 +1,10 @@
+// Encrypt PDF from XML with DRM using Aspose.Pdf
+//
+// Shows how to convert an XML file to a PDF document and then apply DRM encryption with user/owner
+// passwords and specific permissions using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

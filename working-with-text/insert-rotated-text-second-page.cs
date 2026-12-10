@@ -1,3 +1,10 @@
+// Insert Rotated Text on Second PDF Page
+//
+// Shows how to use Aspose.Pdf's TextBuilder to add a rotated TextFragment to the second page of an
+// existing PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
