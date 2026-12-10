@@ -1,10 +1,10 @@
 # Facades texts and images
 
-> **Facades texts and images** in PDF using C# / .NET -- **29** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades texts and images** in PDF using C# / .NET -- **29** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 - Category: `facades-texts-and-images`
 - Examples: 29
-- NuGet: `Aspose.PDF 26.10.0` -- target `net10.0`
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 

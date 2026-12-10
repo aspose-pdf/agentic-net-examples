@@ -1,0 +1,152 @@
+# Files
+
+> **Files** in PDF using C# / .NET -- **133** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `files`
+- Examples: 133
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`add-alpha-beta-gamma-pages-to-pdf.cs`](./add-alpha-beta-gamma-pages-to-pdf.cs) -- Add alpha beta gamma pages to pdf
+- [`add-alpha-beta-gamma-pages-to-pdf__v2.cs`](./add-alpha-beta-gamma-pages-to-pdf__v2.cs) -- Add alpha beta gamma pages to pdf  v2
+- [`add-blank-page-to-pdf__v2.cs`](./add-blank-page-to-pdf__v2.cs) -- Add blank page to pdf  v2
+- [`add-bottom-text-to-last-pdf-page.cs`](./add-bottom-text-to-last-pdf-page.cs) -- Add bottom text to last pdf page
+- [`add-content-and-page-count-to-pdf.cs`](./add-content-and-page-count-to-pdf.cs) -- Add content and page count to pdf
+- [`add-content-and-page-count-to-pdf__v2.cs`](./add-content-and-page-count-to-pdf__v2.cs) -- Add content and page count to pdf  v2
+- [`add-content-page-and-page-count.cs`](./add-content-page-and-page-count.cs) -- Add content page and page count
+- [`add-custom-text-to-new-pdf-page.cs`](./add-custom-text-to-new-pdf-page.cs) -- Add custom text to new pdf page
+- [`add-empty-page-convert-pdf-v1-7.cs`](./add-empty-page-convert-pdf-v1-7.cs) -- Add empty page convert pdf v1 7
+- [`add-empty-page-to-pdf-and-save-by-file-path.cs`](./add-empty-page-to-pdf-and-save-by-file-path.cs) -- Add empty page to pdf and save by file path
+- [`add-empty-page-to-pdf-and-save-stream.cs`](./add-empty-page-to-pdf-and-save-stream.cs) -- Add empty page to pdf and save stream
+- [`add-empty-page-to-pdf-and-save-via-stream.cs`](./add-empty-page-to-pdf-and-save-via-stream.cs) -- Add empty page to pdf and save via stream
+- [`add-empty-page-to-pdf-save-stream.cs`](./add-empty-page-to-pdf-save-stream.cs) -- Add empty page to pdf save stream
+- [`add-empty-page-to-pdf.cs`](./add-empty-page-to-pdf.cs) -- Add empty page to pdf
+- [`add-empty-page-to-pdf__v2.cs`](./add-empty-page-to-pdf__v2.cs) -- Add empty page to pdf  v2
+- [`add-empty-page-to-pdf__v3.cs`](./add-empty-page-to-pdf__v3.cs) -- Add empty page to pdf  v3
+- [`add-empty-page-to-pdf__v4.cs`](./add-empty-page-to-pdf__v4.cs) -- Add empty page to pdf  v4
+- [`add-empty-page-to-pdf__v5.cs`](./add-empty-page-to-pdf__v5.cs) -- Add empty page to pdf  v5
+- [`add-empty-pages-to-pdf-saveoptions.cs`](./add-empty-pages-to-pdf-saveoptions.cs) -- Add empty pages to pdf saveoptions
+- [`add-empty-pages-to-pdf.cs`](./add-empty-pages-to-pdf.cs) -- Add empty pages to pdf
+- [`add-empty-pages-to-pdf__v2.cs`](./add-empty-pages-to-pdf__v2.cs) -- Add empty pages to pdf  v2
+- [`add-extra-page-to-pdf.cs`](./add-extra-page-to-pdf.cs) -- Add extra page to pdf
+- [`add-extra-pages-and-text-to-pdf.cs`](./add-extra-pages-and-text-to-pdf.cs) -- Add extra pages and text to pdf
+- [`add-extra-pages-with-text.cs`](./add-extra-pages-with-text.cs) -- Add extra pages with text
+- [`add-footer-to-pdf-page.cs`](./add-footer-to-pdf-page.cs) -- Add footer to pdf page
+- [`add-header-and-footer-to-pdf.cs`](./add-header-and-footer-to-pdf.cs) -- Add header and footer to pdf
+- [`add-header-and-page-count-to-pdf.cs`](./add-header-and-page-count-to-pdf.cs) -- Add header and page count to pdf
+- [`add-header-footer-pages-to-pdf.cs`](./add-header-footer-pages-to-pdf.cs) -- Add header footer pages to pdf
+- [`add-header-footer-pages-to-pdf__v2.cs`](./add-header-footer-pages-to-pdf__v2.cs) -- Add header footer pages to pdf  v2
+- [`add-header-footer-pages-to-pdf__v3.cs`](./add-header-footer-pages-to-pdf__v3.cs) -- Add header footer pages to pdf  v3
+- [`add-header-footer-pages-to-pdf__v4.cs`](./add-header-footer-pages-to-pdf__v4.cs) -- Add header footer pages to pdf  v4
+- [`add-header-footer-pages-to-pdf__v5.cs`](./add-header-footer-pages-to-pdf__v5.cs) -- Add header footer pages to pdf  v5
+- [`add-header-footer-same-page.cs`](./add-header-footer-same-page.cs) -- Add header footer same page
+- [`add-header-footer-to-new-pdf-page.cs`](./add-header-footer-to-new-pdf-page.cs) -- Add header footer to new pdf page
+- [`add-header-footer-to-pdf.cs`](./add-header-footer-to-pdf.cs) -- Add header footer to pdf
+- [`add-header-footer-to-pdf__v2.cs`](./add-header-footer-to-pdf__v2.cs) -- Add header footer to pdf  v2
+- [`add-insert-page-and-page-count.cs`](./add-insert-page-and-page-count.cs) -- Add insert page and page count
+- [`add-insert-page-and-page-count__v2.cs`](./add-insert-page-and-page-count__v2.cs) -- Add insert page and page count  v2
+- [`add-intro-and-conclusion-pages-to-pdf.cs`](./add-intro-and-conclusion-pages-to-pdf.cs) -- Add intro and conclusion pages to pdf
+- [`add-intro-page-and-page-count.cs`](./add-intro-page-and-page-count.cs) -- Add intro page and page count
+- [`add-intro-page-and-page-count__v2.cs`](./add-intro-page-and-page-count__v2.cs) -- Add intro page and page count  v2
+- [`add-intro-page-to-pdf.cs`](./add-intro-page-to-pdf.cs) -- Add intro page to pdf
+- [`add-main-page-and-page-count.cs`](./add-main-page-and-page-count.cs) -- Add main page and page count
+- [`add-new-page-with-text-to-pdf.cs`](./add-new-page-with-text-to-pdf.cs) -- Add new page with text to pdf
+- [`add-new-page-with-text.cs`](./add-new-page-with-text.cs) -- Add new page with text
+- [`add-new-page-with-text__v2.cs`](./add-new-page-with-text__v2.cs) -- Add new page with text  v2
+- [`add-new-page-with-text__v3.cs`](./add-new-page-with-text__v3.cs) -- Add new page with text  v3
+- [`add-new-page-with-text__v4.cs`](./add-new-page-with-text__v4.cs) -- Add new page with text  v4
+- [`add-new-pages-with-text-to-pdf.cs`](./add-new-pages-with-text-to-pdf.cs) -- Add new pages with text to pdf
+- [`add-new-pages-with-text-to-pdf__v2.cs`](./add-new-pages-with-text-to-pdf__v2.cs) -- Add new pages with text to pdf  v2
+- [`add-note-and-conclusion-pages-to-pdf.cs`](./add-note-and-conclusion-pages-to-pdf.cs) -- Add note and conclusion pages to pdf
+- [`add-numbered-pages-to-pdf.cs`](./add-numbered-pages-to-pdf.cs) -- Add numbered pages to pdf
+- [`add-page-and-text-to-encrypted-pdf.cs`](./add-page-and-text-to-encrypted-pdf.cs) -- Add page and text to encrypted pdf
+- [`add-page-count-report-to-pdf.cs`](./add-page-count-report-to-pdf.cs) -- Add page count report to pdf
+- [`add-page-text-from-memorystream.cs`](./add-page-text-from-memorystream.cs) -- Add page text from memorystream
+- [`add-page-text-to-encrypted-pdf.cs`](./add-page-text-to-encrypted-pdf.cs) -- Add page text to encrypted pdf
+- [`add-page-text-to-encrypted-pdf__v2.cs`](./add-page-text-to-encrypted-pdf__v2.cs) -- Add page text to encrypted pdf  v2
+- [`add-page-text-to-pdf-from-memorystream.cs`](./add-page-text-to-pdf-from-memorystream.cs) -- Add page text to pdf from memorystream
+- [`add-page-with-text-to-pdf__v2.cs`](./add-page-with-text-to-pdf__v2.cs) -- Add page with text to pdf  v2
+- [`add-page-with-text-to-pdf__v3.cs`](./add-page-with-text-to-pdf__v3.cs) -- Add page with text to pdf  v3
+- [`add-page-with-text-to-pdf__v4.cs`](./add-page-with-text-to-pdf__v4.cs) -- Add page with text to pdf  v4
+- [`add-page-with-text-to-pdf__v5.cs`](./add-page-with-text-to-pdf__v5.cs) -- Add page with text to pdf  v5
+- [`add-page-with-text-to-pdf__v6.cs`](./add-page-with-text-to-pdf__v6.cs) -- Add page with text to pdf  v6
+- [`add-page-with-text-using-memorystream.cs`](./add-page-with-text-using-memorystream.cs) -- Add page with text using memorystream
+- [`add-pages-and-text-to-encrypted-pdf.cs`](./add-pages-and-text-to-encrypted-pdf.cs) -- Add pages and text to encrypted pdf
+- [`add-pages-and-text-to-pdf.cs`](./add-pages-and-text-to-pdf.cs) -- Add pages and text to pdf
+- [`add-pages-insert-text-pdf.cs`](./add-pages-insert-text-pdf.cs) -- Add pages insert text pdf
+- [`add-pages-to-encrypted-pdf.cs`](./add-pages-to-encrypted-pdf.cs) -- Add pages to encrypted pdf
+- [`add-pages-with-text-to-pdf.cs`](./add-pages-with-text-to-pdf.cs) -- Add pages with text to pdf
+- [`add-pages-with-text-to-pdf__v2.cs`](./add-pages-with-text-to-pdf__v2.cs) -- Add pages with text to pdf  v2
+- [`add-pages-with-text-to-pdf__v3.cs`](./add-pages-with-text-to-pdf__v3.cs) -- Add pages with text to pdf  v3
+- [`add-pages-with-text-to-pdf__v4.cs`](./add-pages-with-text-to-pdf__v4.cs) -- Add pages with text to pdf  v4
+- [`add-pages-with-text-to-pdf__v5.cs`](./add-pages-with-text-to-pdf__v5.cs) -- Add pages with text to pdf  v5
+- [`add-pages-with-text-to-pdf__v6.cs`](./add-pages-with-text-to-pdf__v6.cs) -- Add pages with text to pdf  v6
+- [`add-pdf-sections-with-new-pages.cs`](./add-pdf-sections-with-new-pages.cs) -- Add pdf sections with new pages
+- [`add-sample-page-and-page-count.cs`](./add-sample-page-and-page-count.cs) -- Add sample page and page count
+- [`add-sequential-pages-with-text.cs`](./add-sequential-pages-with-text.cs) -- Add sequential pages with text
+- [`add-text-pages-to-encrypted-pdf.cs`](./add-text-pages-to-encrypted-pdf.cs) -- Add text pages to encrypted pdf
+- [`add-text-to-new-pdf-page.cs`](./add-text-to-new-pdf-page.cs) -- Add text to new pdf page
+- [`add-text-to-new-pdf-page__v2.cs`](./add-text-to-new-pdf-page__v2.cs) -- Add text to new pdf page  v2
+- [`add-three-labeled-pages-to-pdf.cs`](./add-three-labeled-pages-to-pdf.cs) -- Add three labeled pages to pdf
+- [`add-three-labeled-pages-to-pdf__v2.cs`](./add-three-labeled-pages-to-pdf__v2.cs) -- Add three labeled pages to pdf  v2
+- [`add-three-pages-header-body-footer.cs`](./add-three-pages-header-body-footer.cs) -- Add three pages header body footer
+- [`add-three-pages-with-greek-text.cs`](./add-three-pages-with-greek-text.cs) -- Add three pages with greek text
+- [`add-three-pages-with-text-to-pdf.cs`](./add-three-pages-with-text-to-pdf.cs) -- Add three pages with text to pdf
+- [`add-three-pages-with-text-to-pdf__v2.cs`](./add-three-pages-with-text-to-pdf__v2.cs) -- Add three pages with text to pdf  v2
+- [`add-three-text-pages-to-pdf.cs`](./add-three-text-pages-to-pdf.cs) -- Add three text pages to pdf
+- [`add-three-text-pages-to-pdf__v2.cs`](./add-three-text-pages-to-pdf__v2.cs) -- Add three text pages to pdf  v2
+- [`add-title-page-and-page-count.cs`](./add-title-page-and-page-count.cs) -- Add title page and page count
+- [`add-top-bottom-pages.cs`](./add-top-bottom-pages.cs) -- Add top bottom pages
+- [`add-two-extra-pages-to-pdf.cs`](./add-two-extra-pages-to-pdf.cs) -- Add two extra pages to pdf
+- [`add-two-extra-pages-to-pdf__v2.cs`](./add-two-extra-pages-to-pdf__v2.cs) -- Add two extra pages to pdf  v2
+- [`add-two-extra-pages-with-text.cs`](./add-two-extra-pages-with-text.cs) -- Add two extra pages with text
+- [`add-two-new-pages-with-text.cs`](./add-two-new-pages-with-text.cs) -- Add two new pages with text
+- [`add-two-pages-from-memorystream.cs`](./add-two-pages-from-memorystream.cs) -- Add two pages from memorystream
+- [`add-two-pages-insert-text-pdf.cs`](./add-two-pages-insert-text-pdf.cs) -- Add two pages insert text pdf
+- [`add-two-pages-with-text-to-pdf.cs`](./add-two-pages-with-text-to-pdf.cs) -- Add two pages with text to pdf
+- [`add-two-pages-with-text.cs`](./add-two-pages-with-text.cs) -- Add two pages with text
+- [`add-two-pages-with-text__v2.cs`](./add-two-pages-with-text__v2.cs) -- Add two pages with text  v2
+- [`add-two-pages-with-text__v3.cs`](./add-two-pages-with-text__v3.cs) -- Add two pages with text  v3
+- [`add-two-pages-with-text__v4.cs`](./add-two-pages-with-text__v4.cs) -- Add two pages with text  v4
+- [`add-two-streamed-pages-to-pdf.cs`](./add-two-streamed-pages-to-pdf.cs) -- Add two streamed pages to pdf
+- [`create-hello-world-pdf.cs`](./create-hello-world-pdf.cs) -- Create hello world pdf
+- [`create-pdf-add-initial-text.cs`](./create-pdf-add-initial-text.cs) -- Create pdf add initial text
+- [`create-pdf-add-text.cs`](./create-pdf-add-text.cs) -- Create pdf add text
+- [`create-pdf-header-body-footer.cs`](./create-pdf-header-body-footer.cs) -- Create pdf header body footer
+- [`create-pdf-header-footer.cs`](./create-pdf-header-footer.cs) -- Create pdf header footer
+- [`create-pdf-left-right-pages.cs`](./create-pdf-left-right-pages.cs) -- Create pdf left right pages
+- [`create-pdf-page-count-from-encrypted-pdf.cs`](./create-pdf-page-count-from-encrypted-pdf.cs) -- Create pdf page count from encrypted pdf
+- [`create-pdf-standalone-text.cs`](./create-pdf-standalone-text.cs) -- Create pdf standalone text
+- [`create-pdf-three-pages-add-text.cs`](./create-pdf-three-pages-add-text.cs) -- Create pdf three pages add text
+- [`create-pdf-three-pages-greek-letters.cs`](./create-pdf-three-pages-greek-letters.cs) -- Create pdf three pages greek letters
+- [`create-pdf-with-four-numbered-pages.cs`](./create-pdf-with-four-numbered-pages.cs) -- Create pdf with four numbered pages
+- [`create-pdf-with-four-numbered-pages__v2.cs`](./create-pdf-with-four-numbered-pages__v2.cs) -- Create pdf with four numbered pages  v2
+- [`create-pdf-with-single-page-and-insert-text.cs`](./create-pdf-with-single-page-and-insert-text.cs) -- Create pdf with single page and insert text
+- [`create-pdf-with-text.cs`](./create-pdf-with-text.cs) -- Create pdf with text
+- [`create-pdf-with-text__v2.cs`](./create-pdf-with-text__v2.cs) -- Create pdf with text  v2
+- [`create-pdf-with-text__v3.cs`](./create-pdf-with-text__v3.cs) -- Create pdf with text  v3
+- [`create-single-page-pdf.cs`](./create-single-page-pdf.cs) -- Create single page pdf
+- [`create-three-page-pdf-with-text.cs`](./create-three-page-pdf-with-text.cs) -- Create three page pdf with text
+- [`create-two-page-pdf-with-text.cs`](./create-two-page-pdf-with-text.cs) -- Create two page pdf with text
+- [`create-two-page-pdf-with-text__v2.cs`](./create-two-page-pdf-with-text__v2.cs) -- Create two page pdf with text  v2
+- [`create-two-page-pdf-with-text__v3.cs`](./create-two-page-pdf-with-text__v3.cs) -- Create two page pdf with text  v3
+- [`decrypt-pdf-append-text-page.cs`](./decrypt-pdf-append-text-page.cs) -- Decrypt pdf append text page
+- [`decrypt-pdf-append-text-pages.cs`](./decrypt-pdf-append-text-pages.cs) -- Decrypt pdf append text pages
+- [`encrypted-pdf-page-count-report.cs`](./encrypted-pdf-page-count-report.cs) -- Encrypted pdf page count report
+- [`insert-page-show-count.cs`](./insert-page-show-count.cs) -- Insert page show count
+- [`insert-text-first-page-pdf.cs`](./insert-text-first-page-pdf.cs) -- Insert text first page pdf
+- [`insert-text-into-first-page.cs`](./insert-text-into-first-page.cs) -- Insert text into first page
+- [`insert-text-into-pdf-via-memorystream.cs`](./insert-text-into-pdf-via-memorystream.cs) -- Insert text into pdf via memorystream
+- [`insert-text-top-bottom-pdf.cs`](./insert-text-top-bottom-pdf.cs) -- Insert text top bottom pdf
+- [`insert-top-text-first-page.cs`](./insert-top-text-first-page.cs) -- Insert top text first page
+- [`pdf-page-count-report-from-memorystream.cs`](./pdf-page-count-report-from-memorystream.cs) -- Pdf page count report from memorystream
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.

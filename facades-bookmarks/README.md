@@ -1,46 +1,188 @@
 # Facades bookmarks
 
-> **Facades bookmarks** in PDF using C# / .NET -- **35** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades bookmarks** in PDF using C# / .NET -- **177** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 - Category: `facades-bookmarks`
-- Examples: 35
-- NuGet: `Aspose.PDF 26.10.0` -- target `net10.0`
+- Examples: 177
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 
+- [`add-black-page-bookmarks-to-pdf.cs`](./add-black-page-bookmarks-to-pdf.cs) -- Add black page bookmarks to pdf
+- [`add-blue-bold-bookmarks-to-all-pdf-pages.cs`](./add-blue-bold-bookmarks-to-all-pdf-pages.cs) -- Add blue bold bookmarks to all pdf pages
+- [`add-blue-bold-bookmarks-to-pdf-pages.cs`](./add-blue-bold-bookmarks-to-pdf-pages.cs) -- Add blue bold bookmarks to pdf pages
+- [`add-bold-bookmarks-to-all-pdf-pages.cs`](./add-bold-bookmarks-to-all-pdf-pages.cs) -- Add bold bookmarks to all pdf pages
+- [`add-bold-bookmarks-to-all-pdf-pages__v2.cs`](./add-bold-bookmarks-to-all-pdf-pages__v2.cs) -- Add bold bookmarks to all pdf pages  v2
+- [`add-bold-italic-bookmarks-to-all-pdf-pages.cs`](./add-bold-italic-bookmarks-to-all-pdf-pages.cs) -- Add bold italic bookmarks to all pdf pages
+- [`add-bold-italic-bookmarks-to-all-pdf-pages__v2.cs`](./add-bold-italic-bookmarks-to-all-pdf-pages__v2.cs) -- Add bold italic bookmarks to all pdf pages  v2
+- [`add-bookmark-to-last-page.cs`](./add-bookmark-to-last-page.cs) -- Add bookmark to last page
+- [`add-bookmark-to-last-page__v2.cs`](./add-bookmark-to-last-page__v2.cs) -- Add bookmark to last page  v2
+- [`add-bookmark-to-last-page__v3.cs`](./add-bookmark-to-last-page__v3.cs) -- Add bookmark to last page  v3
+- [`add-bookmark-to-pdf-page__v2.cs`](./add-bookmark-to-pdf-page__v2.cs) -- Add bookmark to pdf page  v2
+- [`add-bookmark-to-pdf-page__v3.cs`](./add-bookmark-to-pdf-page__v3.cs) -- Add bookmark to pdf page  v3
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor.cs) -- Add bookmark to pdf using pdfbookmarkeditor
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v10.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v10.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v10
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v11.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v11.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v11
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v12.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v12.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v12
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v13.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v13.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v13
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v14.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v14.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v14
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v15.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v15.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v15
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v16.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v16.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v16
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v17.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v17.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v17
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v18.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v18.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v18
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v19.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v19.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v19
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v2.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v2.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v2
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v20.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v20.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v20
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v3.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v3.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v3
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v4.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v4.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v4
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v5.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v5.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v5
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v6.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v6.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v6
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v7.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v7.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v7
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v8.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v8.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v8
+- [`add-bookmark-to-pdf-using-pdfbookmarkeditor__v9.cs`](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v9.cs) -- Add bookmark to pdf using pdfbookmarkeditor  v9
+- [`add-bookmark-to-pdf.cs`](./add-bookmark-to-pdf.cs) -- Add bookmark to pdf
+- [`add-bookmark-to-pdf__v2.cs`](./add-bookmark-to-pdf__v2.cs) -- Add bookmark to pdf  v2
+- [`add-bookmark-to-pdf__v3.cs`](./add-bookmark-to-pdf__v3.cs) -- Add bookmark to pdf  v3
+- [`add-bookmarks-to-pdf-pages.cs`](./add-bookmarks-to-pdf-pages.cs) -- Add bookmarks to pdf pages
+- [`add-bookmarks-to-pdf-pages__v2.cs`](./add-bookmarks-to-pdf-pages__v2.cs) -- Add bookmarks to pdf pages  v2
+- [`add-bookmarks-to-pdf-pages__v3.cs`](./add-bookmarks-to-pdf-pages__v3.cs) -- Add bookmarks to pdf pages  v3
+- [`add-bookmarks-to-pdf-pages__v4.cs`](./add-bookmarks-to-pdf-pages__v4.cs) -- Add bookmarks to pdf pages  v4
+- [`add-bookmarks-to-pdf-pages__v5.cs`](./add-bookmarks-to-pdf-pages__v5.cs) -- Add bookmarks to pdf pages  v5
+- [`add-bookmarks-to-pdf-using-pdfbookmarkeditor.cs`](./add-bookmarks-to-pdf-using-pdfbookmarkeditor.cs) -- Add bookmarks to pdf using pdfbookmarkeditor
+- [`add-bookmarks-to-specific-pdf-pages.cs`](./add-bookmarks-to-specific-pdf-pages.cs) -- Add bookmarks to specific pdf pages
+- [`add-bookmarks-to-specific-pdf-pages__v2.cs`](./add-bookmarks-to-specific-pdf-pages__v2.cs) -- Add bookmarks to specific pdf pages  v2
+- [`add-bookmarks-to-specific-pdf-pages__v3.cs`](./add-bookmarks-to-specific-pdf-pages__v3.cs) -- Add bookmarks to specific pdf pages  v3
+- [`add-bookmarks-to-specific-pdf-pages__v4.cs`](./add-bookmarks-to-specific-pdf-pages__v4.cs) -- Add bookmarks to specific pdf pages  v4
+- [`add-bookmarks-to-specific-pdf-pages__v5.cs`](./add-bookmarks-to-specific-pdf-pages__v5.cs) -- Add bookmarks to specific pdf pages  v5
+- [`add-chapter-and-section-bookmarks.cs`](./add-chapter-and-section-bookmarks.cs) -- Add chapter and section bookmarks
 - [`add-colored-bookmarks-to-pdf.cs`](./add-colored-bookmarks-to-pdf.cs) -- Add colored bookmarks to pdf
+- [`add-cyan-bold-bookmarks-to-pdf.cs`](./add-cyan-bold-bookmarks-to-pdf.cs) -- Add cyan bold bookmarks to pdf
+- [`add-default-and-custom-bookmarks-to-pdf.cs`](./add-default-and-custom-bookmarks-to-pdf.cs) -- Add default and custom bookmarks to pdf
 - [`add-external-url-bookmarks-to-pdf.cs`](./add-external-url-bookmarks-to-pdf.cs) -- Add external url bookmarks to pdf
+- [`add-glossary-bookmark-to-pdf__v2.cs`](./add-glossary-bookmark-to-pdf__v2.cs) -- Add glossary bookmark to pdf  v2
+- [`add-goto-bookmark-to-pdf-page-six.cs`](./add-goto-bookmark-to-pdf-page-six.cs) -- Add goto bookmark to pdf page six
+- [`add-goto-bookmark-to-pdf.cs`](./add-goto-bookmark-to-pdf.cs) -- Add goto bookmark to pdf
+- [`add-gray-italic-bookmarks-to-all-pdf-pages.cs`](./add-gray-italic-bookmarks-to-all-pdf-pages.cs) -- Add gray italic bookmarks to all pdf pages
+- [`add-gray-italic-bookmarks-to-all-pdf-pages__v2.cs`](./add-gray-italic-bookmarks-to-all-pdf-pages__v2.cs) -- Add gray italic bookmarks to all pdf pages  v2
+- [`add-gray-italic-bookmarks-to-pdf-pages.cs`](./add-gray-italic-bookmarks-to-pdf-pages.cs) -- Add gray italic bookmarks to pdf pages
+- [`add-green-italic-bookmarks-to-all-pdf-pages.cs`](./add-green-italic-bookmarks-to-all-pdf-pages.cs) -- Add green italic bookmarks to all pdf pages
+- [`add-green-italic-bookmarks-to-pdf.cs`](./add-green-italic-bookmarks-to-pdf.cs) -- Add green italic bookmarks to pdf
+- [`add-hierarchical-bookmarks-to-pdf.cs`](./add-hierarchical-bookmarks-to-pdf.cs) -- Add hierarchical bookmarks to pdf
+- [`add-hierarchical-bookmarks-to-pdf__v10.cs`](./add-hierarchical-bookmarks-to-pdf__v10.cs) -- Add hierarchical bookmarks to pdf  v10
+- [`add-hierarchical-bookmarks-to-pdf__v11.cs`](./add-hierarchical-bookmarks-to-pdf__v11.cs) -- Add hierarchical bookmarks to pdf  v11
+- [`add-hierarchical-bookmarks-to-pdf__v12.cs`](./add-hierarchical-bookmarks-to-pdf__v12.cs) -- Add hierarchical bookmarks to pdf  v12
+- [`add-hierarchical-bookmarks-to-pdf__v13.cs`](./add-hierarchical-bookmarks-to-pdf__v13.cs) -- Add hierarchical bookmarks to pdf  v13
+- [`add-hierarchical-bookmarks-to-pdf__v14.cs`](./add-hierarchical-bookmarks-to-pdf__v14.cs) -- Add hierarchical bookmarks to pdf  v14
+- [`add-hierarchical-bookmarks-to-pdf__v15.cs`](./add-hierarchical-bookmarks-to-pdf__v15.cs) -- Add hierarchical bookmarks to pdf  v15
+- [`add-hierarchical-bookmarks-to-pdf__v16.cs`](./add-hierarchical-bookmarks-to-pdf__v16.cs) -- Add hierarchical bookmarks to pdf  v16
+- [`add-hierarchical-bookmarks-to-pdf__v17.cs`](./add-hierarchical-bookmarks-to-pdf__v17.cs) -- Add hierarchical bookmarks to pdf  v17
+- [`add-hierarchical-bookmarks-to-pdf__v2.cs`](./add-hierarchical-bookmarks-to-pdf__v2.cs) -- Add hierarchical bookmarks to pdf  v2
+- [`add-hierarchical-bookmarks-to-pdf__v3.cs`](./add-hierarchical-bookmarks-to-pdf__v3.cs) -- Add hierarchical bookmarks to pdf  v3
+- [`add-hierarchical-bookmarks-to-pdf__v4.cs`](./add-hierarchical-bookmarks-to-pdf__v4.cs) -- Add hierarchical bookmarks to pdf  v4
+- [`add-hierarchical-bookmarks-to-pdf__v5.cs`](./add-hierarchical-bookmarks-to-pdf__v5.cs) -- Add hierarchical bookmarks to pdf  v5
+- [`add-hierarchical-bookmarks-to-pdf__v6.cs`](./add-hierarchical-bookmarks-to-pdf__v6.cs) -- Add hierarchical bookmarks to pdf  v6
+- [`add-hierarchical-bookmarks-to-pdf__v7.cs`](./add-hierarchical-bookmarks-to-pdf__v7.cs) -- Add hierarchical bookmarks to pdf  v7
+- [`add-hierarchical-bookmarks-to-pdf__v8.cs`](./add-hierarchical-bookmarks-to-pdf__v8.cs) -- Add hierarchical bookmarks to pdf  v8
+- [`add-hierarchical-bookmarks-to-pdf__v9.cs`](./add-hierarchical-bookmarks-to-pdf__v9.cs) -- Add hierarchical bookmarks to pdf  v9
 - [`add-image-bookmarks-to-pdf.cs`](./add-image-bookmarks-to-pdf.cs) -- Add image bookmarks to pdf
+- [`add-italic-bookmarks-to-all-pdf-pages.cs`](./add-italic-bookmarks-to-all-pdf-pages.cs) -- Add italic bookmarks to all pdf pages
 - [`add-javascript-bookmark-to-pdf.cs`](./add-javascript-bookmark-to-pdf.cs) -- Add javascript bookmark to pdf
+- [`add-lime-italic-bookmarks-to-pdf.cs`](./add-lime-italic-bookmarks-to-pdf.cs) -- Add lime italic bookmarks to pdf
+- [`add-magenta-bold-italic-bookmarks.cs`](./add-magenta-bold-italic-bookmarks.cs) -- Add magenta bold italic bookmarks
+- [`add-magenta-bookmarks-to-all-pdf-pages.cs`](./add-magenta-bookmarks-to-all-pdf-pages.cs) -- Add magenta bookmarks to all pdf pages
+- [`add-multiple-bookmarks-to-pdf.cs`](./add-multiple-bookmarks-to-pdf.cs) -- Add multiple bookmarks to pdf
+- [`add-navy-bold-italic-bookmarks-to-pdf.cs`](./add-navy-bold-italic-bookmarks-to-pdf.cs) -- Add navy bold italic bookmarks to pdf
+- [`add-navy-italic-bookmarks-to-all-pdf-pages.cs`](./add-navy-italic-bookmarks-to-all-pdf-pages.cs) -- Add navy italic bookmarks to all pdf pages
+- [`add-nested-bookmarks-to-pdf.cs`](./add-nested-bookmarks-to-pdf.cs) -- Add nested bookmarks to pdf
+- [`add-orange-bold-bookmarks-to-pdf.cs`](./add-orange-bold-bookmarks-to-pdf.cs) -- Add orange bold bookmarks to pdf
+- [`add-orange-bold-bookmarks-to-pdf__v2.cs`](./add-orange-bold-bookmarks-to-pdf__v2.cs) -- Add orange bold bookmarks to pdf  v2
+- [`add-overview-bookmark-to-pdf.cs`](./add-overview-bookmark-to-pdf.cs) -- Add overview bookmark to pdf
+- [`add-page-bookmarks-blue-bold.cs`](./add-page-bookmarks-blue-bold.cs) -- Add page bookmarks blue bold
+- [`add-page-bookmarks-orange-bold.cs`](./add-page-bookmarks-orange-bold.cs) -- Add page bookmarks orange bold
+- [`add-page-bookmarks-to-pdf.cs`](./add-page-bookmarks-to-pdf.cs) -- Add page bookmarks to pdf
+- [`add-page-bookmarks-to-pdf__v2.cs`](./add-page-bookmarks-to-pdf__v2.cs) -- Add page bookmarks to pdf  v2
+- [`add-page-bookmarks-to-pdf__v3.cs`](./add-page-bookmarks-to-pdf__v3.cs) -- Add page bookmarks to pdf  v3
+- [`add-page-bookmarks-to-pdf__v4.cs`](./add-page-bookmarks-to-pdf__v4.cs) -- Add page bookmarks to pdf  v4
+- [`add-page-bookmarks-to-pdf__v5.cs`](./add-page-bookmarks-to-pdf__v5.cs) -- Add page bookmarks to pdf  v5
+- [`add-pink-page-bookmarks-to-pdf.cs`](./add-pink-page-bookmarks-to-pdf.cs) -- Add pink page bookmarks to pdf
+- [`add-preface-bookmark-to-pdf.cs`](./add-preface-bookmark-to-pdf.cs) -- Add preface bookmark to pdf
+- [`add-purple-bold-italic-bookmarks-to-pdf.cs`](./add-purple-bold-italic-bookmarks-to-pdf.cs) -- Add purple bold italic bookmarks to pdf
+- [`add-purple-bold-italic-bookmarks-to-pdf__v2.cs`](./add-purple-bold-italic-bookmarks-to-pdf__v2.cs) -- Add purple bold italic bookmarks to pdf  v2
+- [`add-red-bold-bookmarks-with-child.cs`](./add-red-bold-bookmarks-with-child.cs) -- Add red bold bookmarks with child
+- [`add-red-bold-italic-bookmarks-to-pdf.cs`](./add-red-bold-italic-bookmarks-to-pdf.cs) -- Add red bold italic bookmarks to pdf
+- [`add-red-bookmarks-to-all-pdf-pages.cs`](./add-red-bookmarks-to-all-pdf-pages.cs) -- Add red bookmarks to all pdf pages
+- [`add-red-page-bookmarks-to-pdf.cs`](./add-red-page-bookmarks-to-pdf.cs) -- Add red page bookmarks to pdf
 - [`add-subbookmarks-to-pdf-chapter.cs`](./add-subbookmarks-to-pdf-chapter.cs) -- Add subbookmarks to pdf chapter
+- [`add-teal-bold-italic-bookmarks-to-pdf.cs`](./add-teal-bold-italic-bookmarks-to-pdf.cs) -- Add teal bold italic bookmarks to pdf
+- [`add-three-level-nested-bookmarks.cs`](./add-three-level-nested-bookmarks.cs) -- Add three level nested bookmarks
+- [`add-three-level-nested-bookmarks__v2.cs`](./add-three-level-nested-bookmarks__v2.cs) -- Add three level nested bookmarks  v2
 - [`add-toc-bookmark-to-pdfs-batch.cs`](./add-toc-bookmark-to-pdfs-batch.cs) -- Add toc bookmark to pdfs batch
 - [`add-top-level-blue-bookmark-to-pdf.cs`](./add-top-level-blue-bookmark-to-pdf.cs) -- Add top level blue bookmark to pdf
+- [`add-yellow-bold-italic-bookmarks-to-all-pdf-pages.cs`](./add-yellow-bold-italic-bookmarks-to-all-pdf-pages.cs) -- Add yellow bold italic bookmarks to all pdf pages
 - [`adjust-pdf-bookmarks-after-inserting-pages.cs`](./adjust-pdf-bookmarks-after-inserting-pages.cs) -- Adjust pdf bookmarks after inserting pages
 - [`batch-add-reviewed-bookmark-to-pdfs.cs`](./batch-add-reviewed-bookmark-to-pdfs.cs) -- Batch add reviewed bookmark to pdfs
 - [`batch-delete-bookmarks-from-encrypted-pdfs.cs`](./batch-delete-bookmarks-from-encrypted-pdfs.cs) -- Batch delete bookmarks from encrypted pdfs
 - [`collapse-specific-pdf-bookmarks.cs`](./collapse-specific-pdf-bookmarks.cs) -- Collapse specific pdf bookmarks
 - [`convert-bookmark-titles-to-title-case.cs`](./convert-bookmark-titles-to-title-case.cs) -- Convert bookmark titles to title case
+- [`create-blue-bold-bookmarks-with-child.cs`](./create-blue-bold-bookmarks-with-child.cs) -- Create blue bold bookmarks with child
 - [`create-bookmark-to-named-destination.cs`](./create-bookmark-to-named-destination.cs) -- Create bookmark to named destination
+- [`create-cyan-bookmarks-for-each-pdf-page.cs`](./create-cyan-bookmarks-for-each-pdf-page.cs) -- Create cyan bookmarks for each pdf page
+- [`create-default-and-custom-bookmarks.cs`](./create-default-and-custom-bookmarks.cs) -- Create default and custom bookmarks
+- [`create-hierarchical-bookmarks-pdfbookmarkeditor.cs`](./create-hierarchical-bookmarks-pdfbookmarkeditor.cs) -- Create hierarchical bookmarks pdfbookmarkeditor
+- [`create-hierarchical-bookmarks.cs`](./create-hierarchical-bookmarks.cs) -- Create hierarchical bookmarks
 - [`create-hierarchical-pdf-bookmarks.cs`](./create-hierarchical-pdf-bookmarks.cs) -- Create hierarchical pdf bookmarks
+- [`create-italic-bookmarks-for-all-pdf-pages.cs`](./create-italic-bookmarks-for-all-pdf-pages.cs) -- Create italic bookmarks for all pdf pages
+- [`create-lime-bold-bookmarks-for-pdf-pages.cs`](./create-lime-bold-bookmarks-for-pdf-pages.cs) -- Create lime bold bookmarks for pdf pages
+- [`create-pdf-bookmarks-appendix.cs`](./create-pdf-bookmarks-appendix.cs) -- Create pdf bookmarks appendix
 - [`delete-all-bookmarks-from-pdf.cs`](./delete-all-bookmarks-from-pdf.cs) -- Delete all bookmarks from pdf
+- [`delete-bookmark-and-export-to-xml.cs`](./delete-bookmark-and-export-to-xml.cs) -- Delete bookmark and export to xml
 - [`delete-bookmark-from-pdf.cs`](./delete-bookmark-from-pdf.cs) -- Delete bookmark from pdf
 - [`delete-bookmarks-matching-regex.cs`](./delete-bookmarks-matching-regex.cs) -- Delete bookmarks matching regex
+- [`delete-pdf-bookmark-export-remaining-to-xml.cs`](./delete-pdf-bookmark-export-remaining-to-xml.cs) -- Delete pdf bookmark export remaining to xml
+- [`export-delete-pdf-bookmarks.cs`](./export-delete-pdf-bookmarks.cs) -- Export delete pdf bookmarks
+- [`export-import-pdf-bookmarks.cs`](./export-import-pdf-bookmarks.cs) -- Export import pdf bookmarks
+- [`export-import-pdf-bookmarks__v2.cs`](./export-import-pdf-bookmarks__v2.cs) -- Export import pdf bookmarks  v2
+- [`export-modify-reimport-pdf-bookmarks.cs`](./export-modify-reimport-pdf-bookmarks.cs) -- Export modify reimport pdf bookmarks
 - [`export-pdf-bookmarks-to-csv.cs`](./export-pdf-bookmarks-to-csv.cs) -- Export pdf bookmarks to csv
 - [`export-pdf-bookmarks-to-excel.cs`](./export-pdf-bookmarks-to-excel.cs) -- Export pdf bookmarks to excel
 - [`export-pdf-bookmarks-to-json.cs`](./export-pdf-bookmarks-to-json.cs) -- Export pdf bookmarks to json
 - [`export-pdf-bookmarks-to-text.cs`](./export-pdf-bookmarks-to-text.cs) -- Export pdf bookmarks to text
 - [`export-pdf-bookmarks-to-xml.cs`](./export-pdf-bookmarks-to-xml.cs) -- Export pdf bookmarks to xml
+- [`export-pdf-bookmarks-to-xml__v2.cs`](./export-pdf-bookmarks-to-xml__v2.cs) -- Export pdf bookmarks to xml  v2
+- [`export-pdf-bookmarks-to-xml__v3.cs`](./export-pdf-bookmarks-to-xml__v3.cs) -- Export pdf bookmarks to xml  v3
+- [`export-pdf-bookmarks-to-xml__v4.cs`](./export-pdf-bookmarks-to-xml__v4.cs) -- Export pdf bookmarks to xml  v4
+- [`extract-pdf-bookmark-titles-to-xml.cs`](./extract-pdf-bookmark-titles-to-xml.cs) -- Extract pdf bookmark titles to xml
+- [`extract-pdf-bookmarks-count-xml.cs`](./extract-pdf-bookmarks-count-xml.cs) -- Extract pdf bookmarks count xml
 - [`extract-pdf-bookmarks-to-json.cs`](./extract-pdf-bookmarks-to-json.cs) -- Extract pdf bookmarks to json
+- [`extract-pdf-bookmarks-to-xml-report.cs`](./extract-pdf-bookmarks-to-xml-report.cs) -- Extract pdf bookmarks to xml report
+- [`extract-pdf-bookmarks-to-xml.cs`](./extract-pdf-bookmarks-to-xml.cs) -- Extract pdf bookmarks to xml
+- [`extract-pdf-bookmarks-to-xml__v2.cs`](./extract-pdf-bookmarks-to-xml__v2.cs) -- Extract pdf bookmarks to xml  v2
 - [`import-bookmarks-from-csv.cs`](./import-bookmarks-from-csv.cs) -- Import bookmarks from csv
 - [`import-bookmarks-from-database.cs`](./import-bookmarks-from-database.cs) -- Import bookmarks from database
 - [`import-bookmarks-from-json.cs`](./import-bookmarks-from-json.cs) -- Import bookmarks from json
+- [`import-bookmarks-xml-into-pdf.cs`](./import-bookmarks-xml-into-pdf.cs) -- Import bookmarks xml into pdf
+- [`import-export-pdf-bookmarks.cs`](./import-export-pdf-bookmarks.cs) -- Import export pdf bookmarks
+- [`import-export-pdf-bookmarks__v2.cs`](./import-export-pdf-bookmarks__v2.cs) -- Import export pdf bookmarks  v2
+- [`import-hierarchical-bookmarks-into-pdf.cs`](./import-hierarchical-bookmarks-into-pdf.cs) -- Import hierarchical bookmarks into pdf
+- [`import-modify-export-pdf-bookmarks.cs`](./import-modify-export-pdf-bookmarks.cs) -- Import modify export pdf bookmarks
+- [`import-modify-pdf-bookmarks.cs`](./import-modify-pdf-bookmarks.cs) -- Import modify pdf bookmarks
 - [`import-ofd-bookmarks-to-pdf.cs`](./import-ofd-bookmarks-to-pdf.cs) -- Import ofd bookmarks to pdf
+- [`merge-pdf-bookmarks-from-multiple-xml.cs`](./merge-pdf-bookmarks-from-multiple-xml.cs) -- Merge pdf bookmarks from multiple xml
 - [`merge-pdf-bookmarks.cs`](./merge-pdf-bookmarks.cs) -- Merge pdf bookmarks
+- [`remove-all-bookmarks-from-pdf__v3.cs`](./remove-all-bookmarks-from-pdf__v3.cs) -- Remove all bookmarks from pdf  v3
 - [`remove-duplicate-bookmarks.cs`](./remove-duplicate-bookmarks.cs) -- Remove duplicate bookmarks
+- [`remove-specific-bookmark-from-pdf__v2.cs`](./remove-specific-bookmark-from-pdf__v2.cs) -- Remove specific bookmark from pdf  v2
+- [`rename-delete-pdf-bookmarks.cs`](./rename-delete-pdf-bookmarks.cs) -- Rename delete pdf bookmarks
+- [`rename-pdf-bookmark-export-xml.cs`](./rename-pdf-bookmark-export-xml.cs) -- Rename pdf bookmark export xml
+- [`rename-pdf-bookmark-using-pdfbookmarkeditor.cs`](./rename-pdf-bookmark-using-pdfbookmarkeditor.cs) -- Rename pdf bookmark using pdfbookmarkeditor
+- [`rename-pdf-bookmark.cs`](./rename-pdf-bookmark.cs) -- Rename pdf bookmark
 - [`rename-pdf-bookmarks-using-translation-dictionary.cs`](./rename-pdf-bookmarks-using-translation-dictionary.cs) -- Rename pdf bookmarks using translation dictionary
+- [`replace-pdf-bookmarks.cs`](./replace-pdf-bookmarks.cs) -- Replace pdf bookmarks
+- [`replace-pdf-bookmarks__v2.cs`](./replace-pdf-bookmarks__v2.cs) -- Replace pdf bookmarks  v2
 - [`set-bookmark-zoom-level-150-percent.cs`](./set-bookmark-zoom-level-150-percent.cs) -- Set bookmark zoom level 150 percent
 - [`update-bookmark-destination-to-page-10.cs`](./update-bookmark-destination-to-page-10.cs) -- Update bookmark destination to page 10
 - [`update-pdf-bookmark-title.cs`](./update-pdf-bookmark-title.cs) -- Update pdf bookmark title
+- [`update-pdf-bookmark-title__v3.cs`](./update-pdf-bookmark-title__v3.cs) -- Update pdf bookmark title  v3
 - [`validate-pdf-bookmark-count.cs`](./validate-pdf-bookmark-count.cs) -- Validate pdf bookmark count
 - [`validate-pdf-bookmarks-against-toc.cs`](./validate-pdf-bookmarks-against-toc.cs) -- Validate pdf bookmarks against toc
 

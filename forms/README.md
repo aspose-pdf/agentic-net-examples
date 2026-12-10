@@ -1,0 +1,221 @@
+# Forms
+
+> **Forms** in PDF using C# / .NET -- **202** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `forms`
+- Examples: 202
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`add-address-textbox-form-field.cs`](./add-address-textbox-form-field.cs) -- Add address textbox form field
+- [`add-address-textbox-form-field__v2.cs`](./add-address-textbox-form-field__v2.cs) -- Add address textbox form field  v2
+- [`add-agree-disagree-checkboxes.cs`](./add-agree-disagree-checkboxes.cs) -- Add agree disagree checkboxes
+- [`add-and-sign-pdf-signature-field.cs`](./add-and-sign-pdf-signature-field.cs) -- Add and sign pdf signature field
+- [`add-button-field-first-page-action.cs`](./add-button-field-first-page-action.cs) -- Add button field first page action
+- [`add-captioned-radio-button-to-pdf.cs`](./add-captioned-radio-button-to-pdf.cs) -- Add captioned radio button to pdf
+- [`add-checkbox-fields-to-pdf.cs`](./add-checkbox-fields-to-pdf.cs) -- Add checkbox fields to pdf
+- [`add-checked-checkbox-to-pdf.cs`](./add-checked-checkbox-to-pdf.cs) -- Add checked checkbox to pdf
+- [`add-combobox-form-field-to-pdf.cs`](./add-combobox-form-field-to-pdf.cs) -- Add combobox form field to pdf
+- [`add-combobox-to-pdf.cs`](./add-combobox-to-pdf.cs) -- Add combobox to pdf
+- [`add-country-combobox-to-pdf.cs`](./add-country-combobox-to-pdf.cs) -- Add country combobox to pdf
+- [`add-country-combobox-to-pdf__v2.cs`](./add-country-combobox-to-pdf__v2.cs) -- Add country combobox to pdf  v2
+- [`add-currency-combobox-to-pdf.cs`](./add-currency-combobox-to-pdf.cs) -- Add currency combobox to pdf
+- [`add-date-textbox-field-to-pdf.cs`](./add-date-textbox-field-to-pdf.cs) -- Add date textbox field to pdf
+- [`add-department-combobox-to-pdf.cs`](./add-department-combobox-to-pdf.cs) -- Add department combobox to pdf
+- [`add-email-textbox-form-field.cs`](./add-email-textbox-form-field.cs) -- Add email textbox form field
+- [`add-gender-radio-button-to-pdf.cs`](./add-gender-radio-button-to-pdf.cs) -- Add gender radio button to pdf
+- [`add-language-combobox-to-pdf.cs`](./add-language-combobox-to-pdf.cs) -- Add language combobox to pdf
+- [`add-language-combobox-to-pdf__v2.cs`](./add-language-combobox-to-pdf__v2.cs) -- Add language combobox to pdf  v2
+- [`add-language-combobox-to-pdf__v3.cs`](./add-language-combobox-to-pdf__v3.cs) -- Add language combobox to pdf  v3
+- [`add-listbox-form-field-to-pdf__v10.cs`](./add-listbox-form-field-to-pdf__v10.cs) -- Add listbox form field to pdf  v10
+- [`add-listbox-form-field-to-pdf__v6.cs`](./add-listbox-form-field-to-pdf__v6.cs) -- Add listbox form field to pdf  v6
+- [`add-listbox-form-field-to-pdf__v7.cs`](./add-listbox-form-field-to-pdf__v7.cs) -- Add listbox form field to pdf  v7
+- [`add-listbox-form-field-to-pdf__v8.cs`](./add-listbox-form-field-to-pdf__v8.cs) -- Add listbox form field to pdf  v8
+- [`add-listbox-form-field-to-pdf__v9.cs`](./add-listbox-form-field-to-pdf__v9.cs) -- Add listbox form field to pdf  v9
+- [`add-listbox-to-pdf-form__v2.cs`](./add-listbox-to-pdf-form__v2.cs) -- Add listbox to pdf form  v2
+- [`add-listbox-to-pdf-select-item.cs`](./add-listbox-to-pdf-select-item.cs) -- Add listbox to pdf select item
+- [`add-listbox-to-pdf-select-role.cs`](./add-listbox-to-pdf-select-role.cs) -- Add listbox to pdf select role
+- [`add-listbox-to-pdf.cs`](./add-listbox-to-pdf.cs) -- Add listbox to pdf
+- [`add-phone-textbox-form-field.cs`](./add-phone-textbox-form-field.cs) -- Add phone textbox form field
+- [`add-priority-combobox-to-pdf.cs`](./add-priority-combobox-to-pdf.cs) -- Add priority combobox to pdf
+- [`add-priority-radio-button-to-pdf.cs`](./add-priority-radio-button-to-pdf.cs) -- Add priority radio button to pdf
+- [`add-radio-button-field-to-pdf.cs`](./add-radio-button-field-to-pdf.cs) -- Add radio button field to pdf
+- [`add-radio-button-field-to-pdf__v2.cs`](./add-radio-button-field-to-pdf__v2.cs) -- Add radio button field to pdf  v2
+- [`add-radio-button-field-to-pdf__v3.cs`](./add-radio-button-field-to-pdf__v3.cs) -- Add radio button field to pdf  v3
+- [`add-radio-button-field-to-pdf__v4.cs`](./add-radio-button-field-to-pdf__v4.cs) -- Add radio button field to pdf  v4
+- [`add-signature-field-with-tooltip.cs`](./add-signature-field-with-tooltip.cs) -- Add signature field with tooltip
+- [`add-signature-field-with-tooltip__v2.cs`](./add-signature-field-with-tooltip__v2.cs) -- Add signature field with tooltip  v2
+- [`add-status-combobox-to-pdf.cs`](./add-status-combobox-to-pdf.cs) -- Add status combobox to pdf
+- [`add-submit-button-next-page-action.cs`](./add-submit-button-next-page-action.cs) -- Add submit button next page action
+- [`add-subscription-radio-button-to-pdf.cs`](./add-subscription-radio-button-to-pdf.cs) -- Add subscription radio button to pdf
+- [`add-template-page-to-acroform-pdf.cs`](./add-template-page-to-acroform-pdf.cs) -- Add template page to acroform pdf
+- [`add-textbox-form-field-to-pdf.cs`](./add-textbox-form-field-to-pdf.cs) -- Add textbox form field to pdf
+- [`add-textbox-form-field-to-pdf__v2.cs`](./add-textbox-form-field-to-pdf__v2.cs) -- Add textbox form field to pdf  v2
+- [`add-textbox-form-field-to-pdf__v3.cs`](./add-textbox-form-field-to-pdf__v3.cs) -- Add textbox form field to pdf  v3
+- [`add-textboxfield-with-tooltip-to-pdf.cs`](./add-textboxfield-with-tooltip-to-pdf.cs) -- Add textboxfield with tooltip to pdf
+- [`add-textboxfield-with-tooltip-to-pdf__v2.cs`](./add-textboxfield-with-tooltip-to-pdf__v2.cs) -- Add textboxfield with tooltip to pdf  v2
+- [`add-tooltip-to-pdf-form-field.cs`](./add-tooltip-to-pdf-form-field.cs) -- Add tooltip to pdf form field
+- [`add-weekday-checkboxes-to-pdf.cs`](./add-weekday-checkboxes-to-pdf.cs) -- Add weekday checkboxes to pdf
+- [`apply-defaultappearance-to-signature-field.cs`](./apply-defaultappearance-to-signature-field.cs) -- Apply defaultappearance to signature field
+- [`apply-impact-font-to-pdf-form-field.cs`](./apply-impact-font-to-pdf-form-field.cs) -- Apply impact font to pdf form field
+- [`change-acroform-field-font.cs`](./change-acroform-field-font.cs) -- Change acroform field font
+- [`clear-form-fields-from-page-16.cs`](./clear-form-fields-from-page-16.cs) -- Clear form fields from page 16
+- [`clear-form-fields-from-page.cs`](./clear-form-fields-from-page.cs) -- Clear form fields from page
+- [`clear-form-fields-page-11.cs`](./clear-form-fields-page-11.cs) -- Clear form fields page 11
+- [`clear-text-from-page-18.cs`](./clear-text-from-page-18.cs) -- Clear text from page 18
+- [`clear-text-in-form-on-page-8.cs`](./clear-text-in-form-on-page-8.cs) -- Clear text in form on page 8
+- [`clear-typewriter-form-text-on-page.cs`](./clear-typewriter-form-text-on-page.cs) -- Clear typewriter form text on page
+- [`clear-typewriter-form-text-page-23.cs`](./clear-typewriter-form-text-page-23.cs) -- Clear typewriter form text page 23
+- [`convert-xfa-to-acroform.cs`](./convert-xfa-to-acroform.cs) -- Convert xfa to acroform
+- [`create-acroform-checkbox-symbol.cs`](./create-acroform-checkbox-symbol.cs) -- Create acroform checkbox symbol
+- [`create-acroform-pdf-with-text-field.cs`](./create-acroform-pdf-with-text-field.cs) -- Create acroform pdf with text field
+- [`create-and-sign-pdf-with-signature-field.cs`](./create-and-sign-pdf-with-signature-field.cs) -- Create and sign pdf with signature field
+- [`create-empty-pdf-with-acroform.cs`](./create-empty-pdf-with-acroform.cs) -- Create empty pdf with acroform
+- [`create-grouped-checkboxes-pdf.cs`](./create-grouped-checkboxes-pdf.cs) -- Create grouped checkboxes pdf
+- [`create-next-page-button-on-pdf.cs`](./create-next-page-button-on-pdf.cs) -- Create next page button on pdf
+- [`create-numeric-textbox-field-pdf.cs`](./create-numeric-textbox-field-pdf.cs) -- Create numeric textbox field pdf
+- [`create-pdf-form-with-textbox-checkbox-combobox.cs`](./create-pdf-form-with-textbox-checkbox-combobox.cs) -- Create pdf form with textbox checkbox combobox
+- [`create-pdf-import-form-fields-from-json.cs`](./create-pdf-import-form-fields-from-json.cs) -- Create pdf import form fields from json
+- [`create-pdf-import-form-fields-from-json__v2.cs`](./create-pdf-import-form-fields-from-json__v2.cs) -- Create pdf import form fields from json  v2
+- [`create-pdf-import-form-fields-from-json__v3.cs`](./create-pdf-import-form-fields-from-json__v3.cs) -- Create pdf import form fields from json  v3
+- [`create-pdf-payment-method-radio-buttons.cs`](./create-pdf-payment-method-radio-buttons.cs) -- Create pdf payment method radio buttons
+- [`create-pdf-signature-field-in-memory.cs`](./create-pdf-signature-field-in-memory.cs) -- Create pdf signature field in memory
+- [`create-pdf-with-checkbox-fields.cs`](./create-pdf-with-checkbox-fields.cs) -- Create pdf with checkbox fields
+- [`create-pdf-with-checkboxes.cs`](./create-pdf-with-checkboxes.cs) -- Create pdf with checkboxes
+- [`create-pdf-with-combobox-size-selection.cs`](./create-pdf-with-combobox-size-selection.cs) -- Create pdf with combobox size selection
+- [`create-pdf-with-delivery-radio-button.cs`](./create-pdf-with-delivery-radio-button.cs) -- Create pdf with delivery radio button
+- [`create-pdf-with-digital-signature.cs`](./create-pdf-with-digital-signature.cs) -- Create pdf with digital signature
+- [`create-pdf-with-digital-signature__v2.cs`](./create-pdf-with-digital-signature__v2.cs) -- Create pdf with digital signature  v2
+- [`create-pdf-with-email-textbox-field.cs`](./create-pdf-with-email-textbox-field.cs) -- Create pdf with email textbox field
+- [`create-pdf-with-grouped-checkboxes.cs`](./create-pdf-with-grouped-checkboxes.cs) -- Create pdf with grouped checkboxes
+- [`create-pdf-with-grouped-checkboxes__v2.cs`](./create-pdf-with-grouped-checkboxes__v2.cs) -- Create pdf with grouped checkboxes  v2
+- [`create-pdf-with-grouped-checkboxes__v3.cs`](./create-pdf-with-grouped-checkboxes__v3.cs) -- Create pdf with grouped checkboxes  v3
+- [`create-pdf-with-grouped-yes-no-checkboxes.cs`](./create-pdf-with-grouped-yes-no-checkboxes.cs) -- Create pdf with grouped yes no checkboxes
+- [`create-pdf-with-radio-button.cs`](./create-pdf-with-radio-button.cs) -- Create pdf with radio button
+- [`create-pdf-with-radio-button__v2.cs`](./create-pdf-with-radio-button__v2.cs) -- Create pdf with radio button  v2
+- [`create-pdf-with-signature-field.cs`](./create-pdf-with-signature-field.cs) -- Create pdf with signature field
+- [`create-pdf-with-signature-field__v2.cs`](./create-pdf-with-signature-field__v2.cs) -- Create pdf with signature field  v2
+- [`create-pdf-with-textbox-form-field.cs`](./create-pdf-with-textbox-form-field.cs) -- Create pdf with textbox form field
+- [`create-pdf-with-textbox-form-field__v2.cs`](./create-pdf-with-textbox-form-field__v2.cs) -- Create pdf with textbox form field  v2
+- [`create-pdf-with-textbox-form-fields.cs`](./create-pdf-with-textbox-form-fields.cs) -- Create pdf with textbox form fields
+- [`delete-datepicker-form-field.cs`](./delete-datepicker-form-field.cs) -- Delete datepicker form field
+- [`delete-form-field-from-pdf__v3.cs`](./delete-form-field-from-pdf__v3.cs) -- Delete form field from pdf  v3
+- [`delete-form-field-from-pdf__v4.cs`](./delete-form-field-from-pdf__v4.cs) -- Delete form field from pdf  v4
+- [`delete-typewriter-fields-page-5.cs`](./delete-typewriter-fields-page-5.cs) -- Delete typewriter fields page 5
+- [`disable-checkbox-add-tooltip.cs`](./disable-checkbox-add-tooltip.cs) -- Disable checkbox add tooltip
+- [`export-acroform-data-to-fdf.cs`](./export-acroform-data-to-fdf.cs) -- Export acroform data to fdf
+- [`export-acroform-data-to-json.cs`](./export-acroform-data-to-json.cs) -- Export acroform data to json
+- [`export-acroform-data-to-xfdf__v2.cs`](./export-acroform-data-to-xfdf__v2.cs) -- Export acroform data to xfdf  v2
+- [`export-form-field-names-first-page.cs`](./export-form-field-names-first-page.cs) -- Export form field names first page
+- [`export-import-pdf-form-data-json.cs`](./export-import-pdf-form-data-json.cs) -- Export import pdf form data json
+- [`export-import-xfdf-form-data.cs`](./export-import-xfdf-form-data.cs) -- Export import xfdf form data
+- [`export-pdf-form-field-names-page-to-csv.cs`](./export-pdf-form-field-names-page-to-csv.cs) -- Export pdf form field names page to csv
+- [`extract-buttonfield-alternate-names.cs`](./extract-buttonfield-alternate-names.cs) -- Extract buttonfield alternate names
+- [`extract-textbox-max-length-metadata.cs`](./extract-textbox-max-length-metadata.cs) -- Extract textbox max length metadata
+- [`extract-xfa-form-field-names.cs`](./extract-xfa-form-field-names.cs) -- Extract xfa form field names
+- [`fill-acroform-fields-sample-data.cs`](./fill-acroform-fields-sample-data.cs) -- Fill acroform fields sample data
+- [`fill-pdf-textbox-field-add-tooltip.cs`](./fill-pdf-textbox-field-add-tooltip.cs) -- Fill pdf textbox field add tooltip
+- [`fill-xfa-form-fields.cs`](./fill-xfa-form-fields.cs) -- Fill xfa form fields
+- [`fill-xfa-pdf-form-from-json.cs`](./fill-xfa-pdf-form-from-json.cs) -- Fill xfa pdf form from json
+- [`flatten-all-form-fields.cs`](./flatten-all-form-fields.cs) -- Flatten all form fields
+- [`flatten-pdf-form-fields__v3.cs`](./flatten-pdf-form-fields__v3.cs) -- Flatten pdf form fields  v3
+- [`flatten-pdf-form-fields__v4.cs`](./flatten-pdf-form-fields__v4.cs) -- Flatten pdf form fields  v4
+- [`generate-form-fields-page-12-report.cs`](./generate-form-fields-page-12-report.cs) -- Generate form fields page 12 report
+- [`import-acroform-data-from-xml__v2.cs`](./import-acroform-data-from-xml__v2.cs) -- Import acroform data from xml  v2
+- [`import-fdf-data-into-pdf__v2.cs`](./import-fdf-data-into-pdf__v2.cs) -- Import fdf data into pdf  v2
+- [`import-form-field-from-json-to-pdf.cs`](./import-form-field-from-json-to-pdf.cs) -- Import form field from json to pdf
+- [`import-form-fields-from-json.cs`](./import-form-fields-from-json.cs) -- Import form fields from json
+- [`import-json-data-into-pdf-acroform__v2.cs`](./import-json-data-into-pdf-acroform__v2.cs) -- Import json data into pdf acroform  v2
+- [`import-json-data-into-pdf-form-fields.cs`](./import-json-data-into-pdf-form-fields.cs) -- Import json data into pdf form fields
+- [`import-json-field-value-into-pdf-form.cs`](./import-json-field-value-into-pdf-form.cs) -- Import json field value into pdf form
+- [`import-json-value-into-pdf-form-field.cs`](./import-json-value-into-pdf-form-field.cs) -- Import json value into pdf form field
+- [`import-pdf-form-fields-from-json.cs`](./import-pdf-form-fields-from-json.cs) -- Import pdf form fields from json
+- [`import-pdf-form-fields-from-json__v2.cs`](./import-pdf-form-fields-from-json__v2.cs) -- Import pdf form fields from json  v2
+- [`import-xfdf-data-into-pdf.cs`](./import-xfdf-data-into-pdf.cs) -- Import xfdf data into pdf
+- [`list-form-field-names-page-17.cs`](./list-form-field-names-page-17.cs) -- List form field names page 17
+- [`list-form-field-names-page3-csv.cs`](./list-form-field-names-page3-csv.cs) -- List form field names page3 csv
+- [`load-pdf-with-dynamic-xfa-form.cs`](./load-pdf-with-dynamic-xfa-form.cs) -- Load pdf with dynamic xfa form
+- [`populate-pdf-acroform-from-json.cs`](./populate-pdf-acroform-from-json.cs) -- Populate pdf acroform from json
+- [`read-notes-field-max-length.cs`](./read-notes-field-max-length.cs) -- Read notes field max length
+- [`read-textboxfield-max-length-to-file.cs`](./read-textboxfield-max-length-to-file.cs) -- Read textboxfield max length to file
+- [`remove-acroform-fields-from-pdf.cs`](./remove-acroform-fields-from-pdf.cs) -- Remove acroform fields from pdf
+- [`remove-form-field-from-pdf__v12.cs`](./remove-form-field-from-pdf__v12.cs) -- Remove form field from pdf  v12
+- [`remove-form-field-from-pdf__v13.cs`](./remove-form-field-from-pdf__v13.cs) -- Remove form field from pdf  v13
+- [`remove-form-fields-from-page-ten.cs`](./remove-form-fields-from-page-ten.cs) -- Remove form fields from page ten
+- [`remove-form-fields-from-page__v2.cs`](./remove-form-fields-from-page__v2.cs) -- Remove form fields from page  v2
+- [`remove-form-fields-from-specific-pdf-page.cs`](./remove-form-fields-from-specific-pdf-page.cs) -- Remove form fields from specific pdf page
+- [`remove-specific-acroform-fields.cs`](./remove-specific-acroform-fields.cs) -- Remove specific acroform fields
+- [`remove-text-from-page-13-pdf.cs`](./remove-text-from-page-13-pdf.cs) -- Remove text from page 13 pdf
+- [`remove-text-from-page-14.cs`](./remove-text-from-page-14.cs) -- Remove text from page 14
+- [`remove-text-from-specific-pdf-page.cs`](./remove-text-from-specific-pdf-page.cs) -- Remove text from specific pdf page
+- [`remove-text-from-specific-pdf-page__v2.cs`](./remove-text-from-specific-pdf-page__v2.cs) -- Remove text from specific pdf page  v2
+- [`remove-typewriter-form-text-page-7.cs`](./remove-typewriter-form-text-page-7.cs) -- Remove typewriter form text page 7
+- [`remove-typewriter-form-text-page-two.cs`](./remove-typewriter-form-text-page-two.cs) -- Remove typewriter form text page two
+- [`retrieve-textbox-maxlen-write-file.cs`](./retrieve-textbox-maxlen-write-file.cs) -- Retrieve textbox maxlen write file
+- [`select-listbox-item-in-pdf-form.cs`](./select-listbox-item-in-pdf-form.cs) -- Select listbox item in pdf form
+- [`set-birthdate-field-appearance.cs`](./set-birthdate-field-appearance.cs) -- Set birthdate field appearance
+- [`set-checkbox-field-tooltip.cs`](./set-checkbox-field-tooltip.cs) -- Set checkbox field tooltip
+- [`set-checkbox-field-tooltip__v2.cs`](./set-checkbox-field-tooltip__v2.cs) -- Set checkbox field tooltip  v2
+- [`set-combobox-selection-and-tooltip.cs`](./set-combobox-selection-and-tooltip.cs) -- Set combobox selection and tooltip
+- [`set-combobox-selection-in-pdf-form.cs`](./set-combobox-selection-in-pdf-form.cs) -- Set combobox selection in pdf form
+- [`set-combobox-selection-tooltip.cs`](./set-combobox-selection-tooltip.cs) -- Set combobox selection tooltip
+- [`set-combobox-selection-tooltip__v2.cs`](./set-combobox-selection-tooltip__v2.cs) -- Set combobox selection tooltip  v2
+- [`set-combobox-value-and-tooltip.cs`](./set-combobox-value-and-tooltip.cs) -- Set combobox value and tooltip
+- [`set-default-appearance-for-pdf-form-field.cs`](./set-default-appearance-for-pdf-form-field.cs) -- Set default appearance for pdf form field
+- [`set-default-appearance-textbox-field.cs`](./set-default-appearance-textbox-field.cs) -- Set default appearance textbox field
+- [`set-font-appearance-for-pdf-form-field.cs`](./set-font-appearance-for-pdf-form-field.cs) -- Set font appearance for pdf form field
+- [`set-font-color-addressfield.cs`](./set-font-color-addressfield.cs) -- Set font color addressfield
+- [`set-form-field-default-appearance.cs`](./set-form-field-default-appearance.cs) -- Set form field default appearance
+- [`set-listbox-selected-item-in-pdf-form.cs`](./set-listbox-selected-item-in-pdf-form.cs) -- Set listbox selected item in pdf form
+- [`set-listbox-selected-item-tooltip.cs`](./set-listbox-selected-item-tooltip.cs) -- Set listbox selected item tooltip
+- [`set-listbox-selection-and-tooltip.cs`](./set-listbox-selection-and-tooltip.cs) -- Set listbox selection and tooltip
+- [`set-listbox-selection-in-pdf-form.cs`](./set-listbox-selection-in-pdf-form.cs) -- Set listbox selection in pdf form
+- [`set-listbox-selection-in-pdf-form__v2.cs`](./set-listbox-selection-in-pdf-form__v2.cs) -- Set listbox selection in pdf form  v2
+- [`set-listbox-selection-tooltip.cs`](./set-listbox-selection-tooltip.cs) -- Set listbox selection tooltip
+- [`set-listbox-selection-tooltip__v2.cs`](./set-listbox-selection-tooltip__v2.cs) -- Set listbox selection tooltip  v2
+- [`set-listbox-selection-tooltip__v3.cs`](./set-listbox-selection-tooltip__v3.cs) -- Set listbox selection tooltip  v3
+- [`set-listbox-selection-tooltip__v4.cs`](./set-listbox-selection-tooltip__v4.cs) -- Set listbox selection tooltip  v4
+- [`set-pdf-checkbox-and-tooltip.cs`](./set-pdf-checkbox-and-tooltip.cs) -- Set pdf checkbox and tooltip
+- [`set-pdf-checkbox-and-tooltip__v2.cs`](./set-pdf-checkbox-and-tooltip__v2.cs) -- Set pdf checkbox and tooltip  v2
+- [`set-pdf-checkbox-checked.cs`](./set-pdf-checkbox-checked.cs) -- Set pdf checkbox checked
+- [`set-pdf-checkbox-tooltip.cs`](./set-pdf-checkbox-tooltip.cs) -- Set pdf checkbox tooltip
+- [`set-radio-button-value-and-tooltip.cs`](./set-radio-button-value-and-tooltip.cs) -- Set radio button value and tooltip
+- [`set-radio-button-value-and-tooltip__v2.cs`](./set-radio-button-value-and-tooltip__v2.cs) -- Set radio button value and tooltip  v2
+- [`set-radio-button-value-and-tooltip__v3.cs`](./set-radio-button-value-and-tooltip__v3.cs) -- Set radio button value and tooltip  v3
+- [`set-radio-button-value-in-pdf-form.cs`](./set-radio-button-value-in-pdf-form.cs) -- Set radio button value in pdf form
+- [`set-radio-button-value-in-pdf-form__v2.cs`](./set-radio-button-value-in-pdf-form__v2.cs) -- Set radio button value in pdf form  v2
+- [`set-radio-button-value-tooltip.cs`](./set-radio-button-value-tooltip.cs) -- Set radio button value tooltip
+- [`set-radiobutton-value-and-tooltip.cs`](./set-radiobutton-value-and-tooltip.cs) -- Set radiobutton value and tooltip
+- [`set-radiobutton-value-tooltip-pdf.cs`](./set-radiobutton-value-tooltip-pdf.cs) -- Set radiobutton value tooltip pdf
+- [`set-radiobutton-value-tooltip.cs`](./set-radiobutton-value-tooltip.cs) -- Set radiobutton value tooltip
+- [`set-shipping-combobox-express.cs`](./set-shipping-combobox-express.cs) -- Set shipping combobox express
+- [`set-textbox-field-appearance.cs`](./set-textbox-field-appearance.cs) -- Set textbox field appearance
+- [`set-textbox-field-value-and-tooltip.cs`](./set-textbox-field-value-and-tooltip.cs) -- Set textbox field value and tooltip
+- [`set-textbox-maxlen.cs`](./set-textbox-maxlen.cs) -- Set textbox maxlen
+- [`set-textbox-value-and-tooltip.cs`](./set-textbox-value-and-tooltip.cs) -- Set textbox value and tooltip
+- [`set-textbox-value-tooltip-pdf-form.cs`](./set-textbox-value-tooltip-pdf-form.cs) -- Set textbox value tooltip pdf form
+- [`set-textboxfield-appearance-defaultappearance.cs`](./set-textboxfield-appearance-defaultappearance.cs) -- Set textboxfield appearance defaultappearance
+- [`set-textboxfield-value-in-pdf-form.cs`](./set-textboxfield-value-in-pdf-form.cs) -- Set textboxfield value in pdf form
+- [`set-textboxfield-value-tooltip.cs`](./set-textboxfield-value-tooltip.cs) -- Set textboxfield value tooltip
+- [`set-xfa-fields-in-pdf.cs`](./set-xfa-fields-in-pdf.cs) -- Set xfa fields in pdf
+- [`sign-pdf-field-add-tooltip.cs`](./sign-pdf-field-add-tooltip.cs) -- Sign pdf field add tooltip
+- [`sign-pdf-form-field-set-tooltip.cs`](./sign-pdf-form-field-set-tooltip.cs) -- Sign pdf form field set tooltip
+- [`sign-pdf-form-field-with-tooltip.cs`](./sign-pdf-form-field-with-tooltip.cs) -- Sign pdf form field with tooltip
+- [`sign-pdf-form-field-with-tooltip__v2.cs`](./sign-pdf-form-field-with-tooltip__v2.cs) -- Sign pdf form field with tooltip  v2
+- [`sign-pdf-form-field-with-tooltip__v3.cs`](./sign-pdf-form-field-with-tooltip__v3.cs) -- Sign pdf form field with tooltip  v3
+- [`sign-pdf-signature-field-with-tooltip.cs`](./sign-pdf-signature-field-with-tooltip.cs) -- Sign pdf signature field with tooltip
+- [`unset-checkbox-add-tooltip-pdf-form.cs`](./unset-checkbox-add-tooltip-pdf-form.cs) -- Unset checkbox add tooltip pdf form
+- [`update-email-textboxfield-tooltip.cs`](./update-email-textboxfield-tooltip.cs) -- Update email textboxfield tooltip
+- [`update-pdf-form-textbox-value-tooltip.cs`](./update-pdf-form-textbox-value-tooltip.cs) -- Update pdf form textbox value tooltip
+- [`update-textbox-field-in-pdf-form.cs`](./update-textbox-field-in-pdf-form.cs) -- Update textbox field in pdf form
+- [`update-textboxfield-value-tooltip.cs`](./update-textboxfield-value-tooltip.cs) -- Update textboxfield value tooltip
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.

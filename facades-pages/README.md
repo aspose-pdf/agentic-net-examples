@@ -1,10 +1,10 @@
 # Facades pages
 
-> **Facades pages** in PDF using C# / .NET -- **114** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades pages** in PDF using C# / .NET -- **452** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 - Category: `facades-pages`
-- Examples: 114
-- NuGet: `Aspose.PDF 26.10.0` -- target `net10.0`
+- Examples: 452
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 
@@ -13,31 +13,45 @@
 - [`add-20-percent-margins-to-pdf-pages.cs`](./add-20-percent-margins-to-pdf-pages.cs) -- Add 20 percent margins to pdf pages
 - [`add-5-percent-margins-and-print-pdf.cs`](./add-5-percent-margins-and-print-pdf.cs) -- Add 5 percent margins and print pdf
 - [`add-fade-transition-to-pdf-page.cs`](./add-fade-transition-to-pdf-page.cs) -- Add fade transition to pdf page
+- [`add-page-break-to-pdf.cs`](./add-page-break-to-pdf.cs) -- Add page break to pdf
+- [`add-page-break-to-pdf__v2.cs`](./add-page-break-to-pdf__v2.cs) -- Add page break to pdf  v2
+- [`adjust-page-rotation-and-margins.cs`](./adjust-page-rotation-and-margins.cs) -- Adjust page rotation and margins
 - [`adjust-page-zoom-based-on-word-count.cs`](./adjust-page-zoom-based-on-word-count.cs) -- Adjust page zoom based on word count
 - [`align-page-three-vertically-top.cs`](./align-page-three-vertically-top.cs) -- Align page three vertically top
 - [`align-page-two-left.cs`](./align-page-two-left.cs) -- Align page two left
+- [`apply-20-percent-margins-to-page-9.cs`](./apply-20-percent-margins-to-page-9.cs) -- Apply 20 percent margins to page 9
+- [`apply-blinds-transition-to-pdf-page.cs`](./apply-blinds-transition-to-pdf-page.cs) -- Apply blinds transition to pdf page
 - [`apply-custom-page-transitions.cs`](./apply-custom-page-transitions.cs) -- Apply custom page transitions
 - [`apply-different-zoom-levels-to-pdf-pages.cs`](./apply-different-zoom-levels-to-pdf-pages.cs) -- Apply different zoom levels to pdf pages
 - [`apply-dissolve-transition-to-pdf-page.cs`](./apply-dissolve-transition-to-pdf-page.cs) -- Apply dissolve transition to pdf page
 - [`apply-fade-transition-to-all-pdf-pages.cs`](./apply-fade-transition-to-all-pdf-pages.cs) -- Apply fade transition to all pdf pages
+- [`apply-fade-transition-to-pdf-page.cs`](./apply-fade-transition-to-pdf-page.cs) -- Apply fade transition to pdf page
 - [`apply-horizontal-alignment-to-pdf-pages.cs`](./apply-horizontal-alignment-to-pdf-pages.cs) -- Apply horizontal alignment to pdf pages
 - [`apply-page-adjustments-from-json.cs`](./apply-page-adjustments-from-json.cs) -- Apply page adjustments from json
+- [`apply-page-transition-to-specific-pdf-pages.cs`](./apply-page-transition-to-specific-pdf-pages.cs) -- Apply page transition to specific pdf pages
+- [`apply-page-transition-to-specific-pdf-pages__v2.cs`](./apply-page-transition-to-specific-pdf-pages__v2.cs) -- Apply page transition to specific pdf pages  v2
 - [`apply-page-transitions-by-index.cs`](./apply-page-transitions-by-index.cs) -- Apply page transitions by index
 - [`apply-rotation-size-zoom-to-pdf-pages.cs`](./apply-rotation-size-zoom-to-pdf-pages.cs) -- Apply rotation size zoom to pdf pages
 - [`apply-transition-to-odd-pages.cs`](./apply-transition-to-odd-pages.cs) -- Apply transition to odd pages
+- [`apply-transition-to-pdf-pages.cs`](./apply-transition-to-pdf-pages.cs) -- Apply transition to pdf pages
 - [`apply-vertical-alignment-to-selected-pdf-pages.cs`](./apply-vertical-alignment-to-selected-pdf-pages.cs) -- Apply vertical alignment to selected pdf pages
 - [`apply-zoom-to-non-consecutive-pdf-pages.cs`](./apply-zoom-to-non-consecutive-pdf-pages.cs) -- Apply zoom to non consecutive pdf pages
+- [`apply-zoom-to-page-3-pdfpageeditor.cs`](./apply-zoom-to-page-3-pdfpageeditor.cs) -- Apply zoom to page 3 pdfpageeditor
+- [`apply-zoom-to-specific-pdf-page.cs`](./apply-zoom-to-specific-pdf-page.cs) -- Apply zoom to specific pdf page
 - [`assign-page-transitions-by-content.cs`](./assign-page-transitions-by-content.cs) -- Assign page transitions by content
 - [`audit-pdf-page-dimensions-rotation.cs`](./audit-pdf-page-dimensions-rotation.cs) -- Audit pdf page dimensions rotation
 - [`batch-adjust-pdf-page-size.cs`](./batch-adjust-pdf-page-size.cs) -- Batch adjust pdf page size
 - [`batch-convert-pdfs-to-a4.cs`](./batch-convert-pdfs-to-a4.cs) -- Batch convert pdfs to a4
 - [`batch-rotate-first-page-pdfs.cs`](./batch-rotate-first-page-pdfs.cs) -- Batch rotate first page pdfs
+- [`batch-rotate-specific-pdf-pages.cs`](./batch-rotate-specific-pdf-pages.cs) -- Batch rotate specific pdf pages
 - [`batch-set-fade-transition-pdf-slideshow.cs`](./batch-set-fade-transition-pdf-slideshow.cs) -- Batch set fade transition pdf slideshow
+- [`center-align-pdf-page-using-pdfpageeditor.cs`](./center-align-pdf-page-using-pdfpageeditor.cs) -- Center align pdf page using pdfpageeditor
 - [`center-page-content-horizontally.cs`](./center-page-content-horizontally.cs) -- Center page content horizontally
 - [`center-page-content-set-display-duration.cs`](./center-page-content-set-display-duration.cs) -- Center page content set display duration
 - [`chain-page-rotation-size-zoom-modifications.cs`](./chain-page-rotation-size-zoom-modifications.cs) -- Chain page rotation size zoom modifications
 - [`change-pdf-page-size-and-undo.cs`](./change-pdf-page-size-and-undo.cs) -- Change pdf page size and undo
 - [`change-pdf-page-size-to-a3.cs`](./change-pdf-page-size-to-a3.cs) -- Change pdf page size to a3
+- [`change-pdf-page-size-to-ledger.cs`](./change-pdf-page-size-to-ledger.cs) -- Change pdf page size to ledger
 - [`combine-page-rotation-zoom-presentation.cs`](./combine-page-rotation-zoom-presentation.cs) -- Combine page rotation zoom presentation
 - [`convert-pdf-pages-to-landscape.cs`](./convert-pdf-pages-to-landscape.cs) -- Convert pdf pages to landscape
 - [`convert-portrait-to-landscape.cs`](./convert-portrait-to-landscape.cs) -- Convert portrait to landscape
@@ -49,50 +63,343 @@
 - [`edit-pdf-in-memory-using-pdfpageeditor__v2.cs`](./edit-pdf-in-memory-using-pdfpageeditor__v2.cs) -- Edit pdf in memory using pdfpageeditor  v2
 - [`edit-pdf-page-zoom-save.cs`](./edit-pdf-page-zoom-save.cs) -- Edit pdf page zoom save
 - [`edit-pdf-pages-save-new-file.cs`](./edit-pdf-pages-save-new-file.cs) -- Edit pdf pages save new file
+- [`export-page3-dimensions-to-csv.cs`](./export-page3-dimensions-to-csv.cs) -- Export page3 dimensions to csv
+- [`export-pdf-page-boxes-to-csv.cs`](./export-pdf-page-boxes-to-csv.cs) -- Export pdf page boxes to csv
+- [`export-pdf-page-boxes-to-csv__v2.cs`](./export-pdf-page-boxes-to-csv__v2.cs) -- Export pdf page boxes to csv  v2
+- [`export-pdf-page-boxes-to-csv__v3.cs`](./export-pdf-page-boxes-to-csv__v3.cs) -- Export pdf page boxes to csv  v3
+- [`export-pdf-page-size-rotation-to-csv.cs`](./export-pdf-page-size-rotation-to-csv.cs) -- Export pdf page size rotation to csv
+- [`export-trimbox-cropbox-to-csv.cs`](./export-trimbox-cropbox-to-csv.cs) -- Export trimbox cropbox to csv
+- [`extract-artbox-cropbox-page13.cs`](./extract-artbox-cropbox-page13.cs) -- Extract artbox cropbox page13
+- [`extract-artbox-dimensions-to-csv.cs`](./extract-artbox-dimensions-to-csv.cs) -- Extract artbox dimensions to csv
+- [`extract-bleedbox-of-pdf-page.cs`](./extract-bleedbox-of-pdf-page.cs) -- Extract bleedbox of pdf page
+- [`extract-media-box-to-json.cs`](./extract-media-box-to-json.cs) -- Extract media box to json
+- [`extract-page-box-dimensions-to-csv.cs`](./extract-page-box-dimensions-to-csv.cs) -- Extract page box dimensions to csv
+- [`extract-page-box-dimensions-to-json.cs`](./extract-page-box-dimensions-to-json.cs) -- Extract page box dimensions to json
+- [`extract-page-dimensions-rotation-mediabox.cs`](./extract-page-dimensions-rotation-mediabox.cs) -- Extract page dimensions rotation mediabox
+- [`extract-pdf-page-box-dimensions.cs`](./extract-pdf-page-box-dimensions.cs) -- Extract pdf page box dimensions
+- [`extract-pdf-page-boxes.cs`](./extract-pdf-page-boxes.cs) -- Extract pdf page boxes
+- [`extract-pdf-page-sizes-rotations-csv.cs`](./extract-pdf-page-sizes-rotations-csv.cs) -- Extract pdf page sizes rotations csv
 - [`extract-rotate-selected-pdf-pages.cs`](./extract-rotate-selected-pdf-pages.cs) -- Extract rotate selected pdf pages
+- [`extract-trim-art-bleed-boxes.cs`](./extract-trim-art-bleed-boxes.cs) -- Extract trim art bleed boxes
+- [`extract-trim-bleed-box-sizes.cs`](./extract-trim-bleed-box-sizes.cs) -- Extract trim bleed box sizes
+- [`extract-trim-box-dimensions.cs`](./extract-trim-box-dimensions.cs) -- Extract trim box dimensions
+- [`extract-trim-box-size-page-2.cs`](./extract-trim-box-size-page-2.cs) -- Extract trim box size page 2
+- [`generate-pdf-page-count-report.cs`](./generate-pdf-page-count-report.cs) -- Generate pdf page count report
+- [`get-bleedbox-size-page-5.cs`](./get-bleedbox-size-page-5.cs) -- Get bleedbox size page 5
+- [`get-media-box-size-page9-csv.cs`](./get-media-box-size-page9-csv.cs) -- Get media box size page9 csv
+- [`get-page-6-dimensions.cs`](./get-page-6-dimensions.cs) -- Get page 6 dimensions
+- [`get-page-rotation-using-pdfpageeditor.cs`](./get-page-rotation-using-pdfpageeditor.cs) -- Get page rotation using pdfpageeditor
+- [`get-page-rotation.cs`](./get-page-rotation.cs) -- Get page rotation
+- [`get-pdf-page-count-save-to-text.cs`](./get-pdf-page-count-save-to-text.cs) -- Get pdf page count save to text
+- [`get-pdf-page-rotation-report.cs`](./get-pdf-page-rotation-report.cs) -- Get pdf page rotation report
+- [`get-pdf-page-rotation.cs`](./get-pdf-page-rotation.cs) -- Get pdf page rotation
+- [`get-pdf-page-size-to-csv.cs`](./get-pdf-page-size-to-csv.cs) -- Get pdf page size to csv
 - [`get-pdf-page-size-with-error-handling.cs`](./get-pdf-page-size-with-error-handling.cs) -- Get pdf page size with error handling
 - [`handle-invalid-rotation-value.cs`](./handle-invalid-rotation-value.cs) -- Handle invalid rotation value
+- [`horizontally-center-specific-pdf-pages.cs`](./horizontally-center-specific-pdf-pages.cs) -- Horizontally center specific pdf pages
 - [`hybrid-content-resize-mixed-margins.cs`](./hybrid-content-resize-mixed-margins.cs) -- Hybrid content resize mixed margins
 - [`incremental-update-pdf-text-annotation.cs`](./incremental-update-pdf-text-annotation.cs) -- Incremental update pdf text annotation
+- [`insert-multiple-page-breaks-pdf.cs`](./insert-multiple-page-breaks-pdf.cs) -- Insert multiple page breaks pdf
+- [`insert-page-break-into-pdf.cs`](./insert-page-break-into-pdf.cs) -- Insert page break into pdf
+- [`insert-page-break-using-streams.cs`](./insert-page-break-using-streams.cs) -- Insert page break using streams
+- [`insert-page-range-into-pdf-at-specific-position.cs`](./insert-page-range-into-pdf-at-specific-position.cs) -- Insert page range into pdf at specific position
+- [`insert-page-range-into-pdf__v3.cs`](./insert-page-range-into-pdf__v3.cs) -- Insert page range into pdf  v3
+- [`insert-pages-2-6-into-pdf-at-page-92.cs`](./insert-pages-2-6-into-pdf-at-page-92.cs) -- Insert pages 2 6 into pdf at page 92
+- [`insert-pages-from-one-pdf-into-another.cs`](./insert-pages-from-one-pdf-into-another.cs) -- Insert pages from one pdf into another
+- [`insert-pages-from-one-pdf-into-another__v2.cs`](./insert-pages-from-one-pdf-into-another__v2.cs) -- Insert pages from one pdf into another  v2
+- [`insert-pages-from-one-pdf-into-another__v3.cs`](./insert-pages-from-one-pdf-into-another__v3.cs) -- Insert pages from one pdf into another  v3
+- [`insert-pages-from-one-pdf-into-another__v4.cs`](./insert-pages-from-one-pdf-into-another__v4.cs) -- Insert pages from one pdf into another  v4
+- [`insert-pages-from-one-pdf-into-another__v5.cs`](./insert-pages-from-one-pdf-into-another__v5.cs) -- Insert pages from one pdf into another  v5
+- [`insert-pages-from-one-pdf-into-another__v6.cs`](./insert-pages-from-one-pdf-into-another__v6.cs) -- Insert pages from one pdf into another  v6
+- [`insert-pages-from-source-into-target-pdf.cs`](./insert-pages-from-source-into-target-pdf.cs) -- Insert pages from source into target pdf
+- [`insert-pages-from-source-into-target-pdf__v10.cs`](./insert-pages-from-source-into-target-pdf__v10.cs) -- Insert pages from source into target pdf  v10
+- [`insert-pages-from-source-into-target-pdf__v11.cs`](./insert-pages-from-source-into-target-pdf__v11.cs) -- Insert pages from source into target pdf  v11
+- [`insert-pages-from-source-into-target-pdf__v2.cs`](./insert-pages-from-source-into-target-pdf__v2.cs) -- Insert pages from source into target pdf  v2
+- [`insert-pages-from-source-into-target-pdf__v3.cs`](./insert-pages-from-source-into-target-pdf__v3.cs) -- Insert pages from source into target pdf  v3
+- [`insert-pages-from-source-into-target-pdf__v4.cs`](./insert-pages-from-source-into-target-pdf__v4.cs) -- Insert pages from source into target pdf  v4
+- [`insert-pages-from-source-into-target-pdf__v5.cs`](./insert-pages-from-source-into-target-pdf__v5.cs) -- Insert pages from source into target pdf  v5
+- [`insert-pages-from-source-into-target-pdf__v6.cs`](./insert-pages-from-source-into-target-pdf__v6.cs) -- Insert pages from source into target pdf  v6
+- [`insert-pages-from-source-into-target-pdf__v7.cs`](./insert-pages-from-source-into-target-pdf__v7.cs) -- Insert pages from source into target pdf  v7
+- [`insert-pages-from-source-into-target-pdf__v8.cs`](./insert-pages-from-source-into-target-pdf__v8.cs) -- Insert pages from source into target pdf  v8
+- [`insert-pages-from-source-into-target-pdf__v9.cs`](./insert-pages-from-source-into-target-pdf__v9.cs) -- Insert pages from source into target pdf  v9
+- [`insert-pages-from-source-into-target.cs`](./insert-pages-from-source-into-target.cs) -- Insert pages from source into target
+- [`insert-pages-from-source-into-target__v10.cs`](./insert-pages-from-source-into-target__v10.cs) -- Insert pages from source into target  v10
+- [`insert-pages-from-source-into-target__v2.cs`](./insert-pages-from-source-into-target__v2.cs) -- Insert pages from source into target  v2
+- [`insert-pages-from-source-into-target__v3.cs`](./insert-pages-from-source-into-target__v3.cs) -- Insert pages from source into target  v3
+- [`insert-pages-from-source-into-target__v4.cs`](./insert-pages-from-source-into-target__v4.cs) -- Insert pages from source into target  v4
+- [`insert-pages-from-source-into-target__v5.cs`](./insert-pages-from-source-into-target__v5.cs) -- Insert pages from source into target  v5
+- [`insert-pages-from-source-into-target__v6.cs`](./insert-pages-from-source-into-target__v6.cs) -- Insert pages from source into target  v6
+- [`insert-pages-from-source-into-target__v7.cs`](./insert-pages-from-source-into-target__v7.cs) -- Insert pages from source into target  v7
+- [`insert-pages-from-source-into-target__v8.cs`](./insert-pages-from-source-into-target__v8.cs) -- Insert pages from source into target  v8
+- [`insert-pages-from-source-into-target__v9.cs`](./insert-pages-from-source-into-target__v9.cs) -- Insert pages from source into target  v9
+- [`insert-pages-into-pdf-at-position.cs`](./insert-pages-into-pdf-at-position.cs) -- Insert pages into pdf at position
+- [`insert-pages-into-pdf-at-position__v2.cs`](./insert-pages-into-pdf-at-position__v2.cs) -- Insert pages into pdf at position  v2
+- [`insert-pages-into-pdf-at-specific-position.cs`](./insert-pages-into-pdf-at-specific-position.cs) -- Insert pages into pdf at specific position
+- [`insert-pages-into-pdf-at-specific-position__v10.cs`](./insert-pages-into-pdf-at-specific-position__v10.cs) -- Insert pages into pdf at specific position  v10
+- [`insert-pages-into-pdf-at-specific-position__v11.cs`](./insert-pages-into-pdf-at-specific-position__v11.cs) -- Insert pages into pdf at specific position  v11
+- [`insert-pages-into-pdf-at-specific-position__v12.cs`](./insert-pages-into-pdf-at-specific-position__v12.cs) -- Insert pages into pdf at specific position  v12
+- [`insert-pages-into-pdf-at-specific-position__v13.cs`](./insert-pages-into-pdf-at-specific-position__v13.cs) -- Insert pages into pdf at specific position  v13
+- [`insert-pages-into-pdf-at-specific-position__v14.cs`](./insert-pages-into-pdf-at-specific-position__v14.cs) -- Insert pages into pdf at specific position  v14
+- [`insert-pages-into-pdf-at-specific-position__v15.cs`](./insert-pages-into-pdf-at-specific-position__v15.cs) -- Insert pages into pdf at specific position  v15
+- [`insert-pages-into-pdf-at-specific-position__v16.cs`](./insert-pages-into-pdf-at-specific-position__v16.cs) -- Insert pages into pdf at specific position  v16
+- [`insert-pages-into-pdf-at-specific-position__v17.cs`](./insert-pages-into-pdf-at-specific-position__v17.cs) -- Insert pages into pdf at specific position  v17
+- [`insert-pages-into-pdf-at-specific-position__v18.cs`](./insert-pages-into-pdf-at-specific-position__v18.cs) -- Insert pages into pdf at specific position  v18
+- [`insert-pages-into-pdf-at-specific-position__v19.cs`](./insert-pages-into-pdf-at-specific-position__v19.cs) -- Insert pages into pdf at specific position  v19
+- [`insert-pages-into-pdf-at-specific-position__v2.cs`](./insert-pages-into-pdf-at-specific-position__v2.cs) -- Insert pages into pdf at specific position  v2
+- [`insert-pages-into-pdf-at-specific-position__v20.cs`](./insert-pages-into-pdf-at-specific-position__v20.cs) -- Insert pages into pdf at specific position  v20
+- [`insert-pages-into-pdf-at-specific-position__v21.cs`](./insert-pages-into-pdf-at-specific-position__v21.cs) -- Insert pages into pdf at specific position  v21
+- [`insert-pages-into-pdf-at-specific-position__v22.cs`](./insert-pages-into-pdf-at-specific-position__v22.cs) -- Insert pages into pdf at specific position  v22
+- [`insert-pages-into-pdf-at-specific-position__v23.cs`](./insert-pages-into-pdf-at-specific-position__v23.cs) -- Insert pages into pdf at specific position  v23
+- [`insert-pages-into-pdf-at-specific-position__v3.cs`](./insert-pages-into-pdf-at-specific-position__v3.cs) -- Insert pages into pdf at specific position  v3
+- [`insert-pages-into-pdf-at-specific-position__v4.cs`](./insert-pages-into-pdf-at-specific-position__v4.cs) -- Insert pages into pdf at specific position  v4
+- [`insert-pages-into-pdf-at-specific-position__v5.cs`](./insert-pages-into-pdf-at-specific-position__v5.cs) -- Insert pages into pdf at specific position  v5
+- [`insert-pages-into-pdf-at-specific-position__v6.cs`](./insert-pages-into-pdf-at-specific-position__v6.cs) -- Insert pages into pdf at specific position  v6
+- [`insert-pages-into-pdf-at-specific-position__v7.cs`](./insert-pages-into-pdf-at-specific-position__v7.cs) -- Insert pages into pdf at specific position  v7
+- [`insert-pages-into-pdf-at-specific-position__v8.cs`](./insert-pages-into-pdf-at-specific-position__v8.cs) -- Insert pages into pdf at specific position  v8
+- [`insert-pages-into-pdf-at-specific-position__v9.cs`](./insert-pages-into-pdf-at-specific-position__v9.cs) -- Insert pages into pdf at specific position  v9
+- [`insert-pages-into-pdf-using-pdffileeditor.cs`](./insert-pages-into-pdf-using-pdffileeditor.cs) -- Insert pages into pdf using pdffileeditor
+- [`insert-pages-into-pdf-using-pdffileeditor__v10.cs`](./insert-pages-into-pdf-using-pdffileeditor__v10.cs) -- Insert pages into pdf using pdffileeditor  v10
+- [`insert-pages-into-pdf-using-pdffileeditor__v11.cs`](./insert-pages-into-pdf-using-pdffileeditor__v11.cs) -- Insert pages into pdf using pdffileeditor  v11
+- [`insert-pages-into-pdf-using-pdffileeditor__v12.cs`](./insert-pages-into-pdf-using-pdffileeditor__v12.cs) -- Insert pages into pdf using pdffileeditor  v12
+- [`insert-pages-into-pdf-using-pdffileeditor__v13.cs`](./insert-pages-into-pdf-using-pdffileeditor__v13.cs) -- Insert pages into pdf using pdffileeditor  v13
+- [`insert-pages-into-pdf-using-pdffileeditor__v2.cs`](./insert-pages-into-pdf-using-pdffileeditor__v2.cs) -- Insert pages into pdf using pdffileeditor  v2
+- [`insert-pages-into-pdf-using-pdffileeditor__v3.cs`](./insert-pages-into-pdf-using-pdffileeditor__v3.cs) -- Insert pages into pdf using pdffileeditor  v3
+- [`insert-pages-into-pdf-using-pdffileeditor__v4.cs`](./insert-pages-into-pdf-using-pdffileeditor__v4.cs) -- Insert pages into pdf using pdffileeditor  v4
+- [`insert-pages-into-pdf-using-pdffileeditor__v5.cs`](./insert-pages-into-pdf-using-pdffileeditor__v5.cs) -- Insert pages into pdf using pdffileeditor  v5
+- [`insert-pages-into-pdf-using-pdffileeditor__v6.cs`](./insert-pages-into-pdf-using-pdffileeditor__v6.cs) -- Insert pages into pdf using pdffileeditor  v6
+- [`insert-pages-into-pdf-using-pdffileeditor__v7.cs`](./insert-pages-into-pdf-using-pdffileeditor__v7.cs) -- Insert pages into pdf using pdffileeditor  v7
+- [`insert-pages-into-pdf-using-pdffileeditor__v8.cs`](./insert-pages-into-pdf-using-pdffileeditor__v8.cs) -- Insert pages into pdf using pdffileeditor  v8
+- [`insert-pages-into-pdf-using-pdffileeditor__v9.cs`](./insert-pages-into-pdf-using-pdffileeditor__v9.cs) -- Insert pages into pdf using pdffileeditor  v9
+- [`insert-pages-into-pdf-with-pdffileeditor.cs`](./insert-pages-into-pdf-with-pdffileeditor.cs) -- Insert pages into pdf with pdffileeditor
+- [`insert-pages-into-pdf.cs`](./insert-pages-into-pdf.cs) -- Insert pages into pdf
+- [`insert-pages-into-pdf__v10.cs`](./insert-pages-into-pdf__v10.cs) -- Insert pages into pdf  v10
+- [`insert-pages-into-pdf__v11.cs`](./insert-pages-into-pdf__v11.cs) -- Insert pages into pdf  v11
+- [`insert-pages-into-pdf__v12.cs`](./insert-pages-into-pdf__v12.cs) -- Insert pages into pdf  v12
+- [`insert-pages-into-pdf__v13.cs`](./insert-pages-into-pdf__v13.cs) -- Insert pages into pdf  v13
+- [`insert-pages-into-pdf__v14.cs`](./insert-pages-into-pdf__v14.cs) -- Insert pages into pdf  v14
+- [`insert-pages-into-pdf__v15.cs`](./insert-pages-into-pdf__v15.cs) -- Insert pages into pdf  v15
+- [`insert-pages-into-pdf__v16.cs`](./insert-pages-into-pdf__v16.cs) -- Insert pages into pdf  v16
+- [`insert-pages-into-pdf__v17.cs`](./insert-pages-into-pdf__v17.cs) -- Insert pages into pdf  v17
+- [`insert-pages-into-pdf__v18.cs`](./insert-pages-into-pdf__v18.cs) -- Insert pages into pdf  v18
+- [`insert-pages-into-pdf__v19.cs`](./insert-pages-into-pdf__v19.cs) -- Insert pages into pdf  v19
+- [`insert-pages-into-pdf__v2.cs`](./insert-pages-into-pdf__v2.cs) -- Insert pages into pdf  v2
+- [`insert-pages-into-pdf__v20.cs`](./insert-pages-into-pdf__v20.cs) -- Insert pages into pdf  v20
+- [`insert-pages-into-pdf__v21.cs`](./insert-pages-into-pdf__v21.cs) -- Insert pages into pdf  v21
+- [`insert-pages-into-pdf__v22.cs`](./insert-pages-into-pdf__v22.cs) -- Insert pages into pdf  v22
+- [`insert-pages-into-pdf__v23.cs`](./insert-pages-into-pdf__v23.cs) -- Insert pages into pdf  v23
+- [`insert-pages-into-pdf__v24.cs`](./insert-pages-into-pdf__v24.cs) -- Insert pages into pdf  v24
+- [`insert-pages-into-pdf__v25.cs`](./insert-pages-into-pdf__v25.cs) -- Insert pages into pdf  v25
+- [`insert-pages-into-pdf__v26.cs`](./insert-pages-into-pdf__v26.cs) -- Insert pages into pdf  v26
+- [`insert-pages-into-pdf__v27.cs`](./insert-pages-into-pdf__v27.cs) -- Insert pages into pdf  v27
+- [`insert-pages-into-pdf__v28.cs`](./insert-pages-into-pdf__v28.cs) -- Insert pages into pdf  v28
+- [`insert-pages-into-pdf__v29.cs`](./insert-pages-into-pdf__v29.cs) -- Insert pages into pdf  v29
+- [`insert-pages-into-pdf__v3.cs`](./insert-pages-into-pdf__v3.cs) -- Insert pages into pdf  v3
+- [`insert-pages-into-pdf__v30.cs`](./insert-pages-into-pdf__v30.cs) -- Insert pages into pdf  v30
+- [`insert-pages-into-pdf__v31.cs`](./insert-pages-into-pdf__v31.cs) -- Insert pages into pdf  v31
+- [`insert-pages-into-pdf__v32.cs`](./insert-pages-into-pdf__v32.cs) -- Insert pages into pdf  v32
+- [`insert-pages-into-pdf__v33.cs`](./insert-pages-into-pdf__v33.cs) -- Insert pages into pdf  v33
+- [`insert-pages-into-pdf__v34.cs`](./insert-pages-into-pdf__v34.cs) -- Insert pages into pdf  v34
+- [`insert-pages-into-pdf__v35.cs`](./insert-pages-into-pdf__v35.cs) -- Insert pages into pdf  v35
+- [`insert-pages-into-pdf__v36.cs`](./insert-pages-into-pdf__v36.cs) -- Insert pages into pdf  v36
+- [`insert-pages-into-pdf__v37.cs`](./insert-pages-into-pdf__v37.cs) -- Insert pages into pdf  v37
+- [`insert-pages-into-pdf__v38.cs`](./insert-pages-into-pdf__v38.cs) -- Insert pages into pdf  v38
+- [`insert-pages-into-pdf__v39.cs`](./insert-pages-into-pdf__v39.cs) -- Insert pages into pdf  v39
+- [`insert-pages-into-pdf__v4.cs`](./insert-pages-into-pdf__v4.cs) -- Insert pages into pdf  v4
+- [`insert-pages-into-pdf__v40.cs`](./insert-pages-into-pdf__v40.cs) -- Insert pages into pdf  v40
+- [`insert-pages-into-pdf__v41.cs`](./insert-pages-into-pdf__v41.cs) -- Insert pages into pdf  v41
+- [`insert-pages-into-pdf__v42.cs`](./insert-pages-into-pdf__v42.cs) -- Insert pages into pdf  v42
+- [`insert-pages-into-pdf__v43.cs`](./insert-pages-into-pdf__v43.cs) -- Insert pages into pdf  v43
+- [`insert-pages-into-pdf__v44.cs`](./insert-pages-into-pdf__v44.cs) -- Insert pages into pdf  v44
+- [`insert-pages-into-pdf__v45.cs`](./insert-pages-into-pdf__v45.cs) -- Insert pages into pdf  v45
+- [`insert-pages-into-pdf__v46.cs`](./insert-pages-into-pdf__v46.cs) -- Insert pages into pdf  v46
+- [`insert-pages-into-pdf__v47.cs`](./insert-pages-into-pdf__v47.cs) -- Insert pages into pdf  v47
+- [`insert-pages-into-pdf__v48.cs`](./insert-pages-into-pdf__v48.cs) -- Insert pages into pdf  v48
+- [`insert-pages-into-pdf__v49.cs`](./insert-pages-into-pdf__v49.cs) -- Insert pages into pdf  v49
+- [`insert-pages-into-pdf__v5.cs`](./insert-pages-into-pdf__v5.cs) -- Insert pages into pdf  v5
+- [`insert-pages-into-pdf__v50.cs`](./insert-pages-into-pdf__v50.cs) -- Insert pages into pdf  v50
+- [`insert-pages-into-pdf__v51.cs`](./insert-pages-into-pdf__v51.cs) -- Insert pages into pdf  v51
+- [`insert-pages-into-pdf__v52.cs`](./insert-pages-into-pdf__v52.cs) -- Insert pages into pdf  v52
+- [`insert-pages-into-pdf__v53.cs`](./insert-pages-into-pdf__v53.cs) -- Insert pages into pdf  v53
+- [`insert-pages-into-pdf__v54.cs`](./insert-pages-into-pdf__v54.cs) -- Insert pages into pdf  v54
+- [`insert-pages-into-pdf__v55.cs`](./insert-pages-into-pdf__v55.cs) -- Insert pages into pdf  v55
+- [`insert-pages-into-pdf__v56.cs`](./insert-pages-into-pdf__v56.cs) -- Insert pages into pdf  v56
+- [`insert-pages-into-pdf__v57.cs`](./insert-pages-into-pdf__v57.cs) -- Insert pages into pdf  v57
+- [`insert-pages-into-pdf__v58.cs`](./insert-pages-into-pdf__v58.cs) -- Insert pages into pdf  v58
+- [`insert-pages-into-pdf__v59.cs`](./insert-pages-into-pdf__v59.cs) -- Insert pages into pdf  v59
+- [`insert-pages-into-pdf__v6.cs`](./insert-pages-into-pdf__v6.cs) -- Insert pages into pdf  v6
+- [`insert-pages-into-pdf__v60.cs`](./insert-pages-into-pdf__v60.cs) -- Insert pages into pdf  v60
+- [`insert-pages-into-pdf__v61.cs`](./insert-pages-into-pdf__v61.cs) -- Insert pages into pdf  v61
+- [`insert-pages-into-pdf__v62.cs`](./insert-pages-into-pdf__v62.cs) -- Insert pages into pdf  v62
+- [`insert-pages-into-pdf__v63.cs`](./insert-pages-into-pdf__v63.cs) -- Insert pages into pdf  v63
+- [`insert-pages-into-pdf__v64.cs`](./insert-pages-into-pdf__v64.cs) -- Insert pages into pdf  v64
+- [`insert-pages-into-pdf__v65.cs`](./insert-pages-into-pdf__v65.cs) -- Insert pages into pdf  v65
+- [`insert-pages-into-pdf__v7.cs`](./insert-pages-into-pdf__v7.cs) -- Insert pages into pdf  v7
+- [`insert-pages-into-pdf__v8.cs`](./insert-pages-into-pdf__v8.cs) -- Insert pages into pdf  v8
+- [`insert-pages-into-pdf__v9.cs`](./insert-pages-into-pdf__v9.cs) -- Insert pages into pdf  v9
+- [`insert-pdf-pages-at-specific-position.cs`](./insert-pdf-pages-at-specific-position.cs) -- Insert pdf pages at specific position
+- [`insert-pdf-pages-at-specific-position__v2.cs`](./insert-pdf-pages-at-specific-position__v2.cs) -- Insert pdf pages at specific position  v2
+- [`insert-pdf-pages-at-specific-position__v3.cs`](./insert-pdf-pages-at-specific-position__v3.cs) -- Insert pdf pages at specific position  v3
+- [`insert-pdf-pages-at-specific-position__v4.cs`](./insert-pdf-pages-at-specific-position__v4.cs) -- Insert pdf pages at specific position  v4
+- [`insert-pdf-pages-at-specific-position__v5.cs`](./insert-pdf-pages-at-specific-position__v5.cs) -- Insert pdf pages at specific position  v5
+- [`insert-pdf-pages-at-specific-position__v6.cs`](./insert-pdf-pages-at-specific-position__v6.cs) -- Insert pdf pages at specific position  v6
+- [`insert-pdf-pages-at-specific-position__v7.cs`](./insert-pdf-pages-at-specific-position__v7.cs) -- Insert pdf pages at specific position  v7
+- [`insert-pdf-pages-at-specific-position__v8.cs`](./insert-pdf-pages-at-specific-position__v8.cs) -- Insert pdf pages at specific position  v8
+- [`insert-pdf-pages-into-target.cs`](./insert-pdf-pages-into-target.cs) -- Insert pdf pages into target
+- [`insert-pdf-pages-into-target__v2.cs`](./insert-pdf-pages-into-target__v2.cs) -- Insert pdf pages into target  v2
+- [`insert-pdf-pages-into-target__v3.cs`](./insert-pdf-pages-into-target__v3.cs) -- Insert pdf pages into target  v3
+- [`insert-pdf-pages-into-target__v4.cs`](./insert-pdf-pages-into-target__v4.cs) -- Insert pdf pages into target  v4
+- [`insert-pdf-pages-using-pdffileeditor.cs`](./insert-pdf-pages-using-pdffileeditor.cs) -- Insert pdf pages using pdffileeditor
+- [`insert-pdf-pages-using-pdffileeditor__v10.cs`](./insert-pdf-pages-using-pdffileeditor__v10.cs) -- Insert pdf pages using pdffileeditor  v10
+- [`insert-pdf-pages-using-pdffileeditor__v11.cs`](./insert-pdf-pages-using-pdffileeditor__v11.cs) -- Insert pdf pages using pdffileeditor  v11
+- [`insert-pdf-pages-using-pdffileeditor__v12.cs`](./insert-pdf-pages-using-pdffileeditor__v12.cs) -- Insert pdf pages using pdffileeditor  v12
+- [`insert-pdf-pages-using-pdffileeditor__v13.cs`](./insert-pdf-pages-using-pdffileeditor__v13.cs) -- Insert pdf pages using pdffileeditor  v13
+- [`insert-pdf-pages-using-pdffileeditor__v14.cs`](./insert-pdf-pages-using-pdffileeditor__v14.cs) -- Insert pdf pages using pdffileeditor  v14
+- [`insert-pdf-pages-using-pdffileeditor__v15.cs`](./insert-pdf-pages-using-pdffileeditor__v15.cs) -- Insert pdf pages using pdffileeditor  v15
+- [`insert-pdf-pages-using-pdffileeditor__v16.cs`](./insert-pdf-pages-using-pdffileeditor__v16.cs) -- Insert pdf pages using pdffileeditor  v16
+- [`insert-pdf-pages-using-pdffileeditor__v17.cs`](./insert-pdf-pages-using-pdffileeditor__v17.cs) -- Insert pdf pages using pdffileeditor  v17
+- [`insert-pdf-pages-using-pdffileeditor__v18.cs`](./insert-pdf-pages-using-pdffileeditor__v18.cs) -- Insert pdf pages using pdffileeditor  v18
+- [`insert-pdf-pages-using-pdffileeditor__v19.cs`](./insert-pdf-pages-using-pdffileeditor__v19.cs) -- Insert pdf pages using pdffileeditor  v19
+- [`insert-pdf-pages-using-pdffileeditor__v2.cs`](./insert-pdf-pages-using-pdffileeditor__v2.cs) -- Insert pdf pages using pdffileeditor  v2
+- [`insert-pdf-pages-using-pdffileeditor__v20.cs`](./insert-pdf-pages-using-pdffileeditor__v20.cs) -- Insert pdf pages using pdffileeditor  v20
+- [`insert-pdf-pages-using-pdffileeditor__v21.cs`](./insert-pdf-pages-using-pdffileeditor__v21.cs) -- Insert pdf pages using pdffileeditor  v21
+- [`insert-pdf-pages-using-pdffileeditor__v22.cs`](./insert-pdf-pages-using-pdffileeditor__v22.cs) -- Insert pdf pages using pdffileeditor  v22
+- [`insert-pdf-pages-using-pdffileeditor__v23.cs`](./insert-pdf-pages-using-pdffileeditor__v23.cs) -- Insert pdf pages using pdffileeditor  v23
+- [`insert-pdf-pages-using-pdffileeditor__v24.cs`](./insert-pdf-pages-using-pdffileeditor__v24.cs) -- Insert pdf pages using pdffileeditor  v24
+- [`insert-pdf-pages-using-pdffileeditor__v25.cs`](./insert-pdf-pages-using-pdffileeditor__v25.cs) -- Insert pdf pages using pdffileeditor  v25
+- [`insert-pdf-pages-using-pdffileeditor__v26.cs`](./insert-pdf-pages-using-pdffileeditor__v26.cs) -- Insert pdf pages using pdffileeditor  v26
+- [`insert-pdf-pages-using-pdffileeditor__v27.cs`](./insert-pdf-pages-using-pdffileeditor__v27.cs) -- Insert pdf pages using pdffileeditor  v27
+- [`insert-pdf-pages-using-pdffileeditor__v28.cs`](./insert-pdf-pages-using-pdffileeditor__v28.cs) -- Insert pdf pages using pdffileeditor  v28
+- [`insert-pdf-pages-using-pdffileeditor__v29.cs`](./insert-pdf-pages-using-pdffileeditor__v29.cs) -- Insert pdf pages using pdffileeditor  v29
+- [`insert-pdf-pages-using-pdffileeditor__v3.cs`](./insert-pdf-pages-using-pdffileeditor__v3.cs) -- Insert pdf pages using pdffileeditor  v3
+- [`insert-pdf-pages-using-pdffileeditor__v30.cs`](./insert-pdf-pages-using-pdffileeditor__v30.cs) -- Insert pdf pages using pdffileeditor  v30
+- [`insert-pdf-pages-using-pdffileeditor__v31.cs`](./insert-pdf-pages-using-pdffileeditor__v31.cs) -- Insert pdf pages using pdffileeditor  v31
+- [`insert-pdf-pages-using-pdffileeditor__v32.cs`](./insert-pdf-pages-using-pdffileeditor__v32.cs) -- Insert pdf pages using pdffileeditor  v32
+- [`insert-pdf-pages-using-pdffileeditor__v33.cs`](./insert-pdf-pages-using-pdffileeditor__v33.cs) -- Insert pdf pages using pdffileeditor  v33
+- [`insert-pdf-pages-using-pdffileeditor__v34.cs`](./insert-pdf-pages-using-pdffileeditor__v34.cs) -- Insert pdf pages using pdffileeditor  v34
+- [`insert-pdf-pages-using-pdffileeditor__v35.cs`](./insert-pdf-pages-using-pdffileeditor__v35.cs) -- Insert pdf pages using pdffileeditor  v35
+- [`insert-pdf-pages-using-pdffileeditor__v36.cs`](./insert-pdf-pages-using-pdffileeditor__v36.cs) -- Insert pdf pages using pdffileeditor  v36
+- [`insert-pdf-pages-using-pdffileeditor__v37.cs`](./insert-pdf-pages-using-pdffileeditor__v37.cs) -- Insert pdf pages using pdffileeditor  v37
+- [`insert-pdf-pages-using-pdffileeditor__v38.cs`](./insert-pdf-pages-using-pdffileeditor__v38.cs) -- Insert pdf pages using pdffileeditor  v38
+- [`insert-pdf-pages-using-pdffileeditor__v39.cs`](./insert-pdf-pages-using-pdffileeditor__v39.cs) -- Insert pdf pages using pdffileeditor  v39
+- [`insert-pdf-pages-using-pdffileeditor__v4.cs`](./insert-pdf-pages-using-pdffileeditor__v4.cs) -- Insert pdf pages using pdffileeditor  v4
+- [`insert-pdf-pages-using-pdffileeditor__v5.cs`](./insert-pdf-pages-using-pdffileeditor__v5.cs) -- Insert pdf pages using pdffileeditor  v5
+- [`insert-pdf-pages-using-pdffileeditor__v6.cs`](./insert-pdf-pages-using-pdffileeditor__v6.cs) -- Insert pdf pages using pdffileeditor  v6
+- [`insert-pdf-pages-using-pdffileeditor__v7.cs`](./insert-pdf-pages-using-pdffileeditor__v7.cs) -- Insert pdf pages using pdffileeditor  v7
+- [`insert-pdf-pages-using-pdffileeditor__v8.cs`](./insert-pdf-pages-using-pdffileeditor__v8.cs) -- Insert pdf pages using pdffileeditor  v8
+- [`insert-pdf-pages-using-pdffileeditor__v9.cs`](./insert-pdf-pages-using-pdffileeditor__v9.cs) -- Insert pdf pages using pdffileeditor  v9
+- [`insert-specific-pages-into-pdf__v2.cs`](./insert-specific-pages-into-pdf__v2.cs) -- Insert specific pages into pdf  v2
+- [`insert-specific-pages-into-pdf__v3.cs`](./insert-specific-pages-into-pdf__v3.cs) -- Insert specific pages into pdf  v3
+- [`list-pdf-page-sizes-and-rotations.cs`](./list-pdf-page-sizes-and-rotations.cs) -- List pdf page sizes and rotations
 - [`log-pdf-page-property-changes.cs`](./log-pdf-page-property-changes.cs) -- Log pdf page property changes
 - [`merge-pdfs-with-uniform-margins.cs`](./merge-pdfs-with-uniform-margins.cs) -- Merge pdfs with uniform margins
 - [`modify-pages-preserve-signature.cs`](./modify-pages-preserve-signature.cs) -- Modify pages preserve signature
+- [`move-origin-center-pdf-pages-61-63.cs`](./move-origin-center-pdf-pages-61-63.cs) -- Move origin center pdf pages 61 63
+- [`move-page-origin-apply-zoom.cs`](./move-page-origin-apply-zoom.cs) -- Move page origin apply zoom
+- [`move-page-origin-pdfpageeditor.cs`](./move-page-origin-pdfpageeditor.cs) -- Move page origin pdfpageeditor
+- [`move-page-origin-set-zoom-pdfpageeditor.cs`](./move-page-origin-set-zoom-pdfpageeditor.cs) -- Move page origin set zoom pdfpageeditor
+- [`move-pdf-page-origin.cs`](./move-pdf-page-origin.cs) -- Move pdf page origin
 - [`report-pdf-page-properties-before-after.cs`](./report-pdf-page-properties-before-after.cs) -- Report pdf page properties before after
+- [`reposition-pdf-page-origin.cs`](./reposition-pdf-page-origin.cs) -- Reposition pdf page origin
 - [`reset-page-rotation-to-zero.cs`](./reset-page-rotation-to-zero.cs) -- Reset page rotation to zero
 - [`resize-and-rotate-pdf-page.cs`](./resize-and-rotate-pdf-page.cs) -- Resize and rotate pdf page
 - [`resize-and-split-pdf-into-chapters.cs`](./resize-and-split-pdf-into-chapters.cs) -- Resize and split pdf into chapters
 - [`resize-contents-on-text-pages.cs`](./resize-contents-on-text-pages.cs) -- Resize contents on text pages
+- [`resize-even-pages-9-percent-margins.cs`](./resize-even-pages-9-percent-margins.cs) -- Resize even pages 9 percent margins
+- [`resize-first-three-pdf-pages-to-letter.cs`](./resize-first-three-pdf-pages-to-letter.cs) -- Resize first three pdf pages to letter
+- [`resize-odd-pages-6-percent-margins.cs`](./resize-odd-pages-6-percent-margins.cs) -- Resize odd pages 6 percent margins
+- [`resize-page-10-pdf.cs`](./resize-page-10-pdf.cs) -- Resize page 10 pdf
+- [`resize-page-7-to-500x700.cs`](./resize-page-7-to-500x700.cs) -- Resize page 7 to 500x700
+- [`resize-page-9-pdf.cs`](./resize-page-9-pdf.cs) -- Resize page 9 pdf
 - [`resize-page-six-to-letter-size.cs`](./resize-page-six-to-letter-size.cs) -- Resize page six to letter size
+- [`resize-page5-extract-letter.cs`](./resize-page5-extract-letter.cs) -- Resize page5 extract letter
+- [`resize-pages-and-shift-origin.cs`](./resize-pages-and-shift-origin.cs) -- Resize pages and shift origin
+- [`resize-pages-shift-origin-pdf.cs`](./resize-pages-shift-origin-pdf.cs) -- Resize pages shift origin pdf
 - [`resize-pages-two-and-four.cs`](./resize-pages-two-and-four.cs) -- Resize pages two and four
+- [`resize-pages-zoom-specific-page.cs`](./resize-pages-zoom-specific-page.cs) -- Resize pages zoom specific page
 - [`resize-pdf-content-uniform-15-percent-margins.cs`](./resize-pdf-content-uniform-15-percent-margins.cs) -- Resize pdf content uniform 15 percent margins
+- [`resize-pdf-contents-12-percent-margins.cs`](./resize-pdf-contents-12-percent-margins.cs) -- Resize pdf contents 12 percent margins
 - [`resize-pdf-contents-asymmetric-margins.cs`](./resize-pdf-contents-asymmetric-margins.cs) -- Resize pdf contents asymmetric margins
+- [`resize-pdf-contents-set-page-size.cs`](./resize-pdf-contents-set-page-size.cs) -- Resize pdf contents set page size
 - [`resize-pdf-contents-top-bottom-margins.cs`](./resize-pdf-contents-top-bottom-margins.cs) -- Resize pdf contents top bottom margins
 - [`resize-pdf-contents-uniform-margin.cs`](./resize-pdf-contents-uniform-margin.cs) -- Resize pdf contents uniform margin
 - [`resize-pdf-page-contents-negative-margins.cs`](./resize-pdf-page-contents-negative-margins.cs) -- Resize pdf page contents negative margins
+- [`resize-pdf-pages-10-12-11-percent-margins.cs`](./resize-pdf-pages-10-12-11-percent-margins.cs) -- Resize pdf pages 10 12 11 percent margins
+- [`resize-pdf-pages-10-percent-margins.cs`](./resize-pdf-pages-10-percent-margins.cs) -- Resize pdf pages 10 percent margins
+- [`resize-pdf-pages-14-16-margins.cs`](./resize-pdf-pages-14-16-margins.cs) -- Resize pdf pages 14 16 margins
+- [`resize-pdf-pages-15-percent-margins.cs`](./resize-pdf-pages-15-percent-margins.cs) -- Resize pdf pages 15 percent margins
+- [`resize-pdf-pages-23-25-8-percent-margins.cs`](./resize-pdf-pages-23-25-8-percent-margins.cs) -- Resize pdf pages 23 25 8 percent margins
+- [`resize-pdf-pages-3-5-4-percent-margins.cs`](./resize-pdf-pages-3-5-4-percent-margins.cs) -- Resize pdf pages 3 5 4 percent margins
+- [`resize-pdf-pages-5-percent-margins.cs`](./resize-pdf-pages-5-percent-margins.cs) -- Resize pdf pages 5 percent margins
+- [`resize-pdf-pages-6-percent-margins.cs`](./resize-pdf-pages-6-percent-margins.cs) -- Resize pdf pages 6 percent margins
+- [`resize-pdf-pages-8-percent-margins.cs`](./resize-pdf-pages-8-percent-margins.cs) -- Resize pdf pages 8 percent margins
+- [`resize-pdf-pages-absolute-margins.cs`](./resize-pdf-pages-absolute-margins.cs) -- Resize pdf pages absolute margins
 - [`resize-pdf-pages-content-10-percent-margin.cs`](./resize-pdf-pages-content-10-percent-margin.cs) -- Resize pdf pages content 10 percent margin
+- [`resize-pdf-pages-content-80-90.cs`](./resize-pdf-pages-content-80-90.cs) -- Resize pdf pages content 80 90
+- [`resize-pdf-pages-content-change-mediabox.cs`](./resize-pdf-pages-content-change-mediabox.cs) -- Resize pdf pages content change mediabox
+- [`resize-pdf-pages-margins-move-origin.cs`](./resize-pdf-pages-margins-move-origin.cs) -- Resize pdf pages margins move origin
+- [`resize-pdf-pages-margins-zoom.cs`](./resize-pdf-pages-margins-zoom.cs) -- Resize pdf pages margins zoom
+- [`resize-pdf-pages-media-box-margins.cs`](./resize-pdf-pages-media-box-margins.cs) -- Resize pdf pages media box margins
 - [`resize-pdf-pages-preserve-annotations.cs`](./resize-pdf-pages-preserve-annotations.cs) -- Resize pdf pages preserve annotations
+- [`resize-pdf-pages-set-zoom.cs`](./resize-pdf-pages-set-zoom.cs) -- Resize pdf pages set zoom
+- [`resize-pdf-pages-to-specific-dimensions.cs`](./resize-pdf-pages-to-specific-dimensions.cs) -- Resize pdf pages to specific dimensions
+- [`resize-pdf-pages-to-specific-size.cs`](./resize-pdf-pages-to-specific-size.cs) -- Resize pdf pages to specific size
+- [`resize-pdf-pages-uniform-margins.cs`](./resize-pdf-pages-uniform-margins.cs) -- Resize pdf pages uniform margins
+- [`resize-pdf-pages-using-pdffileeditor.cs`](./resize-pdf-pages-using-pdffileeditor.cs) -- Resize pdf pages using pdffileeditor
 - [`resize-pdf-pages-using-pdfpageeditor.cs`](./resize-pdf-pages-using-pdfpageeditor.cs) -- Resize pdf pages using pdfpageeditor
+- [`resize-pdf-pages-with-margins.cs`](./resize-pdf-pages-with-margins.cs) -- Resize pdf pages with margins
+- [`resize-selected-pdf-pages-absolute-margins.cs`](./resize-selected-pdf-pages-absolute-margins.cs) -- Resize selected pdf pages absolute margins
+- [`resize-selected-pdf-pages-percentage-margins.cs`](./resize-selected-pdf-pages-percentage-margins.cs) -- Resize selected pdf pages percentage margins
+- [`resize-specific-pdf-pages-to-letter-size.cs`](./resize-specific-pdf-pages-to-letter-size.cs) -- Resize specific pdf pages to letter size
+- [`resize-specific-pdf-pages-to-letter.cs`](./resize-specific-pdf-pages-to-letter.cs) -- Resize specific pdf pages to letter
+- [`resize-specific-pdf-pages-to-letter__v2.cs`](./resize-specific-pdf-pages-to-letter__v2.cs) -- Resize specific pdf pages to letter  v2
+- [`resize-specific-pdf-pages-to-letter__v3.cs`](./resize-specific-pdf-pages-to-letter__v3.cs) -- Resize specific pdf pages to letter  v3
 - [`resize-specific-pdf-pages-to-us-letter.cs`](./resize-specific-pdf-pages-to-us-letter.cs) -- Resize specific pdf pages to us letter
+- [`resize-specific-pdf-pages-with-margins.cs`](./resize-specific-pdf-pages-with-margins.cs) -- Resize specific pdf pages with margins
+- [`resize-specific-pdf-pages-with-pdfpageeditor.cs`](./resize-specific-pdf-pages-with-pdfpageeditor.cs) -- Resize specific pdf pages with pdfpageeditor
+- [`resize-specific-pdf-pages.cs`](./resize-specific-pdf-pages.cs) -- Resize specific pdf pages
+- [`resize-specific-pdf-pages__v2.cs`](./resize-specific-pdf-pages__v2.cs) -- Resize specific pdf pages  v2
+- [`retrieve-artbox-page-json.cs`](./retrieve-artbox-page-json.cs) -- Retrieve artbox page json
+- [`retrieve-cropbox-dimensions.cs`](./retrieve-cropbox-dimensions.cs) -- Retrieve cropbox dimensions
+- [`retrieve-cropbox-to-csv.cs`](./retrieve-cropbox-to-csv.cs) -- Retrieve cropbox to csv
 - [`retrieve-page-rotation.cs`](./retrieve-page-rotation.cs) -- Retrieve page rotation
 - [`retrieve-page-size-after-rotation.cs`](./retrieve-page-size-after-rotation.cs) -- Retrieve page size after rotation
+- [`retrieve-page-size-rotation.cs`](./retrieve-page-size-rotation.cs) -- Retrieve page size rotation
+- [`retrieve-pdf-page-count-metadata.cs`](./retrieve-pdf-page-count-metadata.cs) -- Retrieve pdf page count metadata
+- [`retrieve-pdf-page-size-rotation-mediabox.cs`](./retrieve-pdf-page-size-rotation-mediabox.cs) -- Retrieve pdf page size rotation mediabox
+- [`retrieve-pdf-page-size-rotation-to-json.cs`](./retrieve-pdf-page-size-rotation-to-json.cs) -- Retrieve pdf page size rotation to json
 - [`retrieve-pdf-page-size.cs`](./retrieve-pdf-page-size.cs) -- Retrieve pdf page size
 - [`retrieve-verify-page-rotation-after-resizing.cs`](./retrieve-verify-page-rotation-after-resizing.cs) -- Retrieve verify page rotation after resizing
 - [`revert-pdf-page-size-to-original.cs`](./revert-pdf-page-size-to-original.cs) -- Revert pdf page size to original
 - [`rotate-and-reset-pdf-page-orientation.cs`](./rotate-and-reset-pdf-page-orientation.cs) -- Rotate and reset pdf page orientation
 - [`rotate-and-resize-pdf-page-to-letter.cs`](./rotate-and-resize-pdf-page-to-letter.cs) -- Rotate and resize pdf page to letter
+- [`rotate-even-pages-2-20-180-degrees.cs`](./rotate-even-pages-2-20-180-degrees.cs) -- Rotate even pages 2 20 180 degrees
 - [`rotate-every-third-pdf-page.cs`](./rotate-every-third-pdf-page.cs) -- Rotate every third pdf page
 - [`rotate-first-page-from-memory-stream.cs`](./rotate-first-page-from-memory-stream.cs) -- Rotate first page from memory stream
 - [`rotate-first-page-pdf.cs`](./rotate-first-page-pdf.cs) -- Rotate first page pdf
 - [`rotate-landscape-pdf-pages.cs`](./rotate-landscape-pdf-pages.cs) -- Rotate landscape pdf pages
+- [`rotate-page-12-90-degrees.cs`](./rotate-page-12-90-degrees.cs) -- Rotate page 12 90 degrees
 - [`rotate-page-2-pdf-90-degrees.cs`](./rotate-page-2-pdf-90-degrees.cs) -- Rotate page 2 pdf 90 degrees
+- [`rotate-page-3-180-degrees.cs`](./rotate-page-3-180-degrees.cs) -- Rotate page 3 180 degrees
 - [`rotate-pages-encrypted-pdf.cs`](./rotate-pages-encrypted-pdf.cs) -- Rotate pages encrypted pdf
+- [`rotate-pages-shift-origin-pdfpageeditor.cs`](./rotate-pages-shift-origin-pdfpageeditor.cs) -- Rotate pages shift origin pdfpageeditor
 - [`rotate-pdf-page-180-preserve-transitions.cs`](./rotate-pdf-page-180-preserve-transitions.cs) -- Rotate pdf page 180 preserve transitions
 - [`rotate-pdf-pages-preserve-form-fields.cs`](./rotate-pdf-pages-preserve-form-fields.cs) -- Rotate pdf pages preserve form fields
 - [`rotate-pdf-pages-to-landscape-brochure.cs`](./rotate-pdf-pages-to-landscape-brochure.cs) -- Rotate pdf pages to landscape brochure
 - [`rotate-pdf-pages-using-pdfpageeditor.cs`](./rotate-pdf-pages-using-pdfpageeditor.cs) -- Rotate pdf pages using pdfpageeditor
 - [`rotate-pdf-pages-using-pdfpageeditor__v2.cs`](./rotate-pdf-pages-using-pdfpageeditor__v2.cs) -- Rotate pdf pages using pdfpageeditor  v2
 - [`rotate-specific-pdf-page.cs`](./rotate-specific-pdf-page.cs) -- Rotate specific pdf page
+- [`rotate-specific-pdf-page__v2.cs`](./rotate-specific-pdf-page__v2.cs) -- Rotate specific pdf page  v2
+- [`rotate-specific-pdf-page__v3.cs`](./rotate-specific-pdf-page__v3.cs) -- Rotate specific pdf page  v3
+- [`rotate-specific-pdf-pages-90-degrees.cs`](./rotate-specific-pdf-pages-90-degrees.cs) -- Rotate specific pdf pages 90 degrees
 - [`rotate-specific-pdf-pages.cs`](./rotate-specific-pdf-pages.cs) -- Rotate specific pdf pages
+- [`rotate-specific-pdf-pages__v2.cs`](./rotate-specific-pdf-pages__v2.cs) -- Rotate specific pdf pages  v2
+- [`rotate-specific-pdf-pages__v3.cs`](./rotate-specific-pdf-pages__v3.cs) -- Rotate specific pdf pages  v3
+- [`rotate-specific-pdf-pages__v4.cs`](./rotate-specific-pdf-pages__v4.cs) -- Rotate specific pdf pages  v4
+- [`scale-specific-pdf-page.cs`](./scale-specific-pdf-page.cs) -- Scale specific pdf page
+- [`set-absolute-margins-auto-left.cs`](./set-absolute-margins-auto-left.cs) -- Set absolute margins auto left
+- [`set-alignment-on-specific-pdf-pages.cs`](./set-alignment-on-specific-pdf-pages.cs) -- Set alignment on specific pdf pages
+- [`set-bottom-alignment-and-transition.cs`](./set-bottom-alignment-and-transition.cs) -- Set bottom alignment and transition
+- [`set-bottom-alignment-zoom-on-pdf-pages.cs`](./set-bottom-alignment-zoom-on-pdf-pages.cs) -- Set bottom alignment zoom on pdf pages
 - [`set-boxout-transition-on-pdf-page.cs`](./set-boxout-transition-on-pdf-page.cs) -- Set boxout transition on pdf page
 - [`set-cover-transition-on-pdf-page.cs`](./set-cover-transition-on-pdf-page.cs) -- Set cover transition on pdf page
 - [`set-custom-a4-landscape-page-size.cs`](./set-custom-a4-landscape-page-size.cs) -- Set custom a4 landscape page size
@@ -100,9 +407,22 @@
 - [`set-display-duration-even-pages.cs`](./set-display-duration-even-pages.cs) -- Set display duration even pages
 - [`set-display-duration-page-five.cs`](./set-display-duration-page-five.cs) -- Set display duration page five
 - [`set-horizontal-alignment-and-zoom-on-page.cs`](./set-horizontal-alignment-and-zoom-on-page.cs) -- Set horizontal alignment and zoom on page
+- [`set-horizontal-alignment-and-zoom.cs`](./set-horizontal-alignment-and-zoom.cs) -- Set horizontal alignment and zoom
+- [`set-horizontal-alignment-rotate-pdf-page.cs`](./set-horizontal-alignment-rotate-pdf-page.cs) -- Set horizontal alignment rotate pdf page
 - [`set-last-page-size-a5.cs`](./set-last-page-size-a5.cs) -- Set last page size a5
+- [`set-ledger-page-size-and-transition-duration.cs`](./set-ledger-page-size-and-transition-duration.cs) -- Set ledger page size and transition duration
+- [`set-ledger-page-size-and-zoom.cs`](./set-ledger-page-size-and-zoom.cs) -- Set ledger page size and zoom
+- [`set-ledger-page-size-every-fifth-page.cs`](./set-ledger-page-size-every-fifth-page.cs) -- Set ledger page size every fifth page
+- [`set-ledger-page-size-right-alignment.cs`](./set-ledger-page-size-right-alignment.cs) -- Set ledger page size right alignment
+- [`set-ledger-size-center-vertical-page-48.cs`](./set-ledger-size-center-vertical-page-48.cs) -- Set ledger size center vertical page 48
+- [`set-left-horizontal-alignment-odd-pdf-pages.cs`](./set-left-horizontal-alignment-odd-pdf-pages.cs) -- Set left horizontal alignment odd pdf pages
+- [`set-letter-page-size-and-adjust-origin.cs`](./set-letter-page-size-and-adjust-origin.cs) -- Set letter page size and adjust origin
 - [`set-page-display-duration-by-word-count.cs`](./set-page-display-duration-by-word-count.cs) -- Set page display duration by word count
 - [`set-page-display-duration-for-pdf-slideshow.cs`](./set-page-display-duration-for-pdf-slideshow.cs) -- Set page display duration for pdf slideshow
+- [`set-page-origin-vertical-alignment.cs`](./set-page-origin-vertical-alignment.cs) -- Set page origin vertical alignment
+- [`set-page-size-and-origin-for-specific-pages.cs`](./set-page-size-and-origin-for-specific-pages.cs) -- Set page size and origin for specific pages
+- [`set-page-size-and-zoom-for-specific-pdf-pages.cs`](./set-page-size-and-zoom-for-specific-pdf-pages.cs) -- Set page size and zoom for specific pdf pages
+- [`set-page-size-and-zoom-for-specific-pdf-pages__v2.cs`](./set-page-size-and-zoom-for-specific-pdf-pages__v2.cs) -- Set page size and zoom for specific pdf pages  v2
 - [`set-page-transition-duration-based-on-title-length.cs`](./set-page-transition-duration-based-on-title-length.cs) -- Set page transition duration based on title length
 - [`set-page-transition-duration-for-selected-pdf-pages.cs`](./set-page-transition-duration-for-selected-pdf-pages.cs) -- Set page transition duration for selected pdf pages
 - [`set-page-transitions-fade-boxout-cover.cs`](./set-page-transitions-fade-boxout-cover.cs) -- Set page transitions fade boxout cover
@@ -112,16 +432,34 @@
 - [`set-pdf-page-zoom-preview-final.cs`](./set-pdf-page-zoom-preview-final.cs) -- Set pdf page zoom preview final
 - [`set-pdf-page-zoom-using-double-precision.cs`](./set-pdf-page-zoom-using-double-precision.cs) -- Set pdf page zoom using double precision
 - [`set-per-page-display-duration.cs`](./set-per-page-display-duration.cs) -- Set per page display duration
+- [`set-right-alignment-rotation-pdf-pages.cs`](./set-right-alignment-rotation-pdf-pages.cs) -- Set right alignment rotation pdf pages
+- [`set-rotation-zoom-on-pdf-pages.cs`](./set-rotation-zoom-on-pdf-pages.cs) -- Set rotation zoom on pdf pages
 - [`set-sequential-page-transitions.cs`](./set-sequential-page-transitions.cs) -- Set sequential page transitions
 - [`set-slide-display-duration-pdf-presentation.cs`](./set-slide-display-duration-pdf-presentation.cs) -- Set slide display duration pdf presentation
 - [`set-split-page-transition.cs`](./set-split-page-transition.cs) -- Set split page transition
+- [`set-transition-duration-zoom-pdf-page.cs`](./set-transition-duration-zoom-pdf-page.cs) -- Set transition duration zoom pdf page
+- [`set-vertical-alignment-top-page-13.cs`](./set-vertical-alignment-top-page-13.cs) -- Set vertical alignment top page 13
+- [`set-zoom-and-transition-on-pdf-pages.cs`](./set-zoom-and-transition-on-pdf-pages.cs) -- Set zoom and transition on pdf pages
+- [`set-zoom-for-specific-pdf-page.cs`](./set-zoom-for-specific-pdf-page.cs) -- Set zoom for specific pdf page
 - [`set-zoom-of-page-to-75-percent.cs`](./set-zoom-of-page-to-75-percent.cs) -- Set zoom of page to 75 percent
 - [`set-zoom-on-even-pdf-pages.cs`](./set-zoom-on-even-pdf-pages.cs) -- Set zoom on even pdf pages
 - [`set-zoom-on-odd-pages.cs`](./set-zoom-on-odd-pages.cs) -- Set zoom on odd pages
 - [`set-zoom-on-specific-pdf-page.cs`](./set-zoom-on-specific-pdf-page.cs) -- Set zoom on specific pdf page
+- [`set-zoom-on-specific-pdf-page__v2.cs`](./set-zoom-on-specific-pdf-page__v2.cs) -- Set zoom on specific pdf page  v2
+- [`set-zoom-on-specific-pdf-page__v3.cs`](./set-zoom-on-specific-pdf-page__v3.cs) -- Set zoom on specific pdf page  v3
+- [`set-zoom-on-specific-pdf-pages.cs`](./set-zoom-on-specific-pdf-pages.cs) -- Set zoom on specific pdf pages
+- [`set-zoom-page-4-pdfpageeditor.cs`](./set-zoom-page-4-pdfpageeditor.cs) -- Set zoom page 4 pdfpageeditor
+- [`set-zoom-rotation-on-pdf-pages.cs`](./set-zoom-rotation-on-pdf-pages.cs) -- Set zoom rotation on pdf pages
+- [`shift-page-origin-apply-zoom.cs`](./shift-page-origin-apply-zoom.cs) -- Shift page origin apply zoom
+- [`shift-page-origin-pdfpageeditor.cs`](./shift-page-origin-pdfpageeditor.cs) -- Shift page origin pdfpageeditor
+- [`shift-page-origin-using-pdfpageeditor.cs`](./shift-page-origin-using-pdfpageeditor.cs) -- Shift page origin using pdfpageeditor
+- [`shift-pdf-page-origin.cs`](./shift-pdf-page-origin.cs) -- Shift pdf page origin
 - [`vertically-center-page-content.cs`](./vertically-center-page-content.cs) -- Vertically center page content
 - [`zoom-even-pages-pdf.cs`](./zoom-even-pages-pdf.cs) -- Zoom even pages pdf
+- [`zoom-pdf-page-using-pdfpageeditor.cs`](./zoom-pdf-page-using-pdfpageeditor.cs) -- Zoom pdf page using pdfpageeditor
 - [`zoom-pdf-pages-with-images.cs`](./zoom-pdf-pages-with-images.cs) -- Zoom pdf pages with images
+- [`zoom-specific-pages-pdf.cs`](./zoom-specific-pages-pdf.cs) -- Zoom specific pages pdf
+- [`zoom-specific-pdf-page.cs`](./zoom-specific-pdf-page.cs) -- Zoom specific pdf page
 
 ## See Also
 

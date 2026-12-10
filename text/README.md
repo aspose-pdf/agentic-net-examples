@@ -1,0 +1,137 @@
+# Text
+
+> **Text** in PDF using C# / .NET -- **118** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `text`
+- Examples: 118
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`add-absolute-floatingbox-to-pdf.cs`](./add-absolute-floatingbox-to-pdf.cs) -- Add absolute floatingbox to pdf
+- [`add-button-fields-over-text-fragments.cs`](./add-button-fields-over-text-fragments.cs) -- Add button fields over text fragments
+- [`add-centered-floatingbox-to-pdf.cs`](./add-centered-floatingbox-to-pdf.cs) -- Add centered floatingbox to pdf
+- [`add-custom-font-text-to-pdf.cs`](./add-custom-font-text-to-pdf.cs) -- Add custom font text to pdf
+- [`add-custom-tabstops-to-textfragment.cs`](./add-custom-tabstops-to-textfragment.cs) -- Add custom tabstops to textfragment
+- [`add-disclaimer-and-get-page-notifications.cs`](./add-disclaimer-and-get-page-notifications.cs) -- Add disclaimer and get page notifications
+- [`add-endnote-to-pdf.cs`](./add-endnote-to-pdf.cs) -- Add endnote to pdf
+- [`add-floating-box-annotation-to-pdf.cs`](./add-floating-box-annotation-to-pdf.cs) -- Add floating box annotation to pdf
+- [`add-floatingbox-absolute-position-pdf.cs`](./add-floatingbox-absolute-position-pdf.cs) -- Add floatingbox absolute position pdf
+- [`add-floatingbox-background-color-to-pdf.cs`](./add-floatingbox-background-color-to-pdf.cs) -- Add floatingbox background color to pdf
+- [`add-floatingbox-background-color.cs`](./add-floatingbox-background-color.cs) -- Add floatingbox background color
+- [`add-floatingbox-with-two-columns-to-pdf.cs`](./add-floatingbox-with-two-columns-to-pdf.cs) -- Add floatingbox with two columns to pdf
+- [`add-footnote-to-pdf.cs`](./add-footnote-to-pdf.cs) -- Add footnote to pdf
+- [`add-footnote-with-image-and-table.cs`](./add-footnote-with-image-and-table.cs) -- Add footnote with image and table
+- [`add-freetext-annotation-with-border.cs`](./add-freetext-annotation-with-border.cs) -- Add freetext annotation with border
+- [`add-hyperlink-to-pdf-using-textsegment.cs`](./add-hyperlink-to-pdf-using-textsegment.cs) -- Add hyperlink to pdf using textsegment
+- [`add-image-to-pdf-footnote.cs`](./add-image-to-pdf-footnote.cs) -- Add image to pdf footnote
+- [`add-indented-textfragment-to-pdf.cs`](./add-indented-textfragment-to-pdf.cs) -- Add indented textfragment to pdf
+- [`add-invisible-button-hideaction.cs`](./add-invisible-button-hideaction.cs) -- Add invisible button hideaction
+- [`add-invisible-text-and-get-coordinates.cs`](./add-invisible-text-and-get-coordinates.cs) -- Add invisible text and get coordinates
+- [`add-link-annotations-to-search-term.cs`](./add-link-annotations-to-search-term.cs) -- Add link annotations to search term
+- [`add-multi-line-text-fragment-to-pdf.cs`](./add-multi-line-text-fragment-to-pdf.cs) -- Add multi line text fragment to pdf
+- [`add-multiline-paragraph-to-pdf.cs`](./add-multiline-paragraph-to-pdf.cs) -- Add multiline paragraph to pdf
+- [`add-multiple-text-segments-to-pdf.cs`](./add-multiple-text-segments-to-pdf.cs) -- Add multiple text segments to pdf
+- [`add-replaceable-symbol-footer-to-pdf-pages.cs`](./add-replaceable-symbol-footer-to-pdf-pages.cs) -- Add replaceable symbol footer to pdf pages
+- [`add-semi-transparent-blue-text.cs`](./add-semi-transparent-blue-text.cs) -- Add semi transparent blue text
+- [`add-simulated-stroked-text-to-pdf.cs`](./add-simulated-stroked-text-to-pdf.cs) -- Add simulated stroked text to pdf
+- [`add-strikeout-textfragment-to-pdf.cs`](./add-strikeout-textfragment-to-pdf.cs) -- Add strikeout textfragment to pdf
+- [`add-styled-text-with-embedded-otf-font.cs`](./add-styled-text-with-embedded-otf-font.cs) -- Add styled text with embedded otf font
+- [`add-tab-stops-to-textfragment.cs`](./add-tab-stops-to-textfragment.cs) -- Add tab stops to textfragment
+- [`add-table-to-pdf-footnote__v2.cs`](./add-table-to-pdf-footnote__v2.cs) -- Add table to pdf footnote  v2
+- [`add-text-fragments-to-floatingbox-columns.cs`](./add-text-fragments-to-floatingbox-columns.cs) -- Add text fragments to floatingbox columns
+- [`add-textfragment-at-specific-position.cs`](./add-textfragment-at-specific-position.cs) -- Add textfragment at specific position
+- [`add-textfragment-line-break-to-pdf.cs`](./add-textfragment-line-break-to-pdf.cs) -- Add textfragment line break to pdf
+- [`add-textfragments-character-spacing.cs`](./add-textfragments-character-spacing.cs) -- Add textfragments character spacing
+- [`add-textfragments-custom-line-spacing.cs`](./add-textfragments-custom-line-spacing.cs) -- Add textfragments custom line spacing
+- [`add-transparent-text-to-pdf-page.cs`](./add-transparent-text-to-pdf-page.cs) -- Add transparent text to pdf page
+- [`add-two-column-floatingbox-to-pdf.cs`](./add-two-column-floatingbox-to-pdf.cs) -- Add two column floatingbox to pdf
+- [`add-two-column-floatingbox-to-pdf__v2.cs`](./add-two-column-floatingbox-to-pdf__v2.cs) -- Add two column floatingbox to pdf  v2
+- [`add-underline-and-strikeout-text-to-pdf.cs`](./add-underline-and-strikeout-text-to-pdf.cs) -- Add underline and strikeout text to pdf
+- [`add-underlined-textfragment-to-pdf.cs`](./add-underlined-textfragment-to-pdf.cs) -- Add underlined textfragment to pdf
+- [`adjust-character-spacing-in-pdf.cs`](./adjust-character-spacing-in-pdf.cs) -- Adjust character spacing in pdf
+- [`apply-axial-gradient-color-to-text.cs`](./apply-axial-gradient-color-to-text.cs) -- Apply axial gradient color to text
+- [`apply-axial-gradient-shading-to-text.cs`](./apply-axial-gradient-shading-to-text.cs) -- Apply axial gradient shading to text
+- [`apply-radial-gradient-pattern-to-text.cs`](./apply-radial-gradient-pattern-to-text.cs) -- Apply radial gradient pattern to text
+- [`apply-radial-gradient-shading-to-text.cs`](./apply-radial-gradient-shading-to-text.cs) -- Apply radial gradient shading to text
+- [`assign-hideaction-to-buttonfield-reveal-hidden-text.cs`](./assign-hideaction-to-buttonfield-reveal-hidden-text.cs) -- Assign hideaction to buttonfield reveal hidden text
+- [`center-floating-box-in-pdf.cs`](./center-floating-box-in-pdf.cs) -- Center floating box in pdf
+- [`center-text-in-floatingbox-pdf.cs`](./center-text-in-floatingbox-pdf.cs) -- Center text in floatingbox pdf
+- [`change-bold-text-color-to-silver.cs`](./change-bold-text-color-to-silver.cs) -- Change bold text color to silver
+- [`change-pdf-text-color-to-blue.cs`](./change-pdf-text-color-to-blue.cs) -- Change pdf text color to blue
+- [`configure-note-line-style-add-footnote.cs`](./configure-note-line-style-add-footnote.cs) -- Configure note line style add footnote
+- [`count-agreement-phrase-in-pdf.cs`](./count-agreement-phrase-in-pdf.cs) -- Count agreement phrase in pdf
+- [`create-floatingbox-with-columns.cs`](./create-floatingbox-with-columns.cs) -- Create floatingbox with columns
+- [`create-two-column-floating-box.cs`](./create-two-column-floating-box.cs) -- Create two column floating box
+- [`delete-all-text-from-pdf-pages.cs`](./delete-all-text-from-pdf-pages.cs) -- Delete all text from pdf pages
+- [`embed-opentype-font-in-pdf.cs`](./embed-opentype-font-in-pdf.cs) -- Embed opentype font in pdf
+- [`embed-true-type-font-in-pdf.cs`](./embed-true-type-font-in-pdf.cs) -- Embed true type font in pdf
+- [`extract-font-info-from-pdf.cs`](./extract-font-info-from-pdf.cs) -- Extract font info from pdf
+- [`extract-font-sizes-agreement-pdf.cs`](./extract-font-sizes-agreement-pdf.cs) -- Extract font sizes agreement pdf
+- [`extract-hidden-text-from-pdf.cs`](./extract-hidden-text-from-pdf.cs) -- Extract hidden text from pdf
+- [`extract-invisible-text-from-pdf.cs`](./extract-invisible-text-from-pdf.cs) -- Extract invisible text from pdf
+- [`extract-is-subset-flag-for-report-text.cs`](./extract-is-subset-flag-for-report-text.cs) -- Extract is subset flag for report text
+- [`extract-pdf-text-segments.cs`](./extract-pdf-text-segments.cs) -- Extract pdf text segments
+- [`extract-text-fragment-font-info.cs`](./extract-text-fragment-font-info.cs) -- Extract text fragment font info
+- [`extract-text-fragments-from-pdf.cs`](./extract-text-fragments-from-pdf.cs) -- Extract text fragments from pdf
+- [`force-paragraphs-new-columns.cs`](./force-paragraphs-new-columns.cs) -- Force paragraphs new columns
+- [`get-line-break-notifications.cs`](./get-line-break-notifications.cs) -- Get line break notifications
+- [`highlight-agreement-text-in-pdf.cs`](./highlight-agreement-text-in-pdf.cs) -- Highlight agreement text in pdf
+- [`highlight-appendix-text-in-pdf.cs`](./highlight-appendix-text-in-pdf.cs) -- Highlight appendix text in pdf
+- [`highlight-confidential-text-in-pdf.cs`](./highlight-confidential-text-in-pdf.cs) -- Highlight confidential text in pdf
+- [`highlight-dates-in-pdf-using-regex.cs`](./highlight-dates-in-pdf-using-regex.cs) -- Highlight dates in pdf using regex
+- [`highlight-email-addresses-in-pdf.cs`](./highlight-email-addresses-in-pdf.cs) -- Highlight email addresses in pdf
+- [`highlight-email-addresses-in-pdf__v2.cs`](./highlight-email-addresses-in-pdf__v2.cs) -- Highlight email addresses in pdf  v2
+- [`highlight-isbn-numbers-in-pdf.cs`](./highlight-isbn-numbers-in-pdf.cs) -- Highlight isbn numbers in pdf
+- [`highlight-monetary-amounts-in-pdf.cs`](./highlight-monetary-amounts-in-pdf.cs) -- Highlight monetary amounts in pdf
+- [`highlight-phone-numbers-in-pdf.cs`](./highlight-phone-numbers-in-pdf.cs) -- Highlight phone numbers in pdf
+- [`insert-html-fragment-into-pdf.cs`](./insert-html-fragment-into-pdf.cs) -- Insert html fragment into pdf
+- [`insert-p-header-on-pdf-pages.cs`](./insert-p-header-on-pdf-pages.cs) -- Insert p header on pdf pages
+- [`insert-page-number-footer-into-pdf.cs`](./insert-page-number-footer-into-pdf.cs) -- Insert page number footer into pdf
+- [`insert-replaceable-symbol-header-pdf.cs`](./insert-replaceable-symbol-header-pdf.cs) -- Insert replaceable symbol header pdf
+- [`load-pdf-and-save.cs`](./load-pdf-and-save.cs) -- Load pdf and save
+- [`load-pdf-save-no-text-reflow.cs`](./load-pdf-save-no-text-reflow.cs) -- Load pdf save no text reflow
+- [`measure-string-width-pdf.cs`](./measure-string-width-pdf.cs) -- Measure string width pdf
+- [`measure-textfragment-width-metadata.cs`](./measure-textfragment-width-metadata.cs) -- Measure textfragment width metadata
+- [`remove-all-text-from-pdf-page.cs`](./remove-all-text-from-pdf-page.cs) -- Remove all text from pdf page
+- [`remove-all-text-from-pdf.cs`](./remove-all-text-from-pdf.cs) -- Remove all text from pdf
+- [`remove-hidden-text-from-pdf.cs`](./remove-hidden-text-from-pdf.cs) -- Remove hidden text from pdf
+- [`remove-text-from-page-3.cs`](./remove-text-from-page-3.cs) -- Remove text from page 3
+- [`replace-and-reposition-text-pdf.cs`](./replace-and-reposition-text-pdf.cs) -- Replace and reposition text pdf
+- [`replace-confidential-on-page-7.cs`](./replace-confidential-on-page-7.cs) -- Replace confidential on page 7
+- [`replace-confidential-with-public-page-bounds.cs`](./replace-confidential-with-public-page-bounds.cs) -- Replace confidential with public page bounds
+- [`replace-dates-in-pdf-using-regex__v2.cs`](./replace-dates-in-pdf-using-regex__v2.cs) -- Replace dates in pdf using regex  v2
+- [`replace-placeholder-text-auto-fit-font.cs`](./replace-placeholder-text-auto-fit-font.cs) -- Replace placeholder text auto fit font
+- [`replace-placeholder-text-move-rectangle-pdf.cs`](./replace-placeholder-text-move-rectangle-pdf.cs) -- Replace placeholder text move rectangle pdf
+- [`replace-small-expand-font-to-rectangle.cs`](./replace-small-expand-font-to-rectangle.cs) -- Replace small expand font to rectangle
+- [`replace-text-adjust-font-size-rectangle.cs`](./replace-text-adjust-font-size-rectangle.cs) -- Replace text adjust font size rectangle
+- [`replace-text-auto-font-size-reduction.cs`](./replace-text-auto-font-size-reduction.cs) -- Replace text auto font size reduction
+- [`replace-text-in-pdf-using-textfragmentabsorber.cs`](./replace-text-in-pdf-using-textfragmentabsorber.cs) -- Replace text in pdf using textfragmentabsorber
+- [`replace-text-in-pdf__v5.cs`](./replace-text-in-pdf__v5.cs) -- Replace text in pdf  v5
+- [`replace-text-in-specific-region-pdf-page.cs`](./replace-text-in-specific-region-pdf-page.cs) -- Replace text in specific region pdf page
+- [`replace-text-pdf-auto-reflow.cs`](./replace-text-pdf-auto-reflow.cs) -- Replace text pdf auto reflow
+- [`replace-text-pdf-automatic-reflow.cs`](./replace-text-pdf-automatic-reflow.cs) -- Replace text pdf automatic reflow
+- [`replace-text-rectangle-pdf.cs`](./replace-text-rectangle-pdf.cs) -- Replace text rectangle pdf
+- [`replace-text-regex-in-pdf.cs`](./replace-text-regex-in-pdf.cs) -- Replace text regex in pdf
+- [`rotate-signature-textfragment-45-degrees.cs`](./rotate-signature-textfragment-45-degrees.cs) -- Rotate signature textfragment 45 degrees
+- [`rotate-specific-text-fragments-pdf.cs`](./rotate-specific-text-fragments-pdf.cs) -- Rotate specific text fragments pdf
+- [`rotate-specific-text-fragments.cs`](./rotate-specific-text-fragments.cs) -- Rotate specific text fragments
+- [`rotate-specific-text-paragraph-180.cs`](./rotate-specific-text-paragraph-180.cs) -- Rotate specific text paragraph 180
+- [`rotate-specific-text-paragraph.cs`](./rotate-specific-text-paragraph.cs) -- Rotate specific text paragraph
+- [`rotate-text-fragments-page-5.cs`](./rotate-text-fragments-page-5.cs) -- Rotate text fragments page 5
+- [`rotate-text-paragraphs-first-page.cs`](./rotate-text-paragraphs-first-page.cs) -- Rotate text paragraphs first page
+- [`set-column-spacing-floatingbox.cs`](./set-column-spacing-floatingbox.cs) -- Set column spacing floatingbox
+- [`set-floatingbox-column-widths.cs`](./set-floatingbox-column-widths.cs) -- Set floatingbox column widths
+- [`set-floatingbox-top-position.cs`](./set-floatingbox-top-position.cs) -- Set floatingbox top position
+- [`set-full-line-spacing-textfragment.cs`](./set-full-line-spacing-textfragment.cs) -- Set full line spacing textfragment
+- [`set-text-foreground-background-colors-pdf.cs`](./set-text-foreground-background-colors-pdf.cs) -- Set text foreground background colors pdf
+- [`toggle-paragraph-visibility-button.cs`](./toggle-paragraph-visibility-button.cs) -- Toggle paragraph visibility button
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.

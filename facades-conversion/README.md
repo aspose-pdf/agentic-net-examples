@@ -1,0 +1,158 @@
+# Facades conversion
+
+> **Facades conversion** in PDF using C# / .NET -- **139** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `facades-conversion`
+- Examples: 139
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`batch-convert-fdf-to-xml.cs`](./batch-convert-fdf-to-xml.cs) -- Batch convert fdf to xml
+- [`batch-convert-xml-to-fdf.cs`](./batch-convert-xml-to-fdf.cs) -- Batch convert xml to fdf
+- [`batch-convert-xml-to-fdf__v2.cs`](./batch-convert-xml-to-fdf__v2.cs) -- Batch convert xml to fdf  v2
+- [`convert-cropped-pdf-page-to-gif.cs`](./convert-cropped-pdf-page-to-gif.cs) -- Convert cropped pdf page to gif
+- [`convert-dated-fdf-to-xml.cs`](./convert-dated-fdf-to-xml.cs) -- Convert dated fdf to xml
+- [`convert-fdf-to-xml-and-archive.cs`](./convert-fdf-to-xml-and-archive.cs) -- Convert fdf to xml and archive
+- [`convert-fdf-to-xml-preserve-hierarchy.cs`](./convert-fdf-to-xml-preserve-hierarchy.cs) -- Convert fdf to xml preserve hierarchy
+- [`convert-fdf-to-xml-with-creation-date.cs`](./convert-fdf-to-xml-with-creation-date.cs) -- Convert fdf to xml with creation date
+- [`convert-fdf-to-xml-with-formdataconverter.cs`](./convert-fdf-to-xml-with-formdataconverter.cs) -- Convert fdf to xml with formdataconverter
+- [`convert-fdf-to-xml-with-modified-filename.cs`](./convert-fdf-to-xml-with-modified-filename.cs) -- Convert fdf to xml with modified filename
+- [`convert-fdf-to-xml.cs`](./convert-fdf-to-xml.cs) -- Convert fdf to xml
+- [`convert-fdf-to-xml__v2.cs`](./convert-fdf-to-xml__v2.cs) -- Convert fdf to xml  v2
+- [`convert-fdf-to-xml__v3.cs`](./convert-fdf-to-xml__v3.cs) -- Convert fdf to xml  v3
+- [`convert-fdf-to-xml__v4.cs`](./convert-fdf-to-xml__v4.cs) -- Convert fdf to xml  v4
+- [`convert-fdf-with-spaces-to-xml.cs`](./convert-fdf-with-spaces-to-xml.cs) -- Convert fdf with spaces to xml
+- [`convert-first-five-pdf-pages-to-jpeg.cs`](./convert-first-five-pdf-pages-to-jpeg.cs) -- Convert first five pdf pages to jpeg
+- [`convert-first-four-pdf-pages-to-tiff.cs`](./convert-first-four-pdf-pages-to-tiff.cs) -- Convert first four pdf pages to tiff
+- [`convert-multiple-fdf-to-xml.cs`](./convert-multiple-fdf-to-xml.cs) -- Convert multiple fdf to xml
+- [`convert-pdf-page-to-bmp-cropbox-72dpi.cs`](./convert-pdf-page-to-bmp-cropbox-72dpi.cs) -- Convert pdf page to bmp cropbox 72dpi
+- [`convert-pdf-page-to-bmp-with-font-substitution.cs`](./convert-pdf-page-to-bmp-with-font-substitution.cs) -- Convert pdf page to bmp with font substitution
+- [`convert-pdf-page-to-bmp-with-font-substitution__v2.cs`](./convert-pdf-page-to-bmp-with-font-substitution__v2.cs) -- Convert pdf page to bmp with font substitution  v2
+- [`convert-pdf-page-to-bmp-with-forms.cs`](./convert-pdf-page-to-bmp-with-forms.cs) -- Convert pdf page to bmp with forms
+- [`convert-pdf-page-to-gif-low-resolution.cs`](./convert-pdf-page-to-gif-low-resolution.cs) -- Convert pdf page to gif low resolution
+- [`convert-pdf-page-to-gif-with-font-substitution.cs`](./convert-pdf-page-to-gif-with-font-substitution.cs) -- Convert pdf page to gif with font substitution
+- [`convert-pdf-page-to-gif.cs`](./convert-pdf-page-to-gif.cs) -- Convert pdf page to gif
+- [`convert-pdf-page-to-high-res-gif.cs`](./convert-pdf-page-to-high-res-gif.cs) -- Convert pdf page to high res gif
+- [`convert-pdf-page-to-tiff.cs`](./convert-pdf-page-to-tiff.cs) -- Convert pdf page to tiff
+- [`convert-pdf-page3-to-bmp-cropbox.cs`](./convert-pdf-page3-to-bmp-cropbox.cs) -- Convert pdf page3 to bmp cropbox
+- [`convert-pdf-page4-to-tiff.cs`](./convert-pdf-page4-to-tiff.cs) -- Convert pdf page4 to tiff
+- [`convert-pdf-page6-to-tiff-72dpi-cropbox.cs`](./convert-pdf-page6-to-tiff-72dpi-cropbox.cs) -- Convert pdf page6 to tiff 72dpi cropbox
+- [`convert-pdf-page7-to-gif-72dpi.cs`](./convert-pdf-page7-to-gif-72dpi.cs) -- Convert pdf page7 to gif 72dpi
+- [`convert-pdf-pages-1-2-to-bmp.cs`](./convert-pdf-pages-1-2-to-bmp.cs) -- Convert pdf pages 1 2 to bmp
+- [`convert-pdf-pages-1-3-to-png.cs`](./convert-pdf-pages-1-3-to-png.cs) -- Convert pdf pages 1 3 to png
+- [`convert-pdf-pages-1-6-to-gif.cs`](./convert-pdf-pages-1-6-to-gif.cs) -- Convert pdf pages 1 6 to gif
+- [`convert-pdf-pages-3-5-to-jpeg.cs`](./convert-pdf-pages-3-5-to-jpeg.cs) -- Convert pdf pages 3 5 to jpeg
+- [`convert-pdf-pages-5-7-to-tiff.cs`](./convert-pdf-pages-5-7-to-tiff.cs) -- Convert pdf pages 5 7 to tiff
+- [`convert-pdf-pages-6-10-to-bmp.cs`](./convert-pdf-pages-6-10-to-bmp.cs) -- Convert pdf pages 6 10 to bmp
+- [`convert-pdf-pages-to-bmp-250-dpi.cs`](./convert-pdf-pages-to-bmp-250-dpi.cs) -- Convert pdf pages to bmp 250 dpi
+- [`convert-pdf-pages-to-bmp-72-dpi.cs`](./convert-pdf-pages-to-bmp-72-dpi.cs) -- Convert pdf pages to bmp 72 dpi
+- [`convert-pdf-pages-to-bmp-cropbox.cs`](./convert-pdf-pages-to-bmp-cropbox.cs) -- Convert pdf pages to bmp cropbox
+- [`convert-pdf-pages-to-bmp-images__v2.cs`](./convert-pdf-pages-to-bmp-images__v2.cs) -- Convert pdf pages to bmp images  v2
+- [`convert-pdf-pages-to-bmp-low-resolution.cs`](./convert-pdf-pages-to-bmp-low-resolution.cs) -- Convert pdf pages to bmp low resolution
+- [`convert-pdf-pages-to-bmp-with-font-substitution.cs`](./convert-pdf-pages-to-bmp-with-font-substitution.cs) -- Convert pdf pages to bmp with font substitution
+- [`convert-pdf-pages-to-bmp-with-font-substitution__v2.cs`](./convert-pdf-pages-to-bmp-with-font-substitution__v2.cs) -- Convert pdf pages to bmp with font substitution  v2
+- [`convert-pdf-pages-to-bmp__v4.cs`](./convert-pdf-pages-to-bmp__v4.cs) -- Convert pdf pages to bmp  v4
+- [`convert-pdf-pages-to-bmp__v5.cs`](./convert-pdf-pages-to-bmp__v5.cs) -- Convert pdf pages to bmp  v5
+- [`convert-pdf-pages-to-bmp__v6.cs`](./convert-pdf-pages-to-bmp__v6.cs) -- Convert pdf pages to bmp  v6
+- [`convert-pdf-pages-to-bmp__v7.cs`](./convert-pdf-pages-to-bmp__v7.cs) -- Convert pdf pages to bmp  v7
+- [`convert-pdf-pages-to-cropped-jpeg.cs`](./convert-pdf-pages-to-cropped-jpeg.cs) -- Convert pdf pages to cropped jpeg
+- [`convert-pdf-pages-to-gif-150-dpi.cs`](./convert-pdf-pages-to-gif-150-dpi.cs) -- Convert pdf pages to gif 150 dpi
+- [`convert-pdf-pages-to-gif-150-dpi__v2.cs`](./convert-pdf-pages-to-gif-150-dpi__v2.cs) -- Convert pdf pages to gif 150 dpi  v2
+- [`convert-pdf-pages-to-gif-with-font-substitution.cs`](./convert-pdf-pages-to-gif-with-font-substitution.cs) -- Convert pdf pages to gif with font substitution
+- [`convert-pdf-pages-to-gif__v10.cs`](./convert-pdf-pages-to-gif__v10.cs) -- Convert pdf pages to gif  v10
+- [`convert-pdf-pages-to-gif__v11.cs`](./convert-pdf-pages-to-gif__v11.cs) -- Convert pdf pages to gif  v11
+- [`convert-pdf-pages-to-gif__v6.cs`](./convert-pdf-pages-to-gif__v6.cs) -- Convert pdf pages to gif  v6
+- [`convert-pdf-pages-to-gif__v7.cs`](./convert-pdf-pages-to-gif__v7.cs) -- Convert pdf pages to gif  v7
+- [`convert-pdf-pages-to-gif__v8.cs`](./convert-pdf-pages-to-gif__v8.cs) -- Convert pdf pages to gif  v8
+- [`convert-pdf-pages-to-gif__v9.cs`](./convert-pdf-pages-to-gif__v9.cs) -- Convert pdf pages to gif  v9
+- [`convert-pdf-pages-to-high-quality-tiff.cs`](./convert-pdf-pages-to-high-quality-tiff.cs) -- Convert pdf pages to high quality tiff
+- [`convert-pdf-pages-to-high-quality-tiff__v2.cs`](./convert-pdf-pages-to-high-quality-tiff__v2.cs) -- Convert pdf pages to high quality tiff  v2
+- [`convert-pdf-pages-to-high-res-png.cs`](./convert-pdf-pages-to-high-res-png.cs) -- Convert pdf pages to high res png
+- [`convert-pdf-pages-to-high-resolution-jpeg__v2.cs`](./convert-pdf-pages-to-high-resolution-jpeg__v2.cs) -- Convert pdf pages to high resolution jpeg  v2
+- [`convert-pdf-pages-to-high-resolution-tiff__v2.cs`](./convert-pdf-pages-to-high-resolution-tiff__v2.cs) -- Convert pdf pages to high resolution tiff  v2
+- [`convert-pdf-pages-to-images-pdfconverter.cs`](./convert-pdf-pages-to-images-pdfconverter.cs) -- Convert pdf pages to images pdfconverter
+- [`convert-pdf-pages-to-jpeg-300-dpi.cs`](./convert-pdf-pages-to-jpeg-300-dpi.cs) -- Convert pdf pages to jpeg 300 dpi
+- [`convert-pdf-pages-to-jpeg-preserve-forms.cs`](./convert-pdf-pages-to-jpeg-preserve-forms.cs) -- Convert pdf pages to jpeg preserve forms
+- [`convert-pdf-pages-to-jpeg-starting-page-2.cs`](./convert-pdf-pages-to-jpeg-starting-page-2.cs) -- Convert pdf pages to jpeg starting page 2
+- [`convert-pdf-pages-to-jpeg-with-cropping.cs`](./convert-pdf-pages-to-jpeg-with-cropping.cs) -- Convert pdf pages to jpeg with cropping
+- [`convert-pdf-pages-to-jpeg-with-font-substitution.cs`](./convert-pdf-pages-to-jpeg-with-font-substitution.cs) -- Convert pdf pages to jpeg with font substitution
+- [`convert-pdf-pages-to-jpeg-with-font-substitution__v2.cs`](./convert-pdf-pages-to-jpeg-with-font-substitution__v2.cs) -- Convert pdf pages to jpeg with font substitution  v2
+- [`convert-pdf-pages-to-jpeg-with-font-substitutions.cs`](./convert-pdf-pages-to-jpeg-with-font-substitutions.cs) -- Convert pdf pages to jpeg with font substitutions
+- [`convert-pdf-pages-to-jpeg__v2.cs`](./convert-pdf-pages-to-jpeg__v2.cs) -- Convert pdf pages to jpeg  v2
+- [`convert-pdf-pages-to-jpeg__v3.cs`](./convert-pdf-pages-to-jpeg__v3.cs) -- Convert pdf pages to jpeg  v3
+- [`convert-pdf-pages-to-jpeg__v4.cs`](./convert-pdf-pages-to-jpeg__v4.cs) -- Convert pdf pages to jpeg  v4
+- [`convert-pdf-pages-to-jpeg__v5.cs`](./convert-pdf-pages-to-jpeg__v5.cs) -- Convert pdf pages to jpeg  v5
+- [`convert-pdf-pages-to-jpeg__v6.cs`](./convert-pdf-pages-to-jpeg__v6.cs) -- Convert pdf pages to jpeg  v6
+- [`convert-pdf-pages-to-jpeg__v7.cs`](./convert-pdf-pages-to-jpeg__v7.cs) -- Convert pdf pages to jpeg  v7
+- [`convert-pdf-pages-to-jpeg__v8.cs`](./convert-pdf-pages-to-jpeg__v8.cs) -- Convert pdf pages to jpeg  v8
+- [`convert-pdf-pages-to-jpeg__v9.cs`](./convert-pdf-pages-to-jpeg__v9.cs) -- Convert pdf pages to jpeg  v9
+- [`convert-pdf-pages-to-multi-page-tiff__v2.cs`](./convert-pdf-pages-to-multi-page-tiff__v2.cs) -- Convert pdf pages to multi page tiff  v2
+- [`convert-pdf-pages-to-png-72-dpi.cs`](./convert-pdf-pages-to-png-72-dpi.cs) -- Convert pdf pages to png 72 dpi
+- [`convert-pdf-pages-to-png-cropbox.cs`](./convert-pdf-pages-to-png-cropbox.cs) -- Convert pdf pages to png cropbox
+- [`convert-pdf-pages-to-png-from-page-4.cs`](./convert-pdf-pages-to-png-from-page-4.cs) -- Convert pdf pages to png from page 4
+- [`convert-pdf-pages-to-png-images__v3.cs`](./convert-pdf-pages-to-png-images__v3.cs) -- Convert pdf pages to png images  v3
+- [`convert-pdf-pages-to-png-with-custom-font.cs`](./convert-pdf-pages-to-png-with-custom-font.cs) -- Convert pdf pages to png with custom font
+- [`convert-pdf-pages-to-png-with-font-mapping.cs`](./convert-pdf-pages-to-png-with-font-mapping.cs) -- Convert pdf pages to png with font mapping
+- [`convert-pdf-pages-to-png-with-pdfconverter.cs`](./convert-pdf-pages-to-png-with-pdfconverter.cs) -- Convert pdf pages to png with pdfconverter
+- [`convert-pdf-pages-to-png-with-range.cs`](./convert-pdf-pages-to-png-with-range.cs) -- Convert pdf pages to png with range
+- [`convert-pdf-pages-to-png__v10.cs`](./convert-pdf-pages-to-png__v10.cs) -- Convert pdf pages to png  v10
+- [`convert-pdf-pages-to-png__v11.cs`](./convert-pdf-pages-to-png__v11.cs) -- Convert pdf pages to png  v11
+- [`convert-pdf-pages-to-png__v5.cs`](./convert-pdf-pages-to-png__v5.cs) -- Convert pdf pages to png  v5
+- [`convert-pdf-pages-to-png__v6.cs`](./convert-pdf-pages-to-png__v6.cs) -- Convert pdf pages to png  v6
+- [`convert-pdf-pages-to-png__v7.cs`](./convert-pdf-pages-to-png__v7.cs) -- Convert pdf pages to png  v7
+- [`convert-pdf-pages-to-png__v8.cs`](./convert-pdf-pages-to-png__v8.cs) -- Convert pdf pages to png  v8
+- [`convert-pdf-pages-to-png__v9.cs`](./convert-pdf-pages-to-png__v9.cs) -- Convert pdf pages to png  v9
+- [`convert-pdf-pages-to-separate-tiff-files.cs`](./convert-pdf-pages-to-separate-tiff-files.cs) -- Convert pdf pages to separate tiff files
+- [`convert-pdf-pages-to-tiff-72-dpi.cs`](./convert-pdf-pages-to-tiff-72-dpi.cs) -- Convert pdf pages to tiff 72 dpi
+- [`convert-pdf-pages-to-tiff-cropbox.cs`](./convert-pdf-pages-to-tiff-cropbox.cs) -- Convert pdf pages to tiff cropbox
+- [`convert-pdf-pages-to-tiff-starting-page-3.cs`](./convert-pdf-pages-to-tiff-starting-page-3.cs) -- Convert pdf pages to tiff starting page 3
+- [`convert-pdf-pages-to-tiff-with-custom-font.cs`](./convert-pdf-pages-to-tiff-with-custom-font.cs) -- Convert pdf pages to tiff with custom font
+- [`convert-pdf-pages-to-tiff-with-font-substitution.cs`](./convert-pdf-pages-to-tiff-with-font-substitution.cs) -- Convert pdf pages to tiff with font substitution
+- [`convert-pdf-pages-to-tiff__v3.cs`](./convert-pdf-pages-to-tiff__v3.cs) -- Convert pdf pages to tiff  v3
+- [`convert-pdf-pages-to-tiff__v4.cs`](./convert-pdf-pages-to-tiff__v4.cs) -- Convert pdf pages to tiff  v4
+- [`convert-pdf-pages-to-tiff__v5.cs`](./convert-pdf-pages-to-tiff__v5.cs) -- Convert pdf pages to tiff  v5
+- [`convert-pdf-pages-to-tiff__v6.cs`](./convert-pdf-pages-to-tiff__v6.cs) -- Convert pdf pages to tiff  v6
+- [`convert-pdf-pages-to-tiff__v7.cs`](./convert-pdf-pages-to-tiff__v7.cs) -- Convert pdf pages to tiff  v7
+- [`convert-pdf-pages-to-tiff__v8.cs`](./convert-pdf-pages-to-tiff__v8.cs) -- Convert pdf pages to tiff  v8
+- [`convert-pdf-to-bmp-from-page-5.cs`](./convert-pdf-to-bmp-from-page-5.cs) -- Convert pdf to bmp from page 5
+- [`convert-pdf-to-bmp-images__v3.cs`](./convert-pdf-to-bmp-images__v3.cs) -- Convert pdf to bmp images  v3
+- [`convert-pdf-to-bmp-images__v4.cs`](./convert-pdf-to-bmp-images__v4.cs) -- Convert pdf to bmp images  v4
+- [`convert-pdf-to-bmp-images__v5.cs`](./convert-pdf-to-bmp-images__v5.cs) -- Convert pdf to bmp images  v5
+- [`convert-pdf-to-bmp-with-font-substitution__v3.cs`](./convert-pdf-to-bmp-with-font-substitution__v3.cs) -- Convert pdf to bmp with font substitution  v3
+- [`convert-pdf-to-gif-images__v2.cs`](./convert-pdf-to-gif-images__v2.cs) -- Convert pdf to gif images  v2
+- [`convert-pdf-to-gif-using-pdfconverter.cs`](./convert-pdf-to-gif-using-pdfconverter.cs) -- Convert pdf to gif using pdfconverter
+- [`convert-pdf-to-gif-using-pdfconverter__v2.cs`](./convert-pdf-to-gif-using-pdfconverter__v2.cs) -- Convert pdf to gif using pdfconverter  v2
+- [`convert-pdf-to-gif-with-custom-fonts.cs`](./convert-pdf-to-gif-with-custom-fonts.cs) -- Convert pdf to gif with custom fonts
+- [`convert-pdf-to-high-resolution-png.cs`](./convert-pdf-to-high-resolution-png.cs) -- Convert pdf to high resolution png
+- [`convert-pdf-to-high-resolution-png__v2.cs`](./convert-pdf-to-high-resolution-png__v2.cs) -- Convert pdf to high resolution png  v2
+- [`convert-pdf-to-jpeg-images__v4.cs`](./convert-pdf-to-jpeg-images__v4.cs) -- Convert pdf to jpeg images  v4
+- [`convert-pdf-to-jpeg-with-pdfconverter.cs`](./convert-pdf-to-jpeg-with-pdfconverter.cs) -- Convert pdf to jpeg with pdfconverter
+- [`convert-pdf-to-multi-page-tiff__v6.cs`](./convert-pdf-to-multi-page-tiff__v6.cs) -- Convert pdf to multi page tiff  v6
+- [`convert-pdf-to-tiff-using-pdfconverter.cs`](./convert-pdf-to-tiff-using-pdfconverter.cs) -- Convert pdf to tiff using pdfconverter
+- [`convert-pdf-to-tiff-with-font-substitution.cs`](./convert-pdf-to-tiff-with-font-substitution.cs) -- Convert pdf to tiff with font substitution
+- [`convert-selected-pdf-pages-to-png__v2.cs`](./convert-selected-pdf-pages-to-png__v2.cs) -- Convert selected pdf pages to png  v2
+- [`convert-specific-pdf-pages-to-jpeg.cs`](./convert-specific-pdf-pages-to-jpeg.cs) -- Convert specific pdf pages to jpeg
+- [`convert-specific-pdf-pages-to-tiff.cs`](./convert-specific-pdf-pages-to-tiff.cs) -- Convert specific pdf pages to tiff
+- [`convert-unicode-xml-to-fdf.cs`](./convert-unicode-xml-to-fdf.cs) -- Convert unicode xml to fdf
+- [`convert-xml-to-fdf-and-archive.cs`](./convert-xml-to-fdf-and-archive.cs) -- Convert xml to fdf and archive
+- [`convert-xml-to-fdf-preserve-filename.cs`](./convert-xml-to-fdf-preserve-filename.cs) -- Convert xml to fdf preserve filename
+- [`convert-xml-to-fdf-preserve-hierarchy.cs`](./convert-xml-to-fdf-preserve-hierarchy.cs) -- Convert xml to fdf preserve hierarchy
+- [`convert-xml-to-fdf-rename-with-creation-date.cs`](./convert-xml-to-fdf-rename-with-creation-date.cs) -- Convert xml to fdf rename with creation date
+- [`convert-xml-to-fdf-with-directory-creation.cs`](./convert-xml-to-fdf-with-directory-creation.cs) -- Convert xml to fdf with directory creation
+- [`convert-xml-to-fdf.cs`](./convert-xml-to-fdf.cs) -- Convert xml to fdf
+- [`convert-xml-to-fdf__v2.cs`](./convert-xml-to-fdf__v2.cs) -- Convert xml to fdf  v2
+- [`convert-xml-to-fdf__v3.cs`](./convert-xml-to-fdf__v3.cs) -- Convert xml to fdf  v3
+- [`convert-xml-to-fdf__v4.cs`](./convert-xml-to-fdf__v4.cs) -- Convert xml to fdf  v4
+- [`convert-xml-with-spaces-to-fdf.cs`](./convert-xml-with-spaces-to-fdf.cs) -- Convert xml with spaces to fdf
+- [`export-pdf-form-data-to-xml__v7.cs`](./export-pdf-form-data-to-xml__v7.cs) -- Export pdf form data to xml  v7
+- [`import-fdf-into-pdf-formdata-converter.cs`](./import-fdf-into-pdf-formdata-converter.cs) -- Import fdf into pdf formdata converter
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.

@@ -1,0 +1,129 @@
+# Accessibility
+
+> **Accessibility** in PDF using C# / .NET -- **110** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `accessibility`
+- Examples: 110
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`add-accessibility-note-to-tagged-pdf.cs`](./add-accessibility-note-to-tagged-pdf.cs) -- Add accessibility note to tagged pdf
+- [`add-accessible-paragraph-to-tagged-pdf.cs`](./add-accessible-paragraph-to-tagged-pdf.cs) -- Add accessible paragraph to tagged pdf
+- [`add-accessible-table-of-contents.cs`](./add-accessible-table-of-contents.cs) -- Add accessible table of contents
+- [`add-accessible-textbox-form-field.cs`](./add-accessible-textbox-form-field.cs) -- Add accessible textbox form field
+- [`add-accessible-toc-to-pdf.cs`](./add-accessible-toc-to-pdf.cs) -- Add accessible toc to pdf
+- [`add-accessible-toc-to-pdf__v2.cs`](./add-accessible-toc-to-pdf__v2.cs) -- Add accessible toc to pdf  v2
+- [`add-alt-text-to-pdf-images.cs`](./add-alt-text-to-pdf-images.cs) -- Add alt text to pdf images
+- [`add-alt-text-to-pdf-images__v2.cs`](./add-alt-text-to-pdf-images__v2.cs) -- Add alt text to pdf images  v2
+- [`add-caption-to-image-in-tagged-pdf.cs`](./add-caption-to-image-in-tagged-pdf.cs) -- Add caption to image in tagged pdf
+- [`add-custom-header-to-tagged-pdf-section.cs`](./add-custom-header-to-tagged-pdf-section.cs) -- Add custom header to tagged pdf section
+- [`add-custom-tag-to-structure-element.cs`](./add-custom-tag-to-structure-element.cs) -- Add custom tag to structure element
+- [`add-custom-tagged-section-paragraph.cs`](./add-custom-tagged-section-paragraph.cs) -- Add custom tagged section paragraph
+- [`add-custom-tagged-section-with-language.cs`](./add-custom-tagged-section-with-language.cs) -- Add custom tagged section with language
+- [`add-footer-structure-element-to-tagged-pdf.cs`](./add-footer-structure-element-to-tagged-pdf.cs) -- Add footer structure element to tagged pdf
+- [`add-header-element-to-tagged-pdf.cs`](./add-header-element-to-tagged-pdf.cs) -- Add header element to tagged pdf
+- [`add-header-element-to-tagged-pdf__v2.cs`](./add-header-element-to-tagged-pdf__v2.cs) -- Add header element to tagged pdf  v2
+- [`add-header-to-tagged-pdf.cs`](./add-header-to-tagged-pdf.cs) -- Add header to tagged pdf
+- [`add-hyperlink-to-tagged-pdf.cs`](./add-hyperlink-to-tagged-pdf.cs) -- Add hyperlink to tagged pdf
+- [`add-image-with-alt-text-to-tagged-pdf.cs`](./add-image-with-alt-text-to-tagged-pdf.cs) -- Add image with alt text to tagged pdf
+- [`add-italic-paragraph-to-tagged-pdf.cs`](./add-italic-paragraph-to-tagged-pdf.cs) -- Add italic paragraph to tagged pdf
+- [`add-link-element-to-tagged-pdf-table.cs`](./add-link-element-to-tagged-pdf-table.cs) -- Add link element to tagged pdf table
+- [`add-paragraph-element-to-tagged-pdf.cs`](./add-paragraph-element-to-tagged-pdf.cs) -- Add paragraph element to tagged pdf
+- [`add-section-header-note-to-tagged-pdf.cs`](./add-section-header-note-to-tagged-pdf.cs) -- Add section header note to tagged pdf
+- [`add-section-paragraph-span-to-tagged-pdf.cs`](./add-section-paragraph-span-to-tagged-pdf.cs) -- Add section paragraph span to tagged pdf
+- [`add-section-with-hyperlink-to-tagged-pdf.cs`](./add-section-with-hyperlink-to-tagged-pdf.cs) -- Add section with hyperlink to tagged pdf
+- [`add-styled-paragraph-to-tagged-pdf.cs`](./add-styled-paragraph-to-tagged-pdf.cs) -- Add styled paragraph to tagged pdf
+- [`add-table-border-to-tagged-pdf.cs`](./add-table-border-to-tagged-pdf.cs) -- Add table border to tagged pdf
+- [`add-table-footer-to-tagged-pdf.cs`](./add-table-footer-to-tagged-pdf.cs) -- Add table footer to tagged pdf
+- [`add-table-footer-to-tagged-pdf__v2.cs`](./add-table-footer-to-tagged-pdf__v2.cs) -- Add table footer to tagged pdf  v2
+- [`add-table-header-to-tagged-pdf.cs`](./add-table-header-to-tagged-pdf.cs) -- Add table header to tagged pdf
+- [`add-table-to-tagged-pdf.cs`](./add-table-to-tagged-pdf.cs) -- Add table to tagged pdf
+- [`add-tagged-header-with-paragraphs-font-size.cs`](./add-tagged-header-with-paragraphs-font-size.cs) -- Add tagged header with paragraphs font size
+- [`add-tagged-headers-paragraphs-font-styling.cs`](./add-tagged-headers-paragraphs-font-styling.cs) -- Add tagged headers paragraphs font styling
+- [`add-tagged-image-to-pdf.cs`](./add-tagged-image-to-pdf.cs) -- Add tagged image to pdf
+- [`add-tagged-section-to-pdf.cs`](./add-tagged-section-to-pdf.cs) -- Add tagged section to pdf
+- [`add-tagged-table-to-pdf.cs`](./add-tagged-table-to-pdf.cs) -- Add tagged table to pdf
+- [`adjust-text-fragment-position.cs`](./adjust-text-fragment-position.cs) -- Adjust text fragment position
+- [`align-paragraph-left-in-tagged-pdf.cs`](./align-paragraph-left-in-tagged-pdf.cs) -- Align paragraph left in tagged pdf
+- [`align-text-fragments-vertically.cs`](./align-text-fragments-vertically.cs) -- Align text fragments vertically
+- [`append-paragraph-to-tagged-pdf-section.cs`](./append-paragraph-to-tagged-pdf-section.cs) -- Append paragraph to tagged pdf section
+- [`apply-font-styling-to-tagged-text.cs`](./apply-font-styling-to-tagged-text.cs) -- Apply font styling to tagged text
+- [`assign-heading-tag-to-pdf-element.cs`](./assign-heading-tag-to-pdf-element.cs) -- Assign heading tag to pdf element
+- [`assign-link-tag-to-pdf-link-element.cs`](./assign-link-tag-to-pdf-link-element.cs) -- Assign link tag to pdf link element
+- [`clear-figure-children-from-tagged-pdf.cs`](./clear-figure-children-from-tagged-pdf.cs) -- Clear figure children from tagged pdf
+- [`clear-pdf-tag-children.cs`](./clear-pdf-tag-children.cs) -- Clear pdf tag children
+- [`clear-root-tag-children.cs`](./clear-root-tag-children.cs) -- Clear root tag children
+- [`clear-section-children-in-tagged-pdf.cs`](./clear-section-children-in-tagged-pdf.cs) -- Clear section children in tagged pdf
+- [`clear-table-children-in-tagged-pdf.cs`](./clear-table-children-in-tagged-pdf.cs) -- Clear table children in tagged pdf
+- [`create-and-attach-section-in-tagged-pdf.cs`](./create-and-attach-section-in-tagged-pdf.cs) -- Create and attach section in tagged pdf
+- [`create-nested-tagged-structure.cs`](./create-nested-tagged-structure.cs) -- Create nested tagged structure
+- [`create-tagged-pdf-form-field.cs`](./create-tagged-pdf-form-field.cs) -- Create tagged pdf form field
+- [`create-tagged-pdf-structure-headings-paragraphs.cs`](./create-tagged-pdf-structure-headings-paragraphs.cs) -- Create tagged pdf structure headings paragraphs
+- [`create-tagged-pdf-structure-tree.cs`](./create-tagged-pdf-structure-tree.cs) -- Create tagged pdf structure tree
+- [`create-tagged-table-pdf.cs`](./create-tagged-table-pdf.cs) -- Create tagged table pdf
+- [`enumerate-pdf-structure-elements-to-json.cs`](./enumerate-pdf-structure-elements-to-json.cs) -- Enumerate pdf structure elements to json
+- [`export-pdf-tagged-structure-hierarchy.cs`](./export-pdf-tagged-structure-hierarchy.cs) -- Export pdf tagged structure hierarchy
+- [`export-root-structure-element-ids-to-csv.cs`](./export-root-structure-element-ids-to-csv.cs) -- Export root structure element ids to csv
+- [`extract-paragraph-child-ids.cs`](./extract-paragraph-child-ids.cs) -- Extract paragraph child ids
+- [`extract-pdf-tagged-structure-to-json.cs`](./extract-pdf-tagged-structure-to-json.cs) -- Extract pdf tagged structure to json
+- [`extract-root-structure-children-to-csv.cs`](./extract-root-structure-children-to-csv.cs) -- Extract root structure children to csv
+- [`extract-tagged-pdf-structure-to-xml.cs`](./extract-tagged-pdf-structure-to-xml.cs) -- Extract tagged pdf structure to xml
+- [`extract-tagged-structure-elements.cs`](./extract-tagged-structure-elements.cs) -- Extract tagged structure elements
+- [`extract-tagged-text-from-pdf.cs`](./extract-tagged-text-from-pdf.cs) -- Extract tagged text from pdf
+- [`generate-accessibility-tags-and-report.cs`](./generate-accessibility-tags-and-report.cs) -- Generate accessibility tags and report
+- [`insert-caption-under-figure.cs`](./insert-caption-under-figure.cs) -- Insert caption under figure
+- [`insert-child-tag-into-pdf.cs`](./insert-child-tag-into-pdf.cs) -- Insert child tag into pdf
+- [`insert-illustration-after-header.cs`](./insert-illustration-after-header.cs) -- Insert illustration after header
+- [`insert-illustration-before-first-paragraph.cs`](./insert-illustration-before-first-paragraph.cs) -- Insert illustration before first paragraph
+- [`insert-illustration-element-into-tagged-pdf.cs`](./insert-illustration-element-into-tagged-pdf.cs) -- Insert illustration element into tagged pdf
+- [`insert-list-items-into-tagged-pdf.cs`](./insert-list-items-into-tagged-pdf.cs) -- Insert list items into tagged pdf
+- [`insert-note-into-table-footer.cs`](./insert-note-into-table-footer.cs) -- Insert note into table footer
+- [`insert-paragraph-into-pdf-structure.cs`](./insert-paragraph-into-pdf-structure.cs) -- Insert paragraph into pdf structure
+- [`insert-span-into-tagged-pdf-paragraph.cs`](./insert-span-into-tagged-pdf-paragraph.cs) -- Insert span into tagged pdf paragraph
+- [`insert-table-into-pdf-tagged-structure.cs`](./insert-table-into-pdf-tagged-structure.cs) -- Insert table into pdf tagged structure
+- [`move-paragraph-down-20-points.cs`](./move-paragraph-down-20-points.cs) -- Move paragraph down 20 points
+- [`move-text-fragment-to-new-position.cs`](./move-text-fragment-to-new-position.cs) -- Move text fragment to new position
+- [`print-pdf-tagged-structure-outline.cs`](./print-pdf-tagged-structure-outline.cs) -- Print pdf tagged structure outline
+- [`remove-caption-from-figure.cs`](./remove-caption-from-figure.cs) -- Remove caption from figure
+- [`remove-caption-from-image-tag.cs`](./remove-caption-from-image-tag.cs) -- Remove caption from image tag
+- [`remove-child-from-heading-tagged-pdf.cs`](./remove-child-from-heading-tagged-pdf.cs) -- Remove child from heading tagged pdf
+- [`remove-list-item-from-pdf-tagged-structure.cs`](./remove-list-item-from-pdf-tagged-structure.cs) -- Remove list item from pdf tagged structure
+- [`remove-list-item-from-tagged-pdf.cs`](./remove-list-item-from-tagged-pdf.cs) -- Remove list item from tagged pdf
+- [`remove-paragraph-element-from-tagged-pdf.cs`](./remove-paragraph-element-from-tagged-pdf.cs) -- Remove paragraph element from tagged pdf
+- [`set-alternative-text-for-images.cs`](./set-alternative-text-for-images.cs) -- Set alternative text for images
+- [`set-alternative-text-for-images__v2.cs`](./set-alternative-text-for-images__v2.cs) -- Set alternative text for images  v2
+- [`set-alternative-text-for-images__v3.cs`](./set-alternative-text-for-images__v3.cs) -- Set alternative text for images  v3
+- [`set-alternative-text-for-pdf-images.cs`](./set-alternative-text-for-pdf-images.cs) -- Set alternative text for pdf images
+- [`set-column-span-table-cell-tagged-pdf.cs`](./set-column-span-table-cell-tagged-pdf.cs) -- Set column span table cell tagged pdf
+- [`set-custom-tag-on-pdf-table-cell.cs`](./set-custom-tag-on-pdf-table-cell.cs) -- Set custom tag on pdf table cell
+- [`set-document-title-in-tagged-pdf.cs`](./set-document-title-in-tagged-pdf.cs) -- Set document title in tagged pdf
+- [`set-image-alt-text-in-pdf.cs`](./set-image-alt-text-in-pdf.cs) -- Set image alt text in pdf
+- [`set-image-alt-text-in-pdf__v2.cs`](./set-image-alt-text-in-pdf__v2.cs) -- Set image alt text in pdf  v2
+- [`set-min-row-height-table-rows-tagged-pdf.cs`](./set-min-row-height-table-rows-tagged-pdf.cs) -- Set min row height table rows tagged pdf
+- [`set-paragraph-fontstyle-bold-size-14.cs`](./set-paragraph-fontstyle-bold-size-14.cs) -- Set paragraph fontstyle bold size 14
+- [`set-pdf-language-for-pdf-ua-compliance.cs`](./set-pdf-language-for-pdf-ua-compliance.cs) -- Set pdf language for pdf ua compliance
+- [`set-row-span-table-cell-tagged-pdf.cs`](./set-row-span-table-cell-tagged-pdf.cs) -- Set row span table cell tagged pdf
+- [`set-table-background-color-in-tagged-pdf.cs`](./set-table-background-color-in-tagged-pdf.cs) -- Set table background color in tagged pdf
+- [`set-table-borders-in-tagged-pdf.cs`](./set-table-borders-in-tagged-pdf.cs) -- Set table borders in tagged pdf
+- [`set-table-cell-colspan-in-tagged-pdf.cs`](./set-table-cell-colspan-in-tagged-pdf.cs) -- Set table cell colspan in tagged pdf
+- [`set-table-cell-rowspan.cs`](./set-table-cell-rowspan.cs) -- Set table cell rowspan
+- [`set-table-row-vertical-alignment.cs`](./set-table-row-vertical-alignment.cs) -- Set table row vertical alignment
+- [`style-paragraph-in-tagged-pdf.cs`](./style-paragraph-in-tagged-pdf.cs) -- Style paragraph in tagged pdf
+- [`style-table-header-background-color.cs`](./style-table-header-background-color.cs) -- Style table header background color
+- [`tag-images-in-pdf.cs`](./tag-images-in-pdf.cs) -- Tag images in pdf
+- [`tag-pdf-accessibility-images-text.cs`](./tag-pdf-accessibility-images-text.cs) -- Tag pdf accessibility images text
+- [`tag-pdf-links-accessibility-report.cs`](./tag-pdf-links-accessibility-report.cs) -- Tag pdf links accessibility report
+- [`tag-pdf-links-and-generate-report.cs`](./tag-pdf-links-and-generate-report.cs) -- Tag pdf links and generate report
+- [`tag-pdf-paragraphs-and-report.cs`](./tag-pdf-paragraphs-and-report.cs) -- Tag pdf paragraphs and report
+- [`tag-text-fragment-in-pdf.cs`](./tag-text-fragment-in-pdf.cs) -- Tag text fragment in pdf
+- [`validate-pdf-ua-compliance.cs`](./validate-pdf-ua-compliance.cs) -- Validate pdf ua compliance
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.

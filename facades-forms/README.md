@@ -1,17 +1,21 @@
 # Facades forms
 
-> **Facades forms** in PDF using C# / .NET -- **86** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades forms** in PDF using C# / .NET -- **339** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 - Category: `facades-forms`
-- Examples: 86
-- NuGet: `Aspose.PDF 26.10.0` -- target `net10.0`
+- Examples: 339
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 
+- [`add-border-to-pdf-signature-field.cs`](./add-border-to-pdf-signature-field.cs) -- Add border to pdf signature field
 - [`add-confirmation-dialog-to-pdf-submit-button.cs`](./add-confirmation-dialog-to-pdf-submit-button.cs) -- Add confirmation dialog to pdf submit button
 - [`add-digital-signature-field-and-sign-pdf.cs`](./add-digital-signature-field-and-sign-pdf.cs) -- Add digital signature field and sign pdf
+- [`add-disclaimer-field-to-pdf.cs`](./add-disclaimer-field-to-pdf.cs) -- Add disclaimer field to pdf
+- [`add-email-text-field-to-pdf-page.cs`](./add-email-text-field-to-pdf-page.cs) -- Add email text field to pdf page
 - [`add-email-validation-javascript-to-pdf-form-field.cs`](./add-email-validation-javascript-to-pdf-form-field.cs) -- Add email validation javascript to pdf form field
 - [`add-email-validation-to-pdf-form-field.cs`](./add-email-validation-to-pdf-form-field.cs) -- Add email validation to pdf form field
+- [`add-footer-text-field-to-pdf-pages.cs`](./add-footer-text-field-to-pdf-pages.cs) -- Add footer text field to pdf pages
 - [`add-form-load-javascript-to-pdf.cs`](./add-form-load-javascript-to-pdf.cs) -- Add form load javascript to pdf
 - [`add-gender-radio-button-group.cs`](./add-gender-radio-button-group.cs) -- Add gender radio button group
 - [`add-hidden-authtoken-field-to-pdf.cs`](./add-hidden-authtoken-field-to-pdf.cs) -- Add hidden authtoken field to pdf
@@ -19,16 +23,72 @@
 - [`add-hidden-version-field-to-pdf.cs`](./add-hidden-version-field-to-pdf.cs) -- Add hidden version field to pdf
 - [`add-javascript-alert-to-push-button.cs`](./add-javascript-alert-to-push-button.cs) -- Add javascript alert to push button
 - [`add-list-box-field-to-pdf-form.cs`](./add-list-box-field-to-pdf-form.cs) -- Add list box field to pdf form
+- [`add-list-box-to-pdf-using-formeditor.cs`](./add-list-box-to-pdf-using-formeditor.cs) -- Add list box to pdf using formeditor
 - [`add-list-item-to-pdf-dropdown.cs`](./add-list-item-to-pdf-dropdown.cs) -- Add list item to pdf dropdown
+- [`add-list-item-to-pdf-form-field.cs`](./add-list-item-to-pdf-form-field.cs) -- Add list item to pdf form field
+- [`add-list-item-to-pdf-form-field__v2.cs`](./add-list-item-to-pdf-form-field__v2.cs) -- Add list item to pdf form field  v2
+- [`add-list-item-to-pdf-form-field__v3.cs`](./add-list-item-to-pdf-form-field__v3.cs) -- Add list item to pdf form field  v3
+- [`add-list-item-to-pdf-form-listbox.cs`](./add-list-item-to-pdf-form-listbox.cs) -- Add list item to pdf form listbox
+- [`add-list-item-to-pdf-form-listbox__v2.cs`](./add-list-item-to-pdf-form-listbox__v2.cs) -- Add list item to pdf form listbox  v2
+- [`add-list-item-to-pdf-form-listbox__v3.cs`](./add-list-item-to-pdf-form-listbox__v3.cs) -- Add list item to pdf form listbox  v3
+- [`add-list-item-to-pdf-form.cs`](./add-list-item-to-pdf-form.cs) -- Add list item to pdf form
+- [`add-list-item-to-pdf-list-box.cs`](./add-list-item-to-pdf-list-box.cs) -- Add list item to pdf list box
+- [`add-list-item-to-pdf-listbox.cs`](./add-list-item-to-pdf-listbox.cs) -- Add list item to pdf listbox
+- [`add-list-item-to-pdf-listbox__v2.cs`](./add-list-item-to-pdf-listbox__v2.cs) -- Add list item to pdf listbox  v2
+- [`add-list-item-to-pdf-listbox__v3.cs`](./add-list-item-to-pdf-listbox__v3.cs) -- Add list item to pdf listbox  v3
+- [`add-list-items-to-listbox-in-pdf-form.cs`](./add-list-items-to-listbox-in-pdf-form.cs) -- Add list items to listbox in pdf form
+- [`add-list-items-to-pdf-form-listbox.cs`](./add-list-items-to-pdf-form-listbox.cs) -- Add list items to pdf form listbox
+- [`add-list-items-to-pdf-listbox.cs`](./add-list-items-to-pdf-listbox.cs) -- Add list items to pdf listbox
+- [`add-list-items-to-pdf-listbox__v2.cs`](./add-list-items-to-pdf-listbox__v2.cs) -- Add list items to pdf listbox  v2
+- [`add-listbox-field-to-pdf-form.cs`](./add-listbox-field-to-pdf-form.cs) -- Add listbox field to pdf form
+- [`add-listbox-field-to-pdf-form__v2.cs`](./add-listbox-field-to-pdf-form__v2.cs) -- Add listbox field to pdf form  v2
+- [`add-listbox-field-to-pdf.cs`](./add-listbox-field-to-pdf.cs) -- Add listbox field to pdf
+- [`add-listbox-field-to-pdf__v2.cs`](./add-listbox-field-to-pdf__v2.cs) -- Add listbox field to pdf  v2
+- [`add-listbox-form-field-to-pdf.cs`](./add-listbox-form-field-to-pdf.cs) -- Add listbox form field to pdf
+- [`add-listbox-form-field-to-pdf__v2.cs`](./add-listbox-form-field-to-pdf__v2.cs) -- Add listbox form field to pdf  v2
+- [`add-listbox-form-field-to-pdf__v3.cs`](./add-listbox-form-field-to-pdf__v3.cs) -- Add listbox form field to pdf  v3
+- [`add-listbox-form-field-to-pdf__v4.cs`](./add-listbox-form-field-to-pdf__v4.cs) -- Add listbox form field to pdf  v4
+- [`add-listbox-form-field-to-pdf__v5.cs`](./add-listbox-form-field-to-pdf__v5.cs) -- Add listbox form field to pdf  v5
+- [`add-multiple-items-to-listbox.cs`](./add-multiple-items-to-listbox.cs) -- Add multiple items to listbox
+- [`add-note-field-under-summary.cs`](./add-note-field-under-summary.cs) -- Add note field under summary
+- [`add-note-textbox-field-to-pdf.cs`](./add-note-textbox-field-to-pdf.cs) -- Add note textbox field to pdf
+- [`add-phone-number-text-field-to-pdf.cs`](./add-phone-number-text-field-to-pdf.cs) -- Add phone number text field to pdf
 - [`add-print-button-to-pdf.cs`](./add-print-button-to-pdf.cs) -- Add print button to pdf
+- [`add-push-button-javascript-alert-to-pdf.cs`](./add-push-button-javascript-alert-to-pdf.cs) -- Add push button javascript alert to pdf
+- [`add-push-button-to-pdf.cs`](./add-push-button-to-pdf.cs) -- Add push button to pdf
 - [`add-radio-button-group-to-pdf-form.cs`](./add-radio-button-group-to-pdf-form.cs) -- Add radio button group to pdf form
+- [`add-readonly-text-field-to-pdf.cs`](./add-readonly-text-field-to-pdf.cs) -- Add readonly text field to pdf
+- [`add-red-bordered-invoicenumber-text-field.cs`](./add-red-bordered-invoicenumber-text-field.cs) -- Add red bordered invoicenumber text field
+- [`add-required-listbox-field-to-pdf.cs`](./add-required-listbox-field-to-pdf.cs) -- Add required listbox field to pdf
+- [`add-required-listbox-to-pdf-form.cs`](./add-required-listbox-to-pdf-form.cs) -- Add required listbox to pdf form
+- [`add-required-text-field-to-pdf-form.cs`](./add-required-text-field-to-pdf-form.cs) -- Add required text field to pdf form
+- [`add-required-text-field-to-pdf-page.cs`](./add-required-text-field-to-pdf-page.cs) -- Add required text field to pdf page
+- [`add-required-text-field-to-pdf.cs`](./add-required-text-field-to-pdf.cs) -- Add required text field to pdf
+- [`add-required-text-field-to-pdf__v2.cs`](./add-required-text-field-to-pdf__v2.cs) -- Add required text field to pdf  v2
+- [`add-required-text-field-to-pdf__v3.cs`](./add-required-text-field-to-pdf__v3.cs) -- Add required text field to pdf  v3
 - [`add-reset-form-button-to-pdf.cs`](./add-reset-form-button-to-pdf.cs) -- Add reset form button to pdf
+- [`add-reset-form-button-to-pdf__v2.cs`](./add-reset-form-button-to-pdf__v2.cs) -- Add reset form button to pdf  v2
 - [`add-state-combobox-to-pdf.cs`](./add-state-combobox-to-pdf.cs) -- Add state combobox to pdf
 - [`add-submit-button-to-pdf-form__v2.cs`](./add-submit-button-to-pdf-form__v2.cs) -- Add submit button to pdf form  v2
+- [`add-summary-field-to-pdf.cs`](./add-summary-field-to-pdf.cs) -- Add summary field to pdf
+- [`add-terms-text-field-to-pdf.cs`](./add-terms-text-field-to-pdf.cs) -- Add terms text field to pdf
+- [`add-text-box-field-to-pdf-form.cs`](./add-text-box-field-to-pdf-form.cs) -- Add text box field to pdf form
 - [`add-text-field-to-pdf-page.cs`](./add-text-field-to-pdf-page.cs) -- Add text field to pdf page
+- [`add-text-field-to-pdf-using-formeditor.cs`](./add-text-field-to-pdf-using-formeditor.cs) -- Add text field to pdf using formeditor
+- [`add-text-field-to-pdf-using-formeditor__v2.cs`](./add-text-field-to-pdf-using-formeditor__v2.cs) -- Add text field to pdf using formeditor  v2
+- [`add-text-field-to-pdf__v2.cs`](./add-text-field-to-pdf__v2.cs) -- Add text field to pdf  v2
+- [`add-text-field-under-signature.cs`](./add-text-field-under-signature.cs) -- Add text field under signature
+- [`add-text-field-with-appearance-flag.cs`](./add-text-field-with-appearance-flag.cs) -- Add text field with appearance flag
+- [`add-text-field-with-char-limit.cs`](./add-text-field-with-char-limit.cs) -- Add text field with char limit
+- [`add-text-field-with-print-flag.cs`](./add-text-field-with-print-flag.cs) -- Add text field with print flag
+- [`add-text-form-field-to-pdf-page.cs`](./add-text-form-field-to-pdf-page.cs) -- Add text form field to pdf page
+- [`add-text-form-field-to-pdf.cs`](./add-text-form-field-to-pdf.cs) -- Add text form field to pdf
 - [`add-unchecked-checkbox-field-to-pdf.cs`](./add-unchecked-checkbox-field-to-pdf.cs) -- Add unchecked checkbox field to pdf
+- [`align-decorate-text-form-fields.cs`](./align-decorate-text-form-fields.cs) -- Align decorate text form fields
+- [`align-pdf-form-field-right.cs`](./align-pdf-form-field-right.cs) -- Align pdf form field right
 - [`apply-custom-font-to-pdf-form-text-fields.cs`](./apply-custom-font-to-pdf-form-text-fields.cs) -- Apply custom font to pdf form text fields
 - [`apply-default-decoration-to-text-fields.cs`](./apply-default-decoration-to-text-fields.cs) -- Apply default decoration to text fields
+- [`apply-green-border-to-listbox-fields.cs`](./apply-green-border-to-listbox-fields.cs) -- Apply green border to listbox fields
 - [`apply-phone-number-input-mask.cs`](./apply-phone-number-input-mask.cs) -- Apply phone number input mask
 - [`attach-javascript-clear-discountcode-field.cs`](./attach-javascript-clear-discountcode-field.cs) -- Attach javascript clear discountcode field
 - [`attach-javascript-to-pdf-form-field.cs`](./attach-javascript-to-pdf-form-field.cs) -- Attach javascript to pdf form field
@@ -39,61 +99,254 @@
 - [`batch-add-selectall-checkbox-to-pdf.cs`](./batch-add-selectall-checkbox-to-pdf.cs) -- Batch add selectall checkbox to pdf
 - [`batch-rename-pdf-form-fields.cs`](./batch-rename-pdf-form-fields.cs) -- Batch rename pdf form fields
 - [`batch-update-submit-button-urls.cs`](./batch-update-submit-button-urls.cs) -- Batch update submit button urls
+- [`bind-acroform-pdf-fill-datatable.cs`](./bind-acroform-pdf-fill-datatable.cs) -- Bind acroform pdf fill datatable
+- [`center-align-style-phone-number-form-field.cs`](./center-align-style-phone-number-form-field.cs) -- Center align style phone number form field
+- [`center-align-textbox-field-in-pdf.cs`](./center-align-textbox-field-in-pdf.cs) -- Center align textbox field in pdf
+- [`change-footer-field-border-color.cs`](./change-footer-field-border-color.cs) -- Change footer field border color
+- [`change-pdf-form-field-background-color.cs`](./change-pdf-form-field-background-color.cs) -- Change pdf form field background color
+- [`change-pdf-form-header-field-color.cs`](./change-pdf-form-header-field-color.cs) -- Change pdf form header field color
+- [`check-agree-checkbox-in-pdf.cs`](./check-agree-checkbox-in-pdf.cs) -- Check agree checkbox in pdf
+- [`check-checkbox-field-in-pdf.cs`](./check-checkbox-field-in-pdf.cs) -- Check checkbox field in pdf
 - [`clear-and-populate-list-box-field.cs`](./clear-and-populate-list-box-field.cs) -- Clear and populate list box field
 - [`clone-form-field-to-page-5.cs`](./clone-form-field-to-page-5.cs) -- Clone form field to page 5
+- [`configure-form-field-appearance.cs`](./configure-form-field-appearance.cs) -- Configure form field appearance
 - [`convert-single-line-to-multiline-word-wrap.cs`](./convert-single-line-to-multiline-word-wrap.cs) -- Convert single line to multiline word wrap
+- [`copy-comments-field-to-page-5.cs`](./copy-comments-field-to-page-5.cs) -- Copy comments field to page 5
+- [`copy-emailaddress-field-to-page.cs`](./copy-emailaddress-field-to-page.cs) -- Copy emailaddress field to page
 - [`copy-field-content-between-pdf-form-fields.cs`](./copy-field-content-between-pdf-form-fields.cs) -- Copy field content between pdf form fields
+- [`copy-form-field-pink-background.cs`](./copy-form-field-pink-background.cs) -- Copy form field pink background
+- [`copy-form-field-to-another-page__v2.cs`](./copy-form-field-to-another-page__v2.cs) -- Copy form field to another page  v2
 - [`copy-form-fields-from-template-to-pdf.cs`](./copy-form-fields-from-template-to-pdf.cs) -- Copy form fields from template to pdf
+- [`copy-inner-form-field-to-another-page.cs`](./copy-inner-form-field-to-another-page.cs) -- Copy inner form field to another page
+- [`copy-inner-form-field-to-another-page__v2.cs`](./copy-inner-form-field-to-another-page__v2.cs) -- Copy inner form field to another page  v2
+- [`copy-inner-form-field-to-another-page__v3.cs`](./copy-inner-form-field-to-another-page__v3.cs) -- Copy inner form field to another page  v3
 - [`copy-notes-to-summary.cs`](./copy-notes-to-summary.cs) -- Copy notes to summary
+- [`copy-outer-form-field-to-page.cs`](./copy-outer-form-field-to-page.cs) -- Copy outer form field to page
+- [`copy-outer-form-field-to-page__v2.cs`](./copy-outer-form-field-to-page__v2.cs) -- Copy outer form field to page  v2
+- [`copy-outer-form-field-to-pdf-page.cs`](./copy-outer-form-field-to-pdf-page.cs) -- Copy outer form field to pdf page
+- [`copy-outer-form-field-to-pdf.cs`](./copy-outer-form-field-to-pdf.cs) -- Copy outer form field to pdf
+- [`copy-outer-signature-field-to-pdf.cs`](./copy-outer-signature-field-to-pdf.cs) -- Copy outer signature field to pdf
+- [`copy-pdf-form-field-to-another-page.cs`](./copy-pdf-form-field-to-another-page.cs) -- Copy pdf form field to another page
+- [`copy-pdf-form-field-to-another-page__v2.cs`](./copy-pdf-form-field-to-another-page__v2.cs) -- Copy pdf form field to another page  v2
+- [`copy-pdf-form-field-to-new-field.cs`](./copy-pdf-form-field-to-new-field.cs) -- Copy pdf form field to new field
+- [`copy-quantity-field-add-purple-border.cs`](./copy-quantity-field-add-purple-border.cs) -- Copy quantity field add purple border
 - [`copy-rename-pdf-form-field.cs`](./copy-rename-pdf-form-field.cs) -- Copy rename pdf form field
+- [`count-checkbox-fields-in-pdf.cs`](./count-checkbox-fields-in-pdf.cs) -- Count checkbox fields in pdf
+- [`count-pdf-form-fields-to-text.cs`](./count-pdf-form-fields-to-text.cs) -- Count pdf form fields to text
 - [`create-pdf-form-fields-from-json.cs`](./create-pdf-form-fields-from-json.cs) -- Create pdf form fields from json
 - [`decorate-checkbox-fields-in-pdfs.cs`](./decorate-checkbox-fields-in-pdfs.cs) -- Decorate checkbox fields in pdfs
+- [`decorate-form-field-border-color.cs`](./decorate-form-field-border-color.cs) -- Decorate form field border color
 - [`decorate-list-fields-uniform-border.cs`](./decorate-list-fields-uniform-border.cs) -- Decorate list fields uniform border
+- [`decorate-move-pdf-form-field.cs`](./decorate-move-pdf-form-field.cs) -- Decorate move pdf form field
 - [`decorate-pdf-form-field-appearance.cs`](./decorate-pdf-form-field-appearance.cs) -- Decorate pdf form field appearance
+- [`decorate-pdf-form-field-border-font.cs`](./decorate-pdf-form-field-border-font.cs) -- Decorate pdf form field border font
 - [`decorate-pdf-form-field-italic-gray.cs`](./decorate-pdf-form-field-italic-gray.cs) -- Decorate pdf form field italic gray
+- [`decorate-pdf-text-fields-facade.cs`](./decorate-pdf-text-fields-facade.cs) -- Decorate pdf text fields facade
+- [`delete-list-item-decorate-form-field.cs`](./delete-list-item-decorate-form-field.cs) -- Delete list item decorate form field
+- [`delete-list-item-from-pdf-form-field.cs`](./delete-list-item-from-pdf-form-field.cs) -- Delete list item from pdf form field
+- [`delete-list-item-from-pdf-form-field__v2.cs`](./delete-list-item-from-pdf-form-field__v2.cs) -- Delete list item from pdf form field  v2
+- [`delete-list-item-from-pdf-listbox.cs`](./delete-list-item-from-pdf-listbox.cs) -- Delete list item from pdf listbox
+- [`delete-listbox-item-from-pdf-form.cs`](./delete-listbox-item-from-pdf-form.cs) -- Delete listbox item from pdf form
+- [`delete-listbox-item-from-pdf-form__v2.cs`](./delete-listbox-item-from-pdf-form__v2.cs) -- Delete listbox item from pdf form  v2
 - [`duplicate-pdf-form-field__v2.cs`](./duplicate-pdf-form-field__v2.cs) -- Duplicate pdf form field  v2
 - [`export-checkbox-fields-to-fdf.cs`](./export-checkbox-fields-to-fdf.cs) -- Export checkbox fields to fdf
+- [`export-dropdown-list-items-to-text.cs`](./export-dropdown-list-items-to-text.cs) -- Export dropdown list items to text
+- [`export-form-field-font-names-to-csv.cs`](./export-form-field-font-names-to-csv.cs) -- Export form field font names to csv
+- [`export-import-pdf-form-data-xml.cs`](./export-import-pdf-form-data-xml.cs) -- Export import pdf form data xml
 - [`export-import-pdf-form-xml.cs`](./export-import-pdf-form-xml.cs) -- Export import pdf form xml
+- [`export-logo-field-rectangle.cs`](./export-logo-field-rectangle.cs) -- Export logo field rectangle
+- [`export-pdf-form-data-to-fdf__v10.cs`](./export-pdf-form-data-to-fdf__v10.cs) -- Export pdf form data to fdf  v10
+- [`export-pdf-form-data-to-fdf__v9.cs`](./export-pdf-form-data-to-fdf__v9.cs) -- Export pdf form data to fdf  v9
+- [`export-pdf-form-data-to-xfdf__v8.cs`](./export-pdf-form-data-to-xfdf__v8.cs) -- Export pdf form data to xfdf  v8
+- [`export-pdf-form-data-to-xml__v14.cs`](./export-pdf-form-data-to-xml__v14.cs) -- Export pdf form data to xml  v14
+- [`export-pdf-form-data-to-xml__v15.cs`](./export-pdf-form-data-to-xml__v15.cs) -- Export pdf form data to xml  v15
+- [`export-pdf-form-field-border-styles.cs`](./export-pdf-form-field-border-styles.cs) -- Export pdf form field border styles
+- [`export-pdf-form-field-border-thickness.cs`](./export-pdf-form-field-border-thickness.cs) -- Export pdf form field border thickness
+- [`export-pdf-form-field-colors.cs`](./export-pdf-form-field-colors.cs) -- Export pdf form field colors
+- [`export-pdf-form-field-coordinates.cs`](./export-pdf-form-field-coordinates.cs) -- Export pdf form field coordinates
+- [`export-pdf-form-field-font-details.cs`](./export-pdf-form-field-font-details.cs) -- Export pdf form field font details
+- [`export-pdf-form-field-font-names.cs`](./export-pdf-form-field-font-names.cs) -- Export pdf form field font names
 - [`export-pdf-form-field-layout-to-json.cs`](./export-pdf-form-field-layout-to-json.cs) -- Export pdf form field layout to json
 - [`export-pdf-form-fields-to-fdf.cs`](./export-pdf-form-fields-to-fdf.cs) -- Export pdf form fields to fdf
+- [`export-pdf-form-fields-to-json__v27.cs`](./export-pdf-form-fields-to-json__v27.cs) -- Export pdf form fields to json  v27
+- [`export-pdf-form-fields-to-json__v28.cs`](./export-pdf-form-fields-to-json__v28.cs) -- Export pdf form fields to json  v28
+- [`export-pdf-form-fields-to-json__v29.cs`](./export-pdf-form-fields-to-json__v29.cs) -- Export pdf form fields to json  v29
 - [`export-pdf-form-fields-to-json__v5.cs`](./export-pdf-form-fields-to-json__v5.cs) -- Export pdf form fields to json  v5
+- [`export-pdf-form-fields-to-xfdf__v11.cs`](./export-pdf-form-fields-to-xfdf__v11.cs) -- Export pdf form fields to xfdf  v11
+- [`export-signature-rectangle-to-text.cs`](./export-signature-rectangle-to-text.cs) -- Export signature rectangle to text
+- [`extract-button-options-from-pdf-form.cs`](./extract-button-options-from-pdf-form.cs) -- Extract button options from pdf form
+- [`extract-choice-field-options-to-text.cs`](./extract-choice-field-options-to-text.cs) -- Extract choice field options to text
+- [`extract-dropdown-list-items-from-pdf-form.cs`](./extract-dropdown-list-items-from-pdf-form.cs) -- Extract dropdown list items from pdf form
+- [`extract-options-from-pdf-form-field.cs`](./extract-options-from-pdf-form-field.cs) -- Extract options from pdf form field
+- [`extract-pdf-form-field-names__v2.cs`](./extract-pdf-form-field-names__v2.cs) -- Extract pdf form field names  v2
+- [`extract-pdf-form-field-names__v3.cs`](./extract-pdf-form-field-names__v3.cs) -- Extract pdf form field names  v3
+- [`extract-pdf-form-options.cs`](./extract-pdf-form-options.cs) -- Extract pdf form options
+- [`extract-radio-button-option-groups.cs`](./extract-radio-button-option-groups.cs) -- Extract radio button option groups
+- [`extract-radio-button-options.cs`](./extract-radio-button-options.cs) -- Extract radio button options
+- [`extract-sort-pdf-form-field-names-desc.cs`](./extract-sort-pdf-form-field-names-desc.cs) -- Extract sort pdf form field names desc
+- [`extract-sort-pdf-form-field-names.cs`](./extract-sort-pdf-form-field-names.cs) -- Extract sort pdf form field names
+- [`fill-acroform-from-datatable.cs`](./fill-acroform-from-datatable.cs) -- Fill acroform from datatable
+- [`fill-acroform-from-datatable__v2.cs`](./fill-acroform-from-datatable__v2.cs) -- Fill acroform from datatable  v2
+- [`fill-acroform-template-from-datatable.cs`](./fill-acroform-template-from-datatable.cs) -- Fill acroform template from datatable
+- [`fill-hidden-form-field-in-pdf.cs`](./fill-hidden-form-field-in-pdf.cs) -- Fill hidden form field in pdf
+- [`fill-hidden-sessionid-field-with-guid.cs`](./fill-hidden-sessionid-field-with-guid.cs) -- Fill hidden sessionid field with guid
+- [`fill-multiline-textbox-form-field.cs`](./fill-multiline-textbox-form-field.cs) -- Fill multiline textbox form field
+- [`fill-numeric-field-in-pdf.cs`](./fill-numeric-field-in-pdf.cs) -- Fill numeric field in pdf
+- [`fill-pdf-acroform-from-datatable-keep-fields-editable.cs`](./fill-pdf-acroform-from-datatable-keep-fields-editable.cs) -- Fill pdf acroform from datatable keep fields editable
+- [`fill-pdf-acroform-from-datatable.cs`](./fill-pdf-acroform-from-datatable.cs) -- Fill pdf acroform from datatable
+- [`fill-pdf-acroform-using-datatable.cs`](./fill-pdf-acroform-using-datatable.cs) -- Fill pdf acroform using datatable
+- [`fill-pdf-form-field.cs`](./fill-pdf-form-field.cs) -- Fill pdf form field
+- [`fill-pdf-form-fields-with-their-names.cs`](./fill-pdf-form-fields-with-their-names.cs) -- Fill pdf form fields with their names
+- [`fill-pdf-form-fields.cs`](./fill-pdf-form-fields.cs) -- Fill pdf form fields
+- [`fill-pdf-form-from-datatable-using-autofiller.cs`](./fill-pdf-form-from-datatable-using-autofiller.cs) -- Fill pdf form from datatable using autofiller
+- [`fill-pdf-form-from-datatable.cs`](./fill-pdf-form-from-datatable.cs) -- Fill pdf form from datatable
+- [`fill-pdf-form-merge-combined-pdf.cs`](./fill-pdf-form-merge-combined-pdf.cs) -- Fill pdf form merge combined pdf
+- [`fill-pdf-form-multiple-datasets-combine.cs`](./fill-pdf-form-multiple-datasets-combine.cs) -- Fill pdf form multiple datasets combine
+- [`fill-radio-button-field-in-pdf-form.cs`](./fill-radio-button-field-in-pdf-form.cs) -- Fill radio button field in pdf form
+- [`filter-pdf-form-fields-starting-with-a.cs`](./filter-pdf-form-fields-starting-with-a.cs) -- Filter pdf form fields starting with a
+- [`generate-pdf-form-fields-summary.cs`](./generate-pdf-form-fields-summary.cs) -- Generate pdf form fields summary
+- [`hide-pdf-form-field-using-formeditor.cs`](./hide-pdf-form-field-using-formeditor.cs) -- Hide pdf form field using formeditor
 - [`import-checkboxes-from-fdf.cs`](./import-checkboxes-from-fdf.cs) -- Import checkboxes from fdf
+- [`import-fdf-data-into-pdf-form__v2.cs`](./import-fdf-data-into-pdf-form__v2.cs) -- Import fdf data into pdf form  v2
+- [`import-fdf-data-into-pdf.cs`](./import-fdf-data-into-pdf.cs) -- Import fdf data into pdf
+- [`import-fdf-form-fields.cs`](./import-fdf-form-fields.cs) -- Import fdf form fields
+- [`import-json-field-values-into-pdf-form.cs`](./import-json-field-values-into-pdf-form.cs) -- Import json field values into pdf form
 - [`import-pdf-form-fields-from-xml-preserve-order.cs`](./import-pdf-form-fields-from-xml-preserve-order.cs) -- Import pdf form fields from xml preserve order
 - [`import-pdf-form-layout-from-json.cs`](./import-pdf-form-layout-from-json.cs) -- Import pdf form layout from json
 - [`import-xfdf-data-into-pdf-form.cs`](./import-xfdf-data-into-pdf-form.cs) -- Import xfdf data into pdf form
+- [`import-xfdf-data-into-pdf-form__v3.cs`](./import-xfdf-data-into-pdf-form__v3.cs) -- Import xfdf data into pdf form  v3
+- [`import-xfdf-data-into-pdf-form__v4.cs`](./import-xfdf-data-into-pdf-form__v4.cs) -- Import xfdf data into pdf form  v4
+- [`import-xml-form-data-into-pdf__v2.cs`](./import-xml-form-data-into-pdf__v2.cs) -- Import xml form data into pdf  v2
+- [`import-xml-form-data-into-pdf__v3.cs`](./import-xml-form-data-into-pdf__v3.cs) -- Import xml form data into pdf  v3
+- [`import-xml-set-textbox-justification.cs`](./import-xml-set-textbox-justification.cs) -- Import xml set textbox justification
+- [`increase-header-field-font-size.cs`](./increase-header-field-font-size.cs) -- Increase header field font size
+- [`invert-title-field-colors-formeditor.cs`](./invert-title-field-colors-formeditor.cs) -- Invert title field colors formeditor
+- [`justify-text-field-alignment.cs`](./justify-text-field-alignment.cs) -- Justify text field alignment
+- [`limit-taxid-field-length-in-pdf-form.cs`](./limit-taxid-field-length-in-pdf-form.cs) -- Limit taxid field length in pdf form
+- [`list-pdf-form-field-names-to-csv.cs`](./list-pdf-form-field-names-to-csv.cs) -- List pdf form field names to csv
+- [`list-pdf-form-field-names__v4.cs`](./list-pdf-form-field-names__v4.cs) -- List pdf form field names  v4
 - [`make-taxrate-readonly-add-js.cs`](./make-taxrate-readonly-add-js.cs) -- Make taxrate readonly add js
 - [`mark-pdf-form-field-required.cs`](./mark-pdf-form-field-required.cs) -- Mark pdf form field required
 - [`merge-pdf-forms-unique-field-names.cs`](./merge-pdf-forms-unique-field-names.cs) -- Merge pdf forms unique field names
+- [`modify-pdf-form-field-appearance.cs`](./modify-pdf-form-field-appearance.cs) -- Modify pdf form field appearance
 - [`move-footernote-to-bottom-margin.cs`](./move-footernote-to-bottom-margin.cs) -- Move footernote to bottom margin
+- [`move-form-field-to-another-page.cs`](./move-form-field-to-another-page.cs) -- Move form field to another page
 - [`move-pdf-form-field-to-top-left.cs`](./move-pdf-form-field-to-top-left.cs) -- Move pdf form field to top left
+- [`move-pdf-form-field-with-formeditor.cs`](./move-pdf-form-field-with-formeditor.cs) -- Move pdf form field with formeditor
 - [`move-pdf-form-field.cs`](./move-pdf-form-field.cs) -- Move pdf form field
+- [`move-pdf-form-field__v2.cs`](./move-pdf-form-field__v2.cs) -- Move pdf form field  v2
+- [`move-pdf-form-field__v3.cs`](./move-pdf-form-field__v3.cs) -- Move pdf form field  v3
+- [`move-pdf-form-field__v4.cs`](./move-pdf-form-field__v4.cs) -- Move pdf form field  v4
+- [`move-pdf-form-field__v5.cs`](./move-pdf-form-field__v5.cs) -- Move pdf form field  v5
+- [`move-pdf-form-field__v6.cs`](./move-pdf-form-field__v6.cs) -- Move pdf form field  v6
 - [`move-pdf-form-fields-by-offset.cs`](./move-pdf-form-fields-by-offset.cs) -- Move pdf form fields by offset
 - [`move-pdf-form-fields-page-2.cs`](./move-pdf-form-fields-page-2.cs) -- Move pdf form fields page 2
 - [`move-signature-field-to-lower-right-corner.cs`](./move-signature-field-to-lower-right-corner.cs) -- Move signature field to lower right corner
 - [`populate-country-list-box-pdf.cs`](./populate-country-list-box-pdf.cs) -- Populate country list box pdf
+- [`read-current-option-of-pdf-form-field.cs`](./read-current-option-of-pdf-form-field.cs) -- Read current option of pdf form field
+- [`read-pdf-form-field-value__v2.cs`](./read-pdf-form-field-value__v2.cs) -- Read pdf form field value  v2
+- [`read-selected-radio-button-save-to-text.cs`](./read-selected-radio-button-save-to-text.cs) -- Read selected radio button save to text
+- [`read-selected-radio-button-value.cs`](./read-selected-radio-button-value.cs) -- Read selected radio button value
 - [`remove-button-fields-from-pdf-form.cs`](./remove-button-fields-from-pdf-form.cs) -- Remove button fields from pdf form
+- [`remove-captcha-field-from-pdf.cs`](./remove-captcha-field-from-pdf.cs) -- Remove captcha field from pdf
+- [`remove-comments-field-from-pdf.cs`](./remove-comments-field-from-pdf.cs) -- Remove comments field from pdf
 - [`remove-empty-pdf-form-field.cs`](./remove-empty-pdf-form-field.cs) -- Remove empty pdf form field
+- [`remove-form-field-from-pdf__v10.cs`](./remove-form-field-from-pdf__v10.cs) -- Remove form field from pdf  v10
+- [`remove-form-field-from-pdf__v11.cs`](./remove-form-field-from-pdf__v11.cs) -- Remove form field from pdf  v11
+- [`remove-form-field-from-pdf__v2.cs`](./remove-form-field-from-pdf__v2.cs) -- Remove form field from pdf  v2
+- [`remove-form-field-from-pdf__v3.cs`](./remove-form-field-from-pdf__v3.cs) -- Remove form field from pdf  v3
+- [`remove-form-field-from-pdf__v4.cs`](./remove-form-field-from-pdf__v4.cs) -- Remove form field from pdf  v4
+- [`remove-form-field-from-pdf__v5.cs`](./remove-form-field-from-pdf__v5.cs) -- Remove form field from pdf  v5
+- [`remove-form-field-from-pdf__v6.cs`](./remove-form-field-from-pdf__v6.cs) -- Remove form field from pdf  v6
+- [`remove-form-field-from-pdf__v7.cs`](./remove-form-field-from-pdf__v7.cs) -- Remove form field from pdf  v7
+- [`remove-form-field-from-pdf__v8.cs`](./remove-form-field-from-pdf__v8.cs) -- Remove form field from pdf  v8
+- [`remove-form-field-from-pdf__v9.cs`](./remove-form-field-from-pdf__v9.cs) -- Remove form field from pdf  v9
+- [`remove-hidden-form-field-from-pdf.cs`](./remove-hidden-form-field-from-pdf.cs) -- Remove hidden form field from pdf
+- [`remove-list-item-from-pdf-form-field.cs`](./remove-list-item-from-pdf-form-field.cs) -- Remove list item from pdf form field
+- [`remove-list-item-from-pdf-form-listbox.cs`](./remove-list-item-from-pdf-form-listbox.cs) -- Remove list item from pdf form listbox
 - [`remove-list-item-from-pdf-form.cs`](./remove-list-item-from-pdf-form.cs) -- Remove list item from pdf form
+- [`remove-list-item-from-pdf-form__v2.cs`](./remove-list-item-from-pdf-form__v2.cs) -- Remove list item from pdf form  v2
+- [`remove-list-item-from-pdf-form__v3.cs`](./remove-list-item-from-pdf-form__v3.cs) -- Remove list item from pdf form  v3
+- [`remove-listbox-field-from-pdf.cs`](./remove-listbox-field-from-pdf.cs) -- Remove listbox field from pdf
+- [`remove-listbox-item-from-pdf-form.cs`](./remove-listbox-item-from-pdf-form.cs) -- Remove listbox item from pdf form
+- [`remove-listbox-option-from-pdf-form.cs`](./remove-listbox-option-from-pdf-form.cs) -- Remove listbox option from pdf form
+- [`remove-newsletter-optin-field-from-pdf.cs`](./remove-newsletter-optin-field-from-pdf.cs) -- Remove newsletter optin field from pdf
 - [`remove-non-whitelisted-items-from-pdf-combo-box.cs`](./remove-non-whitelisted-items-from-pdf-combo-box.cs) -- Remove non whitelisted items from pdf combo box
 - [`remove-pdf-form-field.cs`](./remove-pdf-form-field.cs) -- Remove pdf form field
 - [`remove-temporary-form-fields-from-pdf.cs`](./remove-temporary-form-fields-from-pdf.cs) -- Remove temporary form fields from pdf
+- [`rename-listbox-field-in-pdf-form.cs`](./rename-listbox-field-in-pdf-form.cs) -- Rename listbox field in pdf form
 - [`rename-pdf-form-field__v2.cs`](./rename-pdf-form-field__v2.cs) -- Rename pdf form field  v2
+- [`rename-pdf-form-field__v3.cs`](./rename-pdf-form-field__v3.cs) -- Rename pdf form field  v3
+- [`rename-pdf-form-field__v4.cs`](./rename-pdf-form-field__v4.cs) -- Rename pdf form field  v4
+- [`rename-pdf-form-field__v5.cs`](./rename-pdf-form-field__v5.cs) -- Rename pdf form field  v5
+- [`rename-pdf-form-field__v6.cs`](./rename-pdf-form-field__v6.cs) -- Rename pdf form field  v6
+- [`rename-pdf-form-field__v7.cs`](./rename-pdf-form-field__v7.cs) -- Rename pdf form field  v7
+- [`rename-pdf-form-field__v8.cs`](./rename-pdf-form-field__v8.cs) -- Rename pdf form field  v8
+- [`rename-pdf-form-field__v9.cs`](./rename-pdf-form-field__v9.cs) -- Rename pdf form field  v9
 - [`rename-pdf-form-fields-csv-mapping.cs`](./rename-pdf-form-fields-csv-mapping.cs) -- Rename pdf form fields csv mapping
 - [`rename-pdf-form-fields-to-camelcase.cs`](./rename-pdf-form-fields-to-camelcase.cs) -- Rename pdf form fields to camelcase
 - [`restrict-pdf-form-field-to-integer-0-100.cs`](./restrict-pdf-form-field-to-integer-0-100.cs) -- Restrict pdf form field to integer 0 100
+- [`select-radio-button-value-in-pdf-form.cs`](./select-radio-button-value-in-pdf-form.cs) -- Select radio button value in pdf form
+- [`set-border-background-date-field.cs`](./set-border-background-date-field.cs) -- Set border background date field
+- [`set-character-limit-for-pdf-form-field.cs`](./set-character-limit-for-pdf-form-field.cs) -- Set character limit for pdf form field
+- [`set-character-limit-for-pdf-form-field__v2.cs`](./set-character-limit-for-pdf-form-field__v2.cs) -- Set character limit for pdf form field  v2
+- [`set-checkbox-readonly-using-formeditor.cs`](./set-checkbox-readonly-using-formeditor.cs) -- Set checkbox readonly using formeditor
 - [`set-custom-attribute-on-pdf-form-field.cs`](./set-custom-attribute-on-pdf-form-field.cs) -- Set custom attribute on pdf form field
 - [`set-custom-image-background-for-signature-field.cs`](./set-custom-image-background-for-signature-field.cs) -- Set custom image background for signature field
 - [`set-date-field-format.cs`](./set-date-field-format.cs) -- Set date field format
+- [`set-date-field-readonly.cs`](./set-date-field-readonly.cs) -- Set date field readonly
+- [`set-email-field-required.cs`](./set-email-field-required.cs) -- Set email field required
 - [`set-field-appearance-format-price.cs`](./set-field-appearance-format-price.cs) -- Set field appearance format price
+- [`set-field-character-limit.cs`](./set-field-character-limit.cs) -- Set field character limit
+- [`set-field-character-limit__v2.cs`](./set-field-character-limit__v2.cs) -- Set field character limit  v2
+- [`set-field-limit-multiline-textbox.cs`](./set-field-limit-multiline-textbox.cs) -- Set field limit multiline textbox
+- [`set-field-script-in-pdf-form.cs`](./set-field-script-in-pdf-form.cs) -- Set field script in pdf form
+- [`set-fontsize-decorate-listbox-fields.cs`](./set-fontsize-decorate-listbox-fields.cs) -- Set fontsize decorate listbox fields
+- [`set-form-field-alignment-right.cs`](./set-form-field-alignment-right.cs) -- Set form field alignment right
 - [`set-form-field-alignment-to-center.cs`](./set-form-field-alignment-to-center.cs) -- Set form field alignment to center
+- [`set-form-field-appearance-annotation-flags.cs`](./set-form-field-appearance-annotation-flags.cs) -- Set form field appearance annotation flags
+- [`set-form-field-appearance-with-formeditor.cs`](./set-form-field-appearance-with-formeditor.cs) -- Set form field appearance with formeditor
+- [`set-form-field-appearance.cs`](./set-form-field-appearance.cs) -- Set form field appearance
+- [`set-form-field-appearance__v2.cs`](./set-form-field-appearance__v2.cs) -- Set form field appearance  v2
 - [`set-form-field-background-color.cs`](./set-form-field-background-color.cs) -- Set form field background color
+- [`set-form-field-border-color.cs`](./set-form-field-border-color.cs) -- Set form field border color
+- [`set-form-field-character-limit.cs`](./set-form-field-character-limit.cs) -- Set form field character limit
+- [`set-form-field-character-limit__v2.cs`](./set-form-field-character-limit__v2.cs) -- Set form field character limit  v2
+- [`set-form-field-javascript-with-formeditor.cs`](./set-form-field-javascript-with-formeditor.cs) -- Set form field javascript with formeditor
 - [`set-form-field-readonly-currency-appearance.cs`](./set-form-field-readonly-currency-appearance.cs) -- Set form field readonly currency appearance
+- [`set-form-field-readonly-using-formeditor.cs`](./set-form-field-readonly-using-formeditor.cs) -- Set form field readonly using formeditor
+- [`set-form-field-readonly-using-formeditor__v2.cs`](./set-form-field-readonly-using-formeditor__v2.cs) -- Set form field readonly using formeditor  v2
+- [`set-form-field-visibility-with-formeditor.cs`](./set-form-field-visibility-with-formeditor.cs) -- Set form field visibility with formeditor
+- [`set-justified-alignment-and-decorate-form-field.cs`](./set-justified-alignment-and-decorate-form-field.cs) -- Set justified alignment and decorate form field
+- [`set-justified-alignment-and-decorate-form-field__v2.cs`](./set-justified-alignment-and-decorate-form-field__v2.cs) -- Set justified alignment and decorate form field  v2
+- [`set-justified-alignment-and-style-for-pdf-form-field.cs`](./set-justified-alignment-and-style-for-pdf-form-field.cs) -- Set justified alignment and style for pdf form field
+- [`set-justified-alignment-for-text-fields.cs`](./set-justified-alignment-for-text-fields.cs) -- Set justified alignment for text fields
+- [`set-location-field-max-length.cs`](./set-location-field-max-length.cs) -- Set location field max length
+- [`set-max-character-limit-for-pdf-form-field.cs`](./set-max-character-limit-for-pdf-form-field.cs) -- Set max character limit for pdf form field
 - [`set-numeric-limit-for-pdf-form-field.cs`](./set-numeric-limit-for-pdf-form-field.cs) -- Set numeric limit for pdf form field
 - [`set-numeric-validation-two-decimal-discount.cs`](./set-numeric-validation-two-decimal-discount.cs) -- Set numeric validation two decimal discount
+- [`set-pdf-form-field-alignment-center.cs`](./set-pdf-form-field-alignment-center.cs) -- Set pdf form field alignment center
+- [`set-pdf-form-field-appearance.cs`](./set-pdf-form-field-appearance.cs) -- Set pdf form field appearance
+- [`set-pdf-form-field-character-limit.cs`](./set-pdf-form-field-character-limit.cs) -- Set pdf form field character limit
 - [`set-pdf-form-field-hidden-exportable.cs`](./set-pdf-form-field-hidden-exportable.cs) -- Set pdf form field hidden exportable
+- [`set-pdf-form-field-readonly.cs`](./set-pdf-form-field-readonly.cs) -- Set pdf form field readonly
+- [`set-pdf-form-field-readonly__v2.cs`](./set-pdf-form-field-readonly__v2.cs) -- Set pdf form field readonly  v2
+- [`set-phone-number-field-limit-pdf.cs`](./set-phone-number-field-limit-pdf.cs) -- Set phone number field limit pdf
 - [`set-phone-number-field-limit.cs`](./set-phone-number-field-limit.cs) -- Set phone number field limit
+- [`set-required-attribute-on-pdf-form-field.cs`](./set-required-attribute-on-pdf-form-field.cs) -- Set required attribute on pdf form field
+- [`set-required-attribute-on-pdf-form-field__v2.cs`](./set-required-attribute-on-pdf-form-field__v2.cs) -- Set required attribute on pdf form field  v2
+- [`set-required-attribute-on-pdf-form-field__v3.cs`](./set-required-attribute-on-pdf-form-field__v3.cs) -- Set required attribute on pdf form field  v3
+- [`set-required-flag-on-pdf-form-field.cs`](./set-required-flag-on-pdf-form-field.cs) -- Set required flag on pdf form field
+- [`set-reviewer-field-readonly.cs`](./set-reviewer-field-readonly.cs) -- Set reviewer field readonly
+- [`set-right-justification-for-pdf-textbox-fields.cs`](./set-right-justification-for-pdf-textbox-fields.cs) -- Set right justification for pdf textbox fields
+- [`set-signature-field-appearance.cs`](./set-signature-field-appearance.cs) -- Set signature field appearance
+- [`set-signature-field-appearance__v2.cs`](./set-signature-field-appearance__v2.cs) -- Set signature field appearance  v2
 - [`set-signature-field-border-width.cs`](./set-signature-field-border-width.cs) -- Set signature field border width
 - [`set-text-field-to-multiline.cs`](./set-text-field-to-multiline.cs) -- Set text field to multiline
+- [`set-textbox-character-limit.cs`](./set-textbox-character-limit.cs) -- Set textbox character limit
+- [`set-zip-code-field-length.cs`](./set-zip-code-field-length.cs) -- Set zip code field length
+- [`update-footer-field-font-formeditor.cs`](./update-footer-field-font-formeditor.cs) -- Update footer field font formeditor
+- [`update-form-field-border-color.cs`](./update-form-field-border-color.cs) -- Update form field border color
 
 ## See Also
 

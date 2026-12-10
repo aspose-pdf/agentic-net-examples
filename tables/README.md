@@ -1,0 +1,140 @@
+# Tables
+
+> **Tables** in PDF using C# / .NET -- **121** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `tables`
+- Examples: 121
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`add-auto-fit-table-to-pdf.cs`](./add-auto-fit-table-to-pdf.cs) -- Add auto fit table to pdf
+- [`add-auto-fit-table-with-padding-to-pdf.cs`](./add-auto-fit-table-with-padding-to-pdf.cs) -- Add auto fit table with padding to pdf
+- [`add-auto-fitting-table-with-borders.cs`](./add-auto-fitting-table-with-borders.cs) -- Add auto fitting table with borders
+- [`add-autofit-table-from-dataview-to-pdf.cs`](./add-autofit-table-from-dataview-to-pdf.cs) -- Add autofit table from dataview to pdf
+- [`add-autofit-table-to-pdf.cs`](./add-autofit-table-to-pdf.cs) -- Add autofit table to pdf
+- [`add-bordered-table-to-pdf-page.cs`](./add-bordered-table-to-pdf-page.cs) -- Add bordered table to pdf page
+- [`add-cell-to-pdf-table-page-27.cs`](./add-cell-to-pdf-table-page-27.cs) -- Add cell to pdf table page 27
+- [`add-filtered-datatable-to-pdf-with-repeating-columns.cs`](./add-filtered-datatable-to-pdf-with-repeating-columns.cs) -- Add filtered datatable to pdf with repeating columns
+- [`add-new-cell-to-pdf-table-page-18.cs`](./add-new-cell-to-pdf-table-page-18.cs) -- Add new cell to pdf table page 18
+- [`add-new-table-row-to-pdf-page.cs`](./add-new-table-row-to-pdf-page.cs) -- Add new table row to pdf page
+- [`add-row-to-pdf-table-using-tableabsorber.cs`](./add-row-to-pdf-table-using-tableabsorber.cs) -- Add row to pdf table using tableabsorber
+- [`add-simple-table-to-pdf.cs`](./add-simple-table-to-pdf.cs) -- Add simple table to pdf
+- [`add-table-autofit-merged-cells-to-pdf.cs`](./add-table-autofit-merged-cells-to-pdf.cs) -- Add table autofit merged cells to pdf
+- [`add-table-autofit-repeating-columns-pdf.cs`](./add-table-autofit-repeating-columns-pdf.cs) -- Add table autofit repeating columns pdf
+- [`add-table-autofit-repeating-header-to-pdf.cs`](./add-table-autofit-repeating-header-to-pdf.cs) -- Add table autofit repeating header to pdf
+- [`add-table-get-width-pdf.cs`](./add-table-get-width-pdf.cs) -- Add table get width pdf
+- [`add-table-new-page-autofit-columns.cs`](./add-table-new-page-autofit-columns.cs) -- Add table new page autofit columns
+- [`add-table-on-new-page-to-pdf.cs`](./add-table-on-new-page-to-pdf.cs) -- Add table on new page to pdf
+- [`add-table-repeating-columns-broken-layout.cs`](./add-table-repeating-columns-broken-layout.cs) -- Add table repeating columns broken layout
+- [`add-table-row-on-new-page.cs`](./add-table-row-on-new-page.cs) -- Add table row on new page
+- [`add-table-to-new-page-in-pdf.cs`](./add-table-to-new-page-in-pdf.cs) -- Add table to new page in pdf
+- [`add-table-vertically-merged-cells-to-pdf.cs`](./add-table-vertically-merged-cells-to-pdf.cs) -- Add table vertically merged cells to pdf
+- [`add-table-with-3pt-border-to-pdf.cs`](./add-table-with-3pt-border-to-pdf.cs) -- Add table with 3pt border to pdf
+- [`add-table-with-bold-html-cell-to-pdf.cs`](./add-table-with-bold-html-cell-to-pdf.cs) -- Add table with bold html cell to pdf
+- [`add-table-with-borders-to-pdf.cs`](./add-table-with-borders-to-pdf.cs) -- Add table with borders to pdf
+- [`add-table-with-cell-borders-to-pdf.cs`](./add-table-with-cell-borders-to-pdf.cs) -- Add table with cell borders to pdf
+- [`add-table-with-cell-padding-to-pdf.cs`](./add-table-with-cell-padding-to-pdf.cs) -- Add table with cell padding to pdf
+- [`add-table-with-column-widths-and-padding.cs`](./add-table-with-column-widths-and-padding.cs) -- Add table with column widths and padding
+- [`add-table-with-column-widths-to-pdf.cs`](./add-table-with-column-widths-to-pdf.cs) -- Add table with column widths to pdf
+- [`add-table-with-custom-cell-padding-to-pdf.cs`](./add-table-with-custom-cell-padding-to-pdf.cs) -- Add table with custom cell padding to pdf
+- [`add-table-with-custom-column-widths-and-padding.cs`](./add-table-with-custom-column-widths-and-padding.cs) -- Add table with custom column widths and padding
+- [`add-table-with-custom-column-widths.cs`](./add-table-with-custom-column-widths.cs) -- Add table with custom column widths
+- [`add-table-with-fixed-column-widths-to-pdf.cs`](./add-table-with-fixed-column-widths-to-pdf.cs) -- Add table with fixed column widths to pdf
+- [`add-table-with-fixed-column-widths-to-pdf__v2.cs`](./add-table-with-fixed-column-widths-to-pdf__v2.cs) -- Add table with fixed column widths to pdf  v2
+- [`add-table-with-fixed-column-widths-to-pdf__v3.cs`](./add-table-with-fixed-column-widths-to-pdf__v3.cs) -- Add table with fixed column widths to pdf  v3
+- [`add-table-with-fixed-column-widths.cs`](./add-table-with-fixed-column-widths.cs) -- Add table with fixed column widths
+- [`add-table-with-fixed-column-widths__v2.cs`](./add-table-with-fixed-column-widths__v2.cs) -- Add table with fixed column widths  v2
+- [`add-table-with-merged-cells-to-pdf.cs`](./add-table-with-merged-cells-to-pdf.cs) -- Add table with merged cells to pdf
+- [`add-table-with-merged-cells-to-pdf__v2.cs`](./add-table-with-merged-cells-to-pdf__v2.cs) -- Add table with merged cells to pdf  v2
+- [`add-table-with-merged-header-to-pdf.cs`](./add-table-with-merged-header-to-pdf.cs) -- Add table with merged header to pdf
+- [`add-table-with-new-page-row-to-pdf.cs`](./add-table-with-new-page-row-to-pdf.cs) -- Add table with new page row to pdf
+- [`add-table-with-new-page-row-to-pdf__v2.cs`](./add-table-with-new-page-row-to-pdf__v2.cs) -- Add table with new page row to pdf  v2
+- [`add-table-with-new-page-row.cs`](./add-table-with-new-page-row.cs) -- Add table with new page row
+- [`add-table-with-new-page-rows-to-pdf.cs`](./add-table-with-new-page-rows-to-pdf.cs) -- Add table with new page rows to pdf
+- [`add-table-with-repeating-columns-to-pdf.cs`](./add-table-with-repeating-columns-to-pdf.cs) -- Add table with repeating columns to pdf
+- [`add-table-with-repeating-columns-to-pdf__v2.cs`](./add-table-with-repeating-columns-to-pdf__v2.cs) -- Add table with repeating columns to pdf  v2
+- [`add-table-with-repeating-header-row-to-pdf.cs`](./add-table-with-repeating-header-row-to-pdf.cs) -- Add table with repeating header row to pdf
+- [`add-table-with-repeating-header-rows.cs`](./add-table-with-repeating-header-rows.cs) -- Add table with repeating header rows
+- [`add-table-with-repeating-header-to-pdf.cs`](./add-table-with-repeating-header-to-pdf.cs) -- Add table with repeating header to pdf
+- [`add-table-with-repeating-header-to-pdf__v2.cs`](./add-table-with-repeating-header-to-pdf__v2.cs) -- Add table with repeating header to pdf  v2
+- [`add-table-with-repeating-rows-and-broken-rows.cs`](./add-table-with-repeating-rows-and-broken-rows.cs) -- Add table with repeating rows and broken rows
+- [`add-table-with-solid-border-to-pdf.cs`](./add-table-with-solid-border-to-pdf.cs) -- Add table with solid border to pdf
+- [`add-table-with-specified-column-widths-to-pdf.cs`](./add-table-with-specified-column-widths-to-pdf.cs) -- Add table with specified column widths to pdf
+- [`add-table-with-svg-image-and-html-text.cs`](./add-table-with-svg-image-and-html-text.cs) -- Add table with svg image and html text
+- [`add-table-with-svg-image-to-pdf.cs`](./add-table-with-svg-image-to-pdf.cs) -- Add table with svg image to pdf
+- [`add-table-with-vertical-merged-cells.cs`](./add-table-with-vertical-merged-cells.cs) -- Add table with vertical merged cells
+- [`add-tagged-table-from-datatable-to-pdf.cs`](./add-tagged-table-from-datatable-to-pdf.cs) -- Add tagged table from datatable to pdf
+- [`add-tagged-table-vertical-break.cs`](./add-tagged-table-vertical-break.cs) -- Add tagged table vertical break
+- [`add-three-column-table-with-borders.cs`](./add-three-column-table-with-borders.cs) -- Add three column table with borders
+- [`add-vertically-merged-cells-to-pdf-table.cs`](./add-vertically-merged-cells-to-pdf-table.cs) -- Add vertically merged cells to pdf table
+- [`create-table-with-footer-verticalinsamepage.cs`](./create-table-with-footer-verticalinsamepage.cs) -- Create table with footer verticalinsamepage
+- [`create-table-with-merged-cells.cs`](./create-table-with-merged-cells.cs) -- Create table with merged cells
+- [`extract-remove-tables-from-pdf-page.cs`](./extract-remove-tables-from-pdf-page.cs) -- Extract remove tables from pdf page
+- [`extract-table-append-text-first-cell.cs`](./extract-table-append-text-first-cell.cs) -- Extract table append text first cell
+- [`import-datatable-into-pdf-table__v2.cs`](./import-datatable-into-pdf-table__v2.cs) -- Import datatable into pdf table  v2
+- [`import-dataview-into-pdf-table.cs`](./import-dataview-into-pdf-table.cs) -- Import dataview into pdf table
+- [`import-filtered-dataview-into-pdf-table__v2.cs`](./import-filtered-dataview-into-pdf-table__v2.cs) -- Import filtered dataview into pdf table  v2
+- [`insert-bordered-table-on-page-22.cs`](./insert-bordered-table-on-page-22.cs) -- Insert bordered table on page 22
+- [`insert-new-table-row-using-tableabsorber.cs`](./insert-new-table-row-using-tableabsorber.cs) -- Insert new table row using tableabsorber
+- [`insert-svg-into-pdf-table.cs`](./insert-svg-into-pdf-table.cs) -- Insert svg into pdf table
+- [`insert-table-autofit-new-page-pdf.cs`](./insert-table-autofit-new-page-pdf.cs) -- Insert table autofit new page pdf
+- [`insert-table-into-pdf-page-20.cs`](./insert-table-into-pdf-page-20.cs) -- Insert table into pdf page 20
+- [`insert-table-into-specific-pdf-page.cs`](./insert-table-into-specific-pdf-page.cs) -- Insert table into specific pdf page
+- [`insert-table-on-page-12.cs`](./insert-table-on-page-12.cs) -- Insert table on page 12
+- [`insert-table-on-page-18.cs`](./insert-table-on-page-18.cs) -- Insert table on page 18
+- [`insert-table-on-page-nine.cs`](./insert-table-on-page-nine.cs) -- Insert table on page nine
+- [`insert-table-on-page-six.cs`](./insert-table-on-page-six.cs) -- Insert table on page six
+- [`insert-table-on-specific-pdf-page.cs`](./insert-table-on-specific-pdf-page.cs) -- Insert table on specific pdf page
+- [`insert-table-on-specific-pdf-page__v2.cs`](./insert-table-on-specific-pdf-page__v2.cs) -- Insert table on specific pdf page  v2
+- [`insert-table-on-specific-pdf-page__v3.cs`](./insert-table-on-specific-pdf-page__v3.cs) -- Insert table on specific pdf page  v3
+- [`insert-table-with-html-into-pdf.cs`](./insert-table-with-html-into-pdf.cs) -- Insert table with html into pdf
+- [`modify-first-table-cell-text-pdf.cs`](./modify-first-table-cell-text-pdf.cs) -- Modify first table cell text pdf
+- [`modify-last-cell-text-in-table.cs`](./modify-last-cell-text-in-table.cs) -- Modify last cell text in table
+- [`modify-table-cell-text-on-pdf-page.cs`](./modify-table-cell-text-on-pdf-page.cs) -- Modify table cell text on pdf page
+- [`modify-table-cell-text-on-pdf-page__v2.cs`](./modify-table-cell-text-on-pdf-page__v2.cs) -- Modify table cell text on pdf page  v2
+- [`modify-table-cell-text-on-pdf-page__v3.cs`](./modify-table-cell-text-on-pdf-page__v3.cs) -- Modify table cell text on pdf page  v3
+- [`modify-table-cell-text-on-pdf-page__v4.cs`](./modify-table-cell-text-on-pdf-page__v4.cs) -- Modify table cell text on pdf page  v4
+- [`modify-table-cell-text-on-pdf-page__v5.cs`](./modify-table-cell-text-on-pdf-page__v5.cs) -- Modify table cell text on pdf page  v5
+- [`modify-table-cell-text-page-28.cs`](./modify-table-cell-text-page-28.cs) -- Modify table cell text page 28
+- [`remove-first-table-from-third-page.cs`](./remove-first-table-from-third-page.cs) -- Remove first table from third page
+- [`remove-tables-from-pdf-page.cs`](./remove-tables-from-pdf-page.cs) -- Remove tables from pdf page
+- [`remove-tables-from-pdf-page__v2.cs`](./remove-tables-from-pdf-page__v2.cs) -- Remove tables from pdf page  v2
+- [`remove-tables-from-pdf-page__v3.cs`](./remove-tables-from-pdf-page__v3.cs) -- Remove tables from pdf page  v3
+- [`remove-tables-from-pdf-page__v4.cs`](./remove-tables-from-pdf-page__v4.cs) -- Remove tables from pdf page  v4
+- [`remove-tables-from-pdf-page__v5.cs`](./remove-tables-from-pdf-page__v5.cs) -- Remove tables from pdf page  v5
+- [`remove-tables-from-pdf-page__v6.cs`](./remove-tables-from-pdf-page__v6.cs) -- Remove tables from pdf page  v6
+- [`remove-tables-from-specific-pdf-page.cs`](./remove-tables-from-specific-pdf-page.cs) -- Remove tables from specific pdf page
+- [`replace-first-page-table-three-columns.cs`](./replace-first-page-table-three-columns.cs) -- Replace first page table three columns
+- [`replace-or-add-table-on-pdf-page-15.cs`](./replace-or-add-table-on-pdf-page-15.cs) -- Replace or add table on pdf page 15
+- [`replace-or-add-table-on-pdf-page-19.cs`](./replace-or-add-table-on-pdf-page-19.cs) -- Replace or add table on pdf page 19
+- [`replace-or-add-table-on-pdf-page-21.cs`](./replace-or-add-table-on-pdf-page-21.cs) -- Replace or add table on pdf page 21
+- [`replace-or-add-table-on-pdf-page.cs`](./replace-or-add-table-on-pdf-page.cs) -- Replace or add table on pdf page
+- [`replace-table-cell-content-page-26.cs`](./replace-table-cell-content-page-26.cs) -- Replace table cell content page 26
+- [`replace-table-cell-content-with-tableabsorber.cs`](./replace-table-cell-content-with-tableabsorber.cs) -- Replace table cell content with tableabsorber
+- [`replace-table-cells-on-pdf-page.cs`](./replace-table-cells-on-pdf-page.cs) -- Replace table cells on pdf page
+- [`replace-table-on-page-13.cs`](./replace-table-on-page-13.cs) -- Replace table on page 13
+- [`replace-table-on-page-16.cs`](./replace-table-on-page-16.cs) -- Replace table on page 16
+- [`replace-table-on-page-five.cs`](./replace-table-on-page-five.cs) -- Replace table on page five
+- [`replace-table-on-page-seven.cs`](./replace-table-on-page-seven.cs) -- Replace table on page seven
+- [`replace-table-on-page-six.cs`](./replace-table-on-page-six.cs) -- Replace table on page six
+- [`replace-table-on-page-two.cs`](./replace-table-on-page-two.cs) -- Replace table on page two
+- [`replace-table-on-page-with-border.cs`](./replace-table-on-page-with-border.cs) -- Replace table on page with border
+- [`replace-table-on-pdf-page-17.cs`](./replace-table-on-pdf-page-17.cs) -- Replace table on pdf page 17
+- [`replace-table-on-pdf-page-with-new-row.cs`](./replace-table-on-pdf-page-with-new-row.cs) -- Replace table on pdf page with new row
+- [`replace-table-on-pdf-page.cs`](./replace-table-on-pdf-page.cs) -- Replace table on pdf page
+- [`replace-table-on-pdf-page__v2.cs`](./replace-table-on-pdf-page__v2.cs) -- Replace table on pdf page  v2
+- [`replace-table-on-pdf-page__v3.cs`](./replace-table-on-pdf-page__v3.cs) -- Replace table on pdf page  v3
+- [`replace-table-on-second-page-pdf.cs`](./replace-table-on-second-page-pdf.cs) -- Replace table on second page pdf
+- [`replace-table-with-fixed-column-widths.cs`](./replace-table-with-fixed-column-widths.cs) -- Replace table with fixed column widths
+- [`replace-tables-on-specific-pdf-page.cs`](./replace-tables-on-specific-pdf-page.cs) -- Replace tables on specific pdf page
+- [`update-table-cell-text-on-pdf-page.cs`](./update-table-cell-text-on-pdf-page.cs) -- Update table cell text on pdf page
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.
