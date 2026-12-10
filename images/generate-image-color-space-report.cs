@@ -1,3 +1,11 @@
+// Generate JSON Report of Image Color Spaces in PDF
+//
+// Loads a PDF, iterates through each page's images, extracts each image's color space (or marks it
+// as Unknown), and writes a pretty‑printed JSON report containing page number, image index, and
+// color space.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

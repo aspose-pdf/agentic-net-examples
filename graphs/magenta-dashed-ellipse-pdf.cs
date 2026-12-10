@@ -1,3 +1,10 @@
+// Create PDF with Magenta Dashed Ellipse
+//
+// Demonstrates how to add a Graph to a PDF page and draw an ellipse with a magenta fill and a
+// dashed border using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

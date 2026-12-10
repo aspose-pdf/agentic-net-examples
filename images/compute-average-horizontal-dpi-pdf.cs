@@ -1,3 +1,10 @@
+// Compute Average Horizontal DPI of Images in a PDF
+//
+// Loads a PDF, extracts all ImagePlacement objects, calculates the average horizontal DPI of the
+// embedded images, and writes a summary report to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

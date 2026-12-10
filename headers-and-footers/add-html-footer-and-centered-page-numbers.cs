@@ -1,3 +1,10 @@
+// Add HTML Footer and Centered Page Numbers to PDF
+//
+// Loads a PDF, adds an HTML footer to each page and a centered page number stamp, then saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

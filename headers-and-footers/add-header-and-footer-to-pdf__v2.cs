@@ -1,3 +1,10 @@
+// Add Header and Footer to PDF Pages
+//
+// Demonstrates loading a PDF, creating a custom text header and footer, applying them to every
+// page, updating pagination placeholders, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

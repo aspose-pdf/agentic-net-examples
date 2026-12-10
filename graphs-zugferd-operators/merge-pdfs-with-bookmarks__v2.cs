@@ -1,3 +1,10 @@
+// Merge PDFs While Preserving Bookmarks
+//
+// Combines multiple PDF files into a single document and copies the source outlines (bookmarks)
+// preserving their hierarchy using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

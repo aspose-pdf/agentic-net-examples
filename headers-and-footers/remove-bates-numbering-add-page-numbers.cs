@@ -1,3 +1,10 @@
+// Remove Bates Numbering Artifacts and Add Page Numbers
+//
+// Loads a PDF, deletes any artifacts identified as Bates numbering, then inserts sequential page
+// numbers starting at 1 at the bottom center of each page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

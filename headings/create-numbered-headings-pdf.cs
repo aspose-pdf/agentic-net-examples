@@ -1,3 +1,10 @@
+// Create Numbered Headings in a PDF
+//
+// Shows how to add level‑1 headings with automatic Arabic numbering to a PDF document using
+// Aspose.Pdf and then save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

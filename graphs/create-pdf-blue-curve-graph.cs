@@ -1,3 +1,10 @@
+// Create PDF with Custom Blue Bézier Curve Graph
+//
+// Demonstrates how to generate a PDF, add a 450 × 250 graph, draw a blue cubic Bézier curve with
+// custom coordinates, and save the document as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

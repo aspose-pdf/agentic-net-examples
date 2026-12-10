@@ -1,3 +1,10 @@
+// Extract Selected PDF Pages to Separate Files
+//
+// Demonstrates how to extract specific pages from a PDF and save each as an individual PDF file
+// while preserving the original page size and orientation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF with Graph and Maroon Dashed Line
+//
+// The example creates a PDF document, adds a 450×250 graph, draws a maroon line with a dash phase
+// of 6 inside the graph, and saves the file as MaroonDashPhase6Line.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

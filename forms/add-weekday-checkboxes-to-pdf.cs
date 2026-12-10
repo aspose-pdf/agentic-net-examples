@@ -1,3 +1,10 @@
+// Add Weekday Checkbox Fields to PDF
+//
+// Demonstrates creating a PDF document, adding grouped checkbox form fields for Monday, Tuesday and
+// Wednesday, setting their checked states, and saving the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

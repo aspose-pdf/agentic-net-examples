@@ -1,3 +1,10 @@
+// Create Graph with Cyan Curve and Border in PDF
+//
+// Shows how to add a 250×350 Graph with a black border and a cyan cubic Bezier curve to a PDF
+// document using Aspose.Pdf, then save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

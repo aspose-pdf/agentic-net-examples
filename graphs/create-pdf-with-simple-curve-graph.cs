@@ -1,3 +1,10 @@
+// Create PDF with Simple Curve Graph
+//
+// Shows how to generate a PDF, add a 400×300 graph containing a Bezier curve, and save it as
+// GraphCurve1.pdf using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

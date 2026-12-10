@@ -1,3 +1,10 @@
+// Add Scaled Image to PDF Page Preserving Aspect Ratio
+//
+// Demonstrates loading a PDF, calculating scaled dimensions to keep an image's aspect ratio,
+// centering the image on the page, and saving the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

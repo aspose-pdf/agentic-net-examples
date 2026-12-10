@@ -1,3 +1,10 @@
+// Add ListBox Form Field to PDF and Set Selected Item
+//
+// Demonstrates how to create a PDF, add a ListBox form field with multiple language options, select
+// a default item, and save the document using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

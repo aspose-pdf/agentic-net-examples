@@ -1,3 +1,10 @@
+// Create PDF with Grouped Checkboxes
+//
+// Shows how to generate a PDF, add two checkbox fields (OptionA and OptionB), set OptionA as
+// checked, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

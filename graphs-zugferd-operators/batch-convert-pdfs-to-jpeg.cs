@@ -1,3 +1,10 @@
+// Batch Convert PDFs to JPEG Images
+//
+// Demonstrates how to iterate through all PDF files in a folder, convert each page to a
+// high‑resolution JPEG image using Aspose.Pdf, and name the output files after the source PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

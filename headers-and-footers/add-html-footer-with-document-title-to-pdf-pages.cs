@@ -1,3 +1,10 @@
+// Add HTML Footer with Document Title to PDF Pages
+//
+// Demonstrates loading a PDF, extracting its title (or filename), creating an HTML footer fragment,
+// applying it to every page, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

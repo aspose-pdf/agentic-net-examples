@@ -1,3 +1,10 @@
+// Add Numbered Heading to PDF with Custom Margins
+//
+// Loads an existing PDF, sets page margins, creates a level‑1 heading with Arabic numbering,
+// applies font styling, inserts it on the first page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

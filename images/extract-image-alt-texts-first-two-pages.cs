@@ -1,3 +1,10 @@
+// Extract Image Alt Texts from First Two PDF Pages
+//
+// The example opens a PDF, reads the alternative text of each image on pages 1 and 2, and writes
+// the page number, image index, and alt text to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

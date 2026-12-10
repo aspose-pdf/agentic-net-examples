@@ -1,3 +1,10 @@
+// Create PDF with Image and Alternative Text, Extract Alt Text
+//
+// Demonstrates how to embed an image in a PDF, assign alternative (alt) text to it, save the
+// document, then read back the alt text from the PDF and write it to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

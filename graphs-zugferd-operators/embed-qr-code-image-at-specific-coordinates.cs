@@ -1,3 +1,10 @@
+// Embed QR Code in PDF using Aspose.Pdf
+//
+// The example opens an existing PDF, creates a TextBox form field at specified coordinates,
+// generates a QR code from a URL, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

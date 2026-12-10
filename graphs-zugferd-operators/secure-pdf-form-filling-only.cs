@@ -1,3 +1,10 @@
+// Secure PDF for Form Filling Only
+//
+// Shows how to apply security settings to a PDF so that only form filling is permitted while
+// editing, printing, and content extraction are blocked, using Aspose.Pdf encryption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

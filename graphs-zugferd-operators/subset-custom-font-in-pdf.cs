@@ -1,3 +1,10 @@
+// Embed Subset of a Custom Font in PDF
+//
+// Demonstrates loading a TrueType/OpenType font, enabling subset embedding, and using it to render
+// text in a PDF with Aspose.Pdf, thereby reducing the PDF file size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

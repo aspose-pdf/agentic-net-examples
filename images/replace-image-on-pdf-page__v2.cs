@@ -1,3 +1,10 @@
+// Replace Image on Specific PDF Page
+//
+// Shows how to load a PDF, access page 2, replace its first image with a new PNG file, and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Remove Named JavaScript from PDF using Aspose.Pdf
+//
+// Loads a PDF, removes the JavaScript entry named "ScriptA_Copy" via reflection on the
+// Document.Names collection, and saves the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.Collections;
 using System.IO;

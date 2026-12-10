@@ -1,3 +1,10 @@
+// Create PDF with Custom Page Size and Numbered Heading
+//
+// Demonstrates how to create a PDF, set custom page dimensions, add a level‑1 heading with
+// automatic Arabic numbering, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

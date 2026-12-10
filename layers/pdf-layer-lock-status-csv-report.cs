@@ -1,3 +1,10 @@
+// Generate CSV Report of PDF Layer Lock Status
+//
+// Loads a PDF with Aspose.Pdf, reads each layer's Locked property (using reflection for
+// compatibility), and writes a CSV file listing layer names and their lock state.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

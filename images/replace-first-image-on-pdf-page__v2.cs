@@ -1,3 +1,10 @@
+// Replace First Image on PDF Page with BMP
+//
+// Demonstrates loading a PDF with Aspose.Pdf, replacing the first image on the first page using a
+// BMP file, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

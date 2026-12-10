@@ -1,3 +1,10 @@
+// Fill PDF TextBox Field and Add Tooltip
+//
+// The example loads an existing PDF form, locates a TextBoxField named 'Title', sets its displayed
+// value, assigns a tooltip via the AlternateName property, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Replace PDF Image Resource by Index
+//
+// Loads a PDF, finds the first page with an image resource, replaces the image at one‑based index 1
+// with a JPEG file, and saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

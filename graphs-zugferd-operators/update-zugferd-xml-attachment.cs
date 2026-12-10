@@ -1,3 +1,10 @@
+// Update ZUGFeRD XML Attachment in PDF
+//
+// Shows how to replace or add a ZUGFeRD XML file embedded in a PDF document using Aspose.Pdf by
+// deleting any existing attachment and inserting the new XML content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

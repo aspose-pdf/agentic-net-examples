@@ -1,3 +1,10 @@
+// Replace PDF OpenAction JavaScript with Disclaimer
+//
+// Loads a PDF, removes any existing JavaScript open action, adds a new script that displays a
+// disclaimer alert, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

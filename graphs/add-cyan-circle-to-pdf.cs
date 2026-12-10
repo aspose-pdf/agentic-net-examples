@@ -1,3 +1,10 @@
+// Add a Cyan Circle to a PDF
+//
+// Demonstrates how to create a PDF, draw a filled cyan circle using Aspose.Pdf.Drawing, and save
+// the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

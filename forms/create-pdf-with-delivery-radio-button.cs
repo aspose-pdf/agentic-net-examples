@@ -1,3 +1,10 @@
+// Create PDF with Delivery Radio Button Options
+//
+// Demonstrates how to generate a PDF, add a radio button field named 'Delivery' with 'Standard' and
+// 'Overnight' options, set a default selection, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

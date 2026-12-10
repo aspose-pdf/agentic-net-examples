@@ -1,3 +1,10 @@
+// Create Transparent Border Ellipse in PDF
+//
+// Shows how to add a Graph to a PDF page and draw an ellipse whose fill and border are both set to
+// transparent using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

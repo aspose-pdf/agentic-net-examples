@@ -1,3 +1,10 @@
+// Add Lime-Filled Arc with Olive Border to PDF
+//
+// Shows how to draw an arc shape with a lime fill and olive border using Aspose.Pdf and save the
+// resulting PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

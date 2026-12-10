@@ -1,3 +1,10 @@
+// Toggle PDF Form Field Visibility with Checkbox JavaScript
+//
+// Shows how to attach JavaScript to a checkbox in a PDF using Aspose.Pdf so that another form field
+// is hidden or shown based on the checkbox state.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

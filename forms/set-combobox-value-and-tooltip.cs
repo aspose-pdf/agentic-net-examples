@@ -1,3 +1,10 @@
+// Set ComboBox Value and Tooltip in PDF Form
+//
+// Demonstrates loading a PDF, locating a ComboBox form field, adding an option if missing,
+// selecting it, setting a tooltip via AlternateName, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Attach Multiple Files with Descriptions to a PDF
+//
+// Demonstrates how to embed several files into a PDF, assign custom descriptions, and optionally
+// add visible attachment annotations using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

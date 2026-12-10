@@ -1,3 +1,10 @@
+// Replace Text in PDF Using Aspose.Pdf
+//
+// Demonstrates how to locate text‑show operators in a PDF and replace a specific string with a new
+// one using Aspose.Pdf's TextFragmentAbsorber.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

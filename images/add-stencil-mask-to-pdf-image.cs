@@ -1,3 +1,10 @@
+// Add Stencil Mask to PDF Image
+//
+// Demonstrates loading a PDF, locating the first image on the first page, applying a stencil mask
+// with AddStencilMask, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

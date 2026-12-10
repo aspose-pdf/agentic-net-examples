@@ -1,3 +1,10 @@
+// Add JavaScript Open Action to Modify PDF Metadata
+//
+// Demonstrates loading a PDF with Aspose.Pdf, assigning a JavaScript action that updates the
+// document's Title and Author metadata when the file is opened, and saving the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

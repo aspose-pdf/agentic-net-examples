@@ -1,3 +1,10 @@
+// Compress PDF Using Image Optimization Options
+//
+// Demonstrates how to reduce a PDF file size by applying image compression, down‑sampling, and
+// cleanup options using Aspose.Pdf's optimization API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

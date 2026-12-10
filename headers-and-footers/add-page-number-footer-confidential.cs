@@ -1,3 +1,10 @@
+// Add Page Number Footer with Confidential Text to PDF
+//
+// Demonstrates loading a PDF, creating a PageNumberStamp as a footer with a custom format, applying
+// it to every page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

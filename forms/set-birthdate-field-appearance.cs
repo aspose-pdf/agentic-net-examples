@@ -1,3 +1,10 @@
+// Set Default Appearance of a PDF Form Field
+//
+// Loads a PDF, locates the 'birthDate' text box form field, and changes its default font to Calibri
+// size 10 with a dark blue color before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

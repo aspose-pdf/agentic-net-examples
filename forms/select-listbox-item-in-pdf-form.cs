@@ -1,3 +1,10 @@
+// Select ListBox Item in PDF Form
+//
+// Loads a PDF form, selects the first option of the ListBox field named "Sizes", and saves the
+// updated PDF as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

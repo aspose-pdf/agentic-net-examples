@@ -1,3 +1,10 @@
+// Create Gradient Cyan‑to‑Magenta Rectangle in PDF Graph
+//
+// Demonstrates how to add a Graph to a PDF page and fill a rectangle shape with a horizontal
+// cyan‑to‑magenta axial gradient using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

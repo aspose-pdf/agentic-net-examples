@@ -1,3 +1,10 @@
+// Fill Arc with Green Color in PDF
+//
+// Shows how to create a Graph container, add an Arc shape, set its interior fill to green using
+// GraphInfo.FillColor, and save the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

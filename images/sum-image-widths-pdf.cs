@@ -1,3 +1,10 @@
+// Sum Image Widths in PDF Using ImagePlacementAbsorber
+//
+// Loads a PDF, extracts all image placements with ImagePlacementAbsorber, sums the widths of their
+// rectangles, and writes the total to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Country ComboBox to PDF
+//
+// Demonstrates how to create a PDF document, add a ComboBox form field with country options, set a
+// default selection, and save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

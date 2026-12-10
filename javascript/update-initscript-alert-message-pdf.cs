@@ -1,3 +1,10 @@
+// Update InitScript Alert Message in PDF
+//
+// Loads a PDF, reads the JavaScript entry named "InitScript", replaces the alert text, writes the
+// modified script back, and saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Read TextBoxField Max Length from PDF and Save to File
+//
+// Demonstrates how to load a PDF, locate a TextBoxField named 'textbox2', read its MaxLen property,
+// and write the value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF with Uniform Margins and Heading
+//
+// Demonstrates how to create a PDF document, set uniform page margins, add a heading using a
+// TextFragment, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

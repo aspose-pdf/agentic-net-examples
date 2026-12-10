@@ -1,3 +1,10 @@
+// Create PDF with Signature Field and Sign Using In-Memory Certificate
+//
+// Demonstrates how to generate a PDF, add a signature field named "Approval" with a tooltip, and
+// sign it using a self‑signed certificate stored in memory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

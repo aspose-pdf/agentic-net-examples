@@ -1,3 +1,10 @@
+// Combine Four Graph Images into a 2x2 Grid PDF
+//
+// Shows how to place four image files onto a single PDF page arranged in a 2‑by‑2 grid using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

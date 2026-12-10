@@ -1,3 +1,10 @@
+// Add Bordered Graph to PDF
+//
+// Demonstrates how to create a PDF, insert a 400×400 graph with a black border, and save it as
+// BorderedGraph.pdf using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

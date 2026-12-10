@@ -1,3 +1,10 @@
+// Add Auto‑Print JavaScript to PDF
+//
+// Demonstrates how to embed a JavaScript action in a PDF that automatically opens the print dialog
+// when the document is opened, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

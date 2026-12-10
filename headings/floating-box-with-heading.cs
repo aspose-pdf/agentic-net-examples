@@ -1,3 +1,10 @@
+// Create Floating Box with Heading Using Tagged PDF
+//
+// Shows how to add a floating box that matches the page margins, insert a heading inside it using
+// the tagged PDF API, and save the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;

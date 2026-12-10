@@ -1,3 +1,10 @@
+// Create PDF with Custom Page Size, Margins and Roman Numeral Heading
+//
+// Demonstrates how to set a custom page size and margins, add a level‑1 heading with automatic
+// Roman‑numeral numbering, and save the document as a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

@@ -1,3 +1,10 @@
+// Add Date TextBox Form Field to PDF
+//
+// Demonstrates how to create a new PDF, add a TextBox form field named "Date" with a tooltip, set
+// its appearance, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations; // required for Border

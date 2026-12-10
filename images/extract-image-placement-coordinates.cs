@@ -1,3 +1,10 @@
+// Extract Image Placement Coordinates from PDF
+//
+// Opens a PDF, uses Aspose.Pdf's ImagePlacementAbsorber to retrieve the lower‑left X (LLX) and Y
+// (LLY) coordinates of each image on every page, and saves the results as a JSON array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Add Circle with Green Border and Yellow Fill to PDF
+//
+// Loads an existing PDF, creates a Graph container, draws a circle with a green stroke and yellow
+// fill, adds it to the first page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

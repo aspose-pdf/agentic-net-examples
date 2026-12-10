@@ -1,3 +1,10 @@
+// Import JSON Data into PDF Form Fields with Source Tracking
+//
+// Loads a PDF template, reads field values from a JSON file, assigns them to matching text box form
+// fields, and records the source using the AlternateName property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

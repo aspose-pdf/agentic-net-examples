@@ -1,3 +1,10 @@
+// Set Graph Border to Red and Save PDF
+//
+// Shows how to create a Graph object, apply a red border on all sides, add it to a PDF page, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add ListBox Form Field to PDF
+//
+// Shows how to create a new PDF, insert a ListBox form field named "Colors" with the options Red,
+// Green, and Blue, and save the file as ColorList.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

@@ -1,3 +1,10 @@
+// Replace First Image and Add Image Stamp to PDF
+//
+// Loads a PDF, replaces the first embedded image with a new PNG, adds an image stamp to the first
+// page, and saves the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

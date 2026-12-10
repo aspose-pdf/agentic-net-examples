@@ -1,3 +1,10 @@
+// Remove Background Operators from PDF Content Stream
+//
+// Loads a PDF, iterates each page's content stream, and deletes drawing operators (Do and BI) that
+// create unwanted background graphics before saving the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

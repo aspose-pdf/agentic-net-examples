@@ -1,3 +1,10 @@
+// Set Page Margins and Add Numbered Heading to PDF
+//
+// Demonstrates how to set top and bottom margins on a PDF page, create a heading with Arabic
+// numbering, insert it at the start of the page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

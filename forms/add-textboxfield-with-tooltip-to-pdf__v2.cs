@@ -1,3 +1,10 @@
+// Add TextBoxField with Tooltip to PDF
+//
+// Creates a new PDF, adds a TextBoxField named 'OrderID' with a tooltip and default value, and
+// saves the document as OrderForm.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

@@ -1,3 +1,10 @@
+// Batch Encrypt PDFs with Password Protection
+//
+// Demonstrates how to encrypt all PDF files in a folder using Aspose.Pdf by applying the same user
+// and owner passwords and setting basic permissions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

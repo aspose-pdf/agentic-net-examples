@@ -1,3 +1,10 @@
+// Remove AcroForm Fields from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, delete all AcroForm (form) fields, and save the cleaned
+// document as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

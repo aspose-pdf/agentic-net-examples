@@ -1,3 +1,10 @@
+// Create Gray Filled Graph without Border in PDF
+//
+// Shows how to generate a PDF, add a 350 × 300 graph, fill it with gray, draw a closed Bezier curve
+// without a border, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Add Magenta Curve to PDF Graph
+//
+// Demonstrates how to create a PDF, insert a 300×300 graph, draw a magenta curve using custom
+// coordinates, and save the document as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

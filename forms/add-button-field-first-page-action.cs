@@ -1,3 +1,11 @@
+// Add a Button Field with First Page GoTo Action to PDF
+//
+// Loads an existing PDF, creates a button form field named "First", sets its border and color,
+// assigns a GoToAction to navigate to the first page, adds the button to the form, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Circle with Border to PDF
+//
+// Demonstrates creating a PDF document, adding a Graph, drawing a Circle shape with a 120‑point
+// radius and a dark gray border, and saving the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

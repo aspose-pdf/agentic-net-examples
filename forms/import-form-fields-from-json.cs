@@ -1,3 +1,10 @@
+// Import Form Fields from JSON into PDF
+//
+// Demonstrates loading a PDF, reading a JSON file with form data (exported with WriteIndented),
+// importing the data into the PDF form, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

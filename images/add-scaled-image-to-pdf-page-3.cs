@@ -1,3 +1,10 @@
+// Add Scaled Image to PDF Page 3
+//
+// Shows how to load a PDF with Aspose.Pdf, scale an image, place it on the third page using
+// AddImage, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

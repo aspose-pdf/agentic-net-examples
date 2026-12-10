@@ -1,3 +1,10 @@
+// Remove Form Fields from Page Ten in a PDF
+//
+// Loads a PDF, finds AcroForm fields located on page 10, deletes those fields using the forms
+// collection, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

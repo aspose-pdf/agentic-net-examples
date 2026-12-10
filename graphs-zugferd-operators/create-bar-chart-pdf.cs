@@ -1,3 +1,10 @@
+// Create Bar Chart PDF with Custom Colors and Labels
+//
+// Demonstrates how to generate a PDF containing a bar chart using Aspose.Pdf's Graph API, including
+// custom bar colors, axis drawing, and axis labels.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

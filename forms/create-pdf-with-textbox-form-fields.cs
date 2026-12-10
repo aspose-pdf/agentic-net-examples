@@ -1,3 +1,10 @@
+// Create PDF with TextBox Form Fields
+//
+// Shows how to create a new PDF document, add TextBox form fields for address and phone, and save
+// the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

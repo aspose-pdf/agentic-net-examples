@@ -1,3 +1,10 @@
+// Apply Impact Font to PDF Form Field
+//
+// The example loads a PDF, retrieves the text box form field named "company", sets its
+// DefaultAppearance to use the Impact font at size 9 in black, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

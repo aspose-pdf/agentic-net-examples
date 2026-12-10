@@ -1,3 +1,10 @@
+// Export and Import PDF Form Data Using JSON
+//
+// Demonstrates loading a PDF with an AcroForm, exporting its field values to a JSON file, importing
+// modified JSON back into the form, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Page Numbers to PDF
+//
+// Demonstrates how to load a PDF, create a PageNumberStamp with a custom format, and apply it to
+// each page as a footer using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

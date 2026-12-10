@@ -1,3 +1,10 @@
+// Delete First Image from Each PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, delete the first image on
+// each page using Resources.Images.Delete, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Images from PDF Pages
+//
+// Loads a PDF, iterates through each page's image resources, retrieves the raw bytes of each
+// XImage, and saves them as separate image files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

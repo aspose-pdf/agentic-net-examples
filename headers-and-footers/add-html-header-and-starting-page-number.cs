@@ -1,3 +1,10 @@
+// Add HTML Header and Custom Starting Page Numbers to PDF
+//
+// The example loads an existing PDF, adds an HTML‑based header to every page, inserts a page‑number
+// stamp that starts at 200, updates pagination placeholders, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

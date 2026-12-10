@@ -1,3 +1,10 @@
+// Clear Form Fields from a Specific PDF Page
+//
+// Shows how to load a PDF, locate all form fields on page 16, delete them using the Form.Delete
+// method, and save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

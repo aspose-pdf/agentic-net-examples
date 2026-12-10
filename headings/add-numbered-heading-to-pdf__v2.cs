@@ -1,3 +1,10 @@
+// Add Numbered Heading to PDF
+//
+// Loads an existing PDF, creates a level‑1 Heading with Roman numeral numbering, inserts it at the
+// start of the first page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

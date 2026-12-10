@@ -1,3 +1,10 @@
+// Add Circle to PDF using Aspose.Pdf
+//
+// Demonstrates how to draw a circle with a specific center and radius on a PDF page using
+// Aspose.Pdf's Graph and Circle classes, then saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

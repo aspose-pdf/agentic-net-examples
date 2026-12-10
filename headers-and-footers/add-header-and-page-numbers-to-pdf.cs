@@ -1,3 +1,10 @@
+// Add Header and Page Numbers to PDF
+//
+// Shows how to load a PDF, add a centered text header and a page number stamp with a specific font
+// size and margins, and then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Delete Specific Image from PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, verify that page 12 and at least five images exist,
+// delete the fifth image on that page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

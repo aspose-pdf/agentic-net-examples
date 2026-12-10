@@ -1,3 +1,10 @@
+// Create AcroForm PDF with Symbol Checkbox
+//
+// Demonstrates how to create a PDF with an AcroForm, add a checkbox field named "Agree", set its
+// visual font to Symbol, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using Aspose.Pdf;

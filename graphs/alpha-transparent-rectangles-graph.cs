@@ -1,3 +1,10 @@
+// Create Alpha Transparent Rectangles in PDF Graph
+//
+// Demonstrates how to add a Graph to a PDF page and draw three overlapping rectangles with
+// different alpha transparency using Color.FromArgb.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

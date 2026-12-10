@@ -1,3 +1,11 @@
+// Add JavaScript Actions and Link Annotation to PDF
+//
+// The example loads an existing PDF, sets a document‑level JavaScript action that runs when the
+// file is opened, adds a clickable rectangle annotation that triggers JavaScript, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

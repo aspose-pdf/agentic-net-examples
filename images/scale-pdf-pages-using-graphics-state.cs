@@ -1,3 +1,10 @@
+// Scale PDF Pages Using Graphics State Operators
+//
+// Demonstrates how to load a PDF, apply a graphics state save, scale the page content with a
+// ConcatenateMatrix operator, restore the state, and record the scaling factors for each page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

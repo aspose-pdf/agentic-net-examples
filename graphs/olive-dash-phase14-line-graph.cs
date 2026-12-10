@@ -1,3 +1,10 @@
+// Add Olive Dashed Line to PDF Graph
+//
+// Demonstrates creating a PDF, adding a 400×250 graph, drawing an olive-colored line with a dash
+// pattern and dash phase of 14, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Add Bold Page Numbers to PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, add a bold page number as a
+// TextFragment positioned at the bottom‑right, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

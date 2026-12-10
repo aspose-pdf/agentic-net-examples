@@ -1,3 +1,10 @@
+// Extract Half Widths of Images from PDF
+//
+// Opens a PDF, iterates over each page's images, reads each image's width, computes half of that
+// width, and writes the values to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

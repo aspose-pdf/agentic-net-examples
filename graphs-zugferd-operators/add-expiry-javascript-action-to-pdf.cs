@@ -1,3 +1,10 @@
+// Add Expiry JavaScript Action to PDF
+//
+// Shows how to embed a document‑level JavaScript OpenAction that checks an expiry date and closes
+// the PDF if the date has passed.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

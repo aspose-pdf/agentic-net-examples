@@ -1,3 +1,10 @@
+// Create PDF with Violet Dashed Line in a Graph
+//
+// Demonstrates how to generate a PDF, add a 300 × 250 graph, draw a violet line with a dash pattern
+// (11,3) inside the graph, and save the document as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

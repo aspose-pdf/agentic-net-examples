@@ -1,3 +1,10 @@
+// Split PDF into Single-Page PDFs
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate over its pages, and save each page as an
+// individual PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

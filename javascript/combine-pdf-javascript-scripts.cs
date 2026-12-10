@@ -1,3 +1,10 @@
+// Combine PDF JavaScript Scripts
+//
+// The example loads a PDF with Aspose.Pdf, reads JavaScript actions named "ScriptA" and "ScriptB",
+// concatenates them, stores the result under a new key "Combined", and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

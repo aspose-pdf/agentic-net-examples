@@ -1,3 +1,10 @@
+// Sign PDF Form Field with PKCS7 and Tooltip
+//
+// Loads a PDF, locates a signature form field, adds a tooltip via the AlternateName property,
+// applies a PKCS#7 digital signature using a certificate, and saves the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

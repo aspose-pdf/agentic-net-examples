@@ -1,3 +1,10 @@
+// Create PDF with Dual Color Curves Graph
+//
+// Shows how to generate a PDF, add a 300×400 graph, draw two curves with different colors, and save
+// the file as DualColorCurves.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Replace First Image on PDF Page with JPEG
+//
+// Shows how to load a PDF with Aspose.Pdf, access the first page's image resources, replace the
+// first image (or add one) using a JPEG file, and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

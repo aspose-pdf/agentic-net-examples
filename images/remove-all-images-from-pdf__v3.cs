@@ -1,3 +1,10 @@
+// Remove All Images from a PDF Document
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page's image resources, delete
+// every image, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

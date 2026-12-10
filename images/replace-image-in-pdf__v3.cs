@@ -1,3 +1,10 @@
+// Replace Image in PDF Document
+//
+// Shows how to load a PDF, locate an image on the first page by its index, replace it with a new
+// bitmap, and save the updated PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

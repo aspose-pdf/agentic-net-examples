@@ -1,3 +1,10 @@
+// Create PDF with TextBox Form Field
+//
+// Shows how to create a new PDF, add a TextBox form field named 'CustomerName' with the value
+// 'Alice', apply basic styling, and save the document as CustomerForm.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.Drawing; // System.Drawing.Color for appearance properties
 using Aspose.Pdf;

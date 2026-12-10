@@ -1,3 +1,10 @@
+// Add Graph with Border and Blue Line to PDF
+//
+// Demonstrates how to create a PDF, insert a 300×500 graph, apply a black border, draw a horizontal
+// blue line, and save the document as BlueLineBorder.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

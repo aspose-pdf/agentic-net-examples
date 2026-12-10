@@ -1,3 +1,11 @@
+// Create Custom Table of Contents with Prefix and No Page Numbers
+//
+// Demonstrates how to insert a manual Table of Contents page into an existing PDF, add entries with
+// a custom "Sec." prefix, hide page numbers, and link each entry to its target page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

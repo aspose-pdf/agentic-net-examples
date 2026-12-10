@@ -1,3 +1,10 @@
+// Add ComboBox Form Field to PDF
+//
+// Demonstrates how to create a PDF document, add a ComboBox form field with region options, set a
+// default selection, and save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

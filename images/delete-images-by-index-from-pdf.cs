@@ -1,3 +1,11 @@
+// Delete Specific Images from PDF Page
+//
+// Demonstrates loading a PDF with Aspose.Pdf, accessing the first page's image resources, deleting
+// images by their one‑based resource indexes in descending order to avoid index shifting, and
+// saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

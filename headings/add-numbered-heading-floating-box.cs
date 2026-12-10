@@ -1,3 +1,10 @@
+// Add Numbered Heading Inside a Floating Box Matching Page Margins
+//
+// Loads an existing PDF, creates a floating box that fits within the current page margins, inserts
+// a level‑1 heading with automatic Arabic numbering, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

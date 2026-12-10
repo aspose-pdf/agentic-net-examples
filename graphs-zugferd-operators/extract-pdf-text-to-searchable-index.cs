@@ -1,3 +1,10 @@
+// Batch Extract Text from PDFs and Create a Searchable JSON Index
+//
+// Demonstrates how to iterate over a folder of PDF files, extract all text using Aspose.Pdf's
+// TextAbsorber, and store the results in a JSON‑based searchable index.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

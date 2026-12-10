@@ -1,3 +1,10 @@
+// Add OpenAction JavaScript to PDF with Aspose.Pdf
+//
+// The example loads a PDF, enumerates any existing JavaScript entries, adds a new script as the
+// document's OpenAction, and saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Update PDF Expiry Date JavaScript
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating document‑level JavaScript, replacing an
+// expiry‑date value with a new future date, and saving the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.RegularExpressions;

@@ -1,3 +1,10 @@
+// Add TextBox Form Field to PDF
+//
+// Demonstrates creating a PDF document, adding a TextBox form field named 'Address' with a tooltip
+// and default value, and saving the file as AddressForm.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

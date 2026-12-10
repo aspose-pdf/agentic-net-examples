@@ -1,3 +1,10 @@
+// Add Template Page to AcroForm PDF
+//
+// Shows how to load an existing AcroForm PDF, duplicate its first page as a template for a second
+// record, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

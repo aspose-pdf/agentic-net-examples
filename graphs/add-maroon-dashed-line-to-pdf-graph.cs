@@ -1,3 +1,10 @@
+// Add Maroon Dashed Line to PDF Graph
+//
+// Creates a PDF, adds a 350 × 250 graph, draws a maroon line with a dash pattern and a phase offset
+// of 13, and saves it as MaroonDashPhase13Line.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

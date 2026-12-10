@@ -1,3 +1,10 @@
+// Group PDF Images by Vertical Resolution and Export to XML
+//
+// The example opens a PDF, extracts all image resources, groups them by their vertical DPI
+// (Resolution.Y) and writes the count per resolution into an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

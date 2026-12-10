@@ -1,3 +1,10 @@
+// Add Page Numbers to PDF Using PageNumberStamp
+//
+// Demonstrates loading a PDF, creating a PageNumberStamp with a custom "{0} / {1}" format, applying
+// it to each page, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

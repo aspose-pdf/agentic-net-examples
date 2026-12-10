@@ -1,3 +1,10 @@
+// Create PDF with Size ComboBox and Preselect Large
+//
+// Demonstrates how to generate a PDF, add a ComboBox form field named 'Size' with options Small,
+// Medium, Large, pre‑select the Large option, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

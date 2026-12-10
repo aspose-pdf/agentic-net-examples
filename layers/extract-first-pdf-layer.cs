@@ -1,3 +1,10 @@
+// Extract First PDF Layer to Memory Stream
+//
+// Loads a PDF, optionally enables only the first optional content group (layer), saves the result
+// to a memory stream and writes it to LayerExtracted.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

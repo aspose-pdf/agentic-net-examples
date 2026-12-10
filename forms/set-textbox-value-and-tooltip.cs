@@ -1,3 +1,10 @@
+// Set TextBox Field Value and Tooltip in PDF Form
+//
+// Loads a PDF form, finds the TextBoxField named "Username", sets its value to "admin" and adds a
+// tooltip via the AlternateName property, then saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

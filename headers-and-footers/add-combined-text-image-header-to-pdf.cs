@@ -1,3 +1,10 @@
+// Add Combined Text and Image Header to PDF
+//
+// Demonstrates how to create a header that contains both text and an image using a table, apply it
+// to every page of a PDF, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

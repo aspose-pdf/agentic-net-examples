@@ -1,3 +1,10 @@
+// Replace PDF OpenAction with JavaScript Alert
+//
+// The example loads a PDF, removes any existing OpenAction that contains JavaScript, adds a new
+// JavaScript OpenAction that displays a welcome alert, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

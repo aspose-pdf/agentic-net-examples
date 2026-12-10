@@ -1,3 +1,10 @@
+// List Form Field Names on Page 17 of a PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, extract the names of form fields that belong to page 17,
+// and write those names to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

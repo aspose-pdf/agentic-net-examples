@@ -1,3 +1,10 @@
+// Remove ZUGFeRD Attachment from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, find embedded files whose name or description contains
+// "ZUGFeRD", delete those attachments, and save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

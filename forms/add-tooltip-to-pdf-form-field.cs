@@ -1,3 +1,10 @@
+// Add Tooltip to PDF Form Field
+//
+// Shows how to load a PDF, locate the 'PhoneNumber' form field, set its tooltip using the
+// AlternateName property, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

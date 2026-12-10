@@ -1,3 +1,10 @@
+// Add Image with Alt Text to PDF
+//
+// Demonstrates loading an existing PDF, adding a new page, embedding an image, setting alternative
+// text for accessibility, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

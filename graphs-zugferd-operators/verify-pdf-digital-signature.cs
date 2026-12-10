@@ -1,3 +1,10 @@
+// Verify PDF Digital Signature Using Aspose.Pdf Facade
+//
+// Demonstrates how to programmatically verify digital signatures in a PDF and extract signer
+// details by invoking Aspose.Pdf.Facades.PdfFileSignature via reflection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.Collections;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Add Image Header and Remove Bates Numbering from PDF
+//
+// Loads a PDF, deletes all page artifacts (including Bates numbering), adds a centered image header
+// to each page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

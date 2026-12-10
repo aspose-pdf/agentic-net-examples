@@ -1,3 +1,10 @@
+// Add Image Overlay to PDF Page
+//
+// Loads a PDF, adds an image overlay to page 2 using an ImageStamp, and saves the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

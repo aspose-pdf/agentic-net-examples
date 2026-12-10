@@ -1,3 +1,10 @@
+// Draw a Star Shape on a PDF Page Using Low‑Level Operators
+//
+// Demonstrates how to insert low‑level PDF graphics operators to draw and fill a custom star shape
+// at a specified position on an existing PDF page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

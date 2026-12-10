@@ -1,3 +1,11 @@
+// Create Multi-Column Text Layout in PDF
+//
+// Shows how to programmatically flow a long text into multiple columns on a PDF page using
+// Aspose.Pdf by calculating column dimensions, performing simple word‑wrapping, and placing
+// TextFragment objects.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

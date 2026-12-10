@@ -1,3 +1,10 @@
+// Set ComboBox Selection and Tooltip in PDF Form
+//
+// Loads a PDF, finds a ComboBox form field named "Theme", selects the "Dark" option, adds a tooltip
+// via the AlternateName property, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

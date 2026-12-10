@@ -1,3 +1,10 @@
+// Replace Specific Image in PDF by Index
+//
+// Shows how to load a PDF, locate an image using its global 1‑based index, replace it with another
+// image file, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

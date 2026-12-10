@@ -1,3 +1,10 @@
+// Create and Sign PDF with a Signature Field
+//
+// Demonstrates how to create a new PDF, add a signature field named 'Approval', generate a
+// self‑signed certificate in memory, and apply a PKCS#7 digital signature using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

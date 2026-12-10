@@ -1,3 +1,10 @@
+// Add PDF/A XMP Metadata to a PDF
+//
+// Shows how to embed required PDF/A XMP metadata such as document ID, creator tool, and timestamps
+// into an existing PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

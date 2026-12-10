@@ -1,3 +1,10 @@
+// Insert Image into PDF Page Using AddImage
+//
+// Demonstrates loading a PDF with Aspose.Pdf, defining a placement rectangle, adding an image to a
+// specific page via Page.AddImage, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

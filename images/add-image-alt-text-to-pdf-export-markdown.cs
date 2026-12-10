@@ -1,3 +1,10 @@
+// Add Image with Alt Text to PDF and Export Text to Markdown
+//
+// The example loads an existing PDF, adds a new page, embeds a regular image with alternative text
+// for accessibility, saves the PDF, and extracts all text to a Markdown file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

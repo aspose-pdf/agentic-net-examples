@@ -1,3 +1,10 @@
+// Create Heading with Numbering in a Floating Box and Set Page Margins
+//
+// Shows how to set page margins, add a floating box, insert a level‑1 heading with automatic Arabic
+// numbering, and save the PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

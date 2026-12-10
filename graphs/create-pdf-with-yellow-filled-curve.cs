@@ -1,3 +1,10 @@
+// Create PDF with Yellow Filled Curve
+//
+// Shows how to generate a PDF, add a 600×400 graph, draw a closed Bezier curve, fill it with
+// yellow, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

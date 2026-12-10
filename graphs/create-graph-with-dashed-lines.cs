@@ -1,3 +1,10 @@
+// Create Graph with Dashed Lines in PDF
+//
+// Demonstrates adding a 350×350 graph with a border to a PDF, drawing two lines with different dash
+// patterns, and saving the document as TwoSimpleDashLines.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

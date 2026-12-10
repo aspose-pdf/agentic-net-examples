@@ -1,3 +1,10 @@
+// Create PDF with Numbered Headings and Custom Margins
+//
+// Demonstrates how to create a PDF, set page margins, and add three headings each using a different
+// numbering style before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

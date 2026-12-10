@@ -1,3 +1,10 @@
+// Disable PDF Printing via OpenAction JavaScript
+//
+// Loads a PDF, embeds JavaScript that overrides the print function to disable printing, assigns it
+// as the document's OpenAction, and saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

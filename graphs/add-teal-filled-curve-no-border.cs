@@ -1,3 +1,10 @@
+// Add Teal Filled Curve without Border to PDF Graph
+//
+// Demonstrates how to create a PDF, add a 400×250 graph, draw a curve filled with teal color and no
+// border, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

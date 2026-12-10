@@ -1,3 +1,10 @@
+// Set PDF Checkbox and Add Tooltip
+//
+// Loads a PDF, finds a checkbox form field named "Completed", marks it as checked, adds a tooltip
+// via the AlternateName property, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Remove Specific AcroForm Fields from PDF
+//
+// Shows how to load a PDF, delete the "Signature" and "Date" AcroForm fields, and save the modified
+// document as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

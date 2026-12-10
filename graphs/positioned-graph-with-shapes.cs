@@ -1,3 +1,10 @@
+// Create Positioned Graph with Shapes in PDF
+//
+// Demonstrates how to add a Graph object at a specific location on a PDF page, populate it with
+// rectangle, ellipse, and line shapes, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

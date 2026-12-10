@@ -1,3 +1,10 @@
+// Export and Import XFDF Form Data in a PDF
+//
+// Demonstrates how to export AcroForm data from a PDF to XFDF, modify a field value, import the
+// updated XFDF back into the PDF, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

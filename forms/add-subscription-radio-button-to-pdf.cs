@@ -1,3 +1,10 @@
+// Add Subscription Radio Button Group to PDF
+//
+// Demonstrates creating a PDF, adding a radio button field with three subscription options, setting
+// a default selection, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

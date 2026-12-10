@@ -1,3 +1,10 @@
+// Add Header and Custom Page Numbers to PDF
+//
+// Loads an existing PDF, inserts a styled header on each page, and adds a custom formatted
+// page‑number stamp at the bottom before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

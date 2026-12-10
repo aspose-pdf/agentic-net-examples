@@ -1,3 +1,10 @@
+// Create PDF with Margins and Numbered Heading
+//
+// Demonstrates how to create a PDF, set left and right margins, add a level‑1 heading with
+// automatic Arabic numeral numbering, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

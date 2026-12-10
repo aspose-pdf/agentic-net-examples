@@ -1,3 +1,10 @@
+// Change PDF Line Width from 1pt to 3pt
+//
+// Shows how to load a PDF, iterate through each page's content operators, locate SetLineWidth
+// operators and set their width to 3 points, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

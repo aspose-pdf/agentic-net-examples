@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Embedded Base64 Images
+//
+// Demonstrates converting a PDF file to a single HTML document using Aspose.Pdf, embedding all
+// images as Base64 data URIs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

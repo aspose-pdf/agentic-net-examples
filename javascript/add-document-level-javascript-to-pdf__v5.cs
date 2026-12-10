@@ -1,3 +1,10 @@
+// Add Document-Level JavaScript to PDF
+//
+// Loads an existing PDF, embeds a reusable JavaScript utility function at the document level using
+// the OpenAction property, and saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

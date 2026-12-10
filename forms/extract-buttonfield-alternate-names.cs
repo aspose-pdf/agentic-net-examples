@@ -1,3 +1,10 @@
+// Extract ButtonField AlternateNames from a PDF Page
+//
+// Loads a PDF, selects page 26, gathers the AlternateName values of all ButtonField annotations on
+// that page, and writes them to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Create PDF with Image and Alternative Text
+//
+// Shows how to create a PDF, add a page, insert an image, set its alternative (alt) text for
+// accessibility, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

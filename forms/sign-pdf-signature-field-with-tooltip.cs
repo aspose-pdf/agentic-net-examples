@@ -1,3 +1,10 @@
+// Sign PDF Signature Field and Add Tooltip
+//
+// The example loads a PDF, locates the signature field named 'Signer', sets a tooltip via the
+// AlternateName property, applies a PKCS#7 digital signature, and saves the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

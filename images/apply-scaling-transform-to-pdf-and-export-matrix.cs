@@ -1,3 +1,10 @@
+// Scale PDF Content with GSave/GRestore and Export Matrix to XML
+//
+// Demonstrates saving the graphics state, applying a scaling matrix to a PDF page using
+// ConcatenateMatrix, restoring the state, and writing the matrix entries to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

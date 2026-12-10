@@ -1,3 +1,11 @@
+// Add Scaled Image to Page 11 of PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, scaling an image to 75 % of its original height while
+// preserving aspect ratio, placing it on page 11 using a rectangle, and saving the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

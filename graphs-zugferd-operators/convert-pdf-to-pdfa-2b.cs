@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A‑2b for Archival Compliance
+//
+// Loads an existing PDF, converts it to PDF/A‑2b compliance using Aspose.Pdf, and saves the
+// resulting file for long‑term archival.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

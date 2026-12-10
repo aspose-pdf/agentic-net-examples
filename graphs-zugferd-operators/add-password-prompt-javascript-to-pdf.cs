@@ -1,3 +1,10 @@
+// Add JavaScript Password Prompt to PDF
+//
+// Demonstrates how to embed JavaScript in a PDF using Aspose.Pdf to request a password when the
+// document is opened and close the file if the password is incorrect.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

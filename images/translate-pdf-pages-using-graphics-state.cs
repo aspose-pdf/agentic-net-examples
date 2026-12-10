@@ -1,3 +1,11 @@
+// Translate PDF Pages Using Graphics State
+//
+// Shows how to apply a translation to each page of a PDF by pushing the graphics state,
+// concatenating a translation matrix, and restoring the state, then writes the matrix definition to
+// a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

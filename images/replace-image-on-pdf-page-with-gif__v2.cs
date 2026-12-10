@@ -1,3 +1,10 @@
+// Replace Image on PDF Page with GIF
+//
+// Shows how to load a PDF using Aspose.Pdf, locate a specific image on a given page, replace it
+// with a GIF file, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

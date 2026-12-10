@@ -1,3 +1,10 @@
+// Create Layered Transparent Ellipses in PDF
+//
+// Demonstrates how to use Aspose.Pdf Graph and Ellipse objects with alpha‑channel colors to draw
+// overlapping semi‑transparent shapes and save the result as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

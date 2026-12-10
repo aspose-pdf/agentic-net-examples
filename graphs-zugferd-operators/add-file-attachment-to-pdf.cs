@@ -1,3 +1,10 @@
+// Add File Attachment Annotation to PDF
+//
+// Shows how to embed a PDF file as a file‑attachment annotation in another PDF, including setting a
+// description and MIME type.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

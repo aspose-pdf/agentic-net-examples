@@ -1,3 +1,10 @@
+// Create PDF and Import Form Fields from JSON
+//
+// Shows how to generate an empty PDF, add a page, and import AcroForm fields from a JSON file using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

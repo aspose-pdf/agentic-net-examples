@@ -1,3 +1,11 @@
+// Calculate Rotated Image Dimensions in PDF and Export to CSV
+//
+// The program opens a PDF, iterates through each image on every page, computes the bounding box
+// dimensions after applying a rotation angle, and writes the original and rotated sizes to a CSV
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

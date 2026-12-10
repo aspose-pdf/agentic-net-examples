@@ -1,3 +1,10 @@
+// Add Document-Level JavaScripts to PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, adding two document‑level JavaScript actions
+// identified by keys, and saving the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

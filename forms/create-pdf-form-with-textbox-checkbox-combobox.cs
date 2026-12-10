@@ -1,3 +1,10 @@
+// Create PDF Form with TextBox, Checkbox, and ComboBox
+//
+// Demonstrates how to create a new PDF document, add AcroForm fields (a text box, a checkbox, and a
+// combo box), set their default values, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Add Custom Metadata to ZUGFeRD PDF
+//
+// Shows how to load an existing ZUGFeRD PDF, add custom metadata entries such as ProjectCode and
+// Department, update the modification date, and save the file while preserving the ZUGFeRD
+// attachment.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

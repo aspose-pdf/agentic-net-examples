@@ -1,3 +1,10 @@
+// Delete a Form Field from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, remove the form field named "checkbox1", and save the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

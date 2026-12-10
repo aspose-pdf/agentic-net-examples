@@ -1,3 +1,11 @@
+// Set TextBoxField Appearance Using DefaultAppearance
+//
+// Loads a PDF, retrieves the TextBox form field named "username", and changes its font to Lucida
+// Console, size to 9, and color to teal via the DefaultAppearance property, then saves the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

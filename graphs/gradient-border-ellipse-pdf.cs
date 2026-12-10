@@ -1,3 +1,10 @@
+// Create Gradient Filled Ellipse with Border in PDF
+//
+// Demonstrates how to generate a PDF, add a Graph, draw an ellipse with a blue‑to‑white axial
+// gradient fill and a 2‑point black border, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

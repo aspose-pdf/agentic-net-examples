@@ -1,3 +1,10 @@
+// Update Email TextBoxField Value and Tooltip in PDF Form
+//
+// Demonstrates how to load a PDF, locate a TextBoxField named 'Email', set its value, add a tooltip
+// via the AlternateName property, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

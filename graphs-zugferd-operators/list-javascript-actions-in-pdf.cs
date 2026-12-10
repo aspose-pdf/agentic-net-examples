@@ -1,3 +1,10 @@
+// List JavaScript Actions in PDF (Document and Page Level)
+//
+// Shows how to extract document‑level and page‑level JavaScript actions from a PDF using Aspose.Pdf
+// for auditing purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

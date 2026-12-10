@@ -1,3 +1,10 @@
+// Extract First Page of PDF and Save as Separate File
+//
+// Loads a PDF document, copies its first page into a new PDF document, and saves that page as an
+// independent file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

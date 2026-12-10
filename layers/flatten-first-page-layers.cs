@@ -1,3 +1,10 @@
+// Flatten First Page Layers in PDF
+//
+// Demonstrates loading a PDF, flattening all layers on the first page without cleaning up the
+// content stream, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

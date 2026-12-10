@@ -1,3 +1,10 @@
+// Create a Purple Filled Circle in PDF
+//
+// Demonstrates how to draw a circle shape, set its fill color using GraphInfo.FillColor, add it to
+// a Graph container, and save the PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

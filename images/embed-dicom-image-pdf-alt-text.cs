@@ -1,3 +1,10 @@
+// Embed DICOM Image in PDF with Alt Text and Extract It
+//
+// Demonstrates how to create a PDF, embed a DICOM image, assign alternative text for accessibility,
+// then read the alt text back from the PDF and save it to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

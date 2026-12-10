@@ -1,3 +1,10 @@
+// Rotate PDF Content Using Graphics State and Record Matrix
+//
+// Demonstrates how to push the graphics state, apply a rotation matrix with ConcatenateMatrix,
+// restore the state, and save the modified PDF while recording the matrix to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

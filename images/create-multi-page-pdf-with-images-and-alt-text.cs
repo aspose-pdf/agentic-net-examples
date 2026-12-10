@@ -1,3 +1,10 @@
+// Create Multi-Page PDF with Images and Alt Text
+//
+// Demonstrates how to generate a three-page PDF, add a distinct image to each page, set alternative
+// text for accessibility, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

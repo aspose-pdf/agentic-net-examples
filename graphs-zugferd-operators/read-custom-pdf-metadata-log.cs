@@ -1,3 +1,10 @@
+// Read Custom PDF Metadata and Write Audit Log
+//
+// The example opens a PDF with Aspose.Pdf, extracts both standard and custom document metadata, and
+// writes the information to a log file for auditing purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

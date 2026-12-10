@@ -1,3 +1,10 @@
+// Extract Image Alt Text from PDF and Save to File
+//
+// Loads a PDF, iterates through each page and its images, extracts any alternative (alt) text
+// associated with the images, concatenates the texts, and writes them to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

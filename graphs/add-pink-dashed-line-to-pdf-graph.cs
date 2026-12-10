@@ -1,3 +1,10 @@
+// Add Pink Dashed Line to PDF Graph
+//
+// This example shows how to create a PDF, add a 400×300 graph, draw a pink line with a 2‑4 dash
+// pattern inside the graph, and save the file as PinkDashLine.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Convert PDF to Multi‑Page TIFF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, configure TIFF settings, and export all pages as
+// a single multi‑page TIFF file using LZW compression at 300 DPI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

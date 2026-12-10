@@ -1,3 +1,10 @@
+// Extract First Page Layers to Separate PDFs
+//
+// Loads a PDF, iterates through each layer on the first page, creates a new document containing
+// only that layer, and saves each as an individual PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

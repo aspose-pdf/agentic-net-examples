@@ -1,3 +1,10 @@
+// Read Layer Locked State from First PDF Page
+//
+// Loads a PDF, checks the Locked property of each layer on the first page, and writes the lock
+// states to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Add Expiry JavaScript to PDF to Auto-Close After Date
+//
+// Demonstrates loading a PDF with Aspose.Pdf, attaching a JavaScript OpenAction that closes the
+// document after a specified expiry date, and saving the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

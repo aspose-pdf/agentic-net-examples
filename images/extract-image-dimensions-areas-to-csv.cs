@@ -1,3 +1,10 @@
+// Extract Image Dimensions and Areas from PDF to CSV
+//
+// Opens a PDF, iterates over each page's images, reads their width and height, computes the area,
+// and writes the data to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

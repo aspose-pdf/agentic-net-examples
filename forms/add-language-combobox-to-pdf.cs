@@ -1,3 +1,10 @@
+// Add Language ComboBox to PDF
+//
+// Demonstrates how to create a PDF document, add a ComboBox form field named 'Language' with
+// English, Spanish, and French options, set the default selection, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

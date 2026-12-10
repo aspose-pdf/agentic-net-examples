@@ -1,3 +1,10 @@
+// Add JavaScript OpenAction to PDF
+//
+// Creates a new PDF, adds a blank page, assigns a JavaScript alert as the document's OpenAction,
+// and saves the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations; // Actions live in the Annotations namespace

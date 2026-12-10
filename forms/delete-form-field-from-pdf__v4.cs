@@ -1,3 +1,10 @@
+// Delete a Form Field from a PDF
+//
+// Shows how to load a PDF, remove a specific form field using Aspose.Pdf's Form.Delete method, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

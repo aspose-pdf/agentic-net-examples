@@ -1,3 +1,10 @@
+// Add Currency ComboBox to PDF
+//
+// Demonstrates how to create a PDF document, add a ComboBox form field with currency options, set a
+// default value, and save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

@@ -1,3 +1,10 @@
+// Add Heading to PDF with NumberingStyle
+//
+// Demonstrates creating a PDF, adding a heading using a TextFragment, applying basic styling,
+// referencing the NumberingStyle enum, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text; // NumberingStyle enum is still available here

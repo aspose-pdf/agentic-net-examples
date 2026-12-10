@@ -1,3 +1,10 @@
+// Export PDF JavaScript Script to .js File
+//
+// Loads a PDF, extracts the JavaScript script identified by a specific key, writes it to a .js
+// file, and saves the (potentially unchanged) PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

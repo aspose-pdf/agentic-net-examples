@@ -1,3 +1,10 @@
+// Delete a DatePicker Form Field from a PDF
+//
+// Loads a PDF, removes a DatePicker form field using the Form.Delete method, and saves the updated
+// PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

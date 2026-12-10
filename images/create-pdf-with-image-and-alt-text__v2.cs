@@ -1,3 +1,10 @@
+// Create PDF with Image and Alt Text
+//
+// Shows how to generate a PDF, embed a JPEG image, assign alternative (alt) text for accessibility,
+// and save the file to a specific folder using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

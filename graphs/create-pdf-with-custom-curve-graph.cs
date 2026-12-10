@@ -1,3 +1,10 @@
+// Create PDF with Custom Curve Graph
+//
+// Shows how to generate a PDF, add a 350 × 250 graph, draw a custom Bézier curve using specific
+// coordinates, and save the file as CustomCurve.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

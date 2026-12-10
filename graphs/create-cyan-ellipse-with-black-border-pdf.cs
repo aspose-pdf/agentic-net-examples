@@ -1,3 +1,10 @@
+// Create PDF with Cyan Ellipse and Black Border
+//
+// Demonstrates how to generate a PDF containing a graph with an ellipse that has a cyan fill and a
+// black border using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

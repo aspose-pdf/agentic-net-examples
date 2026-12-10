@@ -1,3 +1,10 @@
+// Create PDF with Dynamic Header and Footer using JavaScript
+//
+// Shows how to add header and footer text fields to each page and attach JavaScript that updates
+// them with the current page number and total pages when the page opens.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color used in DefaultAppearance

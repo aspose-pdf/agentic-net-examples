@@ -1,3 +1,10 @@
+// Remove Specific Attachment from PDF by Filename
+//
+// Demonstrates how to delete a particular embedded file from a PDF using Aspose.Pdf while
+// preserving other attachments.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

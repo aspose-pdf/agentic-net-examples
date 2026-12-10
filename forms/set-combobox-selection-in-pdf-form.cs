@@ -1,3 +1,10 @@
+// Set ComboBox Selection in PDF Form
+//
+// Demonstrates loading a PDF, locating a ComboBox form field by name, setting its selected value,
+// and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

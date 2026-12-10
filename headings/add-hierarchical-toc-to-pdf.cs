@@ -1,3 +1,10 @@
+// Add Hierarchical Table of Contents to PDF
+//
+// Demonstrates how to create a multi‑level outline (TOC) in a PDF using Aspose.Pdf by adding
+// Chapter and sub‑section headings with destinations and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

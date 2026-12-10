@@ -1,3 +1,10 @@
+// Extract Text from PDF with Layout Preservation
+//
+// Demonstrates how to extract all textual content from a PDF while retaining line breaks and
+// spacing using Aspose.Pdf's TextAbsorber with Pure formatting mode.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

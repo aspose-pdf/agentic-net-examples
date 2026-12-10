@@ -1,3 +1,10 @@
+// Add Rotated Image to PDF Page
+//
+// Demonstrates loading a PDF, placing an image on page 12, rotating it 45 degrees with an
+// ImageStamp, and saving the result using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

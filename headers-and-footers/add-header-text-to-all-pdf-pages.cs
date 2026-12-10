@@ -1,3 +1,10 @@
+// Add Header Text to All PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, add a text header fragment to each page, and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

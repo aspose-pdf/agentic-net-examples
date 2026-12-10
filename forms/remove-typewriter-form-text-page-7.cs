@@ -1,3 +1,10 @@
+// Remove Typewriter Form Text from Page 7
+//
+// Demonstrates loading a PDF, extracting all text fragments on page 7 with TextFragmentAbsorber,
+// clearing their content, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

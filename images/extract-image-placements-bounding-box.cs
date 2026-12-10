@@ -1,3 +1,10 @@
+// Extract Image Placement Rectangles and Compute Bounding Box from PDF
+//
+// Loads a PDF, uses ImagePlacementAbsorber to collect all image placement rectangles, calculates
+// the overall bounding box, and outputs the data as JSON.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

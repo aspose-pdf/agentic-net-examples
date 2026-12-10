@@ -1,3 +1,10 @@
+// Create a 250×250 Graph with Teal Dashed Line
+//
+// Shows how to add a 250×250 Graph to a PDF page, draw a teal line with a 13‑5 dash pattern, and
+// save the document as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

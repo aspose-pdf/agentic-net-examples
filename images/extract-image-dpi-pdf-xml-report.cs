@@ -1,3 +1,10 @@
+// Extract Image DPI from PDF and Generate XML Report
+//
+// The example opens a PDF, extracts the DPI of each embedded image using Aspose.Pdf, calculates the
+// median DPI, and writes the results to an XML report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

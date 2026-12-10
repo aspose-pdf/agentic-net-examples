@@ -1,3 +1,10 @@
+// Extract TextBox Max Length and Save as Metadata
+//
+// Loads a PDF, reads the MaxLen property of a TextBox form field named "summary", writes the value
+// to a JSON metadata file, and saves the unchanged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

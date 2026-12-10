@@ -1,3 +1,10 @@
+// Export Form Field Names from First Page to Text File
+//
+// Loads a PDF, extracts the names of form fields that reside on the first page, writes those names
+// to a text file, and saves the (unchanged) PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

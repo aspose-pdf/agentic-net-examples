@@ -1,3 +1,10 @@
+// Extract InitScript JavaScript from PDF
+//
+// Loads a PDF file, retrieves the JavaScript associated with the "InitScript" key, and saves it to
+// a text file. Demonstrates basic use of Aspose.Pdf to access embedded scripts.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

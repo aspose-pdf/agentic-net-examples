@@ -1,3 +1,10 @@
+// Import AcroForm Data from XML into PDF
+//
+// Demonstrates loading an XML file, mapping its field values to matching AcroForm fields in a PDF,
+// and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

@@ -1,3 +1,10 @@
+// Add Table of Contents Page to PDF
+//
+// Demonstrates inserting a blank page at the beginning of a PDF, configuring TocInfo for a Table of
+// Contents, optionally adding headings, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

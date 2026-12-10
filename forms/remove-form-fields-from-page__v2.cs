@@ -1,3 +1,9 @@
+// Remove All Form Fields from a Specific PDF Page
+//
+// Loads a PDF, removes every form field located on page six, and saves the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

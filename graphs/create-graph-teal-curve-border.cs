@@ -1,3 +1,10 @@
+// Create a 300×300 Graph with Teal Curve and Border
+//
+// Shows how to add a 300×300 graph with a black border to a PDF page, draw a custom teal curve
+// inside the graph, and save the document as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

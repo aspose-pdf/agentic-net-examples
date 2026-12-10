@@ -1,3 +1,10 @@
+// Create Multi-Page PDF with DICOM Images and Alt Text
+//
+// Demonstrates how to generate a three‑page PDF, place a DICOM image on each page, and assign a
+// unique alternative text to each image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

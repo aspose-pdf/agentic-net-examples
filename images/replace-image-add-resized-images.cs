@@ -1,3 +1,10 @@
+// Replace Image and Insert Resized Images in PDF
+//
+// Demonstrates how to replace an existing image in a PDF, add new images with a fixed width, and
+// save the modified document using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

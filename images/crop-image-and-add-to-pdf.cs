@@ -1,3 +1,10 @@
+// Crop Image and Add to PDF
+//
+// Shows how to load a PDF, crop a region from an image using System.Drawing, embed the cropped
+// image into a PDF page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // For image cropping (System.Drawing)

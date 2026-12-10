@@ -1,3 +1,10 @@
+// Import FDF Data into PDF AcroForm
+//
+// Shows how to read a simple FDF file, match its field values to the corresponding AcroForm fields
+// in a PDF, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Create PDF with Graph and Red Dashed Line
+//
+// Shows how to generate a PDF, add a 300 × 250 graph container, and draw a red dashed line (dash
+// pattern 25 on, 5 off) using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

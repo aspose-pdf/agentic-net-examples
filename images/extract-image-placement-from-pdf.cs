@@ -1,3 +1,10 @@
+// Extract Image Placement Information from PDF
+//
+// Opens a PDF, uses ImagePlacementAbsorber to collect each image's name and its placement
+// rectangle, and writes the mapping to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

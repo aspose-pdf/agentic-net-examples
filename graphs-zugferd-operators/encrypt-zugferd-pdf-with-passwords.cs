@@ -1,3 +1,10 @@
+// Encrypt ZUGFeRD PDF with User and Owner Passwords
+//
+// Demonstrates loading a ZUGFeRD PDF, applying AES‑256 encryption with both user and owner
+// passwords, setting specific permissions, and saving the encrypted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

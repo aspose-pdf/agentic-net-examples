@@ -1,3 +1,10 @@
+// Import PDF Form Field Value from JSON
+//
+// Loads a PDF, reads a JSON file stream, finds a specific form field by its name, sets the field
+// value from the JSON data, and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Create PDF with Dashed Bordered Ellipse
+//
+// The example creates a PDF document, adds a Graph positioned on the page, draws an ellipse with a
+// cyan fill and a black dashed border, and saves the file as BorderedEllipse.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

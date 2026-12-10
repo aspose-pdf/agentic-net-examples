@@ -1,3 +1,10 @@
+// Recompress PDF Images to JPEG Quality 90
+//
+// Loads a PDF, recompresses all embedded images to JPEG with quality 90 using Aspose.Pdf
+// optimization options, and saves the optimized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

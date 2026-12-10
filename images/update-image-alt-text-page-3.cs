@@ -1,3 +1,10 @@
+// Update Image Alt Text on PDF Page 3
+//
+// Loads a PDF, verifies that page three exists, updates the alternative text of all images on that
+// page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

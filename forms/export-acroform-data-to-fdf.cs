@@ -1,3 +1,10 @@
+// Export AcroForm Data to FDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, checking its existence, and exporting the AcroForm
+// field values to an FDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

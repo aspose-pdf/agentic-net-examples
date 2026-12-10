@@ -1,3 +1,10 @@
+// Add Image with Alt Text to PDF Page Four
+//
+// Shows how to insert a regular image onto the fourth page of an existing PDF, assign alternative
+// text for accessibility, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Clear Form Fields from a Specific PDF Page
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating widget annotations on page 11, deleting
+// those form fields from the document's form collection, and saving the cleaned PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

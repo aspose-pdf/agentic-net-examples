@@ -1,3 +1,10 @@
+// Validate ZUGFeRD PDF against PDF/A‑3U using Aspose.Pdf
+//
+// Shows how to load a PDF file and use Aspose.Pdf to validate that it conforms to the ZUGFeRD
+// (PDF/A‑3) specification, producing an XML validation report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

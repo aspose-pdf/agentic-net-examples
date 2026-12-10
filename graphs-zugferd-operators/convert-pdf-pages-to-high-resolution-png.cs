@@ -1,3 +1,10 @@
+// Convert PDF Page to High-Resolution PNG
+//
+// Demonstrates loading a PDF with Aspose.Pdf, selecting a specific page, and rendering it to a PNG
+// image at 300 DPI using the PngDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

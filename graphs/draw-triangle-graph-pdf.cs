@@ -1,3 +1,10 @@
+// Draw Triangle with Graph in PDF
+//
+// Shows how to create a PDF document, add a Graph object, draw three Line shapes to form a
+// triangle, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Add Phone TextBox Form Field to PDF
+//
+// Demonstrates how to create a PDF document, add a TextBox form field named 'Phone' with a tooltip
+// and default value, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

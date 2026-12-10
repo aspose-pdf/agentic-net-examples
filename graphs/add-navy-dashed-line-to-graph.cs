@@ -1,3 +1,10 @@
+// Add Navy Dashed Line to a 250×250 Graph
+//
+// Demonstrates how to create a 250×250 graph, draw a navy line with a 23‑12 dash pattern, and save
+// the result as a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

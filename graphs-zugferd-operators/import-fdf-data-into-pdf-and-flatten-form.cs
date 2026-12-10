@@ -1,3 +1,10 @@
+// Import FDF Data into PDF and Flatten Form
+//
+// Demonstrates loading a PDF, parsing a simple FDF file to populate matching form fields,
+// flattening the form to make it read‑only, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

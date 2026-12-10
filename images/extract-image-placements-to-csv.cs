@@ -1,3 +1,10 @@
+// Extract Image Placements from PDF to CSV
+//
+// Loads a PDF, uses ImagePlacementAbsorber to collect each image's location, and writes the page
+// number and rectangle coordinates to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

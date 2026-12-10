@@ -1,3 +1,11 @@
+// Add Numbered Heading in Floating Box and Adjust Page Margins
+//
+// The example loads an existing PDF, updates the page margins, creates a numbered heading using a
+// TextFragment, places it inside a FloatingBox positioned absolutely on the first page, and saves
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

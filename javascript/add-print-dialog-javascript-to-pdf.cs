@@ -1,3 +1,10 @@
+// Add Print Dialog JavaScript to PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, assigning a document‑level JavaScript action that
+// opens the print dialog when the file is opened, and saving the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

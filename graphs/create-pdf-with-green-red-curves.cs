@@ -1,3 +1,10 @@
+// Create PDF with Green and Red Curves Graph
+//
+// Shows how to generate a PDF, add a 350 × 300 graph, draw two line series colored green and red,
+// and save the file as GreenRedCurves.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

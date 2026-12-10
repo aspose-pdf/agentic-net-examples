@@ -1,3 +1,10 @@
+// Set PDF Metadata and Custom Invoice Property
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, set standard metadata fields such as Title and
+// Author, add a custom property for the invoice number, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

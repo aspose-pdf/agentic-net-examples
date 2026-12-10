@@ -1,3 +1,10 @@
+// Remove Specific JavaScript Entry from PDF
+//
+// Loads a PDF with Aspose.Pdf, lists all JavaScript entries, removes the entry named
+// "ObsoleteScript" if it exists, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

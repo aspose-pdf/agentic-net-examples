@@ -1,3 +1,10 @@
+// Create Transparent Blue Ellipse in PDF Graph
+//
+// Demonstrates how to add a graph to a PDF page and draw an ellipse with a semi‑transparent blue
+// fill using Color.FromArgb. The example saves the result as TransparentBlueEllipse.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

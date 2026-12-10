@@ -1,3 +1,10 @@
+// Add JavaScript Zoom Link to PDF Page
+//
+// Loads a PDF, adds a link annotation on the third page that runs JavaScript to set the view zoom,
+// and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

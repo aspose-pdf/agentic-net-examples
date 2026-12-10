@@ -1,3 +1,10 @@
+// Replace Image Alt Text on PDF Page Two
+//
+// Shows how to open a PDF with Aspose.Pdf, access page two, iterate its images, set a longer
+// alternative text for accessibility, and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

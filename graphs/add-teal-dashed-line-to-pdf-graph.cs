@@ -1,3 +1,10 @@
+// Add Teal Dashed Line to a PDF Graph
+//
+// Demonstrates how to create a PDF, add a 250×350 graph, draw a teal line with a dash pattern and
+// phase offset, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

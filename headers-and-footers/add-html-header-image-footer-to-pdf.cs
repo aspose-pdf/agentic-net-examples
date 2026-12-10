@@ -1,3 +1,10 @@
+// Add HTML Header and Image Footer to PDF
+//
+// Demonstrates loading a PDF, inserting an HTML header on each page and adding an image stamp as a
+// footer, then saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

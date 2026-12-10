@@ -1,3 +1,10 @@
+// Create PDF with Cyan Bezier Curve
+//
+// Demonstrates how to create a PDF, add a 350 × 300 graph, draw a cyan Bezier curve using custom
+// coordinates, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Add Numbered Headings with Uniform Margins to PDF
+//
+// Loads an existing PDF, applies the same margin on all sides, inserts two auto‑numbered headings
+// using different numbering styles, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

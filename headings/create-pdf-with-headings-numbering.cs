@@ -1,3 +1,10 @@
+// Create PDF with Headings and Custom Numbering Styles
+//
+// Demonstrates how to instantiate an Aspose.Pdf.Document, set left and right margins, add headings
+// with different NumberingStyle values, and save the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

@@ -1,3 +1,10 @@
+// Create Numeric TextBox Field in AcroForm PDF
+//
+// Demonstrates how to create an AcroForm PDF, add a numeric TextBoxField named "Quantity" with a
+// maximum length of 5 characters, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

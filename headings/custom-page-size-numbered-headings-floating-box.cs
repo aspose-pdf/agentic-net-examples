@@ -1,3 +1,11 @@
+// Custom Page Size with Numbered Headings and Floating Box
+//
+// The example creates a PDF with a custom page size, adds a level‑1 heading using Arabic numeral
+// numbering, and places a level‑2 heading with Roman numeral numbering inside an absolute
+// positioned floating box.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

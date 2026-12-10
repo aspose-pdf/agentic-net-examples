@@ -1,3 +1,11 @@
+// Merge First-Page PDF Layers into a New Layer
+//
+// Loads a PDF, flattens the content of all first‑page optional content groups (layers) and creates
+// a new layer named "MergedLayer" that makes the combined visual result visible, then saves the
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

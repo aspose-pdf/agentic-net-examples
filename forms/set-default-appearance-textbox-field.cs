@@ -1,3 +1,10 @@
+// Set Default Appearance of a PDF TextBox Form Field
+//
+// Loads a PDF, finds the "city" text box form field, and changes its default appearance to
+// Helvetica, size 10, orange color, then saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

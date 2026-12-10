@@ -1,3 +1,10 @@
+// Create PDF with a Semi-Transparent Rectangle using Graph
+//
+// Demonstrates how to add a semi‑transparent red rectangle to a PDF page by using the Aspose.Pdf
+// Graph object and Color.FromArgb for alpha blending.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,11 @@
+// Insert HTML Footer Table with Page Numbers into PDF
+//
+// Loads an existing PDF, creates an HTML fragment containing a table with a page number
+// placeholder, replaces the placeholder for each page, and assigns the fragment as a footer on
+// every page before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

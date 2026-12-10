@@ -1,3 +1,10 @@
+// Add Pink Filled Curve with Gray Outline to PDF
+//
+// Demonstrates how to create a PDF, insert a graph of size 250 × 350 points, and draw a Bezier
+// curve filled with pink color and outlined in gray.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

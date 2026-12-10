@@ -1,3 +1,10 @@
+// Add JavaScript Open Action to Jump to Page 5
+//
+// Demonstrates how to attach a JavaScript open action to a PDF that automatically navigates to page
+// five when the document is opened, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

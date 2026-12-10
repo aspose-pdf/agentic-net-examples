@@ -1,3 +1,10 @@
+// Apply Scaling Transform to PDF Pages and Export Matrix to CSV
+//
+// The example loads a PDF, saves the graphics state, applies a scaling matrix to each page using
+// ConcatenateMatrix, restores the state, and records the matrix parameters to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

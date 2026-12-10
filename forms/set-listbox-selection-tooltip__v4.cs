@@ -1,3 +1,10 @@
+// Set ListBox Selection and Tooltip in PDF Form
+//
+// Loads a PDF form, selects the first item of a ListBox field, assigns a tooltip via the
+// AlternateName property, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

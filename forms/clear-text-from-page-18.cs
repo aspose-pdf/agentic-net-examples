@@ -1,3 +1,10 @@
+// Clear Text from Page 18 Using TextFragmentAbsorber
+//
+// Demonstrates how to load a PDF, target page 18, capture all text fragments with
+// TextFragmentAbsorber, clear their content, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Maroon Line Shape to PDF
+//
+// Shows how to create a PDF document, add a Graph, draw a line shape with maroon color, and save
+// the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

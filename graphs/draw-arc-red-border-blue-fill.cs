@@ -1,3 +1,10 @@
+// Draw Arc with Red Border and Blue Fill
+//
+// Demonstrates how to create a PDF, add a Graph container, draw an Arc with a red stroke and blue
+// fill, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

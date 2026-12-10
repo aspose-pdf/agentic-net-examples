@@ -1,3 +1,10 @@
+// Create PDF with Magenta Rectangle Using Graph
+//
+// Demonstrates how to generate a PDF document, add a full‑page Graph, and draw a rectangle with a
+// magenta fill and black border.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

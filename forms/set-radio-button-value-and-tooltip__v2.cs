@@ -1,3 +1,10 @@
+// Set Radio Button Value and Tooltip in PDF Form
+//
+// Loads a PDF, selects a specific option in a radio button form field, adds a tooltip via the
+// AlternateName property, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

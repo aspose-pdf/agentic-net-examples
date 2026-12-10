@@ -1,3 +1,10 @@
+// Create PDF with Graph and Gold Dashed Line
+//
+// Shows how to generate a PDF, add a 300 × 350 graph, draw rectangle bars, and insert a gold dashed
+// line with a 10‑2 dash pattern, then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

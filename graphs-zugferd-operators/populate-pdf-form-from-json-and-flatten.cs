@@ -1,3 +1,10 @@
+// Populate PDF Form Fields from JSON and Flatten
+//
+// Demonstrates loading a PDF form, filling its fields with values from a JSON file, flattening the
+// form to make it read‑only, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

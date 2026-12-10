@@ -1,3 +1,10 @@
+// Add Agree/Disagree Checkboxes to a PDF
+//
+// Demonstrates how to create a PDF, add two checkbox form fields (Agree and Disagree), pre‑check
+// the Agree box, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF with Arc, Circle, and Line using Graph
+//
+// Shows how to combine an Arc, a Circle, and a Line in a Graph object and save the result as a PDF
+// with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

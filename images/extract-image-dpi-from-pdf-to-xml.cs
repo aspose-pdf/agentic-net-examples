@@ -1,3 +1,10 @@
+// Extract Image DPI from PDF and Save to XML
+//
+// The example opens a PDF, iterates through each page's images, calculates each image's resolution
+// (DPI) from its pixel size and displayed size, and writes the DPI values to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

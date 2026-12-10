@@ -1,3 +1,10 @@
+// Create Grouped Checkboxes and Set Default Selection in PDF
+//
+// Demonstrates how to add multiple CheckboxField objects to a PDF form, set one as checked by
+// default, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

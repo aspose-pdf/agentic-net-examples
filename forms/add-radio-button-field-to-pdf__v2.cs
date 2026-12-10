@@ -1,3 +1,10 @@
+// Add Radio Button Field to PDF
+//
+// Demonstrates how to create a PDF document, add a radio button form field with "Positive" and
+// "Negative" options, set a default selection, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

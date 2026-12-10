@@ -1,3 +1,10 @@
+// Calculate Total Image Coverage Area in PDF
+//
+// Loads a PDF, extracts all image placement rectangles using ImagePlacementAbsorber, computes the
+// sum of their areas, and writes the total coverage to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

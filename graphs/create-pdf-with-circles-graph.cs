@@ -1,3 +1,10 @@
+// Create PDF with Circles Using Aspose.Pdf Graph
+//
+// Demonstrates how to create a PDF document, add a Graph that spans the page, draw two circles with
+// different styles, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Add Footer Text to Each PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, add a text fragment as a
+// footer containing the page number, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
