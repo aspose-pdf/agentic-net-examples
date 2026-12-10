@@ -1,3 +1,10 @@
+// Extract PDF Document Metadata to Text Summary
+//
+// The example loads a PDF file, reads its built‑in and custom metadata via Aspose.Pdf, and writes a
+// plain‑text summary to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

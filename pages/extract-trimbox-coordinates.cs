@@ -1,3 +1,10 @@
+// Extract TrimBox Coordinates from PDF Pages
+//
+// Loads a PDF, iterates through each page, writes the TrimBox (or fallback MediaBox) coordinates to
+// a markdown file, and saves the PDF unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

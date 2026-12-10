@@ -1,3 +1,10 @@
+// Iterate PDF Pages to List Form Fields
+//
+// Shows how to loop through each page of a PDF with Aspose.Pdf, locate the form fields on that
+// page, and output their names, types, and values.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

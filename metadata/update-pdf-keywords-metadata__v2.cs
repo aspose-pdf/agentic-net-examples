@@ -1,3 +1,10 @@
+// Update PDF Keywords Metadata
+//
+// Shows how to load a PDF with Aspose.Pdf, change the Keywords metadata field, and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

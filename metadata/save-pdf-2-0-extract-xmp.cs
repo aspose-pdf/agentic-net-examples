@@ -1,3 +1,10 @@
+// Save PDF as PDF 2.0 with Info fields and extract XMP metadata
+//
+// Demonstrates how to set standard document information, convert a PDF to PDF 2.0, save it, and
+// extract the XMP metadata to an XML file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

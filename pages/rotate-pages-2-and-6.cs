@@ -1,3 +1,10 @@
+// Rotate Specific PDF Pages to 90 Degrees
+//
+// Demonstrates loading a PDF with Aspose.Pdf, rotating pages 2 and 6 by 90 degrees clockwise, and
+// saving the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Reorder PDF Pages by Orientation
+//
+// Shows how to load a PDF, separate landscape and portrait pages, and create a new PDF with all
+// landscape pages first followed by portrait pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

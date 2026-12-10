@@ -1,3 +1,10 @@
+// Export PDF Modification Date to Text File
+//
+// Loads a PDF using Aspose.Pdf, reads the ModDate from the document's Info dictionary, and writes
+// the timestamp to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

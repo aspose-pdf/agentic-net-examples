@@ -1,3 +1,10 @@
+// Insert Blank Page at Specific Position in PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, insert a new blank page at the third position, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

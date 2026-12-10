@@ -1,3 +1,10 @@
+// Add Blank Pages and Update Layout in PDF
+//
+// Shows how to append blank pages to an existing PDF, reprocess paragraphs to refresh the layout,
+// and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

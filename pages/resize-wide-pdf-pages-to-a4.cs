@@ -1,3 +1,10 @@
+// Resize Wide PDF Pages to A4
+//
+// Loads a PDF, iterates through its pages, and changes any page whose width exceeds 600 points to
+// A4 dimensions, leaving narrower pages unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

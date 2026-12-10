@@ -1,3 +1,10 @@
+// Add Multiple Link Annotations with Different Borders to a PDF Page
+//
+// Demonstrates how to add several LinkAnnotation objects with distinct border styles and colors to
+// the second page of a PDF and then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

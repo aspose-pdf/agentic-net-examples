@@ -1,3 +1,10 @@
+// Count PDF Pages by ColorType and Export to CSV
+//
+// Loads a PDF, counts the number of pages for each ColorType enum value, and writes the results to
+// a CSV report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

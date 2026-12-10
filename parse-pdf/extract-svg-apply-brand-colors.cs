@@ -1,3 +1,10 @@
+// Extract PDF Vector Graphics as SVG and Apply Brand Color
+//
+// The example loads a PDF, saves each page's vector graphics as separate SVG files, and replaces
+// black fill and stroke colors with a specified brand color.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

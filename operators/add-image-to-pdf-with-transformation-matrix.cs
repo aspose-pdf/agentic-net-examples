@@ -1,3 +1,10 @@
+// Add Image to PDF with Transformation Matrix
+//
+// Demonstrates loading an external image into a PDF, positioning and scaling it using a
+// ConcatenateMatrix operator, drawing it with a Do operator, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

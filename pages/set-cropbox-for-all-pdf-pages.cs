@@ -1,3 +1,10 @@
+// Set CropBox for All PDF Pages
+//
+// Loads a PDF, assigns a CropBox of (0,0,400,600) to every page, and saves the modified document
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

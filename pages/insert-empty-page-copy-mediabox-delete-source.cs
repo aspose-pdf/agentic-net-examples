@@ -1,3 +1,11 @@
+// Insert Empty Page and Transfer MediaBox from Another Page
+//
+// Demonstrates inserting a blank page at a specific index, copying the MediaBox from another page,
+// extracting that source page, deleting it, and saving both the modified PDF and the extracted
+// page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

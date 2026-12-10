@@ -1,3 +1,10 @@
+// Extract Links from PDF Page 6 to CSV
+//
+// Loads a PDF, retrieves page 6, extracts all URI link annotations, and writes them to a CSV file
+// with page number, link index, and URL.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

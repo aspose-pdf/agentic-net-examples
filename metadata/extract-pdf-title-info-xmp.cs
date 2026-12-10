@@ -1,3 +1,10 @@
+// Extract PDF Title from Info Dictionary and XMP Metadata
+//
+// The example opens a PDF, reads the document title from the Info dictionary and the XMP dc:title
+// metadata, then writes both values to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Resize First PDF Page to Custom Dimensions
+//
+// Shows how to load a PDF with Aspose.Pdf, set the first page size to 500 × 700 points, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

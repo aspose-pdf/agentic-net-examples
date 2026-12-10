@@ -1,3 +1,10 @@
+// Add Hyperlink Annotation without Border to PDF
+//
+// Demonstrates loading a PDF, creating a LinkAnnotation with a GoToURIAction, setting its border
+// width to zero to hide the border, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Pages as Individual SVG Files
+//
+// Loads a PDF document, iterates through each page, and saves every page as a separate SVG file
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

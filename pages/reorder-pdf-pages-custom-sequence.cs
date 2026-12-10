@@ -1,3 +1,10 @@
+// Reorder PDF Pages Using Aspose.Pdf
+//
+// Demonstrates how to reorder pages of an existing PDF by copying them into a new document
+// according to a custom integer array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

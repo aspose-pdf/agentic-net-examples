@@ -1,3 +1,10 @@
+// Insert Empty Page, Copy TrimBox, and Move Between PDFs
+//
+// Shows how to insert an empty page into a PDF, copy its TrimBox from another page, move the page
+// to a different document, and save both PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

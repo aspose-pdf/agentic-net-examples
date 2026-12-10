@@ -1,3 +1,10 @@
+// Retrieve and Rotate Page 9 Dimensions in PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, extracting the width and height of page 9, rotating
+// the page, and writing both the original and rotated dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

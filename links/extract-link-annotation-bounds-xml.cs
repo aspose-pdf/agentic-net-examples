@@ -1,3 +1,10 @@
+// Extract Link Annotation Bounds to XML
+//
+// Loads a PDF, iterates through its pages to find LinkAnnotation objects, extracts their rectangle
+// bounds, and writes the information to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

@@ -1,3 +1,10 @@
+// Update PDF Creation Date and Sync XMP dc:date
+//
+// Loads a PDF, sets the document's Info.CreationDate to the current date/time, synchronizes the XMP
+// Dublin Core dc:date metadata, and saves the updated file as DateSyncCurrent.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

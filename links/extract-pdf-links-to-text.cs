@@ -1,3 +1,10 @@
+// Extract Hyperlink URIs from PDF Pages
+//
+// Loads a PDF, scans the first three pages for link annotations, extracts their target URIs, and
+// writes the URLs to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

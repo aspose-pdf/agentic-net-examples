@@ -1,3 +1,10 @@
+// Insert Empty Page with Same CropBox and MediaBox as Page 5
+//
+// Demonstrates how to add a new blank page to a PDF and copy the CropBox and MediaBox dimensions
+// from an existing page (page 5) before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

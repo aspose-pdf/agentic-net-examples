@@ -1,3 +1,10 @@
+// Resize PDF Images Using Optimization Options
+//
+// Demonstrates how to open a PDF, enable image resizing with a maximum resolution of 300 DPI,
+// optimize the document resources, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Merge PDFs and Add Source File Stamp
+//
+// Shows how to merge two PDF documents with Aspose.Pdf, place a text stamp on the first page that
+// displays the source file names, and save the combined PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

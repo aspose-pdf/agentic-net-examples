@@ -1,3 +1,10 @@
+// Export PDF Form Data to XFDF
+//
+// Demonstrates how to use Aspose.Pdf to export a PDF's form and annotation data to an XFDF file by
+// writing the output to a FileStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Hyperlink Annotations from PDF Page 3
+//
+// Loads a PDF, checks for a third page, extracts all hyperlink (LinkAnnotation) rectangles and
+// their target URLs, and writes the data to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

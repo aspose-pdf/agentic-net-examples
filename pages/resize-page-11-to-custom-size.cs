@@ -1,3 +1,10 @@
+// Resize Page 11 to Custom Size
+//
+// Demonstrates loading a PDF with Aspose.Pdf, changing the size of page 11 to 300 × 500 points, and
+// saving the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

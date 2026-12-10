@@ -1,3 +1,10 @@
+// Resize PDF Page 16 to A4 Size
+//
+// Shows how to load a PDF with Aspose.Pdf, verify it has at least 16 pages, change page 16 to A4
+// dimensions (595 × 842 points), and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

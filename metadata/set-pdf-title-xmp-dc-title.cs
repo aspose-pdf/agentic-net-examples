@@ -1,3 +1,10 @@
+// Set PDF Document Title and XMP dc:title Metadata
+//
+// Demonstrates how to assign a title to a PDF's Info dictionary and the corresponding XMP Dublin
+// Core title using Aspose.Pdf, then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

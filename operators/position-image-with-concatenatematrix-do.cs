@@ -1,3 +1,10 @@
+// Position Image with ConcatenateMatrix and Do Operators
+//
+// Demonstrates how to place an image at a specific location in a PDF by inserting a
+// ConcatenateMatrix operator before the Do operator, then saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

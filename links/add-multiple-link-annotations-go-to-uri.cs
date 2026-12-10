@@ -1,3 +1,10 @@
+// Add Multiple Link Annotations with GoToURIAction to PDF Pages
+//
+// The example opens an existing PDF, adds a LinkAnnotation with a GoToURIAction on two different
+// pages, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

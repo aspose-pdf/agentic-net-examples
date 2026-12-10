@@ -1,3 +1,7 @@
+// Move Page 11 To Destination Pdf Then Assign Its Mediabox From Page 35 And Save Both Pdfs
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

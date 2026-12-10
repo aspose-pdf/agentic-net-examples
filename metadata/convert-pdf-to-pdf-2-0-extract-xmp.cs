@@ -1,3 +1,10 @@
+// Convert PDF to PDF 2.0 and Extract XMP Metadata
+//
+// Demonstrates converting a PDF with deprecated Info fields to PDF 2.0 while preserving metadata,
+// and extracting the XMP metadata to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

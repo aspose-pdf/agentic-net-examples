@@ -1,3 +1,10 @@
+// Add Custom Sized Blank Page to PDF
+//
+// Demonstrates loading an existing PDF, adding a new blank page, setting its dimensions to 500 ×
+// 700 points, and saving the result as CustomBlank.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Update PDF Subject Metadata
+//
+// Demonstrates how to set the Subject property of a PDF's metadata using Aspose.Pdf and save the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

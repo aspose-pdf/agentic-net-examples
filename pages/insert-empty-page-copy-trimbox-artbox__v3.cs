@@ -1,3 +1,10 @@
+// Insert Empty Page and Copy TrimBox/ArtBox from Another Page
+//
+// Demonstrates how to insert a new empty page at a specific position in a PDF and assign its
+// TrimBox and ArtBox values from an existing page, then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace

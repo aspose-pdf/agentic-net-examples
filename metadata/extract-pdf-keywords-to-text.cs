@@ -1,3 +1,10 @@
+// Extract PDF Keywords Metadata to Text File
+//
+// Loads a PDF document, reads the Keywords entry from its Info dictionary, and writes the value to
+// a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Aspose.Pdf namespace contains Document and DocumentInfo

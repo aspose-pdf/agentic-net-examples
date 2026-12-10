@@ -1,3 +1,10 @@
+// Reorder PDF Pages in Descending Order
+//
+// Shows how to reorder the pages of a PDF in descending numeric order using Aspose.Pdf by creating
+// a sorted index list and copying pages to a new document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

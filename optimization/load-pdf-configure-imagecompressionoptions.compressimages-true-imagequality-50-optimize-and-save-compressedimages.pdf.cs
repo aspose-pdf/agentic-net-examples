@@ -1,3 +1,8 @@
+// Load Pdf Configure Imagecompressionoptions.Compressimages True Imagequality 50 Optimize And Save
+// Compressedimages.Pdf
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

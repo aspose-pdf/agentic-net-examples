@@ -1,3 +1,10 @@
+// Delete Third Page and Resize PDF Page
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, delete the third page, resize the new third page
+// to 500 × 800 points, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Compress PDF Images with Specified Quality
+//
+// Demonstrates how to open a PDF, enable image compression, set the image quality to 50%, optimize
+// the document resources, and save the compressed file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

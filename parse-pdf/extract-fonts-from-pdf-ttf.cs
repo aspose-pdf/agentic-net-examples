@@ -1,3 +1,10 @@
+// Extract Embedded Fonts from PDF as TTF Files
+//
+// Loads a PDF, enumerates all embedded fonts, and saves each font's data to a .ttf file in a
+// specified output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

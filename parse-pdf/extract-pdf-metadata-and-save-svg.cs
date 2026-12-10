@@ -1,3 +1,10 @@
+// Extract PDF Metadata and Convert Pages to SVG
+//
+// The example opens a PDF, reads its title and author from the document information, and extracts
+// each page as an SVG vector file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

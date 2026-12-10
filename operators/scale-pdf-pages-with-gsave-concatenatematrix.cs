@@ -1,3 +1,10 @@
+// Scale PDF Pages with GSave, ConcatenateMatrix, and GRestore
+//
+// Loads a PDF, wraps each page's content stream with GSave and GRestore operators, inserts a
+// ConcatenateMatrix operator to uniformly scale the page content, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

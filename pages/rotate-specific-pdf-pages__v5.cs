@@ -1,3 +1,10 @@
+// Rotate Specific PDF Pages
+//
+// Loads a PDF, rotates pages 2 through 4 by 90 degrees clockwise, and saves the modified document
+// as RangeRotated.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Subject Metadata to Text File
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, read the Subject property from the document's
+// metadata, and write it to a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

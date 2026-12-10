@@ -1,3 +1,10 @@
+// Create Internal PDF Hyperlink to Page Five
+//
+// Loads a PDF, adds an invisible target paragraph on page 5 and a visible link on page 1 using
+// LocalHyperlink, then saves the document with the internal hyperlink.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Delete Specific Pages and Append Blank Pages
+//
+// Demonstrates how to load a PDF, remove pages 8 and 9, add two blank pages at the end, and save
+// the result using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

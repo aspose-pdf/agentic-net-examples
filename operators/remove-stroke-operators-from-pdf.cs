@@ -1,3 +1,10 @@
+// Remove Stroke Operators from PDF Pages
+//
+// Shows how to access each page's operator collection, delete all Stroke operators, and save the
+// resulting cleaned PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

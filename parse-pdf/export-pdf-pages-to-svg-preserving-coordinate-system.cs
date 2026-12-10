@@ -1,3 +1,10 @@
+// Convert PDF to SVG Preserving Coordinate System
+//
+// Demonstrates how to use Aspose.Pdf to convert a PDF file to SVG while keeping the original PDF
+// coordinate system (origin at bottom‑left) intact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

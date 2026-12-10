@@ -1,3 +1,10 @@
+// Delete Consecutive Pages from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, delete pages 4‑6, and save the modified document as a
+// new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

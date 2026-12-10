@@ -1,3 +1,10 @@
+// Add Pages, Rotate Second Page, and Get Size
+//
+// Demonstrates opening a PDF, adding three pages, rotating the second added page by 90°, retrieving
+// its dimensions, and saving both the modified PDF and the size information to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

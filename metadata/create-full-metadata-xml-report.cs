@@ -1,3 +1,10 @@
+// Create Full Metadata XML Report for PDF
+//
+// The example loads a PDF, extracts both standard document information and embedded XMP metadata,
+// and combines them into a single XML file named FullMetadataReport.xml.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

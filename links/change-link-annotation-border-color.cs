@@ -1,3 +1,10 @@
+// Change Link Annotation Border Color in PDF
+//
+// Shows how to locate a LinkAnnotation on the first page of a PDF, modify its border color, and
+// save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

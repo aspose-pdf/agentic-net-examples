@@ -1,3 +1,10 @@
+// Remove Custom Audit Metadata from PDF
+//
+// Demonstrates how to delete a custom XMP metadata property (audit:reviewed) from a PDF by
+// overwriting it with an empty value and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

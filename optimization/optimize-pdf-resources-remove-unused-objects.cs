@@ -1,3 +1,10 @@
+// Optimize PDF Resources (Remove Unused Objects & Link Duplicate Streams)
+//
+// Demonstrates loading a PDF, configuring OptimizationOptions to delete unused objects and merge
+// identical streams, applying the optimizations, and saving the reduced file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

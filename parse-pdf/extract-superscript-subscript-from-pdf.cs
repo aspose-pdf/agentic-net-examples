@@ -1,3 +1,10 @@
+// Extract and Annotate Superscripts/Subscripts from PDF
+//
+// Demonstrates how to parse a PDF, identify superscript and subscript text based on font size and
+// vertical position, and write the annotated result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

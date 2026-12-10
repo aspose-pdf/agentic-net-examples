@@ -1,3 +1,10 @@
+// Set PDF Subject and Add Custom XMP Metadata
+//
+// Demonstrates how to set the standard PDF Subject property and add a custom XMP metadata entry
+// using Aspose.Pdf, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

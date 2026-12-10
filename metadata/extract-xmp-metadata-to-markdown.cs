@@ -1,3 +1,10 @@
+// Extract XMP Metadata from PDF and Save as Markdown
+//
+// Loads a PDF file, retrieves its raw XMP metadata packet, and writes the XML content into a
+// Markdown report file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Delete Multiple Pages from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, delete specific pages in descending order to keep page
+// numbering correct, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

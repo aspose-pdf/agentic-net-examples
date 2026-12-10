@@ -1,3 +1,10 @@
+// Duplicate PDF Page and Insert After Original
+//
+// Loads a PDF, creates a deep copy of page 3 using a temporary Document, inserts the copied page
+// immediately after the original page, and saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

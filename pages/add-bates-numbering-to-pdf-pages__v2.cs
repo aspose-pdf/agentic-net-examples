@@ -1,3 +1,10 @@
+// Add Bates Numbering to PDF Pages
+//
+// Shows how to insert year‑based Bates numbers (e.g., 2026‑0001) on each page of a PDF using
+// Aspose.Pdf's TextStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

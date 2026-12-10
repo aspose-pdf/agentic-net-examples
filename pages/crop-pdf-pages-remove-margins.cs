@@ -1,3 +1,10 @@
+// Crop PDF Pages to Remove Margins
+//
+// Shows how to set the CropBox of each PDF page using rectangle coordinates to trim off page
+// margins.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace

@@ -1,3 +1,10 @@
+// Remove Unused Objects from PDF
+//
+// Demonstrates how to load a PDF, configure OptimizationOptions to remove unused objects, apply the
+// optimization, and save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

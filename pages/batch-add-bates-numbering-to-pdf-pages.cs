@@ -1,3 +1,10 @@
+// Batch Bates Numbering for PDF Pages
+//
+// Demonstrates how to add Bates numbers to each page of multiple PDFs, incrementing the number by 5
+// and saving the stamped documents to an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

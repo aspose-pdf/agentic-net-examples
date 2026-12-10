@@ -1,3 +1,10 @@
+// Update XMP Custom Status to Approved
+//
+// Shows how to register a custom XMP namespace, set a custom metadata entry (myNs:status) to
+// "Approved", and save the modified PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

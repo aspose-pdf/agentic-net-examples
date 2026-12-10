@@ -1,3 +1,10 @@
+// Extract Vector Graphics from PDF Page to SVG
+//
+// Loads a PDF, isolates a specific page, and saves its vector graphics as an SVG file using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

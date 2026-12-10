@@ -1,3 +1,10 @@
+// Clear Custom XMP Entries by Namespace Prefix
+//
+// Loads a PDF, extracts its XMP metadata, removes all custom entries that use a specified namespace
+// prefix, and saves the cleaned PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

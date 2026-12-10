@@ -1,3 +1,10 @@
+// Export PDF Page Color Types to CSV
+//
+// Demonstrates opening a PDF with Aspose.Pdf, reading each page's ColorType property, and writing a
+// CSV that maps page numbers to their colour types.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

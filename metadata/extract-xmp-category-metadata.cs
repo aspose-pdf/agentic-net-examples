@@ -1,3 +1,10 @@
+// Extract XMP Category Metadata from PDF
+//
+// Shows how to read XMP metadata from a PDF with Aspose.Pdf, filter the myNs:category elements, and
+// save the extracted values to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

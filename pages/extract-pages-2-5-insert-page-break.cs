@@ -1,3 +1,10 @@
+// Extract Pages 2‑5 and Insert Page Break
+//
+// Shows how to extract a range of pages from a PDF, add a blank page as a page break, and save the
+// resulting document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

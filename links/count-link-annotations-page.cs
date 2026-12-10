@@ -1,3 +1,10 @@
+// Count Link Annotations on a Specific PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, select page 2, count the LinkAnnotation objects on that
+// page, and write a summary file with the total count.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

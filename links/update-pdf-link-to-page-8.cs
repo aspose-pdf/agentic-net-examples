@@ -1,3 +1,10 @@
+// Update PDF Link Annotation to GoTo Page 8
+//
+// Demonstrates locating a LinkAnnotation in a PDF, assigning a GoToAction that navigates to page 8,
+// and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

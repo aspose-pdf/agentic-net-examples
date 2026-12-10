@@ -1,3 +1,10 @@
+// Transfer Page with MediaBox to Another PDF
+//
+// Demonstrates adding an empty page, copying its MediaBox from a specific source page, moving the
+// page to a new PDF document, and saving both the modified source and destination PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

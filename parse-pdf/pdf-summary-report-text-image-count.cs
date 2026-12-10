@@ -1,3 +1,10 @@
+// Generate PDF Summary Report with Text, Image, and Vector Counts
+//
+// The example opens each PDF in a folder, extracts the total character count, counts embedded
+// images, and counts vector path objects, then prints a concise summary for each file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

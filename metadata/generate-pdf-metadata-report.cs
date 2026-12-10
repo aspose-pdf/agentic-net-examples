@@ -1,3 +1,10 @@
+// Generate PDF Metadata Report in Markdown
+//
+// Loads a PDF file, extracts its metadata fields via Aspose.Pdf, and writes a formatted Markdown
+// report. Demonstrates simple use of the Document and DocumentInfo APIs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

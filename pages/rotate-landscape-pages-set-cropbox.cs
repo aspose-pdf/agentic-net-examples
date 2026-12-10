@@ -1,3 +1,10 @@
+// Rotate Landscape Pages and Set CropBox
+//
+// Loads a PDF, rotates any page whose width exceeds its height by 90 degrees, applies a CropBox of
+// 0,0,300,500 to each page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

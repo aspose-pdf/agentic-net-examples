@@ -1,3 +1,10 @@
+// Save JSON Form Data to UTF-8 File
+//
+// Demonstrates writing a JSON string containing form data to a UTF‑8 encoded file using
+// File.WriteAllText.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Update Link Annotation to Remote PDF
+//
+// Loads a PDF, finds the first LinkAnnotation, replaces its action with a GoToRemoteAction that
+// opens a different PDF, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

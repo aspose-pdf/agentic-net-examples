@@ -1,3 +1,10 @@
+// Insert Empty Page and Transfer to Destination PDF
+//
+// Shows how to insert a blank page at a specific index in a PDF, move that page to another
+// document, and save both the modified source and the new destination PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

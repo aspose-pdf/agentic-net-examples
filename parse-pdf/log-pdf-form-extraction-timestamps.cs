@@ -1,3 +1,10 @@
+// Extract PDF Form Fields to CSV with Timestamp Logging
+//
+// Demonstrates how to read form fields from a PDF using Aspose.Pdf, write them to a CSV file, and
+// log the start and end timestamps of the extraction run.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

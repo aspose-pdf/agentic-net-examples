@@ -1,3 +1,11 @@
+// Append "(Reviewed)" to PDF Creator Metadata
+//
+// Demonstrates how to read the existing Creator value from a PDF, append a "(Reviewed)" suffix,
+// update both the standard PDF Info field and the XMP dc:creator metadata, and save the modified
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

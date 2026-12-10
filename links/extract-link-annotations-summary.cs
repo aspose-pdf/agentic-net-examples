@@ -1,3 +1,10 @@
+// Extract Link Annotations and Summarize per PDF Page
+//
+// Loads a PDF, counts the LinkAnnotation objects on each page, and writes a text file summarizing
+// the number of links per page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

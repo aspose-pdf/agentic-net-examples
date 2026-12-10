@@ -1,3 +1,10 @@
+// Add Rotated Image Watermark to PDF Pages
+//
+// Shows how to place a semi‑transparent image watermark, rotated 45°, scaled to half the page size
+// and centered on each page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

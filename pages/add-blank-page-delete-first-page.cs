@@ -1,3 +1,10 @@
+// Add Blank Page and Delete First Page in PDF
+//
+// Demonstrates how to load a PDF, append a blank page, remove the original first page, and save the
+// result using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

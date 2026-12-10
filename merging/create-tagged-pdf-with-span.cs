@@ -1,3 +1,10 @@
+// Create Tagged PDF with Span Element
+//
+// Demonstrates how to generate a PDF with tagged content, create a Span element, and append it to
+// the document's root structure, resulting in BDC operators in the saved file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

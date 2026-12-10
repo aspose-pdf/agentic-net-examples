@@ -1,3 +1,10 @@
+// Update XMP dc:title Metadata in PDF
+//
+// Shows how to modify the XMP dc:title field of a PDF using Aspose.Pdf's metadata API and save the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

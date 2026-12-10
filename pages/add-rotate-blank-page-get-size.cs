@@ -1,3 +1,10 @@
+// Add and Rotate a Blank Page in PDF and Get Its Size
+//
+// Demonstrates loading an existing PDF, adding a blank page, rotating it 90°, retrieving the page
+// dimensions, and writing the size information to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

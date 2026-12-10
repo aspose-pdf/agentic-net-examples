@@ -1,3 +1,10 @@
+// Retrieve Page 14 Dimensions from PDF
+//
+// The example opens a PDF with Aspose.Pdf, verifies it has at least 14 pages, reads the width and
+// height of page 14, and writes those dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Empty Page Using MediaBox from Page 29 and Delete Original
+//
+// Loads a PDF, copies the MediaBox from page 29 to a new blank page appended at the end, removes
+// the original page 29, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

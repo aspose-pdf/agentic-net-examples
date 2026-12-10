@@ -1,3 +1,10 @@
+// Adjust BleedBox for Printer Bleed in PDF
+//
+// Loads a PDF, expands each page's BleedBox by a 5 mm margin (converted to points) to meet printer
+// bleed requirements, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

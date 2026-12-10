@@ -1,3 +1,10 @@
+// Batch Resize PDF Pages to Fixed Width
+//
+// Shows how to resize every page in a PDF to a target width of 800 points while maintaining the
+// original aspect ratio using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

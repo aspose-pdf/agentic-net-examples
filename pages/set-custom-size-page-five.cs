@@ -1,3 +1,10 @@
+// Set Custom Size for PDF Page Five
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, change the dimensions of the fifth page to 600 ×
+// 800 points, and save the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

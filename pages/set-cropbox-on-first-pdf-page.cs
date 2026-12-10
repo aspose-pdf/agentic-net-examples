@@ -1,3 +1,10 @@
+// Set CropBox on First PDF Page
+//
+// Loads a PDF, assigns a CropBox of (50,50,350,550) to the first page, and saves the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

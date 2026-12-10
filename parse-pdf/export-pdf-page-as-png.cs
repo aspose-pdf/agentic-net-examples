@@ -1,3 +1,9 @@
+// Export PDF Page as Raster PNG Image
+//
+// Shows how to render a specific PDF page to a PNG raster image at a given DPI using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

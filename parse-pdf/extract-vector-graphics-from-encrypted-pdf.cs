@@ -1,3 +1,10 @@
+// Extract Vector Graphics from Encrypted PDF to SVG
+//
+// Demonstrates opening an encrypted PDF by supplying a password, extracting each page as a separate
+// document, and saving the page's vector graphics as SVG files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

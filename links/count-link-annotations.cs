@@ -1,3 +1,10 @@
+// Count Link Annotations in a PDF
+//
+// Loads a PDF, iterates through all pages, counts the LinkAnnotation objects, and writes the total
+// count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

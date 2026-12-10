@@ -1,3 +1,10 @@
+// Insert Empty Page and Copy Page Boxes
+//
+// Demonstrates how to insert a blank page into a PDF, copy the ArtBox, BleedBox, CropBox, MediaBox,
+// and TrimBox from an existing page, and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Append Empty Page and Copy TrimBox from Page 13
+//
+// Shows how to add a blank page to a PDF, assign its TrimBox from an existing page (page 13), and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

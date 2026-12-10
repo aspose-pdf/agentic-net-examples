@@ -1,3 +1,10 @@
+// Update PDF Metadata (Author, Title, Keywords)
+//
+// Shows how to load a PDF with Aspose.Pdf, change the Author, Title, and Keywords metadata fields,
+// and save the updated document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

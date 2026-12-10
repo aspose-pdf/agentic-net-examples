@@ -1,3 +1,10 @@
+// Synchronize XMP ModifyDate with PDF ModDate
+//
+// Shows how to copy the PDF's Info.ModDate into the XMP xmp:ModifyDate field and save the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

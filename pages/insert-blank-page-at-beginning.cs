@@ -1,3 +1,10 @@
+// Insert Blank Page at Beginning of PDF
+//
+// Shows how to insert a new blank page at the first position of an existing PDF document and save
+// the modified file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Blank Page and Replace Original Page Using ArtBox
+//
+// Demonstrates how to insert a blank page at the beginning of a PDF, copy the ArtBox rectangle from
+// an existing page, delete the original page, and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Generate CropBox Report for PDF Pages
+//
+// Loads a PDF, iterates through each page, records the page number and its CropBox coordinates into
+// a text report, and saves the (unchanged) PDF to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

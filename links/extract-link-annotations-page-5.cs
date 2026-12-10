@@ -1,3 +1,10 @@
+// Extract Link Annotation Rectangles from Page 5
+//
+// Loads a PDF, accesses page 5, extracts all link annotations, and writes their rectangle
+// coordinates to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

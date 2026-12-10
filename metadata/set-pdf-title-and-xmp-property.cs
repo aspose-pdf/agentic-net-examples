@@ -1,3 +1,10 @@
+// Set PDF Title and Custom XMP Property
+//
+// Shows how to assign a title to a PDF document and add a custom XMP metadata property (proj:phase)
+// using Aspose.Pdf, then save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

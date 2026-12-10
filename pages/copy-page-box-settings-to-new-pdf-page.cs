@@ -1,3 +1,10 @@
+// Copy Page Box Settings to New PDF Page
+//
+// Creates a PDF, sets custom MediaBox, CropBox, TrimBox, BleedBox and ArtBox on the first page,
+// copies those box definitions to a second empty page, and saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

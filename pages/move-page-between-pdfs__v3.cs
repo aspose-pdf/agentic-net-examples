@@ -1,3 +1,10 @@
+// Move Page 5 from Source PDF to Destination PDF
+//
+// Demonstrates how to copy page 5 from a source PDF to another PDF, delete the original page from
+// the source, and save both modified documents using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

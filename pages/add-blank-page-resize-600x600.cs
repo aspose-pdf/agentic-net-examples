@@ -1,3 +1,10 @@
+// Add Blank Page and Resize to 600×600 Points
+//
+// Shows how to load a PDF, add a new blank page, read its default dimensions, set the page size to
+// 600 by 600 points, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

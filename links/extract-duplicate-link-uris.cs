@@ -1,3 +1,10 @@
+// Extract and Report Duplicate Link URIs from PDF
+//
+// Loads a PDF, scans all pages for link annotations, counts each URI case‑insensitively, and writes
+// a plain‑text report of any URIs that appear more than once.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

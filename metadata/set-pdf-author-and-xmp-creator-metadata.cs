@@ -1,3 +1,10 @@
+// Set PDF Author and XMP Creator Metadata
+//
+// Demonstrates how to set the standard PDF author information and the XMP Dublin Core creator
+// property using Aspose.Pdf, then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

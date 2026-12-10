@@ -1,3 +1,10 @@
+// Extract Hyperlink Annotations from First PDF Page
+//
+// Loads a PDF, selects all LinkAnnotation objects on page 1, and writes their rectangle coordinates
+// (llx, lly, urx, ury) to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

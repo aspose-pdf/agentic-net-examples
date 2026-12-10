@@ -1,3 +1,10 @@
+// Extract TrimBox Values from PDF Pages
+//
+// Demonstrates opening a PDF with Aspose.Pdf, reading each page's TrimBox rectangle coordinates,
+// and exporting the results to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

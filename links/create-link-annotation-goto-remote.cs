@@ -1,3 +1,10 @@
+// Create Link Annotation with GoToRemoteAction to Open a Local PDF
+//
+// Demonstrates how to add a clickable link annotation to a PDF page that opens another local PDF
+// file using a GoToRemoteAction, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Blank Rotated Page to PDF
+//
+// Shows how to load an existing PDF, append a blank page, rotate it 90 degrees clockwise, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

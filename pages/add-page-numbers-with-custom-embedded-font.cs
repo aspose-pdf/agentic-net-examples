@@ -1,3 +1,10 @@
+// Insert Page Numbers with Custom Embedded Font
+//
+// Demonstrates how to add page numbers to each PDF page using a TrueType font loaded from an
+// external .ttf file and saved with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

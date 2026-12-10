@@ -1,3 +1,10 @@
+// Create XForm and Render with Do Operator
+//
+// Demonstrates how to create a Form XObject (XForm), draw graphics into it using low‑level PDF
+// operators, register it as a resource, and render it on a page with the Do operator.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Operators;

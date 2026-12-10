@@ -1,3 +1,10 @@
+// Retrieve TrimBox After Cropping a PDF Page
+//
+// Shows how to crop a PDF page using the CropBox and then read the resulting TrimBox values with
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

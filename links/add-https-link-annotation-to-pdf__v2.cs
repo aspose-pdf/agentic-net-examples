@@ -1,3 +1,10 @@
+// Add HTTPS Link Annotation to PDF
+//
+// Shows how to create a clickable link annotation that opens a secure HTTPS URL, customize its
+// border color, and save the modified PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

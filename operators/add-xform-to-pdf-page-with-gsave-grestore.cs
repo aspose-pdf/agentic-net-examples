@@ -1,3 +1,11 @@
+// Add XForm to PDF Page and Wrap with GSave/GRestore
+//
+// The example loads an existing PDF, creates a form XObject (XForm) containing a blue rectangle,
+// registers it in the page resources, and draws it on the page wrapped with GSave and GRestore
+// operators before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

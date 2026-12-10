@@ -1,3 +1,10 @@
+// Synchronize PDF CreationDate with XMP dc:date
+//
+// Demonstrates how to set the PDF document's Info.CreationDate and the XMP Dublin Core dc:date to
+// the same value and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

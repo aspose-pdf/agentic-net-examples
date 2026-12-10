@@ -1,3 +1,11 @@
+// Create and Draw an XForm with a Transformation Matrix
+//
+// Demonstrates how to create a form XObject (XForm), add low‑level text operators to it, register
+// it in page resources, and draw it on a PDF page using a ConcatenateMatrix transformation and the
+// Do operator.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

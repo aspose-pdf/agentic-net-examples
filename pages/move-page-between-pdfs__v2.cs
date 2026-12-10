@@ -1,3 +1,10 @@
+// Move a Page Between PDFs Using Aspose.Pdf
+//
+// Shows how to extract page 4 from a source PDF, delete it, and append it to another PDF, then save
+// both modified documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

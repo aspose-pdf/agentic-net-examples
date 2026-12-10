@@ -1,3 +1,10 @@
+// Add Custom XMP Metadata Entry to PDF
+//
+// Shows how to register a custom XMP namespace, add a version property to a PDF's metadata, and
+// save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

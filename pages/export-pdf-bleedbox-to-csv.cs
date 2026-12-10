@@ -1,3 +1,10 @@
+// Export PDF BleedBox Values to CSV
+//
+// Loads a PDF using Aspose.Pdf, reads the BleedBox rectangle for each page, and writes the
+// coordinates to a CSV report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

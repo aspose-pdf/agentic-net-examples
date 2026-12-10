@@ -1,3 +1,10 @@
+// Delete a Page and Add a Custom‑Size Page to PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, removing a specific page, adding a new blank page,
+// setting its dimensions, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

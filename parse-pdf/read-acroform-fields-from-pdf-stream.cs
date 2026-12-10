@@ -1,3 +1,10 @@
+// Read AcroForm Fields from PDF Stream
+//
+// Shows how to open a PDF as a read‑only stream and use Aspose.Pdf to enumerate AcroForm fields
+// without saving the file to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

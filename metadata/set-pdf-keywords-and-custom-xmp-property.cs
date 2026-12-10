@@ -1,3 +1,10 @@
+// Set PDF Keywords and Custom XMP Property
+//
+// Demonstrates how to assign standard PDF keywords and add a custom XMP property (dept:code) to a
+// PDF using Aspose.Pdf, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

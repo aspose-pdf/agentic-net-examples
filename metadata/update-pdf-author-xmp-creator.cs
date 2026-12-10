@@ -1,3 +1,10 @@
+// Update PDF Author and XMP Creator Metadata
+//
+// Shows how to set the PDF Info.Author property and the XMP dc:creator metadata field using
+// Aspose.Pdf, then save the document, overwriting the original file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

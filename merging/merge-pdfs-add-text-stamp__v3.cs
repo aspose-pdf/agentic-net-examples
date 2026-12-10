@@ -1,3 +1,10 @@
+// Merge PDFs and Add Text Stamp to First Page
+//
+// Demonstrates loading two PDF files, merging them by appending pages, adding a centered text stamp
+// to the first page, and saving the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

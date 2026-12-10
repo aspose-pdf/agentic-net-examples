@@ -1,3 +1,10 @@
+// Extract PDF Page Links to XML
+//
+// Loads a PDF, extracts all URI link annotations from page 15, and writes each link's URI and
+// rectangle to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

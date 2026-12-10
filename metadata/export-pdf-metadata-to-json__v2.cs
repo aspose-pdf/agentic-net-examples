@@ -1,3 +1,10 @@
+// Export PDF Document Metadata to JSON
+//
+// Loads a PDF file with Aspose.Pdf, extracts all standard and custom document information fields,
+// and writes them to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

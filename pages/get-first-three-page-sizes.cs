@@ -1,3 +1,10 @@
+// Get Dimensions of First Three PDF Pages
+//
+// Opens a PDF with Aspose.Pdf, reads the width and height of the first up to three pages, and
+// writes those dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

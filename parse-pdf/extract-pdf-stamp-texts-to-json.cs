@@ -1,3 +1,10 @@
+// Extract PDF Stamp Annotations to JSON
+//
+// The example opens a PDF, iterates through each page to find StampAnnotation objects, collects
+// their icon names, and writes the list to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

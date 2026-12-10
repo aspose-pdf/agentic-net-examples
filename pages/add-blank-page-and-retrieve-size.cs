@@ -1,3 +1,10 @@
+// Add Blank Page and Retrieve Its Size
+//
+// Opens an existing PDF, appends a blank page, reads the page's default width and height, writes
+// the dimensions to a text file, and saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

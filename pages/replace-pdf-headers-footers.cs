@@ -1,3 +1,10 @@
+// Replace PDF Headers and Footers
+//
+// Loads a PDF, removes any existing header/footer on each page, and adds new header and footer
+// content with custom text and fonts. The modified document is then saved to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Free‑Text and Link Annotations with Hyperlink to PDF
+//
+// Demonstrates loading a PDF, placing a free‑text annotation and a clickable link annotation on the
+// same rectangle, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

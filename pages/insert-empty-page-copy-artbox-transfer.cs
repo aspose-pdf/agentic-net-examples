@@ -1,3 +1,10 @@
+// Insert Empty Page, Copy ArtBox, and Transfer Between PDFs
+//
+// Demonstrates inserting a blank page at a specific index, copying the ArtBox from another page,
+// moving the page to a different PDF, and saving both documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

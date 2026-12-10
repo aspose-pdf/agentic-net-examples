@@ -1,3 +1,10 @@
+// Resize and Rotate Page 14 of a PDF
+//
+// The example opens a PDF, changes the size of page 14 to A4 dimensions (595 × 842 points), rotates
+// it 90 degrees clockwise, and saves the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

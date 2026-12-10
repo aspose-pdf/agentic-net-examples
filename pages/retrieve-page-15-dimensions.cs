@@ -1,3 +1,10 @@
+// Retrieve Page 15 Dimensions from PDF
+//
+// Shows how to open a PDF with Aspose.Pdf, verify that page 15 exists, read its width and height,
+// and write those dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

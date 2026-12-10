@@ -1,3 +1,10 @@
+// Add Custom XMP Metadata to PDF
+//
+// Demonstrates how to register a custom XMP namespace, add a custom property
+// (myNs:reviewStatus="Pending") to a PDF, and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

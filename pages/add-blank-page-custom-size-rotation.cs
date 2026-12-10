@@ -1,3 +1,10 @@
+// Add Blank Page with Custom Size and Rotation to PDF
+//
+// Demonstrates how to open an existing PDF, add a new blank page, set its dimensions to 350 × 450
+// points, rotate it 90 degrees clockwise, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

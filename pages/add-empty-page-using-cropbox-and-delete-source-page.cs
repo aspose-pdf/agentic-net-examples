@@ -1,3 +1,10 @@
+// Add Empty Page Using CropBox and Delete Source Page
+//
+// Shows how to append an empty page, copy the CropBox from page 20, then delete the original page
+// and save both the intermediate and final PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

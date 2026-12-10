@@ -1,3 +1,10 @@
+// Add Two Blank Pages to PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, appending two consecutive blank pages, and saving the
+// modified document as DoubleBlank.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

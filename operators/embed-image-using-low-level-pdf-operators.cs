@@ -1,3 +1,10 @@
+// Embed Image Using Low-Level PDF Operators
+//
+// Demonstrates adding an image to a PDF page by inserting it into the page resources and drawing it
+// with low‑level graphics operators (GSave, ConcatenateMatrix, Do, GRestore) using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

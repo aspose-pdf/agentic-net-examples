@@ -1,3 +1,10 @@
+// Rotate Every Third PDF Page by 90 Degrees
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, rotate pages whose number is
+// divisible by three by 90 degrees, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

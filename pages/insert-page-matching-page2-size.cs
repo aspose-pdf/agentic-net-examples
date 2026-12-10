@@ -1,3 +1,10 @@
+// Insert Page with Same Size as Page 2 at Position 5
+//
+// Loads a PDF, reads the width and height of page 2, inserts a new blank page at position 5, and
+// sets the new page's dimensions to match page 2 before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

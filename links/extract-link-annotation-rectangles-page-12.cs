@@ -1,3 +1,10 @@
+// Extract Link Annotation Rectangles from PDF Page 12
+//
+// Shows how to load a PDF, retrieve all link annotations on page 12, and write their rectangle
+// coordinates to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

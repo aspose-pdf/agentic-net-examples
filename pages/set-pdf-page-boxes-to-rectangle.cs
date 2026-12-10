@@ -1,3 +1,10 @@
+// Set PDF Page Boxes to a Fixed Rectangle
+//
+// Loads a PDF, sets the CropBox, BleedBox, TrimBox, and ArtBox of every page to the rectangle
+// (0,0,400,600), and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

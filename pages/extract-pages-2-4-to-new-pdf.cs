@@ -1,3 +1,10 @@
+// Extract Pages 2‑4 from PDF and Save as New Document
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, copy a range of pages (2‑4) into a new document,
+// and save the result as a separate PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

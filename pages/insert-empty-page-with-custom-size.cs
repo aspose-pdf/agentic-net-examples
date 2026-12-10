@@ -1,3 +1,10 @@
+// Insert Custom-Sized Empty Page into PDF
+//
+// Shows how to prompt the user for page dimensions and add an empty page of that custom size to an
+// existing PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

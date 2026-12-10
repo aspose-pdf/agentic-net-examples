@@ -1,3 +1,10 @@
+// Set Future Modification Date and Sync XMP in PDF
+//
+// Demonstrates how to assign a future modification date to a PDF, update the corresponding XMP
+// xmp:ModifyDate property, verify the sync, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add a New Page with Custom Text to PDF
+//
+// Shows how to open an existing PDF, add a blank page, insert a TextFragment containing custom
+// text, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

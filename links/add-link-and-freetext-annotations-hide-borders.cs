@@ -1,3 +1,10 @@
+// Add Link and Free Text Annotations with Hidden Borders to PDF
+//
+// Demonstrates loading a PDF, adding a LinkAnnotation with a GoToURIAction and a
+// FreeTextAnnotation, hiding their borders, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Empty Page and Transfer with BleedBox
+//
+// Demonstrates how to insert a blank page into a PDF, copy its BleedBox from another page, move the
+// page to a different document, and save both PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract First Page Text from PDF to UTF-8 File
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, extract the text of the first page using
+// TextAbsorber, and save it to a UTF‑8 encoded text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

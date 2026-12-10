@@ -1,3 +1,10 @@
+// Extract and Group PDF Link Annotations by Domain
+//
+// Demonstrates loading a PDF with Aspose.Pdf, extracting LinkAnnotation URIs from a specific page,
+// grouping them by their domain, and writing a text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

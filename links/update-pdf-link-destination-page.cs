@@ -1,3 +1,10 @@
+// Update PDF Link Destination to a Different Page
+//
+// Loads a PDF, finds all link annotations, replaces their action with a GoToAction that points to a
+// specified page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

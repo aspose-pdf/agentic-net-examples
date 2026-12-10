@@ -1,3 +1,10 @@
+// Resize PDF Images to 300 DPI Using OptimizeResources
+//
+// Shows how to open a PDF, down‑sample its images to roughly 300 DPI with
+// Document.OptimizeResources, and save the optimized file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Optimize PDF for Web Delivery (Linearization)
+//
+// Loads a PDF, applies Aspose.Pdf's Optimize method to linearize the document for faster web
+// viewing, and saves the result as WebOptimized.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

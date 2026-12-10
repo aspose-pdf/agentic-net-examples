@@ -1,3 +1,10 @@
+// Extract Link Annotation URLs from PDF
+//
+// Loads a PDF file, iterates through each page, finds LinkAnnotation objects with a GoToURIAction,
+// and outputs the collected URIs as a JSON array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

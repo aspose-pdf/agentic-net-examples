@@ -1,3 +1,11 @@
+// Extract Link Annotation Actions to CSV
+//
+// The example opens a PDF, iterates through each page's link annotations, retrieves the concrete
+// Action type for each link, and writes a CSV file mapping page numbers and annotation indexes to
+// those actions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

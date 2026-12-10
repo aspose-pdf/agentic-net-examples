@@ -1,3 +1,10 @@
+// Export PDF AcroForm Fields to XFDF
+//
+// Loads a PDF document, checks for the presence of AcroForm fields, creates a FileStream, and
+// exports the form fields to an XFDF file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

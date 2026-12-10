@@ -1,3 +1,10 @@
+// Trim PDF Pages with Custom Pixel Tolerance
+//
+// Demonstrates how to trim white space from each PDF page by adjusting the MediaBox and CropBox
+// using a per‑page pixel tolerance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

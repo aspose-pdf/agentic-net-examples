@@ -1,3 +1,10 @@
+// Remove Hyperlink Annotation Borders on Page 8
+//
+// Demonstrates how to load a PDF, locate hyperlink (LinkAnnotation) annotations on the eighth page,
+// set their border width to zero to hide the visible border, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

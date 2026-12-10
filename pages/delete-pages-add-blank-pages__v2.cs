@@ -1,3 +1,10 @@
+// Delete Pages and Add Blank Pages to PDF
+//
+// Demonstrates how to open a PDF, delete specific pages (1 and 3), append two blank pages, and save
+// the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

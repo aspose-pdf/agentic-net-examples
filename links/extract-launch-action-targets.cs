@@ -1,3 +1,10 @@
+// Extract Launch Action Targets from PDF Link Annotations
+//
+// Loads a PDF, iterates through all pages to find LinkAnnotations with a LaunchAction, extracts the
+// target file/path, and writes the list to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

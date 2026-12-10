@@ -1,3 +1,10 @@
+// Read Checkbox Value and Convert to Boolean
+//
+// Loads a PDF, retrieves a checkbox form field by name, reads its string Value ("On"/"Off") and
+// converts it to a Boolean indicating whether the box is checked.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

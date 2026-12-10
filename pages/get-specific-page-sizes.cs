@@ -1,3 +1,10 @@
+// Get Specific PDF Page Sizes
+//
+// Loads a PDF, extracts the width and height of pages 5 and 7, and writes the dimensions to a text
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace

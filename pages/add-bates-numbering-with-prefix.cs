@@ -1,3 +1,10 @@
+// Add Bates Numbering with Prefix to PDF Pages
+//
+// Shows how to load a PDF, iterate over its pages, and apply an alphanumeric Bates number stamp
+// (e.g., PRJ-0001) to each page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

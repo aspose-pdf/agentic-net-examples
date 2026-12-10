@@ -1,3 +1,10 @@
+// Resize All PDF Pages to A5 Size
+//
+// Shows how to load a PDF with Aspose.Pdf, loop through each page, set the page dimensions to A5
+// (420 × 595 points), and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set PDF Creation Date Earlier Than Modification Date
+//
+// Shows how to load an existing PDF with Aspose.Pdf, set the CreationDate to a time before the
+// ModDate, and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

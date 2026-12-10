@@ -1,3 +1,10 @@
+// Rotate PDF Pages Based on Page Number Parity
+//
+// Loads a PDF, iterates through each page, rotates odd‑numbered pages 90° while leaving even pages
+// unchanged, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Link Action Types from Page 13 of a PDF
+//
+// Loads a PDF, selects page 13, extracts all link annotations and writes each link's action type to
+// a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

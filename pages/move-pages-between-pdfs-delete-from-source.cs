@@ -1,3 +1,10 @@
+// Move Pages Between PDFs and Delete from Source
+//
+// Loads two PDF files, copies pages 4‑6 from the source PDF to the destination PDF, removes those
+// pages from the source, and saves the updated documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

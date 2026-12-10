@@ -1,3 +1,10 @@
+// Update XMP Description in PDF using Aspose.Pdf
+//
+// Shows how to register the Dublin Core namespace, modify the dc:description XMP field via
+// XmpValue, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

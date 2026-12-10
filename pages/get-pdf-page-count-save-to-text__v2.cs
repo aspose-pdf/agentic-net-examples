@@ -1,3 +1,10 @@
+// Get PDF Page Count and Save to Text File
+//
+// Demonstrates loading a PDF with Aspose.Pdf, retrieving the total number of pages, and writing the
+// count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

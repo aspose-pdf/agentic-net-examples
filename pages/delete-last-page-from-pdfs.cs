@@ -1,3 +1,10 @@
+// Delete Last Page from PDFs in a Folder
+//
+// Shows how to loop through PDF files in a directory, remove the last page of each document using
+// Aspose.Pdf, and overwrite the original files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

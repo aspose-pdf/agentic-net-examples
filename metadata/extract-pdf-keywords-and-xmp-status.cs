@@ -1,3 +1,10 @@
+// Extract PDF Keywords and XMP proj:status to Text File
+//
+// Demonstrates how to read the PDF document's Info Keywords and a custom XMP property (proj:status)
+// using Aspose.Pdf, then write the combined values to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

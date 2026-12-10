@@ -1,3 +1,10 @@
+// Extract Superscript and Subscript from PDF with Unicode Markers
+//
+// Demonstrates how to parse a PDF, detect smaller and vertically shifted text fragments, and wrap
+// them with Unicode superscript or subscript markers.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

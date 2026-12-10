@@ -1,3 +1,10 @@
+// Extract PDF Link Annotations to CSV
+//
+// Loads a PDF file, iterates through its pages, extracts hyperlink annotations (URI actions), and
+// writes the link number, page index, and URI to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

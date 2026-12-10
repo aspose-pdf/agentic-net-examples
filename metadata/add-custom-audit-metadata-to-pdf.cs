@@ -1,3 +1,10 @@
+// Add Custom Audit Metadata to PDF
+//
+// Demonstrates how to add a custom metadata entry with an "audit" prefix to a PDF using Aspose.Pdf
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

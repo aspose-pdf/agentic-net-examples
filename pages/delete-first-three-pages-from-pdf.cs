@@ -1,3 +1,10 @@
+// Delete First Three Pages from PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, deleting pages 1‑3 in descending order to avoid index
+// shifting, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

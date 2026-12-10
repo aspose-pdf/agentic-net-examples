@@ -1,3 +1,10 @@
+// Count Black-and-White Pages in a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages, using a simple heuristic
+// to identify black‑and‑white pages, and writing the total count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

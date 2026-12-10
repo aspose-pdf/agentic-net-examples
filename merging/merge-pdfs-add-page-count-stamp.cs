@@ -1,3 +1,10 @@
+// Merge PDFs and Add Total Page Count Stamp
+//
+// Demonstrates how to merge two PDF documents, calculate the combined page count, and place a text
+// stamp with that count on the last page before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

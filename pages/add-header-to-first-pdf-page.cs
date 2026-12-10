@@ -1,3 +1,10 @@
+// Add Text Header to First PDF Page Using MarginInfo
+//
+// Demonstrates how to configure page margins and place a styled text fragment as a header on the
+// first page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

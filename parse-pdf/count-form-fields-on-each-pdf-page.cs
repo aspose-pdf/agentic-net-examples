@@ -1,3 +1,10 @@
+// Log Number of Form Fields per PDF Page
+//
+// Demonstrates how to iterate through each page of a PDF using Aspose.Pdf and log the count of form
+// fields (widget annotations) found on each page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

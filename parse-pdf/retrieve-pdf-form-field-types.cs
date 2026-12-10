@@ -1,3 +1,10 @@
+// Retrieve PDF Form Field Types
+//
+// Loads a PDF, checks for form fields, and prints each field's name together with its concrete
+// Aspose.Pdf field class using GetType().
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

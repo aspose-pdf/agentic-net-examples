@@ -1,3 +1,10 @@
+// Add Custom XMP Metadata (proj:deadline) to PDF
+//
+// Demonstrates how to register a custom XMP namespace, add a custom property (proj:deadline) and
+// save the PDF with the metadata using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

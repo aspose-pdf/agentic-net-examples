@@ -1,3 +1,10 @@
+// Compute MediaBox Area for Each PDF Page and Export to CSV
+//
+// Loads a PDF, iterates through its pages, calculates the area of each page's MediaBox, writes the
+// results to a CSV file, and saves the (unchanged) PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

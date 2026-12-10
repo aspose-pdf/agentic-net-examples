@@ -1,3 +1,10 @@
+// Move Page 6 from Source PDF to Destination PDF
+//
+// Shows how to extract page 6 from one PDF, append it to another PDF, and save both modified
+// documents using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

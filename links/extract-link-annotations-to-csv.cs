@@ -1,3 +1,10 @@
+// Extract Link Annotations and Their Action Types to CSV
+//
+// Loads a PDF, iterates through its pages to find LinkAnnotation objects, retrieves the type of
+// each annotation's Action, and writes the results to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

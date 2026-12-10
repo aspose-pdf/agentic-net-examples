@@ -1,3 +1,10 @@
+// Extract Link Annotations and Generate PDF Report
+//
+// The example loads a PDF, iterates through its pages, extracts all LinkAnnotation objects and
+// their associated actions (GoTo, GoToRemote, URI), and writes a plain‑text summary report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

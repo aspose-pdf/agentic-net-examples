@@ -1,3 +1,10 @@
+// Resize Page Nine to 720x1280 Points
+//
+// Loads a PDF, changes the dimensions of page 9 to 720 × 1280 points (portrait orientation), and
+// saves the modified document as LargePortrait.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

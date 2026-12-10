@@ -1,3 +1,10 @@
+// Delete Page, Add Blank Page, and Rotate PDF Page
+//
+// Demonstrates loading a PDF, removing page four, appending a blank page, rotating it 90 degrees
+// clockwise, and saving the result as DeleteAddRotate.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

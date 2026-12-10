@@ -1,3 +1,10 @@
+// Add Custom-Sized Page to PDF
+//
+// The example opens (or creates) a PDF, adds a new page, sets its dimensions to 600 × 800 points,
+// and saves the document as BlankCustomSize.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

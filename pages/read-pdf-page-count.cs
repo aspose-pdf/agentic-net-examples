@@ -1,3 +1,10 @@
+// Read Total Page Count from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf and retrieve the total number of pages without saving the
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

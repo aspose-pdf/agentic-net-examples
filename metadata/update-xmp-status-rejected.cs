@@ -1,3 +1,10 @@
+// Update XMP Custom Status to Rejected
+//
+// Demonstrates how to register a custom XMP namespace, modify a custom XMP entry (myNs:status) to
+// "Rejected", and save the updated PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

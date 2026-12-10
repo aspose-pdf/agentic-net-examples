@@ -1,3 +1,10 @@
+// Compress PDF Images to Quality 50
+//
+// Demonstrates loading a PDF, configuring image compression to 50% quality using Aspose.Pdf's
+// OptimizationOptions, and saving the optimized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

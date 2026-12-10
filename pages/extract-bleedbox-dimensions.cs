@@ -1,3 +1,10 @@
+// Extract BleedBox Dimensions from PDF Pages
+//
+// Loads a PDF, iterates through each page, reads the BleedBox rectangle values, and writes the page
+// numbers with their dimensions to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

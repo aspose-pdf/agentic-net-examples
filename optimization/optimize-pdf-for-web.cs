@@ -1,3 +1,10 @@
+// Optimize PDF for Web (Fast Web View)
+//
+// Demonstrates opening a PDF with Aspose.Pdf, applying the Optimize() method to enable Fast Web
+// View for web delivery, and saving the optimized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

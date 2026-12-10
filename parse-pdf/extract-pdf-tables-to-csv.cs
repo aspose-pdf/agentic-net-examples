@@ -1,3 +1,10 @@
+// Extract PDF Tables to Separate CSV Files
+//
+// Loads a PDF, uses Aspose.Pdf's TableAbsorber to detect tables, and writes each table to its own
+// CSV file with proper field escaping.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

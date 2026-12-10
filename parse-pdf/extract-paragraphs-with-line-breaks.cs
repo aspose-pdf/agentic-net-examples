@@ -1,3 +1,10 @@
+// Extract Paragraphs from PDF Preserving Line Breaks
+//
+// Shows how to load a PDF with Aspose.Pdf, extract its text while keeping physical line breaks
+// using TextAbsorber and TextExtractionOptions, and write the output to a .txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

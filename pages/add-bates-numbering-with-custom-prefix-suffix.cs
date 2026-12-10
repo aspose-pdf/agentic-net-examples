@@ -1,3 +1,10 @@
+// Add Bates Numbering with Custom Prefix and Suffix to PDF
+//
+// Demonstrates how to apply Bates numbering to every page of a PDF using Aspose.Pdf's TextStamp
+// with a custom prefix "DOC" and suffix "-2026".
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Rotate Page 12 and Add a Blank Page
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, rotate the twelfth page, append a blank page, and
+// save the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

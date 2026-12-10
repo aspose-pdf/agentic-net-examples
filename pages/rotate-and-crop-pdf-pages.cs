@@ -1,3 +1,10 @@
+// Rotate and Crop PDF Pages
+//
+// Loads a PDF, rotates each page 90° clockwise, sets a CropBox of 0,0,400,600 on every page, and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

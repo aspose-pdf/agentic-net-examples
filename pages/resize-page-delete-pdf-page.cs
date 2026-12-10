@@ -1,3 +1,10 @@
+// Resize a PDF Page and Delete Another Page
+//
+// Demonstrates loading a PDF with Aspose.Pdf, changing the dimensions of page three, removing page
+// five, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

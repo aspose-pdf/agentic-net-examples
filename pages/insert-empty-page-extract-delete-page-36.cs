@@ -1,3 +1,11 @@
+// Insert Empty Page and Extract/Delete Specific Page in PDF
+//
+// Demonstrates extracting page 36 to a separate PDF, inserting an empty page at the beginning,
+// copying the MediaBox from the original page to the new page, deleting the original page, and
+// saving both PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

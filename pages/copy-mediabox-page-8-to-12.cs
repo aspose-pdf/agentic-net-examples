@@ -1,3 +1,10 @@
+// Copy MediaBox from Page 8 to Page 12
+//
+// Demonstrates how to retrieve the MediaBox rectangle from one PDF page and apply it to another
+// page using Aspose.Pdf, ensuring both pages share the same dimensions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

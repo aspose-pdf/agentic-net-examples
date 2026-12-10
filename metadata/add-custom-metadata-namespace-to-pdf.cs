@@ -1,3 +1,10 @@
+// Insert Custom Metadata Namespace into PDF
+//
+// Demonstrates how to register a custom XML namespace, add a custom metadata property using that
+// namespace, and save the PDF with Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

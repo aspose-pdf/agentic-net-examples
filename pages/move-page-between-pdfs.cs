@@ -1,3 +1,10 @@
+// Move Page Between PDFs
+//
+// Shows how to move a specific page from a source PDF to a destination PDF and save both modified
+// documents using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

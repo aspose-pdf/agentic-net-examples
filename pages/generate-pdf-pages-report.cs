@@ -1,3 +1,10 @@
+// Generate PDF Pages Report with MediaBox, CropBox, and Color Type
+//
+// Opens a PDF document, iterates through its pages, extracts MediaBox and CropBox rectangles, and
+// writes a tab‑delimited text report that also includes a placeholder color type for each page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

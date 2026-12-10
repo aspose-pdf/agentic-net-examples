@@ -1,3 +1,10 @@
+// Append Empty Page to PDF Document
+//
+// Demonstrates opening an existing PDF with Aspose.Pdf, adding a blank page at the end using
+// Pages.Add(), and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

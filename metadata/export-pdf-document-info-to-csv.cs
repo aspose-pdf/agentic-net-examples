@@ -1,3 +1,10 @@
+// Export PDF Document Info to CSV
+//
+// Shows how to read a PDF's metadata using Aspose.Pdf's DocumentInfo object and write the extracted
+// fields to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

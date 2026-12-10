@@ -1,3 +1,10 @@
+// Extract Link Annotations from PDF Page to JSON
+//
+// Loads a PDF, extracts all external link annotations on page 17, and writes their URIs and
+// rectangle coordinates to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

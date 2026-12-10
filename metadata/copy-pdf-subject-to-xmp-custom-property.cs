@@ -1,3 +1,10 @@
+// Copy PDF Subject to XMP Custom Property
+//
+// Demonstrates how to read the Subject from a PDF's Info dictionary, store it as a custom XMP
+// metadata entry (dept:description), and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

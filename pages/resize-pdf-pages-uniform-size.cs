@@ -1,3 +1,10 @@
+// Resize PDF Pages to Uniform Size
+//
+// Demonstrates how to scan a PDF for the largest page dimensions and then resize all pages to that
+// width and height, producing a uniform‑sized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Local Hyperlink to Page 20 in PDF
+//
+// Demonstrates loading a PDF, creating a TextFragment as visible link text, adding a LinkAnnotation
+// with a GoToAction to navigate to page 20, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

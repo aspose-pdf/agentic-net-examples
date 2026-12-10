@@ -1,3 +1,10 @@
+// Move Pages from Source PDF to Destination PDF
+//
+// Shows how to copy the first three pages of a PDF to another PDF, delete those pages from the
+// original, and save both updated documents using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export PDF Page Boxes to CSV
+//
+// Shows how to read the ArtBox, BleedBox, CropBox, MediaBox, TrimBox, and Rect of each PDF page
+// using Aspose.Pdf and write the values to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

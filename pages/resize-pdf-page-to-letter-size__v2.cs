@@ -1,3 +1,10 @@
+// Resize PDF Page to Letter Size
+//
+// Loads a PDF, changes the dimensions of page three to 612 × 792 points (Letter size), and saves
+// the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

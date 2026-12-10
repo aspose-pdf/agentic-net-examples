@@ -1,3 +1,10 @@
+// Extract PDF Form Fields to Dictionary
+//
+// Shows how to load a PDF with Aspose.Pdf, access its AcroForm, and retrieve all field names and
+// values into a dictionary.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

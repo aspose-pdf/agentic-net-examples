@@ -1,3 +1,10 @@
+// Remove Fill Operators from PDF Content Streams
+//
+// Shows how to load a PDF, iterate through each page's content stream, delete fill‑related
+// operators (f, f*, B) and save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Empty Page and Copy ArtBox from Another Page
+//
+// Shows how to add a blank page to a PDF, copy the ArtBox rectangle from page 2 to the new page,
+// and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

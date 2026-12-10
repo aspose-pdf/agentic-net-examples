@@ -1,3 +1,10 @@
+// Move PDF Page and Transfer Its MediaBox
+//
+// Demonstrates moving page 3 from a source PDF to a destination PDF, copying the MediaBox from page
+// 8, and saving the modified documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

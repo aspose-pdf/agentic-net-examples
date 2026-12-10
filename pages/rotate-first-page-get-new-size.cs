@@ -1,3 +1,10 @@
+// Rotate First PDF Page and Retrieve New Dimensions
+//
+// The example loads a PDF, rotates the first page by 90°, calculates the resulting page width and
+// height, and writes these dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

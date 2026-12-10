@@ -1,3 +1,10 @@
+// Add Bates Numbering Stamp to PDF Pages
+//
+// Shows how to insert a Bates numbering stamp that starts at 1000 with a dash separator on every
+// page of a PDF and save the result using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

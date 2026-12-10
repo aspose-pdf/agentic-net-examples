@@ -1,3 +1,10 @@
+// Add Transparent Separator Page to PDF
+//
+// Shows how to insert an empty page with a transparent background into an existing PDF document
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

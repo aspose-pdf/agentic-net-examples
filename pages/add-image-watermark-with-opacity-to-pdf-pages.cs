@@ -1,3 +1,10 @@
+// Add Image Watermark with 20% Opacity to PDF Pages
+//
+// Demonstrates how to overlay a semi‑transparent PNG image as a watermark on every page of a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

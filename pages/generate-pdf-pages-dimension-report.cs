@@ -1,3 +1,10 @@
+// Generate PDF Pages Dimension Report
+//
+// Loads a PDF, iterates through each page to obtain its width and height, and writes a summary
+// report to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

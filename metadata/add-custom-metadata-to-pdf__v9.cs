@@ -1,3 +1,10 @@
+// Add Custom Metadata to PDF
+//
+// Demonstrates inserting custom metadata entries under a custom prefix in a PDF and saving the
+// updated file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

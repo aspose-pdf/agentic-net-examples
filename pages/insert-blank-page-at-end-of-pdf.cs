@@ -1,3 +1,10 @@
+// Insert Blank Page at End of PDF
+//
+// Shows how to load an existing PDF, add a new blank page at the end of the document, and save the
+// updated file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Page CropBox to XML
+//
+// Opens a PDF with Aspose.Pdf, reads each page's CropBox (fallback to MediaBox), and writes the
+// coordinates to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

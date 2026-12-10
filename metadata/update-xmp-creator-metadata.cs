@@ -1,3 +1,10 @@
+// Update XMP Creator Metadata in PDF
+//
+// Shows how to register the Dublin Core namespace, set the dc:creator XMP field, and save the PDF
+// using Aspose.PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

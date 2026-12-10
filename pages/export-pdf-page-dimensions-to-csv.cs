@@ -1,3 +1,10 @@
+// Export PDF Page Dimensions to CSV
+//
+// Loads a PDF document, reads each page's width and height in points, converts the values to
+// inches, and writes the dimensions to a CSV file for external analysis.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

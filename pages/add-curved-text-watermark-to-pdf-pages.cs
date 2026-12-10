@@ -1,3 +1,10 @@
+// Add Curved Text Watermark to PDF Pages
+//
+// Shows how to place a watermark that follows a cubic Bézier curve across each page of a PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

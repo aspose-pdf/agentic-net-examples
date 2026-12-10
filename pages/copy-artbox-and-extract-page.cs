@@ -1,3 +1,11 @@
+// Copy ArtBox from Page 12 to a New Page and Extract Page 12
+//
+// Demonstrates how to extract page 12 to a separate PDF, add an empty page at the end of the
+// original document, copy the original page's ArtBox to the new page, delete the original page, and
+// save both PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

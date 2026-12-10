@@ -1,3 +1,10 @@
+// Add Link Annotation with GoToURIAction to PDF Page
+//
+// Demonstrates how to place a clickable link annotation on a specific PDF page that opens a web URL
+// using a GoToURIAction, then saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

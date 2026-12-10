@@ -1,3 +1,10 @@
+// Insert Empty Page, Set ArtBox, and Move to Another PDF
+//
+// Demonstrates how to insert an empty page into a source PDF, assign its ArtBox from another page,
+// move the page to a destination PDF, and save both documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

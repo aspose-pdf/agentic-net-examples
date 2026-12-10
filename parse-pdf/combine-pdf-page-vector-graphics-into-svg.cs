@@ -1,3 +1,10 @@
+// Extract Vector Graphics to Multi‑Page SVG
+//
+// Demonstrates loading a PDF with Aspose.Pdf, configuring SVG save options, and saving all pages as
+// a single multi‑page SVG containing the vector graphics.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

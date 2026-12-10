@@ -1,3 +1,8 @@
+// Append An Empty Page Copy Its Artbox Bleedbox Cropbox Mediabox And Trimbox From Page 15 And Save
+// The Pdf
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

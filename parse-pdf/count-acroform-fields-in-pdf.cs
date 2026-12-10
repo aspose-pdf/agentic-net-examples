@@ -1,3 +1,10 @@
+// Count AcroForm Fields in a PDF
+//
+// Loads a PDF using Aspose.Pdf, accesses the Form collection, and prints the total number of
+// AcroForm fields present.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

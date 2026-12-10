@@ -1,3 +1,10 @@
+// Export PDF Tables to CSV with Border Markers
+//
+// Demonstrates how to extract table text from a PDF using Aspose.Pdf, split it into rows and cells,
+// and write a CSV file where each cell is wrapped with pipe symbols to visually indicate borders.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

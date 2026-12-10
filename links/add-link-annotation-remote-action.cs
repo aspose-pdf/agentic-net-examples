@@ -1,3 +1,10 @@
+// Add Link Annotation with Border and Remote GoTo Action
+//
+// Demonstrates how to place a link annotation with a colored border on a PDF page and assign a
+// GoToRemoteAction that opens another PDF at a specific page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

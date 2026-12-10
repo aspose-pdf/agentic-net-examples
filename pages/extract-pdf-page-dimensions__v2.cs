@@ -1,3 +1,10 @@
+// Extract PDF Page Dimensions
+//
+// Loads a PDF file, reads the MediaBox of each page to calculate width and height in points, and
+// writes a summary of the dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

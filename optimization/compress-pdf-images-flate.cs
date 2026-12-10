@@ -1,3 +1,10 @@
+// Compress PDF Images with Flate (ZIP) Compression
+//
+// Loads a PDF, configures OptimizationOptions to compress all images using Flate (ZIP) compression,
+// and saves the optimized file as FlateImages.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

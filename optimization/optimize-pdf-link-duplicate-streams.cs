@@ -1,3 +1,10 @@
+// Optimize PDF by Linking Duplicate Streams
+//
+// Demonstrates loading a PDF, enabling the LinkDuplicateStreams option, optimizing resources, and
+// saving the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

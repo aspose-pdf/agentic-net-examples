@@ -1,3 +1,10 @@
+// Extract Large Images from PDF by Area
+//
+// The example opens a PDF, iterates through each page's image resources, calculates each image's
+// bounding rectangle area, and saves only those images whose area exceeds a specified threshold.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

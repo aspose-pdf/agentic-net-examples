@@ -1,3 +1,10 @@
+// Get Dimensions of the Last Three PDF Pages
+//
+// Opens a PDF file, extracts the width and height of the final three pages, and writes the
+// measurements to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

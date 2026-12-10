@@ -1,3 +1,10 @@
+// Resize Page Two of a PDF
+//
+// Demonstrates opening a PDF with Aspose.Pdf, verifying it has at least two pages, changing the
+// size of page two, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

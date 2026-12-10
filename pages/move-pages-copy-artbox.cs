@@ -1,3 +1,10 @@
+// Move Pages and Copy ArtBox Between PDFs
+//
+// Demonstrates moving selected pages from a source PDF to a new PDF, copying each page's ArtBox
+// rectangle, and saving both the modified source and the destination documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

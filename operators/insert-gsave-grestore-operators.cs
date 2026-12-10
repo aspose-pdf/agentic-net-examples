@@ -1,3 +1,10 @@
+// Insert GSave and GRestore Operators on PDF Pages
+//
+// Demonstrates wrapping each page's content stream with GSave and GRestore operators using
+// Aspose.Pdf and then saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Combine Multiple PDFs into a Single Multi‑Page SVG
+//
+// Shows how to merge several PDF documents and export the combined result as one multi‑page SVG
+// file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Resize Specific PDF Page to A4 Size
+//
+// Shows how to open a PDF with Aspose.Pdf, change page 13 dimensions to A4 (595 × 842 points), and
+// save the modified document as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Page Numbers After Table of Contents Using Bookmark Detection
+//
+// Demonstrates how to locate a "Table of Contents" bookmark in a PDF, determine its page, and add
+// sequential page numbers to all subsequent pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

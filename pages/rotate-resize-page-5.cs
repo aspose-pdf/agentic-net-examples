@@ -1,3 +1,10 @@
+// Rotate and Resize PDF Page 5
+//
+// Demonstrates loading a PDF with Aspose.Pdf, rotating the fifth page 90° clockwise, resizing it to
+// 300 × 500 points, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

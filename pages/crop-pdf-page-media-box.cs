@@ -1,3 +1,10 @@
+// Set Custom MediaBox to Crop PDF Page
+//
+// Demonstrates how to change a page's MediaBox in Aspose.Pdf to define a custom cropping region
+// without altering the page content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

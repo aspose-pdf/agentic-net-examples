@@ -1,3 +1,10 @@
+// Export Page Color Types to CSV
+//
+// Iterates through each page of a PDF, determines its color type (placeholder "Unknown"), and
+// writes the page number and color type to an individual CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

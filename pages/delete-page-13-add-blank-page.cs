@@ -1,3 +1,10 @@
+// Delete Page 13 and Append a Blank Page
+//
+// Demonstrates loading a PDF with Aspose.Pdf, removing page 13 if it exists, adding a new blank
+// page at the end, and saving the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

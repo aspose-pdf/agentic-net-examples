@@ -1,3 +1,10 @@
+// Extract Link Annotations and Their Rectangles from PDF
+//
+// The example opens a PDF, iterates through each page, finds LinkAnnotation objects, extracts their
+// rectangle coordinates, and writes the data to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

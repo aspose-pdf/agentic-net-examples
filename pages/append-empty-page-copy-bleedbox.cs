@@ -1,3 +1,10 @@
+// Append Empty Page and Copy BleedBox from Page 10
+//
+// Demonstrates how to add a new blank page to a PDF, copy the BleedBox rectangle from an existing
+// page (page 10), and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core PDF classes

@@ -1,3 +1,10 @@
+// Swap Page Dimensions in PDF
+//
+// Loads a PDF, iterates through each page, swaps the width and height by reassigning the MediaBox
+// rectangle, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

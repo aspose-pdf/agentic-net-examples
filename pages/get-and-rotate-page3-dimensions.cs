@@ -1,3 +1,10 @@
+// Get and Rotate Page 3 Dimensions in a PDF
+//
+// The example opens a PDF, reads the width and height of page three, rotates the page 90°
+// clockwise, and writes both the original and rotated dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

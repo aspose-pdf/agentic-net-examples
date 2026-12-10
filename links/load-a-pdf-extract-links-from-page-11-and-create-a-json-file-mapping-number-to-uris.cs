@@ -1,3 +1,7 @@
+// Load A Pdf Extract Links From Page 11 And Create A Json File Mapping Number To Uris
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Extract PDF Form Data to JSON Files
+//
+// Loads each PDF in a folder, reads all form fields, and writes the collected values to a formatted
+// JSON file with the same base name.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;
