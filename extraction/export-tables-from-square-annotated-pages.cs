@@ -1,3 +1,10 @@
+// Export Tables from Pages with Square Annotations to CSV
+//
+// The example loads a PDF, finds pages that contain a SquareAnnotation, extracts any tables on
+// those pages using TableAbsorber, and writes the table data to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

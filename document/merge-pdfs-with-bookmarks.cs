@@ -1,3 +1,10 @@
+// Merge PDFs and Preserve Bookmarks
+//
+// Shows how to combine two PDF files into a single document while keeping the original bookmark
+// (outline) hierarchy using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// List Table Identifiers and Page Numbers from Tagged PDF
+//
+// The example opens a tagged PDF, traverses its logical structure tree to find all TableElement
+// objects, and writes each table's identifier (AlternativeText) and page information to a
+// plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

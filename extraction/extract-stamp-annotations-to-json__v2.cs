@@ -1,3 +1,10 @@
+// Extract Stamp Annotation Texts from PDF to JSON
+//
+// Loads a PDF, iterates through each page, extracts the text of all StampAnnotation objects, and
+// writes the combined list to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

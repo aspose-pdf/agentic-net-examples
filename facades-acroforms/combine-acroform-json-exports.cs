@@ -1,3 +1,10 @@
+// Combine PDF Exported JSON Files into a Single JSON Array
+//
+// Reads JSON files generated from AcroForm PDFs, validates them as JSON objects, and merges them
+// into one JSON array written to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

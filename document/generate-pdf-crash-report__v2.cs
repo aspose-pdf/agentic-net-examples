@@ -1,3 +1,10 @@
+// Extract Text from PDF with Custom Crash Report
+//
+// Demonstrates loading a PDF, extracting all its text using Aspose.Pdf, and saving the document
+// while generating a detailed custom crash report on errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

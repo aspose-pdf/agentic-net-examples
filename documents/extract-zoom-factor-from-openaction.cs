@@ -1,3 +1,10 @@
+// Extract Zoom Factor from PDF OpenAction
+//
+// Loads a PDF, checks its OpenAction for a GoToAction, reads the zoom factor from an XYZ explicit
+// destination, writes the value to a text file, and optionally re‑saves the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

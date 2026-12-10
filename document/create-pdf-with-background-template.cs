@@ -1,3 +1,10 @@
+// Create PDF with Template Background Page
+//
+// Shows how to load a PDF page as a background template and clone it to generate multiple pages in
+// a new PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

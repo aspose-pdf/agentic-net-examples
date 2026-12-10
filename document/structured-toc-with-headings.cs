@@ -1,3 +1,10 @@
+// Create Table of Contents with Various Numbering Styles
+//
+// Demonstrates how to add multiple Heading objects with different NumberingStyle values to build a
+// structured table of contents in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

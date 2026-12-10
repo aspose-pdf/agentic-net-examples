@@ -1,3 +1,10 @@
+// Find Duplicate Font Names in a PDF
+//
+// The example loads a PDF, extracts all font names using Aspose.Pdf, identifies names that appear
+// more than once, and writes the duplicate font names to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Extract PDF Form Fields and First Stamp Text
+//
+// Loads a PDF, reads all form field names and values, finds the first stamp annotation's text, and
+// writes the combined data to a formatted JSON report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

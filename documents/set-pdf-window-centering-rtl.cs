@@ -1,3 +1,10 @@
+// Set PDF Window Centering and RTL Reading Direction
+//
+// Demonstrates how to load a PDF, enable CenterWindow, set the document direction to right‑to‑left,
+// and save the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

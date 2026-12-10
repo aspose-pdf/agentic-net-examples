@@ -1,3 +1,10 @@
+// Count PDF Form Fields and Submit Actions
+//
+// Loads a PDF, accesses its AcroForm, counts total form fields and how many are button fields (used
+// as submit actions), and writes a summary to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

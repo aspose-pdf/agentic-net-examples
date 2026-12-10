@@ -1,3 +1,10 @@
+// Extract Text from a Specific PDF Region
+//
+// Demonstrates loading a PDF, defining a rectangular area, and extracting only the text that lies
+// within that region using Aspose.Pdf's TextFragmentAbsorber.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

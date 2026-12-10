@@ -1,3 +1,10 @@
+// Extract Graphic Element Info from PDF Page
+//
+// Demonstrates how to use Aspose.Pdf to retrieve the operators, bounding rectangle, and position of
+// a vector graphic element on a specific PDF page and serialize the data to JSON.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

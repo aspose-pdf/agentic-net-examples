@@ -1,3 +1,10 @@
+// Export PDF Form Fields to CSV
+//
+// Loads a PDF document, iterates through its AcroForm fields using Aspose.Pdf, and writes each
+// field's name and type to a CSV report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

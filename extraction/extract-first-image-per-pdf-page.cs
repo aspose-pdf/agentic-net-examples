@@ -1,3 +1,10 @@
+// Extract First Image from Each PDF Page and Save as JPEG
+//
+// Loads a PDF, iterates through its pages, extracts the first image found on each page, and saves
+// each image as a JPEG file in a designated output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

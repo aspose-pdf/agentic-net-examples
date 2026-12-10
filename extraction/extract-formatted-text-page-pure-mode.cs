@@ -1,3 +1,10 @@
+// Extract Formatted Text from a Specific PDF Page (Pure Mode)
+//
+// The example loads a PDF, checks that page 21 exists, extracts the formatted text from that page
+// using Aspose.Pdf's TextDevice in Pure formatting mode, and writes the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

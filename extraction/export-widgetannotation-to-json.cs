@@ -1,3 +1,10 @@
+// Export WidgetAnnotation to JSON using MemoryStream
+//
+// Loads a PDF, locates a specific WidgetAnnotation by name, extracts its properties and page
+// number, and serializes the information to JSON via a MemoryStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Export Selected AcroForm Fields to JSON
+//
+// Demonstrates loading a PDF, extracting values of specific form fields by name, and writing those
+// values to a JSON file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Extract PDF Tables to JSON Files
+//
+// Demonstrates how to use Aspose.Pdf to detect tables in each page of a PDF, convert the rows and
+// cells into a nested string array, and save each table as a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

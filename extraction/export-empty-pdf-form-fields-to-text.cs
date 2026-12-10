@@ -1,3 +1,10 @@
+// Export Empty PDF Form Fields to Text File
+//
+// The example opens a PDF, checks its form fields, and writes the names of fields that have no
+// value (null or empty) to a text file for review.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

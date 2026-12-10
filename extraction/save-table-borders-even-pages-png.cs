@@ -1,3 +1,10 @@
+// Save Table Borders from Even PDF Pages as PNG
+//
+// Loads a PDF, iterates over even‑numbered pages, and renders each page (including table borders)
+// to a high‑resolution PNG file using Aspose.Pdf devices.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

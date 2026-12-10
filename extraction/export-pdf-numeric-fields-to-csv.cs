@@ -1,3 +1,10 @@
+// Export PDF Form Fields Containing Numbers to CSV
+//
+// Loads a PDF, scans all form fields and writes those whose values contain at least one digit to a
+// CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

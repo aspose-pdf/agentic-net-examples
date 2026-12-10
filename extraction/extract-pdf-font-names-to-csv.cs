@@ -1,3 +1,10 @@
+// Extract PDF Font Names to CSV
+//
+// Loads a PDF document, retrieves all fonts used via Document.FontUtilities, and writes the font
+// names to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

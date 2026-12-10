@@ -1,3 +1,10 @@
+// List PDF Form Field Names using Form Facade
+//
+// Demonstrates how to bind a PDF with the Form facade and retrieve all AcroForm field names,
+// printing them to the console.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

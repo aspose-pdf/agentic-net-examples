@@ -1,3 +1,10 @@
+// Identify PDF Password Type and Create a Report
+//
+// The example opens encrypted PDF files with supplied user and owner passwords, determines which
+// password grants access, and writes a plain‑text report of the password type for each file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

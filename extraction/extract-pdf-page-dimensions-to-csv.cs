@@ -1,3 +1,10 @@
+// Extract PDF Page Dimensions to CSV
+//
+// Loads a PDF document, iterates through each page, retrieves its width and height, and writes the
+// page number with dimensions to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

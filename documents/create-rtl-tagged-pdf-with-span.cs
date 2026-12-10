@@ -1,3 +1,10 @@
+// Create RTL Tagged PDF with Span Element
+//
+// Demonstrates how to generate a PDF with right‑to‑left reading direction, add Arabic text, and use
+// the tagged‑content API to insert a Span element (BDC/EMC operators) for accessibility.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

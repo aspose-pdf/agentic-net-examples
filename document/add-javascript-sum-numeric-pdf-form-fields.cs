@@ -1,3 +1,10 @@
+// Add JavaScript to Sum Numeric PDF Form Fields
+//
+// Shows how to embed a custom JavaScript function in a PDF with Aspose.Pdf to calculate and display
+// the total of numeric form fields on document open or when fields lose focus.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

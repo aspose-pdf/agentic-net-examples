@@ -1,3 +1,10 @@
+// Count Table Rows in PDF and Save to Text File
+//
+// The example loads a PDF, extracts tables using Aspose.Pdf's TableAbsorber, counts the rows in
+// each table, and writes the row counts to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

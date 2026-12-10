@@ -1,3 +1,10 @@
+// Create Tagged PDF with Zoomed OpenAction
+//
+// Demonstrates how to generate a PDF, add a tagged Span element, set the document language, and
+// define an OpenAction that opens the first page at 130% zoom.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

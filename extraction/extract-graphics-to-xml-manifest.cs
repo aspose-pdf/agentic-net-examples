@@ -1,3 +1,10 @@
+// Extract Vector Graphics from PDF Page and Generate XML Manifest
+//
+// Loads a PDF, uses GraphicsAbsorber to collect vector graphic elements from page 25, and writes an
+// XML manifest containing each element's ID, bounding rectangle, and operator types.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

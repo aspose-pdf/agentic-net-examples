@@ -1,3 +1,10 @@
+// Merge AcroForm Data from Multiple PDFs into JSON
+//
+// Loads several PDF files, extracts each document's AcroForm field names and values, aggregates the
+// data keyed by file name, and writes the combined result to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

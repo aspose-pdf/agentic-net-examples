@@ -1,3 +1,10 @@
+// Extract Hyperlinks from PDF and Save to Text File
+//
+// Loads a PDF, iterates through its pages and link annotations, collects URI actions, and writes
+// the extracted hyperlinks to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

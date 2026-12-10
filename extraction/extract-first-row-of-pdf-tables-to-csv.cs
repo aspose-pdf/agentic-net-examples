@@ -1,3 +1,10 @@
+// Extract First Row of PDF Tables to CSV
+//
+// Loads a PDF, uses Aspose.Pdf's TableAbsorber to detect tables on each page, extracts the first
+// row of each table, and writes the cell values to a UTF-8 CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

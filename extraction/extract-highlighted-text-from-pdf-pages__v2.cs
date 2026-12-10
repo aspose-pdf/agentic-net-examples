@@ -1,3 +1,10 @@
+// Extract Highlighted Text from Specific PDF Pages
+//
+// Loads a PDF, iterates pages 8 to 10, extracts the text marked by highlight annotations using
+// TextMarkupAnnotation.GetMarkedTextFragments, and writes the collected text to an output file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

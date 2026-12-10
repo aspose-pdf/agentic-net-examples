@@ -1,3 +1,10 @@
+// Add Table of Contents to PDF with Aspose.Pdf
+//
+// Demonstrates how to detect headings in an existing PDF, insert a new page, and create a clickable
+// table of contents that links to each heading's page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

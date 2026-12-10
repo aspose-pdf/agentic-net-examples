@@ -1,3 +1,10 @@
+// Add Automatic Page Numbers to PDF
+//
+// Demonstrates how to insert a page number stamp that updates automatically when pages are added or
+// removed in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

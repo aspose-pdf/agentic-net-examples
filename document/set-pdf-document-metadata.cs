@@ -1,3 +1,10 @@
+// Set PDF Document Properties (Creation Date, Modification Date, Keywords)
+//
+// Shows how to create a PDF with Aspose.Pdf, add a page, and set the document's creation date,
+// modification date, and custom keywords before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

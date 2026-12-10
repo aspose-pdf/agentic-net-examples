@@ -1,3 +1,10 @@
+// Batch Import JSON Data into PDFs in Parallel
+//
+// Demonstrates how to import form data from multiple JSON files into matching PDF templates using
+// Aspose.Pdf.Facades.Form, processing the files concurrently with Parallel.ForEach.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

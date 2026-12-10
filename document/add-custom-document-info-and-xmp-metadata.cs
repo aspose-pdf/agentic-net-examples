@@ -1,3 +1,10 @@
+// Add Custom XML Metadata to PDF
+//
+// Demonstrates how to embed custom XML metadata and simple key/value pairs into a PDF using
+// Aspose.Pdf's DocumentInfo dictionary, then save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

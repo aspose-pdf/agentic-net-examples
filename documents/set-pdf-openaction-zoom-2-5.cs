@@ -1,3 +1,10 @@
+// Set PDF OpenAction Zoom Level Using GoToAction
+//
+// Demonstrates how to load a PDF, assign an OpenAction with a GoToAction that uses an XYZ explicit
+// destination to set the initial zoom factor to 2.5, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

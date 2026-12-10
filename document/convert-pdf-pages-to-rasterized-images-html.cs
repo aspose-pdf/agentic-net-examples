@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Rasterized Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, configure HtmlSaveOptions to rasterize each page as
+// external PNG images (referenced via SVG), and save the output as a single HTML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

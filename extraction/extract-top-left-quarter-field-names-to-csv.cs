@@ -1,3 +1,10 @@
+// Extract Top‑Left Quarter Form Field Names to CSV
+//
+// Loads a PDF, determines the top‑left quarter of the first page, collects the names of form fields
+// that lie completely inside that area, and writes the names to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

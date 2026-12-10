@@ -1,3 +1,10 @@
+// Encrypt PDF, Forbid All Permissions, Enable Screen Reader (PDF/UA)
+//
+// Demonstrates opening a PDF with the owner password, disabling all user permissions, enabling
+// PDF/UA screen‑reader support, encrypting the document with AES‑128, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

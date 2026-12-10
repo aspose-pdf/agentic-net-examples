@@ -1,3 +1,11 @@
+// Encrypt PDF with RC4 and Enable Screen Reader Permission
+//
+// The example opens an existing PDF without a password, applies RC4 128‑bit encryption, enables the
+// ExtractContentWithDisabilities permission (allowing screen readers), and saves the result as a
+// new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

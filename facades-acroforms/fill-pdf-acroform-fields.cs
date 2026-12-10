@@ -1,3 +1,10 @@
+// Fill PDF Form Fields Using Aspose.Pdf
+//
+// Demonstrates how to load a PDF, populate its AcroForm fields from a dictionary, and save the
+// updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Create PDF and Add TextFragment
+//
+// Demonstrates how to create a new PDF document, add a blank page, insert a TextFragment with
+// custom text, and save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

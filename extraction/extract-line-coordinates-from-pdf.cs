@@ -1,3 +1,10 @@
+// Extract Line Coordinates from PDF
+//
+// Shows how to iterate through PDF pages, locate Graph objects, extract the coordinates of Line
+// shapes, and serialize the results to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Extract Images from PDF and Save as PNG
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, use ImagePlacementAbsorber to
+// collect embedded images, and save each XImage to a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

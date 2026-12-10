@@ -1,3 +1,10 @@
+// Add Signature Appearance with Image on Last PDF Page
+//
+// Demonstrates how to create a signature field on the last page of a PDF and apply a custom image
+// as its visual appearance using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

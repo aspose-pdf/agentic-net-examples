@@ -1,3 +1,10 @@
+// Create PDF Portfolio with Embedded PDFs
+//
+// Demonstrates how to build a PDF portfolio by embedding multiple PDF files into a single container
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract TextBox Field Value from PDF and Save to Text File
+//
+// Loads a PDF using Aspose.Pdf, reads the value of the TextBox form field named "textbox1", and
+// writes that value to a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG Images without Compression
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and save each page as a
+// lossless PNG image, ensuring no compression is applied during conversion.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

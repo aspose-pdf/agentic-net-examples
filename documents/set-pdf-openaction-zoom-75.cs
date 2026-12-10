@@ -1,3 +1,10 @@
+// Set PDF OpenAction Zoom to 75%
+//
+// Shows how to load a PDF with Aspose.Pdf, assign a GoToAction as the document's OpenAction with a
+// 75% zoom using XYZExplicitDestination, and save the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

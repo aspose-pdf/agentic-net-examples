@@ -1,3 +1,10 @@
+// Extract Table Rectangles to CSV
+//
+// Shows how to use Aspose.Pdf's TableAbsorber to detect tables in a PDF and write each table's
+// bounding rectangle coordinates (LLX, LLY, URX, URY) along with the page number to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

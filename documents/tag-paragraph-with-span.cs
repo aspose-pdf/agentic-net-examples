@@ -1,3 +1,10 @@
+// Tag a Paragraph with a Span in a PDF
+//
+// Shows how to load a PDF, use the TaggedContent API to create a paragraph and a span, attach them
+// to the document's structure tree, and save the result as a tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

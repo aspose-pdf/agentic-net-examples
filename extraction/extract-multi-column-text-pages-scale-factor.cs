@@ -1,3 +1,10 @@
+// Extract Multi-Column Text from Specific PDF Pages with Scale Factor
+//
+// Demonstrates loading a PDF, configuring TextAbsorber with a 0.5 scale factor, extracting
+// multi‑column text from pages 3 and 4, and saving the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

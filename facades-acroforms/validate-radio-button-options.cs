@@ -1,3 +1,10 @@
+// Verify Radio Button Options in an AcroForm
+//
+// Loads a PDF, extracts the options of a specified radio button field, and compares them against an
+// expected set to ensure form integrity.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

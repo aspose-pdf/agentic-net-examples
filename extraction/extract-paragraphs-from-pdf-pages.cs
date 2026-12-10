@@ -1,3 +1,10 @@
+// Extract Paragraphs from Specific PDF Pages and Save to Text File
+//
+// Loads a PDF, extracts the text (paragraphs) from pages 20 and 21 using Aspose.Pdf's TextAbsorber,
+// combines the content, and writes it to a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

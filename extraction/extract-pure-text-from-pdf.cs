@@ -1,3 +1,10 @@
+// Extract Pure Text from PDF and Save to File
+//
+// Loads a PDF, extracts raw text from each page using TextDevice in Pure mode, removes line‑breaks,
+// and writes the cleaned text to an output file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

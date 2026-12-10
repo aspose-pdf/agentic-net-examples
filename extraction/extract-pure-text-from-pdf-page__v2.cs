@@ -1,3 +1,10 @@
+// Extract Pure Text from a Specific PDF Page
+//
+// Loads a PDF, extracts clean unstyled text from page 32 using TextAbsorber in Pure formatting
+// mode, and saves the result to a UTF-8 text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

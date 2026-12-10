@@ -1,3 +1,10 @@
+// Extract Row Cell Counts from First PDF Table
+//
+// Loads a tagged PDF, finds the first table, counts the cells in each row, and writes those counts
+// to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

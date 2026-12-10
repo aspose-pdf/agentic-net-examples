@@ -1,3 +1,10 @@
+// Extract Paragraphs from First Three PDF Pages
+//
+// Shows how to load a PDF, extract the text (treated as paragraphs) from pages 1‑3 using
+// TextAbsorber, and write the extracted content to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

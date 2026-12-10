@@ -1,3 +1,10 @@
+// Extract PDF Page to Single SVG using SvgExtractor
+//
+// Demonstrates how to extract a specific PDF page (page 24) to a single SVG file using Aspose.Pdf's
+// SvgExtractor with sub‑path extraction disabled.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

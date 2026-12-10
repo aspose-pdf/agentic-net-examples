@@ -1,3 +1,10 @@
+// Export Widget Annotation Field to JSON from PDF
+//
+// Loads a PDF via FileStream, locates a specific WidgetAnnotation form field by name, and writes
+// its key properties (name, rectangle, value) to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

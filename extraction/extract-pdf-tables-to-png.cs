@@ -1,3 +1,10 @@
+// Extract PDF Tables as PNG Images
+//
+// Loads a PDF, uses TableAbsorber to locate tables, then renders each table's bounding area to a
+// PNG file by temporarily setting the page CropBox.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

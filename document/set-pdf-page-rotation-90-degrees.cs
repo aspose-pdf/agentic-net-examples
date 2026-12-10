@@ -1,3 +1,10 @@
+// Set PDF Page Rotation to 90 Degrees
+//
+// Shows how to open a PDF with Aspose.Pdf, rotate each page 90° for portrait display on landscape
+// devices, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

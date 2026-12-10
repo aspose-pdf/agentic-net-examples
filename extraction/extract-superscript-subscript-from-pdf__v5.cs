@@ -1,3 +1,10 @@
+// Extract Superscript and Subscript Text from PDF
+//
+// Loads a PDF, iterates through each page, extracts any text marked as superscript or subscript,
+// and writes the collected strings to a single UTF‑8 text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

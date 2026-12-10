@@ -1,3 +1,10 @@
+// Extract Text from First PDF Page (Pure Mode)
+//
+// Demonstrates loading a PDF, using TextAbsorber with Pure formatting to extract text from page 1,
+// and saving the result to a UTF-8 text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

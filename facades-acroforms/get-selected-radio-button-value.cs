@@ -1,3 +1,10 @@
+// Get Selected Radio Button Value from PDF Form
+//
+// Shows how to bind a PDF document, retrieve the currently selected option of a radio button group
+// using Form.GetButtonOptionCurrentValue, and properly dispose the Form object.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

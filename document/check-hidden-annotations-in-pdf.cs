@@ -1,3 +1,10 @@
+// Check for Hidden Annotations After PDF Sanitization
+//
+// Loads a PDF, sanitizes it using Aspose.Pdf's hidden‑data sanitizer (or falls back to manual
+// removal), and then verifies whether any annotations with the Hidden flag remain.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

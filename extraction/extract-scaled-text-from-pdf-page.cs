@@ -1,3 +1,10 @@
+// Extract Scaled Text from a Specific PDF Page
+//
+// Shows how to load a PDF, set TextAbsorber's ScaleFactor to 2.0 for a given page, extract the
+// widened column text, and write the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

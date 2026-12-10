@@ -1,3 +1,10 @@
+// Extract Superscript and Subscript Text from PDF Page
+//
+// Loads a PDF, identifies text fragments on page three that are smaller than the average font size
+// (treated as superscript or subscript), and writes the extracted text to a UTF‑8 text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

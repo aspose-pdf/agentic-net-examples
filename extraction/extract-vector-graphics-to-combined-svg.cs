@@ -1,3 +1,10 @@
+// Extract Vector Graphics from PDF Page to Combined SVG
+//
+// Demonstrates how to absorb all vector graphics from page 3 of a PDF and export them as a single
+// combined SVG file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export PDF Form Fields to FDF
+//
+// Loads a PDF document, iterates through all form fields to display their names, types, and values,
+// and then saves the collected form data to an FDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

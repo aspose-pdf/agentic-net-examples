@@ -1,3 +1,10 @@
+// Extract Text from a Specific PDF Page
+//
+// Loads a PDF, checks that it contains at least eight pages, extracts the text of page 8 using
+// Aspose.Pdf's TextAbsorber, and writes the extracted content to a UTF‑8 text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

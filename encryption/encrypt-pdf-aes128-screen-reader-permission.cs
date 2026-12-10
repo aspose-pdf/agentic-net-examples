@@ -1,3 +1,10 @@
+// Encrypt PDF with AES‑128 and Screen Reader Permission
+//
+// Loads a PDF, encrypts it using AES‑128 with user and owner passwords, enables the screen‑reader
+// permission, and saves the encrypted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

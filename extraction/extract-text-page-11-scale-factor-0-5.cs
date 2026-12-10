@@ -1,3 +1,10 @@
+// Extract Text from Page 11 with ScaleFactor 0.5
+//
+// Demonstrates loading a PDF, configuring TextExtractionOptions with a 0.5 ScaleFactor for
+// multi‑column text extraction, and writing the extracted text from page 11 to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

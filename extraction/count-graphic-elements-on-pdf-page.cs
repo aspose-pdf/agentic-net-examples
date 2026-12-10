@@ -1,3 +1,10 @@
+// Count Graphic Elements on a PDF Page
+//
+// Shows how to use Aspose.Pdf's GraphicsAbsorber to count graphic objects on page 11 of a PDF and
+// write the total to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

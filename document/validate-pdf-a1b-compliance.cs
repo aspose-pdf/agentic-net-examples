@@ -1,3 +1,10 @@
+// Validate PDF for PDF/A-1B Compliance
+//
+// Shows how to use Aspose.Pdf to validate a PDF file against PDF/A‑1B standards and write any
+// non‑conformant elements to a log file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

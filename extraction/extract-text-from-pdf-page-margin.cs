@@ -1,3 +1,10 @@
+// Extract Text from PDF Page Margin
+//
+// Demonstrates loading a PDF, defining a rectangle that covers the page margins, configuring
+// TextAbsorber with LimitToPageBounds, and saving the extracted margin text to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

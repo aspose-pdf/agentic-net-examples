@@ -1,3 +1,10 @@
+// Create Searchable PDF by Adding Invisible OCR Text
+//
+// Demonstrates loading a scanned PDF, extracting OCR text (placeholder), and overlaying it as
+// invisible text using Aspose.Pdf to produce a searchable PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

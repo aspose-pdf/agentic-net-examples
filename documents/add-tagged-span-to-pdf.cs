@@ -1,3 +1,10 @@
+// Add a Tagged Span to a PDF for Accessibility
+//
+// Demonstrates loading a PDF, enabling tagged content, creating a Span element with accessibility
+// text, attaching it to the document structure, and saving the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

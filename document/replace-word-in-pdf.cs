@@ -1,3 +1,10 @@
+// Replace Text in PDF While Preserving Formatting
+//
+// Shows how to search for a specific word in a PDF and replace it with another word using
+// Aspose.Pdf, keeping the original font, size, and color.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

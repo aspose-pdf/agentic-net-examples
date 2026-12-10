@@ -1,3 +1,10 @@
+// Set Default Zoom for PDF on Open
+//
+// Demonstrates how to create a PDF, add a page, and set an OpenAction that opens the document at a
+// specific location with a 100% zoom using a GoToAction with XYZExplicitDestination.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;

@@ -1,3 +1,10 @@
+// Embed ZUGFeRD XML into PDF and Verify Extraction
+//
+// Demonstrates how to embed a ZUGFeRD invoice XML file into a PDF, convert the document to PDF/A‑3B
+// for compliance, and then extract the embedded XML to confirm it was stored correctly.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

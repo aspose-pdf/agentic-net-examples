@@ -1,3 +1,10 @@
+// Export PDF Form Data to JSON and Split into Chunks
+//
+// Shows how to export AcroForm fields from a PDF to a JSON file using Aspose.Pdf and then split the
+// JSON into multiple files, each containing up to 100 fields.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

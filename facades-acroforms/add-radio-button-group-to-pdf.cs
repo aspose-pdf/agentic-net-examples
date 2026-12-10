@@ -1,3 +1,10 @@
+// Add Radio Button Group with Default Selection to PDF
+//
+// Shows how to create a radio button group with three options in an existing PDF and set the
+// default selected option programmatically using Aspose.Pdf FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

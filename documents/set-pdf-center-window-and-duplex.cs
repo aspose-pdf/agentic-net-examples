@@ -1,3 +1,10 @@
+// Set PDF Viewer Center Window and Duplex Printing Mode
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, enable the CenterWindow option so the viewer
+// opens centered, set the duplex printing mode to flip long edge, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

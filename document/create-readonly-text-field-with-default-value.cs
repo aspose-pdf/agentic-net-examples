@@ -1,3 +1,10 @@
+// Create Read‑Only Text Field in PDF
+//
+// Shows how to add a text box form field with a default value and set it to read‑only, including
+// basic appearance settings, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using Aspose.Pdf;

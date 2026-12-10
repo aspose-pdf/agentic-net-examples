@@ -1,3 +1,10 @@
+// Create PDF with Centered Window and Document Title
+//
+// Demonstrates how to create a new PDF, add a blank page, set the window to open centered and
+// display the document title in the title bar, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

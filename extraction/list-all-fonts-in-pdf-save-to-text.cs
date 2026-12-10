@@ -1,3 +1,10 @@
+// List All Fonts in a PDF and Save to Text File
+//
+// The example opens a local PDF, retrieves every font used via Aspose.Pdf's FontUtilities, extracts
+// the font family names, and writes them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

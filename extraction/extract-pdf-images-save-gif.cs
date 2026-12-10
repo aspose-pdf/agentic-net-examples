@@ -1,3 +1,10 @@
+// Extract PDF Images and Save as GIF
+//
+// Loads a PDF with Aspose.Pdf, iterates through each page's images, converts each image to a
+// System.Drawing.Bitmap, and saves it as a GIF file in a specified output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

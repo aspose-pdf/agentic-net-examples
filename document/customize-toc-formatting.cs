@@ -1,3 +1,10 @@
+// Add Bookmark to PDF Document
+//
+// Shows how to load a PDF, create a top‑level bookmark (outline) that links to the first page, and
+// save the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

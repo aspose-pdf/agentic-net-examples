@@ -1,3 +1,10 @@
+// Extract Images from PDF and Save as JPEG
+//
+// Loads a PDF, iterates through each page, extracts embedded images and saves them as JPEG files in
+// an images folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

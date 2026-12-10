@@ -1,3 +1,10 @@
+// Add Indentation and Line Spacing to PDF Text
+//
+// Loads an existing PDF, creates a TextFragment, applies a left margin for paragraph indentation
+// and sets line spacing, then adds it to the first page and saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

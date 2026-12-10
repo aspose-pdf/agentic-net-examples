@@ -1,3 +1,10 @@
+// Extract Images from a Specific PDF Page
+//
+// Shows how to load a PDF, verify that page 20 exists, extract all images from that page, and save
+// each image as a PNG file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Text by Horizontal Position to Per-Page Files
+//
+// Loads a PDF, extracts text fragments from each page, sorts them by their X coordinate, and writes
+// the ordered text to separate .txt files per page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

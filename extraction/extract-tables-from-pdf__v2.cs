@@ -1,3 +1,10 @@
+// Extract Tables from PDF using TableAbsorber
+//
+// Shows how to open a PDF with Aspose.Pdf, apply TableAbsorber to each page to detect tables, and
+// output the count of tables found.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

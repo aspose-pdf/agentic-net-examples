@@ -1,3 +1,10 @@
+// Extract Table Rows to CSV from Tagged PDF
+//
+// Demonstrates how to locate tables in a tagged PDF using Aspose.Pdf, concatenate the text of each
+// cell in a row, and write the combined row strings to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

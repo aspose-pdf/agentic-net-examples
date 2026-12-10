@@ -1,3 +1,10 @@
+// Extract Text from PDF to TXT using TextAbsorber
+//
+// Demonstrates loading a PDF with Aspose.Pdf, extracting its plain text using TextAbsorber, and
+// saving the result to a .txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

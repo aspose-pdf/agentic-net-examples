@@ -1,3 +1,10 @@
+// Extract Images from PDF Page 8 and Save as JPEG
+//
+// The example opens a PDF, accesses page 8, iterates over its XImage resources, and saves each
+// image as a JPEG file in an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

@@ -1,3 +1,10 @@
+// Extract First Image from PDF Page and Save as JPEG
+//
+// Demonstrates loading a PDF with Aspose.Pdf, accessing the first page's image resources, and
+// saving the first encountered image as a JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

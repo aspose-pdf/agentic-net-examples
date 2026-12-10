@@ -1,3 +1,10 @@
+// Extract Subpaths to Separate SVG Files from a PDF Page
+//
+// Shows how to enable ExtractEverySubPathToSvg in SvgExtractionOptions and extract each sub‑path of
+// page 2 of a PDF into individual SVG files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

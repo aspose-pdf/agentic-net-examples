@@ -1,3 +1,10 @@
+// Extract Submit Button URLs from PDF Form
+//
+// The example opens a PDF document, checks for form fields, and lists the URLs associated with
+// submit‑button actions in the form.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

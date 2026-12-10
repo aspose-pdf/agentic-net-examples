@@ -1,3 +1,10 @@
+// Extract Header Text from PDF Using TextAbsorber
+//
+// Shows how to load a PDF, define a rectangle covering the header area, limit text extraction to
+// that region with TextAbsorber, and write the extracted header text to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

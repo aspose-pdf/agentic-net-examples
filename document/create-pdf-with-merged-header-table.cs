@@ -1,3 +1,10 @@
+// Create PDF Table with Merged Header Cells
+//
+// Shows how to generate a PDF containing a table where the first header row has a cell that spans
+// all columns, followed by regular column headers and data rows.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

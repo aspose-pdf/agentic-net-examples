@@ -1,3 +1,10 @@
+// Create PDF Table of Contents with Dot Leaders
+//
+// Demonstrates how to generate a PDF containing a table of contents where each entry includes
+// custom dot leaders between the title and page number using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

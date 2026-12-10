@@ -1,3 +1,10 @@
+// Extract Text from PDF with Column Scaling
+//
+// Shows how to load a PDF, configure a TextAbsorber with a high ScaleFactor for better column
+// detection, extract text from all pages, and write the result to a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

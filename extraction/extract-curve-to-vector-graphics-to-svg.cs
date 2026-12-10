@@ -1,3 +1,10 @@
+// Extract CurveTo Vector Graphics from PDF Page to SVG
+//
+// Loads a PDF, extracts only the CurveTo operators from page 27, and saves the resulting vector
+// graphics as an SVG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

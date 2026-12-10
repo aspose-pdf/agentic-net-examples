@@ -1,3 +1,10 @@
+// Create PDF with Roman Numeral Headings and Verify Sequence
+//
+// Generates a PDF where each section heading is prefixed with a Roman numeral, then reads the
+// document back to ensure the numerals appear in the correct sequential order.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

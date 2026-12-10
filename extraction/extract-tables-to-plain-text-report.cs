@@ -1,3 +1,10 @@
+// Extract Tables from PDF to Plain Text Report
+//
+// Shows how to use Aspose.Pdf's TableAbsorber to locate tables in a PDF, iterate through rows and
+// cells, and write each row's contents with its page number to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

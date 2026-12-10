@@ -1,3 +1,10 @@
+// Count Total Cells in PDF Tables
+//
+// Demonstrates extracting tables from a PDF with Aspose.Pdf's TableAbsorber, counting all cells
+// across the tables, and saving the total to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

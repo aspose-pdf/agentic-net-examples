@@ -1,3 +1,10 @@
+// Export PDF Form Fields to Compact JSON
+//
+// Demonstrates how to export all form fields from a PDF document to a JSON file using Aspose.Pdf
+// with compact (non‑indented) formatting.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

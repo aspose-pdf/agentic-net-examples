@@ -1,3 +1,10 @@
+// Create PDF with Multiple Page Sizes and Orientations
+//
+// Shows how to add pages of different sizes and orientations (portrait and landscape) to a single
+// PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

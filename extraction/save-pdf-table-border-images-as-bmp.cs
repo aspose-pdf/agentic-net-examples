@@ -1,3 +1,10 @@
+// Save PDF Table Border Images as BMP
+//
+// The example opens a PDF with Aspose.Pdf, iterates through each page's image resources, and saves
+// each image as a BMP file using System.Drawing.Bitmap.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF with Dynamic Table and Accessibility Tags
+//
+// Shows how to generate a PDF with a table whose rows are added dynamically from a collection and
+// how to add accessibility tags to the table using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Export AcroForm Data to XML Using MemoryStream
+//
+// Shows how to load a PDF, access its AcroForm via the Form facade, and export the form data to an
+// XML string using a MemoryStream, avoiding any intermediate files on disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

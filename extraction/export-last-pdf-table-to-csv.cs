@@ -1,3 +1,10 @@
+// Export Last Extracted PDF Table to CSV
+//
+// Shows how to use Aspose.Pdf's TableAbsorber to extract tables from a PDF, select the last table,
+// and write its contents to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

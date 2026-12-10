@@ -1,3 +1,10 @@
+// Convert PDF Pages to High-Resolution TIFF Images
+//
+// Shows how to load a PDF with Aspose.Pdf, create a TiffDevice at a specified DPI, and save each
+// page as an individual TIFF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

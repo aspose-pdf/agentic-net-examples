@@ -1,3 +1,10 @@
+// Insert High‑Resolution Image into PDF with Absolute Positioning
+//
+// Demonstrates loading a high‑resolution image, converting its pixel size to PDF points, and
+// placing it on a PDF page at specific X/Y coordinates using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

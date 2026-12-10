@@ -1,3 +1,10 @@
+// Extract Images from PDF and Save to Folder
+//
+// Loads a PDF file, iterates through each page's image resources, and saves each image as a PNG
+// file in a designated output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

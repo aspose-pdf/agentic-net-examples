@@ -1,3 +1,10 @@
+// Extract Images from PDF with Page and Index Prefix
+//
+// Loads a PDF with Aspose.Pdf, iterates through each page, extracts embedded images, and saves them
+// to a folder using filenames prefixed by page number and image index.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

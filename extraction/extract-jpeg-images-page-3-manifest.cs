@@ -1,3 +1,10 @@
+// Extract JPEG Images from Page 3 and Create Manifest
+//
+// Loads a PDF, extracts JPEG images located on the third page, saves them to a folder, and writes a
+// manifest text file listing the saved image filenames.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

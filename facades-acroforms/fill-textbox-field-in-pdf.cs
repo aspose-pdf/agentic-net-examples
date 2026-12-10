@@ -1,3 +1,10 @@
+// Fill TextBox Form Field in PDF using Aspose.Pdf
+//
+// Demonstrates how to load a PDF, fill a textbox AcroForm field with a string value using the Form
+// facade, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

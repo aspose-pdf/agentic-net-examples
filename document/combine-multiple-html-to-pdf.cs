@@ -1,3 +1,10 @@
+// Create PDF from Multiple HTML Strings with Custom Page Size
+//
+// Demonstrates how to render several HTML strings into individual PDF pages using Aspose.Pdf, apply
+// a fixed A4 page size, and merge them into a single PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

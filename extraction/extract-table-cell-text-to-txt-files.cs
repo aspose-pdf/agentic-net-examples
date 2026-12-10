@@ -1,3 +1,10 @@
+// Extract Table Cell Text to Individual TXT Files
+//
+// Loads a tagged PDF, finds all tables, extracts the visible text from each header and data cell,
+// and saves each cell's content to a separate .txt file named by table and cell index.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

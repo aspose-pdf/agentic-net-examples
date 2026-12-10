@@ -1,3 +1,9 @@
+// Export PDF Form Field Value to JSON via MemoryStream
+//
+// Loads a PDF, reads a specific form field value, and serializes it to JSON using a MemoryStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

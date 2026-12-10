@@ -1,3 +1,10 @@
+// Check PDF Encryption Status and Write to File
+//
+// Shows how to load a PDF using Aspose.Pdf, detect if it is encrypted, and write the encryption
+// status to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

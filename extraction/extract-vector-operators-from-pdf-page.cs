@@ -1,3 +1,10 @@
+// Extract Vector Operators from PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, access page 15, retrieve its content operators, and
+// write each operator sequence to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

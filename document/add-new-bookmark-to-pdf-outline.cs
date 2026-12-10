@@ -1,3 +1,10 @@
+// Insert New Bookmark into PDF Outline
+//
+// Shows how to add a top‑level outline (bookmark) to an existing PDF, place it at a specific index
+// in the outline hierarchy, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

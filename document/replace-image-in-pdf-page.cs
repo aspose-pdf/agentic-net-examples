@@ -1,3 +1,10 @@
+// Replace Image on PDF Page
+//
+// Shows how to replace an existing raster image on a specific PDF page with a new image while
+// preserving its layout (position, size, rotation) using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

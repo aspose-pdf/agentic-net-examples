@@ -1,3 +1,10 @@
+// Set PDF to Open in Full‑Screen Mode
+//
+// Demonstrates loading a PDF with Aspose.Pdf, setting the document's PageMode to FullScreen, and
+// saving the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

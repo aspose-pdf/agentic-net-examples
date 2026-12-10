@@ -1,3 +1,10 @@
+// Extract Pure Text from PDF and Remove Line Breaks
+//
+// Loads a PDF, extracts raw text using Pure mode, removes line‑breaks and extra spaces, and writes
+// the cleaned text to a TXT file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Text from Page 8 and Reduce Font Size by 30%
+//
+// Demonstrates loading a PDF, extracting text only from page 8 using a TextFragmentAbsorber,
+// decreasing each fragment's font size by 30%, and saving the resulting text to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

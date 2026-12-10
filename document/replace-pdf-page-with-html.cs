@@ -1,3 +1,10 @@
+// Replace PDF Page with HTML‑Generated Page
+//
+// Shows how to replace a specific page in an existing PDF with a new page created from HTML using
+// Aspose.Pdf's HTML‑to‑PDF conversion.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

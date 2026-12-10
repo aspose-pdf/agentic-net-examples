@@ -1,3 +1,10 @@
+// Add Semi-Transparent Background Color to PDF Page
+//
+// Shows how to add a semi‑transparent light‑gray rectangle as a background to the first page of a
+// PDF using Aspose.Pdf drawing objects.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

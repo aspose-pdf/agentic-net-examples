@@ -1,3 +1,10 @@
+// Extract PDF Text to Markdown
+//
+// Loads a PDF file, extracts all its text using Aspose.Pdf's TextAbsorber, and saves the extracted
+// content as a markdown (.md) file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Encrypt PDF with AES‑128 and forbid all permissions
+//
+// Demonstrates how to load a PDF, apply AES‑128 encryption with a user and owner password, disable
+// all permissions, and save the protected document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

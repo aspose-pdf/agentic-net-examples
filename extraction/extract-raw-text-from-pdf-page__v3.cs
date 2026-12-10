@@ -1,3 +1,10 @@
+// Extract Raw Text from a Specific PDF Page
+//
+// Demonstrates loading a PDF, selecting page 17, and extracting its raw text content using
+// Aspose.Pdf's TextAbsorber in Raw formatting mode, then saving the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

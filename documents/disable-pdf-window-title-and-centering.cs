@@ -1,3 +1,10 @@
+// Disable PDF Window Title and Centering
+//
+// Shows how to load a PDF with Aspose.Pdf, turn off the CenterWindow and DisplayDocTitle options,
+// and save the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

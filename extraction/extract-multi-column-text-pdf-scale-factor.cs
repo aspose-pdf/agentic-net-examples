@@ -1,3 +1,10 @@
+// Extract Multi-Column Text from PDF Using ScaleFactor
+//
+// The example loads a PDF, configures a TextAbsorber with a reduced ScaleFactor to improve
+// multi‑column detection, extracts text from all pages, and writes the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

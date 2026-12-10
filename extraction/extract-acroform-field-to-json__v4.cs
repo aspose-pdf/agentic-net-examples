@@ -1,3 +1,10 @@
+// Extract AcroForm Field Value to JSON
+//
+// Loads a PDF document, reads the value of the AcroForm field named "CustomerName", and writes that
+// value to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

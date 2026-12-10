@@ -1,3 +1,10 @@
+// Set PDF Expiration with JavaScript
+//
+// Shows how to embed JavaScript in a PDF using Aspose.Pdf to make the document automatically expire
+// on a specified date when opened.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

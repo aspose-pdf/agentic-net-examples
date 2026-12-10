@@ -1,3 +1,10 @@
+// Extract PDF Vector Elements as Individual SVG Files
+//
+// Demonstrates how to use GraphicsAbsorber to collect vector graphics from the first page of a PDF
+// and save each element as a separate SVG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

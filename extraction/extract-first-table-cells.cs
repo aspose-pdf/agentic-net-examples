@@ -1,3 +1,10 @@
+// Extract First Table Cells to Text File
+//
+// Demonstrates how to locate the first table in a tagged PDF using Aspose.Pdf, retrieve each cell's
+// text, and write the reconstructed rows to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

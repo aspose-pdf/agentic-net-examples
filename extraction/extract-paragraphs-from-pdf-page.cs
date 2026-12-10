@@ -1,3 +1,10 @@
+// Extract Paragraphs from a Specific PDF Page
+//
+// Shows how to load a PDF, use TextFragmentAbsorber to extract text from page 4, and write the
+// extracted paragraphs to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

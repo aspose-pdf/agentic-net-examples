@@ -1,3 +1,10 @@
+// Export PDF Form Fields to CSV
+//
+// Shows how to read all form fields from a PDF using Aspose.Pdf and write each field's name and
+// value to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

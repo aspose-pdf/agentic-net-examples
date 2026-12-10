@@ -1,3 +1,10 @@
+// Combine Extracted PDF Tables into a Single CSV
+//
+// Shows how to use Aspose.Pdf's TableAbsorber to extract all tables from a PDF in document order
+// and merge them into one CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

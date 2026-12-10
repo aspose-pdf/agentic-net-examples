@@ -1,3 +1,10 @@
+// Export Installed Font Names to CSV
+//
+// Retrieves all installed system font families, builds a properly quoted CSV line, and writes the
+// list to a Fonts.csv file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

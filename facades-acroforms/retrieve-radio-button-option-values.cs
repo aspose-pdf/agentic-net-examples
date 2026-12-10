@@ -1,3 +1,10 @@
+// Retrieve Radio Button Group Options and Store in Hashtable
+//
+// Demonstrates loading a PDF, extracting all option values of a radio button group using
+// Form.GetButtonOptionValues, and placing them into a Hashtable for quick index lookup.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections;

@@ -1,3 +1,10 @@
+// Extract Second Image from PDF Page and Save as JPEG
+//
+// Shows how to load a PDF with Aspose.Pdf, retrieve the second image on the first page, and save it
+// as a JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

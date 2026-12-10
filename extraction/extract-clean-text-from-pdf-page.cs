@@ -1,3 +1,10 @@
+// Extract Clean Text from Specific PDF Page
+//
+// Demonstrates loading a PDF, extracting pure formatted text from page 18 using TextAbsorber, and
+// saving the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

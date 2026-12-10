@@ -1,3 +1,10 @@
+// Check if PDF Requires an Open Password
+//
+// Loads a PDF using Aspose.Pdf, determines whether an open password is required, and writes the
+// boolean result to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

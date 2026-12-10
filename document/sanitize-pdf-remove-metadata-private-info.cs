@@ -1,3 +1,10 @@
+// Remove Search Index and Private Info from PDF
+//
+// Demonstrates how to enable the RemoveSearchIndexAndPrivateInfo flag to clear PDF metadata using
+// Aspose.Pdf's hidden‑data sanitization feature and save the sanitized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

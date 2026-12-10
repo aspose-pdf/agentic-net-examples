@@ -1,3 +1,10 @@
+// Export PDF Form Data to XML (FDF)
+//
+// Shows how to load a PDF document, use the Form facade, and export all AcroForm field values to an
+// XML‑based FDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

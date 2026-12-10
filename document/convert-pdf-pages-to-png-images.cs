@@ -1,3 +1,10 @@
+// Sanitize PDF and Convert Pages to PNG Images
+//
+// Shows how to remove hidden data from a PDF using HiddenDataSanitizer and then render each page as
+// a separate PNG image file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

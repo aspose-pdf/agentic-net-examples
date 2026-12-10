@@ -1,3 +1,10 @@
+// Export First Table from PDF to CSV
+//
+// Shows how to use Aspose.Pdf's TableAbsorber to locate the first table in a PDF document and write
+// its contents to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

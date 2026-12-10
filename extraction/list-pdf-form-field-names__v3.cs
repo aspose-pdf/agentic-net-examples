@@ -1,3 +1,10 @@
+// List PDF Form Field Names
+//
+// Shows how to open a PDF with Aspose.Pdf, access its interactive form, and output the names of all
+// form fields present in the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

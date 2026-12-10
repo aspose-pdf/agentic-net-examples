@@ -1,3 +1,10 @@
+// Extract Images from Page 4 and Write Manifest
+//
+// Shows how to load a PDF with Aspose.Pdf, retrieve images from the fourth page, and generate a
+// text manifest listing each image's index.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

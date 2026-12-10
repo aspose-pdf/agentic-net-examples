@@ -1,3 +1,10 @@
+// Create and Sanitize PDF Headings with Aspose.Pdf
+//
+// Demonstrates how to generate a tagged PDF containing hierarchical headings and then produce a
+// sanitized version that retains only the heading structure and numbering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

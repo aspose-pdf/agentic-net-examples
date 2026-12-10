@@ -1,3 +1,10 @@
+// Extract and Order PDF Text by Y-Coordinate per Page
+//
+// Loads a PDF, extracts text fragments from each page, sorts them top-to-bottom using their Y
+// coordinates, and saves the ordered text to separate .txt files per page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

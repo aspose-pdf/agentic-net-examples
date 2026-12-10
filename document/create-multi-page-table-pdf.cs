@@ -1,3 +1,10 @@
+// Create Multi‑Page Table in PDF with Aspose.Pdf
+//
+// Shows how to generate a PDF containing a table that automatically flows across multiple pages,
+// with a repeating header row, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

@@ -1,3 +1,10 @@
+// Add Pop‑up Note Annotation to PDF
+//
+// Demonstrates how to load a PDF, create a TextAnnotation (pop‑up note) with a title and contents,
+// place it on a page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

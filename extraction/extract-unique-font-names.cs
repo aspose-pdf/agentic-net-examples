@@ -1,3 +1,10 @@
+// Extract Unique Font Names from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, retrieve all fonts, collect distinct font names
+// (case‑insensitive), and write them to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

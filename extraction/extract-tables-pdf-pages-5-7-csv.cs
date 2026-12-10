@@ -1,3 +1,10 @@
+// Extract Tables from PDF Pages 5‑7 to CSV
+//
+// Demonstrates how to use Aspose.Pdf to absorb tables from specific PDF pages (5‑7) and write the
+// extracted data to a single CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

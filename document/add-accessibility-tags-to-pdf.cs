@@ -1,3 +1,10 @@
+// Add Accessibility Tags to PDF (Headings, Paragraphs, Table)
+//
+// Demonstrates how to load a PDF, enable tagged content, and add accessibility tags such as
+// headings, paragraphs, and a table with proper structure and alternative text using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

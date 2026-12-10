@@ -1,3 +1,10 @@
+// Create 5x7 Inch Postcard PDF
+//
+// Demonstrates how to generate a PDF with a custom 5x7‑inch page size and add a simple text
+// fragment using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

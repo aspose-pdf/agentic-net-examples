@@ -1,3 +1,10 @@
+// Add Custom Footer with Page Numbers to PDF
+//
+// Shows how to insert a centered footer on each PDF page that displays "Page X of Y" using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export PDF Form Data to JSON and Deserialize in C#
+//
+// Demonstrates exporting AcroForm fields from a PDF to a JSON file using Aspose.Pdf and
+// deserializing the JSON into a strongly-typed C# object with Json.NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

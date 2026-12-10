@@ -1,3 +1,10 @@
+// Export PDF Tables to CSV with Cell Count
+//
+// Loads a tagged PDF, extracts all table structures, iterates through each row and its cells, and
+// writes the data to a CSV file while adding a column that records the number of cells in each row.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

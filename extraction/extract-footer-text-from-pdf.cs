@@ -1,3 +1,10 @@
+// Extract Footer Text from PDF
+//
+// Demonstrates how to load a PDF, define a footer rectangle, configure TextSearchOptions with
+// page‑bounds limits, and extract only the footer text using TextAbsorber.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

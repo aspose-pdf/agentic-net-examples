@@ -1,3 +1,10 @@
+// Encrypt PDF with RC4 40‑bit and forbid all permissions
+//
+// The example loads a PDF, applies encryption using RC4 40‑bit with user and owner passwords,
+// forbids all permissions, and saves the encrypted file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

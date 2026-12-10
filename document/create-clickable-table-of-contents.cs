@@ -1,3 +1,10 @@
+// Create Clickable Table of Contents in PDF
+//
+// Demonstrates how to generate a PDF with a Table of Contents where each entry is a clickable link
+// that jumps to the corresponding section heading using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

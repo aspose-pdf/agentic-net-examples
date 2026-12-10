@@ -1,3 +1,10 @@
+// Export PDF Page Dimensions and Table Count to CSV
+//
+// The example opens a PDF using Aspose.Pdf, iterates through each page to obtain its width, height,
+// and the number of Table objects, and writes these details to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

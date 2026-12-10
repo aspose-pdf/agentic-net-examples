@@ -1,3 +1,10 @@
+// Extract Table Data from PDF to CSV
+//
+// Demonstrates how to traverse the tagged structure of a PDF to locate tables, rows, and cells,
+// extract their text, and write the data to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,11 @@
+// Sanitize PDF by Removing Embedded JavaScript
+//
+// The example loads a PDF, optionally deletes attached files, configures
+// HiddenDataSanitizationOptions to remove JavaScript actions, sanitizes the document, and saves the
+// cleaned PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

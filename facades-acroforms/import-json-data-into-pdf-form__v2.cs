@@ -1,3 +1,10 @@
+// Import XML Data into PDF Form with Missing Field Error Handling
+//
+// Shows how to import form data from an XML file into a PDF using Aspose.Pdf.Facades.Form and catch
+// FormException to log the name of any missing form field.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

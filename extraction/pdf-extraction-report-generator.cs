@@ -1,3 +1,10 @@
+// Generate PDF Extraction Report with Page, Font, and Table Counts
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, count the total pages, distinct fonts, and tables
+// in a tagged PDF, and write a summary report to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

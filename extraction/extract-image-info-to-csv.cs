@@ -1,3 +1,10 @@
+// Extract Image Information from PDF Page to CSV
+//
+// Loads a PDF, applies ImagePlacementAbsorber to a specific page, and writes each image's filename,
+// DPI, and rectangle coordinates to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Generate Crash Report to Specified Directory with Aspose.Pdf
+//
+// Shows how to configure CrashReportOptions to output a crash report to a custom folder and verify
+// that the report file is created after an exception.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

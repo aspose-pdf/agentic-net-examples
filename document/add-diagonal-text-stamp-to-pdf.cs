@@ -1,3 +1,10 @@
+// Add Diagonal Text Stamp to PDF Pages
+//
+// Shows how to load a PDF, iterate through its pages, and add a rotated text stamp (e.g.,
+// CONFIDENTIAL) across each page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

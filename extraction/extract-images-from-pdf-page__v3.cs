@@ -1,3 +1,10 @@
+// Extract Images from PDF Page Using ImagePlacementAbsorber
+//
+// Demonstrates how to locate all images on page 7 of a PDF with Aspose.Pdf's ImagePlacementAbsorber
+// and save each image as a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging; // ImageFormat for XImage.Save

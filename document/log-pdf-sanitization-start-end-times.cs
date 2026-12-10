@@ -1,3 +1,10 @@
+// Sanitize PDF by Removing Metadata and Annotations with Audit Logging
+//
+// Demonstrates how to clean a PDF by clearing its metadata and annotations, then saving the
+// sanitized file while recording start and end timestamps for each step in an audit log.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

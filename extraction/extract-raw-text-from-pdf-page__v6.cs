@@ -1,3 +1,10 @@
+// Extract Raw Text from a Specific PDF Page
+//
+// Loads a PDF, extracts the raw text stream of a given page using TextAbsorber with Raw formatting,
+// and writes the result to a UTF‑8 text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

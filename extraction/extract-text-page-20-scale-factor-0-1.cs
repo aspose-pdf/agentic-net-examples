@@ -1,3 +1,10 @@
+// Extract Text from Page 20 with Reduced Scale Factor
+//
+// The example loads a PDF, sets TextExtractionOptions.ScaleFactor to 0.1, extracts text from page
+// 20 using a TextAbsorber, and writes the extracted content to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

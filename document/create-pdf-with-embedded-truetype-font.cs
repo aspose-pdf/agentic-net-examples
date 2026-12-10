@@ -1,3 +1,10 @@
+// Create PDF with Embedded TrueType Font
+//
+// Demonstrates how to register a TrueType font, set it to be embedded, and generate a PDF using
+// Aspose.Pdf so the text renders consistently on any device.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

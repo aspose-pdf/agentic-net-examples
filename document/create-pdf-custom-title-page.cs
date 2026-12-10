@@ -1,3 +1,10 @@
+// Create PDF Title Page with Custom Font and Color
+//
+// Demonstrates creating a new PDF, adding a title page with a light‑gray background, and placing a
+// centered title using a custom font, size, and color.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

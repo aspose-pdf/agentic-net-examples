@@ -1,3 +1,10 @@
+// Add Watermark Artifact Layer to PDF Pages
+//
+// Demonstrates how to create a watermark artifact as an optional‑content layer, apply it to each
+// page of an existing PDF, and save the merged result using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

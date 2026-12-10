@@ -1,3 +1,10 @@
+// Extract Selected Dropdown Value to CSV
+//
+// Loads a PDF, reads the selected option of a ComboBox (dropdown) form field named "dropdown1", and
+// writes the field name and value to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Images from PDF and Save with Order Number
+//
+// Loads a PDF using Aspose.Pdf, iterates through each page's image resources, and saves each image
+// to disk with a filename that reflects its extraction order.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

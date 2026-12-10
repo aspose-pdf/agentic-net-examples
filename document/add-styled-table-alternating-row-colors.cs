@@ -1,3 +1,11 @@
+// Add Styled Table with Borders and Alternating Row Colors to PDF
+//
+// Shows how to create a three‑column table, apply outer and cell borders, style the header, add
+// alternating background colors for data rows, and insert the table into a PDF page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

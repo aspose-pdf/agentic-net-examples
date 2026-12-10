@@ -1,3 +1,11 @@
+// Sanitize PDF Hidden Data While Keeping Metadata
+//
+// Demonstrates how to configure Aspose.Pdf's HiddenDataSanitizer to remove all hidden content from
+// a PDF while preserving the document metadata. The example also shows how to delete embedded files
+// before sanitization.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

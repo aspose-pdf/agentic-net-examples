@@ -1,3 +1,10 @@
+// Extract Table Cell Text from PDF using Aspose.Pdf
+//
+// Demonstrates how to load a PDF, use TableAbsorber to extract tables, and combine text fragments
+// from each cell to reconstruct the full cell content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

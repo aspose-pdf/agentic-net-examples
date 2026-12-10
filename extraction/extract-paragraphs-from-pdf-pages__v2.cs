@@ -1,3 +1,10 @@
+// Extract Paragraphs from Specific PDF Pages
+//
+// Shows how to load a PDF, extract text from pages 36 and 37 using TextAbsorber (as a
+// ParagraphAbsorber alternative), merge the extracted content, and save it to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

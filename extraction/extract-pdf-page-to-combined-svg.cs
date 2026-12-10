@@ -1,3 +1,10 @@
+// Extract PDF Page to Combined SVG
+//
+// Shows how to extract a specific PDF page (page 17) as a combined SVG file using Aspose.Pdf's
+// SvgExtractor with default options and save the output to a folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

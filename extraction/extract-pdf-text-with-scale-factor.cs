@@ -1,3 +1,11 @@
+// Extract PDF Text with ScaleFactor for Wide Columns
+//
+// Demonstrates loading a PDF, configuring TextAbsorber with a ScaleFactor of 2.0 to improve
+// extraction from wide columns, extracting text from all pages, and saving the result to a text
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

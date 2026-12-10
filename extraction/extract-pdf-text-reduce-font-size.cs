@@ -1,3 +1,10 @@
+// Extract PDF Text and Reduce Font Size of Fragments
+//
+// Demonstrates loading a PDF, using TextFragmentAbsorber to extract individual text fragments,
+// decreasing each fragment's font size, and saving the combined text to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

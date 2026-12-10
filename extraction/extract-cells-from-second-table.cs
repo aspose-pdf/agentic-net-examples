@@ -1,3 +1,10 @@
+// Extract Cells from Second Table in Tagged PDF
+//
+// Shows how to locate the second table in a tagged PDF document and write each cell's text to a
+// plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;
