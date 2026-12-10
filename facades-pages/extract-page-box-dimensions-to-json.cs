@@ -1,3 +1,10 @@
+// Extract CropBox and MediaBox of a PDF Page to JSON
+//
+// Loads a PDF, reads the CropBox and MediaBox of page 7, and writes those dimensions to a formatted
+// JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

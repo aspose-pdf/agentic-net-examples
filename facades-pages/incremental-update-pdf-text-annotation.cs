@@ -1,3 +1,10 @@
+// Save PDF with Incremental Update Using Aspose.Pdf
+//
+// Demonstrates copying a PDF, adding a text annotation, and saving the document with incremental
+// update mode to preserve the original file structure.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

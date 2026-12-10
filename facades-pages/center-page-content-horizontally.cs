@@ -1,3 +1,10 @@
+// Center Text on Second PDF Page
+//
+// Shows how to load a PDF, access the second page, and add a text fragment that is horizontally
+// centered using the Alignment property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

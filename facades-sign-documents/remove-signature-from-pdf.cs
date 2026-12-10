@@ -1,3 +1,10 @@
+// Remove Signature from PDF
+//
+// Demonstrates how to bind a signed PDF, remove a specific digital signature by name, and save the
+// resulting unsigned document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

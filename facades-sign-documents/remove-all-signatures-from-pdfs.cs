@@ -1,3 +1,10 @@
+// Remove All Signatures from PDFs Recursively
+//
+// Shows how to walk through a directory tree, find PDF files and strip every digital signature from
+// each document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

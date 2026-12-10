@@ -1,3 +1,9 @@
+// List Signature Names in a PDF Document
+//
+// Shows how to retrieve all digital signature names from a PDF file using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

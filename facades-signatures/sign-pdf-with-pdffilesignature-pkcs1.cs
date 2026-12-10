@@ -1,3 +1,10 @@
+// Sign PDF with PdfFileSignature and PKCS#1
+//
+// Demonstrates adding a signature field, binding the PDF to PdfFileSignature, creating a PKCS#1
+// signature using an X509 certificate, and saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

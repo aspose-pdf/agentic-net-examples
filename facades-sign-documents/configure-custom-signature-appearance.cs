@@ -1,3 +1,10 @@
+// Sign PDF with Custom Appearance (Foreground Image & Background Color)
+//
+// Demonstrates how to configure SignatureCustomAppearance to set a background colour and draw a
+// foreground image, then apply a visible PKCS7 signature to a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for Rectangle used by PdfFileSignature.Sign

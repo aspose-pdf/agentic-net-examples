@@ -1,3 +1,10 @@
+// Add Invisible PKCS#7 Signature to PDF
+//
+// Demonstrates how to create an invisible signature field, apply a PKCS#7 signature from a .pfx
+// certificate, and save the signed PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

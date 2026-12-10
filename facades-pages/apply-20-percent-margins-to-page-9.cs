@@ -1,3 +1,10 @@
+// Apply 20% Margins to a Specific PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, compute 20% of a page's width and height, set those
+// values as margins on page 9, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

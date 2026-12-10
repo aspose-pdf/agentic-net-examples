@@ -1,3 +1,10 @@
+// Extract and Save PDF Signature Certificates
+//
+// Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfFileSignature, enumerate all digital
+// signatures, extract each signature's X509 certificate, and save the certificates to files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

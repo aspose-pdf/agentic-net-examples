@@ -1,3 +1,10 @@
+// Zoom Page and Add Centered Text Stamp at Specific Point
+//
+// Shows how to apply a 200% zoom to page 4 of a PDF and place a centered text stamp at coordinates
+// (1,2) on the same page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

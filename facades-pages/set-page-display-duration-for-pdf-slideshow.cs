@@ -1,3 +1,10 @@
+// Set Per-Page Display Duration for PDF Slideshow
+//
+// Shows how to assign a custom display duration to each page of a PDF, creating a timed slideshow
+// using Aspose.Pdf's PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

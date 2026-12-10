@@ -1,3 +1,10 @@
+// Retrieve CropBox of a PDF Page and Export to CSV
+//
+// Shows how to open a PDF with PdfPageEditor, obtain the crop box of page 4, and write its
+// coordinates and dimensions to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

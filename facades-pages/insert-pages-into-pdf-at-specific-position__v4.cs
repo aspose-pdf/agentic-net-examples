@@ -1,3 +1,10 @@
+// Insert Pages from One PDF into Another at a Specific Position
+//
+// Shows how to insert pages 1‑3 from a source PDF into a target PDF at page 41 and save the result
+// as a new combined PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

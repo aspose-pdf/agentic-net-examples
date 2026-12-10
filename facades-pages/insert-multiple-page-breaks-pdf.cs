@@ -1,3 +1,10 @@
+// Insert Multiple Page Breaks into PDF using PdfFileEditor
+//
+// Demonstrates how to insert several blank pages (page breaks) at specific positions in an existing
+// PDF by using Aspose.Pdf.Facades.PdfFileEditor and a temporary one‑page blank PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

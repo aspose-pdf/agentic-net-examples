@@ -1,3 +1,10 @@
+// Resize Specific PDF Pages and Shift Origin
+//
+// Demonstrates how to select a range of pages with PdfPageEditor, resize them to Letter dimensions,
+// and move the content origin of a particular page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

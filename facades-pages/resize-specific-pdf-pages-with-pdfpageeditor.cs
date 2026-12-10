@@ -1,3 +1,10 @@
+// Resize Specific PDF Pages Using PdfPageEditor
+//
+// Shows how to open a PDF, change the size of pages 2‑5 to Letter dimensions, bind the document to
+// PdfPageEditor, set the ProcessPages range, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

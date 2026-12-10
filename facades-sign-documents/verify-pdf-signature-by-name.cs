@@ -1,3 +1,10 @@
+// Verify Specific Signature in PDF
+//
+// Shows how to load a PDF with Aspose.Pdf.Facades and check whether a signature named
+// 'ContractSigner' exists and is valid using the VerifySigned method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

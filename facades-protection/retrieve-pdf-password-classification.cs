@@ -1,3 +1,10 @@
+// Retrieve PDF Password Classification with PdfFileInfo
+//
+// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfFileInfo, read its PasswordType (None,
+// User, Owner, Both) and write the result to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

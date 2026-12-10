@@ -1,3 +1,10 @@
+// Apply Cover Transition to PDF Page
+//
+// Shows how to set a Cover page transition with a 1‑second duration on page 4 of a PDF using
+// Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

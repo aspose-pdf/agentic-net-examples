@@ -1,3 +1,10 @@
+// Generate PDF Encryption Summary CSV
+//
+// Scans a folder of PDF files, detects whether each file is encrypted, extracts the encryption
+// algorithm and permission flags (when possible), and writes the results to a CSV summary file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

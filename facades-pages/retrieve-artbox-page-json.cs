@@ -1,3 +1,10 @@
+// Retrieve ArtBox of a PDF Page and Save to JSON
+//
+// Shows how to open a PDF with PdfPageEditor, obtain the ArtBox of page 2, and serialize its
+// dimensions to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

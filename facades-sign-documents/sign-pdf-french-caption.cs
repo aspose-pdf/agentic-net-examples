@@ -1,3 +1,10 @@
+// Digitally Sign PDF with French Caption
+//
+// Demonstrates applying a PKCS#7 digital signature to a PDF and configuring the signature
+// appearance locale to French using SignatureCustomAppearance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Globalization;

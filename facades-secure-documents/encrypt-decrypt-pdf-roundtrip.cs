@@ -1,3 +1,10 @@
+// Encrypt and Decrypt PDF with Round‑Trip Verification
+//
+// Shows how to encrypt a PDF with AES‑256 using Aspose.Pdf, decrypt it, and confirm that the
+// original and decrypted files are identical by comparing SHA‑256 hashes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

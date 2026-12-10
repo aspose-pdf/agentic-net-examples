@@ -1,3 +1,10 @@
+// Apply Zoom to Selected PDF Pages
+//
+// Shows how to specify non‑consecutive pages with the ProcessPages array and apply a common zoom
+// factor using Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

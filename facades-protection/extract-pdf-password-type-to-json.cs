@@ -1,3 +1,10 @@
+// Extract PDF Password Type and Save as JSON Metadata
+//
+// Demonstrates how to bind a PDF with PdfFileInfo, read its PasswordType enumeration, and write the
+// information to a JSON metadata file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Rotate Page 4 by 180 Degrees Using PdfPageEditor
+//
+// Shows how to rotate the fourth page of a PDF document by 180° directly with
+// Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Apply Page Transition to Specific PDF Pages
+//
+// Shows how to use Aspose.Pdf.Facades.PdfPageEditor to set a transition type and duration on
+// selected pages of a PDF and then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

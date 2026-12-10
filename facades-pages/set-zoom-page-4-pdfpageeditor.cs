@@ -1,3 +1,10 @@
+// Set Zoom for Page 4 Using PdfPageEditor
+//
+// Shows how to open a PDF with PdfPageEditor, target page 4, apply a 0.6 zoom factor (60 % scale)
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

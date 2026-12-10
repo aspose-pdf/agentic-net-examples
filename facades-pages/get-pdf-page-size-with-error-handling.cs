@@ -1,3 +1,10 @@
+// Get PDF Page Size with Error Handling
+//
+// Demonstrates retrieving the size of a PDF page using Aspose.Pdf.Facades.PdfPageEditor and safely
+// handling requests for non‑existent pages with try‑catch blocks.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

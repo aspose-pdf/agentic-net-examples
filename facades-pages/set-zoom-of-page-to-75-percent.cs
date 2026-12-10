@@ -1,3 +1,10 @@
+// Set Page Zoom to 75% Using PdfPageEditor
+//
+// Demonstrates how to set the initial view zoom of a specific PDF page (page 5) to 75% using
+// Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

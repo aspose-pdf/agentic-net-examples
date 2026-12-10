@@ -1,3 +1,10 @@
+// Create Visible PDF Signature with Semi‑Transparent Background
+//
+// Demonstrates how to add a visible digital signature field to a PDF and customize its appearance
+// with a semi‑transparent background color using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

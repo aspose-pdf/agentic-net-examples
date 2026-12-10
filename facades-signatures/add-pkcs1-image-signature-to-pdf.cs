@@ -1,3 +1,10 @@
+// Add PKCS#1 Image Signature to PDF
+//
+// Shows how to bind a PDF, create a PKCS#1 signature that uses an image as its visual appearance,
+// and save the signed PDF using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // Rectangle

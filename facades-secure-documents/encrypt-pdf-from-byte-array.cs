@@ -1,3 +1,10 @@
+// Encrypt PDF with AES‑256 from Byte Array
+//
+// Demonstrates loading a PDF from a byte array, applying AES‑256 encryption with user and owner
+// passwords, and returning the encrypted PDF as a byte array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

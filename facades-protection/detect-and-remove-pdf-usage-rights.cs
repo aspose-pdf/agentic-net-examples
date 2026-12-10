@@ -1,3 +1,10 @@
+// Detect and Remove PDF Usage Rights
+//
+// Demonstrates how to bind a PDF with PdfFileSignature, check for extended usage rights, remove
+// them if present, and save the resulting PDF without those rights.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

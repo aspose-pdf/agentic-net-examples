@@ -1,3 +1,10 @@
+// Decrypt PDF Using Owner Password with Aspose.Pdf
+//
+// Shows how to open an encrypted PDF with its owner password and save it as an unencrypted file
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

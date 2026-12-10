@@ -1,3 +1,10 @@
+// Sign PDF with PKCS#7 Signature at Top of First Page
+//
+// Demonstrates loading a PDF, adding a signature field positioned at the top of the first page,
+// applying a PKCS#7 digital signature, and saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

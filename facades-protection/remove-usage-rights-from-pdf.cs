@@ -1,3 +1,10 @@
+// Remove Usage Rights from PDF
+//
+// Shows how to load a PDF with PdfFileSignature, detect Adobe usage rights, remove them if present,
+// and save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

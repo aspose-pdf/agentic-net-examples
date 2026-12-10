@@ -1,3 +1,10 @@
+// Create PDF Slideshow with Page Transitions
+//
+// Shows how to apply page transition effects and set display durations for each page to turn a PDF
+// into a slideshow using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

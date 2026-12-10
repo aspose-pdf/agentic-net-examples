@@ -1,3 +1,10 @@
+// Read PDF Password Type and Save to XML
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to obtain the password protection type of
+// a PDF file and write that information to an XML document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

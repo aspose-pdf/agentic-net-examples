@@ -1,3 +1,10 @@
+// Set Zoom on Even PDF Pages
+//
+// Shows how to apply a uniform 0.8 zoom factor to all even‑numbered pages of a PDF using
+// Aspose.Pdf's PdfPageEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

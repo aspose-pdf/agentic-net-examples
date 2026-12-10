@@ -1,3 +1,10 @@
+// Merge PDFs with Uniform Page Size and Margins
+//
+// Demonstrates how to standardize page dimensions and margins for multiple PDFs using Aspose.Pdf,
+// then merge the aligned documents into a single file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

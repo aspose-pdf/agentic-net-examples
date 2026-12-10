@@ -1,3 +1,10 @@
+// Encrypt PDF with AES‑256 and Custom Permissions
+//
+// Demonstrates how to apply AES‑256 encryption to a PDF while specifying custom permissions such as
+// printing and content extraction using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

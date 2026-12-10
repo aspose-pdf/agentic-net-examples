@@ -1,3 +1,10 @@
+// Apply PDF Permissions: Enable Copy, Disable Print
+//
+// Demonstrates loading a PDF, setting security permissions to allow content extraction while
+// disabling printing, and saving the protected document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

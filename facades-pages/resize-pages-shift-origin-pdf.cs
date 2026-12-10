@@ -1,3 +1,10 @@
+// Resize Pages 3‑5 to Letter Size and Shift Origin of Page 4
+//
+// Demonstrates how to change the size of specific PDF pages to US Letter dimensions, adjust the
+// content origin of a page by modifying margins, and save the result using PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

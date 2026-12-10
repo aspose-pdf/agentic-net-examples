@@ -1,3 +1,10 @@
+// Apply Transition to Odd Pages in PDF
+//
+// Shows how to add a page transition effect only to odd‑numbered pages of a PDF using
+// Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

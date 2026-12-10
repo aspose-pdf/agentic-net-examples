@@ -1,3 +1,10 @@
+// Rotate PDF Pages Based on Landscape Metadata
+//
+// Loads a PDF, reads a custom "Landscape" metadata flag, rotates all pages 90° clockwise when the
+// flag is true, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Read PDF Encryption Info and Save to JSON
+//
+// Demonstrates how to load a PDF, retrieve its encryption status and password type using
+// Aspose.Pdf.Facades.PdfFileInfo, and write the information to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

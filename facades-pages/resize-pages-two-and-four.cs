@@ -1,3 +1,10 @@
+// Resize PDF Page Contents with Custom Margins
+//
+// Demonstrates how to resize the contents of specific PDF pages (pages 2 and 4) by applying custom
+// left and right margins using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

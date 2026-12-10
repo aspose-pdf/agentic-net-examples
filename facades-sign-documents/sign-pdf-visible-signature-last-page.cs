@@ -1,3 +1,10 @@
+// Sign PDF with Visible Signature on Last Page
+//
+// Demonstrates adding a visible PKCS#7 digital signature to the bottom‑right corner of the last
+// page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for Color and Rectangle used by PdfFileSignature

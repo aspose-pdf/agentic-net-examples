@@ -1,3 +1,10 @@
+// Remove Usage Rights from PDF and Save Cleaned Document
+//
+// Demonstrates how to bind a PDF with PdfFileSignature, detect and remove any usage rights, and
+// then save the cleaned PDF using the core Document API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

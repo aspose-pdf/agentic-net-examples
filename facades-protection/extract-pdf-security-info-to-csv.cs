@@ -1,3 +1,10 @@
+// Extract PDF Security Information and Write to CSV
+//
+// Demonstrates how to bind a PDF file to Aspose.Pdf.Facades.PdfFileInfo, read its encryption and
+// password details, and output the results into a CSV summary file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Resize Page 5 to Letter Size and Extract It
+//
+// Loads a PDF, changes page 5 to Letter dimensions, then uses PdfPageEditor to keep only that page
+// and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

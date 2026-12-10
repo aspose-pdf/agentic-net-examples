@@ -1,3 +1,10 @@
+// Rotate Second Page of PDF by 90 Degrees
+//
+// Shows how to rotate page 2 of a PDF by 90° using the PdfPageEditor.PageRotations dictionary and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

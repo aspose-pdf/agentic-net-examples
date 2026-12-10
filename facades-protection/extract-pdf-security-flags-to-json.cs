@@ -1,3 +1,10 @@
+// Extract PDF Security Flags and Save to JSON
+//
+// Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfFileInfo, read its open‑ and
+// edit‑password protection flags, and write those flags to a JSON configuration file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

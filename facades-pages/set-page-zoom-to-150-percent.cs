@@ -1,3 +1,10 @@
+// Set Zoom on Specific PDF Page
+//
+// Shows how to adjust the zoom level of page three in a PDF to 150 % using
+// Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

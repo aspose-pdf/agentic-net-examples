@@ -1,3 +1,10 @@
+// Resize PDF Pages Content to 80% Width and 90% Height
+//
+// Shows how to load a PDF, calculate margin values and use Aspose.Pdf.Facades.PdfFileEditor to
+// resize the contents of all pages to 80% of the original width and 90% of the original height.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

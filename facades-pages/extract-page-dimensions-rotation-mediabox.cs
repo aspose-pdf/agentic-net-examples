@@ -1,3 +1,10 @@
+// Extract Page Dimensions, Rotation, and MediaBox from PDF
+//
+// Demonstrates how to use PdfPageEditor and Document classes to read page size, rotation angle, and
+// media box coordinates from specific pages of a PDF and serialize the information to JSON.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

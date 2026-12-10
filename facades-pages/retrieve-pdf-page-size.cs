@@ -1,3 +1,10 @@
+// Retrieve Page 2 Size from PDF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, access the second page, obtain its width and
+// height, and log the dimensions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;               // SizeF for page dimensions

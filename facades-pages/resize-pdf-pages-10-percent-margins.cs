@@ -1,3 +1,10 @@
+// Resize PDF Pages with 10% Margins Using Aspose.Pdf
+//
+// Demonstrates loading a PDF, applying 10% margins to pages 3‑5, and saving the modified document
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

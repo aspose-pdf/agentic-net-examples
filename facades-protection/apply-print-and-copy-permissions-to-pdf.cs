@@ -1,3 +1,10 @@
+// Apply Print and Copy Permissions to PDF
+//
+// Demonstrates loading a PDF, setting document privileges to allow printing and content extraction,
+// encrypting with AES‑256, and saving the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

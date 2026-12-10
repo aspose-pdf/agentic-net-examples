@@ -1,3 +1,10 @@
+// Apply Custom Page Transitions Based on Index
+//
+// Shows how to assign different transition effects to each PDF page using
+// Aspose.Pdf.Facades.PdfPageEditor, alternating between dissolve and split transitions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

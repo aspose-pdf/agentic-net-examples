@@ -1,3 +1,10 @@
+// Resize PDF Pages with Absolute Margins
+//
+// Shows how to load a PDF, expand each page's MediaBox and CropBox by a fixed 12‑point margin, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

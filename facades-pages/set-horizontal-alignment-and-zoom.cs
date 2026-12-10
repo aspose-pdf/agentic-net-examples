@@ -1,3 +1,10 @@
+// Set Horizontal Alignment and Zoom on a PDF Page
+//
+// Demonstrates how to center a page horizontally and apply a zoom factor of 1.1 to a specific page
+// (page 35) using Aspose.Pdf's PdfPageEditor, then save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

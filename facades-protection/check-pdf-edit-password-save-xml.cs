@@ -1,3 +1,10 @@
+// Check PDF Edit Password and Save Result to XML
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, use PdfFileInfo to determine if the document has
+// an edit password, and record the result in an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

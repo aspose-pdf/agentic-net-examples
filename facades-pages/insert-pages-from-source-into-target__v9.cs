@@ -1,3 +1,10 @@
+// Insert Pages 5‑9 from Source PDF into Target PDF
+//
+// Demonstrates how to extract pages 5‑9 from a source PDF and insert them into a target PDF at a
+// specific position using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

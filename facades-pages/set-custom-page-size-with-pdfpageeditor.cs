@@ -1,3 +1,10 @@
+// Set Custom Page Size for PDF Pages
+//
+// Shows how to change the width and height of each page in a PDF by modifying the PageInfo
+// properties using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

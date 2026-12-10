@@ -1,3 +1,10 @@
+// Modify PDF Privileges and Encrypt with Aspose.Pdf
+//
+// Demonstrates setting user and owner passwords, defining print/extract permissions, and encrypting
+// a PDF using Aspose.Pdf while allowing exceptions to propagate.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

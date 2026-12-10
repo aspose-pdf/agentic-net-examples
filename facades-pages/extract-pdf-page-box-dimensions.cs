@@ -1,3 +1,10 @@
+// Extract PDF Page Box Dimensions to JSON
+//
+// Opens a PDF, iterates through each page, reads MediaBox and CropBox dimensions, and writes the
+// data to separate JSON files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

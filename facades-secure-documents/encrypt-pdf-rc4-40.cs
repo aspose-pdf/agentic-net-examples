@@ -1,3 +1,10 @@
+// Encrypt PDF with RC4‑40 using Aspose.Pdf
+//
+// Demonstrates how to load a PDF, apply RC4‑40 encryption with user and owner passwords, set
+// permissions, and save the encrypted document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

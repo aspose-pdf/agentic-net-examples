@@ -1,3 +1,10 @@
+// Apply Transition Effect to Specific PDF Pages
+//
+// Shows how to load a PDF, set a fade transition on pages 4‑6 using PdfPageEditor, and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

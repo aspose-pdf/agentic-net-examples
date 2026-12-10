@@ -1,3 +1,10 @@
+// Create PDF Backup and Add Text Stamp
+//
+// Demonstrates how to copy a PDF for backup, load it with Aspose.Pdf, add a visible text stamp to
+// the first page, and save the edited version as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

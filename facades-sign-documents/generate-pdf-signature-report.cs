@@ -1,3 +1,10 @@
+// Generate PDF Signature Verification Report
+//
+// Creates a PDF document that lists all digital signatures in a source PDF, showing each signer,
+// signing date (if available) and whether the signature is valid.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

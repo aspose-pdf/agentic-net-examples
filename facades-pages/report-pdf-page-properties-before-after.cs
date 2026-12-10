@@ -1,3 +1,11 @@
+// Generate PDF Page Properties Report with Size, Rotation, and Zoom Changes
+//
+// The example loads a PDF, records each page's size, rotation and zoom, modifies the page
+// dimensions and rotation, applies a zoom factor using PdfPageEditor, and creates a text report
+// showing the before‑and‑after values.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Extract and Rotate Selected PDF Pages
+//
+// Shows how to extract specific pages from a PDF, rotate those pages, and save the result as a new
+// PDF using Aspose.Pdf's Facades and Document APIs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

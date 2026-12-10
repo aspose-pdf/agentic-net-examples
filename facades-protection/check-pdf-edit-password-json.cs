@@ -1,3 +1,10 @@
+// Check PDF for Edit Password and Write JSON Status
+//
+// Loads a PDF, binds it to PdfFileInfo to inspect security, determines if an edit (owner) password
+// is set, and writes the boolean result to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

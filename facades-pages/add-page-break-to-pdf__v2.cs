@@ -1,3 +1,10 @@
+// Add Page Break to PDF Using PdfFileEditor
+//
+// Shows how to insert a page break into an existing PDF by using PdfFileEditor.AddPageBreak with
+// source and destination Document objects, then saving the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

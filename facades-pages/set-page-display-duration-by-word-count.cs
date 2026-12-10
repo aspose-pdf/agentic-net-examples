@@ -1,3 +1,10 @@
+// Set Per-Page Display Duration Based on Word Count
+//
+// Extracts text from each PDF page, counts the words, and assigns a display duration proportional
+// to the word count using PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

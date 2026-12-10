@@ -1,3 +1,10 @@
+// Sign PDF with Custom Font Size Appearance
+//
+// Shows how to load a PDF, create a PKCS7 digital signature with a larger font size in the visible
+// signature appearance, apply the signature to the document, and save the signed PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Remove PDF Signature by Index
+//
+// Demonstrates loading a signed PDF, enumerating its signatures, removing a specific signature
+// identified by its zero‑based index, and saving the resulting PDF using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

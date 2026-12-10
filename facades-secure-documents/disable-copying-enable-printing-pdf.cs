@@ -1,3 +1,10 @@
+// Disable Copying While Enabling Printing in PDF
+//
+// Demonstrates how to protect a PDF with Aspose.Pdf by allowing printing and disabling content
+// extraction (copying) using encryption and permission settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

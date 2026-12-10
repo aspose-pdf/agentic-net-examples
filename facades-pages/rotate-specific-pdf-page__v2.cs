@@ -1,3 +1,10 @@
+// Rotate Specific PDF Page Using PdfPageEditor
+//
+// Shows how to load a PDF, rotate page 3 by 90 degrees with PdfPageEditor, and save the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

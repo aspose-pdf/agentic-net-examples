@@ -1,3 +1,10 @@
+// Retrieve BleedBox Size of PDF Page 5
+//
+// Demonstrates how to load a PDF with PdfPageEditor, obtain the BleedBox dimensions of page 5, and
+// write the coordinates to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

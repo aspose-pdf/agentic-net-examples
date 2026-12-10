@@ -1,3 +1,10 @@
+// Apply Per-Page Zoom Levels to PDF Using PdfPageEditor
+//
+// Shows how to set a different zoom factor for each page of a PDF by iterating through pages with
+// PdfPageEditor and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

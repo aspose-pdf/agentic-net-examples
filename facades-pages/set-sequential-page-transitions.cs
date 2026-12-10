@@ -1,3 +1,10 @@
+// Apply Different Page Transitions Sequentially in a PDF
+//
+// Shows how to assign a variety of transition effects to each page of a PDF using Aspose.Pdf
+// facades, then save and optionally concatenate the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

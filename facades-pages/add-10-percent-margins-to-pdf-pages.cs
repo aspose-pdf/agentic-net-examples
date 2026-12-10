@@ -1,3 +1,10 @@
+// Batch Resize PDF Pages by 10% Margin
+//
+// Demonstrates how to use Aspose.Pdf's PdfPageEditor to scale the content of every page in a PDF to
+// 90 % (adding a 10 % margin) and save the resized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

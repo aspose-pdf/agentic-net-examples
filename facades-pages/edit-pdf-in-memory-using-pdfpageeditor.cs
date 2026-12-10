@@ -1,3 +1,10 @@
+// Add Text Annotation and Save PDF to MemoryStream
+//
+// Demonstrates loading a PDF, adding a text annotation to the first page, and saving the modified
+// document to a MemoryStream for further processing without disk I/O.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

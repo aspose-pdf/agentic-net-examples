@@ -1,3 +1,10 @@
+// Edit PDF Pages and Rotate with PdfPageEditor
+//
+// Demonstrates how to delete, add, and rotate PDF pages using Aspose.Pdf's Document and
+// PdfPageEditor classes while correctly disposing resources with using statements.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

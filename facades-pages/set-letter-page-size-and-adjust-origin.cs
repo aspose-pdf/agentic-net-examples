@@ -1,3 +1,10 @@
+// Set Letter Page Size and Adjust Origin for Specific Pages
+//
+// Shows how to use PdfPageEditor and Document classes to resize pages 6‑8 to Letter dimensions and
+// shift the origin of page 7 by 20 points.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

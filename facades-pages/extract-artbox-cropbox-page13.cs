@@ -1,3 +1,10 @@
+// Extract ArtBox and CropBox from PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, retrieve the ArtBox and CropBox of page 13, and save the
+// dimensions to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

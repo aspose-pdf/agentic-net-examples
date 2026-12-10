@@ -1,3 +1,10 @@
+// Remove All Signatures from a PDF using PdfFileSignature
+//
+// Demonstrates how to bind a PDF with PdfFileSignature, enumerate and delete all existing digital
+// signatures, verify removal, and save the unsigned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

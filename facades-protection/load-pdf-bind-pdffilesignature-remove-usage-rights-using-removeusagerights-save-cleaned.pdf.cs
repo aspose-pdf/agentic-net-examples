@@ -1,3 +1,7 @@
+// Load Pdf Bind Pdffilesignature Remove Usage Rights Using Removeusagerights Save Cleaned.Pdf
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Retrieve PDF Encryption Algorithm with Aspose.Pdf
+//
+// Shows how to detect whether a PDF is encrypted and, if so, obtain the encryption algorithm using
+// Aspose.Pdf, employing exception handling and reflection to access version‑specific properties.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Document class

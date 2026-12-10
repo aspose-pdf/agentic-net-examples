@@ -1,3 +1,10 @@
+// Resize PDF Pages with 8% Margins
+//
+// Shows how to open a PDF, apply an 8 % margin to the first three pages, and save the edited
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Page Size and Zoom for Specific PDF Pages
+//
+// Demonstrates how to change the page size of selected pages to Letter and apply a zoom factor by
+// scaling the page dimensions using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Check PDF for Absence of Digital Signatures
+//
+// Demonstrates how to use Aspose.Pdf.Facades to determine that a PDF without digital signatures
+// returns false when verified.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

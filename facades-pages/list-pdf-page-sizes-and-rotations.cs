@@ -1,3 +1,10 @@
+// List PDF Page Sizes and Rotations
+//
+// Shows how to open a PDF with Aspose.Pdf, retrieve the total page count, and write each page's
+// width, height, and rotation to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

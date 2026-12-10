@@ -1,3 +1,10 @@
+// Revert PDF Page Size to Original Dimensions
+//
+// Loads a PDF, stores the original dimensions of a specific page, changes the page size, then
+// restores the original size before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

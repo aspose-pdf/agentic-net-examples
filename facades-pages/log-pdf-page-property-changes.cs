@@ -1,3 +1,10 @@
+// Log PDF Page Modifications (Rotation, Size, Blank Detection)
+//
+// Shows how to rotate each page, resize pages to A4, detect blank pages, and log every property
+// change to a text file using Aspose.Pdf and its Facades API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

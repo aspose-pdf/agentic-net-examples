@@ -1,3 +1,10 @@
+// Decrypt PDF with Owner Password
+//
+// Demonstrates how to verify if a PDF is encrypted and then decrypt it using the owner password
+// with Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

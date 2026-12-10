@@ -1,3 +1,10 @@
+// Batch Set Individual Page Sizes for PDFs
+//
+// Demonstrates how to process a folder of PDF files and assign a specific page size to each page of
+// each document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

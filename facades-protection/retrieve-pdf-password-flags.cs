@@ -1,3 +1,10 @@
+// Retrieve PDF Open and Edit Password Flags
+//
+// The example loads a PDF, binds it to a PdfFileInfo object, and checks whether the document has an
+// open password and an edit (owner) password. The results are saved as a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Resize Even Pages with 9% Margins in PDF
+//
+// Shows how to load a PDF, apply 9% margins to every even‑numbered page, and save the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

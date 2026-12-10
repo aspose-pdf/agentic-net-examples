@@ -1,3 +1,10 @@
+// Scale Even-Numbered PDF Pages with 1.2 Zoom
+//
+// Shows how to apply a 1.2 (120%) zoom factor to all even‑numbered pages of a PDF using
+// Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

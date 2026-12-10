@@ -1,3 +1,10 @@
+// Check PDF Open Password and Generate CSV Report
+//
+// Binds each PDF to PdfFileInfo, evaluates the HasOpenPassword property, and writes the outcome to
+// a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

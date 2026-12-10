@@ -1,3 +1,10 @@
+// Retrieve PDF Page Count and Save to Text File
+//
+// Demonstrates how to bind a PDF with PdfPageEditor, obtain the total number of pages using
+// PdfFileInfo, and write the count to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

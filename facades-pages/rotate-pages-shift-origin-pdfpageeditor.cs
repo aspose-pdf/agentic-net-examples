@@ -1,3 +1,10 @@
+// Rotate Pages and Shift Origin Using PdfPageEditor
+//
+// Demonstrates how to rotate every page of a PDF by 90 degrees, shift the page origin by setting
+// margins, and then save the result using the PdfPageEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

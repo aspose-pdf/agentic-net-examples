@@ -1,3 +1,10 @@
+// Set Page Transitions (Fade, BoxOut, Cover) in PDF
+//
+// Demonstrates how to assign different page transition effects (Fade, BoxOut, Cover) to each page
+// of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

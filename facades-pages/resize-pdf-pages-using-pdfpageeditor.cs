@@ -1,3 +1,10 @@
+// Resize PDF Pages from Byte Array
+//
+// Shows how to load a PDF from a byte array, adjust the width and height of each page, and save the
+// modified document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Get PDF Page Rotation Angle and Save to Report
+//
+// Demonstrates loading a PDF with PdfPageEditor, retrieving the rotation angle of page 5, and
+// writing the value to a plain‑text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

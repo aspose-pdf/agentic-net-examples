@@ -1,3 +1,10 @@
+// Retrieve PDF Password Type and Save Summary as XML
+//
+// The example binds a PDF file to PdfFileInfo, reads its PasswordType (None, User, Owner, Both) and
+// writes an XML summary containing the file name and password type.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

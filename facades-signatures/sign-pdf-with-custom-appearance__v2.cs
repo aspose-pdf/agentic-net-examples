@@ -1,3 +1,11 @@
+// Sign PDF with Custom Visual Appearance
+//
+// Demonstrates loading a PDF, creating a PKCS#7 signature with a certificate, customizing the
+// visual appearance of the signature field, applying the signature, and saving the signed document
+// using Aspose.Pdf facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

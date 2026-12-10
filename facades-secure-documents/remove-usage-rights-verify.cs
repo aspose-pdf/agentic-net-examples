@@ -1,3 +1,11 @@
+// Remove Usage Rights from PDF and Verify Removal
+//
+// Demonstrates how to detect, remove, and confirm the removal of usage rights in a PDF using
+// Aspose.Pdf.Facades. The example loads a protected PDF, strips its usage rights, saves the result,
+// and verifies the change.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

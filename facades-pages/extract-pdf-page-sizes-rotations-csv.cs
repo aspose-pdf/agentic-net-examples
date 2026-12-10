@@ -1,3 +1,10 @@
+// Extract PDF Page Sizes and Rotations to CSV
+//
+// Demonstrates how to open a PDF, retrieve each page's width, height, and rotation using
+// Aspose.Pdf, and write the information to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

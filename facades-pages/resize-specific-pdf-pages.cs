@@ -1,3 +1,10 @@
+// Resize Specific PDF Pages to Absolute Size
+//
+// Shows how to load a PDF with Aspose.Pdf, change the dimensions of selected pages (1 and 6) to a
+// fixed 400 × 600 point size, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

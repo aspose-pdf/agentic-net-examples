@@ -1,3 +1,10 @@
+// Sign PDF with Custom DateTime Format
+//
+// Demonstrates how to bind a PDF, configure a custom date/time format for the signature appearance,
+// apply a visible digital signature, and save the signed document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using System.Globalization;

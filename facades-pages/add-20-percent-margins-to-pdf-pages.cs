@@ -1,3 +1,10 @@
+// Add 20% Margin to PDF Pages
+//
+// Shows how to create uniform 20% whitespace margins around every page of a PDF by scaling the page
+// content with PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

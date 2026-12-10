@@ -1,3 +1,10 @@
+// Resize PDF Page Contents with 12% Margins (Pages 17‑19)
+//
+// Demonstrates loading a PDF, calculating 12% margins based on a reference page, and using
+// PdfFileEditor to resize the contents of pages 17‑19 before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

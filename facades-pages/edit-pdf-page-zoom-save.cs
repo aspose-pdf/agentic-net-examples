@@ -1,3 +1,10 @@
+// Rotate First Page of PDF and Save with PdfPageEditor
+//
+// Demonstrates how to load a PDF, rotate the first page using PdfPageEditor, and save the edited
+// document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

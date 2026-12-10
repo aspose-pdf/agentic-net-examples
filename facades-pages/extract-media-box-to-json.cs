@@ -1,3 +1,10 @@
+// Extract MediaBox of a PDF Page to JSON
+//
+// Demonstrates how to use PdfPageEditor to load a PDF, retrieve the MediaBox of a specific page,
+// and save the box dimensions to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Resize and Rotate PDF Page by 90 Degrees
+//
+// Shows how to read a PDF page's dimensions, enlarge the page canvas, and apply a 90° clockwise
+// rotation using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Rotate First Page of PDFs in a Folder
+//
+// Demonstrates how to batch‑process PDF files in a directory, rotating the first page of each
+// document by 90 degrees using Aspose.Pdf and saving the results to an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Document and Rotation enum are defined here

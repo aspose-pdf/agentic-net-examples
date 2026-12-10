@@ -1,3 +1,10 @@
+// Resize PDF Page Contents with 10% Margin
+//
+// Demonstrates how to apply a uniform 10 % margin to the contents of all pages in a PDF using
+// Aspose.Pdf's ResizeContents method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

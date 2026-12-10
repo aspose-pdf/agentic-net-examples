@@ -1,3 +1,10 @@
+// Check if PDF Requires Open Password
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to determine whether a PDF is encrypted
+// and therefore needs an open password, then writes the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

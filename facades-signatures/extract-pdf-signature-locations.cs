@@ -1,3 +1,10 @@
+// Extract PDF Signature Locations to CSV
+//
+// Shows how to load a PDF with Aspose.Pdf, enumerate its signature fields, obtain page numbers and
+// rectangle coordinates, and export the data to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

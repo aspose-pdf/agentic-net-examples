@@ -1,3 +1,10 @@
+// Reposition PDF Page Origin Using PdfPageEditor
+//
+// Demonstrates how to open a PDF, shift the origin of page 3 to coordinates (15, 25) with
+// PdfPageEditor.MovePosition, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

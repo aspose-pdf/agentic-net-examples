@@ -1,3 +1,10 @@
+// Resize Specific Pages to Letter and Shift Page Origin
+//
+// Demonstrates how to change the size of pages 9‑11 to Letter dimensions and move the content
+// origin of page 10 by adjusting margins using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

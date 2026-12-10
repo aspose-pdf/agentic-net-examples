@@ -1,3 +1,10 @@
+// Move Page Origin and Set Zoom with PdfPageEditor
+//
+// Demonstrates loading a PDF, selecting a specific page, moving its origin to new coordinates,
+// setting a zoom factor, and saving the result using Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

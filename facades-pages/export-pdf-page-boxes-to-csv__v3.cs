@@ -1,3 +1,10 @@
+// Export PDF Page Box Sizes to CSV
+//
+// Loads a PDF, reads the MediaBox, CropBox, BleedBox, TrimBox, and ArtBox of page 5, and writes
+// their coordinates to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

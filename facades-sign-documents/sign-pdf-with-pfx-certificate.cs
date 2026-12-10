@@ -1,3 +1,10 @@
+// Sign PDF with PFX Certificate using Aspose.Pdf
+//
+// Demonstrates how to digitally sign a PDF document with a password‑protected PFX certificate,
+// creating a visible signature using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

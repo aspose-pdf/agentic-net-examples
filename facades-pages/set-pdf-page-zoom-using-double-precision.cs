@@ -1,3 +1,10 @@
+// Export PDF Pages as PNG with Custom Zoom
+//
+// Demonstrates how to render each page of a PDF to PNG using a high‑precision zoom factor by
+// adjusting the DPI via Aspose.Pdf's Resolution class.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

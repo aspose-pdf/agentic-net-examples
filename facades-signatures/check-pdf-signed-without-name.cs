@@ -1,3 +1,10 @@
+// Check if PDF Is Signed Without a Name
+//
+// Loads a PDF, binds it to PdfFileSignature, retrieves all signature names, determines whether any
+// signature has an empty or null name, and writes the result to a status file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Retry PDF Signing When File Is Locked
+//
+// Demonstrates how to sign a PDF with a visible signature using Aspose.Pdf and implement a retry
+// mechanism to handle the PDF being locked by another process.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading;

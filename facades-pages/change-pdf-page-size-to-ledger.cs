@@ -1,3 +1,10 @@
+// Change PDF Page Size to Ledger on Specific Page
+//
+// Shows how to load a PDF with Aspose.Pdf, verify it has at least 20 pages, set page 20 to Ledger
+// dimensions, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

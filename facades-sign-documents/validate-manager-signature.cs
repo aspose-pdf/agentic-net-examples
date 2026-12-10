@@ -1,3 +1,10 @@
+// Validate Manager Signature in PDF
+//
+// Shows how to locate a specific signature field in a PDF and verify its cryptographic integrity
+// using Aspose.Pdf.Facades.PdfFileSignature.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

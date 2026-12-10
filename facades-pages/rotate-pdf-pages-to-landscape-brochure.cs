@@ -1,3 +1,10 @@
+// Rotate PDF Pages to Landscape for Brochure Printing
+//
+// Demonstrates loading a PDF, rotating portrait pages to landscape, and resizing each page to
+// standard A4 landscape dimensions suitable for brochure printing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Resize PDF Pages to Specific Size
+//
+// Demonstrates how to load a PDF, resize the contents of all pages to a 400 × 600 point area using
+// PdfFileEditor, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

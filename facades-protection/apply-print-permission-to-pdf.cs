@@ -1,3 +1,10 @@
+// Apply Print Permission to PDF Using DocumentPrivilege
+//
+// Demonstrates how to restrict all PDF permissions except printing by creating a DocumentPrivilege
+// object, enabling the print flag, and applying it with PdfFileSecurity.SetPrivilege.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

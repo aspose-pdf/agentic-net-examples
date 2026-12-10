@@ -1,3 +1,10 @@
+// Remove a PDF Signature and List Remaining Signatures
+//
+// Demonstrates how to bind a PDF with PdfFileSignature, delete a specific signature, retrieve the
+// remaining signature names, and save them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

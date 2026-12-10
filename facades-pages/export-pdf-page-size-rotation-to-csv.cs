@@ -1,3 +1,10 @@
+// Export PDF Page Size and Rotation to CSV
+//
+// Demonstrates how to bind a PDF with PdfPageEditor, retrieve the width, height and rotation of the
+// first page, and write this information to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.Globalization;
 using System.IO;

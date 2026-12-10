@@ -1,3 +1,10 @@
+// Batch Rotate Specific PDF Pages
+//
+// Shows how to rotate selected pages of a PDF using PdfPageEditor by assigning page numbers to
+// rotation angles and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

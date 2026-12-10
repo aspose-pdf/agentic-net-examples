@@ -1,3 +1,10 @@
+// Apply Transition and Rotate PDF Page by 180°
+//
+// Shows how to set a page transition effect with PdfPageEditor and then rotate the same page 180
+// degrees using the Rotation property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

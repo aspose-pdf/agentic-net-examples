@@ -1,3 +1,10 @@
+// Detect PDF Password Type and Log to CSV
+//
+// The example loads a PDF, binds it to a PdfFileInfo object to inspect its security settings,
+// retrieves the password type, and appends a CSV line containing the file name and password type.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Sign PDF with Localized Appearance Using PdfFileSignature
+//
+// Demonstrates loading a PDF, creating a PKCS7 signature with German culture for custom appearance,
+// applying a visible signature via PdfFileSignature, and saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Globalization;

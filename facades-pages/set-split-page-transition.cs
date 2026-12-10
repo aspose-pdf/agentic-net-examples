@@ -1,3 +1,10 @@
+// Set Split Transition on PDF Page
+//
+// Shows how to apply a Split page transition lasting two seconds to a specific page in a PDF using
+// Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

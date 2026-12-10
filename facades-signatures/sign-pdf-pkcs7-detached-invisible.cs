@@ -1,3 +1,11 @@
+// Sign PDF with PKCS#7 Detached Invisible Signature
+//
+// Demonstrates using Aspose.Pdf.Facades.PdfFileSignature and a PKCS7 object to apply an invisible
+// PKCS#7 detached digital signature to a PDF, setting reason, location, and contact information,
+// then saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Rectangle

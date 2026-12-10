@@ -1,3 +1,11 @@
+// Align Page 3 Content to Top Using PdfContentEditor
+//
+// Demonstrates loading a PDF with PdfContentEditor, aligning the content of page 3 to the top using
+// the Alignment enum, and saving the modified document (including a note about version
+// requirements).
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

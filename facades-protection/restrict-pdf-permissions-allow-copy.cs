@@ -1,3 +1,10 @@
+// Restrict PDF Permissions and Allow Copy
+//
+// Loads a PDF, applies security that forbids all actions except content extraction (copy), and
+// saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

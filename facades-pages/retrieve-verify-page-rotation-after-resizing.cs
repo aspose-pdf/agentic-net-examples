@@ -1,3 +1,10 @@
+// Retrieve and Preserve Page Rotation After Resizing PDF Page
+//
+// The example loads a PDF, reads the rotation of the first page, changes the page size, saves the
+// document, and then verifies that the rotation value remains unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

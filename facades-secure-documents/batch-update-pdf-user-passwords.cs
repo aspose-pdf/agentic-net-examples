@@ -1,3 +1,10 @@
+// Standardize PDF User Passwords in a Folder
+//
+// Iterates through all PDF files in a directory, removes any existing encryption and re‑encrypts
+// each document with a common user and owner password while preserving selected permissions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;                 // Document, Permissions, CryptoAlgorithm

@@ -1,3 +1,10 @@
+// Rotate Specific PDF Pages by 180 Degrees
+//
+// Demonstrates how to rotate selected pages (3, 5, and 7) of a PDF document by 180° using
+// Aspose.Pdf and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

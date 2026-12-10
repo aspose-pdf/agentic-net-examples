@@ -1,3 +1,10 @@
+// Map PDF Files to Their Password Types
+//
+// Shows how to bind each PDF with PdfFileInfo, read its PasswordType enum, and write a JSON file
+// that maps file names to their password protection type.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Extract Signing Certificate Subject from PDF
+//
+// Demonstrates how to read digital signatures in a PDF, extract the signing X.509 certificate, and
+// retrieve its subject distinguished name for storage or further processing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

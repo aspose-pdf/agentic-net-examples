@@ -1,3 +1,10 @@
+// Set Copy Permission on PDF Using DocumentPrivilege
+//
+// Demonstrates how to forbid all PDF privileges, enable the copy permission, and apply the settings
+// using the PdfFileSecurity facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

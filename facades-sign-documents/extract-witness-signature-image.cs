@@ -1,3 +1,10 @@
+// Extract Signature Image from PDF Form Field
+//
+// Loads a PDF, locates the 'WitnessSignature' signature field, extracts its appearance image, and
+// saves it as a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

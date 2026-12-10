@@ -1,3 +1,10 @@
+// Change PDF Page Size and Revert to Original
+//
+// Demonstrates how to capture a PDF page's original dimensions, apply a custom page size, and then
+// revert to the saved original size to test undo functionality.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

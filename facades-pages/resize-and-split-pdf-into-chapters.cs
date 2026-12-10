@@ -1,3 +1,10 @@
+// Resize PDF Pages and Split into Chapters
+//
+// Shows how to resize all pages of a PDF to a uniform A4 size and then split the document into
+// separate chapter PDFs using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

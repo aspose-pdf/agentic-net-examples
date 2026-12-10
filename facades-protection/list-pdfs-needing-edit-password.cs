@@ -1,3 +1,10 @@
+// List PDFs Requiring Edit Password to CSV
+//
+// The example scans a folder for PDF files, binds each to PdfFileInfo, checks the HasEditPassword
+// flag, and writes a CSV listing the files that require an edit password.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

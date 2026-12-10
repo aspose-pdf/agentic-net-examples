@@ -1,3 +1,10 @@
+// Extract Signature Image from PDF and Save as JPEG
+//
+// Demonstrates how to bind a PDF, locate signature fields, extract the visual signature as an image
+// stream, and save it as a JPEG file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

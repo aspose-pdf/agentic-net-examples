@@ -1,3 +1,10 @@
+// Resize PDF Pages with Uniform Margins
+//
+// Shows how to load a PDF, apply a 10‑point margin to all sides of each page using
+// PdfFileEditor.ResizeContents, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

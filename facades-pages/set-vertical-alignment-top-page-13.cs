@@ -1,3 +1,10 @@
+// Set Vertical Alignment Top on Specific PDF Page
+//
+// Shows how to use PdfPageEditor to set the vertical alignment of page 13 to Top and save the
+// updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

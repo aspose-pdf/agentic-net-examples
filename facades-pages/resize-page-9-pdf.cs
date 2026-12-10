@@ -1,3 +1,10 @@
+// Resize Page 9 of a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, accessing page 9, changing its width and height via
+// PageInfo, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

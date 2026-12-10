@@ -1,3 +1,11 @@
+// Set Page Transitions Based on Content Type
+//
+// The example loads a PDF, detects whether each page contains only images, only text, or a mix, and
+// applies a corresponding page transition (Fade, Split, or Blinds) using Aspose.Pdf's PdfPageEditor
+// before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

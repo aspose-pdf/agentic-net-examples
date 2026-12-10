@@ -1,3 +1,10 @@
+// Set Page Zoom to 200% Using PdfPageEditor
+//
+// Shows how to use Aspose.Pdf.Facades.PdfPageEditor to apply a 2.0 zoom (200% magnification) to a
+// specific PDF page and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

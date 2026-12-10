@@ -1,3 +1,11 @@
+// Sign PDF with Empty DigitalSignedLabel
+//
+// Loads a PDF, creates a PKCS#7 digital signature with a custom appearance where the
+// DigitalSignedLabel is cleared, binds the signature to the document, signs it, and saves the
+// signed PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

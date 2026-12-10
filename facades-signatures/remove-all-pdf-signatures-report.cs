@@ -1,3 +1,10 @@
+// Remove All Signatures from PDF and Generate Report
+//
+// Demonstrates how to load a PDF, remove all existing signature fields using PdfFileSignature, save
+// the unsigned document, and generate a text report of any remaining signatures.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

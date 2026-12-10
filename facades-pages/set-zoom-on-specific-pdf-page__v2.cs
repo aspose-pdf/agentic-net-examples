@@ -1,3 +1,10 @@
+// Set Zoom on Specific PDF Page
+//
+// Shows how to use Aspose.Pdf.Facades.PdfPageEditor to apply a 1.5 zoom factor to page 21 of a PDF
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

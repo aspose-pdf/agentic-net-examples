@@ -1,3 +1,10 @@
+// Check PDF for Password Protection and Export Result to CSV
+//
+// Loads a PDF, uses Aspose.Pdf.Facades.PdfFileInfo to detect if the document is encrypted
+// (password‑protected), and writes the file name and protection status to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

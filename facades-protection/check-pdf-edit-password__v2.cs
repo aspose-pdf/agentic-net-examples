@@ -1,3 +1,10 @@
+// Check PDF for Edit (Owner) Password
+//
+// Shows how to bind a PDF with PdfFileInfo, evaluate the HasEditPassword property, and output the
+// result to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

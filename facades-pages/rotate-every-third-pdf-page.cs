@@ -1,3 +1,10 @@
+// Rotate Every Third PDF Page to Landscape
+//
+// Shows how to load a PDF with Aspose.Pdf, rotate each third page by 270° to achieve landscape
+// orientation, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

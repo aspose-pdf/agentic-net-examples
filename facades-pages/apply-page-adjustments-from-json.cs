@@ -1,3 +1,10 @@
+// Apply Page Settings from JSON to PDF
+//
+// Loads a JSON configuration that defines rotation, margins, and background color per page, then
+// applies those settings to each page of a PDF using Aspose.Pdf and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

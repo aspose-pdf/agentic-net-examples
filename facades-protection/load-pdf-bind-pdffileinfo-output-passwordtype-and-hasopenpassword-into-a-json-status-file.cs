@@ -1,3 +1,7 @@
+// Load Pdf Bind Pdffileinfo Output Passwordtype And Hasopenpassword Into A Json Status File
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

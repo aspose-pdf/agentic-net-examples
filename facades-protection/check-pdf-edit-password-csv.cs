@@ -1,3 +1,10 @@
+// Check PDF Edit Password and Log Result to CSV
+//
+// Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfFileInfo, determine if it has an edit
+// (modification) password, and append the result to a CSV report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

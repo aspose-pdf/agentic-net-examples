@@ -1,3 +1,10 @@
+// Move PDF Page Origin with PdfPageEditor
+//
+// Loads a PDF, selects page 2 (or the last page if fewer exist), shifts its coordinate origin by
+// (20,30) using PdfPageEditor, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

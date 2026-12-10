@@ -1,3 +1,10 @@
+// Resize Selected PDF Pages with Percentage Margins
+//
+// Shows how to resize the contents of specific pages in a PDF using Aspose.Pdf's PdfFileEditor with
+// 12% margins on each side, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Page Display Duration Incrementally in PDF
+//
+// Shows how to load a PDF and use PdfPageEditor to assign a DisplayDuration to each page,
+// increasing the duration by one second for each subsequent page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

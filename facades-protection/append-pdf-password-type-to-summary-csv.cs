@@ -1,3 +1,10 @@
+// Append PDF Password Type to Summary CSV
+//
+// Demonstrates how to bind a PDF file to PdfFileInfo, retrieve its PasswordType, and append the
+// result to an existing CSV summary file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;   // PdfFileInfo resides here

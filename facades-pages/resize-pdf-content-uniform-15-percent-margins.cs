@@ -1,3 +1,10 @@
+// Create Uniform Content Scaling Parameters with 15% Margins
+//
+// Demonstrates how to instantiate a ContentsResizeParameters object with 15% margins for uniform
+// scaling of PDF page contents using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf.Facades;
 

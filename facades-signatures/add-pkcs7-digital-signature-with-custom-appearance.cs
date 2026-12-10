@@ -1,3 +1,10 @@
+// Add PKCS#7 Digital Signature with Custom Appearance to PDF
+//
+// Demonstrates signing a PDF with a PKCS#7 certificate, setting custom reason, contact and
+// location, and applying a custom image visual appearance using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

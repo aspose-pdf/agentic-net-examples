@@ -1,3 +1,10 @@
+// Set Horizontal and Vertical Alignment on Specific PDF Pages
+//
+// Demonstrates using PdfPageEditor to align pages 67‑69 to the left and top, then saving the
+// modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

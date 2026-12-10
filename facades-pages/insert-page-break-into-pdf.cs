@@ -1,3 +1,10 @@
+// Insert Page Break at Specific Position in PDF
+//
+// Demonstrates how to add a page break at a given page index and vertical position using
+// Aspose.Pdf.Facades.PdfFileEditor and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

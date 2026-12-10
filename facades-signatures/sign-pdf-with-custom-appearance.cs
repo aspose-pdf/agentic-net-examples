@@ -1,3 +1,11 @@
+// Sign PDF with Custom Labels, Font, and Culture
+//
+// Demonstrates loading a PDF, creating a PKCS7 digital signature with custom appearance settings
+// (labels, font, culture), applying the signature to a visible rectangle, and saving the signed
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Globalization;

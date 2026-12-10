@@ -1,3 +1,10 @@
+// Encrypt PDF with Print and Copy Permissions
+//
+// Demonstrates loading a PDF, configuring permissions to allow printing and content extraction,
+// applying AES‑256 encryption, and saving the protected document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

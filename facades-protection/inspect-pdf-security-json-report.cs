@@ -1,3 +1,10 @@
+// Inspect PDF Security and Generate JSON Report
+//
+// Shows how to use Aspose.Pdf.Facades.PdfFileInfo to read a PDF's security settings (password type,
+// open and edit passwords) and write the results to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

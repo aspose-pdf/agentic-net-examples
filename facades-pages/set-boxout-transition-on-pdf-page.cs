@@ -1,3 +1,10 @@
+// Apply BoxOut Transition to PDF Page
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfPageEditor to set a BoxOut page transition with a
+// three‑second duration on a specific PDF page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

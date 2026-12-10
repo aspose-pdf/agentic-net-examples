@@ -1,3 +1,10 @@
+// Encrypt PDF with Print and Edit Permissions (RC4‑128)
+//
+// Demonstrates loading a PDF, combining print and edit privileges, encrypting it with the RC4‑128
+// algorithm, and saving the protected document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

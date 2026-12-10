@@ -1,3 +1,10 @@
+// Add PKCS#7 Detached Signature to PDF on Specific Page
+//
+// Demonstrates how to bind a PDF, create a PKCS#7 detached signature, place a visible signature on
+// page four, and save the signed document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

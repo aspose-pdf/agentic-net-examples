@@ -1,3 +1,9 @@
+// Resize Specific PDF Pages by Percentage
+//
+// Loads a PDF, scales pages 2 and 7 to 80% width and 90% height, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

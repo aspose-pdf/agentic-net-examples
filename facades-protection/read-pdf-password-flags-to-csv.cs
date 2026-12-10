@@ -1,3 +1,10 @@
+// Read PDF Password Flags and Export to CSV
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to check if a PDF has an open or edit
+// password and write those flags to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

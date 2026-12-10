@@ -1,3 +1,10 @@
+// Apply PKCS#1 Digital Signature to PDF with Reason and Location
+//
+// Demonstrates how to bind a PDF, create a PKCS#1 signature from a PFX file, add a visible
+// signature with reason and location, and save the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using System.IO;

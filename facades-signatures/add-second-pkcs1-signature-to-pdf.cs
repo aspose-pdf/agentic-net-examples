@@ -1,3 +1,10 @@
+// Add a Second PKCS#1 Signature to a PDF Page
+//
+// Shows how to add a visible PKCS#1 digital signature on page three of an existing PDF using
+// Aspose.Pdf.Facades.PdfFileSignature and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Rectangle

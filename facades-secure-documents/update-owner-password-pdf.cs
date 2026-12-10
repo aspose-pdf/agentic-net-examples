@@ -1,3 +1,10 @@
+// Update Owner Password of Encrypted PDF
+//
+// Demonstrates how to change the owner password of a password‑protected PDF while keeping the
+// existing user password and permissions unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

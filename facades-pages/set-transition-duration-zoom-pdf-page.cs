@@ -1,3 +1,10 @@
+// Set Transition Duration and Zoom on PDF Page
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfPageEditor to set a 5‑second transition duration
+// and a 1.2 zoom factor on page 46 of a PDF and then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Images from PDF and Generate HTML Report
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images (e.g., signatures)
+// from a PDF and embed them into a simple HTML file for visual inspection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

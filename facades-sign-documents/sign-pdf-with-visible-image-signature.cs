@@ -1,3 +1,10 @@
+// Add Signature Image to PDF
+//
+// Shows how to load a PDF, place a signature image as an ImageStamp on the first page, and save the
+// signed document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

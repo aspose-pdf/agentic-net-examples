@@ -1,3 +1,10 @@
+// Check PDF Edit Password Using PdfFileInfo
+//
+// Demonstrates how to bind a PDF to a PdfFileInfo object, evaluate whether it has an edit (owner)
+// password, and write the result to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

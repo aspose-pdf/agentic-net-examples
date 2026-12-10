@@ -1,3 +1,11 @@
+// Remove PDF Signature with Missing Field Error Handling
+//
+// Loads a signed PDF, checks whether a specified signature field exists, reports available
+// signatures if it does not, and removes the signature when present before saving the unsigned
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

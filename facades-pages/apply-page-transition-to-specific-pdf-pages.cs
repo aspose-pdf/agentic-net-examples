@@ -1,3 +1,10 @@
+// Apply Page Transition to Specific PDF Pages
+//
+// Demonstrates loading a PDF, applying a fade transition to pages 2 and 3 using PdfPageEditor, and
+// saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

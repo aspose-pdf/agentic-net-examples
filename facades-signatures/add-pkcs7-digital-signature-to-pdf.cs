@@ -1,3 +1,10 @@
+// Add PKCS#7 Digital Signature with Contact Info to PDF
+//
+// Shows how to create a PKCS#7 signature, set reason, location, and contact information, apply it
+// to a PDF using PdfFileSignature, and save the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

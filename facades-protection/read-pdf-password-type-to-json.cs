@@ -1,3 +1,10 @@
+// Read PDF Password Type and Save to JSON
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to obtain the password protection type of
+// a PDF document and write that information to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

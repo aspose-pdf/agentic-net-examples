@@ -1,3 +1,10 @@
+// Insert Page Break into PDF Using Streams
+//
+// Demonstrates adding a page break to a PDF by using Aspose.Pdf.Facades.PdfFileEditor with source
+// and destination streams and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

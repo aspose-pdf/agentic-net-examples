@@ -1,3 +1,10 @@
+// Add Second Digital Signature to PDF Page 3
+//
+// Shows how to place a second digital signature on page three of an existing PDF by defining a
+// rectangle, creating a signature field, and applying a PKCS#1 certificate using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

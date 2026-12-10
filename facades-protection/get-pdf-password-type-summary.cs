@@ -1,3 +1,10 @@
+// Get PDF Password Type and Write Summary
+//
+// The example loads a PDF, binds it to PdfFileInfo to read its PasswordType (None, User, Owner) and
+// writes this information to a simple text summary file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

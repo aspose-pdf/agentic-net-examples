@@ -1,3 +1,10 @@
+// Create PKCS#1 Digital Signature for PDF using PdfFileSignature
+//
+// Demonstrates how to generate a PKCS#1 (PKCS#7) digital signature from a PFX certificate, apply it
+// to a PDF with a custom visual appearance, and save the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

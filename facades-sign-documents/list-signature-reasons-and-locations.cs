@@ -1,3 +1,10 @@
+// List PDF Signature Reason and Location
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, retrieve all active digital signatures, and
+// output each signature's Reason and Location metadata for auditing purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

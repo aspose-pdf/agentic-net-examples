@@ -1,3 +1,10 @@
+// Resize Page 7 of a PDF to 500x700 Points
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, verify the presence of a specific page, change
+// its size using the PageInfo object, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Load PDF and Verify Page Count
+//
+// Shows how to load a PDF file with Aspose.Pdf and confirm successful loading by reading the
+// document's page count.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

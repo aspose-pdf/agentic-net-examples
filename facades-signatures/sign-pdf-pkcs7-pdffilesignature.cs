@@ -1,3 +1,10 @@
+// Sign PDF with PKCS#7 using PdfFileSignature
+//
+// Demonstrates loading a certificate, configuring a PKCS#7 signature with custom appearance,
+// binding a PDF, signing the first page, and saving the signed document using Aspose.Pdf facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

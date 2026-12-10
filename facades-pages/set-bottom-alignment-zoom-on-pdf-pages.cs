@@ -1,3 +1,10 @@
+// Set Bottom Alignment and Zoom on Specific PDF Pages
+//
+// Demonstrates how to use PdfPageEditor to change vertical alignment to Bottom and apply a 0.9 zoom
+// factor on pages 55‑57 of a PDF, then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Batch Decrypt PDFs Using Owner Passwords from Config
+//
+// Demonstrates how to read a JSON configuration file and batch‑process multiple encrypted PDFs,
+// decrypting each with its owner password using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

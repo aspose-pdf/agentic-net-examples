@@ -1,3 +1,10 @@
+// Chain Page Rotation, Resize, and Zoom before Saving PDF
+//
+// Shows how to rotate pages, change their size, and apply a viewer zoom using Aspose.Pdf Document
+// and PdfPageEditor, then save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,11 @@
+// Update Owner Password of Multiple PDFs While Preserving User Passwords
+//
+// Demonstrates how to batch‑process PDF files, re‑encrypting each with a new owner password while
+// keeping the original user password unchanged. It uses Aspose.Pdf to load, encrypt, and save the
+// documents safely.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

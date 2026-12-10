@@ -1,3 +1,10 @@
+// Set Last PDF Page Size to A5 for Booklet
+//
+// Shows how to load a PDF, locate the last page, and resize it to A5 dimensions to create a compact
+// booklet format.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

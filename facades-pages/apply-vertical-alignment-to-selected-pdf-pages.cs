@@ -1,3 +1,10 @@
+// Apply Vertical Alignment to Selected PDF Pages
+//
+// Shows how to set the vertical alignment of specific pages in a PDF to top using Aspose.Pdf's
+// PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
