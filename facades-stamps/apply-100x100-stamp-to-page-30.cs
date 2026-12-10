@@ -1,3 +1,10 @@
+// Apply a 100x100 Stamp to Page 30 of a PDF
+//
+// Shows how to load a PDF, configure a 100 × 100 point stamp from another PDF, apply it only to
+// page 30, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

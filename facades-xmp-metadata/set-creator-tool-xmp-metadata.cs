@@ -1,3 +1,10 @@
+// Set XMP CreatorTool Property to Application Version
+//
+// Shows how to obtain the current assembly version and assign it to the XMP CreatorTool metadata
+// field of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

@@ -1,3 +1,11 @@
+// Replace Text and Set Font Size on a Specific PDF Page
+//
+// Demonstrates how to replace the word "Draft" with "Final" on page 9 of a PDF using
+// PdfContentEditor, then adjust the font size of the inserted text to 10 points with the high‑level
+// Document API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

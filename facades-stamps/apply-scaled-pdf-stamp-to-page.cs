@@ -1,3 +1,10 @@
+// Apply a Scaled PDF Stamp to a Specific Page
+//
+// Shows how to load a PDF, compute one‑third of a page's width and height, create a stamp of that
+// size, and apply it only to page 33 using the PdfFileStamp facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

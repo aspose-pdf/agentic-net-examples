@@ -1,3 +1,10 @@
+// Remove Nickname Element from PDF XMP Metadata
+//
+// Shows how to load a PDF, access its XMP metadata dictionary, delete the "xmp:Nickname" entry, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

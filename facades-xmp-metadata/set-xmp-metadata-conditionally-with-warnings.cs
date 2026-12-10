@@ -1,3 +1,10 @@
+// Update PDF XMP Metadata with Overwrite Warnings
+//
+// Demonstrates how to read, modify, and overwrite built‑in and custom XMP properties in a PDF using
+// Aspose.Pdf.Facades, while logging warnings when existing non‑empty values are replaced.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Merge Cover PDF as Background Using PdfFileStamp
+//
+// Demonstrates how to use Aspose.Pdf's PdfFileStamp and Stamp classes to apply the first page of a
+// cover PDF as a background to every page of a main document, producing a merged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Image and Text Watermark to PDF
+//
+// Demonstrates how to load a PDF, overlay a semi‑transparent image stamp and a rotated
+// semi‑transparent text stamp as a watermark, and then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

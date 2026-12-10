@@ -1,3 +1,10 @@
+// Add Header and Footer to a New PDF Page
+//
+// Shows how to load an existing PDF, add a blank page, place a header and a footer text fragment on
+// the same page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

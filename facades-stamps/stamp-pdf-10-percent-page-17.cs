@@ -1,3 +1,10 @@
+// Stamp PDF at 10% of Page Size on a Specific Page
+//
+// Demonstrates loading a PDF, calculating a position that is 10 % of the page width and height, and
+// applying a stamp to page 17 using PdfFileStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

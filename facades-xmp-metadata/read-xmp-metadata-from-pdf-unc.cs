@@ -1,3 +1,10 @@
+// Read XMP Metadata from PDF on UNC Path
+//
+// Demonstrates loading a PDF located on a network share via a UNC path and extracting its XMP
+// metadata using Aspose.Pdf.Facades.PdfXmpMetadata.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Apply Quarter-Height Stamp to Page 20 of a PDF
+//
+// Demonstrates using Aspose.Pdf.Facades.Stamp with PdfFileStamp to place a stamp sized to
+// one‑quarter of the page height on a specific page (page 20) and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

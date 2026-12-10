@@ -1,3 +1,10 @@
+// Create PDF with Four Numbered Pages
+//
+// Shows how to generate a PDF, add four pages, insert a page number text fragment on each page, and
+// save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

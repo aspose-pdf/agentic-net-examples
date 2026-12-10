@@ -1,3 +1,10 @@
+// Add Transparent Text Stamp to Selected PDF Pages
+//
+// Shows how to place a semi‑transparent text stamp (e.g., CONFIDENTIAL) on specific pages of a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

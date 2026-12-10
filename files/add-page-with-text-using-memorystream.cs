@@ -1,3 +1,10 @@
+// Add a Page with Text to a PDF Using MemoryStream
+//
+// Loads an existing PDF into a MemoryStream, adds a new blank page, inserts the text "Streamed
+// Content", and saves the modified document as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

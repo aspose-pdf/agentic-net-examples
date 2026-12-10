@@ -1,3 +1,10 @@
+// Add Multi‑Line Watermark with Custom Font Size and Color to PDF
+//
+// Demonstrates loading a PDF from a memory stream, creating a multi‑line text stamp with custom
+// font size and color, and applying it as a semi‑transparent background watermark to every page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

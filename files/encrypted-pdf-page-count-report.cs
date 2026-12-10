@@ -1,3 +1,10 @@
+// Generate Page Count Report from Encrypted PDF
+//
+// Demonstrates how to open a password‑protected PDF with Aspose.Pdf, retrieve its total page count,
+// and create a new PDF that displays this count.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

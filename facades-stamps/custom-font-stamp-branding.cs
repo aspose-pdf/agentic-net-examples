@@ -1,3 +1,10 @@
+// Add Custom Font Stamp to PDF
+//
+// Demonstrates loading a TrueType font from file, creating formatted text with that font, and
+// applying it as a stamp to every page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,10 @@
+// Add Formatted Text to Specific PDF Page
+//
+// Shows how to bind an existing PDF, create a FormattedText object, place it on page 30, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Rotated Text Stamp to PDF
+//
+// Demonstrates loading a PDF, creating a TextStamp with a 30° rotation, positioning it at (50,50)
+// on the first page, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

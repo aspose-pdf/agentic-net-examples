@@ -1,3 +1,10 @@
+// Add Background Text Stamp to All PDF Pages
+//
+// Loads a PDF, creates a red Arial text stamp as a background, applies it to every page, and saves
+// the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Multi-Line Colored Header Stamp to PDF
+//
+// Shows how to create a multi-line header stamp with different font colors using Aspose.Pdf and
+// apply it to every page of a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

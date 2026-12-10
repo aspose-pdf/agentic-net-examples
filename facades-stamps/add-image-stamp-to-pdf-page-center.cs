@@ -1,3 +1,10 @@
+// Add Image Stamp to PDF Page Center
+//
+// Demonstrates how to load a PDF with PdfFileStamp, bind a PNG image as a stamp, position it at the
+// center of a specific page (page 48), and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Enlarge Image Stamp on Specific PDF Page
+//
+// Shows how to load a PDF with PdfFileStamp, create an image stamp, enlarge its dimensions, apply
+// it only to page 10, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

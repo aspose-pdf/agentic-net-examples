@@ -1,3 +1,10 @@
+// Create RTL PDF with Embedded Font
+//
+// Demonstrates how to generate a PDF with right‑to‑left reading direction, embed a TrueType font
+// via substitution, and add Arabic text to a page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

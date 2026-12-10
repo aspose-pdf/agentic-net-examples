@@ -1,3 +1,10 @@
+// Add Image Stamp with Quality 80 to PDF
+//
+// Demonstrates loading a PDF with PdfFileStamp, re‑encoding an image to JPEG at quality 80,
+// applying the image stamp to all pages, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

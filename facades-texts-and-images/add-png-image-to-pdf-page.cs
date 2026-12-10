@@ -1,3 +1,10 @@
+// Add PNG Image to PDF Page Using PdfFileMend
+//
+// Shows how to bind an existing PDF with Aspose.Pdf.Facades.PdfFileMend, insert a PNG image onto
+// page two at specific coordinates, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

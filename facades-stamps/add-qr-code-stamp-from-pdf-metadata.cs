@@ -1,3 +1,10 @@
+// Add QR Code Stamp from PDF Metadata
+//
+// Shows how to extract a PDF's metadata, generate a QR‑code barcode from it, and place the barcode
+// as a stamp on every page using Aspose.Pdf form fields.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

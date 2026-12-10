@@ -1,3 +1,10 @@
+// Split PDF into Multiple Segments Using PdfFileEditor
+//
+// Demonstrates how to split a source PDF into several separate files by specifying page ranges and
+// using the PdfFileEditor.SplitToBulks method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

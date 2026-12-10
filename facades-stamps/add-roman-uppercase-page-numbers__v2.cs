@@ -1,3 +1,10 @@
+// Add Roman Uppercase Page Numbers with Origin to PDF
+//
+// Demonstrates how to bind a PDF with PdfFileStamp, set Roman‑uppercase page numbering, specify an
+// origin point, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add BMP Image Stamp to a Specific PDF Page
+//
+// Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp from a BMP file, positioning
+// it at the horizontal center of page 50, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Stream‑Based Split of First PDF Page
+//
+// Demonstrates how to split the first page of a PDF using Aspose.Pdf's PdfFileEditor with
+// FileStream objects, employing temporary files to bridge the path‑based API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

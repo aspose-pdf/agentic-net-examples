@@ -1,3 +1,10 @@
+// Create PDF Showing Page Count of an Encrypted PDF
+//
+// The example opens an encrypted PDF using a password, reads its page count, and generates a new
+// PDF that displays this count.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

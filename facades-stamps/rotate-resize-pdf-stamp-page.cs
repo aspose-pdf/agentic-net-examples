@@ -1,3 +1,10 @@
+// Rotate and Resize PDF Stamp on Specific Page
+//
+// Demonstrates loading a PDF, applying a stamp from another PDF, rotating it 60°, resizing it to
+// 250 × 150 points, and placing the stamp on page 34.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

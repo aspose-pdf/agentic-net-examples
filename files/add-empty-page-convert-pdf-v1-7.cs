@@ -1,3 +1,10 @@
+// Add Empty Page and Convert PDF to Version 1.7
+//
+// Loads an existing PDF, converts it to PDF 1.7, appends an empty page, and saves the result using
+// a memory stream to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Wrapped Paragraph to Specific PDF Page
+//
+// Demonstrates binding a PDF with PdfFileMend, enabling word‑wrap, and inserting a paragraph into
+// page three within a defined rectangle, then saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color

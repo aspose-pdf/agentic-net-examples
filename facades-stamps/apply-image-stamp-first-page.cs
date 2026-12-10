@@ -1,3 +1,10 @@
+// Apply Image Stamp to First Page of PDF
+//
+// Demonstrates loading a PDF with PdfFileStamp, creating an image stamp, positioning it on the
+// first page, and saving the stamped PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

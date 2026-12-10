@@ -1,3 +1,10 @@
+// Add Multi‑Line Text with Custom Line Spacing to Page 3
+//
+// Demonstrates how to insert a multi‑line text block with custom line spacing into the left margin
+// of the third page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

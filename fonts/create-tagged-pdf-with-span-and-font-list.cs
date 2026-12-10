@@ -1,3 +1,10 @@
+// Create Tagged PDF with Span and Export Font List
+//
+// Demonstrates how to generate a PDF, add a tagged Span element using BDC, and extract all fonts
+// used in the document to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

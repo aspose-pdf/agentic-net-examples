@@ -1,3 +1,10 @@
+// Benchmark XMP Metadata Extraction from Large PDF
+//
+// Demonstrates how to read XMP metadata from a PDF using Aspose.Pdf and measures the time required
+// for large documents (500+ pages). Includes a warm‑up run to exclude JIT overhead.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Diagnostics;

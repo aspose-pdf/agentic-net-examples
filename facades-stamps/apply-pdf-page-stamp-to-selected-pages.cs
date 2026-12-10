@@ -1,3 +1,10 @@
+// Apply PDF Page Stamp to Selected Pages
+//
+// Shows how to bind a page from a separate PDF as a stamp, set its origin, apply it to specific
+// pages of a source PDF, and save the stamped document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Create PDF with Hello World Text
+//
+// Shows how to create a PDF document, add a single page, insert a "Hello World" text fragment, and
+// save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

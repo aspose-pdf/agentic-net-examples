@@ -1,3 +1,10 @@
+// Create PDF with Embedded Font and Hide Menubar
+//
+// Demonstrates how to create a PDF, embed a system font, add text, set the viewer preference to
+// hide the menubar, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

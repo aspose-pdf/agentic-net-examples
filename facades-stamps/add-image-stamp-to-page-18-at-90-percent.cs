@@ -1,3 +1,10 @@
+// Add Image Stamp to Page 18 at 90% Position
+//
+// Demonstrates using Aspose.Pdf.Facades.PdfFileStamp to place an image stamp on page 18 of a PDF,
+// positioning it at 90% of the page width and height, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

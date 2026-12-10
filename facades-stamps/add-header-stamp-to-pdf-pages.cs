@@ -1,3 +1,10 @@
+// Add Header Stamp to All PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, create a TextStamp as a header, and apply it to every
+// page in the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

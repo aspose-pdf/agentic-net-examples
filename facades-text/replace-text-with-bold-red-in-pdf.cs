@@ -1,3 +1,10 @@
+// Replace Text with Bold Red Styling in PDF
+//
+// Demonstrates loading a PDF, finding the text "Version A", replacing it with "Version B", applying
+// bold font style and red color, and saving the result using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

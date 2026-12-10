@@ -1,3 +1,10 @@
+// Apply Image Stamp to PDF Pages as Foreground
+//
+// Demonstrates loading a PDF, creating an ImageStamp with Background set to false, applying it to
+// every page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Split PDF Pages 1-15 Using PdfFileEditor
+//
+// Demonstrates how to split a PDF from the first page up to a specified end page (15) using
+// Aspose.Pdf.Facades.PdfFileEditor and save the segment to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

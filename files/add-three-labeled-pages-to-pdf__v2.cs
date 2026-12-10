@@ -1,3 +1,10 @@
+// Add Three Labeled Pages to PDF
+//
+// Shows how to load an existing PDF, append three new pages, place centered text labels on each
+// page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

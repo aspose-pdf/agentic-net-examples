@@ -1,3 +1,10 @@
+// Add Multi-line Formatted Text to a PDF Page Using PdfFileMend
+//
+// Demonstrates binding an existing PDF, creating formatted text lines, placing them on page two
+// within a rectangle, and saving the result using Aspose.Pdf.Facades.PdfFileMend.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

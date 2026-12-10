@@ -1,3 +1,10 @@
+// Replace Text on Page 6 with Italic Style
+//
+// Demonstrates how to locate the phrase "Internal Use" on page six of a PDF, replace it with
+// "External Use", and apply an italic Times New Roman style using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

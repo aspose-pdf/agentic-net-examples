@@ -1,3 +1,10 @@
+// Set Default Creator Tool Metadata in PDF
+//
+// Shows how to obtain a default CreatorTool value from appsettings.json or an environment variable
+// and assign it to a PDF's Creator metadata using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

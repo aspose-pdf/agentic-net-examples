@@ -1,3 +1,10 @@
+// Apply Rotated Text Stamp and Verify PDF Text
+//
+// Demonstrates adding a 90‑degree rotated text stamp to each page of a PDF with Aspose.Pdf and
+// verifies that the original document text remains unchanged after stamping.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

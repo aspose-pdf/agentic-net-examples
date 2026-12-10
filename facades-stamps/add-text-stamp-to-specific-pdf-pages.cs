@@ -1,3 +1,10 @@
+// Add Text Stamp to Specific PDF Pages
+//
+// Demonstrates loading a PDF, creating a semi‑transparent red text stamp, applying it to pages 2
+// and 5, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

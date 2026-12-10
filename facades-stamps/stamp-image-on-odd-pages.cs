@@ -1,3 +1,10 @@
+// Stamp Image on Odd Pages of a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp, and applying it to all odd-
+// numbered pages before saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

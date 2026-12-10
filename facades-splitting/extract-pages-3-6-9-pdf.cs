@@ -1,3 +1,10 @@
+// Extract Pages 3, 6, and 9 from a PDF
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to extract specific pages (3, 6, and 9)
+// from an existing PDF and save them as a new document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

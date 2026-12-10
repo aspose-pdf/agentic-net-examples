@@ -1,3 +1,10 @@
+// Stamp BMP Image on Specific PDF Page with Rotation
+//
+// Demonstrates how to load a PDF with PdfFileStamp, bind a BMP image as a stamp, set its size to
+// 250x250 points, rotate it 180 degrees, and apply it only to page 59 before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

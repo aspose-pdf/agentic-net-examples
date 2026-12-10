@@ -1,3 +1,10 @@
+// Apply Image Stamp to Even Pages of a PDF
+//
+// Demonstrates loading a PDF, selecting all even‑numbered pages, applying an image stamp with
+// custom opacity and position, and saving the result using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

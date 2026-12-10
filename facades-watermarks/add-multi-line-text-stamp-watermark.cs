@@ -1,3 +1,10 @@
+// Add Multi-Line Text Stamp Watermark to PDF
+//
+// Demonstrates loading a PDF with PdfFileStamp, creating a multi-line FormattedText stamp, adding
+// extra lines via AddNewLineText, and saving the watermarked document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

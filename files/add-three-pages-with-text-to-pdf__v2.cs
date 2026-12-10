@@ -1,3 +1,10 @@
+// Add Three Pages with Text to Existing PDF
+//
+// Demonstrates loading an existing PDF, appending three blank pages, inserting the words "One",
+// "Two", "Three" on each page, and saving the result as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

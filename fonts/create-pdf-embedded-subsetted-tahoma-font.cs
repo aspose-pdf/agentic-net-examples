@@ -1,3 +1,10 @@
+// Create PDF with Embedded Subsetted Tahoma Font
+//
+// Demonstrates how to generate a PDF, add a page, embed the Tahoma font, enable subsetting, and
+// save the document as TahomaSubset.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

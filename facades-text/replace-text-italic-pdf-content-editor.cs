@@ -1,3 +1,10 @@
+// Replace Text with Italic Formatting Using PdfContentEditor
+//
+// Shows how to bind a PDF, replace all occurrences of "2020" with "2021", and apply italic style to
+// the replacement text using Aspose.Pdf's PdfContentEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

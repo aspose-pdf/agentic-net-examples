@@ -1,3 +1,10 @@
+// Add PNG Stamp to a Specific PDF Page with Rotation
+//
+// Demonstrates how to load a PDF, bind a PNG image as a stamp, set its size, rotate it 270 degrees,
+// apply it to page 60, and save the result using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

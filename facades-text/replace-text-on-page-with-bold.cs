@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Page with Bold Styling
+//
+// Shows how to load a PDF using PdfContentEditor, replace the word "Summary" with "Overview" on
+// page 2, apply a bold Arial font, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

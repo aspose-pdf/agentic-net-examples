@@ -1,3 +1,10 @@
+// Stamp TIFF Image on Specific PDF Page
+//
+// Demonstrates loading a PDF, binding a TIFF image as a stamp, applying it only to page 40, and
+// saving the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

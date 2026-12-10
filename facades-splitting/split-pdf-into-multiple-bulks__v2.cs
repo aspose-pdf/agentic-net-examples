@@ -1,3 +1,10 @@
+// Split PDF into Multiple Bulks by Page Ranges
+//
+// Shows how to split a PDF into separate bulk PDFs using defined page ranges with
+// PdfFileEditor.SplitToBulks and save each MemoryStream as an individual PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

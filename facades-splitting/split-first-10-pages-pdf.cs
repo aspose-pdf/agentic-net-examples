@@ -1,3 +1,10 @@
+// Split First 10 Pages from PDF
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to extract the first ten pages of a PDF
+// and save them as a new document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

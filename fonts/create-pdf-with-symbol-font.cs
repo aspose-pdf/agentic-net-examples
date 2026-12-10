@@ -1,3 +1,10 @@
+// Create PDF with Symbol Font Text
+//
+// Shows how to create a PDF document, add a page, set the built‑in Symbol font for a TextFragment,
+// and save the file as SymbolText.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

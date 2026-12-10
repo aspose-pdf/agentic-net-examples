@@ -1,3 +1,10 @@
+// Create PDF Report Showing Page Count Using MemoryStream
+//
+// The example loads a PDF file into a MemoryStream, retrieves its total page count, and generates a
+// new PDF that displays this count.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

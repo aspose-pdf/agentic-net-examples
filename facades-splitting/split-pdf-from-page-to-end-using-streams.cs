@@ -1,3 +1,10 @@
+// Split PDF from Specific Page to End Using Streams
+//
+// Demonstrates how to split a PDF starting at a given page and write the result to another stream
+// using Aspose.Pdf's PdfFileEditor.SplitToEnd method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

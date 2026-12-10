@@ -1,3 +1,10 @@
+// Add Image Stamp to PDFs and Save to Output Folder
+//
+// The example loads each PDF from a source folder, applies an image stamp to every page, and saves
+// the stamped documents to a separate output directory while keeping the original file names.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

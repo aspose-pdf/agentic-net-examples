@@ -1,3 +1,11 @@
+// Add Web Links to Bold Headings in PDF
+//
+// Loads a PDF, extracts bold text fragments (headings) using TextFragmentAbsorber, creates
+// clickable web link annotations for each heading with PdfContentEditor.CreateWebLink, and saves
+// the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // System.Drawing.Rectangle is required by CreateWebLink

@@ -1,3 +1,10 @@
+// Add Alpha, Beta, Gamma Pages to PDF
+//
+// Demonstrates opening an existing PDF, adding three new pages, inserting the text "Alpha", "Beta",
+// and "Gamma" on each page, and saving the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

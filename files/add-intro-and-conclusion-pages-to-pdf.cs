@@ -1,3 +1,10 @@
+// Add Intro and Conclusion Pages to PDF
+//
+// Demonstrates loading an existing PDF, adding new pages, inserting text fragments, and saving the
+// result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

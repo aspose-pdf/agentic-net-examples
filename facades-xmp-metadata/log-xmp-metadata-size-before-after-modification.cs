@@ -1,3 +1,10 @@
+// Log XMP Metadata Size Before and After Modification
+//
+// Shows how to read the XMP block size, update a metadata entry, and log the size again using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

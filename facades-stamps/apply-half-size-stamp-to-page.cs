@@ -1,3 +1,10 @@
+// Apply Half-Size Stamp to Specific PDF Page
+//
+// Demonstrates loading a PDF, retrieving page 39 dimensions, creating a stamp sized to half the
+// page, centering it on that page, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Right-Aligned Logo Stamp to PDF
+//
+// Demonstrates how to load a PDF, create an image stamp for a logo, align it to the right margin,
+// and apply it to every page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

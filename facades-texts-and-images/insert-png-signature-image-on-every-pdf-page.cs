@@ -1,3 +1,10 @@
+// Insert PNG Signature on Every PDF Page
+//
+// Demonstrates how to use PdfFileMend to add a PNG signature image to the bottom‑left corner of
+// each page in a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;                 // Document for page count

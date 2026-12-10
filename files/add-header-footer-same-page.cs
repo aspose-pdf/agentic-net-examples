@@ -1,3 +1,10 @@
+// Insert Header and Footer on Same PDF Page
+//
+// Demonstrates loading an existing PDF, adding a new page, and placing a header and a footer text
+// fragment on that page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

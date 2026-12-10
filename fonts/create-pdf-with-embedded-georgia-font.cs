@@ -1,3 +1,10 @@
+// Create PDF with Embedded Georgia Font
+//
+// Shows how to create a PDF, add a page, embed the Georgia font, and save the document as
+// GeorgiaEmbedded.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

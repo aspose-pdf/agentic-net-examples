@@ -1,3 +1,10 @@
+// Create a Three-Page PDF with Text using Aspose.Pdf
+//
+// Shows how to create a PDF document, add three pages, insert distinct text on each page using
+// TextFragment, and save the result as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

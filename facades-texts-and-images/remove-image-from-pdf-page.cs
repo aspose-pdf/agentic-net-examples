@@ -1,3 +1,11 @@
+// Remove Image by Object ID from PDF Page
+//
+// Demonstrates how to delete a specific image from a given PDF page using its object ID with
+// Aspose.Pdf. The example loads a document, validates the page, removes the image resource, and
+// saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

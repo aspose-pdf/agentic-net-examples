@@ -1,3 +1,10 @@
+// Add Rotated Text Stamp to All PDF Pages
+//
+// Shows how to load a PDF, create a formatted text stamp, rotate it 15 degrees, apply it to every
+// page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

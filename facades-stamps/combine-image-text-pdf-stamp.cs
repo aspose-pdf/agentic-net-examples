@@ -1,3 +1,10 @@
+// Add Image and Text Stamps to PDF Pages
+//
+// Demonstrates how to load a PDF, iterate through its pages, and apply both an image stamp (logo)
+// and a text stamp (custom label) with custom positioning and styling, then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

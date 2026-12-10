@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Page and Increase Font Size
+//
+// Shows how to load a PDF, locate the string "2020" on page 4, replace it with "2021", enlarge the
+// font, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

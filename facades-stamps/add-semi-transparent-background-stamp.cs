@@ -1,3 +1,10 @@
+// Add Background Image Stamp with 30% Opacity
+//
+// Demonstrates how to place an image stamp behind the content of each PDF page with 30% opacity,
+// covering the full page size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

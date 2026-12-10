@@ -1,3 +1,10 @@
+// Add Rotated Image Stamp to Specific PDF Pages
+//
+// Demonstrates loading a PDF, applying an image stamp with a 120° rotation to pages 5‑7, and saving
+// the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // PdfFileStamp and Stamp are defined here

@@ -1,3 +1,10 @@
+// Split PDF After Page 50 Using PdfFileEditor
+//
+// Shows how to split a PDF into two documents—pages 1‑50 and pages 51‑end—by using
+// Aspose.Pdf.Facades.PdfFileEditor.SplitFromFirst and SplitToEnd.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Verify Text Position in PDF Using Aspose.Pdf
+//
+// Creates a PDF, places a text fragment at specific X/Y coordinates, then loads the document and
+// validates the fragment's position with TextFragmentAbsorber.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Update XMP Metadata Property in PDF
+//
+// Demonstrates how to read, modify, and write an XMP metadata property (e.g., dc:creator) in a PDF
+// using Aspose.Pdf. The example loads a PDF, updates the metadata value, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

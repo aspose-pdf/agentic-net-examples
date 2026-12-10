@@ -1,3 +1,10 @@
+// Log Font Substitutions While Saving PDF
+//
+// Shows how to attach a FontSubstitution event to a PDF document, record each substitution to a
+// text file, and then save the PDF with the logged details.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

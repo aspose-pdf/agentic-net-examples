@@ -1,3 +1,10 @@
+// Add Rotated Text Stamp to Specific PDF Pages
+//
+// Demonstrates loading a PDF, creating a red bold text stamp, rotating it 90°, applying it to pages
+// 3‑7, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

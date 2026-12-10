@@ -1,3 +1,10 @@
+// Modify PDF with PdfFileMend and Ensure Proper Cleanup
+//
+// Demonstrates loading, modifying, and saving a PDF using Aspose.Pdf.Facades.PdfFileMend while
+// guaranteeing that changes are flushed by calling Close() inside a try‑finally block.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

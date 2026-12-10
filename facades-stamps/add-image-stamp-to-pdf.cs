@@ -1,3 +1,10 @@
+// Add Image Stamp to PDF with Background
+//
+// Shows how to load a PDF, apply an image stamp at a specific origin with compression quality and
+// background placement, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Add Sections to PDF by Inserting New Pages with Titles
+//
+// The example opens an existing PDF, appends three new pages, writes a section title on each page,
+// and saves the result as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

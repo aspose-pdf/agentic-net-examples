@@ -1,3 +1,10 @@
+// Replace Text with Italic Styling Using PdfContentEditor
+//
+// Shows how to load a PDF, replace every occurrence of "Internal" with "External" on all pages,
+// apply italic formatting, and save the modified document using Aspose.Pdf's PdfContentEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

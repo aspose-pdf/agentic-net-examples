@@ -1,3 +1,10 @@
+// Apply Text and Image Stamps to PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, add a text watermark to every page, place an image stamp
+// on a specific page, and save the combined document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

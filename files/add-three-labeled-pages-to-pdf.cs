@@ -1,3 +1,10 @@
+// Add Three Labeled Pages to PDF
+//
+// Shows how to open (or create) a PDF, append three new pages each containing a custom label, and
+// save the modified document as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

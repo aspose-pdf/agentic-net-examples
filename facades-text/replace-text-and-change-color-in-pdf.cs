@@ -1,3 +1,10 @@
+// Replace Text and Change Color in PDF
+//
+// Demonstrates how to load a PDF, find all occurrences of a word, replace it with another word,
+// change the text color, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

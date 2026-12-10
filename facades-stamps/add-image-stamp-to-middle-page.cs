@@ -1,3 +1,10 @@
+// Add Image Stamp to Middle Page of PDF
+//
+// Shows how to load a PDF, determine its middle page, apply a 180° rotated image stamp to that page
+// using PdfFileStamp, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Split PDF Using PdfFileEditor SplitToBulks Stream Overload
+//
+// Demonstrates how to split a PDF into separate parts by specifying page ranges, using the
+// PdfFileEditor.SplitToBulks method with a stream and saving each resulting MemoryStream as an
+// individual PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Add Images to PDF with Error Handling
+//
+// Shows how to load a PDF, add multiple images to a page using Aspose.Pdf, and catch exceptions to
+// log problematic image file paths.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

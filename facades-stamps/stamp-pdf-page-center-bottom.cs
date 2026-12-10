@@ -1,3 +1,10 @@
+// Stamp PDF Page at Center Bottom Using PdfFileStamp
+//
+// Demonstrates loading a PDF, calculating the midpoint of page 13, and applying a stamp at that
+// position using PdfFileStamp. The result is saved as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

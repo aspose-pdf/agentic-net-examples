@@ -1,3 +1,10 @@
+// Add Intro Page and Display Page Count in PDF
+//
+// Demonstrates opening an existing PDF, adding a new page with the text "Intro", retrieving the
+// total page count, adding another page that shows this count, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

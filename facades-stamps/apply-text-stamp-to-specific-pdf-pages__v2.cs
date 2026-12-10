@@ -1,3 +1,10 @@
+// Apply Text Stamp to Specific PDF Pages
+//
+// Creates a temporary PDF with a "Confidential" text stamp and uses PdfFileStamp with a
+// Facades.Stamp to overlay that stamp on pages 11‑15 of an existing PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

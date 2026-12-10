@@ -1,3 +1,10 @@
+// Insert Header and Footer into PDF
+//
+// Demonstrates how to load a PDF, add a header text fragment to the first page and a footer text
+// fragment to the last page, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF and Add Text with Aspose.Pdf
+//
+// Demonstrates how to create a new PDF document, add a page, insert a text fragment, and save the
+// file using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

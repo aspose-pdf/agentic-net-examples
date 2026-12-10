@@ -1,3 +1,11 @@
+// Replace 'Draft' with 'Approved' and Set Purple Color in PDF
+//
+// Demonstrates loading a PDF, finding all occurrences of the word "Draft" using
+// TextFragmentAbsorber, replacing the text with "Approved", changing the text color to purple, and
+// saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

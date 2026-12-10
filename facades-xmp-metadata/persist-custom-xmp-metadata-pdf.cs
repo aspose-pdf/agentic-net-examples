@@ -1,3 +1,10 @@
+// Write and Verify PDF Metadata (BaseUrl, Creator, Nickname)
+//
+// Demonstrates how to set custom and standard PDF metadata using Aspose.Pdf, save the document, and
+// read the values back to verify they were written correctly.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

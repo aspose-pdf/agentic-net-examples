@@ -1,3 +1,10 @@
+// Add Image Stamp to PDF with Format Validation
+//
+// Demonstrates how to validate an image file's format and then add it as a stamp to a PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

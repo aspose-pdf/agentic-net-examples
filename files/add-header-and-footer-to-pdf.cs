@@ -1,3 +1,10 @@
+// Add Header and Footer to PDF
+//
+// Shows how to insert a header on the first page and a footer on the last page of a PDF document
+// using Aspose.Pdf and then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

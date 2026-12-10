@@ -1,3 +1,10 @@
+// Apply PDF Page Stamp as Background to All Pages
+//
+// Shows how to load a source PDF and a stamp PDF, create a PdfPageStamp from the stamp page, set it
+// as a background, and apply it to every page of the target document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

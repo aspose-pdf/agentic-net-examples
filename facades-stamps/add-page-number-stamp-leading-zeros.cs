@@ -1,3 +1,10 @@
+// Add Page Number Stamps with Leading Zeros
+//
+// Demonstrates how to add Arabic numeral page‑number stamps with leading zeros to every page of a
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

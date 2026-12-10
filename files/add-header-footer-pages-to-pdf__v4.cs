@@ -1,3 +1,10 @@
+// Add Header and Footer Pages to PDF
+//
+// Demonstrates loading an existing PDF, adding two new pages, inserting a "Header" on the first
+// page and a "Footer" on the second page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

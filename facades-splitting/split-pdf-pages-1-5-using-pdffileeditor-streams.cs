@@ -1,3 +1,10 @@
+// Split PDF Pages 1-5 Using PdfFileEditor and Streams
+//
+// Demonstrates how to split the first five pages of a PDF by using
+// Aspose.Pdf.Facades.PdfFileEditor.SplitFromFirst with input and output streams.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

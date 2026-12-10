@@ -1,3 +1,10 @@
+// Add Three Pages with Greek Text to PDF
+//
+// Demonstrates opening an existing PDF, adding three new pages, inserting the words "Alpha", "Beta"
+// and "Gamma" as text fragments, and saving the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

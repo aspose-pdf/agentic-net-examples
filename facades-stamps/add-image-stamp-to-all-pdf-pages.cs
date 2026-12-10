@@ -1,3 +1,10 @@
+// Add Image Stamp to All PDF Pages
+//
+// Shows how to load a PDF, create an ImageStamp, apply it to every page, and save the resulting
+// stamped PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

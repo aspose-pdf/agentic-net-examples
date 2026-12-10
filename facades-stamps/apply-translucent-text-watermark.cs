@@ -1,3 +1,10 @@
+// Add Translucent Image Watermark to PDF Pages
+//
+// Demonstrates creating an ImageStamp, setting its opacity to 50% and applying it to every page of
+// a PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

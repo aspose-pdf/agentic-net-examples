@@ -1,3 +1,10 @@
+// Add Image Stamp to Specific PDF Pages
+//
+// Demonstrates loading a PDF with PdfFileStamp, configuring an image stamp with compression
+// quality, applying it to pages 1, 4, and 7, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

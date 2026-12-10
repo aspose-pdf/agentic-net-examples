@@ -1,3 +1,10 @@
+// Extract Raw XMP Metadata from a PDF
+//
+// Shows how to load a PDF with Aspose.Pdf and retrieve its embedded XMP metadata as a UTF-8 XML
+// string using the PdfXmpMetadata facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// List XMP Namespaces in a PDF
+//
+// Shows how to bind a PDF with Aspose.Pdf.Facades, retrieve its XMP metadata packet, and enumerate
+// all XML namespace URIs declared in the XMP document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

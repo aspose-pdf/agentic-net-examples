@@ -1,3 +1,10 @@
+// Replace Text in PDF using PdfContentEditor
+//
+// Demonstrates loading a PDF with PdfContentEditor, replacing multiple text strings on all pages,
+// and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

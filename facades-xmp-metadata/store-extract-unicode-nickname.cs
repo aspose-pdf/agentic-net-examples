@@ -1,3 +1,10 @@
+// Store and Verify Unicode Nickname in PDF Metadata
+//
+// Demonstrates how to set a Unicode nickname in the PDF Title metadata, save the document, and
+// verify persistence across multiple saves using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

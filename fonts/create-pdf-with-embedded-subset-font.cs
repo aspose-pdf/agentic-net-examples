@@ -1,3 +1,10 @@
+// Create PDF with Embedded Subset Font
+//
+// Demonstrates how to create a PDF, add a page, load an external TrueType font, apply it to a text
+// fragment, and save the document with font subsetting (when enabled).
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

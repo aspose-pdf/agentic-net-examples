@@ -1,3 +1,10 @@
+// Insert Text at Top of First PDF Page
+//
+// Shows how to open a PDF with Aspose.Pdf, add a text fragment near the top of the first page, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

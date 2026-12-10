@@ -1,3 +1,10 @@
+// Replace PDF XMP Metadata from External File
+//
+// Shows how to import an external .xmp file and replace the existing XMP metadata block in a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Stamp Image from PDF Page Using PdfContentEditor
+//
+// Demonstrates binding a PDF with PdfContentEditor, retrieving stamps on a specific page, and
+// saving the stamp's image to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

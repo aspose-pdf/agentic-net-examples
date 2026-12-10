@@ -1,3 +1,10 @@
+// Decrypt PDF, Update Creator Metadata, and Re‑encrypt
+//
+// Shows how to open a password‑protected PDF, modify its Creator metadata, and then re‑encrypt it
+// with new permissions using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

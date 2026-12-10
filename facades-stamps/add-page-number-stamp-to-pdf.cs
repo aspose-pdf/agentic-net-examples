@@ -1,3 +1,10 @@
+// Add Dynamic Page Number Text Stamp to PDF
+//
+// Demonstrates how to create a TextStamp with the {page_number} placeholder and apply it to every
+// page of a PDF, resulting in automatically generated page numbers.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Pages 15 to End Using PdfFileEditor.SplitToEnd
+//
+// Demonstrates how to use Aspose.Pdf's PdfFileEditor.SplitToEnd method to extract pages 15 through
+// the end of a PDF and save them as a new document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

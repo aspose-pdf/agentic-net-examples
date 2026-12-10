@@ -1,3 +1,10 @@
+// Add Formatted RTF Text to a Specific PDF Page
+//
+// Shows how to bind an existing PDF, create a FormattedText object from an RTF file, place it on
+// page 7, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

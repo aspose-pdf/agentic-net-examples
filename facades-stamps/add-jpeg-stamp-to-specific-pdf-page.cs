@@ -1,3 +1,10 @@
+// Add JPEG Stamp to Specific PDF Page
+//
+// Demonstrates loading a PDF with PdfFileStamp, binding a JPEG image as a stamp, positioning it at
+// (200,200) on page 43, and saving the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

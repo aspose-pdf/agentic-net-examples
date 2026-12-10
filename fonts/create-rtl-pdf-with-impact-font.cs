@@ -1,3 +1,10 @@
+// Create RTL PDF with Impact Font
+//
+// Demonstrates how to create a PDF, set right‑to‑left reading direction, apply the Impact font to a
+// text fragment, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

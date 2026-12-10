@@ -1,3 +1,10 @@
+// Apply a Half-Width Text Stamp to Page 19 of a PDF
+//
+// Loads a PDF, calculates half of the width of page 19, creates a text stamp of that size, and
+// applies it to page 19 using PdfFileStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for Color (fully qualified where needed)

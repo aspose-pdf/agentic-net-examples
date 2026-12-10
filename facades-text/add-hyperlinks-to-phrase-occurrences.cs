@@ -1,3 +1,10 @@
+// Add Hyperlinks to Phrase Occurrences in PDF
+//
+// Shows how to load a PDF, search for a specific phrase, and overlay web‑link annotations on each
+// match using Aspose.Pdf's PdfContentEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // Needed for System.Drawing.Rectangle

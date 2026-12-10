@@ -1,3 +1,10 @@
+// Bind PDF Page as Stamp and Apply to All Pages
+//
+// Demonstrates using Aspose.Pdf.Facades.Stamp to bind the first page of a source PDF and apply it
+// as a stamp to every page of a target PDF, then saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Overlay Semi-Transparent GIF on PDF Page
+//
+// Shows how to place a semi‑transparent GIF over an existing PNG in a PDF by using an ImageStamp
+// with opacity and positioning it to cover the printable area.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

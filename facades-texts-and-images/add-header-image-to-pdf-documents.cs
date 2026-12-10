@@ -1,3 +1,10 @@
+// Add Header Image to PDF Pages
+//
+// Shows how to load PDF files with Aspose.Pdf, create an ImageStamp for a header graphic, place it
+// on every page, and save the updated documents to an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

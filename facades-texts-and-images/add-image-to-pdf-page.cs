@@ -1,3 +1,10 @@
+// Add Image to Specific PDF Page
+//
+// Shows how to insert an image onto a chosen page of a PDF at exact coordinates using Aspose.Pdf's
+// ImageStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

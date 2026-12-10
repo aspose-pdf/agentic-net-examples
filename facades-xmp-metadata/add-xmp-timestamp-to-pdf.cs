@@ -1,3 +1,10 @@
+// Add XMP Timestamp Metadata to PDF
+//
+// Creates a PDF with visible text and attaches XMP metadata that includes a standard creation date
+// and a custom timestamp property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

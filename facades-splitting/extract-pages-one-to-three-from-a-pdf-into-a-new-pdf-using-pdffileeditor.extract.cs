@@ -1,3 +1,7 @@
+// Extract Pages One To Three From A Pdf Into A New Pdf Using Pdffileeditor.Extract
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

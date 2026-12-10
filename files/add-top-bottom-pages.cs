@@ -1,3 +1,10 @@
+// Add Top and Bottom Pages to PDF
+//
+// Shows how to open an existing PDF, add two new pages, place the text "Top" on the first and
+// "Bottom" on the second, and save the result as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Bottom Text to PDF's Last Page
+//
+// Demonstrates opening a PDF with Aspose.Pdf, locating the last page, creating a TextFragment
+// positioned near the bottom left, adding it to the page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

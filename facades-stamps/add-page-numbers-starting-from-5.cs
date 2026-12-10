@@ -1,3 +1,10 @@
+// Add Page Numbers Starting from 5 Using PdfFileStamp
+//
+// Demonstrates how to bind a PDF, set the starting page number to 5, add page numbers to all pages,
+// and save the stamped document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

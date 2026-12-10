@@ -1,3 +1,10 @@
+// Replace Text on Page 3 with Red Color using PdfContentEditor
+//
+// The example opens a PDF, replaces the word "Draft" with "Release" on page three, and applies a
+// red text color using Aspose.Pdf's PdfContentEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

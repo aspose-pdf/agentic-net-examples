@@ -1,3 +1,10 @@
+// Apply Rotated Image Stamp to PDF Pages
+//
+// Demonstrates how to add an image stamp rotated by 30 degrees to the bottom‑right corner of every
+// page in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

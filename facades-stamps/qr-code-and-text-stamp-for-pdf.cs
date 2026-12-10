@@ -1,3 +1,10 @@
+// Stamp QR Code and Verification Text on PDF
+//
+// Demonstrates how to load a PDF, create an ImageStamp for a QR code and a TextStamp for
+// descriptive text, position them on the first page, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add File Name Header Stamp to PDF
+//
+// Demonstrates how to create a text stamp that shows the source PDF's file name and add it as a
+// centered header on every page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

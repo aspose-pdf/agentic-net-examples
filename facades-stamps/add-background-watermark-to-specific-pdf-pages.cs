@@ -1,3 +1,10 @@
+// Add Background Text Watermark to Selected PDF Pages
+//
+// Demonstrates how to create a semi‑transparent background text stamp and apply it to pages 2
+// through 5 of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create Single-Page PDF with Text
+//
+// Shows how to create a PDF document, add a page, insert a text fragment, and save the file using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

@@ -1,3 +1,10 @@
+// Add Empty Page to PDF and Save via Stream
+//
+// Demonstrates loading an existing PDF with Aspose.Pdf, appending an empty page, and saving the
+// result to a file stream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;   // Core Aspose.Pdf namespace

@@ -1,3 +1,7 @@
+// Using Pdffilestamp Load A Pdf Bind A Png Image Rotate The Stamp 45 Degrees On Page 3 And Save
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

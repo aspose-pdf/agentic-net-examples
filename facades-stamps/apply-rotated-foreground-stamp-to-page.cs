@@ -1,3 +1,10 @@
+// Apply a Rotated Foreground Stamp to a Specific PDF Page
+//
+// Demonstrates loading a PDF with PdfFileStamp, configuring a Stamp to be foreground, rotating it
+// 270° and applying it only to page 9, then saving the stamped PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

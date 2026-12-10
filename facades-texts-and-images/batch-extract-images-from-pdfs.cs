@@ -1,3 +1,10 @@
+// Extract Images from PDFs and Rename by Page and Index
+//
+// The example iterates through all PDF files in a folder, extracts every image from each page, and
+// saves the images with filenames that include the original PDF name, page number, and image index.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

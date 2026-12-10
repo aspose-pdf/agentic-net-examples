@@ -1,3 +1,10 @@
+// Add Centered Image to Each PDF Page
+//
+// Demonstrates loading a PDF with Aspose.Pdf, retrieving each page's dimensions, and dynamically
+// placing a centered image stamp on every page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

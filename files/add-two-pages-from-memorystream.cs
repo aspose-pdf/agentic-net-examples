@@ -1,3 +1,10 @@
+// Add Two Pages to PDF from MemoryStream
+//
+// Loads a PDF from a MemoryStream, adds two new pages, inserts a text fragment on each page, and
+// saves the result as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

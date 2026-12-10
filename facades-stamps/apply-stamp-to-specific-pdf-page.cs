@@ -1,3 +1,10 @@
+// Apply Stamp to Specific PDF Page
+//
+// Loads a PDF, creates a stamp from the first page, positions it at (100,200) on page 6, and saves
+// the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

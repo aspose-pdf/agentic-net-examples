@@ -1,3 +1,10 @@
+// Add Image Stamp to Page 5 at (0,0)
+//
+// Loads a PDF, retrieves the size of page 5, places an image stamp with its origin at the
+// lower‑left corner (0,0) of that page, and saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.Drawing;               // SizeF
 using System.IO;

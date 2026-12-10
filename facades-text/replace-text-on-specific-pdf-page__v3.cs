@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Page with Italic Styling
+//
+// Shows how to bind a PDF, replace all occurrences of "Confidential" with "Public" on a given page,
+// apply italic formatting, count the replacements, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

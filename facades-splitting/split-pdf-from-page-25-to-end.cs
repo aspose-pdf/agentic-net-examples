@@ -1,3 +1,10 @@
+// Split PDF from Page 25 to End Using PdfFileEditor
+//
+// Demonstrates how to extract pages 25 through the end of a PDF document and save them to a new
+// file using Aspose.Pdf.Facades.PdfFileEditor.SplitToEnd with stream handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

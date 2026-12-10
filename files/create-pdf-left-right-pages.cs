@@ -1,3 +1,10 @@
+// Create PDF with Two Pages and Add Text
+//
+// Demonstrates how to create a PDF document, add two pages, place the text "Left" on the first page
+// and "Right" on the second page, and save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

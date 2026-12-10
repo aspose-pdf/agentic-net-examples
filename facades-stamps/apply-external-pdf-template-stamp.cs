@@ -1,3 +1,10 @@
+// Apply External PDF Stamp to Third Page
+//
+// Demonstrates how to create a PdfFileStamp from an external PDF template and apply it only to the
+// third page of a PDF document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Add Page Numbers Starting at 100 to PDF
+//
+// Shows how to bind a PDF with PdfFileStamp, optionally select pages, add a page number stamp that
+// starts at 100, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

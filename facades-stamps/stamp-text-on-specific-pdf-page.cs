@@ -1,3 +1,10 @@
+// Stamp Text on Specific PDF Page at Custom Position
+//
+// Demonstrates loading a PDF, calculating the X coordinate from the page width, creating a text
+// stamp, positioning it at (pageWidth-50, 50) on page 30, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

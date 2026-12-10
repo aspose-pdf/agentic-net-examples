@@ -1,3 +1,10 @@
+// Add Formatted Text to PDF Page with PdfFileMend
+//
+// Binds an existing PDF, creates a FormattedText object, and adds the text "Underline Example" to
+// page 6 at specified coordinates, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

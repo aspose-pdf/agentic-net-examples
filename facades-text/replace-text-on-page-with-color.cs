@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Page with Orange Color
+//
+// Shows how to bind a PDF, replace the string "2021" with "2022" on page 11, apply an orange text
+// color, and save the modified document using PdfContentEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

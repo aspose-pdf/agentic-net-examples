@@ -1,3 +1,10 @@
+// Add Footer Image Stamp 10 Points Above Bottom
+//
+// Demonstrates how to place an image stamp as a footer exactly 10 points above the bottom edge of
+// each PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

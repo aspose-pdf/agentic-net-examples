@@ -1,3 +1,10 @@
+// Add Note and Conclusion Pages to PDF
+//
+// Shows how to open an existing PDF, add new pages, insert 'Note' and 'Conclusion' text fragments,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

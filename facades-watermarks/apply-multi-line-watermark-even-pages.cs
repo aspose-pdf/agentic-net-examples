@@ -1,3 +1,10 @@
+// Apply Multi-Line Watermark to Even Pages Using PdfFileStamp
+//
+// Demonstrates loading a PDF, creating a multi-line formatted text stamp, restricting it to even-
+// numbered pages, and saving the watermarked document using Aspose.Pdf.Facades.PdfFileStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

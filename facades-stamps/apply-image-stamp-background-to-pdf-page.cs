@@ -1,3 +1,10 @@
+// Apply Image Stamp as Background to PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, add an image stamp as a background on page 2, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

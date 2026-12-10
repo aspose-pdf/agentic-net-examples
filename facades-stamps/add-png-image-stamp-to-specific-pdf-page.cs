@@ -1,3 +1,10 @@
+// Add PNG Image Stamp to Specific PDF Page
+//
+// Demonstrates loading a PDF with PdfFileStamp, binding a PNG image as a stamp, setting its size to
+// 150x150 points, applying it to page 42, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

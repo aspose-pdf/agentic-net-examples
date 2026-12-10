@@ -1,3 +1,10 @@
+// Split PDF into Three Page Ranges
+//
+// Demonstrates how to split a PDF into multiple page ranges using
+// Aspose.Pdf.Facades.PdfFileEditor.SplitToBulks and save each range as a separate file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

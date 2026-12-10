@@ -1,3 +1,10 @@
+// Create Tagged PDF with Embedded Font
+//
+// Demonstrates how to generate a PDF, add a tagged Span element, embed a font, and save the
+// document as a tagged PDF using Aspose.PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

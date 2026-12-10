@@ -1,3 +1,10 @@
+// Add Custom-Sized Stamp to PDF Page
+//
+// Shows how to use Aspose.Pdf.Facades PdfFileStamp to bind a PDF, create a stamp from a source
+// page, set its size to 500 × 200 points, apply it to page 29, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

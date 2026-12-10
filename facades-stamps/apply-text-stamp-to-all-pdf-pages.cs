@@ -1,3 +1,11 @@
+// Apply Text Stamp to All PDF Pages
+//
+// Creates a one‑page PDF containing the word “Confidential” and uses Aspose.Pdf.Facades.Stamp with
+// PdfFileStamp to apply this stamp to every page of an existing PDF, saving the result as
+// textStampAll.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

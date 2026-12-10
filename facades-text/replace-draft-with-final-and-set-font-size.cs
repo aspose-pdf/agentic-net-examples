@@ -1,3 +1,10 @@
+// Replace Text and Adjust Font Size in PDF
+//
+// Shows how to locate the word "Draft" in a PDF, replace it with "Final", and change the font size
+// to 13 points on every page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

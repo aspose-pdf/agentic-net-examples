@@ -1,3 +1,10 @@
+// Add Three Pages with Header, Body, and Footer to PDF
+//
+// Demonstrates opening an existing PDF, appending three new pages, inserting a text fragment on
+// each page, and saving the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

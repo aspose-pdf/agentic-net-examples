@@ -1,3 +1,10 @@
+// Add Image and Text Stamps with Background/Foreground Layers
+//
+// Demonstrates loading a PDF, applying a foreground image stamp and a background rotated text
+// stamp, and saving the resulting layered PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

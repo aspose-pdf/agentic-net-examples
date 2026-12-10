@@ -1,3 +1,10 @@
+// Update XMP Metadata in PDF and Save
+//
+// Demonstrates loading a PDF with Aspose.Pdf, replacing its XMP metadata via the Metadata
+// dictionary, and saving the modified document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

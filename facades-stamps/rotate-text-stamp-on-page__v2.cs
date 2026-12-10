@@ -1,3 +1,10 @@
+// Rotate Text Stamp on Specific PDF Page
+//
+// Shows how to create a text stamp rotated 120° and apply it to page 23 of an existing PDF using
+// PdfFileStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Apply Text Stamp to Even PDF Pages
+//
+// Demonstrates iterating through a PDF document and adding a semi‑transparent "CONFIDENTIAL" text
+// stamp only to even‑numbered pages using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
