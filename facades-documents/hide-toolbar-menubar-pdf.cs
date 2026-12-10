@@ -1,3 +1,10 @@
+// Hide Toolbar and Menubar in PDF
+//
+// Demonstrates how to create a PDF, add a page with text, and use PdfContentEditor to hide the
+// viewer toolbar and menubar before saving the final document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

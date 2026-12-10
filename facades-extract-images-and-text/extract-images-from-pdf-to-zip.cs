@@ -1,3 +1,11 @@
+// Extract Images from PDF and Save to ZIP
+//
+// Shows how to use Aspose.Pdf.Facades.PdfExtractor to pull all images from a PDF and store them as
+// individual files inside a ZIP archive.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

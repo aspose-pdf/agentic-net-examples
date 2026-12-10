@@ -1,3 +1,10 @@
+// Add Dashed Rectangle Annotation with Opacity to PDF Page
+//
+// Shows how to place a rectangle (square) annotation with a dashed border and 50% opacity on page 6
+// of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

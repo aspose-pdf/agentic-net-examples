@@ -1,3 +1,10 @@
+// Add PDF Attachment with Description to PDF
+//
+// Shows how to embed an external PDF file as an attachment in an existing PDF, set a custom
+// description, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

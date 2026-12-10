@@ -1,3 +1,10 @@
+// Concatenate PDFs with Blank Page Separator
+//
+// Shows how to merge multiple PDF files into one document and automatically insert a blank page
+// between each source PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

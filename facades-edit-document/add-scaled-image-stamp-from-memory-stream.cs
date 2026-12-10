@@ -1,3 +1,10 @@
+// Add Scaled Image Stamp from Memory Stream to PDF
+//
+// Demonstrates loading an image into a MemoryStream, creating an ImageStamp, scaling it to 50% with
+// the Zoom property, and applying it to the first page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

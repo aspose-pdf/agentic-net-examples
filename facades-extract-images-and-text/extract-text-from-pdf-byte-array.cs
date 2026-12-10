@@ -1,3 +1,11 @@
+// Extract Text from PDF Stored in Memory Using PdfExtractor
+//
+// Shows how to bind a PdfExtractor to a PDF held in a byte array and retrieve the extracted text
+// without any file I/O.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

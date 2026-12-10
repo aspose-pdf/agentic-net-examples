@@ -1,3 +1,10 @@
+// Add Rectangle Annotation with Light Gray Fill
+//
+// Demonstrates how to add a rectangle (square) annotation to a PDF page, set a light gray interior
+// color, and define a 1 pt solid border using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

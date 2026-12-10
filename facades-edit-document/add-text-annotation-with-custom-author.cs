@@ -1,3 +1,10 @@
+// Add Text Annotation with Author Metadata to PDF
+//
+// Demonstrates how to load a PDF, create a text annotation that includes custom author metadata,
+// and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

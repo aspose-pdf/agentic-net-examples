@@ -1,3 +1,10 @@
+// Hide PDF Toolbar Using Viewer Preference
+//
+// Creates a PDF, adds a blank page, then uses PdfContentEditor to set the viewer preference that
+// hides the toolbar and saves the file as ToolbarHidden.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

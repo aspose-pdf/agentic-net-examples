@@ -1,3 +1,12 @@
+// Extract Images from PDF and Validate Their Signatures
+//
+// Demonstrates how to extract all images from a PDF using Aspose.Pdf.Facades.PdfExtractor, save
+// them as PNG files, and then verify each saved image by checking its file signature (magic number)
+// to detect corruption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

@@ -1,3 +1,11 @@
+// Batch Extract Images from PDFs to Subfolders
+//
+// Shows how to loop through a collection of PDF files, use Aspose.Pdf.Facades.PdfExtractor to
+// extract all embedded images, and save each set of images into a dedicated subfolder named after
+// the source PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

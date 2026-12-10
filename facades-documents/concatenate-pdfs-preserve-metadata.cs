@@ -1,3 +1,10 @@
+// Concatenate PDFs and Preserve Metadata with PdfFileEditor
+//
+// Shows how to merge multiple PDF files using Aspose.Pdf.Facades.PdfFileEditor and retain the
+// original author and title metadata from the first source document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

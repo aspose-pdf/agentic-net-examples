@@ -1,3 +1,10 @@
+// Add Red Square Annotation to PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, creating a square annotation, setting its border
+// color to bright red, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

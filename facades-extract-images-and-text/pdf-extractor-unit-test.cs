@@ -1,3 +1,11 @@
+// Extract Text from PDF Using PdfExtractor
+//
+// Demonstrates how to bind a PDF file, extract its text with Aspose.Pdf.Facades.PdfExtractor, and
+// compare the result to an expected string.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

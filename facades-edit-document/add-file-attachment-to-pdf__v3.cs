@@ -1,3 +1,10 @@
+// Add File Attachment Annotation to PDF
+//
+// Demonstrates how to embed a file (Terms.pdf) as an attachment annotation with a description on a
+// PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

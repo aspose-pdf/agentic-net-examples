@@ -1,3 +1,10 @@
+// Hide Toolbar and Center PDF Window Using PdfContentEditor
+//
+// Demonstrates loading a PDF with PdfContentEditor, hiding the viewer toolbar, centering the window
+// on open, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

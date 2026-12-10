@@ -1,3 +1,10 @@
+// Delete Last Five Pages from PDF
+//
+// Demonstrates how to remove the final five pages of a PDF using Aspose.Pdf's PdfFileEditor.Delete
+// method, handling documents with fewer than five pages gracefully.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

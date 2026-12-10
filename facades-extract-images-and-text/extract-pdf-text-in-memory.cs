@@ -1,3 +1,12 @@
+// Extract Text from PDF Using MemoryStreams
+//
+// Shows how to load a PDF from a MemoryStream, extract its text with
+// Aspose.Pdf.Facades.PdfExtractor, and write the extracted text into another MemoryStream for
+// further in‑memory processing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

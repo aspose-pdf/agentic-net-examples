@@ -1,3 +1,10 @@
+// Add JavaScript Alert Link Annotation to PDF
+//
+// Shows how to create a link annotation that executes JavaScript to display an alert when clicked,
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

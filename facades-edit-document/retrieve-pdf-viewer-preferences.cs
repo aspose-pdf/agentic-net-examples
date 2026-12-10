@@ -1,3 +1,10 @@
+// Retrieve PDF Viewer Preferences and Display Them
+//
+// Loads a PDF file using Aspose.Pdf, accesses its ViewerPreferences, and prints each viewer setting
+// to the console.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

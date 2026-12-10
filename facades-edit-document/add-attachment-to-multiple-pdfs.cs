@@ -1,3 +1,10 @@
+// Add Attachment to Multiple PDFs
+//
+// Shows how to batch‑process PDF files and embed the same attachment into each document using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Resize PDFs to A5 and Create Booklet
+//
+// Shows how to batch‑process PDF files by resizing each page to A5 dimensions and then generating a
+// booklet version using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

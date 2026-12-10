@@ -1,3 +1,10 @@
+// Convert Large Excel to PDF with Temporary Folder
+//
+// Shows how to split a large Excel workbook into intermediate PDF files stored in a temporary
+// folder and then concatenate them into a final PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

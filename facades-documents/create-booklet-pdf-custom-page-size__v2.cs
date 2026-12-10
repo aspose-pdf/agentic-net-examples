@@ -1,3 +1,10 @@
+// Create Booklet PDF with Custom 5.5x8.5 Inch Page Size
+//
+// Shows how to load a PDF from a stream, resize every page to 5.5 × 8.5 inches, optionally apply a
+// 2‑up booklet layout using PdfFileEditor, and save the resulting booklet PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert PDF Pages from Memory and Save to MemoryStream
+//
+// Shows how to load source and destination PDFs from byte arrays, insert all pages of the source
+// document into the destination using Aspose.Pdf, and save the combined PDF to a MemoryStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

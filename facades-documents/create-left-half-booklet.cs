@@ -1,3 +1,10 @@
+// Generate Booklet with Left Pages from First Half of PDF
+//
+// Creates a new PDF that contains only the even‑numbered (left) pages from the first half of a
+// source PDF using Aspose.Pdf and the Facades API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Enable DisplayDocTitle Viewer Preference in PDF
+//
+// Shows how to set the DisplayDocTitle viewer preference so the PDF's title appears in the window
+// caption, using Aspose.Pdf with dynamic access for version compatibility.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

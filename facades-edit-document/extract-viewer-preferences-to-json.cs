@@ -1,3 +1,10 @@
+// Extract PDF Viewer Preferences and Save to JSON
+//
+// Shows how to read the page layout and zoom values from a PDF's ViewerPreferences using Aspose.Pdf
+// and write them to a JSON configuration file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

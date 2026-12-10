@@ -1,3 +1,10 @@
+// Extract PDF Viewer Preferences and Save as XML
+//
+// Demonstrates how to retrieve a PDF's ViewerPreferences using Aspose.Pdf.Facades, serialize the
+// object to XML, and write it to a configuration file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Serialization;

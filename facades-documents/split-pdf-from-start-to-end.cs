@@ -1,3 +1,10 @@
+// Split PDF from Start Page to End Using Streams
+//
+// Shows how to extract pages from a specified start page to the end of a PDF using
+// Aspose.Pdf.Facades and return the result as a MemoryStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

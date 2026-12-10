@@ -1,3 +1,10 @@
+// Reformat Dates in PDF Using Regex
+//
+// Demonstrates how to locate dates in MM/DD/YYYY format within a PDF and replace them with
+// YYYY‑MM‑DD using Aspose.Pdf's TextFragmentAbsorber and regular expressions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.RegularExpressions;

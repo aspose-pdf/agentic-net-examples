@@ -1,3 +1,10 @@
+// Delete Specific Pages from PDF
+//
+// Shows how to remove a range of pages (10‑15) from a PDF file using
+// Aspose.Pdf.Facades.PdfFileEditor.Delete.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

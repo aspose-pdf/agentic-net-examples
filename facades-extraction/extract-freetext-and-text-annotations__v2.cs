@@ -1,3 +1,10 @@
+// Extract FreeText and Text Annotations from PDF Pages
+//
+// Demonstrates how to use PdfAnnotationEditor to extract FreeText and Text annotations from the
+// first five pages of a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

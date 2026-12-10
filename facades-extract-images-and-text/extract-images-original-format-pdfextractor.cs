@@ -1,3 +1,11 @@
+// Extract Images from PDF in Original Format
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF while
+// preserving their original format.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

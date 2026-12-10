@@ -1,3 +1,10 @@
+// Add Custom MIME Type Attachment to PDF
+//
+// Shows how to embed a file into a PDF document and set a custom MIME type for the attachment using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

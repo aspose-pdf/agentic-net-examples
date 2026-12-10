@@ -1,3 +1,10 @@
+// Insert Selected Pages from Multiple PDFs into a Single Document
+//
+// Shows how to merge specific page ranges from several source PDF files into one PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

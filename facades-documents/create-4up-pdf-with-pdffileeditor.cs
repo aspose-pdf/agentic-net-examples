@@ -1,3 +1,7 @@
+// Create 4Up Pdf With Pdffileeditor
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

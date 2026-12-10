@@ -1,3 +1,11 @@
+// Asynchronously Extract Text and Images from PDF
+//
+// Demonstrates how to use Aspose.Pdf to extract all text and images from a PDF file asynchronously,
+// avoiding UI thread blocking.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

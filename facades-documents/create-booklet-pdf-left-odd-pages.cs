@@ -1,3 +1,11 @@
+// Create Booklet from PDF Stream with PdfFileEditor
+//
+// Loads a PDF from a stream, writes it to a temporary file, and uses
+// Aspose.Pdf.Facades.PdfFileEditor.MakeNUp to generate a simple 2‑up booklet, demonstrating
+// left‑page odd handling via default ordering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

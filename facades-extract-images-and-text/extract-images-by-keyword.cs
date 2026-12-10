@@ -1,3 +1,11 @@
+// Extract Images from Pages Containing a Keyword
+//
+// Demonstrates scanning a PDF for a specific keyword, identifying the pages that contain it, and
+// extracting only the images from those pages using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.Collections.Generic;
 using System.Drawing.Imaging;

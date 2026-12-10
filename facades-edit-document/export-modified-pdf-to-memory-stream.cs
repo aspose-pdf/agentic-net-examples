@@ -1,3 +1,10 @@
+// Export Modified PDF to MemoryStream
+//
+// Demonstrates adding a text annotation to a PDF with Aspose.Pdf and saving the modified document
+// to a MemoryStream for downstream processing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

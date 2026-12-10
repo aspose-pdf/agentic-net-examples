@@ -1,3 +1,10 @@
+// Highlight Text on PDF Page
+//
+// Demonstrates locating a specific text fragment on page 3 of a PDF and adding a yellow highlight
+// annotation to it using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

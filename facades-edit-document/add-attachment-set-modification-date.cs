@@ -1,3 +1,10 @@
+// Add Attachment with Audit Date to PDF
+//
+// Shows how to embed a file into a PDF document and set its modification (audit) date to the
+// current UTC timestamp using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

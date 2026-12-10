@@ -1,3 +1,10 @@
+// Split PDF into Multiple Page Ranges
+//
+// Shows how to extract defined start‑end page ranges from a PDF and save each range as a separate
+// file using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

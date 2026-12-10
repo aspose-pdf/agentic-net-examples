@@ -1,3 +1,10 @@
+// Extract Images from PDF Using PdfExtractor
+//
+// Shows how to bind a PDF with PdfExtractor, extract images (using the ActuallyUsed mode when
+// available), and save each image as a sequentially named JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

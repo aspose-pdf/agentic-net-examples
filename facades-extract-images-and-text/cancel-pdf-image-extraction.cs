@@ -1,3 +1,11 @@
+// Cancel PDF Text Extraction with a CancellationToken
+//
+// Shows how to extract text from a PDF page‑by‑page using Aspose.Pdf and abort the operation on
+// user request via a CancellationToken.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Threading;

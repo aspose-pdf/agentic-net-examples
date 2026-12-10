@@ -1,3 +1,10 @@
+// Insert PDF Page into Another PDF at Specific Position
+//
+// Demonstrates how to insert all pages from a source PDF into a destination PDF at page number five
+// using Aspose.Pdf's page collection insertion.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

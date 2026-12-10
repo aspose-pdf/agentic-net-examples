@@ -1,3 +1,10 @@
+// Highlight Specific Text on PDF Page
+//
+// Demonstrates how to locate a specific text string on page three of a PDF, retrieve its rectangle,
+// and add a yellow highlight annotation over that range using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

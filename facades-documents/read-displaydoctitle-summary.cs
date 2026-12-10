@@ -1,3 +1,11 @@
+// Read DisplayDocTitle Preference and Write Summary
+//
+// Demonstrates opening a PDF with PdfContentEditor, retrieving the DisplayDocTitle viewer
+// preference (using dynamic for version‑agnostic access), and writing the status to a plain‑text
+// summary file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

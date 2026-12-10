@@ -1,3 +1,9 @@
+// Set Annotation Opacity in PDF
+//
+// Shows how to change the opacity of a markup annotation in a PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Pages Text to Separate Files
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to iterate through each page of a PDF,
+// extract its text, and save the content into sequentially named .txt files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

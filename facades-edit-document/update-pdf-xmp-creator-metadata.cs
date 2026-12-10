@@ -1,3 +1,10 @@
+// Update PDF XMP Creator Metadata
+//
+// Shows how to load a PDF, modify the XMP "Creator" property using the PdfXmpMetadata facade, and
+// save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

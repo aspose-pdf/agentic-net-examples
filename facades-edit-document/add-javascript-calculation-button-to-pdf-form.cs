@@ -1,3 +1,10 @@
+// Add JavaScript Calculation Button to PDF Form
+//
+// Demonstrates how to add a push‑button to a PDF form and attach JavaScript that multiplies the
+// "price" and "quantity" fields to set a "total" field.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

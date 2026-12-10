@@ -1,3 +1,10 @@
+// Read PDF Viewer Preferences and Export to HTML
+//
+// Loads a PDF with Aspose.Pdf, reads its ViewerPreferences settings via dynamic access, and creates
+// a simple HTML page that lists each preference value.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

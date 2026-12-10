@@ -1,3 +1,11 @@
+// Retry PDF Text Extraction with PdfExtractor
+//
+// Demonstrates extracting text from a PDF using Aspose.Pdf.Facades.PdfExtractor with a retry loop
+// that attempts up to three times when an IOException occurs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Threading;

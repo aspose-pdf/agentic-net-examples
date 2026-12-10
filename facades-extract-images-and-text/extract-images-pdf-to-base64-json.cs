@@ -1,3 +1,12 @@
+// Extract Images from PDF and Output Base64 JSON
+//
+// The example extracts all images from a PDF using Aspose.Pdf.Facades.PdfExtractor, saves each as a
+// PNG, converts it to a Base64 string, and produces a JSON array containing the Base64 data, file
+// name, and size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

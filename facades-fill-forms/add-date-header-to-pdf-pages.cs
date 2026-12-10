@@ -1,3 +1,10 @@
+// Add Current Date Header to Filled PDF Form
+//
+// Shows how to fill a PDF form with XML data using the Form facade and then add a header containing
+// the current date to each page of the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

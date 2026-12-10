@@ -1,3 +1,10 @@
+// Merge Split PDF Files into a Single Document
+//
+// The example loads PDF files from a folder, appends each page to a base document using Aspose.Pdf,
+// and saves the combined result as a single PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

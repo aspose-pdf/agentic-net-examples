@@ -1,3 +1,10 @@
+// Change PDF Passwords Using PdfFileSecurity
+//
+// Shows how to load an encrypted PDF, bind it to PdfFileSecurity, replace the user and owner
+// passwords while keeping default encryption settings, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

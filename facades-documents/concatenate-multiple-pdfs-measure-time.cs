@@ -1,3 +1,10 @@
+// Measure PDF Concatenation Performance Using Streams
+//
+// Demonstrates how to concatenate fifty small PDFs in memory using Aspose.Pdf stream overloads and
+// measures the execution time with a Stopwatch.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Diagnostics;

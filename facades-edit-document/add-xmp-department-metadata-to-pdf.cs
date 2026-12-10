@@ -1,3 +1,10 @@
+// Add XMP Metadata Field to PDF
+//
+// Shows how to insert a custom XMP metadata entry (Department = Finance) into a PDF using
+// Aspose.Pdf and save the document so the property appears in PDF properties.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Fill PDF Form and Preserve Layout
+//
+// Shows how to load an existing PDF, fill its form fields using the Form facade, and save the
+// updated document while keeping the original layout intact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

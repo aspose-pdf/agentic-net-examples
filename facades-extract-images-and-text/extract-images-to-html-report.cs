@@ -1,3 +1,11 @@
+// Extract Images from PDF and Embed in HTML Report
+//
+// Shows how to extract all images from a PDF using Aspose.Pdf.Facades.PdfExtractor and embed each
+// image as a base64 data URI in an HTML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

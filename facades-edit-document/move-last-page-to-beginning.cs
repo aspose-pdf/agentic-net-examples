@@ -1,3 +1,10 @@
+// Move Last Page to Beginning of PDF
+//
+// Shows how to reorder a PDF by inserting the last page at the start and removing its original
+// occurrence using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

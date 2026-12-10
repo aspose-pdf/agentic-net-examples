@@ -1,3 +1,11 @@
+// Compute and Store Attachment SHA-256 Checksums in PDF Metadata
+//
+// The example loads a PDF, iterates over its embedded file attachments, calculates a SHA‑256
+// checksum for each attachment, and stores the checksum as custom document metadata for later
+// integrity verification.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

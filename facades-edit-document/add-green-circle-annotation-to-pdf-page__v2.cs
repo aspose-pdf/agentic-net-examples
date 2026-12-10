@@ -1,3 +1,10 @@
+// Add Circle Annotation with Green Outline to PDF Page
+//
+// Demonstrates how to load a PDF, create a circle annotation with a thick green border around a
+// specified rectangle on page six, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

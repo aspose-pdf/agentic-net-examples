@@ -1,3 +1,10 @@
+// Fill PDF Form from CSV using Aspose AutoFiller
+//
+// Shows how to read CSV data into a DataTable and use Aspose.Pdf.Facades.AutoFiller to bind a PDF
+// template, import the data, and save the filled PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Data;

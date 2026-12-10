@@ -1,3 +1,11 @@
+// Extract Images from PDF and Create Sprite Sheet
+//
+// Demonstrates extracting all images from a PDF with Aspose.Pdf.Facades.PdfExtractor, saving them
+// as PNG files, and combining them into a single sprite sheet image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

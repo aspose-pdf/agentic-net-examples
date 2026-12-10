@@ -1,3 +1,10 @@
+// Add Help Bookmark with URL to PDF
+//
+// Demonstrates how to create a top‑level bookmark that opens an online documentation URL and add it
+// to a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

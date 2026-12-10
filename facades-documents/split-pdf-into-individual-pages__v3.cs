@@ -1,3 +1,10 @@
+// Split PDF into Individual Page Files
+//
+// Shows how to use Aspose.Pdf.Facades.PdfFileEditor to split a PDF into separate one‑page PDF files
+// and save each page to a designated output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Extract PDF Attachments and Generate a Report
+//
+// Demonstrates how to use Aspose.Pdf to extract embedded files from a PDF, save them to a folder,
+// and create a text report indicating the extraction status of each attachment.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

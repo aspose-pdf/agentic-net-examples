@@ -1,3 +1,11 @@
+// Add Rectangle Annotation to PDF (without JavaScript)
+//
+// Shows how to create a square (rectangle) annotation on a PDF page, set its appearance and
+// tooltip, and save the document using Aspose.Pdf. It also notes the lack of JavaScript action
+// support in older library versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

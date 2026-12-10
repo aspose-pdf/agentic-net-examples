@@ -1,3 +1,10 @@
+// Simplified PDF Editing Wrapper with Aspose.Pdf
+//
+// Demonstrates a wrapper class that encapsulates common PDF editing tasks—page insertion, deletion,
+// moving, and adding image stamps—using the Aspose.Pdf Document API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

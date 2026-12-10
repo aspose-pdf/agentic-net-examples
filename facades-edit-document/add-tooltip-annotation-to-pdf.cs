@@ -1,3 +1,10 @@
+// Add Tooltip Annotation to PDF
+//
+// Shows how to create a text annotation that appears as a tooltip when the mouse hovers over a
+// specific area in a PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add and Verify Embedded File Attachment in PDF
+//
+// Demonstrates how to embed a file into a PDF, extract it back, and verify that the extracted
+// content matches the original file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

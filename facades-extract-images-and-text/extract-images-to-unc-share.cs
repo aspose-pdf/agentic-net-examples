@@ -1,3 +1,11 @@
+// Extract Images from PDF to UNC Network Share
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF and save
+// them to a UNC network share with proper formatting and file extensions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

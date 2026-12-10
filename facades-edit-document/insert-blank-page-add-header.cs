@@ -1,3 +1,10 @@
+// Insert Blank Page and Header Annotation
+//
+// Shows how to create a temporary blank PDF, insert its page into an existing document at position
+// three, and add a text annotation as a header on the newly inserted page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

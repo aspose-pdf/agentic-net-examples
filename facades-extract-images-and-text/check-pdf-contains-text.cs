@@ -1,3 +1,11 @@
+// Check if PDF Contains Text via MemoryStream
+//
+// Demonstrates using Aspose.Pdf.Facades.PdfExtractor to extract PDF text into a MemoryStream and
+// determine if any text is present by checking the stream length.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

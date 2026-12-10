@@ -1,3 +1,10 @@
+// Create Booklet PDF with Left-Hand Odd and Right-Hand Even Pages
+//
+// Demonstrates how to generate a booklet PDF using Aspose.Pdf.Facades.BookletCreator and configure
+// left‑hand pages as odd and right‑hand pages as even.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

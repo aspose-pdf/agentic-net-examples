@@ -1,3 +1,10 @@
+// Add Hover Popup Annotation to PDF
+//
+// Demonstrates how to create a TextAnnotation that triggers a PopupAnnotation, showing a note when
+// the user hovers over the annotation in a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

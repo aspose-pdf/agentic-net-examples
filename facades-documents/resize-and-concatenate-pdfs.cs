@@ -1,3 +1,10 @@
+// Resize PDFs to 1024x768 and Merge into a Single Document
+//
+// The example loads multiple PDF files, resizes each page to 1024 × 768 points, saves the temporary
+// files, and then concatenates them into one merged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

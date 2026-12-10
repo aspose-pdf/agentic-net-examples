@@ -1,3 +1,10 @@
+// Fill PDF Form Fields Using Aspose.Pdf
+//
+// Shows how to load a PDF, locate specific form fields (text box and checkbox), set their values,
+// and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

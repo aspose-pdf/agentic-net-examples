@@ -1,3 +1,10 @@
+// Delete Pages and Resize PDF to A4
+//
+// Shows how to remove specific pages from a PDF and then resize the remaining pages to A4
+// dimensions before saving, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

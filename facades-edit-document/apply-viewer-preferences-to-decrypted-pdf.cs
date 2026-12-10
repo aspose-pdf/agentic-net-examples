@@ -1,3 +1,10 @@
+// Apply Viewer Preferences to Encrypted PDF
+//
+// Shows how to open an encrypted PDF with a password, set various viewer preferences using dynamic
+// binding, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Split PDF from First Page to Specified End Page
+//
+// Demonstrates extracting pages 1 through a given end page from a PDF and saving the result as a
+// new file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

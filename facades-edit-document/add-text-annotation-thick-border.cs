@@ -1,3 +1,10 @@
+// Add Text Annotation with Thick Border to PDF
+//
+// Shows how to place a text annotation on a PDF page and configure a solid 3‑point border using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Fill PDF Form Using Aspose AutoFiller
+//
+// Demonstrates how to use Aspose.Pdf.Facades.AutoFiller to bind a PDF template, import data from a
+// DataTable, and save the filled PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using Aspose.Pdf.Facades;

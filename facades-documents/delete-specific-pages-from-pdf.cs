@@ -1,3 +1,10 @@
+// Delete Specific Pages from PDF Using Streams
+//
+// Shows how to load a PDF from an input stream, delete selected pages, and save the modified
+// document to an output stream with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

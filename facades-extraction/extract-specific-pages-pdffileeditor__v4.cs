@@ -1,3 +1,10 @@
+// Extract Specific Pages from PDF using PdfFileEditor
+//
+// Demonstrates how to extract selected pages (1, 11, 21, 31) from an existing PDF and save them as
+// a new document using Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

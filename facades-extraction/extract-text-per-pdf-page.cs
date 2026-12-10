@@ -1,3 +1,10 @@
+// Extract Text from Each PDF Page to Separate Files
+//
+// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfExtractor, iterate through each page,
+// extract its text, and save the result as individual PageN.txt files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

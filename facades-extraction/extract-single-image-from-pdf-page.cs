@@ -1,3 +1,10 @@
+// Extract Single Image from Specific PDF Page
+//
+// Demonstrates how to bind a PDF, set the page range to page 3, extract images with PdfExtractor,
+// and save the first extracted image as a JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

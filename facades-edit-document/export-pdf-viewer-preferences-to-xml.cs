@@ -1,3 +1,10 @@
+// Export PDF Viewer Preferences to XML
+//
+// Loads a PDF document, retrieves its ViewerPreferences (if supported), and serializes the
+// preferences to an XML file for legacy system integration.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Serialization;

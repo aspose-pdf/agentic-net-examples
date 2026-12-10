@@ -1,3 +1,11 @@
+// Extract PDF Text to StringWriter for Logging
+//
+// Demonstrates extracting all text from a PDF using Aspose.Pdf.Facades.PdfExtractor and writing it
+// to a StringWriter, which can be fed into logging frameworks.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

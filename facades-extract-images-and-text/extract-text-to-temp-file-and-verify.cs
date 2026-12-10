@@ -1,3 +1,12 @@
+// Extract PDF Text and Verify via Temporary File
+//
+// Demonstrates extracting text from a PDF using Aspose.Pdf.Facades.PdfExtractor, saving the text to
+// a temporary file, reading it back, and confirming the saved content matches the original
+// extraction.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

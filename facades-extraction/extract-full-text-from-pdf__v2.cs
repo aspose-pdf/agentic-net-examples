@@ -1,3 +1,10 @@
+// Extract Full Text from PDF using PdfExtractor
+//
+// Shows how to bind a PDF file to Aspose.Pdf.Facades.PdfExtractor, extract all document text, and
+// save it as a UTF‑8 text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

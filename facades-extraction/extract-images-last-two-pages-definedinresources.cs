@@ -1,3 +1,10 @@
+// Extract Images from Last Two PDF Pages Using DefinedInResources Mode
+//
+// The example opens a PDF, determines its total page count, and uses PdfExtractor in
+// DefinedInResources mode to extract all images from the last two pages, saving each as a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

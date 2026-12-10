@@ -1,3 +1,10 @@
+// Extract PDF Attachments and List Their Original Names
+//
+// Shows how to extract embedded files from a PDF using PdfExtractor and then write each
+// attachment's original filename to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

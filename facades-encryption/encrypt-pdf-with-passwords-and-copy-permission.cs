@@ -1,3 +1,11 @@
+// Encrypt PDF with User/Owner Passwords and Copy Permission
+//
+// The example loads an existing PDF, applies AES‑256 encryption with a user and owner password, and
+// restricts permissions to allow only content extraction (copy). The encrypted document is then
+// saved as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Extract Images from PDF with GUID Filenames
+//
+// Demonstrates how to extract all images from a PDF using Aspose.Pdf.Facades.PdfExtractor and save
+// each image with a unique GUID‑based filename to avoid naming collisions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

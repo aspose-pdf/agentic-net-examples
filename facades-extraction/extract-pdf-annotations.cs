@@ -1,3 +1,10 @@
+// Extract All Annotations from a PDF with PdfAnnotationEditor
+//
+// Demonstrates how to bind a PDF document to a PdfAnnotationEditor, extract every annotation across
+// all pages, and write their details to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

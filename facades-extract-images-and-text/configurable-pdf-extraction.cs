@@ -1,3 +1,11 @@
+// Configurable PDF Text, Image, and Attachment Extraction
+//
+// Demonstrates how to extract text, images, and embedded attachments from a PDF using Aspose.Pdf
+// with a JSON configuration file to toggle each operation without code changes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

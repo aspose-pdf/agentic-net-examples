@@ -1,3 +1,10 @@
+// Generate Summary Report Mapping PDF Pages to Identifiers
+//
+// Demonstrates how to read a PDF with Aspose.Pdf to obtain the page count, load a CSV into a
+// DataTable, match each page number to an identifier, and write a summary CSV report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

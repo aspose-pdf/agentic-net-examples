@@ -1,3 +1,10 @@
+// Validate Filled PDF Form Fields Against DataTable
+//
+// Fills a PDF form using data from a DataTable, then reads the filled PDF to verify each field
+// matches the original values.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

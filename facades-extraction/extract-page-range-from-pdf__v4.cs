@@ -1,3 +1,10 @@
+// Extract Page Range from PDF Using PdfFileEditor
+//
+// Shows how to extract consecutive pages (6‑12) from a PDF file with
+// Aspose.Pdf.Facades.PdfFileEditor and save the extracted range as a new PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

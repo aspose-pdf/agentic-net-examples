@@ -1,3 +1,10 @@
+// Populate PDF Form Fields from Configuration File
+//
+// Shows how to read default values from a simple key=value configuration file and assign them to
+// PDF form fields using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

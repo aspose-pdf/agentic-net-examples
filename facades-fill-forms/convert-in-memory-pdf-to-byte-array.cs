@@ -1,3 +1,10 @@
+// Convert Filled PDF to Byte Array
+//
+// Loads a filled PDF using Aspose.Pdf and saves it directly to a MemoryStream, returning the PDF
+// content as a byte array for transmission without writing to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Document class for PDF manipulation

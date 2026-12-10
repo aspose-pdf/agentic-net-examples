@@ -1,3 +1,11 @@
+// Add Large Attachment to PDF and Monitor Memory Usage
+//
+// Demonstrates embedding a large (>10 MB) file into an existing PDF using Aspose.Pdf via a stream
+// to avoid loading the whole attachment into memory, and checks that memory consumption stays
+// within a defined limit.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.Diagnostics;
 using System.IO;

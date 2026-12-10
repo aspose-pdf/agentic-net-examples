@@ -1,3 +1,10 @@
+// Parallel Deletion of PDF Pages using Aspose.Pdf
+//
+// Demonstrates how to delete specified pages from multiple PDF files concurrently with Aspose.Pdf,
+// using Parallel.ForEach to improve processing throughput.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

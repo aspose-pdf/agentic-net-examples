@@ -1,3 +1,10 @@
+// Concatenate PDFs from Memory Streams to File
+//
+// Shows how to merge multiple PDF documents that are loaded into memory streams directly into an
+// output PDF file using Aspose.Pdf's PdfFileEditor, avoiding any intermediate file storage.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Extract Pages 3‑7 from PDF to Stream
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to extract a range of pages from a PDF
+// supplied as a stream and write the result to another stream (or file).
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

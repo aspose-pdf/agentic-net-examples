@@ -1,3 +1,11 @@
+// Extract PDF Images and Upload to Google Cloud Storage
+//
+// Demonstrates extracting images from a PDF using Aspose.Pdf.Facades.PdfExtractor and uploading
+// them to a Google Cloud Storage bucket with public read access.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

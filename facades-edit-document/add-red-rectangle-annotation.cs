@@ -1,3 +1,10 @@
+// Add Red Rectangle Annotation to PDF Page
+//
+// Demonstrates how to load a PDF, create a red rectangle (square) annotation with a 2 mm border,
+// add it to a specific page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add JavaScript to Log Page Number on Page Open
+//
+// Demonstrates how to attach a JavaScript action to each PDF page using Aspose.Pdf so that the
+// current page number is logged to the console when the page is opened.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

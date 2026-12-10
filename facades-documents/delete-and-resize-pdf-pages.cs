@@ -1,3 +1,10 @@
+// Delete and Resize PDF Pages
+//
+// Loads a PDF, optionally deletes specified pages, resizes the remaining pages to a given size, and
+// returns the processed document as a MemoryStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

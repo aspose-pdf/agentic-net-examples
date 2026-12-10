@@ -1,3 +1,10 @@
+// Read PDF Viewer Preferences (HideMenuBar, FitWindow) with PdfContentEditor
+//
+// Demonstrates loading a PDF using PdfContentEditor, accessing ViewerPreferences to read the
+// HideMenuBar and FitWindow flags, and outputting the values as a markdown table.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

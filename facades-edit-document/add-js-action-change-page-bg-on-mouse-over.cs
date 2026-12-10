@@ -1,3 +1,11 @@
+// Add JavaScript to PDF Annotation (MouseEnter)
+//
+// Demonstrates creating a PDF, adding a TextAnnotation, and (when supported) attaching a JavaScript
+// action that changes the page background color on mouse entry, with a fallback for older
+// Aspose.Pdf versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

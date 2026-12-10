@@ -1,3 +1,10 @@
+// Check PDF Encryption Status with Aspose.Pdf
+//
+// Demonstrates how to load a PDF, bind it to a PdfFileInfo object, and determine whether the file
+// is encrypted, then output a plain‑text summary.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

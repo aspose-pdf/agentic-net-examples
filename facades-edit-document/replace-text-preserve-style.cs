@@ -1,3 +1,10 @@
+// Replace Text While Preserving Font Style in PDF
+//
+// Demonstrates how to locate specific text in a PDF, replace it with new content, and retain the
+// original font, size, and color using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

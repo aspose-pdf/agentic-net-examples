@@ -1,3 +1,10 @@
+// Merge PDFs from a ZIP Archive and Save Back to ZIP
+//
+// Extracts all PDF files from a ZIP archive, concatenates them using Aspose.Pdf.Facades, and
+// creates a new ZIP containing the merged PDF along with the original non‑PDF entries.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

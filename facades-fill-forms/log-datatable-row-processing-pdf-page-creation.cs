@@ -1,3 +1,10 @@
+// Log Row Processing and Create PDF Pages per DataTable Row
+//
+// The example iterates through a DataTable, creates a separate PDF page for each row using
+// Aspose.Pdf, and logs the row index along with the generated page number to a log file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

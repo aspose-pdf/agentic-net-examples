@@ -1,3 +1,10 @@
+// Batch Add Text, Link, and Stamp Annotations to PDFs from JSON
+//
+// Shows how to read a JSON definition file and programmatically add text, hyperlink, and image
+// stamp annotations to specific pages of PDF files using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

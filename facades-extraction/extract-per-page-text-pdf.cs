@@ -1,3 +1,10 @@
+// Extract Per‑Page Text from PDF using PdfExtractor
+//
+// Shows how to use Aspose.Pdf's PdfExtractor to extract text from each page of a PDF and save each
+// page's content as a separate .txt file in a subdirectory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

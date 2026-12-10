@@ -1,3 +1,11 @@
+// Extract PDF Viewer Preferences and Save to YAML
+//
+// Shows how to load a PDF with PdfContentEditor, read the FitWindow and DisplayDocTitle viewer
+// preferences (using dynamic for version‑compatibility), and write those settings to a YAML
+// configuration file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

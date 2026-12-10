@@ -1,3 +1,11 @@
+// Batch Replace Text in PDFs within a ZIP Archive
+//
+// Extracts PDF files from a ZIP archive, uses Aspose.Pdf.Facades.PdfContentEditor to replace the
+// phrase "Confidential" with "Public" in each PDF, and repackages the modified files into a new ZIP
+// archive.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

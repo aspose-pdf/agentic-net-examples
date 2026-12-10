@@ -1,3 +1,11 @@
+// Extract PDF Images and Save as BMP
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF and save
+// each one directly as a BMP file, preserving the original resolution and color depth.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

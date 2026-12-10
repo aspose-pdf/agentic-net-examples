@@ -1,3 +1,7 @@
+// Load A Pdf Detect Whether It Contains Text Using Pdfextractor And Write The Result To A Text File
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

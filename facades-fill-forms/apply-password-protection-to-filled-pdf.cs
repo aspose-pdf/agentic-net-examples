@@ -1,3 +1,10 @@
+// Apply Password Protection to a Filled PDF
+//
+// Fills a form field in an existing PDF and then encrypts the document with user and owner
+// passwords, saving a password‑protected PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

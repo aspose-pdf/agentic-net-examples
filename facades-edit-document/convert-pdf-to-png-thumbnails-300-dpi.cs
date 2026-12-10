@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG Thumbnails with 300 DPI and Transparent Background
+//
+// Demonstrates how to render each page of a PDF document to a PNG image at 300 DPI with a
+// transparent background, suitable for UI thumbnails.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

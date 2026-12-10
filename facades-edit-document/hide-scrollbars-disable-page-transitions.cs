@@ -1,3 +1,10 @@
+// Hide UI Elements and Remove Page Transitions from PDF
+//
+// Shows how to hide scrollbars, toolbar, and menubar and disable all page transition effects in a
+// PDF using Aspose.Pdf, with runtime‑safe handling for different library versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,11 @@
+// Hide PDF Scrollbars Using ViewerPreferences
+//
+// Demonstrates loading a PDF, binding it with PdfContentEditor, setting the
+// ViewerPreferences.HideScrollbars property (using dynamic for version compatibility), and saving
+// the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

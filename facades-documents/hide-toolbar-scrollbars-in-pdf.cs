@@ -1,3 +1,10 @@
+// Hide Toolbar and Scrollbars in PDF Viewer
+//
+// Loads a PDF, sets viewer preferences to hide the toolbar and window UI (scrollbars), and saves
+// the modified document as ToolbarScrollHidden.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

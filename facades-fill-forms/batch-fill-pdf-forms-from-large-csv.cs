@@ -1,3 +1,11 @@
+// Generate PDFs from Large CSV Using AutoFiller
+//
+// Demonstrates streaming a CSV file row‑by‑row, creating a one‑row DataTable for each record, and
+// using Aspose.Pdf.Facades.AutoFiller to fill a PDF form and save the result, avoiding high memory
+// consumption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.Data;

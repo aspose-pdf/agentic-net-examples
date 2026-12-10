@@ -1,3 +1,11 @@
+// Extract Images from PDF and Create Markdown Gallery
+//
+// Demonstrates using Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF and generate
+// a Markdown file that displays the images as a gallery.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

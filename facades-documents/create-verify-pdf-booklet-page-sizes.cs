@@ -1,3 +1,10 @@
+// Create Booklet from PDFs with Custom Page Sizes
+//
+// Generates PDFs with custom dimensions, merges them, creates a booklet using Aspose.Pdf.Facades,
+// and verifies that the resulting booklet's page count is a multiple of four.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

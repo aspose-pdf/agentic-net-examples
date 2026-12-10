@@ -1,3 +1,10 @@
+// Set Checkbox Field to Checked in PDF
+//
+// Demonstrates how to programmatically locate a checkbox field named "TermsAccepted" in a PDF form
+// and set it to checked using Aspose.Pdf, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

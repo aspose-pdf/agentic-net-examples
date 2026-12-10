@@ -1,3 +1,10 @@
+// Replace InvoiceNumber with UUID on PDF Page 6
+//
+// Demonstrates how to use Aspose.Pdf.Facades to replace a case‑sensitive placeholder text on a
+// specific PDF page with a newly generated UUID and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

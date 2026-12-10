@@ -1,3 +1,10 @@
+// Create N‑up Layout and Convert to Booklet PDF
+//
+// Shows how to generate a 2‑up PDF using PdfFileEditor.MakeNUp and then convert it into a printable
+// booklet with PdfFileEditor.MakeBooklet.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

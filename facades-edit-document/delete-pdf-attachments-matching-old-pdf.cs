@@ -1,3 +1,10 @@
+// Remove Attachment Ending with _old.pdf from PDF
+//
+// Loads a PDF, searches its embedded files for a name that ends with "_old.pdf", removes the
+// matching attachment, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

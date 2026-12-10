@@ -1,3 +1,10 @@
+// Print PDF with Custom Page Ranges Using PrintDocument
+//
+// Shows how to print specific page ranges (1‑5 and 8‑10) from a PDF by configuring PrinterSettings
+// and using PdfViewer.PrintDocumentWithSettings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

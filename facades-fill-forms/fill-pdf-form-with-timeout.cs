@@ -1,3 +1,10 @@
+// Fill PDF Form with Cancellation Token and Timeout
+//
+// Demonstrates how to populate form fields in a PDF using Aspose.Pdf and abort the operation if it
+// exceeds a specified timeout by employing a CancellationToken.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

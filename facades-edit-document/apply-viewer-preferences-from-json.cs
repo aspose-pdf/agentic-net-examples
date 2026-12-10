@@ -1,3 +1,10 @@
+// Apply Viewer Preferences to PDFs from JSON Configuration
+//
+// Loads viewer preference settings from a JSON file and applies them to each PDF in a folder, using
+// dynamic access and reflection to support multiple Aspose.Pdf versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

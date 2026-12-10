@@ -1,3 +1,10 @@
+// Add Dashed Border Rectangle Annotation to PDF
+//
+// Shows how to create a rectangle (square) annotation with a dashed border on a PDF page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

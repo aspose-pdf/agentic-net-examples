@@ -1,3 +1,10 @@
+// Delete Pages and Concatenate PDFs
+//
+// Shows how to remove specific pages from a PDF and then concatenate the edited PDF with another
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

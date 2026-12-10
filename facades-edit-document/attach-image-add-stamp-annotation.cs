@@ -1,3 +1,10 @@
+// Add Image Attachment and Stamp to PDF
+//
+// Shows how to embed an image file as an attachment in a PDF and then place the same image as a
+// stamp annotation on the first page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Viewer Preferences to JSON
+//
+// Loads a PDF with PdfContentEditor, reads the ViewerPreferences object via dynamic access, and
+// writes all available viewer preference properties to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

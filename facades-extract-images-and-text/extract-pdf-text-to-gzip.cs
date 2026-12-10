@@ -1,3 +1,11 @@
+// Extract PDF Text and Compress to GZip
+//
+// Shows how to extract text from a PDF with Aspose.Pdf.Facades.PdfExtractor and write the extracted
+// content to a GZip compressed file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

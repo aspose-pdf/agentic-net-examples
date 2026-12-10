@@ -1,3 +1,10 @@
+// Validate Required PDF Form Fields Against DataTable
+//
+// Demonstrates how to ensure every required form field in a PDF has a matching column in a
+// DataTable before importing data, throwing an exception for any missing columns.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.Collections.Generic;

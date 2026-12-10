@@ -1,3 +1,10 @@
+// Extract First Pages of PDF Using Memory Streams
+//
+// Demonstrates how to split a PDF by extracting pages 1 through a specified end page using
+// Aspose.Pdf.Facades with in‑memory streams, avoiding temporary files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

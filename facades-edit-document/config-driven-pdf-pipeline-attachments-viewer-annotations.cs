@@ -1,3 +1,11 @@
+// Configuration‑Driven PDF Pipeline: Add Attachments, Set Viewer Preferences, and Insert
+// Annotations
+//
+// Demonstrates a configuration‑driven pipeline that copies a PDF, embeds files, applies viewer
+// preferences (with version‑safe dynamic binding), and adds text annotations to specified pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

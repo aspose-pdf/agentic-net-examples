@@ -1,3 +1,10 @@
+// Delete a Specific Page from a PDF
+//
+// Demonstrates how to remove page 5 from an existing PDF using Aspose.Pdf and save the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Update Owner Password and Enable Printing on Encrypted PDF
+//
+// Loads an encrypted PDF using the user password, changes the owner password, grants printing
+// permission, and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

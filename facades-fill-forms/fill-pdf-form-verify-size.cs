@@ -1,3 +1,10 @@
+// Fill PDF Form from DataTable and Validate File Size
+//
+// Demonstrates filling a PDF form using a DataTable, optionally appending pages from another PDF,
+// and checking that the final PDF does not exceed a predefined size limit.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

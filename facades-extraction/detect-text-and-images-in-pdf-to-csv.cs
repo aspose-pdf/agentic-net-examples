@@ -1,3 +1,10 @@
+// Detect Text and Images in PDF and Save Results to CSV
+//
+// The example loads a PDF, uses Aspose.Pdf.Facades.PdfExtractor to determine whether the document
+// contains any text and/or images, and writes the detection results to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

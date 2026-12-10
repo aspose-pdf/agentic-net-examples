@@ -1,3 +1,11 @@
+// Detect Text and Images in a PDF with PdfExtractor
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to determine whether a PDF contains at
+// least one text fragment and one image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

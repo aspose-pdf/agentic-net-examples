@@ -1,3 +1,10 @@
+// Extract PDF Viewer Preferences and Save to JSON
+//
+// Demonstrates loading a PDF with PdfContentEditor, reading the HideToolbar and DisplayDocTitle
+// viewer preference values, and writing them to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Print PDF with Duplex and Collated Copies
+//
+// Shows how to send a PDF to a printer using Aspose.Pdf with duplex (long‑edge) mode enabled and
+// multiple collated copies.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

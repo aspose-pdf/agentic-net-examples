@@ -1,3 +1,11 @@
+// Extract Specific Pages from PDF Using Streams
+//
+// Shows how to extract selected pages (5, 10, 15, 20) from a PDF using
+// Aspose.Pdf.Facades.PdfFileEditor with FileStream and an integer array, saving the result to a new
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

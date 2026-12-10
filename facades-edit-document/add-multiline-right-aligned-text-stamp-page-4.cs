@@ -1,3 +1,10 @@
+// Add Right-Aligned Multiline Text Stamp to Bottom of Page 4
+//
+// Demonstrates how to create a multiline TextStamp, right-align it, and place it at the bottom of
+// the fourth page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

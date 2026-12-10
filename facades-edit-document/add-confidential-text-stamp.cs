@@ -1,3 +1,10 @@
+// Add Confidential Text Stamp with Transparent Background
+//
+// Demonstrates how to load a PDF, create a red "Confidential" text stamp with a semi‑transparent
+// background, and apply it to every page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

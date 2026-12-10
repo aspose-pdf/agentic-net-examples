@@ -1,3 +1,10 @@
+// Resize PDF Pages to Letter Size
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, change each page's dimensions to US Letter size,
+// and save the result to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

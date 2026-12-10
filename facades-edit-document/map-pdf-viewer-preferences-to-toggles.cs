@@ -1,3 +1,10 @@
+// Map PDF Viewer Preferences to UI Toggles and Update Them
+//
+// Demonstrates reading Aspose.Pdf viewer preferences, mapping them to UI toggle controls, modifying
+// the toggles at runtime, and writing the changes back to the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

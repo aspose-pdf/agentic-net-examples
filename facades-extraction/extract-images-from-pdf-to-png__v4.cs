@@ -1,3 +1,10 @@
+// Extract Images from PDF and Save as PNG
+//
+// Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfExtractor, extract all images without
+// specifying a page range, and save each image as a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

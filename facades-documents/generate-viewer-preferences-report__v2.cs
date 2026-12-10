@@ -1,3 +1,10 @@
+// Generate Viewer Preferences Report from PDF
+//
+// Loads a PDF using Aspose.Pdf, retrieves the ViewerPreferences settings via reflection, and writes
+// a formatted plain‑text report for auditing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

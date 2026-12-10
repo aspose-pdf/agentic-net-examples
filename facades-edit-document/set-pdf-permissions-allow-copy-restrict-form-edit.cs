@@ -1,3 +1,11 @@
+// Allow Text Copying While Restricting Form Editing in PDF
+//
+// Demonstrates how to apply PDF permissions with Aspose.Pdf so users can extract (copy) text but
+// cannot edit form fields or annotations. The document is encrypted with an owner password and the
+// ExtractContent permission.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

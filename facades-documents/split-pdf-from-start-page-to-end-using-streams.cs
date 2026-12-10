@@ -1,3 +1,10 @@
+// Split PDF from Specific Page to End Using Streams
+//
+// Demonstrates how to split a PDF starting at a given page through the end of the document using
+// Aspose.Pdf.Facades with in‑memory streams, avoiding temporary files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

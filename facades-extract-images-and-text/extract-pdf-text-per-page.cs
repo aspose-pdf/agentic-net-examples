@@ -1,3 +1,11 @@
+// Extract Text from PDF and Split into Pages
+//
+// Demonstrates extracting all text from a PDF using Aspose.Pdf.Facades.PdfExtractor, reading it via
+// a MemoryStream, and splitting the result into separate page files using the form‑feed delimiter.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

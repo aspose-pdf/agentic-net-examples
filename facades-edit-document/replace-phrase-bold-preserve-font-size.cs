@@ -1,3 +1,10 @@
+// Replace Phrase and Apply Bold Formatting in PDF
+//
+// Demonstrates how to locate a specific text phrase in a PDF, replace it with new text, and apply
+// bold styling while preserving the original font size using Aspose.Pdf Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Attachments and Save with Prefix
+//
+// Shows how to bind a PDF using PdfExtractor, retrieve embedded file attachments via the Document
+// API, and save each attachment to an output folder with an "Att_" prefix.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

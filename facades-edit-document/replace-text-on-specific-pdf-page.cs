@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Page
+//
+// Shows how to replace a given text string only on page 3 of a PDF document using Aspose.Pdf
+// Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

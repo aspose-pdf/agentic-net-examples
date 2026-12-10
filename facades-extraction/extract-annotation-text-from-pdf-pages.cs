@@ -1,3 +1,10 @@
+// Extract Annotation Text from Specific PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate over pages 10‑15, collect the Contents of each
+// annotation, and write the collected text to a .txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

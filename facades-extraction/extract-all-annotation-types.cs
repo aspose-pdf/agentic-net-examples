@@ -1,3 +1,10 @@
+// Extract All Annotation Types from PDF
+//
+// Loads a PDF document, iterates through each page, and writes the type of every annotation along
+// with its page number to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

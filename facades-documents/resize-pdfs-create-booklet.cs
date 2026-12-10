@@ -1,3 +1,11 @@
+// Resize PDFs and Create a Booklet PDF
+//
+// Demonstrates how to resize all pages of multiple PDF files to a fixed 1024x768 size using
+// Aspose.Pdf.Document and then merge the resized PDFs into a single booklet PDF with
+// Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

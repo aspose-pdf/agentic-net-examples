@@ -1,3 +1,10 @@
+// Extract PDF Viewer Preferences to YAML
+//
+// Loads a PDF using Aspose.Pdf, reads the CenterWindow, FitWindow, and DisplayDocTitle viewer
+// preference flags, and writes them to a YAML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

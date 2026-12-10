@@ -1,3 +1,11 @@
+// Extract Images from PDF and Upload to S3 with Server‑Side Encryption
+//
+// Demonstrates extracting images from a PDF using Aspose.Pdf.Facades and uploading each image to an
+// Amazon S3 bucket with AES‑256 server‑side encryption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

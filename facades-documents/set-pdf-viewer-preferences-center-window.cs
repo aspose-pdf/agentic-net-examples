@@ -1,3 +1,10 @@
+// Set PDF Viewer Preferences: Hide Side Panel and Center Window
+//
+// Shows how to load a PDF with Aspose.Pdf, configure viewer preferences to disable side panels
+// (PageMode.UseNone) and center the viewer window, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

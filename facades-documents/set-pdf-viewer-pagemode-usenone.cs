@@ -1,3 +1,10 @@
+// Set PDF Viewer PageMode to UseNone with PdfContentEditor
+//
+// Demonstrates how to bind a PDF with PdfContentEditor, use reflection to set the
+// ViewerPreferences.PageMode to UseNone for full‑screen mode, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

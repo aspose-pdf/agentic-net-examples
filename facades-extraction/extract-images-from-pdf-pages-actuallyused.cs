@@ -1,3 +1,10 @@
+// Extract Images from Specific PDF Pages Using ActuallyUsed Mode
+//
+// Demonstrates extracting images from pages 10 to 12 of a PDF with PdfExtractor in ActuallyUsed
+// mode and saving each image as a JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

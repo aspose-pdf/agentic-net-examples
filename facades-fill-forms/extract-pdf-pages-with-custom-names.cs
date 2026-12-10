@@ -1,3 +1,10 @@
+// Generate Separate PDFs with Custom Names from DataTable Rows
+//
+// Demonstrates creating a combined PDF where each DataTable row adds a page with its value as text,
+// then extracting each page into an individual PDF file named after that column value.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

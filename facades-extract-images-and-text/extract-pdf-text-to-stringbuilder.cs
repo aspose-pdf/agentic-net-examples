@@ -1,3 +1,11 @@
+// Extract PDF Text to StringBuilder and Save
+//
+// Demonstrates how to extract text from a PDF using Aspose.Pdf.Facades.PdfExtractor, store it in a
+// StringBuilder for manipulation, and then write the processed text to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Batch Reposition Stamps to Top‑Center of PDF Pages
+//
+// Shows how to process a folder of PDFs, locate stamp annotations on each page, and move each stamp
+// to a top‑center position with a margin before saving the modified files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

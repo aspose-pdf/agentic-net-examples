@@ -1,3 +1,10 @@
+// Extract First N Pages from PDF using SplitFromFirst
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor.SplitFromFirst to extract pages 1
+// through a specified end page and save them as a new PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

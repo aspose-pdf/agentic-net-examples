@@ -1,3 +1,11 @@
+// Set Viewer Preferences to Hide Toolbar and Menubar
+//
+// Shows how to load a PDF with Aspose.Pdf, set the ViewerPreferences HideToolbar and HideMenubar
+// flags for a minimalistic UI, and save the modified document, using dynamic access for version
+// compatibility.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

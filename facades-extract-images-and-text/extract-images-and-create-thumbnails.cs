@@ -1,3 +1,11 @@
+// Extract Images from PDF and Create Thumbnails
+//
+// Demonstrates extracting all images from a PDF using Aspose.Pdf.Facades.PdfExtractor and
+// generating PNG thumbnails with a maximum dimension of 200 pixels.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

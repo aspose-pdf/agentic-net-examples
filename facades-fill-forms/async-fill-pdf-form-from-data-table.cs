@@ -1,3 +1,10 @@
+// Asynchronously Fill PDF Form from Excel Data
+//
+// Demonstrates loading field values from an XLSX file using asynchronous I/O, filling an Aspose.PDF
+// form, and saving the result asynchronously to improve performance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

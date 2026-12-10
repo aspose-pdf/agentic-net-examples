@@ -1,3 +1,10 @@
+// Split PDF into Bulk Page Sets Using Streams
+//
+// Shows how to split a PDF into multiple documents each containing a specified number of pages and
+// return each part as a MemoryStream using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

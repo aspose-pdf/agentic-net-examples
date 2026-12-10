@@ -1,3 +1,10 @@
+// Delete Specific Pages from PDF and Return New Size
+//
+// Demonstrates how to remove selected pages from a PDF using Aspose.Pdf, overwrite the original
+// file, and obtain the updated file size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

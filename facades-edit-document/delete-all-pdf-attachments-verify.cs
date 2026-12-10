@@ -1,3 +1,10 @@
+// Delete All Attachments from PDF and Verify Count
+//
+// Shows how to remove every embedded file from a PDF using Aspose.Pdf, save the document, and
+// confirm that the attachment count is zero.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Document, EmbeddedFiles handling

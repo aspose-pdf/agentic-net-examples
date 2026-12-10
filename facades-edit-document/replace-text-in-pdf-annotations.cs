@@ -1,3 +1,10 @@
+// Replace Annotation Text on Selected PDF Pages
+//
+// Loads a PDF, iterates over specified pages, replaces a target string inside each annotation's
+// Contents, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

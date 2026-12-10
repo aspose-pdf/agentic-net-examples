@@ -1,3 +1,10 @@
+// Extract Text and Images from PDF using PdfExtractor
+//
+// Demonstrates loading a PDF, extracting its text and all images with
+// Aspose.Pdf.Facades.PdfExtractor, and writing the results and a summary file to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

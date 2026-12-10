@@ -1,3 +1,10 @@
+// Add Text to PDF Using PdfContentEditor and Document API
+//
+// Demonstrates how to edit a PDF by binding it with PdfContentEditor inside a using block and
+// adding a text fragment via the Document API, then saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

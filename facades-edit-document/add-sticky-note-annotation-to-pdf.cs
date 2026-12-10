@@ -1,3 +1,10 @@
+// Add Sticky Note Annotation to First PDF Page
+//
+// Demonstrates how to create and place a sticky‑note (text) annotation on the first page of a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

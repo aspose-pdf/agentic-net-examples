@@ -1,3 +1,10 @@
+// Split PDF from a Specific Page to End
+//
+// Demonstrates using Aspose.Pdf.Facades.PdfFileEditor.SplitToEnd to extract pages starting at a
+// given page through the end of a PDF and save the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

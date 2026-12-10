@@ -1,3 +1,10 @@
+// Extract PDF Attachments and Write Metadata
+//
+// Demonstrates how to bind a PDF with PdfExtractor, extract embedded attachments to a folder, and
+// record each attachment's metadata (name, description, dates, size) into a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;          // PdfExtractor

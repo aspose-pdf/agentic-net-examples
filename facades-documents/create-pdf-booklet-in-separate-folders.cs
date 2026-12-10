@@ -1,3 +1,10 @@
+// Create PDF Booklets and Store Each in Its Own Folder
+//
+// The example shows how to generate a booklet PDF for each source file using Aspose.Pdf.Facades and
+// place the resulting booklet in a dedicated sub‑directory under a common output root.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

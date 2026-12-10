@@ -1,3 +1,10 @@
+// Add Rich Text Free‑Text Annotation to PDF
+//
+// Demonstrates how to add a free‑text annotation containing HTML rich text to a PDF page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color used in DefaultAppearance

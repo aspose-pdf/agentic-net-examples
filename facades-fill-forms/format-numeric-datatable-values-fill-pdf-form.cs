@@ -1,3 +1,10 @@
+// Populate PDF Form Fields from DataTable with Numeric Formatting
+//
+// Shows how to load a PDF template, format numeric and date values from a DataTable, and fill
+// matching form fields using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.Globalization;

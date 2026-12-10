@@ -1,3 +1,10 @@
+// Encrypt PDF with 128‑bit RC4 and No Permissions
+//
+// Demonstrates how to load a PDF, apply 128‑bit RC4 encryption, forbid all privileges, and save the
+// encrypted document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

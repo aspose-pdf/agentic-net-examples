@@ -1,3 +1,10 @@
+// Create Booklet PDF from Stream
+//
+// Shows how to convert an input PDF stream into a booklet PDF using
+// Aspose.Pdf.Facades.PdfFileEditor and return the generated booklet as a MemoryStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

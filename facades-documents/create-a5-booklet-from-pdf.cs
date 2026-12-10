@@ -1,3 +1,10 @@
+// Create Booklet with Custom A5 Page Size
+//
+// Demonstrates generating a booklet PDF using Aspose.Pdf with A5 page dimensions by configuring
+// BookletSettings and invoking the CreateBooklet overload via reflection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

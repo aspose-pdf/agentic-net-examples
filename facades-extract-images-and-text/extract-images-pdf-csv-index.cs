@@ -1,3 +1,11 @@
+// Extract Images from PDF and Generate CSV Report
+//
+// Shows how to extract every image from each page of a PDF using Aspose.Pdf, save the images to a
+// folder, and create a CSV file that records the image filename, page number, width, and height.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

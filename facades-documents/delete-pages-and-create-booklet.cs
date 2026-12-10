@@ -1,3 +1,10 @@
+// Delete Pages and Create Booklet from PDF
+//
+// Shows how to remove selected pages from a PDF using Aspose.Pdf.Document and then generate a
+// booklet with PdfFileEditor.MakeBooklet.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

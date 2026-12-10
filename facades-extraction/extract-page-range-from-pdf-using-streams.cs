@@ -1,3 +1,10 @@
+// Extract Page Range from PDF Using Streams
+//
+// Demonstrates how to extract pages 15‑25 from a PDF using Aspose.Pdf.Facades.PdfFileEditor with
+// FileStream inputs and save the result to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

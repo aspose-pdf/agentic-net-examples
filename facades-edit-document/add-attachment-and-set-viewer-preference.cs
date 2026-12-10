@@ -1,3 +1,10 @@
+// Add Attachment and Set Viewer Preferences to PDF
+//
+// Shows how to embed a file into a PDF and configure viewer preferences such as hiding the toolbar
+// and menu bar using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Runtime.CompilerServices;

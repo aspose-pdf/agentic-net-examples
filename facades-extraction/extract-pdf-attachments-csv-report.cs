@@ -1,3 +1,10 @@
+// Extract PDF Attachments and Generate CSV Report
+//
+// Demonstrates how to bind a PDF with Aspose.Pdf, extract all embedded file attachments, save them
+// to disk, and create a CSV file that lists each attachment's name and size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

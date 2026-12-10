@@ -1,3 +1,10 @@
+// Hide PDF Toolbar Using ViewerPreferences
+//
+// Demonstrates how to hide the PDF viewer toolbar by setting the HideToolbar viewer preference,
+// using dynamic access to stay compatible with different Aspose.Pdf library versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

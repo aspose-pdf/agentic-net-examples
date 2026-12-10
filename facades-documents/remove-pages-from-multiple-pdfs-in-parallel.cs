@@ -1,3 +1,10 @@
+// Remove Specified Pages from Multiple PDFs in Parallel
+//
+// Demonstrates how to parse a list of page numbers and delete those pages from several PDF files
+// concurrently using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

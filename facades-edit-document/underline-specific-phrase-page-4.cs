@@ -1,3 +1,10 @@
+// Underline Specific Phrase on PDF Page
+//
+// Shows how to locate a given phrase on page 4 of a PDF and add an underline annotation beneath it
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

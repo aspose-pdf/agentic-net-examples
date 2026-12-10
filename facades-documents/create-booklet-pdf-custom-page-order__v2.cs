@@ -1,3 +1,11 @@
+// Create Booklet PDF with Default Page Size
+//
+// Demonstrates how to generate a booklet PDF from an existing document using Aspose.Pdf.Facades
+// with the default page size. The example checks the source file, invokes MakeBooklet, and handles
+// success or errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Add Attachment to PDF and Verify Presence
+//
+// Demonstrates how to embed a file as an attachment in a PDF using Aspose.Pdf, save the document,
+// and verify that the attachment exists after saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

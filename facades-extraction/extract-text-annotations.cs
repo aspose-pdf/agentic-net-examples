@@ -1,3 +1,10 @@
+// Extract Text Annotations from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, filter only Text
+// (sticky‑note) annotations, and save their contents to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

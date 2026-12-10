@@ -1,3 +1,10 @@
+// Create Booklet PDF with Audit Logging
+//
+// Demonstrates how to reorder pages of a PDF to form a booklet and log each step of the batch
+// process to a text file for audit purposes using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Set PDF Viewer Preferences and Save to New File
+//
+// Loads a PDF, optionally sets viewer preferences such as hiding the toolbar and menubar if
+// supported, and saves the modified document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Microsoft.CSharp.RuntimeBinder;

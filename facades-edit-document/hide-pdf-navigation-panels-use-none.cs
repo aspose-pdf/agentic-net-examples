@@ -1,3 +1,10 @@
+// Set PDF Viewer PageMode to UseNone
+//
+// Shows how to hide all navigation panels by setting the viewer preference PageMode to UseNone,
+// with dynamic fallback for older Aspose.Pdf versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

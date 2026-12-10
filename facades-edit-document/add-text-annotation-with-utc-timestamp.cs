@@ -1,3 +1,10 @@
+// Add Text Annotation with UTC Timestamp to PDF
+//
+// Demonstrates how to add a text annotation to a PDF using Aspose.Pdf and set its Modified property
+// to the current UTC time, providing an accurate creation timestamp in the document history.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Extract PDF Text and Prepare Azure Table Entity
+//
+// Demonstrates extracting all text from a PDF using Aspose.Pdf's TextAbsorber and storing it in a
+// simple Azure Table entity with the document ID as the partition key.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

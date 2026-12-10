@@ -1,3 +1,10 @@
+// Merge PDFs from Streams without Temporary Files
+//
+// Shows how to merge multiple PDF streams (e.g., network streams) into a single PDF document using
+// Aspose.Pdf, avoiding any intermediate files on disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

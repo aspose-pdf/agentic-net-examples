@@ -1,3 +1,10 @@
+// Read HideToolbar Preference from PDF and Export to CSV
+//
+// Shows how to load a PDF with PdfContentEditor, obtain the ViewerPreferences.HideToolbar flag
+// (using dynamic for version‑agnostic access), and write the filename and flag value to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

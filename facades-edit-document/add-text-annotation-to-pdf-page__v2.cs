@@ -1,3 +1,10 @@
+// Add Text Annotation to PDF Page
+//
+// Shows how to place a text annotation with custom content at coordinates (100,200) on the first
+// page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

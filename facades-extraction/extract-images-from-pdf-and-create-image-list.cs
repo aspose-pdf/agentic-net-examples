@@ -1,3 +1,10 @@
+// Extract Images from PDF and Generate Image List
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF, save
+// them as PNG files, and record each filename and format in a text list.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

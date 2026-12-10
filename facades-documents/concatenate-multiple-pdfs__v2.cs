@@ -1,3 +1,10 @@
+// Concatenate Multiple PDFs Using Aspose.Pdf
+//
+// Demonstrates merging several PDF files into a single document with Aspose.Pdf's PdfFileEditor in
+// a console application.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

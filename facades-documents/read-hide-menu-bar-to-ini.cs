@@ -1,3 +1,10 @@
+// Extract HideMenuBar Preference and Write to INI
+//
+// Shows how to open a PDF with PdfContentEditor, read the ViewerPreferences.HideMenuBar setting via
+// dynamic access, and store the result in an INI‑style configuration file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

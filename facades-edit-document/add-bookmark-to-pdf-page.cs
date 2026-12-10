@@ -1,3 +1,10 @@
+// Add a PDF Bookmark with PdfBookmarkEditor
+//
+// Shows how to create a top‑level bookmark named "Project Overview" that navigates to page 5 of a
+// PDF using Aspose.Pdf.Facades.PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

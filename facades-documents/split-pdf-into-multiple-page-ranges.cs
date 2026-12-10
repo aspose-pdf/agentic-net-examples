@@ -1,3 +1,10 @@
+// Split PDF into Multiple Page Ranges Using SplitToBulks
+//
+// Demonstrates how to split a PDF into separate files based on defined page ranges using the
+// PdfFileEditor.SplitToBulks method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

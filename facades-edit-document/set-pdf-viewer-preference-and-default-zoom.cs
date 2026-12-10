@@ -1,3 +1,11 @@
+// Set PDF Viewer Preferences for Continuous Layout and Default Zoom
+//
+// Demonstrates how to configure a PDF's viewer preferences to use a single-page continuous layout
+// and a default zoom of 100 % using Aspose.Pdf, with reflection fallback for older library
+// versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

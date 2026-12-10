@@ -1,3 +1,10 @@
+// Extract Images from PDF using PdfExtractor
+//
+// Demonstrates how to load a PDF file, extract all embedded images with Aspose.Pdf's PdfExtractor,
+// and save each image as a PNG file to a designated folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

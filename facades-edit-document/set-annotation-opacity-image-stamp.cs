@@ -1,3 +1,10 @@
+// Add Text Annotation with Opacity to PDF
+//
+// Demonstrates how to add a TextAnnotation to a PDF page using Aspose.PDF, set its opacity to 75%,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

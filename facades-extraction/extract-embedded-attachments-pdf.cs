@@ -1,3 +1,10 @@
+// Extract Embedded Attachments from PDF using PdfExtractor
+//
+// Shows how to bind a PDF with Aspose.Pdf.Facades.PdfExtractor, retrieve embedded attachment names,
+// and save each attachment while preserving its original file name and extension.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

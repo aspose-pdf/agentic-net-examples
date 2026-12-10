@@ -1,3 +1,10 @@
+// Change PDF Password and Disable Printing with 256‑bit Encryption
+//
+// Loads an encrypted PDF, binds it to PdfFileSecurity, changes the user password, disables printing
+// via DocumentPrivilege, applies 256‑bit encryption, and saves the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

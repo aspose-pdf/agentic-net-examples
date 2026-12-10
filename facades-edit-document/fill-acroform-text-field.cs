@@ -1,3 +1,10 @@
+// Fill AcroForm Text Field with Value Using Aspose.Pdf
+//
+// Shows how to load a PDF, locate the AcroForm text box field "CustomerName", set its value to
+// "Acme Corporation", and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Re‑encrypt PDF with New Owner Password using 256‑bit AES
+//
+// Demonstrates loading an already encrypted PDF, binding it to PdfFileSecurity, changing the owner
+// password, applying 256‑bit AES encryption, and saving the re‑encrypted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // PdfFileSecurity, DocumentPrivilege, KeySize, Algorithm

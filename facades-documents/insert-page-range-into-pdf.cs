@@ -1,3 +1,10 @@
+// Insert Page Range from One PDF into Another
+//
+// Demonstrates how to copy a range of pages from a source PDF and insert them at a specific
+// position in a destination PDF using Aspose.Pdf's Document and Pages.Insert APIs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
