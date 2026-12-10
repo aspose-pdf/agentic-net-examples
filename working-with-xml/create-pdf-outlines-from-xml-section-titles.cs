@@ -1,3 +1,10 @@
+// Create PDF Bookmarks from XML Section Titles
+//
+// The example loads an XML file, extracts section titles, creates a PDF with a page per title, and
+// adds outline bookmarks that navigate to each page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

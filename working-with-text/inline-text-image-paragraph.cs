@@ -1,3 +1,10 @@
+// Add Inline Image to Text in PDF
+//
+// Shows how to combine a TextFragment and an Image fragment within a single paragraph to create an
+// inline text‑image element in a PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

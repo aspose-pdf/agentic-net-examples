@@ -1,3 +1,11 @@
+// Transform XML with Multiple Namespaces to XSL‑FO and Generate PDF
+//
+// Demonstrates loading an XML document, applying an XSLT that emits elements in several namespaces,
+// capturing the XSL‑FO output, and creating a PDF with Aspose.Pdf. It also shows how to avoid
+// namespace conflicts by using a fragment writer.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

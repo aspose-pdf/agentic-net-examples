@@ -1,3 +1,10 @@
+// Retry PDF Save on Transient I/O Errors
+//
+// Demonstrates loading a PDF with Aspose.Pdf, adding a page, and saving it with retry logic that
+// handles transient IOException by retrying a configurable number of times with a delay.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading;

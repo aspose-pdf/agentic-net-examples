@@ -1,3 +1,10 @@
+// Show Popup Annotation on Button Hover with HideAction
+//
+// Demonstrates how to display a PopupAnnotation when the mouse enters a button field by assigning a
+// HideAction with the show flag set to false.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;

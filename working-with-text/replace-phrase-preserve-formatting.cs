@@ -1,3 +1,10 @@
+// Replace Text Phrases in PDF While Preserving Formatting
+//
+// Demonstrates how to locate specific text fragments in a PDF and replace them with new text while
+// keeping the original formatting using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Generate PDF with Mixed LTR and RTL Text
+//
+// Demonstrates how to render left‑to‑right and right‑to‑left Unicode characters in a PDF using
+// Aspose.Pdf by setting the TextState and using a Unicode‑capable font.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

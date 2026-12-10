@@ -1,3 +1,10 @@
+// Insert Conditional Page Breaks in PDF from XML Content
+//
+// Demonstrates loading an XML file, extracting paragraphs, and adding them to a PDF while inserting
+// new pages when a character count threshold is exceeded.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

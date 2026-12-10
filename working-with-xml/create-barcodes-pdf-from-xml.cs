@@ -1,3 +1,11 @@
+// Generate Barcodes in PDF from XML
+//
+// The example reads barcode definitions from an XML file and creates a PDF with barcode fields
+// using Aspose.Pdf. It shows how to parse XML, create TextBoxField objects, and add barcodes with
+// AddBarcode.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

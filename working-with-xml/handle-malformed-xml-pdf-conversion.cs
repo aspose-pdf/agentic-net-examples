@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A with XML Error Handling
+//
+// Demonstrates converting a PDF to PDF/A using Aspose.Pdf while catching malformed XML exceptions
+// to keep the process stable.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

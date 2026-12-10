@@ -1,3 +1,10 @@
+// Right‑Align Text on a PDF Page
+//
+// Demonstrates how to load a PDF, create a TextFragment, set its HorizontalAlignment to Right, and
+// save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

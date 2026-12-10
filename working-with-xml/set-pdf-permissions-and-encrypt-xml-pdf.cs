@@ -1,3 +1,10 @@
+// Restrict Printing and Copying in PDF Generated from XML
+//
+// The example loads an XML file, converts it to a PDF using Aspose.Pdf, and applies encryption with
+// permissions that disable printing and content extraction.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

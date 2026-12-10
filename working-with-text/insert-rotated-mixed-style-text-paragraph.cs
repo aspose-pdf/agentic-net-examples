@@ -1,3 +1,10 @@
+// Insert Rotated Mixed-Style Text on PDF Page
+//
+// Loads an existing PDF, ensures it has at least three pages, creates a TextFragment with two
+// differently styled TextSegments, rotates the fragment 45 degrees, and adds it to the third page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

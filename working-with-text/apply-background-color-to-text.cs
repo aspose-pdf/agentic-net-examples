@@ -1,3 +1,10 @@
+// Apply Background Color to Text in PDF
+//
+// Demonstrates how to set a background color for a text fragment by configuring the
+// TextState.BackgroundColor property before adding it to a PDF page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

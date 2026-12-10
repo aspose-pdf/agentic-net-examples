@@ -1,3 +1,10 @@
+// Encrypt PDF from XML with Password Protection
+//
+// Demonstrates loading XML data into a PDF using Aspose.Pdf, applying password protection and
+// specific permissions, and saving the protected document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

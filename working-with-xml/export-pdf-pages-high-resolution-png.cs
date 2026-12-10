@@ -1,3 +1,10 @@
+// Set Image DPI for PDF Export from XML
+//
+// Loads a PDF document from an XML source, limits the raster image resolution to a specified DPI
+// using optimization options, and saves the result as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

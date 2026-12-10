@@ -1,3 +1,10 @@
+// Generate QR Codes from XML and Insert into PDF
+//
+// The example reads values from an XML file, creates QR code barcodes for each value, and places
+// them on successive pages of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

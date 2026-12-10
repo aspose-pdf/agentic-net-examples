@@ -1,3 +1,10 @@
+// Compress PDF Generated from XML Using Aspose.Pdf Optimization
+//
+// The example reads an XML file, creates a PDF with text fragments for each XML element, and then
+// applies Aspose.Pdf resource optimization to compress streams, images, and remove unused objects.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

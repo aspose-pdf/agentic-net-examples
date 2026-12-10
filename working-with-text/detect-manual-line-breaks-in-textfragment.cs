@@ -1,3 +1,11 @@
+// Identify Line Break Flags in a Multi‑Line TextFragment
+//
+// Demonstrates how to iterate through the lines of a TextFragment, detect the original line‑break
+// characters using regex, and use the resulting flags for custom layout before adding the fragment
+// to a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.RegularExpressions;

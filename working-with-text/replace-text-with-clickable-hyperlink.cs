@@ -1,3 +1,10 @@
+// Search and Replace Text with Clickable Hyperlink in PDF
+//
+// Demonstrates how to locate a specific phrase in a PDF, replace it with styled hyperlink text, and
+// add a clickable LinkAnnotation that opens a URL.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

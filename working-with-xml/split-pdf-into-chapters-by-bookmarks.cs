@@ -1,3 +1,11 @@
+// Split PDF into Chapter Files Using Bookmarks
+//
+// Shows how to split a large PDF (generated from XML) into separate PDF files per chapter by using
+// outline bookmarks to determine page ranges, with a fallback that creates one file per page when
+// no bookmarks exist.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF with Table of Contents from XML Headings
+//
+// Demonstrates how to read a heading hierarchy from an XML file, generate a tagged PDF, add a Table
+// of Contents page, and link each TOC entry to its corresponding content page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

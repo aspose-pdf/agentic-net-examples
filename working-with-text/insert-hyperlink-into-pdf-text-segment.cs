@@ -1,3 +1,10 @@
+// Add Clickable Hyperlink to PDF
+//
+// Shows how to insert a clickable hyperlink into a PDF by creating a styled TextSegment and
+// attaching a LinkAnnotation with a URI action.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

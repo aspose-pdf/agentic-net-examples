@@ -1,3 +1,10 @@
+// Add Text to PDF and Discuss Ligature Support
+//
+// Shows how to add a text fragment to a PDF, set its font and size, and explains that ligature
+// activation is handled internally by Aspose.Pdf and cannot be toggled via the API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Invisible Tooltip Buttons Over Text in PDF
+//
+// Demonstrates how to locate specific text in a PDF, overlay an invisible ButtonField on each
+// occurrence, and attach a JavaScript mouse‑enter action to show a tooltip.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color used in field characteristics

@@ -1,3 +1,10 @@
+// Add Rotated Text Watermark to PDF Pages
+//
+// Shows how to use Aspose.Pdf's TextBuilder and TextFragment to place a rotated "CONFIDENTIAL"
+// watermark on every page of a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

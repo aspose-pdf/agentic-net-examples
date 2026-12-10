@@ -1,3 +1,10 @@
+// Set PDF Page Size from XML
+//
+// Loads an XML file that defines page width and height values and applies those dimensions to pages
+// in an Aspose.Pdf document before saving the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

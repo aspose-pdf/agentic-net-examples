@@ -1,3 +1,10 @@
+// Register PDF Generation Service with Dependency Injection using Aspose.Pdf
+//
+// Demonstrates registering an IPdfGenerator service in the DI container and using Aspose.Pdf to
+// create a simple PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using Microsoft.Extensions.DependencyInjection;
 using Aspose.Pdf;

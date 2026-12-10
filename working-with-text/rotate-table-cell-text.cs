@@ -1,3 +1,10 @@
+// Rotate Text in Table Cell
+//
+// Demonstrates how to rotate text inside a PDF table cell by 60 degrees using TextFragment's
+// TextState.Rotation and save the updated layout.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Footnotes into PDF Pages from XML
+//
+// Loads footnote definitions from an XML file and adds them as text fragments to the specified
+// pages of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

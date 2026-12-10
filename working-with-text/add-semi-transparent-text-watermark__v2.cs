@@ -1,3 +1,10 @@
+// Add Semi-Transparent Text Watermark to PDF
+//
+// Demonstrates how to overlay a semi‑transparent text watermark on every page of a PDF using
+// Aspose.Pdf's TextStamp and TextState.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

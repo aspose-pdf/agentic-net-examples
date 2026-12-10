@@ -1,3 +1,10 @@
+// Compress PDF Streams with Flate via XML Conversion
+//
+// The example converts a PDF to XML, reloads it, and applies Flate compression along with other
+// optimizations to reduce the PDF file size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Embed CSS in HTML Fragment for PDF Styling
+//
+// Demonstrates how to embed CSS rules inside an HtmlFragment and add it to a PDF page using
+// Aspose.Pdf, then save the styled PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

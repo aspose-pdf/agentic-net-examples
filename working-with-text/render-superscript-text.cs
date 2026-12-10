@@ -1,3 +1,10 @@
+// Create Superscript Text in a PDF
+//
+// Demonstrates how to add normal and superscript text to a PDF by using TextFragment objects,
+// setting font properties, and positioning the superscript higher than the baseline.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

@@ -1,3 +1,11 @@
+// Create a Text Annotation in a PDF with Aspose.Pdf
+//
+// The example loads a PDF, creates a TextAnnotation with title, contents and icon, adds it to the
+// first page, and saves the document. It also notes the current limitation of attaching JavaScript
+// actions to text annotations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

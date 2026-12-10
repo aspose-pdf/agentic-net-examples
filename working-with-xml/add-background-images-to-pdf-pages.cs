@@ -1,3 +1,10 @@
+// Apply Background Images to PDF Pages from XML
+//
+// Demonstrates reading an XML file that maps page numbers to image files and applying those images
+// as background stamps to the corresponding PDF pages using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

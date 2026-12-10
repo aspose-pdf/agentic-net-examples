@@ -1,3 +1,10 @@
+// Convert XML to PDF and HTML Preview
+//
+// Demonstrates using Aspose.Pdf to load an XML file, generate a PDF, and then convert that PDF to a
+// single‑file HTML preview with embedded resources, including platform‑specific error handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

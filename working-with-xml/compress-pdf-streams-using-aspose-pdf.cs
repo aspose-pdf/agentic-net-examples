@@ -1,3 +1,10 @@
+// Compress PDF Streams from XML Representation
+//
+// Shows how to load a PDF from its XML representation, apply resource optimization to compress
+// streams and images, remove unused objects, and save the reduced‑size PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

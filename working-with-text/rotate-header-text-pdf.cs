@@ -1,3 +1,10 @@
+// Rotate Header Text in PDFs by 90 Degrees
+//
+// Iterates through PDF files in a folder, detects header text fragments based on font size, and
+// rotates those fragments 90 degrees using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Text and Save Each Sentence on a Separate Page
+//
+// Demonstrates how to extract all text from a PDF, split it into individual sentences, and write
+// each sentence to its own page in a new PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

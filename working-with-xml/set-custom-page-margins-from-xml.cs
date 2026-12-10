@@ -1,3 +1,10 @@
+// Set Custom Page Margins from XML per Section
+//
+// Demonstrates how to read margin definitions from an XML file and apply them to specific page
+// ranges in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

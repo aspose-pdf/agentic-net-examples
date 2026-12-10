@@ -1,3 +1,10 @@
+// Find Approximate Text in PDF with Fuzzy Matching
+//
+// Demonstrates how to locate approximate occurrences of a target phrase in a PDF using Aspose.Pdf's
+// fuzzy search option, with version‑agnostic reflection to enable the feature.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

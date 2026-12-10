@@ -1,3 +1,10 @@
+// Create PDF Pages with Custom Orientation from XML
+//
+// Shows how to read page size and orientation attributes from an XML layout file and apply them to
+// Aspose.Pdf pages, adding a label that reflects the applied orientation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

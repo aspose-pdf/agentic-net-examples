@@ -1,3 +1,10 @@
+// Add Semi‑Transparent Text to a PDF
+//
+// Demonstrates how to set text opacity by configuring the TextState's foreground color with an
+// alpha value and adding the TextFragment to a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Embed 3D Models as Rich Media Annotations in PDF
+//
+// Shows how to parse an XML file that lists 3D model files and embed each model into a PDF as a
+// RichMediaAnnotation using Aspose.Pdf, with reflection to handle version differences.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

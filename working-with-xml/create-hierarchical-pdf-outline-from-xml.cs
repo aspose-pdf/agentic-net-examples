@@ -1,3 +1,10 @@
+// Create Hierarchical PDF Outline from XML
+//
+// Demonstrates loading an XML file and generating a PDF with a nested bookmark outline that mirrors
+// the XML element hierarchy.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

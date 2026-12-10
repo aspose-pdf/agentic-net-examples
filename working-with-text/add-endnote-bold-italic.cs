@@ -1,3 +1,10 @@
+// Insert Endnote with Bold and Italic Formatting
+//
+// Shows how to add an endnote to the last page of a PDF and apply bold and italic styles using a
+// TextFragment and its TextState settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

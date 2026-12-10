@@ -1,3 +1,10 @@
+// Encrypt PDF from XML using AES‑256
+//
+// Loads a PDF represented in XML, applies AES‑256 encryption with user and owner passwords and
+// specific permissions, then saves the protected PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

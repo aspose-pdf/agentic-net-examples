@@ -1,3 +1,10 @@
+// Embed Custom TrueType Font into PDF from XML
+//
+// Demonstrates registering a TrueType font via substitution, converting XML to PDF with Aspose.Pdf,
+// and applying the custom font to all text fragments so the font is embedded in the generated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

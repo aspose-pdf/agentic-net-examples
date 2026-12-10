@@ -1,3 +1,10 @@
+// Set PDF Page Transition Duration from XML
+//
+// Loads transition durations from an XML file and applies them to individual PDF pages using
+// Aspose.Pdf, employing reflection to use PdfPageEditor without a compile‑time reference.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

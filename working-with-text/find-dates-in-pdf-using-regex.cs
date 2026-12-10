@@ -1,3 +1,10 @@
+// Find Dates in PDF Using TextFragmentAbsorber
+//
+// Shows how to locate all dates in the MM/DD/YYYY format within a PDF by applying a
+// regular‑expression TextFragmentAbsorber.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Save Modified PDF to Byte Array
+//
+// Loads a PDF, adds a text annotation to the first page, and saves the modified document into a
+// byte array using a MemoryStream for further processing or transmission.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

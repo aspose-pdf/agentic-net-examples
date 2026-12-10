@@ -1,3 +1,10 @@
+// Paginate XML Records into Multiple PDF Files
+//
+// The example reads a large XML file, extracts each <Record> element, and creates a series of PDF
+// documents with a fixed number of pages per file, naming them sequentially.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

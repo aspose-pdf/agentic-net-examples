@@ -1,3 +1,10 @@
+// Insert Dynamic Headers into PDF from XML per Page
+//
+// Shows how to read per‑page header text from an XML file and add it as a header to each page of a
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

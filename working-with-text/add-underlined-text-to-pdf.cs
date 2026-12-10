@@ -1,3 +1,10 @@
+// Add Underlined Text to PDF
+//
+// Loads an existing PDF, creates a TextFragment, enables underline via TextState, positions the
+// fragment, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

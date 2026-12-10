@@ -1,3 +1,10 @@
+// Validate XML against XSD and Generate PDF
+//
+// Demonstrates how to validate an XML file against an XSD schema using XmlReaderSettings, and upon
+// successful validation creates a PDF with Aspose.Pdf that contains a confirmation message.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

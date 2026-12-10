@@ -1,3 +1,10 @@
+// Sign PDF Created from XML with Certificate
+//
+// The example converts an XML file to a PDF using Aspose.Pdf, then adds a digital signature field
+// and signs the PDF with a PKCS#7 certificate.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

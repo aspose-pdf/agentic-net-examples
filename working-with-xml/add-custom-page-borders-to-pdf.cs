@@ -1,3 +1,10 @@
+// Add Custom Page Borders to PDF Using XML Configuration
+//
+// Demonstrates how to read border settings from an XML file and apply a visible border to every
+// page of a PDF using Aspose.Pdf annotations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

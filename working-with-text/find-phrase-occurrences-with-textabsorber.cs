@@ -1,3 +1,10 @@
+// Find All Occurrences of a Phrase in a PDF using TextAbsorber
+//
+// Demonstrates how to load a PDF, extract raw text from each page with TextAbsorber, and locate
+// every case‑insensitive occurrence of a specific phrase.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

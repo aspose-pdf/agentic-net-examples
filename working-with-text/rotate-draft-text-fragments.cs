@@ -1,3 +1,10 @@
+// Rotate 'Draft' Text Fragments in PDF
+//
+// Shows how to locate all text containing the word "Draft" using TextFragmentAbsorber and rotate
+// those text fragments by 15 degrees in a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

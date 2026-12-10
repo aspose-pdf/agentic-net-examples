@@ -1,3 +1,10 @@
+// Add Clickable Text to Open an External File
+//
+// Demonstrates how to place a text fragment in a PDF and attach a LaunchAction via a LinkAnnotation
+// so that clicking the text opens an external file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

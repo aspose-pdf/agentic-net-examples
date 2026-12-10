@@ -1,3 +1,10 @@
+// Convert XML to PDF Using Aspose.Pdf and MemoryStream
+//
+// The example reads an XML file into a MemoryStream, loads it into an Aspose.Pdf Document with
+// XmlLoadOptions, and saves it as a PDF using default settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace

@@ -1,3 +1,10 @@
+// Generate PDF from XML with PDF 1.7 Compatibility
+//
+// Demonstrates loading XML data into an Aspose.Pdf Document, converting it to PDF version 1.7, and
+// saving the output file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Email Addresses from PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, extract the text of each page using TextAbsorber, apply
+// a regular expression to locate email addresses, and collect the results per page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

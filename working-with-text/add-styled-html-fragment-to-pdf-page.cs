@@ -1,3 +1,10 @@
+// Add Styled HTML Fragment to PDF
+//
+// Shows how to load an existing PDF, create an HtmlFragment with CSS styling, optionally set a
+// TextState, and insert it into a page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

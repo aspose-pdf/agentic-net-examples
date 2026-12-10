@@ -1,3 +1,10 @@
+// Generate PDF from XML using XSLT Configured via JSON
+//
+// Shows how to read XML, XSLT, and output PDF paths from a JSON config, apply the XSLT
+// transformation to the XML, and create a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

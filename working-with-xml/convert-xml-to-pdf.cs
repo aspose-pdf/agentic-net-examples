@@ -1,3 +1,10 @@
+// Generate PDF from XML using XSLT Transformation
+//
+// Demonstrates loading an XML file, applying an XSLT stylesheet with Aspose.Pdf, and saving the
+// transformed result as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

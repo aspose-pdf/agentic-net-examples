@@ -1,3 +1,10 @@
+// Generate PDF from XML with Custom Font for Specific Elements
+//
+// Demonstrates loading an XML file, iterating its leaf elements, and creating a PDF where selected
+// elements (e.g., <title>) are rendered using a custom TrueType/OpenType font.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

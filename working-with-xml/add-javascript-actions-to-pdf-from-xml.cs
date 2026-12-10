@@ -1,3 +1,10 @@
+// Add JavaScript Validation to PDF Form from XML
+//
+// Demonstrates loading an XML file into a PDF, creating a text box form field, and embedding
+// JavaScript for field validation and document open actions using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

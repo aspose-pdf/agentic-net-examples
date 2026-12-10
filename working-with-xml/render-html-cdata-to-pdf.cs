@@ -1,3 +1,10 @@
+// Convert HTML CDATA Sections to PDF
+//
+// Loads an XML file, extracts CDATA sections containing HTML fragments, converts each fragment to
+// PDF pages using Aspose.Pdf, and assembles them into a single PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

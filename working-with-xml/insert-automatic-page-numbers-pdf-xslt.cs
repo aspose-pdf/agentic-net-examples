@@ -1,3 +1,10 @@
+// Insert Page Numbers into PDF using XSLT
+//
+// Demonstrates exporting a PDF to XML, applying an XSLT that adds page numbers, and re‑creating the
+// PDF with the new pagination using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with XML), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;
