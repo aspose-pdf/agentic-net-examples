@@ -1,3 +1,10 @@
+// Extract Images from PDF using PdfExtractor
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to iterate through a PDF, count all
+// embedded images, and save each image as a uniquely numbered JPG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

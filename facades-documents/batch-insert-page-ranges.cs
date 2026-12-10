@@ -1,3 +1,10 @@
+// Batch Insert Page Ranges from Multiple PDFs
+//
+// Demonstrates how to merge specific page ranges from several source PDF files into a single
+// destination PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

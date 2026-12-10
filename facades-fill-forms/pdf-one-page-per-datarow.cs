@@ -1,3 +1,10 @@
+// Create PDF with One Page per DataTable Row
+//
+// Demonstrates generating a PDF where each row of a DataTable is placed on its own page and
+// verifies that the page count matches the number of rows.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

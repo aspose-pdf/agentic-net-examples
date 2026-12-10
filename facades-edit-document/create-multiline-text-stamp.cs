@@ -1,3 +1,10 @@
+// Add Multiline Text Stamp with Custom Font and Color
+//
+// Demonstrates how to create a multiline text stamp, set a custom Arial font, size, and blue color,
+// and apply it to every page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

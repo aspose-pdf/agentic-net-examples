@@ -1,3 +1,10 @@
+// Set PDF Viewer Preference to Single Page Layout
+//
+// Shows how to load a PDF with Aspose.Pdf, set the ViewerPreferences.PageLayout to SinglePage
+// (using dynamic for version‑compatibility), and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

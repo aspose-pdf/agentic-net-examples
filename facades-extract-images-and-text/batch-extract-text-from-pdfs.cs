@@ -1,3 +1,11 @@
+// Batch Extract Text from PDFs
+//
+// Shows how to iterate over a folder of PDF files, extract their text using
+// Aspose.Pdf.Facades.PdfExtractor, and save each output as a .txt file with the same base name.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Extract PDF Attachments and List Their Names
+//
+// Demonstrates how to bind a PDF with PdfExtractor, extract all embedded attachments, retrieve
+// their names, and write the list to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq; // Needed for ToArray()

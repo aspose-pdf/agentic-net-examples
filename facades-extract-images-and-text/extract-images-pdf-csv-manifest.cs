@@ -1,3 +1,11 @@
+// Extract Images from PDF and Generate CSV Manifest
+//
+// Demonstrates how to extract all images from each page of a PDF, save them as PNG files, and
+// create a CSV manifest that records the file name, page number, and original dimensions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

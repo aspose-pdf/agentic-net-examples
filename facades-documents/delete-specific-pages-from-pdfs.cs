@@ -1,3 +1,10 @@
+// Delete Pages 3 and 4 from PDFs
+//
+// Loads each PDF in a source folder, removes pages 3 and 4 (if they exist), and saves the modified
+// files to an output folder using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

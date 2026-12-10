@@ -1,3 +1,10 @@
+// Create PDF Booklet by Interleaving Two PDFs
+//
+// Demonstrates how to combine two PDF files—left pages 1‑10 and right pages 11‑20—into a single
+// booklet by interleaving their pages using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

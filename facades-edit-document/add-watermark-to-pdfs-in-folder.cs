@@ -1,3 +1,10 @@
+// Add Standard Watermark to All PDFs in a Folder
+//
+// Shows how to iterate through PDF files in a directory, create a configurable watermark artifact,
+// apply it to every page, and save the watermarked documents to an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

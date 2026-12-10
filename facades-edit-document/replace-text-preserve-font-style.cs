@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Page Preserving Font
+//
+// Shows how to replace a given string on page 2 of a PDF while preserving the original font style
+// using Aspose.Pdf's PdfContentEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

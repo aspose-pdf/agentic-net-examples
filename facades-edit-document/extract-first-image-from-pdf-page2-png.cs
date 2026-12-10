@@ -1,3 +1,10 @@
+// Extract First Image from PDF Page as PNG
+//
+// Shows how to extract the first image on page 2 of a PDF document and save it as a PNG file using
+// Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

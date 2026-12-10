@@ -1,3 +1,11 @@
+// Extract Text from PDFs Using Aspose PdfExtractor
+//
+// Demonstrates a .NET console service that reads PDF files from a directory, extracts raw text with
+// Aspose.Pdf.Facades.PdfExtractor, and writes the output to .txt files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

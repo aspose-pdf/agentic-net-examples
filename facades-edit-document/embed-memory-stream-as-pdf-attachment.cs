@@ -1,3 +1,10 @@
+// Embed In-Memory Attachment into PDF
+//
+// Demonstrates how to load a PDF, create a FileSpecification from a MemoryStream, add it to the
+// document's EmbeddedFiles collection, and save the updated PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

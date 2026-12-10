@@ -1,3 +1,10 @@
+// Delete PDF Page with File Path and Error Handling
+//
+// Demonstrates how to delete a specific page from a PDF using Aspose.Pdf.Facades.PdfFileEditor with
+// file‑path overloads, including validation for missing input files and exception handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

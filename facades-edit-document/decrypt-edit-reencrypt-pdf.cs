@@ -1,3 +1,10 @@
+// Decrypt, Edit, and Re‑Encrypt a Password‑Protected PDF
+//
+// Demonstrates loading a PDF with a user password, adding a text fragment, and then re‑encrypting
+// the document with specific permissions before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

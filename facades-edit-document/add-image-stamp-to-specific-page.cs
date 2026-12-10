@@ -1,3 +1,10 @@
+// Add Image Stamp to Second Page of PDF
+//
+// Demonstrates how to create an image stamp from a PNG file and place it on the second page of a
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

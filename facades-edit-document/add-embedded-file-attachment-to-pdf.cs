@@ -1,3 +1,11 @@
+// Add Embedded File Attachment to PDF
+//
+// Shows how to embed a file as an attachment inside a PDF document using Aspose.Pdf by creating a
+// FileSpecification, setting its properties, and adding it to the document's EmbeddedFiles
+// collection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Attachments to Folder
+//
+// Shows how to load a PDF with Aspose.Pdf, retrieve its embedded files (attachments) and save each
+// one to a designated directory while preserving the original file name and extension.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Aspose.Pdf namespace provides Document and attachment handling

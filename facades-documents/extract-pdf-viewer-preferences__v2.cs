@@ -1,3 +1,10 @@
+// Extract PDF Viewer Preferences and Save as JSON
+//
+// Demonstrates how to bind a PDF with PdfContentEditor, retrieve its viewer preferences, and
+// serialize them to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

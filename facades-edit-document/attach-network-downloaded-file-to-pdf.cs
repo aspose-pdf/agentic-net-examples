@@ -1,3 +1,10 @@
+// Attach a Downloaded File to a PDF using Aspose.Pdf
+//
+// Demonstrates downloading a file into a byte array, creating a FileSpecification from the data,
+// and embedding it into an existing PDF with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Net.Http;

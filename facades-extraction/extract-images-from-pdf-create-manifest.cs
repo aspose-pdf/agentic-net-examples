@@ -1,3 +1,10 @@
+// Extract Images from PDF and Generate Image Manifest
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF, save
+// them as PNG files, and create a manifest file that lists each image name and its format.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

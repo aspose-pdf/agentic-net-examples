@@ -1,3 +1,10 @@
+// Extract DisplayDocTitle Flag from PDF and Save to Config
+//
+// Shows how to open a PDF with Aspose.Pdf, read the ViewerPreferences.DisplayDocTitle flag (using
+// dynamic for version‑agnostic access), and write the result to a simple text configuration file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

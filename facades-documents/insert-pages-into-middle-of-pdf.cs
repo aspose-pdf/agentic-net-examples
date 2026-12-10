@@ -1,3 +1,10 @@
+// Insert PDF Pages into the Middle of Another PDF
+//
+// Demonstrates how to calculate the middle position of a destination PDF and insert all pages from
+// a source PDF at that point using Aspose.Pdf's Document and Pages.Insert APIs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

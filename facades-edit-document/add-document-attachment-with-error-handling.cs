@@ -1,3 +1,10 @@
+// Add File Attachment to PDF with Error Handling
+//
+// Demonstrates how to embed a file attachment into a PDF using Aspose.Pdf while validating input
+// paths and handling runtime errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

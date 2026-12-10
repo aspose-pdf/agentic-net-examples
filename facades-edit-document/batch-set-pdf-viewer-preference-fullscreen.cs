@@ -1,3 +1,11 @@
+// Batch Set PDF Viewer Preference to Full‑Screen Mode
+//
+// Shows how to iterate over all PDF files in a directory and use Aspose.Pdf's PdfFileMend to enable
+// the ViewerPreferences.FullScreen flag for each document, with reflection handling for version
+// differences.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

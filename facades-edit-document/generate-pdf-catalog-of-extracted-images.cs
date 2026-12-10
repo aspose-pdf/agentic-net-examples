@@ -1,3 +1,10 @@
+// Create Image Catalog PDF from Source PDF
+//
+// Extracts every image from an existing PDF and builds a new PDF where each page shows a thumbnail
+// preview of an extracted image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

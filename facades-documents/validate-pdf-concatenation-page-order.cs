@@ -1,3 +1,11 @@
+// Validate PDF Concatenation Preserves Page Order
+//
+// Demonstrates how to concatenate multiple PDFs with Aspose.Pdf and verify that the resulting
+// document retains the original page sequence by comparing extracted page text before and after
+// merging.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

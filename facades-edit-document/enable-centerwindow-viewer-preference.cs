@@ -1,3 +1,10 @@
+// Set PDF CenterWindow Viewer Preference
+//
+// Shows how to enable the CenterWindow viewer preference so a PDF opens centered, using dynamic to
+// handle library versions that may lack the ViewerPreferences property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

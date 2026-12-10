@@ -1,3 +1,10 @@
+// Split Edited PDF into Single-Page Files with Annotations
+//
+// Shows how to split a PDF that contains annotations into separate one‑page PDF files while
+// preserving those annotations using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

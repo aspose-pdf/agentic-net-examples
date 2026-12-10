@@ -1,3 +1,10 @@
+// Extract FreeText Annotations from Specific PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate pages 2‑4, extract the contents of FreeText
+// annotations, and save them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

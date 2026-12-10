@@ -1,3 +1,10 @@
+// Encrypt PDF with Attachment and Viewer Preferences
+//
+// Loads a PDF, adds an embedded file attachment, sets viewer preferences, encrypts the document
+// with user and owner passwords, and saves the encrypted PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

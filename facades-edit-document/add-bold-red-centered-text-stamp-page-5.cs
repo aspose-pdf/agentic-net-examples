@@ -1,3 +1,10 @@
+// Add Centered Red Bold Text Stamp to PDF Page
+//
+// Demonstrates how to create a bold red text stamp, center it on the page, and apply it to the
+// fifth page of a PDF using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to Multi‑Page TIFF with LZW Compression
+//
+// Demonstrates how to use Aspose.Pdf's Facade API to convert an entire PDF document into a
+// multi‑page TIFF file while applying LZW compression.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

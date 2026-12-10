@@ -1,3 +1,10 @@
+// Fill PDF Form Fields from JSON using XFDF
+//
+// Demonstrates how to read a JSON file that maps form field names to values, convert the data to
+// XFDF, and import it into a PDF template using Aspose.Pdf to produce a filled PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

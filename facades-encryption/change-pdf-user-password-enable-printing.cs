@@ -1,3 +1,10 @@
+// Change PDF User Password and Enable Printing while Preserving Encryption
+//
+// Shows how to load an encrypted PDF, set a new user password, enable printing permission, and
+// re‑save the document without altering the original encryption key size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;                     // Core PDF API

@@ -1,3 +1,8 @@
+// Using Pdfcontenteditor Read A Pdf Use Getviewerpreference To Get Viewerpreference And Write Each
+// Property To Se 51Dd6487
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

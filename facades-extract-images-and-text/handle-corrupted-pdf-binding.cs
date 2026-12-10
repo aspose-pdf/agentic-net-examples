@@ -1,3 +1,11 @@
+// Error Handling for PdfExtractor Binding
+//
+// Demonstrates how to catch PdfException when PdfExtractor fails to bind a corrupted PDF file,
+// extract its text, and write the output safely using proper resource disposal.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // for PdfException

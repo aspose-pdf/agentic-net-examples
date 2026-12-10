@@ -1,3 +1,10 @@
+// Lock a Text Annotation in a PDF
+//
+// Shows how to create a text annotation, set its Locked flag to prevent user edits, and save the
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

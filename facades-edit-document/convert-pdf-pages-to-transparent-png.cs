@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG with Transparent Background at 150 DPI
+//
+// Shows how to batch convert each page of a PDF document to a PNG image with a transparent
+// background and 150 DPI resolution using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

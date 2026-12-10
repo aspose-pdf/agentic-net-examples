@@ -1,3 +1,10 @@
+// Align Stamp with Text Baseline on Page 5
+//
+// Demonstrates how to extract the baseline coordinates of the first text fragment on a specific PDF
+// page and reposition a text stamp to align with that baseline using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

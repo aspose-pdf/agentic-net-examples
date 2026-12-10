@@ -1,3 +1,10 @@
+// Remove All Bookmarks from PDF
+//
+// Shows how to delete every bookmark in a PDF using Aspose.Pdf.Facades.PdfBookmarkEditor and save
+// the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

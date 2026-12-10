@@ -1,3 +1,10 @@
+// Convert PDF Pages to 24‑bit BMP Images
+//
+// Demonstrates loading a PDF with Aspose.Pdf, rendering each page to a 24‑bit BMP file at a
+// specified resolution, and saving the images to a directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

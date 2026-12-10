@@ -1,3 +1,10 @@
+// Combine Viewer Preferences (Center Window and Hide Toolbar) in PDF
+//
+// Loads a PDF, sets the ViewerPreferences to center the window and hide the toolbar (using dynamic
+// access for version compatibility), and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Generate Viewer Preferences Report from PDF
+//
+// Opens a PDF with Aspose.Pdf, retrieves the ViewerPreferences settings (using dynamic access with
+// a fallback for older library versions), and writes a formatted plain‑text report summarizing each
+// preference.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

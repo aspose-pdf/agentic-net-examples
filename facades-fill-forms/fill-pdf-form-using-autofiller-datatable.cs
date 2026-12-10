@@ -1,3 +1,10 @@
+// Fill PDF AcroForm Using AutoFiller and DataTable
+//
+// Demonstrates how to populate a DataTable and import it into Aspose.Pdf's AutoFiller to
+// automatically map column values to matching AcroForm fields in a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

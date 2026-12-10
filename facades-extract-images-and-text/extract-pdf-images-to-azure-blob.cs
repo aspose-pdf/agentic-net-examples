@@ -1,3 +1,11 @@
+// Extract Images from PDF to Azure Blob Container
+//
+// Shows how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF file and save
+// them into an Azure Blob container (simulated here with a local folder).
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

@@ -1,3 +1,10 @@
+// Extract Images from PDF with Page Prefix
+//
+// Demonstrates binding a PDF with PdfExtractor, setting ExtractImageMode to DefinedInResources,
+// iterating each page, and saving extracted images as PNG files prefixed by the page number.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

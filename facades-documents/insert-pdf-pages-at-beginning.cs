@@ -1,3 +1,10 @@
+// Insert PDF Pages at Beginning of Another PDF
+//
+// Shows how to insert all pages from a source PDF at the start of a destination PDF using
+// Aspose.Pdf's Document and Pages.Insert methods.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

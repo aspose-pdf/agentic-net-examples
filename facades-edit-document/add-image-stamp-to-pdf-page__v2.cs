@@ -1,3 +1,10 @@
+// Add Image Stamp from URL to PDF Page
+//
+// Downloads an image from an external URL, creates an ImageStamp, and places it on the second page
+// of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Net.Http;

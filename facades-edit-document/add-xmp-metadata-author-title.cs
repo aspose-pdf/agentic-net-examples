@@ -1,3 +1,10 @@
+// Add XMP Author and Title Metadata to PDF
+//
+// Shows how to bind a PDF, add XMP Dublin Core metadata for author and title, and save the updated
+// document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // Use Facades namespace for XMP metadata

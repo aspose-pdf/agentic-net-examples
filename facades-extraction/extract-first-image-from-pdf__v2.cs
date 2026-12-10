@@ -1,3 +1,10 @@
+// Extract First Image from PDF using PdfExtractor
+//
+// Demonstrates how to load a PDF, extract the first image on the first page with Aspose.Pdf's
+// PdfExtractor, and save it as a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

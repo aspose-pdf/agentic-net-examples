@@ -1,3 +1,10 @@
+// Add Annotation and Merge PDFs
+//
+// Shows how to add a text annotation to the first PDF page and then concatenate that annotated PDF
+// with a second PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

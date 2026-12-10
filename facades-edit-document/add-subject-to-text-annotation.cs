@@ -1,3 +1,10 @@
+// Add Subject‑Tagged Text Annotation to PDF
+//
+// Demonstrates how to create a text annotation on a PDF page and assign a Subject property for
+// easier searching and categorization, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

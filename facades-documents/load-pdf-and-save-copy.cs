@@ -1,3 +1,10 @@
+// Extract All Pages to New PDF Using PdfFileEditor
+//
+// Demonstrates loading a PDF with PdfFileEditor and extracting all pages from a source file into a
+// new destination PDF, using Document to obtain page numbers.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

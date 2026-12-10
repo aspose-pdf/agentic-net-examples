@@ -1,3 +1,10 @@
+// Add Green Circle Annotation to PDF Page
+//
+// Shows how to add a circle annotation with a green fill color and a 3 pt border to the second page
+// of an existing PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

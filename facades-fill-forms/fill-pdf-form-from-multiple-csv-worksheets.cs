@@ -1,3 +1,11 @@
+// Fill PDF Form from Multiple DataTables (One per Sheet)
+//
+// Shows how to load a PDF template, iterate over several in‑memory DataTable objects that represent
+// separate worksheets, fill the corresponding form fields for each sheet, and save a distinct
+// filled PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.Data;

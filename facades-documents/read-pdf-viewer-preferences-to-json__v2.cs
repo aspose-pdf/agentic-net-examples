@@ -1,3 +1,10 @@
+// Read PDF Viewer Preferences and Export to JSON
+//
+// Opens a PDF, reads the HideToolbar and HideMenuBar viewer preference flags, and writes the values
+// to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Add Attachment to PDF Asynchronously
+//
+// Shows how to embed a file into an existing PDF with Aspose.Pdf while executing the operation on a
+// background thread to avoid blocking the UI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

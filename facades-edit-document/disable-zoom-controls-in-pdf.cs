@@ -1,3 +1,10 @@
+// Disable Zoom Controls and Set Fixed Zoom Level
+//
+// Shows how to hide PDF viewer toolbar and window UI to remove zoom controls, with a fallback that
+// sets a fixed zoom level using JavaScript when ViewerPreferences are unavailable.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

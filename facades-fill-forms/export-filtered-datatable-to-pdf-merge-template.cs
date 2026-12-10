@@ -1,3 +1,10 @@
+// Export Filtered DataTable to PDF and Merge with Template
+//
+// Creates a DataTable, filters rows, builds a PDF table from the filtered data, and optionally
+// merges the result with a template PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

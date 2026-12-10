@@ -1,3 +1,11 @@
+// Extract PDF Text and Save as UTF-8 File
+//
+// Shows how to extract text from a PDF using Aspose.Pdf.Facades.PdfExtractor and write the result
+// to a UTF‑8 encoded text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

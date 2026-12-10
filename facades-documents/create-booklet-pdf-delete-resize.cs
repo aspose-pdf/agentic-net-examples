@@ -1,3 +1,10 @@
+// Create Booklet PDF After Deleting Pages and Resizing
+//
+// Demonstrates how to load a PDF from a stream, delete a specified page range, resize all pages,
+// and generate a booklet version using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

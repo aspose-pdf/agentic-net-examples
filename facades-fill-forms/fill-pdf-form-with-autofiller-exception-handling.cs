@@ -1,3 +1,10 @@
+// Fill PDF Form Fields with Error Handling
+//
+// Demonstrates loading a PDF template, populating its form fields from an XML data source, and
+// using comprehensive exception handling for missing files and form‑field errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

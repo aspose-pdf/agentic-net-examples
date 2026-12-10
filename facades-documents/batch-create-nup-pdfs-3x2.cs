@@ -1,3 +1,10 @@
+// Batch Create 3‑by‑2 N‑up PDFs
+//
+// Processes a list of PDF files and uses Aspose.Pdf.Facades.PdfFileEditor.MakeNUp to generate N‑up
+// PDFs with three columns and two rows per sheet.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

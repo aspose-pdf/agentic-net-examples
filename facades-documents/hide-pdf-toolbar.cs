@@ -1,3 +1,10 @@
+// Hide PDF Toolbar Using PdfContentEditor
+//
+// Shows how to load a PDF, set the viewer preference to hide the toolbar, and save the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Add Light Gray Background to Text Annotation
+//
+// Demonstrates creating a TextAnnotation on a PDF page and setting its background color to light
+// gray for improved readability on dark pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

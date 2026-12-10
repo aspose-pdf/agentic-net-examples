@@ -1,3 +1,10 @@
+// Change User Password of Encrypted PDF
+//
+// Shows how to verify that a PDF is encrypted, open it with the existing user password, re‑encrypt
+// it with a new user password (keeping the owner password), and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

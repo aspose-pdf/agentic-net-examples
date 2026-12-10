@@ -1,3 +1,10 @@
+// Insert Image Annotation with Caption
+//
+// Demonstrates how to add an image as a stamp annotation at specific coordinates and place a text
+// caption annotation underneath using Aspose.Pdf Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

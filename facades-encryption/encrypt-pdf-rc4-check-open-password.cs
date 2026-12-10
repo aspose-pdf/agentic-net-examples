@@ -1,3 +1,11 @@
+// Encrypt PDF with RC4 and Verify Open Password
+//
+// The example loads a PDF, uses PdfFileInfo to check if it has an open password, then encrypts the
+// document with user and owner passwords using the RC4 128‑bit algorithm and saves the encrypted
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

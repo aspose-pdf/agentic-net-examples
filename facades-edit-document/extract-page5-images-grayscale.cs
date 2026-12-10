@@ -1,3 +1,10 @@
+// Extract and Grayscale Images from PDF Page
+//
+// Shows how to extract all images from a specific PDF page, convert each to grayscale, and save
+// them as JPEG files using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

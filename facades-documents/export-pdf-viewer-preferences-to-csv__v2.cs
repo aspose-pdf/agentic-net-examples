@@ -1,3 +1,10 @@
+// Export PDF Viewer Preferences to CSV
+//
+// Loads a PDF using PdfContentEditor, accesses the ViewerPreferences via dynamic Document, and
+// writes each boolean preference to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

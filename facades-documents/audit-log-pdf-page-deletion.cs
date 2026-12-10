@@ -1,3 +1,10 @@
+// Delete PDF Pages with Audit Logging
+//
+// Demonstrates removing specific pages from a PDF using Aspose.Pdf.Facades.PdfFileEditor while
+// logging the number of pages deleted and reporting the resulting page count.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

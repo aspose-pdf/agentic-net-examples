@@ -1,3 +1,10 @@
+// Batch Add Password Protection to PDFs
+//
+// Demonstrates iterating over PDF files in a folder and applying identical user and owner passwords
+// using Aspose.Pdf encryption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

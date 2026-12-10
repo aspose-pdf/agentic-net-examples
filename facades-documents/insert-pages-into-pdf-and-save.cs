@@ -1,3 +1,10 @@
+// Insert Pages from One PDF into Another and Save
+//
+// Demonstrates loading two PDFs, appending each page from a source PDF to a destination PDF, and
+// saving the merged document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Specific Pages from PDF Stream
+//
+// Shows how to read a PDF from a stream, keep only pages 3, 8, and 12, and save the result to a new
+// PDF using Aspose.Pdf's PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

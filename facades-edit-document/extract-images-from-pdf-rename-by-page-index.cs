@@ -1,3 +1,10 @@
+// Extract Images from PDF Pages with Page-Based Naming
+//
+// Demonstrates how to extract all images from each page of a PDF using Aspose.Pdf and save them
+// with filenames that include the page number and image index.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

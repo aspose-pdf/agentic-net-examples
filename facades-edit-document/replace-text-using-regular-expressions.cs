@@ -1,3 +1,10 @@
+// Regex Text Replacement in PDF
+//
+// Shows how to search for text matching a regular expression across all pages of a PDF and replace
+// it while preserving the original formatting using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

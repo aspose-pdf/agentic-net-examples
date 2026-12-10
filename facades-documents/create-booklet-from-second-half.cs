@@ -1,3 +1,10 @@
+// Generate Booklet with Right Pages from Second Half of PDF
+//
+// Demonstrates how to create a booklet PDF that contains only the odd‑numbered (right) pages from
+// the second half of a source document using Aspose.Pdf's Facades API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

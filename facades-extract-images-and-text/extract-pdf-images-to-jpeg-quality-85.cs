@@ -1,3 +1,11 @@
+// Export PDF Pages to JPEG Images
+//
+// Shows how to load a PDF, iterate through its pages, and convert each page to a JPEG image with
+// 300 DPI and quality 85, saving the results to a directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

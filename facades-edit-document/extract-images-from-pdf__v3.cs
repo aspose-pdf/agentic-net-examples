@@ -1,3 +1,10 @@
+// Extract Images from PDF
+//
+// Shows how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF document and
+// save them as separate files in an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

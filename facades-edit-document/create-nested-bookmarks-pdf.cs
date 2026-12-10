@@ -1,3 +1,10 @@
+// Create Nested Bookmarks in PDF with PdfBookmarkEditor
+//
+// Demonstrates how to add a root bookmark and child section bookmarks to an existing PDF using the
+// Aspose.Pdf.Facades.PdfBookmarkEditor class.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

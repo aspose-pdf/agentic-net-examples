@@ -1,3 +1,11 @@
+// Extract Images from a Single PDF Page
+//
+// Demonstrates using Aspose.Pdf.Facades.PdfExtractor to extract all images from a specific page by
+// setting StartPage and EndPage to the same value.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

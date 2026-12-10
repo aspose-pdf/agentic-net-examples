@@ -1,3 +1,10 @@
+// Read PDF Viewer Preferences (CenterWindow, FitWindow) and Export to CSV
+//
+// Loads a PDF with PdfContentEditor, reads the CenterWindow and FitWindow viewer preference flags
+// via reflection, and writes the two boolean values to a single CSV line.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

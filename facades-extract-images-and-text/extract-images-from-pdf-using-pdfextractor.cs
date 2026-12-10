@@ -1,3 +1,11 @@
+// Extract Images from PDF Using PdfExtractor with Automatic Disposal
+//
+// Demonstrates how to extract all images from a PDF file using Aspose.Pdf.Facades.PdfExtractor
+// wrapped in a using block for deterministic disposal.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

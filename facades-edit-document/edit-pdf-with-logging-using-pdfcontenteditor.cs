@@ -1,3 +1,10 @@
+// Log PDF Editing Operations with Timestamp
+//
+// Demonstrates how to edit a PDF using Aspose.Pdf (add image stamp and text annotation) while
+// logging each operation with a timestamp and file name.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

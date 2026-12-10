@@ -1,3 +1,10 @@
+// Extract PDF Viewer Preferences and Save to Binary File
+//
+// Shows how to open a PDF with Aspose.Pdf, read the ViewerPreferences flag (using reflection for
+// version compatibility), and serialize the integer value to a binary file for later use.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

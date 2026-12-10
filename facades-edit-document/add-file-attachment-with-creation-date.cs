@@ -1,3 +1,10 @@
+// Add Attachment with Description and Creation Date to PDF
+//
+// Demonstrates how to embed a file into a PDF, set its description, and assign the current system
+// time as the creation date using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

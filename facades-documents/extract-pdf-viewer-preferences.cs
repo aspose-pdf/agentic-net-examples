@@ -1,3 +1,10 @@
+// Extract PDF Viewer Preferences and Write to Text File
+//
+// Demonstrates how to bind a PDF with PdfContentEditor, retrieve its ViewerPreferences via dynamic
+// access, and save the preferences to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

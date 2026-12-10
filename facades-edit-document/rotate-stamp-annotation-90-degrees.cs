@@ -1,3 +1,10 @@
+// Rotate Image Stamp 90° Clockwise on PDF Page
+//
+// Shows how to load a PDF, create an image stamp, rotate it 90 degrees clockwise, center it on a
+// page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

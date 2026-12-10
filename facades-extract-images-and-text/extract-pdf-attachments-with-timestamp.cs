@@ -1,3 +1,11 @@
+// Extract and Rename PDF Attachments with Timestamp
+//
+// Demonstrates how to iterate through embedded files in a PDF, extract each attachment, and save it
+// with a timestamp and counter‑based filename.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

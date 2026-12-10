@@ -1,3 +1,10 @@
+// Add Popup Annotation with Bullet Points to PDF
+//
+// Demonstrates how to create a TextAnnotation popup containing multi‑line bullet‑point text and add
+// it to a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

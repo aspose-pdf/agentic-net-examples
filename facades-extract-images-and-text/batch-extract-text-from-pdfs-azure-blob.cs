@@ -1,3 +1,11 @@
+// Extract Text from PDFs and Save as Text Files
+//
+// Demonstrates how to iterate over PDF files, use Aspose.Pdf.Facades.PdfExtractor to extract UTF‑8
+// text, and write the results to .txt files, simulating a batch job for Azure Blob storage.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

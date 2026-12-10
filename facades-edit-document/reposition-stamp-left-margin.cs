@@ -1,3 +1,11 @@
+// Reposition Stamp on Page 4 to 10 mm Left Margin
+//
+// Demonstrates loading a PDF, retrieving an existing stamp's geometry, calculating new coordinates
+// to align the stamp 10 mm from the left margin, and updating the stamp position using Aspose.Pdf's
+// PdfStampEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

@@ -1,3 +1,11 @@
+// Extract PDF Text and Encrypt with AES
+//
+// Shows how to extract text from a PDF using Aspose.Pdf.Facades.PdfExtractor and then encrypt the
+// resulting .txt file with AES before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

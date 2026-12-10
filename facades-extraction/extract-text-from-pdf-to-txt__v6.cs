@@ -1,3 +1,10 @@
+// Extract Text from PDF to TXT using PdfExtractor
+//
+// Shows how to load a PDF with Aspose.Pdf.Facades.PdfExtractor, extract its text using UTF‑8
+// encoding, and write the extracted content to a .txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

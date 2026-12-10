@@ -1,3 +1,10 @@
+// Insert Page Range from One PDF into Another
+//
+// Demonstrates loading PDFs from streams, validating a page range, and inserting the selected pages
+// from a source PDF into a destination PDF at a specified position.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

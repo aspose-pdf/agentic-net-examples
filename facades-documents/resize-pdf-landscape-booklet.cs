@@ -1,3 +1,10 @@
+// Resize PDF Pages to Landscape and Create Booklet
+//
+// Shows how to change each page of a PDF to landscape orientation and then generate a booklet using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

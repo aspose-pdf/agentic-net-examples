@@ -1,3 +1,10 @@
+// Merge Multiple PDFs with Logging Using PdfFileEditor
+//
+// Demonstrates how to concatenate several PDF files into a single document while logging each merge
+// step, using Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

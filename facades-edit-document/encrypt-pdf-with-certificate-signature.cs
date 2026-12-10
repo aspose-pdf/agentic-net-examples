@@ -1,3 +1,10 @@
+// Secure PDF with Certificate Encryption and Signature
+//
+// Demonstrates how to add an invisible PKCS#7 signature field to a PDF, sign it with a certificate,
+// and then encrypt the document with AES‑256 password protection using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

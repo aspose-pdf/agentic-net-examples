@@ -1,3 +1,10 @@
+// Create Nested PDF Bookmarks with Aspose.Pdf Facade
+//
+// Demonstrates how to generate a simple PDF and add three‑level nested bookmarks (section,
+// subsection, sub‑subsection) using the Aspose.Pdf.Facades.PdfBookmarkEditor API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

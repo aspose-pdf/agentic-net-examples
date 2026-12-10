@@ -1,3 +1,10 @@
+// Add Encrypted Attachment to PDF with Custom Description
+//
+// Shows how to encrypt a file using AES‑256, create a FileSpecification with a custom description,
+// and embed the encrypted content into a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

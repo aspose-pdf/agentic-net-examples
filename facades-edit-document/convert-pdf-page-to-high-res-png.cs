@@ -1,3 +1,10 @@
+// Convert PDF Page to High-Resolution PNG
+//
+// Shows how to extract a specific page from a PDF and save it as a 300 DPI PNG image using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

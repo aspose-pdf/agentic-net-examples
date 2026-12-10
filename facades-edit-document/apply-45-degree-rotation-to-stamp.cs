@@ -1,3 +1,10 @@
+// Rotate Stamp Annotation on PDF Pages
+//
+// Demonstrates how to add an image stamp to each page of a PDF and rotate it 45 degrees for
+// diagonal placement using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

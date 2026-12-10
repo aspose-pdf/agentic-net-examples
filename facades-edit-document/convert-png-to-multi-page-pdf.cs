@@ -1,3 +1,10 @@
+// Convert PNG Images to Multi‑Page PDF
+//
+// Shows how to read PNG files from a folder, add each image as a separate page, and save the result
+// as a single PDF with default margins.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

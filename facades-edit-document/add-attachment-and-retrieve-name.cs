@@ -1,3 +1,10 @@
+// Add Attachment to PDF and Verify File Name
+//
+// Demonstrates embedding a file into a PDF using Aspose.Pdf, saving the document, and retrieving
+// the embedded file names to confirm the attachment was added.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

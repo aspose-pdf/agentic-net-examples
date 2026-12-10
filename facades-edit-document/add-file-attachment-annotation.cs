@@ -1,3 +1,10 @@
+// Add File Attachment Annotation with Embedded File
+//
+// Demonstrates how to embed a file into a PDF and create a file‑attachment annotation that opens
+// the attached file when the user clicks the annotation area.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

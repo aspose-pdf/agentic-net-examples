@@ -1,3 +1,10 @@
+// Convert Selected PDF Pages to PNG with Transparent Background
+//
+// Demonstrates loading a PDF, selecting pages 2‑4, and rendering each page to a 200 DPI PNG image
+// with a transparent background using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

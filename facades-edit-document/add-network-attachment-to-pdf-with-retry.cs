@@ -1,3 +1,10 @@
+// Add Attachment to PDF with Retry Download
+//
+// Downloads a file from a network URL with retry logic and embeds it as an attachment in a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Net.Http;

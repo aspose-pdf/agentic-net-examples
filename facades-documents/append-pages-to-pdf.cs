@@ -1,3 +1,10 @@
+// Append Pages from One PDF to Another Using File Path Insertion
+//
+// Shows how to append all pages of a source PDF to the end of a destination PDF by using
+// Aspose.Pdf.Facades.PdfFileEditor.Insert with file paths.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

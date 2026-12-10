@@ -1,3 +1,11 @@
+// Parallel Image Extraction from Multiple PDFs
+//
+// Demonstrates extracting all images from several PDF files concurrently using
+// Aspose.Pdf.Facades.PdfExtractor and Task.WhenAll to improve throughput.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

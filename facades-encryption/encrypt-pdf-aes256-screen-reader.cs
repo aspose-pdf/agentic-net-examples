@@ -1,3 +1,10 @@
+// Encrypt PDF with AES‑256 and Enable Screen Reader Permission
+//
+// Demonstrates loading a PDF, applying 256‑bit AES encryption with user and owner passwords,
+// enabling the screen‑reader permission, and saving the encrypted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export Filled PDF Pages as Separate Single‑Page PDFs
+//
+// Shows how to split a filled PDF document into individual one‑page PDF files using
+// Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

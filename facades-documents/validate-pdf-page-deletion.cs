@@ -1,3 +1,10 @@
+// Delete a PDF Page and Verify Page Count
+//
+// Demonstrates how to remove a specific page from a PDF using Aspose.Pdf, save the result, and
+// validate that the total page count decreased by one.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

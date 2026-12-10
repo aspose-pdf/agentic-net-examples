@@ -1,3 +1,10 @@
+// Import JSON Annotations and Apply to PDF
+//
+// Demonstrates loading annotation definitions from a JSON file, creating text annotations with
+// PdfContentEditor, and saving the annotated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Check PDF Encryption Status and Write to File
+//
+// Demonstrates how to bind a PDF to PdfFileInfo, determine if it is encrypted, and write the result
+// to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

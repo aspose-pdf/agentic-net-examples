@@ -1,3 +1,10 @@
+// Extract PDF Text Per Page and Combine into Single File
+//
+// Shows how to use Aspose.Pdf's PdfExtractor to extract text from each page of a PDF, save each
+// page as a separate .txt file, and then concatenate all pages into one combined text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

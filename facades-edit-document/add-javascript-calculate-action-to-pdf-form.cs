@@ -1,3 +1,10 @@
+// Add JavaScript to Calculate Total on Quantity Change
+//
+// Shows how to use Aspose.Pdf.Facades.FormEditor to attach a JavaScript action to a PDF form field
+// so the Total field is automatically computed when the Quantity field value changes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

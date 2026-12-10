@@ -1,3 +1,10 @@
+// Add Custom XMP Metadata (ProjectID) to PDF
+//
+// Demonstrates how to add or update a custom XMP metadata entry named ProjectID in a PDF using
+// Aspose.Pdf and verify that it appears in the document properties.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

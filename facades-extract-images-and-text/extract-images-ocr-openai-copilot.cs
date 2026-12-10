@@ -1,3 +1,11 @@
+// Extract Images from PDF and Prepare for OCR
+//
+// Shows how to iterate through a PDF document, extract each embedded image to PNG files, and
+// provides a placeholder for applying OCR to the saved images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

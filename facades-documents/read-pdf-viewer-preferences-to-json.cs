@@ -1,3 +1,10 @@
+// Read PDF Viewer Preferences and Export to JSON
+//
+// Loads a PDF using PdfContentEditor, extracts the CenterWindow, FitWindow, and DisplayDocTitle
+// viewer preferences, and saves them as a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

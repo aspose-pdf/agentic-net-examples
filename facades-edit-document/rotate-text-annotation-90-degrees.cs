@@ -1,3 +1,10 @@
+// Rotate Text Annotation by 90 Degrees in PDF
+//
+// Shows how to add a text annotation to a PDF page and rotate it 90 degrees to match diagonal
+// content using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

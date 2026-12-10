@@ -1,3 +1,10 @@
+// Add Image Stamp to Bottom‑Right of Page 3
+//
+// Demonstrates creating an ImageStamp from a PNG file and placing it at the bottom‑right corner of
+// the third page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

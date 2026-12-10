@@ -1,3 +1,10 @@
+// Add Base64 Image Stamp to PDF Page
+//
+// Demonstrates how to decode a Base64‑encoded image, create an ImageStamp, and place it on the
+// third page of a PDF at a 50 mm offset using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

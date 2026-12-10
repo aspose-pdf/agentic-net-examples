@@ -1,3 +1,11 @@
+// Create Contact Sheet PDF from Extracted Images
+//
+// Extracts all images from a source PDF and assembles them into a new PDF that displays the images
+// as thumbnails arranged in a grid.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

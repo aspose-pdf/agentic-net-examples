@@ -1,3 +1,10 @@
+// Replace Text in PDF Using PdfContentEditor
+//
+// Demonstrates how to load a PDF, replace every occurrence of the word "Draft" with "Final", and
+// save the updated document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

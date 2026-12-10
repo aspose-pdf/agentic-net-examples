@@ -1,3 +1,10 @@
+// Export PDF Annotations to JSON
+//
+// Shows how to read all annotations from a PDF with Aspose.Pdf and write the collected data to a
+// JSON file for external analysis.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Convert JPEG Image to PDF
+//
+// Shows how to create a PDF document, add a page, insert a JPEG image using the default page
+// margins, and save the result as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Batch Add Red Rectangle Annotation to PDFs
+//
+// Shows how to loop through all PDF files in a folder, add a red rectangle (square) annotation to
+// the first page of each document, and save the annotated PDFs to an output directory using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Encrypt PDF with User and Owner Passwords (Forbid All Permissions)
+//
+// Demonstrates loading a PDF, applying AES‑256 encryption with user and owner passwords, and
+// restricting all permissions using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

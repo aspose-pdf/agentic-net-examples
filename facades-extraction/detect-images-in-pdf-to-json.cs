@@ -1,3 +1,10 @@
+// Detect Images in PDF and Output Result to JSON
+//
+// Loads a PDF, uses PdfExtractor to determine whether the document contains any images, and writes
+// the detection result to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Resize PDF Pages to Custom Dimensions Using Streams
+//
+// Demonstrates how to load a PDF from a stream, resize each page to 1024x768 points, verify the new
+// dimensions, and save the result using Aspose.Pdf Facades and Document APIs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

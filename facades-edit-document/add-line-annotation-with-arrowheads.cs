@@ -1,3 +1,10 @@
+// Add Line Annotation with Arrowheads to PDF
+//
+// Demonstrates how to insert a line annotation with arrowheads at both ends into a PDF document
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set PDF to Open in FullScreen Mode
+//
+// Shows how to enable the FullScreen viewer preference so a PDF automatically opens in full‑screen
+// mode, with fallback handling for older Aspose.Pdf versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

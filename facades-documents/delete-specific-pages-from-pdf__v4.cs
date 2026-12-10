@@ -1,3 +1,10 @@
+// Delete Specific Pages from PDF
+//
+// Demonstrates how to remove non‑contiguous pages (3, 6, 9) from a PDF using Aspose.Pdf's
+// PdfFileEditor.Delete method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

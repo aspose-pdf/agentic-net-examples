@@ -1,3 +1,10 @@
+// Batch Fill PDF Form Using Multiple DataTables
+//
+// Demonstrates loading a PDF form template and populating its fields with data from a list of
+// DataTable objects, producing a separate filled PDF for each data set.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.Collections.Generic;

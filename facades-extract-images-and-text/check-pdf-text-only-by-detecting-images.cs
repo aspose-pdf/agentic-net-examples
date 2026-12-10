@@ -1,3 +1,11 @@
+// Detect Text‑Only PDF by Extracting Images
+//
+// Demonstrates extracting all images from a PDF using PdfExtractor and determining if the document
+// is text‑only by checking whether any image files were created.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

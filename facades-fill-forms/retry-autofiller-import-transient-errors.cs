@@ -1,3 +1,11 @@
+// Import PDF Form Data with Retry Logic for Transient Errors
+//
+// Demonstrates using Aspose.Pdf's AutoFiller to bind a PDF, import data from an XML‑derived
+// DataTable, and save the filled document while handling transient I/O exceptions with a retry
+// mechanism.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

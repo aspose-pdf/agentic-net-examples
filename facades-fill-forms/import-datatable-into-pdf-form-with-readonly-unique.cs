@@ -1,3 +1,10 @@
+// Import DataTable with Column Constraints into PDF Form
+//
+// Shows how to configure DataColumn properties such as ReadOnly and Unique before importing a
+// DataTable into a PDF form using Aspose.Pdf's AutoFiller.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

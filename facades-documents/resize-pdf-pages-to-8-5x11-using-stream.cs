@@ -1,3 +1,10 @@
+// Resize PDF Pages to Custom Dimensions Using Stream Overload
+//
+// Demonstrates how to load a PDF from a stream, set each page's width and height to 8.5×11 inches
+// (in points), and save the resized document back to a stream using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

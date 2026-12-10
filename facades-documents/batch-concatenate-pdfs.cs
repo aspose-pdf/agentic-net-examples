@@ -1,3 +1,10 @@
+// Batch Concatenate PDFs in a Folder
+//
+// Shows how to gather all PDF files from a directory and merge them into a single PDF using
+// Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

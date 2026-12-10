@@ -1,3 +1,11 @@
+// Extract Resource-Based Images from PDF
+//
+// Demonstrates how to configure PdfExtractor to extract only images that are defined in the PDF
+// resources and save them as PNG files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

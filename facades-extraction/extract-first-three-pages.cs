@@ -1,3 +1,10 @@
+// Extract First Three Pages from PDF
+//
+// Shows how to extract pages 1‑3 from an existing PDF file using Aspose.Pdf.Facades.PdfFileEditor
+// and save the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

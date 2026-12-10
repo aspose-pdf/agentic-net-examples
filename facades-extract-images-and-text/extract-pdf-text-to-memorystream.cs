@@ -1,3 +1,11 @@
+// Extract PDF Text and Re‑create PDF via MemoryStream
+//
+// Demonstrates extracting text from a PDF, wrapping it in simple HTML, loading that HTML into a new
+// PDF document, and outputting the result to a MemoryStream for further processing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

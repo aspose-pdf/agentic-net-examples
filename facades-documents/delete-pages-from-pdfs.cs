@@ -1,3 +1,10 @@
+// Delete Specific Pages from Multiple PDFs
+//
+// Demonstrates removing specified page numbers from one or more PDF files using Aspose.Pdf and
+// saving the cleaned copies.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

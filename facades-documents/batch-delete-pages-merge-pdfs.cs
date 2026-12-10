@@ -1,3 +1,10 @@
+// Batch Delete Pages and Merge PDFs
+//
+// Demonstrates how to remove specific pages from multiple PDF files, save the cleaned versions
+// temporarily, and then concatenate them into a single merged PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

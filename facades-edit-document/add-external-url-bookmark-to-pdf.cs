@@ -1,3 +1,10 @@
+// Add External URL Bookmark to PDF
+//
+// Shows how to create a top‑level bookmark in a PDF that opens an external web page when selected,
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

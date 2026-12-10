@@ -1,3 +1,11 @@
+// Print PDF Silently to a Network Printer
+//
+// Shows how to send a PDF file to a network printer identified by its IP address using Aspose.Pdf's
+// PdfViewer.PrintDocuments with configured printer and page settings, performing the print job
+// silently.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

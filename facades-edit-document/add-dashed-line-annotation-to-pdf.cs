@@ -1,3 +1,10 @@
+// Add Line Annotation with Arrow to PDF
+//
+// Shows how to load a PDF, create a line annotation with an arrow and custom color, add it to a
+// page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

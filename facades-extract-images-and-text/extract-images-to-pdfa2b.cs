@@ -1,3 +1,11 @@
+// Extract Images from PDF and Generate PDF/A‑2b Document
+//
+// The example extracts all images from an existing PDF, places each image on a separate page of a
+// new PDF, and then converts the result to a PDF/A‑2b compliant document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

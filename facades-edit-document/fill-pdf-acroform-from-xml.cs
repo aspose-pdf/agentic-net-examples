@@ -1,3 +1,10 @@
+// Fill PDF AcroForm Fields from XML using XPath
+//
+// Shows how to load an XML file, locate values with XPath, and populate AcroForm fields in a PDF
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

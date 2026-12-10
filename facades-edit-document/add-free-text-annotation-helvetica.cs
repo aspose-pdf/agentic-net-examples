@@ -1,3 +1,10 @@
+// Add Free‑Text Annotation with Helvetica Font to PDF
+//
+// Demonstrates how to add a free‑text annotation to a PDF page using Aspose.Pdf, specifying
+// Helvetica font, 12 pt size, and blue color.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

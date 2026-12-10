@@ -1,3 +1,10 @@
+// Set PDF Viewer Preference to Show Outline Panel
+//
+// Demonstrates how to configure a PDF's viewer preference so the outline (bookmarks) panel is
+// displayed by default, using dynamic access to stay compatible with older Aspose.Pdf versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

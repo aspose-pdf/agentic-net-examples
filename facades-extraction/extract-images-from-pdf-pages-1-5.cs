@@ -1,3 +1,10 @@
+// Extract Images from PDF Pages (1‑5) using PdfExtractor
+//
+// Shows how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from the first five pages
+// of a PDF and save each as a JPEG file prefixed with the page number.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

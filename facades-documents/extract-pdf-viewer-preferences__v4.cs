@@ -1,3 +1,10 @@
+// Extract PDF Viewer Preferences and Save to Text Files
+//
+// Demonstrates how to open a PDF with PdfContentEditor, retrieve its viewer preferences (handling
+// both new and legacy Aspose.Pdf versions), and write each setting to separate text files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

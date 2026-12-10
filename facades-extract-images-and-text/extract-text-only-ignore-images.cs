@@ -1,3 +1,11 @@
+// Extract Text from PDF While Ignoring Images
+//
+// Demonstrates using Aspose.Pdf.Facades.PdfExtractor to extract only the textual content of a PDF
+// by omitting the ExtractImage call, effectively ignoring images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

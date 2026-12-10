@@ -1,3 +1,10 @@
+// Read PDF Viewer Preferences (Page Layout, Zoom)
+//
+// Shows how to load a PDF with Aspose.Pdf and retrieve its viewer preferences such as page layout,
+// zoom level, zoom mode, and UI visibility settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

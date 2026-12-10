@@ -1,3 +1,10 @@
+// Measure PDF Resize Performance: Path vs Stream
+//
+// The example loads a large PDF, resizes all pages to A4 dimensions, and measures the elapsed time
+// when using the file‑path overload versus the stream overload of Aspose.Pdf's Document class.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Diagnostics;
 using System.IO;

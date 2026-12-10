@@ -1,3 +1,10 @@
+// Hide Menubar Viewer Preference in PDF
+//
+// Demonstrates how to enable the HideMenubar viewer preference on a PDF using Aspose.Pdf, with a
+// dynamic fallback for older library versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

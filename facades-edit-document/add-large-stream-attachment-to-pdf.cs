@@ -1,3 +1,10 @@
+// Add Large File Attachment to PDF Using Stream
+//
+// Demonstrates how to attach a large binary file to a PDF document with Aspose.Pdf while streaming
+// the file to keep memory usage low.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Validate PDF Integrity After Editing with SHA-256
+//
+// The example loads a PDF, adds a text annotation using Aspose.Pdf, saves the edited file, and then
+// compares SHA‑256 checksums of the original and edited PDFs to verify whether the document was
+// modified.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

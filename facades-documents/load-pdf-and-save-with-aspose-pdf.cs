@@ -1,3 +1,10 @@
+// Load PDF and Retrieve Page Count
+//
+// Shows how to verify a PDF file's existence, load it with Aspose.Pdf.Document, and obtain the
+// total number of pages. It also hints at using PdfFileEditor for further operations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

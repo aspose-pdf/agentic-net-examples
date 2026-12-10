@@ -1,3 +1,10 @@
+// Create 2‑up PDF Layout with PdfFileEditor
+//
+// Demonstrates using Aspose.Pdf.Facades.PdfFileEditor to arrange two PDF pages on a single sheet
+// (2‑up) and save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

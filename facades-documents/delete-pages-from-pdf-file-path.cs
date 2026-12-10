@@ -1,3 +1,10 @@
+// Delete Pages 2-5 from PDF
+//
+// Shows how to load a PDF from a file path, delete a range of pages (2 through 5), and save the
+// modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

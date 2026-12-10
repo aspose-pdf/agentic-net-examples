@@ -1,3 +1,11 @@
+// Fill PDF Form from Memory Stream Using AutoFiller
+//
+// Demonstrates loading a PDF into a MemoryStream, binding it to Aspose.Pdf.Facades.AutoFiller,
+// importing data from a DataTable, and saving the filled form back to a MemoryStream without
+// creating intermediate files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

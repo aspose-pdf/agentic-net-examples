@@ -1,3 +1,10 @@
+// Add Text Stamp with Shadow to First PDF Page
+//
+// Demonstrates creating a text stamp with a shadow effect, size 12, positioned at the top of the
+// first page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

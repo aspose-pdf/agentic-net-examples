@@ -1,3 +1,10 @@
+// Combine JPEG Images into a PDF
+//
+// Shows how to create a PDF document and add each JPEG image as a separate page, sizing each page
+// to match the image dimensions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

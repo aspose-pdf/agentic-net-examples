@@ -1,3 +1,10 @@
+// Set PDF Viewer Preferences (Center Window & Hide Menu Bar)
+//
+// Demonstrates loading a PDF with Aspose.Pdf, changing viewer preferences to center the window and
+// hide the menu bar, and saving the customized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

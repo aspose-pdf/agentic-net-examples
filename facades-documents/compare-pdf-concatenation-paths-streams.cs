@@ -1,3 +1,11 @@
+// Compare Memory Usage of PdfFileEditor Concatenate Overloads
+//
+// Merges multiple PDF files using Aspose.Pdf.Facades.PdfFileEditor via the file‑path overload and
+// the stream overload, measuring process memory before and after each operation to compare their
+// memory consumption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Diagnostics;

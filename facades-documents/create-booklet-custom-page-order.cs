@@ -1,3 +1,11 @@
+// Create Booklet PDF with Custom Left/Right Page Order
+//
+// Demonstrates how to generate a simple PDF, define custom left and right page sequences, and use
+// Aspose.Pdf.Facades.PdfFileEditor.MakeBooklet to produce a booklet with the specified page order,
+// then verifies the result by extracting page text.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

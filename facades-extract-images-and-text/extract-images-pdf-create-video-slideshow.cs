@@ -1,3 +1,11 @@
+// Extract Images from PDF and Create Video Slideshow
+//
+// Demonstrates extracting all images from a PDF using Aspose.Pdf.Facades.PdfExtractor and then
+// generating a video slideshow with FFmpeg.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Diagnostics;

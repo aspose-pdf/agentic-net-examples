@@ -1,3 +1,10 @@
+// Add Confirmation Dialog JavaScript to PDF Form
+//
+// Demonstrates how to embed a JavaScript action that shows a confirmation dialog before submitting
+// a PDF form using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

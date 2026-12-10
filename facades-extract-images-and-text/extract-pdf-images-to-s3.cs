@@ -1,3 +1,11 @@
+// Extract Images from PDF and Upload to Amazon S3
+//
+// Shows how to use Aspose.Pdf.Facades.PdfExtractor to extract images from a PDF document and upload
+// each image to an Amazon S3 bucket using the AWS SDK.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

@@ -1,3 +1,10 @@
+// Set Continuous View Mode for PDF
+//
+// Shows how to enable continuous scrolling (OneColumn layout) in a PDF by configuring viewer
+// preferences with Aspose.Pdf, using reflection to stay compatible with different library versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

@@ -1,3 +1,12 @@
+// Extract Images from PDF and Create HTML Gallery
+//
+// The example extracts all images from each page of a PDF using Aspose.Pdf's PdfExtractor, saves
+// them as PNG files, and generates a simple HTML page that displays the extracted images as a
+// gallery.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

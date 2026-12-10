@@ -1,3 +1,10 @@
+// Add RTL Text Annotation to PDF
+//
+// Demonstrates how to add a text annotation containing right‑to‑left Unicode (Arabic) text to a PDF
+// page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

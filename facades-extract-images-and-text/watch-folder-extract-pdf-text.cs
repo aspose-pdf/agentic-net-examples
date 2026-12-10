@@ -1,3 +1,11 @@
+// Watch Folder and Extract Text from New PDFs
+//
+// Demonstrates a Windows‑style service that monitors a directory for newly created PDF files and
+// uses Aspose.Pdf to extract their text into corresponding .txt files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Threading;

@@ -1,3 +1,10 @@
+// Detect Images in a PDF and Write Presence Result
+//
+// Loads a PDF, uses Aspose.Pdf's PdfExtractor to check if any images are present, and writes the
+// detection result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

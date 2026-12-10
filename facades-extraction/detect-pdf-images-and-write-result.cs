@@ -1,3 +1,10 @@
+// Detect Images in a PDF Using PdfExtractor
+//
+// Loads a PDF file, checks whether it contains any images using Aspose.Pdf.Facades.PdfExtractor,
+// and writes the boolean result (true/false) to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

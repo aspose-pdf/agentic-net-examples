@@ -1,3 +1,10 @@
+// Add Underlined Text Stamp with Yellow Background to PDF Page 10
+//
+// Demonstrates how to add a centered text stamp with underline decoration, a yellow background, and
+// custom styling to page 10 of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Specific Page Range from PDF
+//
+// Shows how to extract pages 22 through 28 from a source PDF using Aspose.Pdf.Facades.PdfFileEditor
+// and save the result as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

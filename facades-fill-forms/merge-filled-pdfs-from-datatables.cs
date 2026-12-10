@@ -1,3 +1,10 @@
+// Merge Multiple PDFs into a Single Document
+//
+// Demonstrates how to combine several PDF files generated from DataTables into one consolidated PDF
+// using Aspose.Pdf's Document class and page collection handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

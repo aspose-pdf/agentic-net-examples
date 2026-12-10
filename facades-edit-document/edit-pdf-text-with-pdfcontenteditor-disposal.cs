@@ -1,3 +1,10 @@
+// Add Text Stamp to PDF and Properly Dispose PdfContentEditor
+//
+// Demonstrates stamping every page of a PDF with a semi‑transparent text watermark and shows how to
+// dispose a PdfContentEditor instance in a finally block to avoid memory leaks.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

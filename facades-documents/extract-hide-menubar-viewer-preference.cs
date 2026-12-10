@@ -1,3 +1,10 @@
+// Extract HideMenuBar Viewer Preference from PDF and Save as JSON
+//
+// Shows how to open a PDF with PdfContentEditor, read the HideMenuBar viewer preference using
+// GetViewerPreference, and write the result to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

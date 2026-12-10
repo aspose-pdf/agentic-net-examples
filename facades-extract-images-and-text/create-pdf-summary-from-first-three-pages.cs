@@ -1,3 +1,11 @@
+// Create PDF Summary with First Three Pages Text
+//
+// Shows how to extract text from the first three pages of a PDF and generate a new PDF that
+// contains this extracted text as a summary document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

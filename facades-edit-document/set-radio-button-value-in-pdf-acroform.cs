@@ -1,3 +1,10 @@
+// Set Radio Button Value in PDF AcroForm
+//
+// Demonstrates how to select a specific radio button option (Express) in an AcroForm field of a PDF
+// using Aspose.Pdf.Facades.Form.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

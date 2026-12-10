@@ -1,3 +1,11 @@
+// Extract Embedded File Attachments from PDF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, enumerate its embedded file attachments, and
+// write each attachment to a specified output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

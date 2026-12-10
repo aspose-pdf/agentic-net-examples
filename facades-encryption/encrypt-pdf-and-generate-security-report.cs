@@ -1,3 +1,11 @@
+// Encrypt PDF and Generate Security Inspection Report
+//
+// The example encrypts a PDF with AES‑256 using user and owner passwords, applies specific
+// permissions, then inspects the encrypted file’s security flags and permissions and writes a text
+// report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

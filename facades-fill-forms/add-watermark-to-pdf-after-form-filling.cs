@@ -1,3 +1,10 @@
+// Add Watermark to PDF After Form Filling
+//
+// Shows how to load a PDF that has been populated by AutoFiller, create a semi‑transparent text
+// stamp, and apply it as a watermark on each page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

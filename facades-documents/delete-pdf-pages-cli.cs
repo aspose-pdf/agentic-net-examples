@@ -1,3 +1,10 @@
+// Delete Specified Pages from a PDF
+//
+// Demonstrates parsing a page range string, deleting the indicated pages from a PDF with
+// Aspose.Pdf, and saving the modified document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

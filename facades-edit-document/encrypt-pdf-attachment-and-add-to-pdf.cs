@@ -1,3 +1,10 @@
+// Encrypt and Attach PDF to Another PDF
+//
+// Shows how to encrypt a PDF attachment with a password using AES‑256 and embed the encrypted file
+// into a main PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

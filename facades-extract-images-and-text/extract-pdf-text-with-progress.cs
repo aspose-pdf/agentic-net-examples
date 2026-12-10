@@ -1,3 +1,11 @@
+// Extract Text from PDF with Progress Reporting
+//
+// Demonstrates using Aspose.Pdf's PdfExtractor to extract text page‑by‑page from a large PDF while
+// updating the console with progress information.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

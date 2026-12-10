@@ -1,3 +1,10 @@
+// Export PDF Viewer Preferences to XML
+//
+// Loads a PDF with Aspose.Pdf, reads its ViewerPreferences (using dynamic for version safety), and
+// writes each preference and its value to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

@@ -1,3 +1,10 @@
+// Map DataTable Columns to PDF Form Fields and Fill PDF
+//
+// Shows how to align DataTable column names with PDF form field identifiers and use
+// Aspose.Pdf.Facades.AutoFiller to populate the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.Globalization;

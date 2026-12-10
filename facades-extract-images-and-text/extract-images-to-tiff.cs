@@ -1,3 +1,11 @@
+// Extract Images from PDF and Save as TIFF
+//
+// Demonstrates extracting all images from a PDF using Aspose.Pdf.Facades.PdfExtractor and saving
+// each image as a lossless TIFF file for archival storage.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

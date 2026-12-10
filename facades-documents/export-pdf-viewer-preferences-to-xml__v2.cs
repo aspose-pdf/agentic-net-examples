@@ -1,3 +1,10 @@
+// Export PDF Viewer Preferences to XML
+//
+// Loads a PDF with Aspose.Pdf, reads the ViewerPreferences (CenterWindow, HideMenuBar, HideToolbar)
+// and writes those values to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

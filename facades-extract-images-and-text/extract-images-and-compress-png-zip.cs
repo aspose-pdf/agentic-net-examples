@@ -1,3 +1,11 @@
+// Extract Images from PDF and Save as Compressed PNG
+//
+// Demonstrates how to extract all images from a PDF using Aspose.Pdf.Facades.PdfExtractor and save
+// each one as a losslessly compressed PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

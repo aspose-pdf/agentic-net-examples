@@ -1,3 +1,10 @@
+// Read PDF FitWindow Viewer Preference and Save to Text
+//
+// The example opens a PDF with Aspose.Pdf, reads the ViewerPreferences.FitWindow flag (using
+// dynamic for version compatibility), and writes the result to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

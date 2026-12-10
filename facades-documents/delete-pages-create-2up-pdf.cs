@@ -1,3 +1,10 @@
+// Delete PDF Pages and Apply 2‑up Layout
+//
+// Demonstrates how to remove specific pages from a PDF using Aspose.Pdf.Document and then create a
+// portrait 2‑up layout with Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 #pragma warning disable NU1902, NU1903
 
 using System;

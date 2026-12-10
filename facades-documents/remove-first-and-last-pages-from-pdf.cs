@@ -1,3 +1,10 @@
+// Remove First and Last Pages from PDF
+//
+// Shows how to delete the first and last pages of a PDF by obtaining the page count with
+// Aspose.Pdf.Document and calling PdfFileEditor.Delete with an integer array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;                 // Core API for reading page count

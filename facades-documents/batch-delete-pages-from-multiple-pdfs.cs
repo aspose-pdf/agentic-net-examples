@@ -1,3 +1,10 @@
+// Batch Delete Pages from PDFs in a Directory
+//
+// Demonstrates how to iterate over PDF files in a folder and remove specified pages from each
+// document using Aspose.Pdf, saving the trimmed versions with a new name.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

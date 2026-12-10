@@ -1,3 +1,10 @@
+// Remove Attachments and Add Disclaimer Annotation to PDFs
+//
+// Demonstrates how to batch‑process PDF files by deleting all embedded attachments and inserting a
+// standardized disclaimer text annotation on the first page of each document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;               // for System.Drawing.Rectangle and System.Drawing.Color

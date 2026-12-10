@@ -1,3 +1,10 @@
+// Verify Text Annotation Position on PDF Page
+//
+// Creates a PDF, adds a text annotation, then loads the document to assert that the annotation's
+// rectangle matches the expected coordinates.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

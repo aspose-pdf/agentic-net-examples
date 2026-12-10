@@ -1,3 +1,9 @@
+// Add Attachment with Descriptive Label to PDF
+//
+// Shows how to embed a file into a PDF and assign a descriptive label using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

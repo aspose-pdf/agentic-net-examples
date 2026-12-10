@@ -1,3 +1,10 @@
+// Read CenterWindow Viewer Preference from PDF and Export to CSV
+//
+// Shows how to load a PDF with PdfContentEditor, retrieve the CenterWindow viewer preference (using
+// dynamic for version compatibility), and write the result to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

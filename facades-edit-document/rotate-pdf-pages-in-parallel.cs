@@ -1,3 +1,10 @@
+// Parallel Batch PDF Processing with Text Stamp
+//
+// Demonstrates how to process multiple PDF files concurrently using Parallel.ForEach, add a
+// centered text stamp to each document, and save the edited files to an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

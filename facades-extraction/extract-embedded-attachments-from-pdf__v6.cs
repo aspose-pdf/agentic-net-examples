@@ -1,3 +1,10 @@
+// Extract Embedded Attachments from PDF and Create Index
+//
+// Loads a PDF, extracts all embedded files to a folder, and generates an AttachmentsIndex.txt
+// listing each attachment name.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Document, FileSpecification, EmbeddedFiles

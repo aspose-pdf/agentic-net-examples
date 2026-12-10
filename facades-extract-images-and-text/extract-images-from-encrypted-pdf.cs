@@ -1,3 +1,11 @@
+// Extract Images from Encrypted PDF
+//
+// Shows how to open an encrypted PDF with a user password and extract all embedded images to PNG
+// files using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

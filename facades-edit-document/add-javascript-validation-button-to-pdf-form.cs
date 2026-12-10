@@ -1,3 +1,10 @@
+// Add JavaScript Validation to PDF on Open
+//
+// Shows how to embed a JavaScript action in a PDF using Aspose.Pdf that checks required form fields
+// and displays an alert if any are empty when the document is opened.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

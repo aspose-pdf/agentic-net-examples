@@ -1,3 +1,10 @@
+// Remove Specific Bookmark from PDF
+//
+// Shows how to delete a bookmark with a given title from a PDF document using
+// Aspose.Pdf.Facades.PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Extract PDF Attachments into Separate Subfolders
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, enumerate its embedded file attachments, create a
+// dedicated subdirectory for each attachment, and save the extracted files to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

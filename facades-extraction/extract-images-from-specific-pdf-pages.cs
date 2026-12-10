@@ -1,3 +1,10 @@
+// Extract Images from Specific PDF Pages Using PdfExtractor
+//
+// Demonstrates how to bind a PDF with PdfExtractor, limit extraction to pages 5‑7, and save each
+// extracted image as a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

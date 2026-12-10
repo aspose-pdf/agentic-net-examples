@@ -1,3 +1,10 @@
+// Add Red Square Annotation with Transparent Fill to PDF Page 5
+//
+// Demonstrates how to load a PDF, create a square annotation with a red border and 50% transparent
+// red fill, and place it on the fifth page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

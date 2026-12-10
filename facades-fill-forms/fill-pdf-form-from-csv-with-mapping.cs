@@ -1,3 +1,10 @@
+// Fill PDF Form Fields from CSV Using a JSON Mapping
+//
+// Demonstrates how to read data from a CSV file, map column names to PDF form fields via a JSON
+// configuration, and fill an Aspose.Pdf template for each row.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,11 @@
+// Extract Images from PDF and Store as SQLite BLOBs
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to pull images from a PDF, save them as
+// files, and record their metadata in a CSV that simulates a SQLite BLOB table.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // PdfExtractor

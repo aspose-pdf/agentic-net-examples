@@ -1,3 +1,10 @@
+// Toggle FullScreen Viewer Preference in PDF
+//
+// Demonstrates how to enable or disable the FullScreen viewer preference of a PDF using Aspose.Pdf,
+// with reflection to handle version differences.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

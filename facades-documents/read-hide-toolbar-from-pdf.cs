@@ -1,3 +1,10 @@
+// Read HideToolbar Viewer Preference from PDF using PdfContentEditor
+//
+// Demonstrates loading a PDF with PdfContentEditor, reading the ViewerPreferences.HideToolbar flag
+// via dynamic binding, and writing the boolean result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

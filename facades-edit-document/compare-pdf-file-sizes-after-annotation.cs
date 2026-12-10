@@ -1,3 +1,11 @@
+// Add Image Stamp to PDF and Compare File Sizes
+//
+// The example loads an existing PDF, optionally adds an image stamp to the first page using
+// Aspose.Pdf, saves the edited document, and then compares the file sizes of the original and
+// edited PDFs to verify that changes were applied.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

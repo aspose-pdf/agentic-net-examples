@@ -1,3 +1,11 @@
+// Apply Viewer Preferences to Multiple PDFs
+//
+// Shows how to loop through a list of PDF files, set common viewer preferences (toolbar, menubar,
+// window centering, document title) using Aspose.Pdf, and save the updated PDFs to a separate
+// folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,11 @@
+// Extract Images from First PDF Page to Byte Arrays
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to pull all images from the first page of
+// a PDF and store each image directly in a byte array for further processing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

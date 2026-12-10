@@ -1,3 +1,11 @@
+// Concatenate PDFs and Add Page Numbers
+//
+// Demonstrates how to merge multiple PDF files into a single document using
+// Aspose.Pdf.Facades.PdfFileEditor and then add sequential page numbers to each page of the merged
+// PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

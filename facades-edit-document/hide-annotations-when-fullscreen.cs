@@ -1,3 +1,10 @@
+// Enable FullScreen Viewer Preference and Hide PDF Annotations
+//
+// Shows how to set the FullScreen viewer preference (using reflection for version compatibility)
+// and hide all annotations in a PDF with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

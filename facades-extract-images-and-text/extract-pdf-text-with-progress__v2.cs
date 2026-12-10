@@ -1,3 +1,11 @@
+// Extract Text from PDF with Progress Bar
+//
+// Shows how to extract text from a PDF file page‑by‑page using Aspose.Pdf.Facades.PdfExtractor
+// while displaying a console progress bar.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

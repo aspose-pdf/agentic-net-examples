@@ -1,3 +1,10 @@
+// Extract Images from PDF to PNG Files Using PdfExtractor
+//
+// Demonstrates how to use Aspose.Pdf's PdfExtractor to extract all images from a PDF into memory
+// streams and save them as sequential PNG files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

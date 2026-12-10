@@ -1,3 +1,10 @@
+// Read PDF FitWindow Viewer Preference and Generate XML Report
+//
+// Loads a PDF using Aspose.Pdf, retrieves the FitWindow viewer‑preference flag, and writes the
+// boolean result to an XML report file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

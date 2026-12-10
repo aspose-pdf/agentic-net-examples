@@ -1,3 +1,11 @@
+// Re‑encrypt PDF with RC4 128‑bit preserving passwords
+//
+// The example loads an existing encrypted PDF using a user password, re‑applies encryption with the
+// RC4 128‑bit algorithm while keeping the original user and owner passwords and permissions, and
+// saves the newly encrypted file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,7 @@
+// Instantiate Aspose.Pdf.Facades.Form Bind Formh.Pdf And Call Exportxml To Create Formh_Form.Xml
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

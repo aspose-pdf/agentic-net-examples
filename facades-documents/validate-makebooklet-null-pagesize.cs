@@ -1,3 +1,10 @@
+// Test MakeBooklet Throws Exception for Null Custom Page Size
+//
+// Shows how to verify that PdfBooklet.MakeBooklet validates the customPageSize argument and throws
+// an ArgumentNullException when a null value is supplied.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 

@@ -1,3 +1,11 @@
+// Extract Text from Password-Protected PDF
+//
+// Shows how to open a PDF with an owner password using Aspose.Pdf.Facades and extract all its text
+// to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

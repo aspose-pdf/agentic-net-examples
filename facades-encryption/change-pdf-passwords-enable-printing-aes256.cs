@@ -1,3 +1,10 @@
+// Change PDF Passwords and Enable Printing with AES‑256 Encryption
+//
+// Loads an encrypted PDF using the existing user password, updates both user and owner passwords,
+// grants printing permission, applies AES‑256 encryption, and saves the re‑encrypted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core PDF API

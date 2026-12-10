@@ -1,3 +1,11 @@
+// Extract PDF Attachments and Organize by Extension
+//
+// Demonstrates how to extract embedded file attachments from a PDF using Aspose.Pdf and then move
+// them into sub‑folders named after each file's original extension.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

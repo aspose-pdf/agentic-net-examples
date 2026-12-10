@@ -1,3 +1,10 @@
+// Add Rotated Image Stamp to PDF
+//
+// Demonstrates how to place an image stamp with 45‑degree rotation, 0.8 opacity, and specific
+// coordinates on each page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

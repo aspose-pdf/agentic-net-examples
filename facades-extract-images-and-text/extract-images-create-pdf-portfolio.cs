@@ -1,3 +1,11 @@
+// Extract Images from PDF and Create Image Portfolio PDF
+//
+// The example extracts all images from an existing PDF using Aspose.Pdf.Facades.PdfExtractor, then
+// creates a new PDF where each image is placed on its own page as an ImageStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Batch Resize PDFs to A4 Size
+//
+// Shows how to iterate over all PDF files in a source folder, resize each page to A4 dimensions
+// using Aspose.Pdf, and save the resized PDFs to a target directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

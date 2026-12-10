@@ -1,3 +1,11 @@
+// Extract PDF Images and Add Watermark
+//
+// Demonstrates how to extract all images from a PDF using Aspose.Pdf.Facades.PdfExtractor, overlay
+// a text watermark on each image, and save the results as PNG files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;          // PdfExtractor lives here

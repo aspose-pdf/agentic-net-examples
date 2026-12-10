@@ -1,3 +1,10 @@
+// Extract Text Annotations from PDF Pages
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, iterate over a specific page range, and write the
+// contents of all text annotations (sticky notes) to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

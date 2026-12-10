@@ -1,3 +1,10 @@
+// Read Embedded File Descriptions with Unicode from PDF
+//
+// Demonstrates how to load a PDF, access its embedded file attachments, and read their names and
+// Unicode descriptions to verify proper metadata encoding.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

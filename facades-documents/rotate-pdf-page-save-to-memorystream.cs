@@ -1,3 +1,10 @@
+// Add Text to PDF and Save to MemoryStream
+//
+// Demonstrates loading a PDF from a byte array, inserting a TextFragment annotation on a page, and
+// saving the modified document to a MemoryStream without any disk I/O.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

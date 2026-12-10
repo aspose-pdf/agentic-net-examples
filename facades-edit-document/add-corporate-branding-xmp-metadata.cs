@@ -1,3 +1,10 @@
+// Add XMP Branding Metadata to PDF
+//
+// Shows how to embed custom XMP metadata with a corporate logo URL and brand color into a PDF
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

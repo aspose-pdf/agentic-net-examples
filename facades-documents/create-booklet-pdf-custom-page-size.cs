@@ -1,3 +1,10 @@
+// Create PDF Booklet with Custom Page Dimensions Using Streams
+//
+// Demonstrates how to generate a booklet from a PDF using stream‑based APIs, then modify each
+// page's width and height before saving the final document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

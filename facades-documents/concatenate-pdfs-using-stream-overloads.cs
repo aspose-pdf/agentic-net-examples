@@ -1,3 +1,10 @@
+// Concatenate PDFs Using Streams
+//
+// Shows how to merge multiple PDF files passed as command‑line arguments into a single PDF using
+// Aspose.Pdf's stream overloads.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

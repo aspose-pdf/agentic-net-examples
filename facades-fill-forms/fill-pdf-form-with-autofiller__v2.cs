@@ -1,3 +1,10 @@
+// Fill PDF Form Fields and Save with Aspose.Pdf
+//
+// Demonstrates loading a PDF, locating text box form fields, assigning values, and saving the
+// filled document while ensuring resources are released.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

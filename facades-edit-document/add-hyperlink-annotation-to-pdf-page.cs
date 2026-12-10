@@ -1,3 +1,10 @@
+// Add Hyperlink Annotation to PDF Page
+//
+// Shows how to insert a clickable hyperlink annotation on the second page of a PDF document using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

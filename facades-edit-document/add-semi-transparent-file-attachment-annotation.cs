@@ -1,3 +1,10 @@
+// Add Semi-Transparent Text Annotation to PDF Page
+//
+// Demonstrates how to add a text annotation with 60% opacity to the third page of a PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

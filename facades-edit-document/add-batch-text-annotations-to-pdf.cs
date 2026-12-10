@@ -1,3 +1,10 @@
+// Batch Add Text Annotations to PDF
+//
+// Shows how to add multiple text annotations to a PDF in a single batch by iterating over a list of
+// annotation definitions using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

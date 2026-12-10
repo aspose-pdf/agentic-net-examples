@@ -1,3 +1,10 @@
+// Extract Images from PDF and Generate an Image Catalog
+//
+// Demonstrates how to use Aspose.Pdf's PdfExtractor to extract all images from a PDF file, save
+// them to a directory, and produce a text catalog listing each image file name.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,11 @@
+// Extract Text from PDF and Return JSON
+//
+// Demonstrates how to read a PDF file into a byte array, use Aspose.Pdf.Facades.PdfExtractor to
+// extract its text, and output the result as a JSON object.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

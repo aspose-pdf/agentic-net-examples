@@ -1,3 +1,10 @@
+// Re‑encrypt PDF with New Passwords and Enable Printing
+//
+// Loads an existing encrypted PDF, applies new user and owner passwords, enables the print
+// permission, and saves the re‑protected document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

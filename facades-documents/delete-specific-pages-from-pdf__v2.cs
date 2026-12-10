@@ -1,3 +1,10 @@
+// Delete Specific Pages from PDF
+//
+// Demonstrates how to remove selected pages (pages 2 and 4) from an existing PDF file using
+// Aspose.Pdf's PdfFileEditor and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

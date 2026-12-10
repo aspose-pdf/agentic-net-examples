@@ -1,3 +1,11 @@
+// Report PDF Page, Image, and Attachment Counts
+//
+// Shows how to load a PDF with Aspose.Pdf and retrieve the total number of pages, embedded images,
+// and file attachments.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

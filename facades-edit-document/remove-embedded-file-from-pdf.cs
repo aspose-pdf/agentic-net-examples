@@ -1,3 +1,10 @@
+// Remove Attachment from PDF Document
+//
+// Demonstrates how to load a PDF, locate an embedded file by name, delete the attachment, and save
+// the reduced‑size document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

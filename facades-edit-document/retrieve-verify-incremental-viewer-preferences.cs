@@ -1,3 +1,10 @@
+// Add Text Stamp to All PDF Pages and Retrieve Viewer Preferences
+//
+// Loads a PDF, adds a semi‑transparent "CONFIDENTIAL" text stamp to every page, optionally reads
+// the document's ViewerPreferences, and saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades edit document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

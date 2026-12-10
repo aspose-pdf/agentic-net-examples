@@ -1,3 +1,11 @@
+// List Embedded Attachment Names in PDF
+//
+// Shows how to load a PDF using Aspose.Pdf and enumerate the names of all embedded file attachments
+// without saving them.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extract images and text), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

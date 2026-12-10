@@ -1,3 +1,10 @@
+// Export PDF Viewer Preferences to Markdown
+//
+// Loads a PDF, reads its ViewerPreferences (using reflection for version compatibility), and writes
+// each preference and its value into a markdown table.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

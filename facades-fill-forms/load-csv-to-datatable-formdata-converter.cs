@@ -1,3 +1,10 @@
+// Create Sample DataTable and Illustrate PdfConverter Usage
+//
+// Shows how to build a DataTable with sample data and includes a placeholder demonstrating the use
+// of Aspose.Pdf.Facades.PdfConverter for PDF conversion when a source PDF is available.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades fill forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

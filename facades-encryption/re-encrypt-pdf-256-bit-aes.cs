@@ -1,3 +1,10 @@
+// Re‑encrypt PDF with New Passwords and 256‑bit AES
+//
+// Loads an existing password‑protected PDF, changes both user and owner passwords, applies 256‑bit
+// AES encryption, restricts permissions to printing only, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

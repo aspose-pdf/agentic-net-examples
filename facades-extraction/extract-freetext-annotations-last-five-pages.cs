@@ -1,3 +1,10 @@
+// Extract FreeText Annotations from Last Five PDF Pages
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating over the last five pages, collecting
+// FreeText annotation contents, and writing them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

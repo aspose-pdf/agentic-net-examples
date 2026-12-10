@@ -1,3 +1,10 @@
+// Set PDF Viewer Preference CenterWindow with PdfContentEditor
+//
+// Shows how to bind a PDF using PdfContentEditor, set the ViewerPreferences.CenterWindow flag (with
+// reflection/dynamic fallback for version compatibility), and save the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Annotations to Text File
+//
+// Loads a PDF with Aspose.Pdf, iterates through each page and its annotations, and writes the
+// annotation contents to a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
