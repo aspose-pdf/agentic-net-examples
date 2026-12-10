@@ -115,7 +115,7 @@ This repository is structured for direct use by AI coding agents and LLM-powered
 | [`working-with-xml`](./working-with-xml/README.md) | 76 | [AGENTS.md](./working-with-xml/AGENTS.md) |
 | [`zugferd`](./zugferd/README.md) | 1 | [AGENTS.md](./zugferd/AGENTS.md) |
 
-Each category contains standalone `.cs` files that can be compiled and run independently. Click a category name for the full list of its examples.
+Each category contains standalone `.cs` files that can be compiled and run independently. Every example opens with a short comment saying what it does and which Aspose.PDF version it was compile-tested against, so a single file makes sense on its own. Click a category name for the full list of its examples.
 
 ## Frequently Asked Questions
 
@@ -161,7 +161,7 @@ Load the document, then `doc.Convert(logStream, PdfFormat.PDF_A_1B, ConvertError
 
 ### Can these examples be used by AI coding agents like Claude, Copilot, or Cursor?
 
-Yes -- the repository ships an `AGENTS.md` at root and one per category, an `llms.txt` summary, a `README.md` in every category listing each example, and a machine-readable `index.json`. Point your agent at the repository and it can find and read the examples directly.
+Yes -- the repository ships an `AGENTS.md` at root and one per category, an `llms.txt` summary, a `README.md` in every category listing each example, and a machine-readable `index.json`. Every example file opens with a comment describing what it does. Point your agent at the repository and it can find and read the examples directly.
 
 ### Do I need an Aspose.PDF license to run these examples?
 
