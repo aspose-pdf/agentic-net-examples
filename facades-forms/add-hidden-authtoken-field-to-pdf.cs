@@ -1,3 +1,10 @@
+// Add Hidden AuthToken to PDF Pages
+//
+// Shows how to generate a secure random token and embed it as invisible text on every page of a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

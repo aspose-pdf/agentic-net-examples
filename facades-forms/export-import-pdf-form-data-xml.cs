@@ -1,3 +1,10 @@
+// Export and Re-Import PDF Form Data via XML (Round-Trip)
+//
+// Shows how to bind a PDF to the Form facade, export its form fields to an XML file, import the
+// same XML back into the form, and save the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

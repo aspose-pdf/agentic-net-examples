@@ -1,3 +1,10 @@
+// Extract XMP Metadata from PDF and Save to Text
+//
+// Shows how to bind a PDF to a PdfXmpMetadata object, read XMP properties such as title and
+// creator, and write the values to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export PDF Form Field Font Details to XML
+//
+// Shows how to read the font name, size, and color of each form field in a PDF using
+// Aspose.Pdf.Facades.Form and write the information to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

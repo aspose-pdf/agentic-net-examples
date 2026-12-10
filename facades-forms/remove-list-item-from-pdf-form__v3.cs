@@ -1,3 +1,10 @@
+// Remove List Item from PDF Form Field
+//
+// Shows how to load a PDF, bind a FormEditor, delete a specific list item (e.g., "Canada") from a
+// list box field, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

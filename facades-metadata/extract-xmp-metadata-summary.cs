@@ -1,3 +1,10 @@
+// Extract XMP Metadata from PDF and Generate Summary Report
+//
+// The example opens a PDF, uses Aspose.Pdf.Facades.PdfXmpMetadata to retrieve the XMP packet,
+// parses selected metadata fields, and writes a concise summary report to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Remove Form Field from PDF using FormEditor
+//
+// Demonstrates how to load a PDF, delete a specific form field (referralId) with Aspose.Pdf's
+// FormEditor, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

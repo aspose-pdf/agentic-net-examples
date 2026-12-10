@@ -1,3 +1,10 @@
+// Create 6×2 N‑up PDF with PdfFileEditor
+//
+// Loads a source PDF, arranges its pages in a 6‑by‑2 N‑up layout using Aspose.Pdf.Facades, and
+// saves the combined document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Export PDF Custom Metadata to JSON
+//
+// Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, extracts all custom metadata from the Header
+// dictionary, and writes the data to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Delete List Item from PDF Form Field
+//
+// Demonstrates loading a PDF, binding the FormEditor facade, removing a specific list item ("HR")
+// from a list box field, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Fill PDF Form from Matching DataTable Columns
+//
+// Demonstrates how to compare a DataTable's column names with PDF form field names, copy only
+// matching data, and populate the AcroForm fields programmatically before saving the filled PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

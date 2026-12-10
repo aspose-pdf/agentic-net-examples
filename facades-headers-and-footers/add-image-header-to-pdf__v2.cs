@@ -1,3 +1,11 @@
+// Add Image Header to PDF with ImageStamp
+//
+// Shows how to load a PDF, create an ImageStamp from a logo file using a FileStream, set a top
+// margin, apply it as a header on each page, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

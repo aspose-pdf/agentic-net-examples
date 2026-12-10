@@ -1,3 +1,11 @@
+// Fill PDF Form from Multiple DataTables and Combine PDFs
+//
+// Demonstrates populating a PDF form template with several independent DataTables using a fresh
+// AutoFiller for each set, saving the filled PDFs, and merging them into a single document with
+// PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Data;

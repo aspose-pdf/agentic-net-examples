@@ -1,3 +1,10 @@
+// Import XFDF Data into PDF Form Using Aspose.Pdf.Facades.Form
+//
+// Demonstrates binding a PDF containing form fields, importing form data from an XFDF file, and
+// saving the populated PDF using Aspose.Pdf.Facades.Form.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // Form class resides here

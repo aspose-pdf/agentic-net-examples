@@ -1,3 +1,10 @@
+// Move Form Field to Another Page with FormEditor
+//
+// Shows how to bind a PDF, move an existing form field to page 2 at specific coordinates using
+// FormEditor, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

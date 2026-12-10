@@ -1,3 +1,10 @@
+// Create 3x2 N‑up PDF with PdfFileEditor
+//
+// Shows how to load a PDF, apply a 3 rows × 2 columns N‑up layout using A4 page size with
+// Aspose.Pdf.Facades.PdfFileEditor, and save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

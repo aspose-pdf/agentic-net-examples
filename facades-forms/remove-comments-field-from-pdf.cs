@@ -1,3 +1,10 @@
+// Remove 'Comments' Field from PDF Using FormEditor
+//
+// Shows how to bind a PDF, detect a form field named Comments, remove it with FormEditor, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

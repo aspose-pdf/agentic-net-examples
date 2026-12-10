@@ -1,3 +1,10 @@
+// Delete ListBox Item from PDF Form
+//
+// Shows how to load a PDF form, remove a specific item from a ListBox field, and save the updated
+// document using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

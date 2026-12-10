@@ -1,3 +1,10 @@
+// Extract and Sort PDF Form Field Names
+//
+// Shows how to bind a PDF to the Form facade, retrieve all form field names, sort them
+// alphabetically, and write the sorted list to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

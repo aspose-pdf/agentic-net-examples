@@ -1,3 +1,10 @@
+// Import FDF Data into PDF Using Form Facade
+//
+// Shows how to bind an existing PDF with Aspose.Pdf.Facades.Form, import field values from an FDF
+// file, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

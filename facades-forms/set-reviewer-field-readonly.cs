@@ -1,3 +1,10 @@
+// Set Reviewer Field to Read‑Only in PDF Form
+//
+// Shows how to load a PDF form, mark the "Reviewer" field as read‑only using FormEditor and
+// PropertyFlag, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

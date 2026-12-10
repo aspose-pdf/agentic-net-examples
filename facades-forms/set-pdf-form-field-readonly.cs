@@ -1,3 +1,10 @@
+// Set PDF Form Field to Read‑Only Using FormEditor
+//
+// Demonstrates how to bind a PDF with FormEditor, set a form field's ReadOnly attribute via
+// PropertyFlag, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

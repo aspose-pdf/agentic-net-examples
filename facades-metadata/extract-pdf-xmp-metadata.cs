@@ -1,3 +1,10 @@
+// Extract and Save PDF XMP Metadata
+//
+// The example loads a PDF, binds the XMP metadata facade, extracts the raw XMP packet, parses it
+// into individual properties, and writes those properties to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

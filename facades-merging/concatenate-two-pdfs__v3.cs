@@ -1,3 +1,10 @@
+// Concatenate Two PDFs with Aspose.Pdf
+//
+// Demonstrates how to merge two PDF files into a single document using Aspose.Pdf's PdfFileEditor
+// class and its Concatenate method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Set Required Attribute on PDF Form Field
+//
+// Demonstrates how to load a PDF, mark a form field as required using the PropertyFlag, and save
+// the updated document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

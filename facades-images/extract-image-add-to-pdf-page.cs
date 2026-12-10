@@ -1,3 +1,10 @@
+// Extract Image and Add to Specific PDF Page
+//
+// Demonstrates how to extract the first image from a PDF using PdfExtractor and then insert that
+// image onto page 35 at a given position with PdfFileMend.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;                     // Image, Bitmap (used only for size extraction)

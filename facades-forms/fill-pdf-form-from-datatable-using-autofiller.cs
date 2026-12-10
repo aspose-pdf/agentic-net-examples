@@ -1,3 +1,10 @@
+// Fill PDF Form from DataTable using AutoFiller and MemoryStreams
+//
+// Demonstrates creating a PDF form in memory, populating it from a DataTable with AutoFiller, and
+// saving the filled document to both a MemoryStream and a local file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

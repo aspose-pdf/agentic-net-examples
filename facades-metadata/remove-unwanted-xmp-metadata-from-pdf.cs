@@ -1,3 +1,10 @@
+// Remove Unwanted XMP Metadata from PDF
+//
+// Loads a PDF, binds its XMP packet, removes specified XMP properties, enumerates the remaining
+// metadata, and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

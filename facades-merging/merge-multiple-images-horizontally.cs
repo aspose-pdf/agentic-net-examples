@@ -1,3 +1,10 @@
+// Merge Multiple Images Horizontally into a JPEG
+//
+// Demonstrates collecting image streams, merging them horizontally with PdfConverter.MergeImages
+// using JPEG format, and saving the merged image to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

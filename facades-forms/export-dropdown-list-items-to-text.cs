@@ -1,3 +1,10 @@
+// Export Dropdown List Items from PDF Form to Text File
+//
+// Demonstrates how to bind a PDF using Aspose.Pdf Form facade, retrieve the items of a dropdown
+// (combo box) field, and write them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

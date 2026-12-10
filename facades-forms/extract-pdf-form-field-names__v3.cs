@@ -1,3 +1,10 @@
+// Extract PDF Form Field Names and Save to Text File
+//
+// Loads a PDF, binds it to the Aspose.Pdf.Facades.Form facade, retrieves all form field names, and
+// writes them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

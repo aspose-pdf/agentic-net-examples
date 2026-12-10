@@ -1,3 +1,10 @@
+// Create Booklet PDF Using PdfFileEditor Streams
+//
+// Demonstrates how to use Aspose.Pdf's PdfFileEditor to convert an existing PDF into a booklet
+// layout by reading and writing through FileStream objects.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

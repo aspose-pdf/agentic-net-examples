@@ -1,3 +1,10 @@
+// Remove Newsletter Opt-In Field from PDF
+//
+// Shows how to bind a PDF to Aspose.Pdf.Facades.FormEditor, remove a specific form field, and save
+// the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

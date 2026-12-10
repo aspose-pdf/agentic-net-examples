@@ -1,3 +1,10 @@
+// Attach JavaScript Alert to PDF Push Button
+//
+// Shows how to bind an existing PDF, add a JavaScript alert to a push button named "ShowInfo", and
+// save the modified document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

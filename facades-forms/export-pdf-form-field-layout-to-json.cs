@@ -1,3 +1,10 @@
+// Export PDF Form Field Layout to JSON
+//
+// Loads a PDF, extracts each form field's name and rectangle coordinates, and writes the layout
+// data to a formatted JSON file for UI reconstruction.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

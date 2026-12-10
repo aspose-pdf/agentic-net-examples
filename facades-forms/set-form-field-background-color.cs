@@ -1,3 +1,11 @@
+// Set Form Field Appearance with FormEditor
+//
+// Demonstrates loading a PDF using FormEditor, applying a field appearance via SetFieldAppearance,
+// and saving the document. It also highlights that the two‑argument overload cannot set a
+// background color.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

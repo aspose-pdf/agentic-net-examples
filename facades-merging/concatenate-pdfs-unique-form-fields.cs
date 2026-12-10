@@ -1,3 +1,10 @@
+// Concatenate PDFs with Unique Form Field Names
+//
+// Demonstrates merging two PDF files while ensuring form fields remain unique by setting
+// KeepFieldsUnique and defining a UniqueSuffix.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

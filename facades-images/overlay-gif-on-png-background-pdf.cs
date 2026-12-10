@@ -1,3 +1,10 @@
+// Overlay GIF on PNG Background in PDF using PdfFileMend
+//
+// Demonstrates how to bind an existing PDF, add a PNG as a background on page three, and overlay a
+// GIF image using compositing parameters, then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

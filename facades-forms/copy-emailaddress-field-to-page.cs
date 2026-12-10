@@ -1,3 +1,10 @@
+// Copy EmailAddress Field to Specific Page Using FormEditor
+//
+// Shows how to bind a PDF, copy an outer form field definition (EmailAddress) to a given page and
+// coordinates, and save the modified document with Aspose.Pdf FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

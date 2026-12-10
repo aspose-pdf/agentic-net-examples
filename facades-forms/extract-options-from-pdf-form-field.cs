@@ -1,3 +1,10 @@
+// Extract Options from a PDF Form Field
+//
+// Loads a PDF, finds a combo box or list box field named "Question1", retrieves all selectable
+// options, and writes them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

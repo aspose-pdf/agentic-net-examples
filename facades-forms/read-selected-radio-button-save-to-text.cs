@@ -1,3 +1,10 @@
+// Read Selected Radio Button from PDF Form and Save to Text
+//
+// Shows how to bind a PDF form, get the current selection of a radio button group, and write the
+// value to a text file using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

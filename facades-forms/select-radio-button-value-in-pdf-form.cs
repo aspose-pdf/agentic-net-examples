@@ -1,3 +1,10 @@
+// Select Radio Button Value in PDF Form
+//
+// Loads a PDF, finds the 'Gender' radio button field, selects the 'Male' option, and saves the
+// updated document as RadioFilled.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

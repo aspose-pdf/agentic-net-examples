@@ -1,3 +1,10 @@
+// Merge PDFs in a Folder with PdfFileEditor (CopyOutlines Disabled)
+//
+// Demonstrates how to gather all PDF files from a directory, disable copying of outlines, and
+// concatenate them into a single PDF using Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

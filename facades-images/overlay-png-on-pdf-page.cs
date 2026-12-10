@@ -1,3 +1,10 @@
+// Overlay PNG on Specific PDF Page Using PdfFileMend
+//
+// Demonstrates binding an existing PDF with PdfFileMend, creating compositing parameters, and
+// overlaying a PNG image onto page 36 at a defined position and size, then saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

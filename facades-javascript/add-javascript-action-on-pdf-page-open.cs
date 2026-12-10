@@ -1,3 +1,10 @@
+// Add JavaScript Action on PDF Page Open
+//
+// Demonstrates loading a PDF, attaching a JavaScript alert to each page's Open action, and saving
+// the document using PdfContentEditor to preserve the actions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

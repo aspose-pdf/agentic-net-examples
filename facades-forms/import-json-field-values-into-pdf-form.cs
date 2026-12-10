@@ -1,3 +1,10 @@
+// Import JSON Field Values into PDF Form
+//
+// Shows how to bind an existing PDF, import form field values from a JSON file using ImportJson,
+// and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

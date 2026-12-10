@@ -1,3 +1,10 @@
+// Add Email Validation JavaScript to PDF Form Field
+//
+// Demonstrates how to attach a JavaScript blur‑event script to an "Email" form field in a PDF using
+// Aspose.Pdf's FormEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

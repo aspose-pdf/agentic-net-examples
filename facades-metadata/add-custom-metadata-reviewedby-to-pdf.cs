@@ -1,3 +1,10 @@
+// Add Custom 'ReviewedBy' Metadata to PDF
+//
+// Shows how to add a custom metadata field named "ReviewedBy" to a PDF using Aspose.Pdf.Facades
+// PdfFileInfo and persist the changes to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Remove a Form Field from a PDF
+//
+// Demonstrates how to load a PDF, bind it to Aspose.Pdf.Facades.FormEditor, remove a specific form
+// field, and save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

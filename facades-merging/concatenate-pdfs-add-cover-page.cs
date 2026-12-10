@@ -1,3 +1,10 @@
+// Concatenate PDFs and Insert Cover Page
+//
+// Demonstrates merging two PDF files and then prepending a cover PDF using Aspose.Pdf's
+// PdfFileEditor and Document page insertion.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

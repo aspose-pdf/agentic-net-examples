@@ -1,3 +1,10 @@
+// Add Summary Text Field to PDF and Populate It
+//
+// Demonstrates loading a PDF, adding a single‑line text field on page 2 with FormEditor, filling
+// the field with summary text using the Form facade, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Move Signature Field to Lower‑Right Corner on Page 5
+//
+// Demonstrates how to reposition an existing signature form field (or add it if missing) to the
+// lower‑right corner of page 5 with exact dimensions using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add List Item to PDF Form ListBox
+//
+// Shows how to open an existing PDF, bind a FormEditor, add a new list item to a ListBox form
+// field, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

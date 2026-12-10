@@ -1,3 +1,10 @@
+// Add Custom 'LastUpdated' Metadata to PDF
+//
+// Shows how to set a custom metadata field with the current UTC timestamp using Aspose.Pdf.Facades
+// PdfFileInfo and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Embed XMP Metadata into a PDF and Create a Summary Report
+//
+// Demonstrates how to load a PDF, add custom and built‑in XMP metadata using the PdfXmpMetadata
+// facade, save the updated PDF, enumerate all metadata entries, and write a textual summary report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

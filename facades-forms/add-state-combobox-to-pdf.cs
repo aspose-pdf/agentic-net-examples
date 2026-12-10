@@ -1,3 +1,10 @@
+// Add State Combo Box to PDF Form
+//
+// Shows how to insert a combo box field named "State" into an existing PDF and fill it with US
+// state abbreviations using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

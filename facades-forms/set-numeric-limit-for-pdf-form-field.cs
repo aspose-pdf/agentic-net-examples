@@ -1,3 +1,10 @@
+// Set Numeric Limit for PDF TextBox Field
+//
+// Loads a PDF, finds the TextBox form field named "Quantity", and attaches a JavaScript validation
+// action that restricts the entered value to the range 1‑100.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

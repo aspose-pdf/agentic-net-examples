@@ -1,3 +1,10 @@
+// Add SelectAll Checkbox to PDF First Page
+//
+// Demonstrates how to iterate through a folder of PDF files, add a checkbox form field named
+// "SelectAll" to the first page of each document, and save the modified PDFs to an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

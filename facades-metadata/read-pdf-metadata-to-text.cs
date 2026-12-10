@@ -1,3 +1,10 @@
+// Read PDF Metadata and Save to Text File
+//
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, extract the Subject, Author,
+// and Keywords properties, and write the combined information to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

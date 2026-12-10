@@ -1,3 +1,10 @@
+// Read PDF Metadata and Add a Page using Aspose.Pdf
+//
+// Shows how to retrieve PDF file information with PdfFileInfo and modify the document by adding a
+// blank page and saving it, using using blocks for proper disposal.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

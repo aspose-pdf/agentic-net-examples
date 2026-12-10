@@ -1,3 +1,10 @@
+// Fill AcroForm from DataTable with Date and Decimal Formatting
+//
+// Demonstrates creating a synthetic DataTable with explicit date and decimal string formatting,
+// importing it into an AcroForm using AutoFiller, and saving the filled PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Data;

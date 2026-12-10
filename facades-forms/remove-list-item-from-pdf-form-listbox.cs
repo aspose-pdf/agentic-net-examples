@@ -1,3 +1,10 @@
+// Remove List Item from PDF Form ListBox
+//
+// Loads a PDF form, binds a FormEditor, deletes the "Discount" entry from the "Options" ListBox,
+// and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Read Current Option of a PDF Form Field and Save to Text
+//
+// Shows how to bind a PDF using Aspose.Pdf.Facades.Form, retrieve the selected option of a specific
+// form field, and write the value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

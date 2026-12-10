@@ -1,3 +1,10 @@
+// Add Required ListBox Field to PDF Form
+//
+// Shows how to use Aspose.Pdf's FormEditor to insert a ListBox named "Country" on the first page of
+// a PDF form, populate its items, mark it as required, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

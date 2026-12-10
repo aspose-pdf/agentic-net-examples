@@ -1,3 +1,10 @@
+// Set Form Field Alignment to Center
+//
+// Shows how to use Aspose.Pdf.Facades.FormEditor to change the horizontal alignment of a PDF form
+// field named "Address" to center and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Merge PDFs with Unique Form Fields and Add Text Stamp
+//
+// The example merges two PDF files while keeping form field names unique, then adds a red
+// "Confidential" text stamp to the last page of the merged document and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

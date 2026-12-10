@@ -1,3 +1,10 @@
+// Read PDF Modification Date with PdfFileInfo
+//
+// Shows how to obtain the ModDate metadata from a PDF using Aspose.Pdf.Facades.PdfFileInfo, parse
+// the PDF date string, and format it for display.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

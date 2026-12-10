@@ -1,3 +1,10 @@
+// Copy Outer Signature Field to PDF
+//
+// Shows how to bind a source PDF with FormEditor, copy the outer form field named "Signature" from
+// a template PDF onto a specific page, and save the resulting signed PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

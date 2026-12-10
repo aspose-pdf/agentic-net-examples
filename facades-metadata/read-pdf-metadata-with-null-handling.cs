@@ -1,3 +1,10 @@
+// Read PDF Metadata with Null Handling
+//
+// Shows how to read standard PDF metadata using Aspose.Pdf.Facades.PdfFileInfo and gracefully
+// handle missing or empty values.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

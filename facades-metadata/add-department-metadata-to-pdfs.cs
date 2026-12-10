@@ -1,3 +1,10 @@
+// Add Custom Department Metadata to PDFs
+//
+// Demonstrates looping through PDF files, adding a custom "Department" metadata field with
+// Aspose.Pdf.Facades, and saving the updated PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Retrieve PDF Page Dimensions Using PdfFileInfo
+//
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, obtain the width and height
+// of the first page, and write the dimensions to a text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

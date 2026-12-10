@@ -1,3 +1,11 @@
+// Add Text Box Field to a PDF Form
+//
+// Demonstrates how to load an existing PDF, create a new text box form field at specific
+// coordinates, configure its appearance, add it to a page, and save the modified document using
+// Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

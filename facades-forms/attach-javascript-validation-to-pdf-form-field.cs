@@ -1,3 +1,10 @@
+// Attach JavaScript Validation to PDF Form Field
+//
+// Shows how to load a PDF, attach a JavaScript script to the "Age" form field that alerts when the
+// value is less than 18, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

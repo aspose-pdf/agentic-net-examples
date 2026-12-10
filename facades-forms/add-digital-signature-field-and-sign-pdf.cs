@@ -1,3 +1,10 @@
+// Add Digital Signature Field and Sign PDF
+//
+// Shows how to create a signature field named "DigitalSignature" in a PDF and then sign the
+// document using a PKCS#12 certificate with default appearance settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set PhoneNumber Field Character Limit in PDF
+//
+// Demonstrates how to load a PDF, bind it with FormEditor, set a maximum character length for a
+// form field, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

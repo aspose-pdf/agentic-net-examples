@@ -1,3 +1,10 @@
+// Add Push Button with JavaScript Alert to PDF using FormEditor
+//
+// Demonstrates how to bind an existing PDF, add a push‑button form field, attach a JavaScript alert
+// action, and save the modified document using Aspose.Pdf's FormEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

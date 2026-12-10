@@ -1,3 +1,10 @@
+// Set Form Field Appearance with FormEditor
+//
+// Loads a PDF, binds the FormEditor facade, sets the appearance of the "DateField" using the Print
+// annotation flag, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

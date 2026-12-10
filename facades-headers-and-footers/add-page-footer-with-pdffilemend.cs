@@ -1,3 +1,11 @@
+// Add Page Footer with Formatted Text Using PdfFileMend
+//
+// Shows how to load a PDF, create a blue "Page 1 of 10" footer with FormattedText, add it to all
+// pages using PdfFileMend, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Linq;

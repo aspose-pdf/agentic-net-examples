@@ -1,3 +1,10 @@
+// Add Custom Metadata to PDF and Export to Text
+//
+// Demonstrates how to load a PDF with PdfFileInfo, set a custom metadata entry, retrieve all
+// metadata keys (using reflection when needed), and write the key‑value pairs to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

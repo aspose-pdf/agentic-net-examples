@@ -1,3 +1,10 @@
+// Extract PDF Images and Generate CSV Manifest with PdfFileMend
+//
+// The example binds a PDF using PdfFileMend, iterates through each page to extract embedded images,
+// saves them to disk, and creates a CSV manifest listing image file names with their page numbers.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

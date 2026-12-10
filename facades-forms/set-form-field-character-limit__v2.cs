@@ -1,3 +1,10 @@
+// Set Form Field Character Limit in PDF
+//
+// Demonstrates loading a PDF, binding a FormEditor, setting a maximum character limit for a
+// specific form field, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

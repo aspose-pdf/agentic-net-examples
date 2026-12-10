@@ -1,3 +1,10 @@
+// Set and Extract PDF Title Metadata with PdfFileInfo
+//
+// Demonstrates how to bind a PDF file using PdfFileInfo, set the document title, save the changes,
+// and then retrieve the title to write it to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

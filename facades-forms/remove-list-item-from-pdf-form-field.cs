@@ -1,3 +1,10 @@
+// Remove List Item from PDF Form Field
+//
+// Shows how to bind a PDF, delete a specific entry (e.g., "Finance") from a list-type form field,
+// and save the updated document using Aspose.Pdf's FormEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Update PDF XMP Metadata Using PdfXmpMetadata
+//
+// Demonstrates how to bind an existing PDF to the PdfXmpMetadata facade, modify predefined XMP
+// properties, and save the document with the updated metadata.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

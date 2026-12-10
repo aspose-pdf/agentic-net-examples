@@ -1,3 +1,10 @@
+// Export PDF Form Fields to FDF
+//
+// Demonstrates loading a PDF, binding it to the Form facade, and exporting all form field values to
+// an FDF file for external processing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

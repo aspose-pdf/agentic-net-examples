@@ -1,3 +1,10 @@
+// Add Text Field to PDF Using FormEditor
+//
+// Shows how to open an existing PDF with Aspose.Pdf.Facades.FormEditor, insert a text field named
+// "Comment" at the bottom of the first page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Thread‑Safe PDF Metadata Update and Text Stamp
+//
+// Demonstrates processing multiple PDF files concurrently, updating their title metadata and adding
+// a centered text stamp using Aspose.Pdf while ensuring thread‑safe console logging.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

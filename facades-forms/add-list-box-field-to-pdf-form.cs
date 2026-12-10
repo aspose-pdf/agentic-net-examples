@@ -1,3 +1,10 @@
+// Add List Box Field with Default Selection to PDF
+//
+// Demonstrates how to create a ListBox form field in a PDF, populate it with items, and set a
+// default selected value using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set PDF Metadata and Custom Property with PdfFileInfo
+//
+// Demonstrates loading a PDF, assigning standard metadata (Author, Title) and a custom metadata
+// entry, then saving the updated document using Aspose.Pdf.Facades.PdfFileInfo.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

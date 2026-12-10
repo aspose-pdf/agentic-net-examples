@@ -1,3 +1,10 @@
+// Set Font Size and Decorate ListBox Fields in PDF Form
+//
+// Loads a PDF, binds it to a FormEditor, applies a uniform font size of 10 to all form fields via
+// the Facade, decorates every ListBox field, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,10 @@
+// Set Justified Alignment for All Text Fields in PDF
+//
+// Loads a PDF, iterates through its form fields, applies justified text alignment and a visual
+// decoration to every text field, then saves the result as Justified.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

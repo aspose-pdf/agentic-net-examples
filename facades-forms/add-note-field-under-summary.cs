@@ -1,3 +1,10 @@
+// Add Note Field Under Summary in PDF
+//
+// Demonstrates locating the word "Summary" with TextFragmentAbsorber, creating a multiline
+// TextBoxField positioned just below it, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

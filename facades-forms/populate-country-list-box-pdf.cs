@@ -1,3 +1,10 @@
+// Add Country List Box to PDF
+//
+// Demonstrates creating a PDF, adding a ListBox form field, and populating it with 195 country
+// names using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;

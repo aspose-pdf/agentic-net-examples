@@ -1,3 +1,10 @@
+// Add Custom Metadata to PDF and Export to Text
+//
+// Loads a PDF with PdfFileInfo, sets a custom metadata entry "Department" to "R&D", saves the PDF,
+// and writes the metadata value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

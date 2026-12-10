@@ -1,3 +1,10 @@
+// Copy PDF Form Field to Another Page Using FormEditor
+//
+// Demonstrates loading a PDF, copying an existing form field to a new field on a specified page,
+// and saving the updated document using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

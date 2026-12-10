@@ -1,3 +1,10 @@
+// Insert Multiple Images into PDF Using PdfFileMend
+//
+// Shows how to bind an existing PDF, add images to specific pages at defined coordinates, and save
+// the modified document using Aspose.Pdf's PdfFileMend facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

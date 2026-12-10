@@ -1,3 +1,10 @@
+// Add List Item to PDF Form Field
+//
+// Demonstrates how to bind a PDF to the FormEditor, add a new item to a list-type form field, and
+// save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

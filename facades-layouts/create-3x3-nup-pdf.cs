@@ -1,3 +1,10 @@
+// Create 3×3 N-up PDF using PdfFileEditor
+//
+// Shows how to load a PDF and use Aspose.Pdf.Facades.PdfFileEditor to generate a 3×3 N‑up layout
+// saved as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // PdfFileEditor and MakeNUp are here

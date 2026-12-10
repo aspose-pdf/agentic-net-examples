@@ -1,3 +1,10 @@
+// Add XMP Metadata to PDF using Aspose.Pdf.Facades
+//
+// Shows how to bind a PDF, register the Dublin Core namespace, set common XMP properties (title,
+// creator, description, subject) and save the document with the new metadata.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

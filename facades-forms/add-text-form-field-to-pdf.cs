@@ -1,3 +1,10 @@
+// Add Text Form Field to PDF using FormEditor
+//
+// Shows how to load a PDF, bind it with the FormEditor facade, add a text field named
+// "CustomerName" on page 1, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

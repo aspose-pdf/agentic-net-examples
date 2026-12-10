@@ -1,3 +1,10 @@
+// Validate Integer Range for PDF Form Field
+//
+// Demonstrates how to attach JavaScript validation to a PDF form field using Aspose.Pdf.Facades so
+// that the "Score" field accepts only integer values between 0 and 100.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

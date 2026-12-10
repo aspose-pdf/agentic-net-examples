@@ -1,3 +1,10 @@
+// Read PDF Subject Metadata and Save to Text File
+//
+// Demonstrates loading a PDF with PdfFileInfo, extracting the Subject metadata, and writing it to a
+// text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

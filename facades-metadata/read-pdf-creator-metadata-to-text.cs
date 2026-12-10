@@ -1,3 +1,10 @@
+// Read PDF Creator Metadata and Save to Text File
+//
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the Creator metadata
+// property, and write it to a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

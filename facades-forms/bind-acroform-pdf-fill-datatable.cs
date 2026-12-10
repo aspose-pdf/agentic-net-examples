@@ -1,3 +1,10 @@
+// Bind AcroForm PDF and Fill Using DataTable
+//
+// Shows how to bind a loaded AcroForm PDF to the AutoFiller facade, import a DataTable whose column
+// names match form fields, and save the populated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

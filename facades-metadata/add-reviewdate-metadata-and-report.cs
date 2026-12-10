@@ -1,3 +1,10 @@
+// Add Custom ReviewDate Metadata to PDF and Generate Report
+//
+// Demonstrates how to load a PDF with PdfFileInfo, set a custom metadata entry (ReviewDate), save
+// the updated PDF, and create a text report containing the stored date.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;   // PdfFileInfo is in this namespace

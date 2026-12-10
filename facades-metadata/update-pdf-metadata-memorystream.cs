@@ -1,3 +1,10 @@
+// Update PDF Metadata Using MemoryStream and PdfFileInfo
+//
+// Demonstrates loading a PDF from a memory stream, modifying its metadata (title, author, subject,
+// keywords) with PdfFileInfo, and saving the updated document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Set Standard PDF Metadata with PdfFileInfo
+//
+// Demonstrates loading a PDF using PdfFileInfo, setting standard metadata fields (Author, Title,
+// Keywords, Creator), and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

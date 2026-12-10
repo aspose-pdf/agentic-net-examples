@@ -1,3 +1,10 @@
+// Concatenate Two PDFs Using PdfFileEditor
+//
+// Demonstrates opening two PDF files with FileStream, merging them using
+// Aspose.Pdf.Facades.PdfFileEditor.Concatenate, and saving the combined document to a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

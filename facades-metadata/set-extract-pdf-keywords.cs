@@ -1,3 +1,10 @@
+// Set and Extract PDF Keywords using PdfFileInfo
+//
+// Demonstrates loading a PDF with PdfFileInfo, setting the Keywords metadata, saving the updated
+// file, and writing the extracted keywords to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

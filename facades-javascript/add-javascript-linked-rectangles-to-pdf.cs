@@ -1,3 +1,10 @@
+// Add JavaScript-Linked Rectangles to PDF using PdfContentEditor
+//
+// Shows how to load a PDF, draw visible rectangles on specific pages, attach JavaScript actions to
+// those rectangles with PdfContentEditor, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using System.IO;

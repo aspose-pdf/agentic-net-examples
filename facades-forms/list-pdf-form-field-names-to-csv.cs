@@ -1,3 +1,10 @@
+// List PDF Form Field Names and Export to CSV
+//
+// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.Form, retrieve all form field names, and
+// save them into a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

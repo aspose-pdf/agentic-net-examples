@@ -1,3 +1,10 @@
+// Check PDF Validity and Encryption Status
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to verify that a file is a PDF and whether
+// it is encrypted, then writes the results to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;   // PdfFileInfo resides here

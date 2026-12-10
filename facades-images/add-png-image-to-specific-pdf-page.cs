@@ -1,3 +1,10 @@
+// Add PNG Image to Specific PDF Page Using PdfFileMend
+//
+// Demonstrates binding an existing PDF, inserting a PNG image from a memory stream onto page 24 at
+// (120,120) with a 200×200 size, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

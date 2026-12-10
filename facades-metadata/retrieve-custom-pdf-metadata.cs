@@ -1,3 +1,10 @@
+// Retrieve Custom PDF Metadata (ProjectCode) using Aspose.Pdf
+//
+// Demonstrates how to read a custom metadata entry named "ProjectCode" from a PDF file using
+// Aspose.Pdf's PdfFileInfo class without loading the full document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

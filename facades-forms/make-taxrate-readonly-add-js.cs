@@ -1,3 +1,10 @@
+// Make PDF Form Field Read‑Only and Add JavaScript Tax Calculation
+//
+// Demonstrates how to set a PDF form field (TaxRate) to read‑only and attach JavaScript that
+// calculates its value from the Subtotal field using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Copy Notes Field to Summary in PDF Form
+//
+// Shows how to read the value of a "Notes" form field and write it to a "Summary" field in a
+// completed PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

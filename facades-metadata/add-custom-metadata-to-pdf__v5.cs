@@ -1,3 +1,10 @@
+// Add Custom Metadata to PDF and Verify
+//
+// Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it for
+// verification, and write the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Update PDF Author Metadata with PdfFileInfo
+//
+// Demonstrates how to bind to an existing PDF, change its Author metadata, and persist the change
+// using Aspose.Pdf.Facades.PdfFileInfo.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

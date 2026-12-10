@@ -1,3 +1,10 @@
+// Add ListBox Field to PDF Form
+//
+// Shows how to open an existing PDF, add an empty ListBox form field on a specific page using
+// FormEditor, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

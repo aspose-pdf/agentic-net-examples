@@ -1,3 +1,10 @@
+// Extract Dropdown List Items from PDF Form Field
+//
+// Loads a PDF, locates the 'Country' combo box or list box form field, extracts its option values,
+// and saves them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

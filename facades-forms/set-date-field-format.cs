@@ -1,3 +1,10 @@
+// Set Date Field Format in PDF Form
+//
+// Demonstrates how to change the display format of a DateField in a PDF form to "MM/dd/yyyy" using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

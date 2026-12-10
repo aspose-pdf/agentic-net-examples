@@ -1,3 +1,10 @@
+// Set PDF Form Field to Read‑Only and Format as Currency
+//
+// Shows how to retrieve a text box form field, assign a currency‑formatted value, make the field
+// read‑only, and save the updated PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Globalization;
 using System.IO;

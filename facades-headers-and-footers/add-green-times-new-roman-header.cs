@@ -1,3 +1,11 @@
+// Add Green Times New Roman Header to PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, create a green Times New Roman header using
+// FormattedText, add it as a header with a 12‑point top margin, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing;                     // for System.Drawing.Color

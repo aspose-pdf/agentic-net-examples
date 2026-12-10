@@ -1,3 +1,10 @@
+// Set and Retrieve Custom PDF Metadata with PdfFileInfo
+//
+// Demonstrates loading a PDF using PdfFileInfo, adding a custom metadata entry, extracting it, and
+// saving the value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

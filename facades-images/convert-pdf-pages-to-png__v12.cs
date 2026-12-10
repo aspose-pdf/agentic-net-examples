@@ -1,3 +1,10 @@
+// Convert Specific PDF Pages to PNG Images
+//
+// Demonstrates loading a PDF with Aspose.Pdf, extracting pages 42 and 43, and saving each as a
+// separate PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

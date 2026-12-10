@@ -1,3 +1,10 @@
+// Export PDF Form Field Font Names to Text File
+//
+// Loads a PDF, iterates through its form fields, extracts each field's font name from the
+// DefaultAppearance property, and writes the field‑font mapping to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Set Maximum Character Limit for Multiline Textbox in PDF Form
+//
+// Demonstrates how to load a PDF, set a 200‑character limit on a multiline textbox form field using
+// FormEditor.SetFieldLimit, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

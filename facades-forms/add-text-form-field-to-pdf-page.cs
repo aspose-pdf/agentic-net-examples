@@ -1,3 +1,10 @@
+// Add Text Form Field to PDF Page Using FormEditor
+//
+// Demonstrates loading a PDF, adding a single‑line text field named "AddressLine" on page 4, and
+// saving the modified document using the FormEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

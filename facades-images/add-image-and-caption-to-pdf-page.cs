@@ -1,3 +1,10 @@
+// Add Image and Caption to Specific PDF Page
+//
+// Shows how to bind an existing PDF, insert an image on page 11 at given coordinates, add formatted
+// caption text, and save the updated document using Aspose.Pdf.Facades.PdfFileMend.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,10 @@
+// Remove Hidden Form Field from PDF using FormEditor
+//
+// Demonstrates how to delete a hidden form field from a PDF document with
+// Aspose.Pdf.Facades.FormEditor and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

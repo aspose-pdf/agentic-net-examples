@@ -1,3 +1,10 @@
+// Export Custom PDF Header Metadata to JSON
+//
+// Demonstrates loading a PDF with PdfFileInfo, adding custom header metadata entries, and exporting
+// the complete header dictionary to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

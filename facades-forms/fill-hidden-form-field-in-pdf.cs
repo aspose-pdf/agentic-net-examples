@@ -1,3 +1,10 @@
+// Fill Hidden Form Field in PDF
+//
+// Shows how to load a PDF, locate a hidden form field, assign a secret value, and save the updated
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

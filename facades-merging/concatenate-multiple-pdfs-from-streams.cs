@@ -1,3 +1,11 @@
+// Concatenate Multiple PDFs from Streams
+//
+// Shows how to merge three PDF files by opening each as a stream, using
+// Aspose.Pdf.Facades.PdfFileEditor.Concatenate, and writing the combined document to a new PDF
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

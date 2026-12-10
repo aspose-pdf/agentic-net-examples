@@ -1,3 +1,10 @@
+// Add Disclaimer TextBox Field to PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, create a TextBoxField at the top of the first page, set
+// justified alignment, add it to the form, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

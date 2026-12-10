@@ -1,3 +1,10 @@
+// Read PDF Version Number Using Aspose.Pdf
+//
+// Shows how to load a PDF file and retrieve its version string with Aspose.Pdf's Document class
+// (optionally using PdfFileInfo for additional metadata).
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

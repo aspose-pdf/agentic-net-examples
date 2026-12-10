@@ -1,3 +1,11 @@
+// Concatenate PDFs Using FileStream and MemoryStream
+//
+// Shows how to open two PDF files with FileStream, merge them using
+// Aspose.Pdf.Facades.PdfFileEditor, and store the result in a MemoryStream for further processing
+// or saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

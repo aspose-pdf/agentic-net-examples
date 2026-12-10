@@ -1,3 +1,10 @@
+// Batch Rename PDF Form Fields with Prefix
+//
+// Demonstrates how to retrieve all form field names from a PDF and rename those that start with
+// "Old_" to a new "New_" prefix using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

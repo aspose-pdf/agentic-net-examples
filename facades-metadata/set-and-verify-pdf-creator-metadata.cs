@@ -1,3 +1,10 @@
+// Set and Verify PDF Creator Metadata
+//
+// Demonstrates loading a PDF with PdfFileInfo, setting the Creator metadata, saving the updated
+// file, and verifying the value by reading it back and writing the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

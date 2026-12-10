@@ -1,3 +1,10 @@
+// Export PDF Form Field Coordinates to JSON
+//
+// Loads a PDF, iterates through its form fields, extracts each field's rectangle coordinates, and
+// writes the data to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

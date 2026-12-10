@@ -1,3 +1,10 @@
+// Set JavaScript for PDF Form Field using FormEditor
+//
+// Demonstrates how to bind a PDF to FormEditor, assign a JavaScript snippet to a specific form
+// field, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create 2×6 N‑up PDF with A5 Page Size
+//
+// Demonstrates how to generate a 2 × 6 N‑up layout PDF on A5 pages using the Aspose.Pdf.Facades
+// PdfFileEditor class.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

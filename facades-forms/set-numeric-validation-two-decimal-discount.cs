@@ -1,3 +1,10 @@
+// Restrict Discount Field to Numeric Values with Two Decimal Places
+//
+// Demonstrates how to configure a PDF form field to accept only numeric input with up to two
+// decimal places using the Aspose.Pdf Facades API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Add Push Button to PDF Using FormEditor
+//
+// Shows how to bind an existing PDF, add a push‑button form field on page 3 at a specific location,
+// and save the modified document using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract XMP Metadata from PDF and Generate Report
+//
+// Demonstrates how to bind a PDF to PdfXmpMetadata, retrieve the XMP packet, parse the XML, and
+// write a human‑readable metadata report file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

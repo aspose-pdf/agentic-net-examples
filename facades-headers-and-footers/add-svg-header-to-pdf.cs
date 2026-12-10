@@ -1,3 +1,11 @@
+// Add SVG Header Image to PDF Using ImageStamp
+//
+// Shows how to load a PDF, create an ImageStamp from an SVG file via FileStream, set a top margin
+// of 25 points, apply the stamp as a centered header on every page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

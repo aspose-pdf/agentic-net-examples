@@ -1,3 +1,11 @@
+// Add Footer to PDF Using PdfFileStamp
+//
+// Shows how to bind an existing PDF, create a multi‑line formatted footer, add it with a bottom
+// margin, and save the updated document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

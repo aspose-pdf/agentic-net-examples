@@ -1,3 +1,10 @@
+// Update PDF Subject Metadata with PdfFileInfo
+//
+// Demonstrates how to load an existing PDF, modify its Subject metadata field using PdfFileInfo,
+// and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

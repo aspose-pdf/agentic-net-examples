@@ -1,3 +1,10 @@
+// Create 1×5 N-up PDF with A5 Page Size
+//
+// Shows how to generate a 1×5 N‑up layout from a PDF and resize each resulting page to A5 using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

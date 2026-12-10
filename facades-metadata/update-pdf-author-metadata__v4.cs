@@ -1,3 +1,10 @@
+// Update PDF Author Metadata with PdfFileInfo
+//
+// Demonstrates how to load a PDF using PdfFileInfo, modify the Author metadata field, and save the
+// updated document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Merge Multiple PDFs Using Streams
+//
+// Shows how to open PDF files as read‑only streams, concatenate them with
+// Aspose.Pdf.Facades.PdfFileEditor, and save the merged document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

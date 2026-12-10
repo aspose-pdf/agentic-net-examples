@@ -1,3 +1,11 @@
+// Modify Font Size and Appearance of a PDF Form Field
+//
+// Demonstrates how to bind a PDF with FormEditor, configure a FormFieldFacade to change the font
+// size, background, and border of a specific form field, and save the modified document as
+// FontChanged.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for Color

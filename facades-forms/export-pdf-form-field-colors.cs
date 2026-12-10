@@ -1,3 +1,10 @@
+// Export PDF Form Field Colors to Text File
+//
+// Binds a PDF to the Aspose.Pdf.Facades.Form facade, iterates through all form fields, extracts
+// each field's color information, and writes the results to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

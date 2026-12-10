@@ -1,3 +1,10 @@
+// Replace BMP Image on PDF Page with JPG
+//
+// Shows how to locate a specific BMP image on a PDF page, compare its raw bytes, and replace it
+// with a JPG image while keeping the original coordinates using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

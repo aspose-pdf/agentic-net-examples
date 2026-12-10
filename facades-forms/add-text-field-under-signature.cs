@@ -1,3 +1,10 @@
+// Add Text Field Under Existing Signature with Justified Alignment
+//
+// Shows how to load a PDF, locate an existing signature field, add a new single‑line text field
+// directly below it using FormEditor, set justified alignment, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

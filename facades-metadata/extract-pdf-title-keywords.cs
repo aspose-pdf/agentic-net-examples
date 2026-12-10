@@ -1,3 +1,10 @@
+// Extract PDF Title and Keywords with Aspose.Pdf
+//
+// Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, read the document's Title
+// and Keywords metadata, and export them to a text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,11 @@
+// Add Confidential Footer to PDF using TextStamp
+//
+// Shows how to load a PDF, create a black "Company Confidential" footer with a 20‑point bottom
+// margin using TextStamp, apply it to every page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Extract XMP Metadata from PDF
+//
+// The example opens a PDF, binds it to a PdfXmpMetadata object, reads the XMP packet, parses the
+// XML and writes selected metadata fields (title, creator, description, keywords, creator tool) to
+// a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

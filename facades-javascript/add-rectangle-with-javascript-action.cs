@@ -1,3 +1,10 @@
+// Add Rectangle with JavaScript Action to PDF
+//
+// Shows how to load a PDF, draw a styled rectangle on a page, attach a JavaScript link to the same
+// area using PdfContentEditor, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Rectangle and System.Drawing.Color

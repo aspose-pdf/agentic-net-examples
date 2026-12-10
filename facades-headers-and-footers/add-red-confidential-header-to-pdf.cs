@@ -1,3 +1,11 @@
+// Add Red Confidential Header to PDF Using PdfFileStamp
+//
+// Demonstrates loading a PDF, creating a red "Confidential" header with FormattedText, positioning
+// it with a 5‑point top margin using a Stamp, and saving the result via PdfFileStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

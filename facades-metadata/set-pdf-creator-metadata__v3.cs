@@ -1,3 +1,10 @@
+// Set PDF Creator Metadata Using PdfFileInfo
+//
+// Demonstrates how to load a PDF with PdfFileInfo, change the Creator metadata property, and save
+// the updated document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,11 @@
+// Add Footer Image to PDF Using ImageStamp
+//
+// Demonstrates how to load a PDF, create an ImageStamp from a file stream, position it as a
+// bottom‑center footer with a 3‑point margin, apply it to all pages, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

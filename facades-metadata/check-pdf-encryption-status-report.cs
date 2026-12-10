@@ -1,3 +1,10 @@
+// Check PDF Encryption Status and Create Report
+//
+// Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, determines if it is encrypted, and writes the
+// result to an EncryptionReport.txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

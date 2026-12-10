@@ -1,3 +1,11 @@
+// Add Red Bordered InvoiceNumber Text Field to PDF
+//
+// The example shows how to bind an existing PDF with FormEditor, create a red‑bordered text field
+// named InvoiceNumber on page 1 at specific coordinates, set a maximum length of 12 characters, and
+// save the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

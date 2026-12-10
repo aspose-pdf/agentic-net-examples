@@ -1,3 +1,10 @@
+// Import XML Data and Set TextBox Justification in PDF
+//
+// Shows how to load a PDF, import form data from an XML file using the Form facade, adjust the
+// horizontal alignment of a textbox field, and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

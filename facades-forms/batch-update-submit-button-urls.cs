@@ -1,3 +1,10 @@
+// Update Submit Button URLs in PDFs
+//
+// Processes a folder of PDF files, finds button form fields, replaces their OnActivated action with
+// a SubmitFormAction pointing to a new URL, and saves the updated PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

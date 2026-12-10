@@ -1,3 +1,10 @@
+// Rename PDF Form Fields Using a CSV Mapping
+//
+// Demonstrates how to load a field‑name mapping from a CSV file and rename form fields in a PDF
+// using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

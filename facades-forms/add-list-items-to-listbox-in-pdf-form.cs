@@ -1,3 +1,10 @@
+// Add List Items to a ListBox and Set Default Value in PDF Form
+//
+// Demonstrates binding a PDF, adding items to a ListBox field with FormEditor, setting a default
+// selection using the Form facade, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Add JavaScript to Populate Date Field on PDF Open
+//
+// Demonstrates how to attach a JavaScript action to a PDF document using Aspose.Pdf so that the
+// "Date" form field is automatically filled with the current date when the PDF is opened.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create 5×1 N-up PDF using PdfFileEditor
+//
+// Loads a PDF file, applies a 5‑by‑1 N‑up layout with Aspose.Pdf.Facades.PdfFileEditor, and saves
+// the combined document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

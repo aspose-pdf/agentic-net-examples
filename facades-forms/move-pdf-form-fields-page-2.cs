@@ -1,3 +1,10 @@
+// Shift PDF Form Fields on Page 2 Right by 5 Points
+//
+// Shows how to iterate through PDF form fields and move those located on page 2 5 points to the
+// right using Aspose.Pdf's FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

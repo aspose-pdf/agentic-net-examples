@@ -1,3 +1,10 @@
+// Add Multiple Items to a ListBox in a PDF Form
+//
+// Shows how to load a PDF form, create a ListBox field if it does not exist, populate it with
+// several items, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

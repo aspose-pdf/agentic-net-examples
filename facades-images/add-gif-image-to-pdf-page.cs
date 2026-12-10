@@ -1,3 +1,10 @@
+// Add GIF Image to Specific PDF Page using PdfFileMend
+//
+// Demonstrates binding an existing PDF, inserting a GIF image onto page 17 at given coordinates,
+// and saving the modified document with Aspose.Pdf.Facades.PdfFileMend.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

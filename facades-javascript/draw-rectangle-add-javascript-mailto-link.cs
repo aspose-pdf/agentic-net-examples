@@ -1,3 +1,10 @@
+// Draw Rectangle and Add JavaScript Mailto Link to PDF
+//
+// Loads an existing PDF, draws a rectangular annotation on the first page, attaches a JavaScript
+// action that opens a mailto URL when clicked, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

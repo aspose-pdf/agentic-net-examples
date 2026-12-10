@@ -1,3 +1,10 @@
+// Remove List Item from PDF Form List Box
+//
+// Shows how to delete the "Option B" entry from a ListBox form field named "Choices" on page 4 of a
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

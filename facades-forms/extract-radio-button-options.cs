@@ -1,3 +1,10 @@
+// Extract Radio Button Options from PDF Form
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate its form fields, retrieve each radio‑button
+// group's option values, and write the key‑value pairs to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

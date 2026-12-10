@@ -1,3 +1,10 @@
+// Backup PDFs and Update Metadata with PdfFileInfo
+//
+// Creates a backup copy of each PDF in a folder, then uses Aspose.Pdf.Facades.PdfFileInfo to modify
+// the title, author, and subject metadata of the original files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

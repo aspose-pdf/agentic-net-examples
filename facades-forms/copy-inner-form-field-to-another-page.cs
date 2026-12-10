@@ -1,3 +1,10 @@
+// Copy Inner Form Field to Another Page
+//
+// Shows how to bind a PDF, copy an inner form field definition to a specific page coordinate, and
+// save the modified document using Aspose.Pdf FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

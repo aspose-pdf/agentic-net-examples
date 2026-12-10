@@ -1,3 +1,10 @@
+// Create Booklet PDF Using PdfFileEditor
+//
+// Demonstrates how to load a PDF, specify left‑ and right‑hand page arrays, and generate a booklet
+// PDF using Aspose.Pdf's PdfFileEditor.MakeBooklet method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

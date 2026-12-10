@@ -1,3 +1,10 @@
+// Update PDF Title and Add Custom Metadata
+//
+// Shows how to load a PDF with Aspose.Pdf, modify the standard Title property, add a custom
+// metadata entry, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

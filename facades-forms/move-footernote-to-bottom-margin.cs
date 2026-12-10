@@ -1,3 +1,10 @@
+// Move FooterNote Form Field to Bottom Margin of Each PDF Page
+//
+// Shows how to reposition a form field named FooterNote to the bottom margin on every page of a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Multiline Property for PDF Text Field
+//
+// Shows how to enable multiline input for the 'Comments' text box form field in a PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

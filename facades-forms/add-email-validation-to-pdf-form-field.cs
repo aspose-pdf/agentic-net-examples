@@ -1,3 +1,10 @@
+// Add Email Regex Validation to PDF Form Field
+//
+// Demonstrates how to apply a JavaScript regular‑expression validation script to an "Email" form
+// field in a PDF using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

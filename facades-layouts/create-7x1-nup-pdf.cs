@@ -1,3 +1,10 @@
+// Create 7×1 N-up PDF with PdfFileEditor
+//
+// Shows how to generate a 7‑by‑1 N‑up layout from a single PDF file using
+// Aspose.Pdf.Facades.PdfFileEditor and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

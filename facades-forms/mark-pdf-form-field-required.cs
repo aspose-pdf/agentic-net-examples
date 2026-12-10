@@ -1,3 +1,10 @@
+// Set PDF Form Field as Required with Asterisk Indicator
+//
+// Demonstrates how to mark a PDF form field as required using Aspose.Pdf's FormEditor, which
+// automatically displays the asterisk indicator.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

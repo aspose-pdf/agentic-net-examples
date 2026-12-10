@@ -1,3 +1,10 @@
+// Import FDF Data into PDF Form using Aspose.Pdf.Facades
+//
+// Shows how to bind a PDF form template, import field values from an FDF file, and save the
+// populated PDF using the Aspose.Pdf.Facades.Form class.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

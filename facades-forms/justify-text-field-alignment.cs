@@ -1,3 +1,10 @@
+// Justify Text Field Alignment in PDF using FormEditor
+//
+// Demonstrates loading a PDF with FormEditor, setting a form field's alignment to justified via
+// FormFieldFacade, applying the appearance to a specific field, and saving the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // System.Drawing.Color is required for FormFieldFacade

@@ -1,3 +1,10 @@
+// Export PDF Form Data to XML using Aspose.Pdf.Facades
+//
+// Demonstrates how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form and export the
+// filled form data to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

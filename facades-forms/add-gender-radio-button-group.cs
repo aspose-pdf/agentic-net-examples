@@ -1,3 +1,10 @@
+// Add Gender Radio Button Group to PDF Form
+//
+// Shows how to create a 'Gender' radio button group with Male, Female, and Other options, set a
+// default selection, and add it to a PDF form using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

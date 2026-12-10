@@ -1,3 +1,10 @@
+// Copy Outer Form Field to New Field on a Specific Page
+//
+// Demonstrates how to copy the outer definition of an existing PDF form field (AddressBlock) to a
+// new field (BillingAddress) on page 3 using Aspose.Pdf's FormEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Clear and Populate Dropdown List in PDF Form
+//
+// Demonstrates how to remove all existing options from a PDF form dropdown (list box) field and
+// then add new items using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

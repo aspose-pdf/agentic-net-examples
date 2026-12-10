@@ -1,3 +1,10 @@
+// Embed XMP Metadata into PDF
+//
+// Loads an existing PDF, injects custom XMP metadata from an XML string, and saves the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

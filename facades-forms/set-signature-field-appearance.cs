@@ -1,3 +1,10 @@
+// Set Signature Field Appearance with FormEditor
+//
+// Opens a PDF, uses the FormEditor facade to apply printable and read‑only annotation flags to the
+// "Signature" form field, and saves the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

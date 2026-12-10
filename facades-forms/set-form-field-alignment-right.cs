@@ -1,3 +1,10 @@
+// Set Form Field Alignment to Right
+//
+// Shows how to bind a PDF with FormEditor, set the horizontal alignment of a specific form field to
+// right, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

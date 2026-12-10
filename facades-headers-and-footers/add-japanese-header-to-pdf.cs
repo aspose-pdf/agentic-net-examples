@@ -1,3 +1,11 @@
+// Add Japanese Header to PDF with PdfFileStamp
+//
+// Demonstrates loading a PDF, creating a FormattedText header containing Japanese characters,
+// applying it as a top header using PdfFileStamp, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

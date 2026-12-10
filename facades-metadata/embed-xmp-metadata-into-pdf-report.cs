@@ -1,3 +1,10 @@
+// Embed XMP Metadata into PDF and Generate Validation Report
+//
+// Demonstrates how to bind a PDF to the PdfXmpMetadata facade, add Dublin Core XMP properties, save
+// the updated PDF, validate the embedded metadata, and write a simple validation report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

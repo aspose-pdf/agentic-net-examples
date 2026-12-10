@@ -1,3 +1,10 @@
+// Set and Retrieve PDF Author and Keywords using PdfFileInfo
+//
+// Demonstrates loading a PDF with PdfFileInfo, setting the Author and Keywords metadata, saving the
+// changes, and writing the retrieved values to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

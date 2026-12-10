@@ -1,3 +1,10 @@
+// Extract PDF Metadata and Write Summary to Text File
+//
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read its Subject, Author, and
+// CreationDate metadata, and write those values to a summary text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

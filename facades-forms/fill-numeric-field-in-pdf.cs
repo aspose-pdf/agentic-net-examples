@@ -1,3 +1,10 @@
+// Fill Numeric Field in PDF Using Aspose Form Facade
+//
+// Demonstrates how to bind a PDF to the Aspose.Pdf.Facades.Form class, fill a numeric form field
+// named "Quantity" with the value 100, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

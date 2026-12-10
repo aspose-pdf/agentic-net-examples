@@ -1,3 +1,10 @@
+// Add List Item to PDF Form Field and Apply Decoration
+//
+// Shows how to open a PDF with FormEditor, add a new list item "Extra" to an existing list/combobox
+// field, apply visual styling via FormFieldFacade, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

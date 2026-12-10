@@ -1,3 +1,10 @@
+// Align PDF Form Field to Right Using FormEditor
+//
+// Demonstrates loading a PDF, binding a FormEditor, setting the FormFieldFacade alignment to right,
+// applying the facade to a specific form field, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color

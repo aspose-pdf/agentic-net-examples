@@ -1,3 +1,10 @@
+// Update PDF Form Field Border and Background Color
+//
+// Shows how to open a PDF with Aspose.Pdf's FormEditor, change the border and background colors of
+// a specific form field, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

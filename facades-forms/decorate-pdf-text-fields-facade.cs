@@ -1,3 +1,10 @@
+// Apply Font Size and Styling to All PDF Text Fields
+//
+// The example loads a PDF, uses the FormEditor facade to set font size, border, and background for
+// text fields, decorates every text field, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

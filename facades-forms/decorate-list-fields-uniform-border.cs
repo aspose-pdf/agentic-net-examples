@@ -1,3 +1,10 @@
+// Decorate List Fields with Uniform Border and Background
+//
+// Loads a PDF, finds all ListBox form fields, and applies a consistent border, background color,
+// and font style using Aspose.Pdf facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

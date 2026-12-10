@@ -1,3 +1,10 @@
+// Export Custom PDF Metadata to JSON
+//
+// Loads a PDF, registers a custom XMP namespace, adds several custom metadata entries, extracts
+// those entries, and writes them to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

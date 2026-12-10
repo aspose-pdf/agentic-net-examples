@@ -1,3 +1,10 @@
+// Hide PDF Form Field While Keeping It Exportable
+//
+// Demonstrates how to set a PDF form field to hidden without disabling its export in form data
+// submissions using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

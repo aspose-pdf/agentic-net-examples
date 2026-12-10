@@ -1,3 +1,10 @@
+// Add Custom XMP Metadata to PDF and Retrieve It
+//
+// Demonstrates how to bind XMP metadata to a PDF, register a custom namespace, add and retrieve
+// custom XMP properties, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

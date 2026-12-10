@@ -1,3 +1,10 @@
+// Export Form Field Font Names to CSV
+//
+// Loads a PDF document, iterates through all form fields, extracts the font name used for each
+// field via its DefaultAppearance, and writes the field name and font name to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Set Border and Background for a Date Form Field
+//
+// Shows how to use Aspose.Pdf.Facades.FormEditor to style a specific PDF form field by configuring
+// border width, border color, and background color, then saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

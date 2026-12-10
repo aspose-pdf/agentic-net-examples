@@ -1,3 +1,10 @@
+// Move PDF Form Field to Specified Coordinates on Page 2
+//
+// Loads a PDF, binds a FormEditor, and moves the form field "DateField" to lower‑left coordinates
+// (100,200) with width 150 and height 20 on page 2, then saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Maximum Character Limit for PDF Textbox Field
+//
+// Demonstrates loading a PDF with Aspose.Pdf.Facades.FormEditor, setting a maximum character limit
+// on a textbox form field, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

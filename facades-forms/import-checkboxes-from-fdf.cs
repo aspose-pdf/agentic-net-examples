@@ -1,3 +1,10 @@
+// Import Checkbox Definitions from FDF and Merge into PDF Form
+//
+// Shows how to load a PDF, read checkbox entries from an FDF file, and add those checkboxes to the
+// PDF form while avoiding duplicate field names.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

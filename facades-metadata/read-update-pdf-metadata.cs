@@ -1,3 +1,10 @@
+// Update PDF Metadata with PdfFileInfo
+//
+// Demonstrates how to open a PDF, read its existing metadata, modify Title, Author, and Subject,
+// and save the changes using Aspose.Pdf.Facades.PdfFileInfo.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

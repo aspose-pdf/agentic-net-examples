@@ -1,3 +1,10 @@
+// Extract and Export XMP Metadata from a PDF
+//
+// Demonstrates how to load a PDF, bind the XMP metadata handler, read specific XMP fields, and
+// export the full XMP packet to an external file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

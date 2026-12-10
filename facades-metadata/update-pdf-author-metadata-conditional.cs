@@ -1,3 +1,10 @@
+// Update PDF Author Metadata Conditionally
+//
+// Shows how to read the Author metadata of a PDF, set it only when the field is empty, and save the
+// modified document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

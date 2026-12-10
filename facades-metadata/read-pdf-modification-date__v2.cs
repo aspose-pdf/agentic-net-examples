@@ -1,3 +1,10 @@
+// Read PDF Modification Date and Save to Text File
+//
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, extract the ModDate metadata,
+// convert it to a DateTime, and write the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Globalization;

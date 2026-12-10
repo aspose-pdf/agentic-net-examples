@@ -1,3 +1,11 @@
+// Add Image Header to PDF Using ImageStamp
+//
+// Demonstrates loading a PDF, creating an ImageStamp from a PNG, positioning it as a top header
+// with a 5‑point margin, applying it to all pages, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

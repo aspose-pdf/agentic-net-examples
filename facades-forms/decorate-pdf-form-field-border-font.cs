@@ -1,3 +1,10 @@
+// Add Blue Border and Font Size to PDF Form Field
+//
+// Demonstrates binding a PDF with FormEditor, applying a blue border and setting the font size of
+// an existing form field named CustomerName, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

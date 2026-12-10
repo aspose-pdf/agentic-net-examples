@@ -1,3 +1,11 @@
+// Add Arabic Footer to PDF with PdfFileStamp
+//
+// Demonstrates loading a PDF using PdfFileStamp, creating a FormattedText object with Arabic
+// characters, adding it as a footer with a bottom margin, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

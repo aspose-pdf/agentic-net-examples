@@ -1,3 +1,10 @@
+// Set Maximum Length for PDF Form Field
+//
+// Demonstrates how to limit the number of characters a user can enter in a PDF form field using
+// Aspose.Pdf's FormEditor.SetFieldLimit method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

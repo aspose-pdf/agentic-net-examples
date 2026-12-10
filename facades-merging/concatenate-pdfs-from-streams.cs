@@ -1,3 +1,11 @@
+// Concatenate PDFs from Streams using PdfFileEditor
+//
+// Demonstrates how to merge two PDF files by reading them as streams, concatenating them with
+// Aspose.Pdf.Facades.PdfFileEditor, and outputting the result to a MemoryStream (and optionally a
+// file).
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

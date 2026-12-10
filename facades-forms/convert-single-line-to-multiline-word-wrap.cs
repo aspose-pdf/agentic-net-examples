@@ -1,3 +1,10 @@
+// Enable Multiline and Auto‑Size for PDF Form Field
+//
+// Loads a PDF, binds it to a FormEditor, and sets the "Address" form field to multiline (auto‑wrap)
+// and to expand its height dynamically using PropertyFlag values, then saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

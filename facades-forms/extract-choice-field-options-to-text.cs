@@ -1,3 +1,10 @@
+// Extract Choice Field Options from PDF to Text File
+//
+// Shows how to load a PDF with Aspose.Pdf, locate a choice (ComboBox/ListBox) field named
+// "ColorChoice", retrieve all its option values, and write them line‑by‑line to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

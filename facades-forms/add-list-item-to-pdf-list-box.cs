@@ -1,3 +1,10 @@
+// Add List Item to PDF List Box using FormEditor
+//
+// Shows how to bind an existing PDF, add a new item (Germany) to a list‑box field named
+// CountryList, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

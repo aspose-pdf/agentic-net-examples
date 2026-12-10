@@ -1,3 +1,10 @@
+// Retrieve Custom PDF Metadata (ReviewedBy) with Aspose.Pdf
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to read a custom metadata entry named
+// "ReviewedBy" from a PDF file and log it for audit purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

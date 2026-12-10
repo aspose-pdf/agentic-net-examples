@@ -1,3 +1,10 @@
+// Validate and Set PDF Metadata with Regex
+//
+// Demonstrates how to validate metadata strings using a regular expression and then assign Title,
+// Author, and Subject to a PDF via Aspose.Pdf.Facades.PdfFileInfo.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.RegularExpressions;

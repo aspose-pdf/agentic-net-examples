@@ -1,3 +1,10 @@
+// Set Form Field Visibility with FormEditor
+//
+// Shows how to bind a PDF to FormEditor, change a form field's appearance to make it visible, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Fill Radio Button Field in PDF Form
+//
+// Demonstrates loading a PDF, locating the 'PaymentMethod' radio‑button field, selecting the
+// 'CreditCard' option, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

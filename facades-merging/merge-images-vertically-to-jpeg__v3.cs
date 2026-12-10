@@ -1,3 +1,11 @@
+// Merge Images Vertically into a JPEG
+//
+// The example reads supported image files from a folder, opens each as a FileStream, merges them
+// vertically using Aspose.Pdf's PdfConverter.MergeImages, and writes the combined image to a JPEG
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

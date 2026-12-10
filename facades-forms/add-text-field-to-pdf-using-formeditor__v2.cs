@@ -1,3 +1,10 @@
+// Add Text Field to PDF Using FormEditor
+//
+// Demonstrates how to bind an existing PDF to a FormEditor, add a new text field at specific
+// coordinates, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

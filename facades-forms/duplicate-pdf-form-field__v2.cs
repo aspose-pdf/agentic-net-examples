@@ -1,3 +1,10 @@
+// Copy Form Field Appearance to New Field
+//
+// Demonstrates how to duplicate the outer appearance of an existing PDF form field using the
+// FormEditor facade and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

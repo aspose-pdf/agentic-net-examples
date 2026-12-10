@@ -1,3 +1,10 @@
+// Create 3×3 N-up PDF with A5 Page Size
+//
+// Demonstrates how to generate a 3×3 N‑up layout PDF on an A5 page using Aspose.Pdf's
+// PdfFileEditor, with reflection to support older library versions and a fallback overload.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Bind PDF and Convert First Page to PNG
+//
+// Shows how to linearize a PDF using PdfFileMend and then render its first page as a PNG image with
+// PngDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

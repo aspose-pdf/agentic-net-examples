@@ -1,3 +1,10 @@
+// Remove Disallowed Options from PDF List Box Field
+//
+// Demonstrates how to load a PDF, locate a list box form field, and delete any options that are not
+// present in a predefined whitelist, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

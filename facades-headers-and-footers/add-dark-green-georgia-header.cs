@@ -1,3 +1,11 @@
+// Add Dark Green Georgia Header to PDF using PdfFileStamp
+//
+// Demonstrates loading a PDF with PdfFileStamp, creating a FormattedText header in dark‑green
+// Georgia font, adding it with a top margin of 14 points, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

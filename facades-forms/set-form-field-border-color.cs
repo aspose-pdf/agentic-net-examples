@@ -1,3 +1,10 @@
+// Set Red Border Color for a PDF Form Field
+//
+// Demonstrates how to load a PDF, bind it with FormEditor, set the border color of a form field
+// using the FormFieldFacade, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

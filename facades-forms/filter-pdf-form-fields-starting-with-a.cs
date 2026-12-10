@@ -1,3 +1,10 @@
+// Filter PDF Form Fields Starting with 'A' Using Aspose.Pdf.Facades
+//
+// Demonstrates how to bind a PDF to the Aspose.Pdf.Facades.Form object, retrieve all form field
+// names, filter those that begin with the letter 'A', and save the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

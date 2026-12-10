@@ -1,3 +1,10 @@
+// Add Print Button to PDF Form
+//
+// Shows how to insert a push‑button field into an existing PDF and attach JavaScript that opens the
+// print dialog using Aspose.Pdf Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

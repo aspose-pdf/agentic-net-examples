@@ -1,3 +1,10 @@
+// Export PDF Form Field Border Styles to CSV
+//
+// Loads a PDF, iterates through its form fields, extracts each field's border style, width and
+// color, and writes the data to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;                     // for Color handling

@@ -1,3 +1,10 @@
+// Merge PDFs and Add Internal Link Annotation
+//
+// Demonstrates how to concatenate two PDF files using PdfFileEditor, then load the merged document,
+// create a link annotation on page 1 that navigates to page 4, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
