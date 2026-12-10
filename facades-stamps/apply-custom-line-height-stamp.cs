@@ -1,3 +1,10 @@
+// Apply Text Stamp with Custom Line Height to PDF
+//
+// Demonstrates adding a multi‑line text watermark to every page of a PDF using a TextStamp with
+// custom line spacing (leading) for equal line spacing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

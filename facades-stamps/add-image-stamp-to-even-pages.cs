@@ -1,3 +1,10 @@
+// Add Image Stamp to Even Pages of a PDF
+//
+// Demonstrates using Aspose.Pdf.Facades to place an image stamp on all even-numbered pages of a
+// PDF, setting its position and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

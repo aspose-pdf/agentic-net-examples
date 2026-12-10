@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Page Using PdfContentEditor
+//
+// Demonstrates loading a PDF with PdfContentEditor, replacing the phrase "Version 1" with "Version
+// 2" on page 7, counting the replacement, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

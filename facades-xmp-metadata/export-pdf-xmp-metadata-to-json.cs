@@ -1,3 +1,10 @@
+// Export PDF XMP Metadata to JSON
+//
+// Shows how to read XMP metadata from a PDF with Aspose.Pdf and serialize it into a formatted JSON
+// file for downstream consumption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

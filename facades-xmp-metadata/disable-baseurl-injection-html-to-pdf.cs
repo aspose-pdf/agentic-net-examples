@@ -1,3 +1,11 @@
+// Conditional BaseFolder Injection for HTML to PDF Conversion
+//
+// Shows how to convert an HTML file to PDF with Aspose.Pdf while using a configuration switch to
+// disable BaseFolder injection, useful for test environments or SDK versions where the property is
+// absent.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

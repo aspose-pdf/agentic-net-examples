@@ -1,3 +1,10 @@
+// Replace Text and Set Font Size in PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, finding up to four occurrences of a specific phrase,
+// replacing it with new text, adjusting the font size to 11 points, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

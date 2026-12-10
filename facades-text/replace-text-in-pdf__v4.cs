@@ -1,3 +1,10 @@
+// Replace Text in PDF Using PdfContentEditor
+//
+// Demonstrates loading a PDF with PdfContentEditor, replacing all occurrences of the word
+// "Confidential" with "Public", and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

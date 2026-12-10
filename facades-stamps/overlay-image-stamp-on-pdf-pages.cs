@@ -1,3 +1,10 @@
+// Overlay Image Stamp on PDF Pages
+//
+// Demonstrates how to add an image stamp that overlays existing content on every page of a PDF by
+// setting the stamp's Background property to false.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Update XMP Property in PDF via Command Line
+//
+// Shows a simple command‑line tool that loads a PDF, adds or updates an XMP metadata property, and
+// saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

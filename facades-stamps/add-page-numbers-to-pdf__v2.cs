@@ -1,3 +1,10 @@
+// Add Page Numbers to PDF Using PdfFileStamp
+//
+// Shows how to bind a PDF, add default‑style page numbers to pages 1‑3, and save the modified
+// document using Aspose.Pdf's PdfFileStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

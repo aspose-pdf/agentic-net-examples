@@ -1,3 +1,10 @@
+// Handle Encrypted PDFs with PdfFileMend BindPdf
+//
+// Demonstrates how to catch encryption errors when binding a PDF with PdfFileMend, decrypt the
+// document using a password, and re‑bind the unencrypted version.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

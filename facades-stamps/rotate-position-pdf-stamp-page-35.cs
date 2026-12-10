@@ -1,3 +1,10 @@
+// Rotate and Position a PDF Stamp on a Specific Page
+//
+// Shows how to load a PDF, create a stamp from a page, set its origin, rotate it 120°, apply it
+// only to page 35, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

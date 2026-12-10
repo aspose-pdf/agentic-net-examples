@@ -1,3 +1,10 @@
+// Add Roman Numeral Page Numbers to PDF
+//
+// Shows how to bind a PDF, set uppercase Roman numeral page numbering, and save the stamped file
+// using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

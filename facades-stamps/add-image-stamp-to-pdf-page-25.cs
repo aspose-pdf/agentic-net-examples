@@ -1,3 +1,10 @@
+// Add Image Stamp to PDF Page 25
+//
+// Loads a PDF, creates an image stamp with no rotation, applies it only to page 25, and saves the
+// stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

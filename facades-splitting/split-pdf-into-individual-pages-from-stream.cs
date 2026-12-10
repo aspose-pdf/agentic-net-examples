@@ -1,3 +1,10 @@
+// Split PDF into Individual Pages from Stream
+//
+// The example loads a PDF from a memory stream, saves it to a temporary file, and uses
+// PdfFileEditor.SplitToPages to generate separate PDF files for each page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

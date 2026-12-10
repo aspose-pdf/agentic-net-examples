@@ -1,3 +1,10 @@
+// Add Word-Wrapped Footer to PDF Pages
+//
+// Shows how to insert a formatted, word‑by‑word wrapped footer on every page of a PDF using
+// PdfFileMend and FormattedText.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;               // needed for System.Drawing.Color

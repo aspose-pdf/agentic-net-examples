@@ -1,3 +1,10 @@
+// Insert Text at Top and Bottom of PDF
+//
+// Shows how to open a PDF, add a text fragment to the top of the first page and the bottom of the
+// last page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

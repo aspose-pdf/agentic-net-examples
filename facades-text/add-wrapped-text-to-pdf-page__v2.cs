@@ -1,3 +1,10 @@
+// Add Wrapped Text to Specific PDF Page Using PdfFileMend
+//
+// Shows how to bind a PDF, enable word‑wrap, and insert formatted text that automatically wraps
+// within a defined rectangle on page 28, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

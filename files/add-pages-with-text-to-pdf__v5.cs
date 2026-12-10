@@ -1,3 +1,10 @@
+// Add Pages with Text to Existing PDF
+//
+// Loads an existing PDF, adds three new blank pages, inserts the strings "Alpha", "Beta", and
+// "Gamma" as text fragments on each page, and saves the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Validate XMP Metadata in PDF Using Aspose.Pdf
+//
+// Shows how to extract XMP metadata from a PDF with Aspose.Pdf and validate it against the official
+// XMP XML schema using an XML schema validator.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

@@ -1,3 +1,10 @@
+// Add Text Stamp and Page Numbers to PDF
+//
+// Demonstrates how to create a formatted text stamp, bind it to a PDF, apply it to selected pages,
+// and add automatic page numbers using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

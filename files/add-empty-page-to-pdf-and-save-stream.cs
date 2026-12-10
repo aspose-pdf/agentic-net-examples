@@ -1,3 +1,10 @@
+// Add Empty Page to PDF and Save via Stream
+//
+// Loads an existing PDF, inserts a blank page, saves the modified document to a MemoryStream, and
+// writes the stream to a new file on disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

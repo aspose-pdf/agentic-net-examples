@@ -1,3 +1,10 @@
+// Add Image Stamp with Quality 100 to PDF Pages
+//
+// Demonstrates loading a PDF, creating an ImageStamp with maximum quality, applying it to every
+// page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

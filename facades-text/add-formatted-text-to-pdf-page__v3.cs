@@ -1,3 +1,10 @@
+// Add Formatted Text with Line Breaks to a PDF Page using PdfFileMend
+//
+// Demonstrates how to bind an existing PDF, create a FormattedText object containing line breaks,
+// place it on page 8 at specific coordinates, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

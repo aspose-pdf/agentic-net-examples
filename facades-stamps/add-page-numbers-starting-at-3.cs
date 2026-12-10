@@ -1,3 +1,10 @@
+// Add Page Numbers Starting at 3 to First Three Pages
+//
+// Shows how to bind a PDF with PdfFileStamp, set a custom starting number for page numbering, add
+// page numbers to a specific range (pages 1‑3), and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

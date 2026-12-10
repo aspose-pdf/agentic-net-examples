@@ -1,3 +1,10 @@
+// Add Header Barcode Stamp to PDF Pages
+//
+// Shows how to create a header stamp that inserts a dynamically generated barcode image on each
+// page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

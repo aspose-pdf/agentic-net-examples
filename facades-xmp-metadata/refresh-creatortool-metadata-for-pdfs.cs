@@ -1,3 +1,10 @@
+// Refresh Creator Metadata for PDFs
+//
+// Shows how to scan a repository of PDF files and update each document's Creator metadata field and
+// modification date using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

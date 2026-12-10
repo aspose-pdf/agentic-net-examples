@@ -1,3 +1,10 @@
+// Copy XMP Metadata and Merge PDFs
+//
+// Demonstrates how to copy XMP metadata from one PDF to another using Aspose.Pdf and then merge the
+// source pages into the target document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

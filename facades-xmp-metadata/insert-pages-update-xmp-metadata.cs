@@ -1,3 +1,10 @@
+// Copy XMP Metadata and Insert PDF Pages
+//
+// Shows how to copy XMP metadata from a source PDF to a target PDF, concatenate the documents to
+// insert pages, and reapply metadata to preserve it in the final file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

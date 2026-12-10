@@ -1,3 +1,10 @@
+// Extract Font Names from PDF
+//
+// Loads a PDF document, retrieves all fonts used via FontUtilities, and writes each font name to a
+// text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

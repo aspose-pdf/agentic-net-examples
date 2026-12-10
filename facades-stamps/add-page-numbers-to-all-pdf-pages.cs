@@ -1,3 +1,10 @@
+// Add Page Numbers to All PDF Pages
+//
+// Demonstrates how to bind a PDF with PdfFileStamp, add sequential page numbers to every page using
+// default formatting, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

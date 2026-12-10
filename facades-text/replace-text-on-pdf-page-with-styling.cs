@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Page with Bold Italic Styling
+//
+// Shows how to open a PDF, replace the word "Draft" with "Final" on page 10, apply bold and italic
+// formatting, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

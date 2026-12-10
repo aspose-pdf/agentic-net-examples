@@ -1,3 +1,10 @@
+// Log Original XMP Metadata from PDF
+//
+// Shows how to extract XMP metadata from a PDF using the PdfXmpMetadata facade, write it to an XML
+// log file for audit, and then continue processing the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

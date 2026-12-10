@@ -1,3 +1,11 @@
+// Replace Text with Green Color Using PdfContentEditor
+//
+// Demonstrates loading a PDF, replacing all occurrences of "Alpha" with "Beta", applying a green
+// text color to the replacement, and saving the modified document using Aspose.Pdf's
+// PdfContentEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Image Stamp with JPEG Quality to a PDF Page
+//
+// Loads a PDF, creates an image stamp with JPEG quality 55, positions it at (80,120) on page 4, and
+// saves the stamped document as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

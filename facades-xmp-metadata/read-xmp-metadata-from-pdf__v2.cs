@@ -1,3 +1,10 @@
+// Read XMP Metadata from PDF
+//
+// The example loads a PDF, extracts its XMP packet using the PdfXmpMetadata facade, parses the XML
+// and reads Dublin Core properties such as title and creator.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

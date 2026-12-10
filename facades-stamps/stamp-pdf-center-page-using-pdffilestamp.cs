@@ -1,3 +1,10 @@
+// Stamp PDF at Page Center Using PdfFileStamp
+//
+// Demonstrates loading a PDF, obtaining a specific page's dimensions, setting the stamp origin to
+// the page's center, and applying a stamp to that page using the PdfFileStamp facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

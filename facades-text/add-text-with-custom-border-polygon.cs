@@ -1,3 +1,10 @@
+// Add Text with Custom Border Polygon to PDF
+//
+// Shows how to load a PDF, place a TextFragment at a given position, draw a red rectangular border
+// polygon around the text using Graph and Line, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

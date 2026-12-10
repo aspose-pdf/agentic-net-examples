@@ -1,3 +1,11 @@
+// Load PDF, Set Duplex Mode, and Export Font List
+//
+// The example loads a PDF, optionally sets duplex printing to flip long edge, saves the modified
+// document, and writes a list of all fonts used (including embedding and subset information) to a
+// text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

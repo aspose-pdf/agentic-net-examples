@@ -1,3 +1,10 @@
+// Add Text Stamp to Specific PDF Pages
+//
+// Shows how to load a PDF, create a formatted text stamp, apply it to pages 1 and 10 at a given
+// origin, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

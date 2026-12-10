@@ -1,3 +1,10 @@
+// Add Wrapped Text to Specific Rectangle on PDF Page
+//
+// Shows how to bind an existing PDF with PdfFileMend, set word‑wrap mode, and insert formatted text
+// inside a defined rectangle on page 11 before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

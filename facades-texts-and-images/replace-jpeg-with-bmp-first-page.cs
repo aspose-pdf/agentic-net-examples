@@ -1,3 +1,10 @@
+// Replace JPEG with High‑Resolution BMP on First PDF Page
+//
+// Demonstrates loading a PDF, locating the first image on the first page, and replacing it with a
+// higher‑resolution BMP stream using Aspose.Pdf's Replace method, then saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

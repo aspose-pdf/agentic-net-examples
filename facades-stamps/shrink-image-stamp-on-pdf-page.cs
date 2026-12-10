@@ -1,3 +1,10 @@
+// Shrink Image Stamp on Specific PDF Page
+//
+// Shows how to load a PDF with PdfFileStamp, add an image stamp that is resized smaller than the
+// original, apply it only to page 11, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

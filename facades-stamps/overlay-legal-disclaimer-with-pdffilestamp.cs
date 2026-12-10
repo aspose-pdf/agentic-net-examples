@@ -1,3 +1,10 @@
+// Add Disclaimer Stamp to First Page of PDFs
+//
+// Demonstrates how to overlay a legal disclaimer PDF onto the first page of multiple target PDFs
+// using Aspose.Pdf's PdfFileStamp and Stamp classes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

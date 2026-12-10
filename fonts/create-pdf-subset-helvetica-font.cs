@@ -1,3 +1,10 @@
+// Create PDF with Subset Helvetica Font
+//
+// Demonstrates how to embed a subset of the Helvetica font (via an Arial TTF substitution) into a
+// PDF, add a page with text, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

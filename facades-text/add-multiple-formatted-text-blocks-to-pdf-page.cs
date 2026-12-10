@@ -1,3 +1,10 @@
+// Add Multiple Formatted Text Blocks to a Specific PDF Page
+//
+// Shows how to bind a PDF with PdfFileMend, create FormattedText objects, place three text blocks
+// on page 32 at given coordinates, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

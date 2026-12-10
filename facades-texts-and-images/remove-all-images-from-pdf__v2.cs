@@ -1,3 +1,10 @@
+// Remove All Images from a PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, clear the image resources,
+// and save the resulting image‑free document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

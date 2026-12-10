@@ -1,3 +1,10 @@
+// Add Bold Formatted Text to a Specific PDF Page
+//
+// Demonstrates how to bind an existing PDF with PdfFileMend, create a bold FormattedText object,
+// place it on page five at coordinates (250,250), and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;                     // for Color

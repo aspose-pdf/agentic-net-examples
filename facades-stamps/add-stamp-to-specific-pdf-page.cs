@@ -1,3 +1,10 @@
+// Add Stamp to Specific PDF Page at Origin (0,0)
+//
+// Shows how to load a PDF with PdfFileStamp, create a Stamp bound to the same page, set its origin
+// to (0,0), mark it as foreground, apply it only to page 41, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

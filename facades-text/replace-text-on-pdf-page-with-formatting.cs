@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Page with Formatting
+//
+// Demonstrates how to open a PDF with PdfContentEditor, replace a word on a given page, and apply
+// bold styling with a larger font size before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

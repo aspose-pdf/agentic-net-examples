@@ -1,3 +1,10 @@
+// Stamp PDF with Page from Another PDF at Specific Origin
+//
+// Demonstrates how to use Aspose.Pdf.Facades to bind a source PDF page as a stamp, set its origin
+// coordinates, apply it to all pages of a target PDF, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

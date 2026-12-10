@@ -1,3 +1,10 @@
+// Add Multi-Line Red Text Stamp Watermark to PDF
+//
+// Demonstrates loading a PDF with PdfFileStamp, creating a multi-line formatted text stamp in red,
+// applying it as a diagonal background watermark to all pages, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

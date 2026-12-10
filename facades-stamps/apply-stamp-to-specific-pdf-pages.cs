@@ -1,3 +1,10 @@
+// Apply Stamp to Specific PDF Pages Using PdfFileStamp
+//
+// Demonstrates loading a source PDF, configuring a Stamp to affect pages 1, 2, and 3, applying it
+// with PdfFileStamp, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

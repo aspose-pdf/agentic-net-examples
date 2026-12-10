@@ -1,3 +1,10 @@
+// Add Image Stamp to PDF and Verify Size Increase
+//
+// Shows how to load a PDF with Aspose.Pdf, add an image stamp to each page, save the modified
+// document, and confirm that the file size grew after the image was added.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

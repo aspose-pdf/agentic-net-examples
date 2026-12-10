@@ -1,3 +1,10 @@
+// Export XMP Metadata from PDF to Side‑car File
+//
+// Demonstrates how to bind a PDF, retrieve its XMP packet using Aspose.Pdf.Facades, and write the
+// metadata to a separate .xmp side‑car file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

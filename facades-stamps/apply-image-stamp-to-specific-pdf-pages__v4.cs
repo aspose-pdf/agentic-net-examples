@@ -1,3 +1,10 @@
+// Apply Image Stamp to Specific PDF Pages
+//
+// The example loads a PDF, creates an image stamp, applies it to pages 4, 5, and 6, and saves the
+// stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

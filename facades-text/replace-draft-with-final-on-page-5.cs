@@ -1,3 +1,10 @@
+// Replace "Draft" with "Final" on PDF Page 5
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, locate the word "Draft" on a specific page using
+// TextFragmentAbsorber, replace it with "Final", and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

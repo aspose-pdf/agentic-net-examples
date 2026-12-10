@@ -1,3 +1,10 @@
+// Apply Background Stamp with Rotation to Specific PDF Page
+//
+// Demonstrates loading a PDF, creating a background stamp from page 8, rotating it 270°, applying
+// it to page 8 of the same document, and saving the stamped PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

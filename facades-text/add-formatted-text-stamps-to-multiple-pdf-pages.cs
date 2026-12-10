@@ -1,3 +1,10 @@
+// Add Formatted Text Stamps to Multiple PDF Pages
+//
+// Shows how to bind a PDF with PdfFileMend, place several formatted TextStamp objects on different
+// pages at specific coordinates, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

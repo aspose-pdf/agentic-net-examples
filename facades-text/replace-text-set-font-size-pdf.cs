@@ -1,3 +1,10 @@
+// Replace Text and Set Font Size in PDF
+//
+// Shows how to load a PDF, locate every occurrence of "Confidential", replace it with "Public",
+// change the font size to 12 points, and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

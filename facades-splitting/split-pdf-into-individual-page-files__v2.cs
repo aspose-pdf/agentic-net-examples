@@ -1,3 +1,11 @@
+// Split PDF into Individual Page Files
+//
+// The example opens a PDF with a FileStream, determines the number of pages, and uses
+// PdfFileEditor.SplitToPages with an output pattern to create separate PDF files for each page
+// (Page1.pdf, Page2.pdf, …).
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF with LTR Direction and Calibri Font
+//
+// Demonstrates how to create a PDF, set its reading direction to left‑to‑right, apply the Calibri
+// font to text, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

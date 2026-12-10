@@ -1,3 +1,10 @@
+// Add Web Links to Bold Section Titles in PDF
+//
+// Loads a PDF, extracts bold text fragments, creates web‑link annotations over those fragments, and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

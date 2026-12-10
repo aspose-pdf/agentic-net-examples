@@ -1,3 +1,10 @@
+// Stamp GIF Image on a Specific PDF Page
+//
+// Shows how to load a PDF with PdfFileStamp, bind a GIF image as a stamp, apply it to page 41, and
+// save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

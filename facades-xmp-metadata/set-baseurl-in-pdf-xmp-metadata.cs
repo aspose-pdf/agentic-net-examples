@@ -1,3 +1,10 @@
+// Set BaseUrl in PDF XMP Metadata
+//
+// Demonstrates how to assign a BaseURL value to a PDF's XMP metadata using Aspose.Pdf and save the
+// modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

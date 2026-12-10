@@ -1,3 +1,10 @@
+// Apply Background and Foreground Stamps to PDF Pages
+//
+// Demonstrates loading a PDF with PdfFileStamp, adding an image as a background stamp on page 1 and
+// a foreground stamp on page 2, then saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Add Two Pages and Insert Text into PDF
+//
+// Shows how to load an existing PDF, add two new pages, place a text fragment on the first added
+// page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

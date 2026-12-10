@@ -1,3 +1,10 @@
+// Add Multi-Line Diagonal Watermark Using PdfFileStamp
+//
+// Shows how to load a PDF with PdfFileStamp, create a multi-line formatted text stamp, set it as a
+// semi-transparent diagonal background watermark, and save the watermarked PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // PdfFileStamp, Stamp, FormattedText, FontStyle, EncodingType

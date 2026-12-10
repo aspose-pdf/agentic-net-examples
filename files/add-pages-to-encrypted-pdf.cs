@@ -1,3 +1,10 @@
+// Add Pages with Text to Encrypted PDF
+//
+// Demonstrates opening a password‑protected PDF, adding two new pages, inserting text on each page,
+// and saving the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

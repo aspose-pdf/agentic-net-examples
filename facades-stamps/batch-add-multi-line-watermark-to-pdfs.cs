@@ -1,3 +1,10 @@
+// Batch Add Multi‑Line Watermark to PDFs
+//
+// Demonstrates how to process a folder of PDF files and apply the same multi‑line text watermark to
+// every page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

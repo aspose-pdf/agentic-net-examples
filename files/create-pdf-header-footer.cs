@@ -1,3 +1,10 @@
+// Create PDF with Header and Footer on Separate Pages
+//
+// Demonstrates how to create a PDF, add two pages, place a header on the first page and a footer on
+// the second page, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

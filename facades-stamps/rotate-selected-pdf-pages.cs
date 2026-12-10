@@ -1,3 +1,10 @@
+// Rotate Selected PDF Pages Using PdfFileStamp
+//
+// Shows how to bind a PDF, create a stamp from existing pages, rotate specific pages by 45 degrees,
+// and save the modified document with Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

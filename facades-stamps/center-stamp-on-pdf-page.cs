@@ -1,3 +1,10 @@
+// Center a Stamp on a Specific PDF Page using PdfFileStamp
+//
+// Shows how to load a PDF, calculate the center coordinates for a 100×50 stamp on page 7, and apply
+// the stamp with Aspose.Pdf.Facades.PdfFileStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Update CreatorTool Metadata for PDFs in a Folder
+//
+// Shows how to enumerate PDF files in a directory and set the Creator metadata property using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

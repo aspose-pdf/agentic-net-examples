@@ -1,3 +1,10 @@
+// Apply Image Stamp to Last Page of PDF
+//
+// Shows how to retrieve the total page count with PdfFileInfo and add an ImageStamp only to the
+// last page of a PDF document before saving it.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

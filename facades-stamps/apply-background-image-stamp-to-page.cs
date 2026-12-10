@@ -1,3 +1,10 @@
+// Apply Background Image Stamp to Specific PDF Page
+//
+// Shows how to bind a PNG image as a background stamp on a chosen PDF page using PdfFileStamp and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

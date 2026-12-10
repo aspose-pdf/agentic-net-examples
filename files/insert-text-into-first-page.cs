@@ -1,3 +1,10 @@
+// Insert Text into First Page of PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, add a text fragment to the first page, and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

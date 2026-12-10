@@ -1,3 +1,10 @@
+// Add Lower-Roman Page Numbers to Odd Pages
+//
+// Demonstrates how to add page numbers in lower‑case Roman numerals to only the odd pages of a PDF
+// using a TextStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

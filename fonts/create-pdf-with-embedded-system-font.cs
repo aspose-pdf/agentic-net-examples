@@ -1,3 +1,10 @@
+// Create PDF with Embedded System Font
+//
+// Shows how to embed a system font such as Arial into a PDF using Aspose.Pdf and save the resulting
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

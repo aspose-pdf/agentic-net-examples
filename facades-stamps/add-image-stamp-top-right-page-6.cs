@@ -1,3 +1,10 @@
+// Add Image Stamp to Top‑Right Corner of Page 6
+//
+// Loads a PDF, obtains the size of page 6, places an image stamp aligned to the top‑right corner of
+// that page, and saves the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

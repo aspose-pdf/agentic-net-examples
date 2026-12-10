@@ -1,3 +1,10 @@
+// Create a Two-Page PDF with Text Lines
+//
+// Demonstrates how to create a PDF document, add two pages, insert a line of text on each page, and
+// save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

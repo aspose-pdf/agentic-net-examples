@@ -1,3 +1,10 @@
+// Add Background PNG Image to All PDF Pages
+//
+// Demonstrates how to load a PDF, iterate through each page, and add a full‑page PNG background
+// using an ImageStamp placed behind existing content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Creation Date Stamp to PDF Pages
+//
+// Shows how to read a PDF's creation date and add it as a text stamp in the top‑left corner of each
+// page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

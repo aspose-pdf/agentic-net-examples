@@ -1,3 +1,10 @@
+// Apply Background Stamp to All PDF Pages
+//
+// Shows how to use Aspose.Pdf.Facades.Stamp with IsBackground set to true to stamp every page of a
+// PDF and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

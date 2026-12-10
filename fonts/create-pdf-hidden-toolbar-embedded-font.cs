@@ -1,3 +1,10 @@
+// Create PDF with Hidden Toolbar and Embedded Font
+//
+// Demonstrates how to generate a PDF, hide the viewer toolbar, embed a TrueType font, add a text
+// fragment, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

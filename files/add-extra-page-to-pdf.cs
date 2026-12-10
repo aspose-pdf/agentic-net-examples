@@ -1,3 +1,10 @@
+// Add Extra Page with Text to PDF
+//
+// Demonstrates loading an existing PDF, appending a new blank page, inserting the text "Extra", and
+// saving the result as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

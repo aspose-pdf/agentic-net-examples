@@ -1,3 +1,10 @@
+// Set Stamp Origin on a Specific PDF Page
+//
+// Shows how to load a PDF, calculate a quarter‑page offset, create a stamp, position it on page 31,
+// and save the stamped document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;                     // Document, PageInfo

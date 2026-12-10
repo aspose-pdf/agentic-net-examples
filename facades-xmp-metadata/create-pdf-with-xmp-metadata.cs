@@ -1,3 +1,10 @@
+// Create PDF with XMP Metadata from Scratch
+//
+// Demonstrates how to generate a new PDF document, build a fresh XMP metadata block using the
+// PdfXmpMetadata facade, add common metadata properties, and save the PDF with the embedded XMP.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;

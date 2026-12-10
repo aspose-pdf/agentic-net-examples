@@ -1,3 +1,10 @@
+// Stamp BMP Image on Specific PDF Page
+//
+// Shows how to load a PDF, bind a BMP image as a stamp, position it on page 28, and save the
+// modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

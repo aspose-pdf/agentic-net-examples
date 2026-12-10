@@ -1,3 +1,10 @@
+// Replace Text on a Specific PDF Page with Styling
+//
+// Demonstrates loading a PDF with PdfContentEditor, replacing the word "Draft" with "Final" on page
+// 13, applying bold green formatting, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

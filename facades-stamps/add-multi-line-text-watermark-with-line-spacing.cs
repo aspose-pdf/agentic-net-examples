@@ -1,3 +1,10 @@
+// Add Multi-Line Text Watermark with Custom Line Spacing
+//
+// Loads a PDF, creates a multi-line TextStamp, sets line spacing to 1.5 × font size, and applies a
+// semi‑transparent watermark to every page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

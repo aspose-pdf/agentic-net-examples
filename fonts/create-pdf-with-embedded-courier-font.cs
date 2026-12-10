@@ -1,3 +1,10 @@
+// Create PDF with Embedded Courier Font
+//
+// Shows how to generate a PDF, add a page, insert a TextFragment using the Courier font, embed the
+// font, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

@@ -1,3 +1,10 @@
+// Add Verdana Text to PDF
+//
+// Shows how to create a PDF, add a page, insert a TextFragment, set its font to Verdana, and save
+// the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

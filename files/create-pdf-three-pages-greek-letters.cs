@@ -1,3 +1,10 @@
+// Create PDF with Three Pages and Add Greek Letters
+//
+// The example creates a new PDF document, adds three pages, places the words "Alpha", "Beta", and
+// "Gamma" on each page, and saves the file as GreekLetters.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

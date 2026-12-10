@@ -1,3 +1,10 @@
+// Add Page Numbers Starting at Zero to PDF
+//
+// Shows how to bind a PDF with PdfFileStamp, add page numbers that start from 0 on every page, and
+// save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,11 @@
+// Add Multi‑Line Watermark to PDF and Generate Report
+//
+// Demonstrates loading a PDF with Aspose.Pdf, applying a multi‑line text stamp as a
+// semi‑transparent watermark on each page, and creating a text report that lists each watermark
+// line per page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

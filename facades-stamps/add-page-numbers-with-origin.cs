@@ -1,3 +1,10 @@
+// Add Page Numbers with Origin to PDF using PdfFileStamp
+//
+// Demonstrates how to bind a PDF, count its pages, and stamp page numbers at a specific origin
+// (50,50) on every page, then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

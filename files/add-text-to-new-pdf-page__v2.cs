@@ -1,3 +1,10 @@
+// Add Text to a New PDF Page
+//
+// Loads an existing PDF, adds a blank page, inserts the text "Only Text" on that page, and saves
+// the result as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Apply PDF Page as Background Stamp on a Specific Page
+//
+// Demonstrates how to use PdfFileStamp to stamp a PDF page onto another page as a background,
+// positioning it at the lower‑left corner and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

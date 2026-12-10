@@ -1,3 +1,10 @@
+// Replace Low‑Resolution Images with High‑Resolution PNGs
+//
+// Demonstrates how to iterate through PDF pages and image resources, locate matching
+// high‑resolution PNG files, and replace the low‑resolution images using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

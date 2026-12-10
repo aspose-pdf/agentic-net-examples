@@ -1,3 +1,10 @@
+// Add Hyperlinked Text to a Specific PDF Page
+//
+// Demonstrates how to bind a PDF, place formatted text on page 38, and overlay a clickable web link
+// using Aspose.Pdf facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

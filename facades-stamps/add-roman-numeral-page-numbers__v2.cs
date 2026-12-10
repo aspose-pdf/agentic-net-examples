@@ -1,3 +1,10 @@
+// Add Uppercase Roman Numeral Page Numbers with PdfFileStamp
+//
+// Demonstrates how to bind a PDF with PdfFileStamp, set the numbering style to uppercase Roman
+// numerals, add page numbers to the first pages, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

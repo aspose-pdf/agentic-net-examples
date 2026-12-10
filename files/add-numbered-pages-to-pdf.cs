@@ -1,3 +1,10 @@
+// Add Numbered Pages to PDF
+//
+// Demonstrates opening an existing PDF, adding three blank pages, inserting the texts "One", "Two",
+// and "Three" on each new page, and saving the result as a new PDF file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

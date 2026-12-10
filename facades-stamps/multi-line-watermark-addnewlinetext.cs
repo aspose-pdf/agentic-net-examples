@@ -1,3 +1,10 @@
+// Create Multi-Line Watermark with Different Font Styles
+//
+// Demonstrates how to add a three‑line watermark to a PDF using Aspose.Pdf, applying distinct fonts
+// and styles to each line and positioning them vertically.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add a Blank Page with Custom Text to PDF
+//
+// Loads an existing PDF, appends a blank page, inserts a custom text fragment at a specified
+// position, and saves the modified document as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

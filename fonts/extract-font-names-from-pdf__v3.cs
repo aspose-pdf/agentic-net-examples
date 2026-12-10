@@ -1,3 +1,10 @@
+// Extract Font Names from PDF and Export to JSON
+//
+// Loads a PDF, retrieves all fonts used in the document, writes the font names to a JSON file, and
+// saves the original PDF unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

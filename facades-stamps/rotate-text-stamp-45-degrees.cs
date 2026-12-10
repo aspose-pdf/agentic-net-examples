@@ -1,3 +1,10 @@
+// Rotate Text Stamp 45 Degrees in PDF
+//
+// Demonstrates creating a TextStamp, setting a 45° rotation around its center, centering it on each
+// page, and applying it to a PDF using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

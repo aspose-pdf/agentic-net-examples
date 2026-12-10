@@ -1,3 +1,10 @@
+// Add Dynamic Text Stamp to PDF Pages
+//
+// Demonstrates creating a TextStamp with dynamic content using string interpolation and applying it
+// to every page of a PDF document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

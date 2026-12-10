@@ -1,3 +1,10 @@
+// Apply Rotated Image Stamp to a Specific PDF Page as Background
+//
+// Shows how to load a PDF with PdfFileStamp, bind a PNG image as a stamp, rotate it 90°, set it as
+// a background, and apply it only to page 51 before saving the output.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Generate Minimal XMP Metadata When PDF Lacks Metadata
+//
+// The example checks a PDF for existing metadata, copies it if present, and otherwise creates
+// minimal XMP metadata (title and creation date) using the PdfXmpMetadata facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

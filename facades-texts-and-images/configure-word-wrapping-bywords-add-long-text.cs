@@ -1,3 +1,10 @@
+// Add Word‑Wrapped Text to PDF Using PdfFileMend
+//
+// Demonstrates how to enable word‑wrap mode ByWords with PdfFileMend and insert a long paragraph
+// that automatically wraps within a defined rectangle.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using System.Text;

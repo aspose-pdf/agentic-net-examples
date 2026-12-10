@@ -1,3 +1,10 @@
+// Update Multiple XMP Metadata Properties in a PDF Atomically
+//
+// Demonstrates how to modify several XMP metadata fields in a PDF and save the changes in a single
+// atomic operation using a temporary file and file replacement.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Content Page and Display Page Count in PDF
+//
+// Demonstrates loading an existing PDF, adding a page with custom text, retrieving the total page
+// count, adding another page that shows this count, and saving the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

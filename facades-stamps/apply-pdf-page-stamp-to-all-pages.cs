@@ -1,3 +1,11 @@
+// Add PDF Page Stamp to All Pages at Specified Position
+//
+// Demonstrates using Aspose.Pdf.Facades.Stamp to bind a page from a source PDF, set its origin to
+// (200,300), and apply it as a foreground stamp to every page of a target PDF, then saving the
+// result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

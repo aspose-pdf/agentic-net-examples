@@ -1,3 +1,10 @@
+// Extract First Five Pages from PDF
+//
+// Demonstrates how to extract pages 1‑5 from an existing PDF using Aspose.Pdf's
+// PdfFileEditor.SplitToBulks method and save the result to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

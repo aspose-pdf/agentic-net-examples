@@ -1,3 +1,10 @@
+// Replace Text on Page 6 with Styling
+//
+// Loads a PDF, finds the word "Sample" on page 6, replaces it with "Example", applies cyan bold
+// styling, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Page Number Background Stamp to All PDF Pages
+//
+// Demonstrates how to bind a PDF with PdfFileStamp, create a formatted page-number stamp, set it as
+// a background, and apply it to every page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

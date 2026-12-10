@@ -1,3 +1,10 @@
+// Subset All Fonts in a PDF Document
+//
+// Creates a PDF, adds a text fragment, then uses FontUtilities.SubsetFonts with SubsetAllFonts to
+// embed only the glyphs actually used before saving the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

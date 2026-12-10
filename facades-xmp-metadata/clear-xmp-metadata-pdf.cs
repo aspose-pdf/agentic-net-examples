@@ -1,3 +1,10 @@
+// Clear All XMP Metadata from a PDF
+//
+// Shows how to remove all custom XMP metadata entries from a PDF while keeping the mandatory PDF
+// schema header using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core PDF API

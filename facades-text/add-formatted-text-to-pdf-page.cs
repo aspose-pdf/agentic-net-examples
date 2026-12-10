@@ -1,3 +1,10 @@
+// Add Formatted Text to Specific PDF Page using PdfFileMend
+//
+// Demonstrates binding a PDF, creating formatted text, placing it on page four at coordinates
+// (200,200), and saving the modified document with Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;               // System.Drawing.Color for text color

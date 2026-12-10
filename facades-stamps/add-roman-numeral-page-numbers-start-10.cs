@@ -1,3 +1,10 @@
+// Add Roman Numeral Page Numbers Starting at 10
+//
+// Shows how to bind a PDF with PdfFileStamp, set the starting page number to 10, use uppercase
+// Roman numeral numbering, add page numbers to all pages, and save the stamped PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

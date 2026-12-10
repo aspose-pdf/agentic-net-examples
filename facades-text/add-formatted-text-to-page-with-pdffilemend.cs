@@ -1,3 +1,10 @@
+// Add Formatted Text to Specific Page Using PdfFileMend
+//
+// Shows how to bind a PDF, create formatted text, and place it inside a defined rectangle on page
+// 10 without using WrapMode, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

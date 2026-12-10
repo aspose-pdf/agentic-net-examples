@@ -1,3 +1,10 @@
+// Add Image to PDF and Send as HTTP Response
+//
+// Demonstrates loading a PDF, stamping an image onto its first page, and streaming the modified
+// document back through an HTTP response.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

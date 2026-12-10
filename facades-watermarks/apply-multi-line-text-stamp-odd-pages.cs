@@ -1,3 +1,10 @@
+// Apply Multi‑Line Text Stamp to Odd Pages of a PDF
+//
+// Demonstrates loading a PDF, creating a multi‑line formatted text stamp, and applying it only to
+// odd‑numbered pages using Aspose.Pdf.Facades, then saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Replace Text on Page 3 and Apply Italic Formatting
+//
+// Demonstrates loading a PDF, searching for the phrase "Confidential" on page three, replacing it
+// with "Public", and setting the new text to italic before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

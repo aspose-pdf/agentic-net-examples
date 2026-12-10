@@ -1,3 +1,11 @@
+// Split PDF into Individual Pages Using Stream
+//
+// Demonstrates how to split a PDF into separate page files using Aspose.Pdf.Facades.PdfFileEditor
+// with a FileStream input, then read each generated page into a MemoryStream and save it as an
+// individual PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

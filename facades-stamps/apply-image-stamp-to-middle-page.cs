@@ -1,3 +1,10 @@
+// Apply Image Stamp to Middle Page of PDF
+//
+// Demonstrates loading a PDF, determining its middle page, and stamping an image onto that page
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Three Text Pages to PDF
+//
+// Shows how to open an existing PDF, add three new pages, place a text fragment on each page, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

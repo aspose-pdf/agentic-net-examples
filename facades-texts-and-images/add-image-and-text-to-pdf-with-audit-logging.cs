@@ -1,3 +1,10 @@
+// Add Images and Text to PDF with Audit Logging
+//
+// Demonstrates inserting image stamps and text fragments onto specific PDF pages using Aspose.Pdf
+// and records each operation with a timestamp, page number, and file name in an audit log.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

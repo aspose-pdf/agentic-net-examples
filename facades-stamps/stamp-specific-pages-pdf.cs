@@ -1,3 +1,10 @@
+// Stamp Specific Pages of a PDF
+//
+// Demonstrates how to load a PDF, configure a stamp to apply only to pages 7‑10, and save the
+// stamped document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

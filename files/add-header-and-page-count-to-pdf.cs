@@ -1,3 +1,10 @@
+// Add Header and Page Count to PDF
+//
+// Shows how to load an existing PDF, add a page with a header, retrieve the total page count, add
+// another page displaying that count, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

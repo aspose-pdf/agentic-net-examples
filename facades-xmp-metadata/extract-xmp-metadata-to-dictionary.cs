@@ -1,3 +1,10 @@
+// Extract XMP Metadata from PDF to Dictionary
+//
+// Shows how to load a PDF using Aspose.Pdf, read its XMP metadata and return the entries as a flat
+// dictionary of string key/value pairs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

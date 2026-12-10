@@ -1,3 +1,11 @@
+// Batch Add Rotated Image Stamp to PDFs
+//
+// Iterates through all PDF files in a folder, loads each document, creates an ImageStamp from a
+// PNG, rotates it 45 degrees, adds it to the first page, and saves the stamped PDF to an output
+// directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

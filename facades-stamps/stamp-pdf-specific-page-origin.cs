@@ -1,3 +1,10 @@
+// Stamp PDF on Specific Page with Custom Origin
+//
+// Demonstrates loading a PDF, calculating a custom stamp origin based on page size, and applying a
+// stamp only to page 32 using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

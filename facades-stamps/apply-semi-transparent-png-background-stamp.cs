@@ -1,3 +1,10 @@
+// Add Semi-Transparent Background Image Stamp to PDF
+//
+// Demonstrates how to apply a semi‑transparent PNG as a background stamp that covers the entire
+// page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

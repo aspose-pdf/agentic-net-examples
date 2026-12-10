@@ -1,3 +1,11 @@
+// Create PDF with Mixed Embedded Fonts
+//
+// Demonstrates how to create a PDF, add a page, insert TextFragments using different fonts (Arial,
+// Times New Roman, and a custom TrueType font), embed those fonts, and save the document as
+// MixedFonts.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

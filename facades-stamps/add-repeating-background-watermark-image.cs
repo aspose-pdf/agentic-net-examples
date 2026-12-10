@@ -1,3 +1,10 @@
+// Add Repeating Background Image Stamp to PDF
+//
+// Demonstrates how to create a single ImageStamp and apply it as a semi‑transparent background
+// watermark on every page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

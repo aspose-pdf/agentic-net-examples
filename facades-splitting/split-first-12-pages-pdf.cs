@@ -1,3 +1,10 @@
+// Split First 12 Pages from PDF Using PdfFileEditor
+//
+// Demonstrates opening a PDF as a stream, extracting the first twelve pages with
+// PdfFileEditor.SplitFromFirst, and saving the result to a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

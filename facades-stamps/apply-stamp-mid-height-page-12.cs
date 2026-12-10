@@ -1,3 +1,10 @@
+// Apply Stamp at Half Height on a Specific PDF Page
+//
+// Demonstrates loading a PDF, calculating the page height, setting a stamp origin at (0,
+// pageHeight/2) for page 12, and saving the stamped document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

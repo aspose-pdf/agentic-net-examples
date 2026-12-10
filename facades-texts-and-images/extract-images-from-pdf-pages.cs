@@ -1,3 +1,10 @@
+// Extract Images from Specific PDF Pages to a Temporary Folder
+//
+// Demonstrates how to extract all images from pages 2 through 5 of a PDF using Aspose.Pdf.Facades
+// and save them to a uniquely created temporary directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

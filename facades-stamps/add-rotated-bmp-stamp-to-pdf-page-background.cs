@@ -1,3 +1,10 @@
+// Add Rotated BMP Stamp as Background to PDF Page
+//
+// Demonstrates loading a PDF with PdfFileStamp, binding a BMP image as a stamp, rotating it 270°,
+// setting it as a background on page 53, and saving the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

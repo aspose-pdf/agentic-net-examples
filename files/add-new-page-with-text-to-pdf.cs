@@ -1,3 +1,10 @@
+// Add a New Page with Text to PDF
+//
+// Demonstrates how to load an existing PDF, append a blank page, place a text fragment on that
+// page, and save the modified document using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

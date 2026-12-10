@@ -1,3 +1,10 @@
+// Add Rotated JPEG Stamp to PDF Page
+//
+// Demonstrates using Aspose.Pdf.Facades.PdfFileStamp to bind a PDF, create an image stamp from a
+// JPEG, set its size, rotate it 90 degrees, apply it to page 58, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

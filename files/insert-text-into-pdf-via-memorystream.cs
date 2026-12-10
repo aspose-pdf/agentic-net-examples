@@ -1,3 +1,10 @@
+// Insert Text into PDF via MemoryStream
+//
+// Demonstrates loading a PDF from a MemoryStream, adding a text fragment to the first page, and
+// saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

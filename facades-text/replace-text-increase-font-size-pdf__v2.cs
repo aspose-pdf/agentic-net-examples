@@ -1,3 +1,10 @@
+// Replace Text and Increase Font Size in PDF
+//
+// Shows how to open a PDF with Aspose.Pdf, find all occurrences of a word, replace it with another
+// word, and enlarge the font size before saving the edited file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

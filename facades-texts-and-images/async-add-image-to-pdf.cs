@@ -1,3 +1,10 @@
+// Asynchronously Add Text Watermark to PDF
+//
+// Shows how to apply a semi‑transparent "Confidential" text stamp to every page of a PDF using
+// Aspose.Pdf and wrap the operation in Task.Run for non‑blocking asynchronous execution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

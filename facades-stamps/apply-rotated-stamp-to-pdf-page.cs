@@ -1,3 +1,10 @@
+// Apply Rotated 250x250 Stamp to a PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, create a 250 × 250 TextStamp rotated 90°, and add it to
+// page 44 before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

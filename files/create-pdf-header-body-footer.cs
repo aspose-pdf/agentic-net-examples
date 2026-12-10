@@ -1,3 +1,10 @@
+// Create PDF with Header, Body, and Footer Pages
+//
+// Demonstrates how to generate a PDF, add three pages, and place distinct text fragments (Header,
+// Body, Footer) on each page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

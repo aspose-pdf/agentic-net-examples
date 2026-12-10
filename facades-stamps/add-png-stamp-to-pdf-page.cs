@@ -1,3 +1,10 @@
+// Add PNG Stamp to a Specific PDF Page
+//
+// Demonstrates loading a PDF with PdfFileStamp, binding a PNG image as a stamp, rotating it 360°,
+// setting it as a foreground element, and applying it only to page 54 before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

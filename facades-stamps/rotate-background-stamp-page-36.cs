@@ -1,3 +1,10 @@
+// Rotate and Apply Background Stamp to Specific PDF Page
+//
+// Shows how to load a PDF, bind a stamp file, set it as a background, rotate it 180°, apply it only
+// to page 36, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

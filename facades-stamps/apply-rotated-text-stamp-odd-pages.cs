@@ -1,3 +1,10 @@
+// Add Rotated Text Stamp to Odd PDF Pages
+//
+// Loads a PDF, creates a red bold text stamp rotated 30 degrees, and applies it to the left margin
+// of every odd‑numbered page before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

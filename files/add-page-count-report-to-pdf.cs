@@ -1,3 +1,10 @@
+// Create PDF Page Count Report
+//
+// Opens an existing PDF, retrieves the total number of pages, adds a new page displaying that
+// count, and saves the result as a new document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

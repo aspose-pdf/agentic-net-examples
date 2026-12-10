@@ -1,3 +1,10 @@
+// Split PDF into Single Pages While Preserving XMP Metadata
+//
+// Demonstrates how to split a multi‑page PDF into separate one‑page PDFs and copy the original XMP
+// metadata to each new document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set XMP Nickname in PDF Metadata
+//
+// Shows how to load a PDF with Aspose.Pdf, assign a custom value to the XMP Nickname property via
+// the Metadata dictionary, and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

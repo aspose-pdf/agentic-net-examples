@@ -1,3 +1,10 @@
+// Remove XMP Metadata from PDF
+//
+// Shows how to delete the XMP metadata block from a PDF by clearing the Document.Metadata
+// dictionary and saving the document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

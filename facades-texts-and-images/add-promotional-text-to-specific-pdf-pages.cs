@@ -1,3 +1,10 @@
+// Add Promotional Text to Specific PDF Pages
+//
+// Demonstrates how to insert the same promotional message on pages 3, 5, and 7 of a PDF using
+// Aspose.Pdf's PdfFileMend.AddText with an array of page numbers.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

@@ -1,3 +1,11 @@
+// Split PDF from Page 12 to End
+//
+// Shows how to open a PDF with FileMode.Open, use Aspose.Pdf.Facades.PdfFileEditor.SplitToEnd to
+// extract pages starting at a given page through the end of the document, and save the segment to a
+// new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

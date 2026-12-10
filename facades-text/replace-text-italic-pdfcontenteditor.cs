@@ -1,3 +1,10 @@
+// Replace Text with Italic Formatting Using PdfContentEditor
+//
+// Shows how to bind a PDF, replace every occurrence of "Pending" with "Completed" on all pages,
+// apply italic formatting, and save the result using Aspose.Pdf's PdfContentEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

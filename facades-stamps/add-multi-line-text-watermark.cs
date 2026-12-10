@@ -1,3 +1,11 @@
+// Add Multi‑Line Watermark with Varying Font Sizes
+//
+// Loads a PDF and adds three centered watermark lines—"CONFIDENTIAL", "Do Not Distribute", and
+// "Internal Use Only"—each with a different font size to create visual hierarchy. Uses
+// WatermarkArtifact and TextState to configure font, size, color, rotation, opacity, and position.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

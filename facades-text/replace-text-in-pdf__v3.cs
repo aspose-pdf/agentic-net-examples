@@ -1,3 +1,10 @@
+// Replace Text in PDF Using Aspose.Pdf
+//
+// Demonstrates loading a PDF, searching for specific text with a case‑insensitive absorber,
+// replacing each occurrence, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

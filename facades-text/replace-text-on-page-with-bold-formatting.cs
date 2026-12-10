@@ -1,3 +1,10 @@
+// Replace Text on Specific PDF Page with Bold Formatting
+//
+// Shows how to load a PDF, locate the word "Draft" on page eight, replace it with "Final" while
+// applying bold formatting, count the replacements, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

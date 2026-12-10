@@ -1,3 +1,10 @@
+// Apply Background Stamp to Page 38 of a PDF
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileStamp to add a background stamp taken from page
+// 38 of the same document, applying it only to that page and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

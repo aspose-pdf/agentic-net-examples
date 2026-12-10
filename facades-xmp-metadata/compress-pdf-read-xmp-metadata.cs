@@ -1,3 +1,10 @@
+// Compress PDF with High Compression and Read XMP Metadata
+//
+// The example loads a PDF, applies high‑compression optimization settings, saves the compressed
+// file, and then reads and prints any XMP metadata stored in the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

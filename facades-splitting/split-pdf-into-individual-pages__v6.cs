@@ -1,3 +1,10 @@
+// Split PDF into Individual Pages and Rename Files
+//
+// Demonstrates how to split a PDF into separate page files using Aspose.Pdf.Facades.PdfFileEditor
+// and rename the generated files to a custom "Page_{index}.pdf" pattern.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

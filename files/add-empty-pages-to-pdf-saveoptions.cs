@@ -1,3 +1,10 @@
+// Add Empty Pages to PDF Using SaveOptions
+//
+// The example loads an existing PDF, appends two blank pages, and saves the modified document using
+// the Document.Save overload that accepts a PdfSaveOptions object.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // All SaveOptions subclasses are in this namespace

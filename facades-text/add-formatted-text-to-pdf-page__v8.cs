@@ -1,3 +1,10 @@
+// Add Formatted Text to Specific PDF Page Using PdfFileMend
+//
+// Shows how to bind a PDF, create a FormattedText with line breaks, place it on page 37 inside a
+// defined rectangle, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

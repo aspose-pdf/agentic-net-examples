@@ -1,3 +1,10 @@
+// Add Footer Date Stamp to Last PDF Page
+//
+// Shows how to insert a footer stamp with the current date (MM-dd-yyyy) on the last page of a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

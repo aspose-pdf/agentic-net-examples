@@ -1,3 +1,10 @@
+// Apply Custom Border Stamp to PDF Pages
+//
+// Shows how to add a text annotation with a colored, thick border to each page of a PDF to
+// highlight important sections.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

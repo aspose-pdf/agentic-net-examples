@@ -1,3 +1,10 @@
+// Add Image Stamp and Page Numbers to PDF
+//
+// Demonstrates how to bind a PDF with PdfFileStamp, apply an image stamp to every page, add default
+// page numbers, and save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

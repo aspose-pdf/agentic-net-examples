@@ -1,3 +1,10 @@
+// Batch Apply Rotated Text Stamp to PDFs
+//
+// Demonstrates iterating over PDF files on a network share, adding a 45‑degree "CONFIDENTIAL" text
+// stamp to every page, and saving the stamped PDFs to an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Create PDF with Varied Text Sizes and Embedded Font
+//
+// The example creates a PDF document, adds a page, embeds the Arial font, and inserts three
+// TextFragment objects with different font sizes at specific positions before saving the file as
+// VariedText.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Fonts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

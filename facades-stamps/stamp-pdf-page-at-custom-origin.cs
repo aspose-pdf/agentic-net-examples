@@ -1,3 +1,11 @@
+// Stamp PDF Page at Custom Origin Using PdfFileStamp
+//
+// Loads a PDF, retrieves the height of page 29, sets a stamp origin 50 units from the left and 50
+// units from the top edge, applies the stamp to page 29, and saves the stamped document using the
+// PdfFileStamp facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

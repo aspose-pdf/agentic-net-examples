@@ -1,3 +1,10 @@
+// Add Stamp to PDF Page at Specific Coordinates
+//
+// Demonstrates how to load a PDF, create a stamp from a specific page, set its origin to (10,10) on
+// page 31, and save the stamped document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Add Header and Footer Pages to PDF
+//
+// Demonstrates opening an existing PDF, adding separate pages for a header and a footer using
+// TextFragment, and saving the result as a new document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

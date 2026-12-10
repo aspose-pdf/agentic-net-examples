@@ -1,3 +1,10 @@
+// Add Text Stamp with Background to PDF
+//
+// Loads a PDF, creates a text stamp at a specific origin with a background flag, and saves the
+// stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // System.Drawing.Color, etc.

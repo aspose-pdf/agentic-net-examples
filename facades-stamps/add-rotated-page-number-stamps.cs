@@ -1,3 +1,10 @@
+// Add Rotated Page Number Stamps to PDF
+//
+// Demonstrates loading a PDF, iterating through all pages, creating a TextStamp with a 45° rotation
+// for the page number, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

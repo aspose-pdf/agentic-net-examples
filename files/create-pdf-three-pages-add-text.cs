@@ -1,3 +1,10 @@
+// Create PDF with Three Pages and Add Text
+//
+// Shows how to create a PDF document, add three pages, write 'Top', 'Middle', and 'Bottom' on each
+// respective page, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

@@ -1,3 +1,10 @@
+// Add Background Text Stamp to Odd Pages of a PDF
+//
+// Demonstrates loading a PDF, creating a semi‑transparent text stamp, applying it as a background
+// to every odd‑numbered page, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

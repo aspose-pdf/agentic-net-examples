@@ -1,3 +1,10 @@
+// Apply Sized Stamp to a PDF Page
+//
+// Demonstrates loading a PDF, creating a stamp from another page, setting its size to 300 × 300
+// points, applying it to page 36, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

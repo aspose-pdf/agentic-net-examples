@@ -1,3 +1,10 @@
+// Add Text Stamp to Specific PDF Pages
+//
+// Demonstrates loading a PDF with PdfFileStamp, creating a formatted text stamp, applying it to
+// pages 2, 4, and 6 in the foreground, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Creator Metadata to PDF Document
+//
+// Shows how to create a reusable extension method that sets the Creator metadata on an
+// Aspose.Pdf.Document, which is saved with the PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades XMP metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

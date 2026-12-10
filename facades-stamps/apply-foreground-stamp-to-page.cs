@@ -1,3 +1,10 @@
+// Apply Foreground Stamp to Specific PDF Page
+//
+// Demonstrates loading a PDF, configuring a Stamp with IsBackground set to false and zero rotation,
+// applying it only to page 39, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

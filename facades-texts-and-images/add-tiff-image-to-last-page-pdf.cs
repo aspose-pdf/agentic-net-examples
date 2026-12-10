@@ -1,3 +1,10 @@
+// Add TIFF Image to Last PDF Page with PdfFileMend
+//
+// Shows how to use Aspose.Pdf.Facades.PdfFileMend to insert a TIFF image onto the last page of an
+// existing PDF without altering the original content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades texts and images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

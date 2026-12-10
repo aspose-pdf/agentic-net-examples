@@ -1,3 +1,10 @@
+// Apply Full-Page Stamp to a Specific PDF Page
+//
+// Demonstrates how to load a PDF, retrieve the dimensions of page 38, create a stamp that covers
+// the entire page, and apply it only to that page using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Image and Text Stamps to PDF Pages
+//
+// Demonstrates how to place a company logo image and a bold 'Confidential' text stamp on every page
+// of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

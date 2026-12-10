@@ -1,3 +1,10 @@
+// Apply Sized Image Stamp to a PDF Page
+//
+// Loads a PDF, computes half the page width and a quarter of the page height for page 34, creates
+// an image stamp of that size, and saves the document with the stamp applied.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

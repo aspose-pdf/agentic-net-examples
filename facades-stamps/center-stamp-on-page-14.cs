@@ -1,3 +1,10 @@
+// Center a Stamp on Page 14 of a PDF
+//
+// Shows how to load a PDF, compute the centre of page 14, and apply a stamp whose origin is set to
+// that centre using Aspose.Pdf.Facades.PdfFileStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

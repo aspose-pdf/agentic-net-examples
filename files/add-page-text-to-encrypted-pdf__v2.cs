@@ -1,3 +1,10 @@
+// Add Page and Text to Encrypted PDF
+//
+// Shows how to open an encrypted PDF with a password using Aspose.Pdf, add a new page, insert a
+// text fragment, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Files), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

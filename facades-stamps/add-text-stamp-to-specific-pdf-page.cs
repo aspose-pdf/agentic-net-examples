@@ -1,3 +1,10 @@
+// Add Text Stamp to Specific PDF Page
+//
+// Shows how to load a PDF, place a foreground text stamp at coordinates (200,100) on page 2, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

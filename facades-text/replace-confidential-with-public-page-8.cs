@@ -1,3 +1,10 @@
+// Replace 'Confidential' with 'Public' on Page 8 and Apply Formatting
+//
+// Shows how to search for a specific word on a particular PDF page, replace it with new text, and
+// apply italic magenta styling using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

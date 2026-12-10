@@ -1,3 +1,10 @@
+// Replace 'Approved' with 'Rejected' on Page 2 and Apply Bold Style
+//
+// Demonstrates loading a PDF, locating the word "Approved" on the second page, replacing it with
+// "Rejected", applying a bold font style, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

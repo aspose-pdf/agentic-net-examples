@@ -1,3 +1,10 @@
+// Add Formatted Text to PDF Using PdfFileMend
+//
+// Shows how to bind an existing PDF with PdfFileMend, create a FormattedText object, place "Hello
+// World" at (100,100) on page one, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;
