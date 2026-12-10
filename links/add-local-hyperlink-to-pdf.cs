@@ -1,3 +1,10 @@
+// Add Local Hyperlink to PDF Using TextFragment and LinkAnnotation
+//
+// Demonstrates loading a PDF, creating a visible TextFragment hyperlink, attaching a LinkAnnotation
+// with a GoToAction to page 15, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

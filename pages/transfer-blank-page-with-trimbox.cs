@@ -1,3 +1,10 @@
+// Transfer Blank Page with TrimBox Between PDFs
+//
+// Demonstrates adding an empty page, copying its TrimBox from page 7, moving the page to another
+// PDF, and saving both documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Remove PDF Keywords Metadata
+//
+// Demonstrates how to clear the Keywords field in a PDF's document information, save the updated
+// file, and retrieve the XMP metadata to verify the change.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

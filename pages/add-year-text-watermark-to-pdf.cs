@@ -1,3 +1,10 @@
+// Add Yearly Text Watermark to PDF Pages
+//
+// Shows how to create a text watermark that includes the current year and apply it to every page of
+// a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

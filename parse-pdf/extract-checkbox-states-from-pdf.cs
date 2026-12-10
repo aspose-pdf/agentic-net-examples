@@ -1,3 +1,10 @@
+// Extract Checkbox States from PDF AcroForm
+//
+// The example loads a PDF, iterates through its AcroForm fields, gathers the checked state of each
+// checkbox, and outputs the results as a JSON boolean array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

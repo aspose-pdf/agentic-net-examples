@@ -1,3 +1,10 @@
+// Parallel PDF Text Extraction with Aspose.Pdf
+//
+// Shows how to extract text from multiple PDF files concurrently using Parallel.ForEach and
+// Aspose.Pdf's Document and TextAbsorber, storing results in a thread‑safe dictionary.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Concurrent;

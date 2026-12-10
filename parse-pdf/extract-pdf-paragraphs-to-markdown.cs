@@ -1,3 +1,10 @@
+// Extract PDF Text to Markdown with Indentation Preservation
+//
+// Shows how to load a PDF, extract positioned text fragments using Aspose.Pdf, calculate
+// indentation, and write the content to a markdown file while keeping paragraph indentation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

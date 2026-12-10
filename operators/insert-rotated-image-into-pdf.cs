@@ -1,3 +1,10 @@
+// Insert Rotated Image into PDF using Graphics Operators
+//
+// Demonstrates adding an image to an existing PDF page, rotating it with a transformation matrix,
+// and correctly managing graphics state using GSave and GRestore operators.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

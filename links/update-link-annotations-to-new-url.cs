@@ -1,3 +1,10 @@
+// Update Link Annotations to New URL in PDF
+//
+// Shows how to iterate through a PDF's link annotations, replace each annotation's action with a
+// GoToURIAction that points to a new web address, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

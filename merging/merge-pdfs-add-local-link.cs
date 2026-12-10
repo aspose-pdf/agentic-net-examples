@@ -1,3 +1,10 @@
+// Merge PDFs and Add Local Page Link
+//
+// Shows how to merge two PDF files and create a clickable link on the first page that jumps to the
+// third page of the merged document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

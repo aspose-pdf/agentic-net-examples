@@ -1,3 +1,10 @@
+// Place Image on PDF Page Using ConcatenateMatrix and Do Operators
+//
+// Demonstrates how to add an image to a PDF page, translate its position with the ConcatenateMatrix
+// operator, draw it using the Do operator, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

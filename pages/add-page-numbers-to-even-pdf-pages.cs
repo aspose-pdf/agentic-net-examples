@@ -1,3 +1,10 @@
+// Add Page Numbers to Even PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and insert page numbers only
+// on even-numbered pages before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

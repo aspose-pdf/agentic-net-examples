@@ -1,3 +1,10 @@
+// Set PDF Author and Custom XMP Audit Property
+//
+// Demonstrates how to modify a PDF's built‑in Author metadata and add a custom XMP audit:reviewed
+// property, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

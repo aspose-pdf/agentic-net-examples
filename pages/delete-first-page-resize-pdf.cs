@@ -1,3 +1,10 @@
+// Delete First Page and Resize Remaining Page in PDF
+//
+// Shows how to open a PDF with Aspose.Pdf, delete the first page, resize the new first page to 500
+// × 700 points, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

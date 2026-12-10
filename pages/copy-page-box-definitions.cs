@@ -1,3 +1,10 @@
+// Copy Page Box Definitions to a New PDF Page
+//
+// Demonstrates how to create a PDF, add an empty page, copy its ArtBox, BleedBox, CropBox, MediaBox
+// and TrimBox from another page, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

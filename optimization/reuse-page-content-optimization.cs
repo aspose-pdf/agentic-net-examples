@@ -1,3 +1,10 @@
+// Reuse Page Content Streams in PDF Optimization
+//
+// Demonstrates how to open a PDF, enable reuse of page content streams via OptimizationOptions, run
+// OptimizeResources, and save the optimized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

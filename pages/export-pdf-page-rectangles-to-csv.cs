@@ -1,3 +1,10 @@
+// Export PDF Page Rectangles to CSV
+//
+// Demonstrates loading a PDF with Aspose.Pdf, retrieving each page's rectangle coordinates, and
+// writing them to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

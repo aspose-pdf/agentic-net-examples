@@ -1,3 +1,10 @@
+// Append Empty Page and Copy Box Settings from Page 14
+//
+// Demonstrates how to add a new blank page to a PDF, copy the ArtBox, BleedBox, CropBox, MediaBox,
+// and TrimBox from an existing page, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set MediaBox Size for All PDF Pages
+//
+// Loads a PDF, changes each page's MediaBox to a 500 × 700 point rectangle, and saves the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

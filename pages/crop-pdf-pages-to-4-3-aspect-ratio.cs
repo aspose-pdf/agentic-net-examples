@@ -1,3 +1,10 @@
+// Crop PDF Pages to 4:3 Aspect Ratio
+//
+// Shows how to adjust each page's CropBox to achieve a fixed 4:3 aspect ratio for presentation
+// slides using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

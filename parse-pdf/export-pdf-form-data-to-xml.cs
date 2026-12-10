@@ -1,3 +1,10 @@
+// Export PDF Form Data to XML via MemoryStream
+//
+// Loads a PDF containing form fields, builds an XML representation of the form data, writes it to a
+// MemoryStream, and prints the resulting XML.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

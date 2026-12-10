@@ -1,3 +1,11 @@
+// Link Duplicate Streams During PDF Optimization
+//
+// Demonstrates how to enable linking of duplicate streams in a PDF by setting
+// OptimizationOptions.LinkDuplicateStreams and applying OptimizeResources, then saving the
+// optimized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

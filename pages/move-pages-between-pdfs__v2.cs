@@ -1,3 +1,10 @@
+// Move Pages Between PDFs and Delete from Source
+//
+// Shows how to extract pages 7‑9 from a source PDF, append them to another PDF, remove the original
+// pages, and save both updated documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

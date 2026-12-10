@@ -1,3 +1,10 @@
+// Merge Multiple PDFs into a Single Document
+//
+// Shows how to load three PDF files, append their pages to a target document using Aspose.Pdf, and
+// save the combined PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

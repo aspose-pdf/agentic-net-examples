@@ -1,3 +1,10 @@
+// Duplicate PDF Author into XMP dc:creator
+//
+// Loads a PDF, reads the document's Author from the Info dictionary, copies it into the XMP Dublin
+// Core creator field, and saves the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

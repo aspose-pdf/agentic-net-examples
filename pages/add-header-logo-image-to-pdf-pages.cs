@@ -1,3 +1,10 @@
+// Add Header Logo to PDF Pages
+//
+// Shows how to insert a left‑aligned logo image as a header on every page of a PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

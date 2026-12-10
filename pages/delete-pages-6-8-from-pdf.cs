@@ -1,3 +1,10 @@
+// Delete Pages 6‑8 from a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, removing pages 6 through 8 in descending order, and
+// saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

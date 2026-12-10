@@ -1,3 +1,10 @@
+// Trim PDF Pages Using Aspose.Pdf Trim Method with Dynamic Fallback
+//
+// Shows how to load a PDF, attempt to trim white‑space from each page using Aspose.Pdf's Trim()
+// method via dynamic invocation, handle missing method gracefully, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

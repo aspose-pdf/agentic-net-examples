@@ -1,3 +1,10 @@
+// Write PDF Subject and XMP Category to Text File
+//
+// The example loads a PDF, reads the document's Subject from the Info dictionary and a custom XMP
+// property (myNs:category) from the Metadata dictionary, then writes both values to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // XmpValue resides directly in this namespace

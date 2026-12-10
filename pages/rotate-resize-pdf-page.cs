@@ -1,3 +1,10 @@
+// Rotate and Resize PDF Page
+//
+// Shows how to open a PDF, rotate the first page 90 degrees clockwise, change its size to 300 × 400
+// points, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add GoTo Link Annotation with XYZ Destination
+//
+// Demonstrates how to add a link annotation to a PDF page that uses a GoToAction with an XYZ
+// explicit destination to jump to page 5 at specific coordinates.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

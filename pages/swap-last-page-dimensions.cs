@@ -1,3 +1,10 @@
+// Swap Width and Height of Last PDF Page
+//
+// Loads a PDF, swaps the width and height of the last page by exchanging the MediaBox dimensions,
+// and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

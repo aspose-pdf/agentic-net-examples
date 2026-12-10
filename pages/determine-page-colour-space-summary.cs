@@ -1,3 +1,10 @@
+// Determine PDF Page Colour Space and Summarize by Type
+//
+// Opens a PDF, inspects each page's resources to infer the colour space (CMYK, RGB, Gray, or
+// Unknown), groups pages by colour type, and prints a summary report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Insert Page Numbers with Leading Zeros in PDF
+//
+// Shows how to add sequential page numbers to each page of a PDF, formatting single‑digit numbers
+// with a leading zero, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

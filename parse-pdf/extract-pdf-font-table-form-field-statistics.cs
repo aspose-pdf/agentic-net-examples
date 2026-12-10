@@ -1,3 +1,10 @@
+// Extract Font, Form Field, and Table Counts from PDF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf and log the number of fonts, AcroForm fields, and
+// tagged tables found in each document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extend BleedBox Beyond CropBox in PDF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, read each page's CropBox, create a BleedBox that
+// extends 5 points on all sides, assign it to the page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

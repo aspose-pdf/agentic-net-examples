@@ -1,3 +1,10 @@
+// Insert Empty Page, Copy CropBox, and Move Between PDFs
+//
+// Shows how to insert a blank page at a specific index, copy its CropBox from another page,
+// transfer the page to a different PDF, and save both documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

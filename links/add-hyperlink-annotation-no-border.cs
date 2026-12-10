@@ -1,3 +1,10 @@
+// Add Hyperlink Annotation with No Border to PDF
+//
+// Demonstrates loading a PDF, creating a link annotation that points to an external URL, setting
+// its border width to zero, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

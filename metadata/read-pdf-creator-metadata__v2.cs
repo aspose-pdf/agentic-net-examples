@@ -1,3 +1,10 @@
+// Read PDF Creator Metadata and Save to Text File
+//
+// The example loads a PDF file, extracts the Creator value from its Info dictionary, and writes the
+// value to a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

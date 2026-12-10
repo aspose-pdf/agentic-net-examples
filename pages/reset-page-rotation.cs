@@ -1,3 +1,10 @@
+// Restore PDF Page Rotation
+//
+// Demonstrates how to reset a previously rotated PDF page to its original orientation using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Delete Page 8 and Resize Page 9 in PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, delete a specific page, change the dimensions of another
+// page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

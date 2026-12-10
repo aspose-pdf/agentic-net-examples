@@ -1,3 +1,10 @@
+// Remove Fill and Stroke Operators from PDF Pages
+//
+// Demonstrates how to open a PDF, iterate through each page's content operators, delete any Fill or
+// Stroke operators, and save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

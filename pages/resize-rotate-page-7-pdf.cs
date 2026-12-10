@@ -1,3 +1,10 @@
+// Resize and Rotate Page 7 of a PDF
+//
+// Shows how to open a PDF, set page 7 size to 400 × 600 points, rotate it 90 degrees clockwise, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Link URIs from PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, access a specific page, filter LinkAnnotation objects,
+// retrieve their URI actions, and write the extracted URLs to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

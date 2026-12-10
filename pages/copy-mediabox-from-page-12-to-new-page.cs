@@ -1,3 +1,10 @@
+// Copy MediaBox from Page 12 to a New Empty PDF Page
+//
+// Loads an existing PDF, adds an empty page, copies the MediaBox rectangle from page 12 to the new
+// page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

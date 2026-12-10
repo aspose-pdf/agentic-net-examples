@@ -1,3 +1,10 @@
+// Create and Place XForm with Transformation in PDF
+//
+// Demonstrates how to create a form XObject (XForm), add drawing operators to its content, register
+// it in page resources, and place it on a page using a transformation matrix before saving the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Operators;

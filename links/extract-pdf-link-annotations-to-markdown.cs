@@ -1,3 +1,10 @@
+// Extract Link Annotations from PDF Page to Markdown
+//
+// Loads a PDF, selects page 8, extracts all link annotations that contain external URI actions, and
+// saves them as a markdown list of hyperlinks.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

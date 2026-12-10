@@ -1,3 +1,10 @@
+// Insert Image with GSave and GRestore Operators
+//
+// Shows how to add an image to a PDF page, encapsulating the drawing commands between GSave and
+// GRestore operators and applying a transformation matrix before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

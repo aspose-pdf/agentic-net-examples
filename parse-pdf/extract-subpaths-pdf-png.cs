@@ -1,3 +1,10 @@
+// Extract Vector Subpaths as PNG Images
+//
+// Demonstrates how to use GraphicsAbsorber to capture each vector subpath on PDF pages, render them
+// on a temporary page, and export each as an individual PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Delete Non-Consecutive Pages from PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, removing pages 3, 6, and 9, and saving the result as
+// a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

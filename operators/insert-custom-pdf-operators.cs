@@ -1,3 +1,10 @@
+// Insert Custom PDF Operators into a Page
+//
+// Demonstrates how to access a page's content stream, insert low‑level PDF graphics operators (q,
+// rg, re, f, Q) using Aspose.Pdf.Operators, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

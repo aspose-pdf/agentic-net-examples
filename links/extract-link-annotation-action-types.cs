@@ -1,3 +1,10 @@
+// Extract Link Annotation Action Types from PDF
+//
+// Loads a PDF, iterates through its pages, selects LinkAnnotation objects, records each link's
+// concrete action type, and writes the list to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

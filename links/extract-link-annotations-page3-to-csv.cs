@@ -1,3 +1,10 @@
+// Extract Link URLs from Page 3 to CSV
+//
+// Loads a PDF, selects page 3, extracts all LinkAnnotation URLs (GoToURIAction) and writes them to
+// a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

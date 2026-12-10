@@ -1,3 +1,10 @@
+// Add Hyperlink to PDF Page and Hide Its Border
+//
+// Loads a PDF, creates a link annotation on page 7 that navigates to the same page, hides the
+// annotation border, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

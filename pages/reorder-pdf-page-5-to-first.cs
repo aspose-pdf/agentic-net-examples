@@ -1,3 +1,10 @@
+// Reorder PDF Page 5 to First Position
+//
+// Demonstrates how to move page 5 of a PDF to the first position using Aspose.Pdf, then saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

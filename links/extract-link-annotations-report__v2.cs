@@ -1,3 +1,10 @@
+// Extract Link Annotations and Export to Text Report
+//
+// Loads a PDF, iterates through its pages to find LinkAnnotation objects, extracts their action
+// details, and writes a plain‑text report summarizing each link.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Update PDF Creator Metadata
+//
+// Shows how to set the Creator field in a PDF's document information using Aspose.Pdf and save the
+// modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

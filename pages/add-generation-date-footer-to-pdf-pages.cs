@@ -1,3 +1,10 @@
+// Add Generation Date Footer to PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, create a TextFragment containing the current date, add
+// it as a footer to each page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

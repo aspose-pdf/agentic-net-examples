@@ -1,3 +1,10 @@
+// Copy XMP dc:title to PDF Document Title
+//
+// Shows how to read the XMP dc:title metadata from a PDF, assign it to the document's Info.Title
+// property, and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

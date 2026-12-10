@@ -1,3 +1,10 @@
+// Set PDF Page Background Color Using CMYK Values
+//
+// Demonstrates loading a PDF with Aspose.Pdf, creating a CMYK color, applying it as the background
+// for each page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

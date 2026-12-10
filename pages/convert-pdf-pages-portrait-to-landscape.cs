@@ -1,3 +1,10 @@
+// Convert PDF Pages from Portrait to Landscape
+//
+// Shows how to change each PDF page to landscape orientation by swapping the MediaBox width and
+// height using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Swap Last Page Dimensions and Set TrimBox
+//
+// Loads a PDF, swaps the width and height of the last page, assigns a new TrimBox rectangle
+// (100,100,500,700), and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

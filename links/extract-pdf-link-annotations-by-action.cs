@@ -1,3 +1,10 @@
+// Extract PDF Link Annotations by Action Type to XML
+//
+// Loads a PDF, extracts all LinkAnnotation objects from page 23, groups them by the concrete action
+// type (e.g., GoToURIAction, GoToAction) and writes the details to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

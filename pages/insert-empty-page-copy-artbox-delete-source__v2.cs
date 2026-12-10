@@ -1,3 +1,10 @@
+// Insert Empty Page, Copy ArtBox, and Delete Source Page
+//
+// Demonstrates how to insert a blank page at a specific position, copy the ArtBox from another page
+// to the new page, and then remove the original source page, saving the PDF after each operation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

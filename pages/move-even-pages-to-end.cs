@@ -1,3 +1,10 @@
+// Reorder PDF Pages: Move Even Pages to End
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, reorder its pages by placing all odd‑numbered
+// pages first and then the even‑numbered pages, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

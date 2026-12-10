@@ -1,3 +1,10 @@
+// Export PDF Form Fields to XML
+//
+// Loads a PDF document, extracts its form fields, creates an XML representation with field names
+// and values, and writes the XML to a file using a FileStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

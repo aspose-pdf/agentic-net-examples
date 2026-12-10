@@ -1,3 +1,10 @@
+// Update PDF Author Metadata
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, modify the Author metadata field, and save the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

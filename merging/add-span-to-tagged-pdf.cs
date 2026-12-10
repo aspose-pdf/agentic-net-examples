@@ -1,3 +1,10 @@
+// Add Span Element to Tagged PDF
+//
+// Demonstrates loading a PDF, accessing its tagged content, creating a Span element, appending it
+// to the root structure, and saving the updated tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Retrieve First PDF Page Size and Write to Text File
+//
+// Opens a PDF document, obtains the width and height of the first page using GetPageRect, and saves
+// the dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Custom XMP Metadata to PDF
+//
+// Demonstrates registering a custom namespace, adding an XMP property (hr:policy="Leave") to a PDF,
+// and saving the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

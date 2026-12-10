@@ -1,3 +1,10 @@
+// Rotate PDF Pages by Configurable Angles
+//
+// Demonstrates rotating individual PDF pages using Aspose.Pdf by reading rotation angles from a
+// dictionary and applying the corresponding Rotation enum.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

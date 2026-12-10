@@ -1,3 +1,10 @@
+// Insert Empty Page at Specific Index in PDF
+//
+// Demonstrates how to insert a blank page at position 10 of an existing PDF using Aspose.Pdf and
+// then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

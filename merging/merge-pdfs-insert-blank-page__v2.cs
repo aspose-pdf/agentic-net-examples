@@ -1,3 +1,10 @@
+// Merge PDFs and Insert Blank Page Before Last Page
+//
+// Demonstrates how to merge two PDF documents using Aspose.Pdf, insert a blank page before the
+// final page, and save the combined file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

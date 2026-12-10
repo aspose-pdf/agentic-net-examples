@@ -1,3 +1,10 @@
+// Set TrimBox for All PDF Pages
+//
+// Loads a PDF, assigns a TrimBox rectangle of 0,0,400,600 to each page, and saves the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;                     // Core PDF API

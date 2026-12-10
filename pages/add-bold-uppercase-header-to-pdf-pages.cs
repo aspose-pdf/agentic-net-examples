@@ -1,3 +1,10 @@
+// Add Bold Header to Each PDF Page
+//
+// Shows how to open a PDF, loop through all pages, and insert a bold uppercase header near the top
+// of each page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

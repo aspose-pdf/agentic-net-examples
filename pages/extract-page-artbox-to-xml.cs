@@ -1,3 +1,10 @@
+// Extract Page ArtBox Dimensions to XML
+//
+// Loads a PDF, iterates through each page, retrieves the ArtBox (or MediaBox) dimensions, and
+// writes the page number and box coordinates to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

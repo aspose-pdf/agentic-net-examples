@@ -1,3 +1,10 @@
+// Prepend Prefix to PDF Title Metadata
+//
+// Demonstrates how to read a PDF's existing title, prepend a custom prefix, update both the Info
+// dictionary and XMP dc:title metadata, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

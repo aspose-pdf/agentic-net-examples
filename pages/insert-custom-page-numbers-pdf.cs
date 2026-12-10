@@ -1,3 +1,10 @@
+// Add Page Numbers with Custom Separator to PDF
+//
+// Demonstrates how to load a PDF, iterate through its pages, and insert a page‑number string
+// formatted as "current/total" at the bottom‑right of each page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

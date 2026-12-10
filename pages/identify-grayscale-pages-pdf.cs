@@ -1,3 +1,10 @@
+// Identify Grayscale Pages in a PDF and Export Their Indices
+//
+// The example scans each page of a PDF, checks the colour space of embedded images via reflection,
+// and writes the 1‑based indices of grayscale pages to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

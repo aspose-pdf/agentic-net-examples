@@ -1,3 +1,10 @@
+// Move PDF Page and Copy CropBox
+//
+// Demonstrates how to move a page from one PDF to another, copy the CropBox from another page, and
+// save the modified documents using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

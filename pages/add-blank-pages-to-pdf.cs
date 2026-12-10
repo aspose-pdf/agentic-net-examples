@@ -1,3 +1,10 @@
+// Add Blank Pages to PDF
+//
+// Shows how to load an existing PDF, append three blank pages sequentially, and save the expanded
+// document to a new file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Find Pages with Different TrimBox and MediaBox
+//
+// The example loads a PDF, compares each page's TrimBox to its MediaBox, and writes the numbers of
+// pages where they differ to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Add HTML Header with CSS to First Three PDF Pages
+//
+// Demonstrates how to insert an HTML fragment containing CSS‑styled header text into the first
+// three pages of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

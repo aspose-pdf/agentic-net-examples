@@ -1,3 +1,10 @@
+// Combine Form Data from Multiple PDFs into JSON
+//
+// Loads several PDF files, extracts all AcroForm field names and values using Aspose.Pdf, and
+// writes the combined data as a JSON array for batch processing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

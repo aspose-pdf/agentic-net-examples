@@ -1,3 +1,10 @@
+// Extract Selected Radio Button Values and Labels from PDF Form
+//
+// Demonstrates opening a PDF with Aspose.Pdf, iterating over form fields, identifying radio button
+// groups, and mapping the selected export value to its visible label.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

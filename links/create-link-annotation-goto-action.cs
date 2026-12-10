@@ -1,3 +1,10 @@
+// Create Link Annotation with GoTo Action to a Specific Page Position
+//
+// Demonstrates how to add a clickable link annotation that jumps to page two at coordinates
+// (50,750) using a GoToAction with XYZExplicitDestination, and then saves the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

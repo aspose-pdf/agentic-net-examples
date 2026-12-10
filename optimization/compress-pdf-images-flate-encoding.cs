@@ -1,3 +1,10 @@
+// Compress PDF Images with Flate Encoding
+//
+// Demonstrates loading a PDF, configuring ImageCompressionOptions to use Flate encoding, optimizing
+// resources, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

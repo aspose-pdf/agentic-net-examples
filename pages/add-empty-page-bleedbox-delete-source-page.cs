@@ -1,3 +1,10 @@
+// Add Empty Page with BleedBox and Delete Source Page
+//
+// Shows how to copy the BleedBox from page 21, add an empty page with that BleedBox, then delete
+// the original page and save both the intermediate and final PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

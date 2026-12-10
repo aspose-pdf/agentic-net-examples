@@ -1,3 +1,10 @@
+// Sum Numeric TextBox Fields in PDF
+//
+// Loads a PDF, iterates through form fields, parses numeric values from text box fields, calculates
+// their sum, and writes the total back to a designated field.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.Globalization;
 using System.IO;

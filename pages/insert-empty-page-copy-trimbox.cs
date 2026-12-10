@@ -1,3 +1,10 @@
+// Insert Empty Page and Copy TrimBox from Another Page
+//
+// Demonstrates how to add a new blank page to a PDF, copy the TrimBox dimensions from an existing
+// page (page 6), and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

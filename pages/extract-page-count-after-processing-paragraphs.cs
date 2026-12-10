@@ -1,3 +1,10 @@
+// Extract PDF Page Count After Processing Paragraphs
+//
+// The example opens a PDF with Aspose.Pdf, runs ProcessParagraphs to update the layout, retrieves
+// the resulting page count, and writes the count to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

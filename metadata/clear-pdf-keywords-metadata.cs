@@ -1,3 +1,10 @@
+// Clear PDF Keywords Metadata and Verify
+//
+// Demonstrates how to remove the Keywords metadata from a PDF using Aspose.Pdf, save the updated
+// document, and verify the change by writing a result file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

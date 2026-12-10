@@ -1,3 +1,10 @@
+// Move Page 12 to Position 4 in a PDF
+//
+// Demonstrates how to reorder a specific page within a PDF by removing it and inserting it at a new
+// 1‑based index using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

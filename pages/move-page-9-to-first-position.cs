@@ -1,3 +1,10 @@
+// Move Page 9 to First Position in PDF
+//
+// Shows how to relocate a specific page (page 9) to the beginning of a PDF document using
+// Aspose.Pdf's page collection operations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core Aspose.Pdf namespace

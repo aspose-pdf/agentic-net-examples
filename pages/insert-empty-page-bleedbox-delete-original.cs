@@ -1,3 +1,10 @@
+// Insert Empty Page with BleedBox and Delete Original Page
+//
+// Loads a PDF, copies the BleedBox from page 27, inserts a blank page at index 3 with that
+// BleedBox, removes the original page 27 (now at index 28), and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

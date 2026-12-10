@@ -1,3 +1,10 @@
+// Update PDF Link Destination to Another Page
+//
+// Shows how to locate a LinkAnnotation in a PDF, replace its action with a GoToAction that points
+// to a different page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

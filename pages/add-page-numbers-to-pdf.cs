@@ -1,3 +1,9 @@
+// Add Centered Page Numbers to PDF
+//
+// Demonstrates how to add a centered page‑number stamp to each page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

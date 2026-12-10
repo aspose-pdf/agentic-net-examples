@@ -1,3 +1,10 @@
+// Export PDF Form Data to JSON Byte Array
+//
+// Demonstrates loading a PDF with Aspose.Pdf, extracting AcroForm field names and values,
+// serializing them to JSON, and returning the result as a byte array via a MemoryStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

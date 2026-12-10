@@ -1,3 +1,10 @@
+// Extract, Resize, and Reinsert PDF Pages
+//
+// Demonstrates how to extract a range of pages from a PDF, change each page to A4 size, and insert
+// the modified pages at a new position using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

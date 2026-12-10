@@ -1,3 +1,10 @@
+// Remove Hyperlink Borders on PDF Page 5
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating page 5, iterating its link annotations,
+// setting the border width to zero to hide the hyperlink borders, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

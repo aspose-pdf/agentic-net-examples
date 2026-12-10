@@ -1,3 +1,10 @@
+// Add Blank Pages and Rotate Third Page in PDF
+//
+// Shows how to open an existing PDF, append three blank pages, rotate the third added page 90
+// degrees clockwise, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

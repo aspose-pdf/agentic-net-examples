@@ -1,3 +1,10 @@
+// Reduce PDF File Size by Optimizing Resources
+//
+// Loads a PDF document, calls OptimizeResources to compress images, fonts and other resources, and
+// saves the reduced-size file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

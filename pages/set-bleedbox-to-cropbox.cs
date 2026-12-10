@@ -1,3 +1,9 @@
+// Set BleedBox to CropBox for All PDF Pages
+//
+// Loads a PDF, copies each page's CropBox to its BleedBox, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

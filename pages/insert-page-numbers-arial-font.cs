@@ -1,3 +1,10 @@
+// Add Page Numbers with Arial Font to PDF
+//
+// Demonstrates how to load a PDF, iterate through its pages, and insert sequential page numbers
+// using the Arial font at a custom position, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

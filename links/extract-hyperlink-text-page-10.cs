@@ -1,3 +1,10 @@
+// Extract Hyperlink Texts from Page 10 of a PDF
+//
+// Loads a PDF, iterates over link annotations on page 10, extracts the visible text of each
+// hyperlink, and saves the concatenated results to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

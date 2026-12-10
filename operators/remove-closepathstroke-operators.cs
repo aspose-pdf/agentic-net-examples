@@ -1,3 +1,10 @@
+// Remove ClosePathStroke Operators from PDF Pages
+//
+// Shows how to load a PDF, iterate through each page's operator collection, delete all
+// ClosePathStroke operators, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

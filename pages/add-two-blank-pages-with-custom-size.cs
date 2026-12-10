@@ -1,3 +1,10 @@
+// Add Two Blank Pages with Custom Size to PDF
+//
+// Demonstrates loading an existing PDF, adding two blank pages, setting each page size to 400 × 600
+// points, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

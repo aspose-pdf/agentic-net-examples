@@ -1,3 +1,10 @@
+// Rotate Fourth Page and Add Sized Blank Page
+//
+// The example loads a PDF, rotates the fourth page 90 degrees clockwise, adds a new blank page,
+// sets its dimensions to 300 × 300 points, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

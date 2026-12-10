@@ -1,3 +1,10 @@
+// Extract Graphics from Specific PDF Pages
+//
+// Demonstrates how to use Aspose.Pdf's GraphicsAbsorber to extract graphic objects from selected
+// pages of a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

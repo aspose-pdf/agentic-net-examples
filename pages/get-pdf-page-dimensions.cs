@@ -1,3 +1,10 @@
+// Retrieve Dimensions of Specific PDF Pages
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, access pages 3 and 5, read their width and
+// height, and write the measurements to a text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

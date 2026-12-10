@@ -1,3 +1,10 @@
+// Rotate Seventh PDF Page and Retrieve Its Dimensions
+//
+// The example loads a PDF, rotates page 7 by 90 degrees clockwise, then reads the page's width and
+// height after rotation and writes them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

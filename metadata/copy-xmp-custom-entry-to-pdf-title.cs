@@ -1,3 +1,10 @@
+// Copy XMP Custom Entry to PDF Title
+//
+// Loads a PDF, reads a custom XMP metadata entry named "proj:id", copies its value to the
+// document's Title property, and saves the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract External Links from a Specific PDF Page
+//
+// Loads a PDF, selects page 24, extracts all external URI links from link annotations, and outputs
+// them as a JSON array with the link and page number.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

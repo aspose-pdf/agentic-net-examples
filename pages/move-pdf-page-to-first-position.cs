@@ -1,3 +1,10 @@
+// Move PDF Page to First Position
+//
+// Shows how to copy page 10 before page 1, delete the original page, and save the PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

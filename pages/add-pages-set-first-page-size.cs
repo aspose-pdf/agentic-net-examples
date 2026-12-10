@@ -1,3 +1,10 @@
+// Add Pages and Set First Page Size in PDF
+//
+// Demonstrates how to open an existing PDF, append two blank pages, resize the first page to 400 ×
+// 400 points, and save the result using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

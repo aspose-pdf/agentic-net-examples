@@ -1,3 +1,10 @@
+// Retrieve Even Page Dimensions from PDF
+//
+// Opens a PDF file, extracts the width and height of pages 2, 4, and 6, and writes the dimensions
+// to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

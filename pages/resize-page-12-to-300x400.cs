@@ -1,3 +1,10 @@
+// Resize Page 12 of PDF to 300×400 Points
+//
+// The example loads a PDF, checks that it contains at least twelve pages, changes the size of page
+// 12 to 300 × 400 points, and saves the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

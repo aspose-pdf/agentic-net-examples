@@ -1,3 +1,11 @@
+// Set PDF Subject and Custom XMP Department Code
+//
+// Loads an existing PDF, sets the document's Subject metadata to "Legal", registers a custom XMP
+// namespace and adds a dept:code property with value "LAW", then saves the file as
+// SubjectDeptLaw.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

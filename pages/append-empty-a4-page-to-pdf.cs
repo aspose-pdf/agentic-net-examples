@@ -1,3 +1,10 @@
+// Append Empty A4 Page to PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, add a new blank A4‑sized page at the end of the
+// document, and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

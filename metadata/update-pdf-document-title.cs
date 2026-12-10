@@ -1,3 +1,10 @@
+// Update PDF Document Title
+//
+// Shows how to load a PDF with Aspose.Pdf, change its Info.Title metadata, and save the modified
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Empty Page with CropBox from Another Page and Delete Source
+//
+// Demonstrates inserting an empty page at a specific index, copying the CropBox from another page,
+// removing the original page, and saving the modified PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

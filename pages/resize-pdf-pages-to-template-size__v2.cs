@@ -1,3 +1,10 @@
+// Resize PDF Pages to Match a Template
+//
+// Shows how to resize every page of a PDF to the width and height of a reference PDF template using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

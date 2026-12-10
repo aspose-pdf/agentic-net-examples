@@ -1,3 +1,10 @@
+// Rotate PDF Pages in Reverse Order
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating its pages from last to first, rotating each
+// page 90 degrees clockwise, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

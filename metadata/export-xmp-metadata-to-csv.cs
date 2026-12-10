@@ -1,3 +1,10 @@
+// Export XMP Metadata to CSV
+//
+// The example loads a PDF with Aspose.Pdf, extracts its XMP metadata packet, parses the XML and
+// writes each leaf element as a key/value pair into a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Add Multiple Empty Pages Sequentially to PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate over a list of page counts, add the specified
+// number of blank pages, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

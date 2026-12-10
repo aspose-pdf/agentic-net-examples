@@ -1,3 +1,10 @@
+// Update PDF Creation Date Metadata
+//
+// Demonstrates how to modify the CreationDate property in a PDF's document information dictionary
+// using Aspose.Pdf and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

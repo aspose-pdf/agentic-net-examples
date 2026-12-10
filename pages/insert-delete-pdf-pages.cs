@@ -1,3 +1,10 @@
+// Insert and Delete PDF Pages with Aspose.Pdf
+//
+// Demonstrates how to insert a blank page at a specific position, delete another page, and save the
+// modified PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

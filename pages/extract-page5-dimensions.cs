@@ -1,3 +1,10 @@
+// Extract Page 5 Dimensions from PDF
+//
+// Loads a PDF, verifies it contains at least five pages, retrieves the width and height of page
+// five, and writes those dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

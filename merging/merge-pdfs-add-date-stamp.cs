@@ -1,3 +1,10 @@
+// Merge PDFs and Add Date Stamp
+//
+// Shows how to merge two PDF documents using Document.Pages.Add, apply a formatted text stamp with
+// the current merge date to each page, and save the combined PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Blank Page After Each PDF Page
+//
+// Shows how to double a PDF's page count by inserting a blank page after every existing page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

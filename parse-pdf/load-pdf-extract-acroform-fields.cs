@@ -1,3 +1,10 @@
+// Load PDF and List AcroForm Fields
+//
+// Shows how to load a PDF with Aspose.Pdf, access its AcroForm collection, and enumerate each form
+// field displaying its hierarchical name and field type.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

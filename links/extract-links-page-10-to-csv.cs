@@ -1,3 +1,11 @@
+// Extract Links from Page 10 of a PDF to CSV
+//
+// Loads a PDF, accesses page 10, iterates over link annotations to retrieve external URLs and
+// internal page destinations, and writes the results to a CSV file with an index and destination
+// column.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

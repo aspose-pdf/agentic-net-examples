@@ -1,3 +1,10 @@
+// Retrieve PDF Form Field by Name using Aspose.Pdf
+//
+// Shows how to load a PDF, access a form field by its name with the Document.Form indexer, and read
+// its value using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Delete Page 6 and Retrieve New Page 6 Dimensions
+//
+// The example loads a PDF, removes the original sixth page, then obtains the width and height of
+// the new sixth page (formerly page 7) and writes those dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

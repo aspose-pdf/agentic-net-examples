@@ -1,3 +1,10 @@
+// Get PDF Page Dimensions and Write to Text File
+//
+// Loads a PDF with Aspose.Pdf, reads the width and height of each page, and writes the dimensions
+// to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,9 @@
+// Create a New PDF with an Empty Page
+//
+// Shows how to create a new PDF document, add a blank page, and save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

@@ -1,3 +1,10 @@
+// Read PDF Page Dimensions with Aspose.Pdf
+//
+// Loads a PDF file, iterates through each page, and logs the page width and height (in points) to
+// the console.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

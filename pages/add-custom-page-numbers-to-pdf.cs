@@ -1,3 +1,9 @@
+// Insert Custom Page Numbers into PDF
+//
+// Shows how to add a "Page X of Y" footer to every page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

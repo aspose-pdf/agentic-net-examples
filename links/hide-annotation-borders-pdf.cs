@@ -1,3 +1,11 @@
+// Hide Borders of Link and FreeText Annotations
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, iterate over its annotations, and hide the visual
+// borders of LinkAnnotation and FreeTextAnnotation by setting the border width to zero before
+// saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

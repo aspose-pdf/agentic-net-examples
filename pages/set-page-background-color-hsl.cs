@@ -1,3 +1,10 @@
+// Set PDF Page Background Color Using HSL
+//
+// Shows how to convert HSL values to RGB, apply the resulting Aspose.Pdf.Color as the background
+// for each page of a PDF, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

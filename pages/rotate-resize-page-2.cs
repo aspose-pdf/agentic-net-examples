@@ -1,3 +1,10 @@
+// Rotate and Resize PDF Page 2
+//
+// Opens a PDF, rotates the second page 90° clockwise, changes its dimensions to 600 × 800 points,
+// and saves the modified document as RotateResize2.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

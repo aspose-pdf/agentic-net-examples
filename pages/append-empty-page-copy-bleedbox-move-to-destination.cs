@@ -1,3 +1,10 @@
+// Append Empty Page, Copy BleedBox, and Move Page Between PDFs
+//
+// Demonstrates adding an empty page to a PDF, copying the BleedBox from an existing page, moving
+// that page to another PDF, and saving both documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

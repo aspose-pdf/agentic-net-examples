@@ -1,3 +1,10 @@
+// Replace LinkAnnotation Action with GoToURIAction
+//
+// Loads a PDF, finds a LinkAnnotation by its rectangle coordinates, replaces its existing action
+// with a GoToURIAction pointing to a URL, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

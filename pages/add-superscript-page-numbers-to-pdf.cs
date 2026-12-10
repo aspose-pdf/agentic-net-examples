@@ -1,3 +1,10 @@
+// Add Superscript Footnote Page Numbers to PDF
+//
+// Loads a PDF, iterates through each page, and inserts a superscript‑styled page number as a
+// footnote positioned near the bottom‑right corner, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

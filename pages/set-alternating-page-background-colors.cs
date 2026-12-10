@@ -1,3 +1,10 @@
+// Set Alternating Page Background Colors in PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, assign LightGray or White as
+// the background color on alternating pages, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

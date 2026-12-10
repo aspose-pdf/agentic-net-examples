@@ -1,3 +1,10 @@
+// Resize Page 5 of PDF to 720×1280 Points
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, verify it has at least five pages, change the
+// size of page five to 720 × 1280 points, and save the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

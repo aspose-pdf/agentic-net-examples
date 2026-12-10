@@ -1,3 +1,10 @@
+// Set Identical Creation and Modification Dates in PDF
+//
+// Demonstrates how to assign the same timestamp to the CreationDate and ModDate metadata of a PDF
+// document using Aspose.Pdf and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

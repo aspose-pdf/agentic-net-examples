@@ -1,3 +1,10 @@
+// Add Empty Page and Reorder PDF Pages
+//
+// Demonstrates how to append an empty page to a PDF, save the intermediate document, then move that
+// page to a specific position and save the final PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

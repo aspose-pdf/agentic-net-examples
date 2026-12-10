@@ -1,3 +1,10 @@
+// Remove Unused Streams from PDF
+//
+// Loads a PDF, configures OptimizationOptions to remove unused streams, applies OptimizeResources,
+// and saves the optimized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Optimization), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

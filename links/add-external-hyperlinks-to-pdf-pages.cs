@@ -1,3 +1,10 @@
+// Add External Hyperlinks to PDF Pages
+//
+// Shows how to load a PDF, create LinkAnnotation objects with GoToURIAction on different pages, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

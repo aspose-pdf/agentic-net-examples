@@ -1,3 +1,10 @@
+// Extract Dimensions of Specific PDF Pages
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, read the MediaBox of pages 4 and 8, calculate
+// their width and height, and write the results to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

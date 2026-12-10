@@ -1,3 +1,9 @@
+// Get Dimensions of PDF Page 6 and Save to JSON
+//
+// Loads a PDF, extracts the width and height of page six, and writes the dimensions to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Add Page Numbers to Odd PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and add a page number text
+// fragment only on odd-numbered pages before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

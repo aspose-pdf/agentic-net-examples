@@ -1,3 +1,10 @@
+// Export PDF Form Data to JSON or XML
+//
+// Demonstrates how to read form fields from a PDF using Aspose.Pdf and write the collected
+// name/value pairs to either a JSON or an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Extract XMP Metadata from PDF to XML
+//
+// Demonstrates how to read the raw XMP packet from a PDF document using Aspose.Pdf and save it as
+// an XML file. The example handles cases where no XMP metadata is present.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

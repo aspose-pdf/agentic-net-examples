@@ -1,3 +1,10 @@
+// Extract Link Annotations from PDF Page to XML
+//
+// Loads a PDF, reads all LinkAnnotation objects on page 4, extracts their target URI and rectangle,
+// and writes the data to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set MediaBox of Last PDF Page
+//
+// Loads a PDF, changes the MediaBox of the last page to a 600 × 800 point rectangle, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

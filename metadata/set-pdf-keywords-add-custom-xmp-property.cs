@@ -1,3 +1,10 @@
+// Set PDF Keywords and Add Custom XMP Property
+//
+// Shows how to assign standard PDF Info keywords, register a custom XMP namespace, add a custom XMP
+// property, and save the PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

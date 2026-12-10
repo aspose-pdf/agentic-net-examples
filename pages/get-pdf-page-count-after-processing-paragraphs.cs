@@ -1,3 +1,10 @@
+// Get PDF Page Count After Processing Paragraphs
+//
+// Loads a PDF, forces paragraph layout calculations with ProcessParagraphs, retrieves the total
+// page count, and writes the count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

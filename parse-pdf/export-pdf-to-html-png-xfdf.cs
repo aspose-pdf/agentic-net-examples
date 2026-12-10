@@ -1,3 +1,10 @@
+// Export PDF to Multiple Formats with Aspose.Pdf
+//
+// Shows how to load a PDF using Aspose.Pdf and export it to HTML, SVG, DOCX, and EPUB, closing each
+// FileStream after the save operation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

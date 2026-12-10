@@ -1,3 +1,10 @@
+// Insert Empty Page and Copy ArtBox/BleedBox from Another Page
+//
+// The example loads an existing PDF, adds a new empty page, copies the ArtBox and BleedBox from
+// page 4 to the new page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

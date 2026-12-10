@@ -1,3 +1,10 @@
+// Get Dimensions of PDF Pages 9 and 10
+//
+// Opens a PDF with Aspose.Pdf, reads the width and height of pages 9 and 10, and writes the
+// measurements to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set PDF Page Background to Transparent
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, set each page's background
+// color to transparent, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

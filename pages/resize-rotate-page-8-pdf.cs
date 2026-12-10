@@ -1,3 +1,10 @@
+// Resize and Rotate Page 8 of a PDF
+//
+// Shows how to open a PDF with Aspose.Pdf, change the size of a specific page, rotate it, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

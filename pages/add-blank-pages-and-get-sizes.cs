@@ -1,3 +1,10 @@
+// Add Blank Pages and Retrieve Their Sizes
+//
+// Loads a PDF, appends three blank pages, writes the width and height of each new page to a text
+// file, and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

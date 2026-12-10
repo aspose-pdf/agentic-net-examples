@@ -1,3 +1,10 @@
+// Merge XMP Metadata with Custom Namespace in PDF
+//
+// Demonstrates how to register a custom XML namespace, add a custom XMP property to an existing
+// PDF, and save the document with the merged metadata using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

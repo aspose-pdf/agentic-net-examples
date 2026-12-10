@@ -1,3 +1,10 @@
+// Insert Blank Page After Page Four in PDF
+//
+// Shows how to insert a new blank page after the fourth page of an existing PDF using Aspose.Pdf
+// and then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

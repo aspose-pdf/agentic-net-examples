@@ -1,3 +1,10 @@
+// Merge PDFs and Insert Blank Pages
+//
+// Demonstrates how to merge three PDF files into a single document using Aspose.Pdf, inserting a
+// blank page after each original PDF before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

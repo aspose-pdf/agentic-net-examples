@@ -1,3 +1,10 @@
+// Insert Empty Page with Custom Size at PDF Start
+//
+// Demonstrates how to add a new blank page with specific dimensions (200 × 300 points) at the
+// beginning of an existing PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

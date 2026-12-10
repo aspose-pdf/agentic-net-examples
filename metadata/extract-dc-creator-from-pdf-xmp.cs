@@ -1,3 +1,10 @@
+// Extract dc:creator from PDF XMP Metadata
+//
+// Demonstrates how to read the XMP packet from a PDF using Aspose.Pdf, parse the Dublin Core
+// creator entries, and write them to a UTF‑8 text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

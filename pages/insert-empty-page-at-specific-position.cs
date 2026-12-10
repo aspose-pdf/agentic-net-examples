@@ -1,3 +1,10 @@
+// Insert Empty Page at Specific Position in PDF
+//
+// Demonstrates opening a PDF with Aspose.Pdf, inserting an empty page at the 1‑based index 15, and
+// saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

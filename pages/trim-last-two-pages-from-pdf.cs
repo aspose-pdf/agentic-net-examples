@@ -1,3 +1,10 @@
+// Trim Last Two Pages from PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, removing the last two pages, and saving the result as
+// a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set PDF Document Title and XMP dc:title Consistently
+//
+// Demonstrates how to assign the same title to the PDF document information and the XMP Dublin Core
+// title (dc:title) and then save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

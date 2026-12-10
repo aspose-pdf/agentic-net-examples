@@ -1,3 +1,10 @@
+// Add Roman Numeral Page Numbers to PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, convert page indices to Roman numerals, and insert them
+// as centered page numbers on the introductory pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

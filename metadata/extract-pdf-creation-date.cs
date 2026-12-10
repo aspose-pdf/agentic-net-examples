@@ -1,3 +1,10 @@
+// Extract PDF Creation Date and Save to Text File
+//
+// Shows how to load a PDF with Aspose.Pdf, read the CreationDate metadata from the document's Info
+// object, and write the value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

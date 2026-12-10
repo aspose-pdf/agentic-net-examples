@@ -1,3 +1,10 @@
+// Extract Links from Page 7 of a PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, access page 7, extract hyperlink annotations, and
+// serialize the URLs to a JSON binary file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

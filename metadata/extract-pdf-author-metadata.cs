@@ -1,3 +1,10 @@
+// Extract PDF Author Metadata to Text File
+//
+// Shows how to load a PDF with Aspose.Pdf, read the Author value from the document's Info metadata,
+// and write it to a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

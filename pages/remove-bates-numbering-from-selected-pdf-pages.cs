@@ -1,3 +1,10 @@
+// Remove Specific Bates Number Stamp from PDF Pages
+//
+// Shows how to locate and delete a Bates numbering StampAnnotation from selected PDF pages using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core PDF API

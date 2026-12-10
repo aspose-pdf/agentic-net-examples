@@ -1,3 +1,10 @@
+// Create XForm and Place on PDF Page
+//
+// Demonstrates how to create a Form XObject (XForm) with Aspose.Pdf, define its drawing using PDF
+// operators, register it in the page resources, and render it on a PDF page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Operators;

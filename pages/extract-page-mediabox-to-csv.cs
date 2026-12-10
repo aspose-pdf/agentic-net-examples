@@ -1,3 +1,10 @@
+// Extract PDF Page MediaBox Dimensions to CSV
+//
+// Loads a PDF, iterates through each page, reads the MediaBox width and height, and writes the page
+// number with those dimensions to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

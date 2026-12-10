@@ -1,3 +1,10 @@
+// Move and Delete Specific PDF Pages
+//
+// Shows how to extract selected pages from a PDF, save them to a new document, and remove those
+// pages from the original using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

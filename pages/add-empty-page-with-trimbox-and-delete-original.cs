@@ -1,3 +1,10 @@
+// Add Empty Page with TrimBox from Page 30 and Delete Original
+//
+// Shows how to copy the TrimBox from page 30 to a newly added empty page at the end of a PDF, then
+// remove the original page 30 and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

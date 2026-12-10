@@ -1,3 +1,10 @@
+// Combine PDF Author and XMP Creator Metadata
+//
+// Opens a PDF, extracts the standard Author property and the XMP dc:creator values, merges them
+// into a distinct list, and writes the combined authors to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

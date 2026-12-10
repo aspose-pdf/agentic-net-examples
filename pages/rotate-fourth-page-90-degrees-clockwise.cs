@@ -1,3 +1,10 @@
+// Rotate Fourth PDF Page by 90 Degrees
+//
+// Loads a PDF, verifies it has at least four pages, rotates page 4 clockwise by 90 degrees, and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Modify Checkbox Appearance and Extract Its Value
+//
+// Demonstrates loading a PDF, changing a checkbox field's border and background colors, setting its
+// checked state, reading the resulting value, and saving the modified document with Aspose.PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

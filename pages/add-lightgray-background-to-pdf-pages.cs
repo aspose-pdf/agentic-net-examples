@@ -1,3 +1,10 @@
+// Add LightGray Background to All PDF Pages
+//
+// Demonstrates how to apply a LightGray background color to every page of a PDF using Aspose.Pdf
+// for consistent branding.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

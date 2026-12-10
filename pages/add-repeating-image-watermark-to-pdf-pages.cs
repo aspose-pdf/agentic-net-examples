@@ -1,3 +1,10 @@
+// Add Repeating Image Watermark to PDF Pages
+//
+// Shows how to load an image, convert its size to PDF points, and stamp it repeatedly in a grid
+// pattern on every page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

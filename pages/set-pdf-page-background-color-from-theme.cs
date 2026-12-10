@@ -1,3 +1,10 @@
+// Apply Theme-Based Background Color to PDF Pages
+//
+// Reads a theme name from a configuration file, maps it to a color, and sets that color as the
+// background for each page in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

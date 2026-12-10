@@ -1,3 +1,10 @@
+// Extract Page 3 from PDF and Save as New PDF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, extract the third page, and save it as a separate
+// PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

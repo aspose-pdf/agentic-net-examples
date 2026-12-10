@@ -1,3 +1,10 @@
+// Retrieve First Five PDF Page Sizes
+//
+// Loads a PDF, reads the width and height of the first up to five pages, and writes the dimensions
+// to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

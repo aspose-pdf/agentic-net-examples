@@ -1,3 +1,10 @@
+// Replace Custom XMP Metadata in PDF
+//
+// Loads a PDF, finds all XMP metadata entries with the "custom:" prefix, replaces their values, and
+// saves the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

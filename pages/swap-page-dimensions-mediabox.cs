@@ -1,3 +1,10 @@
+// Swap Page Dimensions by Modifying MediaBox
+//
+// Shows how to load a PDF, exchange the width and height of the first page by creating a new
+// MediaBox rectangle, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace

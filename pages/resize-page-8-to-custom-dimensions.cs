@@ -1,3 +1,10 @@
+// Resize Page 8 to Custom Dimensions
+//
+// Demonstrates loading a PDF with Aspose.Pdf, changing the size of the eighth page to 700 × 1000
+// points, and saving the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

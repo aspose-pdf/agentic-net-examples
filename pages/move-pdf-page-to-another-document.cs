@@ -1,3 +1,10 @@
+// Move PDF Page Between Documents Preserving Rotation
+//
+// Demonstrates how to transfer a single page from one PDF file to another while keeping its
+// original rotation, size, and other attributes using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

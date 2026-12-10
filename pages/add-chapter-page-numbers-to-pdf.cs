@@ -1,3 +1,10 @@
+// Insert Chapter‑Prefixed Page Numbers into PDF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, iterate through its pages, and add a custom
+// "Chapter X" page number at the bottom center of each page before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

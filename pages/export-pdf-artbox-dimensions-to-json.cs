@@ -1,3 +1,10 @@
+// Export PDF Page ArtBox Dimensions to JSON
+//
+// Reads a PDF, extracts the ArtBox rectangle for each page, and writes the dimensions to a JSON
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

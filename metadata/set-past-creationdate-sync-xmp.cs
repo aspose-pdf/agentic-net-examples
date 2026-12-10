@@ -1,3 +1,10 @@
+// Set Past CreationDate and Sync XMP dc:date
+//
+// Shows how to assign a past CreationDate to a PDF, synchronize it with the XMP dc:date metadata,
+// verify the dates match, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

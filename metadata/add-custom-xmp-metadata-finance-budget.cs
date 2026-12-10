@@ -1,3 +1,10 @@
+// Add Custom XMP Metadata (finance:budget) to PDF
+//
+// Demonstrates how to register a custom XMP namespace, set a custom XMP property (finance:budget),
+// and save the PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

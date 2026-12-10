@@ -1,3 +1,10 @@
+// Delete Page 5 and Resize Page 6 in PDF
+//
+// Shows how to remove a specific page from a PDF and change the dimensions of another page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

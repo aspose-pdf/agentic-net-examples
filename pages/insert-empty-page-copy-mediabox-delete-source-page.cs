@@ -1,3 +1,11 @@
+// Insert Empty Page and Copy MediaBox from Another PDF
+//
+// Demonstrates inserting a blank page at a specific index in a target PDF, copying the MediaBox
+// dimensions from a page in a source PDF, deleting the original source page, and saving both
+// modified documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Move and Reorder PDF Page Using Aspose.Pdf
+//
+// Shows how to extract page 6 from a source PDF, insert it into a destination PDF at position 2,
+// and save both modified documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

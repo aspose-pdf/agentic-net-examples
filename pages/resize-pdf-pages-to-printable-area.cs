@@ -1,3 +1,10 @@
+// Resize PDF Pages to Fit Printable Area
+//
+// Shows how to proportionally scale each page of a PDF to fit within a target printable area (A4
+// size) and center it using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

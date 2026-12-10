@@ -1,3 +1,10 @@
+// Set First Page MediaBox Size
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, change the MediaBox of the first page to a 300 ×
+// 400 point rectangle, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

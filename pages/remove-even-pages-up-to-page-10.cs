@@ -1,3 +1,10 @@
+// Remove Even Pages up to Page 10 from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, delete every even-numbered page up to page 10, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

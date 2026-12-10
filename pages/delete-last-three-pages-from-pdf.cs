@@ -1,3 +1,10 @@
+// Delete Last Three Pages from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, remove the last three pages using PageCollection.Delete,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

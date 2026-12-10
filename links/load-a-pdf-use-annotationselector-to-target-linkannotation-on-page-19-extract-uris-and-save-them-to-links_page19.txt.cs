@@ -1,3 +1,8 @@
+// Load A Pdf Use Annotationselector To Target Linkannotation On Page 19 Extract Uris And Save Them
+// To Links_Page19.Txt
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

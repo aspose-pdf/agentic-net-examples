@@ -1,3 +1,10 @@
+// Synchronize XMP dc:date with PDF Creation Date
+//
+// Demonstrates reading a PDF's creation date, ensuring it exists, formatting it as ISO‑8601,
+// updating the XMP Dublin Core dc:date property, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

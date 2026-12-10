@@ -1,3 +1,10 @@
+// Set PDF Modification Date and Sync XMP Metadata
+//
+// Demonstrates how to set the PDF document's Info.ModDate and the corresponding XMP xmp:ModifyDate
+// metadata, then save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

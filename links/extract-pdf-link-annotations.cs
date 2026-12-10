@@ -1,3 +1,11 @@
+// Extract PDF Link Annotations to a Text File
+//
+// Loads a PDF, iterates through all pages to find link annotations, resolves each link's
+// destination (URL, internal page, remote file, etc.) and writes the page number and destination to
+// a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

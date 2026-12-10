@@ -1,3 +1,10 @@
+// Rotate and Delete PDF Pages
+//
+// Shows how to rotate a specific page in a PDF, delete another page, and save the modified document
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Retrieve Page Rectangle and Save to File
+//
+// Demonstrates how to add a page with a TextFragment, obtain the page's rectangle (media box) and
+// write the rectangle coordinates to a text file, then save the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

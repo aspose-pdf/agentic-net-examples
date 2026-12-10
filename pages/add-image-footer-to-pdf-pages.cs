@@ -1,3 +1,9 @@
+// Add Image Footer with Opacity to PDF Pages
+//
+// Demonstrates how to add an image footer with 30% opacity to every page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

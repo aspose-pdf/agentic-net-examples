@@ -1,3 +1,10 @@
+// Retrieve All AcroForm Fields from a PDF
+//
+// Loads a PDF with Aspose.Pdf, checks for an AcroForm, and iterates through all form fields,
+// outputting each field's name, type, value and read‑only status.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

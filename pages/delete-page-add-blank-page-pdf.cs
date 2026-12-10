@@ -1,3 +1,10 @@
+// Delete Page and Add Blank Page to PDF
+//
+// Opens an existing PDF, removes page 7 if it exists, appends a new blank page, and saves the
+// result as DeleteAdd.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

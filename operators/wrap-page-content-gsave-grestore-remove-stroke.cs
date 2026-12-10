@@ -1,3 +1,10 @@
+// Wrap Page Content with GSave/GRestore and Remove Stroke Operators
+//
+// Shows how to insert GSave and GRestore operators around each page's content stream and delete all
+// Stroke operators using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

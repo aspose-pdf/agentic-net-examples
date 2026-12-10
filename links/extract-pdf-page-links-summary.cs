@@ -1,3 +1,10 @@
+// Extract Links from PDF Page 18 and Summarize to Text
+//
+// Loads a PDF, selects page 18, extracts all hyperlink annotations (both external URLs and internal
+// destinations), and writes a summary file with the total count and each link target.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Insert Rotated Image into PDF using GSave and ConcatenateMatrix
+//
+// Demonstrates how to save the graphics state, apply a rotation matrix, draw an image with the Do
+// operator, and then restore the state before saving the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

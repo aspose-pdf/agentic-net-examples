@@ -1,3 +1,10 @@
+// Set PDF Subject and Add Custom XMP Property
+//
+// Demonstrates how to set the PDF document subject and add a custom XMP namespace/property using
+// Aspose.Pdf, then save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF Pages to Portrait Orientation
+//
+// Loads a PDF, iterates through each page, and swaps the MediaBox dimensions for landscape pages so
+// that all pages become portrait before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

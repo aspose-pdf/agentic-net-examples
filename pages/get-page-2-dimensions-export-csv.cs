@@ -1,3 +1,10 @@
+// Get Page 2 Dimensions and Export to CSV
+//
+// Loads a PDF, reads the width and height of the second page, and writes those dimensions to a CSV
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

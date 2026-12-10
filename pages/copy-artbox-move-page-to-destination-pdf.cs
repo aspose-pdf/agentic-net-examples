@@ -1,3 +1,10 @@
+// Copy ArtBox from Page 25 to New Page and Move to Destination PDF
+//
+// Demonstrates adding an empty page, copying the ArtBox rectangle from page 25, and moving that
+// page into a separate destination PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

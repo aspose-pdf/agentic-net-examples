@@ -1,3 +1,10 @@
+// Add Semi-Transparent Text Watermark to PDF Pages
+//
+// Shows how to open a PDF with Aspose.Pdf, create a semi‑transparent TextStamp, configure its font
+// and color, apply it to each page as a watermark, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

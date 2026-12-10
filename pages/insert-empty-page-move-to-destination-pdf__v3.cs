@@ -1,3 +1,10 @@
+// Insert Empty Page and Move It to Destination PDF
+//
+// Demonstrates inserting a blank page into a PDF, copying its MediaBox from another page, moving
+// the page to a separate destination document, and saving both PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

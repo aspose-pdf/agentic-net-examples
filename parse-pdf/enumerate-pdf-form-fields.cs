@@ -1,3 +1,10 @@
+// Enumerate PDF Form Fields on a Specific Page
+//
+// Loads a PDF document, checks for form fields, and logs each field’s name, type, and value for the
+// specified page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

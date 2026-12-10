@@ -1,3 +1,10 @@
+// Delete Page 13 and Retrieve New Page Size
+//
+// The example loads a PDF, removes the original thirteenth page, then obtains the width and height
+// of the new page 13 (originally page 14) and writes the dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

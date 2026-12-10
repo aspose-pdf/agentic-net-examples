@@ -1,3 +1,9 @@
+// Remove First Page from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, delete its first page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

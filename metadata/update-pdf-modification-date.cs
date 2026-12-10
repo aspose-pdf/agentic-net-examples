@@ -1,3 +1,10 @@
+// Update PDF Modification Date Metadata
+//
+// Shows how to set the ModDate property in a PDF's document information dictionary using Aspose.Pdf
+// and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

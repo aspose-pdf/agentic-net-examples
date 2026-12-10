@@ -1,3 +1,10 @@
+// Insert Page from Another PDF at Specific Position
+//
+// Demonstrates how to copy a page from a source PDF and insert it into a target PDF at a given
+// index while keeping the original page size and rotation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

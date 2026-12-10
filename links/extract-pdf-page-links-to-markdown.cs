@@ -1,3 +1,10 @@
+// Extract Hyperlinks from PDF Page to Markdown
+//
+// Loads a PDF, extracts hyperlink destinations and their displayed text from page six, and writes
+// them as a markdown list.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

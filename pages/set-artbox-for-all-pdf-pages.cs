@@ -1,3 +1,10 @@
+// Set ArtBox for All PDF Pages
+//
+// Loads a PDF, sets the ArtBox rectangle to (0,0,400,600) on every page, and saves the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Merge Two PDFs with Aspose.Pdf
+//
+// Demonstrates loading two PDF files, appending the pages of the second document to the first using
+// Document.Pages.Add, and saving the merged result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract and Sort Link Annotation URIs from PDF Page
+//
+// Loads a PDF, retrieves all LinkAnnotation objects on page 14, extracts their target URIs, sorts
+// them alphabetically, and writes the list to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

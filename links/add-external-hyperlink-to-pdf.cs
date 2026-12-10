@@ -1,3 +1,10 @@
+// Add External Hyperlink to PDF with LinkAnnotation
+//
+// Shows how to load a PDF, create a LinkAnnotation that points to an external URL using
+// GoToURIAction, add it to a page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

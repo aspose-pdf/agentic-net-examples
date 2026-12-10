@@ -1,3 +1,10 @@
+// Validate PDF Fonts Against System Fonts
+//
+// The example loads a PDF, extracts the unique font names used on its pages, compares them with the
+// fonts installed on the local machine, and reports any missing font dependencies.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

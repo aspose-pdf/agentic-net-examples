@@ -1,3 +1,10 @@
+// Get Last Page Size from PDF and Save to Text File
+//
+// Loads a PDF with Aspose.Pdf, retrieves the width and height of the last page, and writes those
+// dimensions to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

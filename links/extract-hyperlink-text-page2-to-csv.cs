@@ -1,3 +1,10 @@
+// Extract Hyperlink Text from Page 2 and Save to CSV
+//
+// Loads a PDF, extracts the visible text of each link annotation on the second page, retrieves its
+// target URI, and writes the link text and URL pairs to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

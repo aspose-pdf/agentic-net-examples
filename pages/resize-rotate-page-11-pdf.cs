@@ -1,3 +1,10 @@
+// Resize and Rotate Page 11 of a PDF
+//
+// The example loads a PDF, changes the size of page 11 to 500 × 700 points, rotates it 90 degrees
+// clockwise, and saves the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

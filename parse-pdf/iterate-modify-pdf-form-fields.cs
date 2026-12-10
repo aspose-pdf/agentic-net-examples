@@ -1,3 +1,10 @@
+// Iterate PDF Form Fields and Set Values
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating over its Form collection, modifying text
+// box and checkbox fields, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

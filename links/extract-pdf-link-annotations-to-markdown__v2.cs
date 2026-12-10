@@ -1,3 +1,10 @@
+// Extract PDF Link Annotations to Markdown
+//
+// Loads a PDF, extracts all link annotations on each page, and generates a markdown file with a
+// heading per page and a list of the links.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

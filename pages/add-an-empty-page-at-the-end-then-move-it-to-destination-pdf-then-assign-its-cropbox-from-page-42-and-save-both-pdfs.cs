@@ -1,3 +1,8 @@
+// Add An Empty Page At The End Then Move It To Destination Pdf Then Assign Its Cropbox From Page 42
+// And Save Both Pdfs
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

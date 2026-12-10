@@ -1,3 +1,10 @@
+// Remove Stroke, ClosePathStroke, and Fill Operators from PDF Page
+//
+// Shows how to load a PDF, iterate over a page's content operators, delete Stroke, ClosePathStroke,
+// and Fill operators, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

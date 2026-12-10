@@ -1,3 +1,10 @@
+// Set CropBox on Last PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, assign a CropBox rectangle to the last page, and save
+// the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

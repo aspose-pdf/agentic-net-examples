@@ -1,3 +1,10 @@
+// Move PDF Page and Copy MediaBox from Another Page
+//
+// Demonstrates moving a page from one PDF to another, assigning its MediaBox from a different page,
+// and saving both modified documents using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

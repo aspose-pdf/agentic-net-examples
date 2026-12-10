@@ -1,3 +1,10 @@
+// Merge PDFs and Insert a Blank Page After Page Five
+//
+// Demonstrates loading two PDF files, merging them into one document, inserting a blank page after
+// the fifth page, and saving the result using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

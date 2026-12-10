@@ -1,3 +1,10 @@
+// Add Rotated Square Page to PDF
+//
+// Loads an existing PDF, adds a new 300 × 300 point page, rotates it 90° clockwise, and saves the
+// result as SquareRotated.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

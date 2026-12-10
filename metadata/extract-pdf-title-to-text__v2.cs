@@ -1,3 +1,10 @@
+// Extract PDF Title Metadata to Text File
+//
+// Shows how to load a PDF with Aspose.Pdf, read the document's Title metadata, and write it to a
+// plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

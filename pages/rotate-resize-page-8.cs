@@ -1,3 +1,10 @@
+// Rotate and Resize Page 8 of a PDF
+//
+// Demonstrates how to open a PDF, rotate the eighth page 90 degrees clockwise, change its size to
+// 550 × 750 points, and save the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

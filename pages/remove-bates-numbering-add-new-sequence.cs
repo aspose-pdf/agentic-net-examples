@@ -1,3 +1,10 @@
+// Update Bates Numbering in a PDF
+//
+// The example loads a PDF, removes any existing stamp annotations used for Bates numbers, and adds
+// a new sequential Bates number stamp to each page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

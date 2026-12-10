@@ -1,3 +1,10 @@
+// Swap PDF Page Dimensions and Set CropBox
+//
+// Loads a PDF, swaps the width and height of each page by modifying the MediaBox, sets a fixed
+// CropBox (0,0,400,600) for every page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

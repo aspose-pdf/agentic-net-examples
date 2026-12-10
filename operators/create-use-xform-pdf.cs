@@ -1,3 +1,10 @@
+// Create and Use XForm (Form XObject) in PDF
+//
+// Shows how to create a form XObject, add drawing operators wrapped with GSave/GRestore, register
+// it in page resources, and place it on a page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Operators), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Operators;

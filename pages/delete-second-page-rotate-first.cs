@@ -1,3 +1,10 @@
+// Delete Second Page and Rotate First Page in PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, delete the second page, rotate the first page by 90
+// degrees, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

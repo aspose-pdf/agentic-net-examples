@@ -1,3 +1,10 @@
+// Move Pages 3‑6 to End of PDF
+//
+// Shows how to relocate a range of pages (pages 3 to 6) to the end of a PDF document using
+// Aspose.Pdf in C#.
+//
+// Aspose.PDF for .NET 26.11.0 example (Pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

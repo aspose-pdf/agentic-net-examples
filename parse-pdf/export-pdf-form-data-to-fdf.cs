@@ -1,3 +1,10 @@
+// Export PDF Form Data to JSON via FileStream
+//
+// Shows how to load a PDF, open a FileStream, export the form fields to JSON using Aspose.Pdf, and
+// rely on using blocks to automatically flush and close the stream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

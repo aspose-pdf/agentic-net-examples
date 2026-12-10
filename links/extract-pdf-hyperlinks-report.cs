@@ -1,3 +1,10 @@
+// Extract Hyperlinks from PDF and Create Text Report
+//
+// The example loads a PDF file, scans each page for link annotations, extracts the target URLs, and
+// writes them to a plain‑text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Links), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

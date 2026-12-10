@@ -1,3 +1,10 @@
+// Export PDF Form Fields with Specific Prefix to CSV
+//
+// Loads a PDF, filters form fields whose names start with a given prefix, extracts their values,
+// and writes the results to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Parse PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;
