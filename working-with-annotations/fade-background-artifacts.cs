@@ -1,3 +1,10 @@
+// Fade Background Artifacts in PDF
+//
+// Loads a PDF, iterates over each page's artifacts, and sets the opacity of all background
+// artifacts to 40% to create a faded effect, then saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

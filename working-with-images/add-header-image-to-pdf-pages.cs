@@ -1,3 +1,10 @@
+// Add Decorative Header Image to PDF Pages
+//
+// Demonstrates how to insert a decorative header image on each page of a PDF using Aspose.Pdf while
+// keeping the image from overlapping existing content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

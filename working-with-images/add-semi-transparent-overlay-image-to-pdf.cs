@@ -1,3 +1,10 @@
+// Add Semi-Transparent Overlay Image to PDF
+//
+// Demonstrates how to overlay a semi‑transparent image across all pages of a PDF using Aspose.Pdf
+// by creating an ImageStamp sized to the page and adding it as a foreground stamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

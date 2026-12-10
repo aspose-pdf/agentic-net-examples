@@ -1,3 +1,10 @@
+// Embed Image into PDF Portfolio with Custom Display Name
+//
+// Demonstrates how to turn an existing PDF into a portfolio, embed an image file as an attachment,
+// and set a custom display name for the attachment using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

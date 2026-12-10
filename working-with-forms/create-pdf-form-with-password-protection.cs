@@ -1,3 +1,10 @@
+// Create Password-Protected PDF Form Field
+//
+// Shows how to add a text box form field to a PDF and protect the document with user and owner
+// passwords, allowing only form filling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

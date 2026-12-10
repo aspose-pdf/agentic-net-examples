@@ -1,3 +1,10 @@
+// Offset Table from Left Margin in PDF
+//
+// Demonstrates how to create a table in a PDF and shift it from the page's left edge by setting
+// Table.Margin.Left to a specific point value.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

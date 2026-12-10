@@ -1,3 +1,11 @@
+// Add Double Border Table to Tagged PDF
+//
+// The sample opens an existing PDF, enables tagged content, creates a table element with a
+// double‑like border by setting BorderInfo width, fills header and data cells, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

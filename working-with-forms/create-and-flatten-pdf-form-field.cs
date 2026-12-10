@@ -1,3 +1,10 @@
+// Create XFA Form Field and Flatten PDF
+//
+// Demonstrates adding an XFA‑compatible text box field to a PDF with Aspose.Pdf, saving the
+// document, and then flattening the form so the field becomes static content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

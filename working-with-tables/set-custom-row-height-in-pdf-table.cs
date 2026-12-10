@@ -1,3 +1,10 @@
+// Set Fixed Row Height in PDF Table
+//
+// Demonstrates how to create a table in a PDF document using Aspose.Pdf and assign a fixed height
+// to a specific row.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

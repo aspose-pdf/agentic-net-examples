@@ -1,3 +1,10 @@
+// Add Shadow Effect to a Filled Rectangle in a PDF Graph
+//
+// Shows how to simulate a shadow for a filled rectangle by drawing an offset semi‑transparent
+// rectangle before the main shape using Aspose.Pdf's Graph container.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

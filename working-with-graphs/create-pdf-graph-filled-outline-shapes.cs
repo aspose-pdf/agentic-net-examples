@@ -1,3 +1,10 @@
+// Create PDF with Filled and Stroke‑Only Shapes Using Aspose.Pdf Graph
+//
+// Demonstrates how to generate a PDF containing both filled shapes and stroke‑only outlines by
+// using Aspose.Pdf's Graph and drawing primitives.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Sound Annotation for Voice‑Over on PDF Page
+//
+// Demonstrates how to add a SoundAnnotation to page five of a PDF using Aspose.Pdf, enabling a WAV
+// voice‑over to play when the user clicks a defined rectangular region.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

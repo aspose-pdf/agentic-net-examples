@@ -1,3 +1,10 @@
+// Create 3D Metal Annotation with Lighting and Material
+//
+// Demonstrates how to embed a U3D model in a PDF as a 3D annotation and apply lighting and render
+// settings to simulate a realistic metallic surface.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Sound Annotation (Chime) to PDF Page
+//
+// Demonstrates how to attach a SoundAnnotation that plays a chime audio file to a specific PDF page
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

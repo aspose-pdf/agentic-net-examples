@@ -1,3 +1,10 @@
+// Add Dynamic Page Number Watermark to PDF
+//
+// Demonstrates how to create a WatermarkAnnotation with a page‑number placeholder that updates
+// automatically on each page of a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

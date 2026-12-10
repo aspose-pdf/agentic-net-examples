@@ -1,3 +1,10 @@
+// Add Submit Button to PDF Form
+//
+// Shows how to create a push‑button in a PDF that posts all form fields to a specified URL endpoint
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;               // Needed for System.Drawing.Color used by DefaultAppearance

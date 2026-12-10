@@ -1,3 +1,10 @@
+// Set Default Selected Item in PDF ComboBox Field
+//
+// Demonstrates how to locate a ComboBox (dropdown) form field in a PDF and set its default selected
+// value using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

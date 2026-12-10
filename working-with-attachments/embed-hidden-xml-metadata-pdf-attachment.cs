@@ -1,3 +1,11 @@
+// Embed XML Metadata as Hidden PDF Annotation
+//
+// Demonstrates how to serialize a custom metadata object to XML and embed it in a PDF as a hidden
+// text annotation using Aspose.Pdf. The annotation is invisible to viewers but can be retrieved
+// programmatically.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Serialization;

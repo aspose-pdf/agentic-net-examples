@@ -1,3 +1,10 @@
+// Batch Extract Images from PDF Files
+//
+// Demonstrates how to iterate through multiple PDF documents, extract each embedded image using
+// Aspose.Pdf, and save them to a designated output folder with unique filenames.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

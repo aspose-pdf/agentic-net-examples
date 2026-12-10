@@ -1,3 +1,10 @@
+// Read PDF Form Field Value
+//
+// Loads a PDF document, retrieves a named form field by its name, and writes the field's value to
+// the console.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

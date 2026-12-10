@@ -1,3 +1,10 @@
+// Create Graph with Overlapping Shapes and Bounds Checking
+//
+// Demonstrates how to add a Graph to a PDF, place overlapping rectangle and ellipse shapes with
+// transparency, and use BoundsCheckMode to detect shapes that exceed the graph area.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

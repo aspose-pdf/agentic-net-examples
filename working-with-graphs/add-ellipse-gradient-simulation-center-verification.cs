@@ -1,3 +1,10 @@
+// Add Ellipse with Gradient Fill and Verify Center
+//
+// Creates a PDF, adds an ellipse shape filled with a radial gradient (as a stand‑in for a conical
+// gradient), and verifies that the gradient origin matches the ellipse's center.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Import XML Form Data into Multiple PDFs
+//
+// Shows how to read an XML file containing form field values and populate matching fields in
+// several PDF documents, saving the updated files with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

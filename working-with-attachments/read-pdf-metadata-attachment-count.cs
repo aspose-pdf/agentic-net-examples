@@ -1,3 +1,10 @@
+// Read PDF Metadata and Count Attachments
+//
+// Shows how to open a PDF with Aspose.Pdf, extract standard document metadata, count embedded file
+// attachments, and print a concise report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

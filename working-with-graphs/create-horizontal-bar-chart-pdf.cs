@@ -1,3 +1,10 @@
+// Create Horizontal Bar Chart with Rectangles
+//
+// Shows how to generate a PDF containing a simple horizontal bar chart by drawing ten rectangles
+// with incremental X coordinates using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Flatten PDF Portfolio to Standard PDF
+//
+// Loads a PDF portfolio, removes its interactive collection and any embedded files, and saves the
+// result as a regular PDF without portfolio features.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

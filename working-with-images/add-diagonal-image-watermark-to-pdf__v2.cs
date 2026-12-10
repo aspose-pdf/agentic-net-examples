@@ -1,3 +1,10 @@
+// Add Diagonal Image Watermark to PDF
+//
+// Shows how to load a PDF, create an ImageStamp, rotate it 45°, center it on each page with
+// semi‑transparent opacity, and save the watermarked document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

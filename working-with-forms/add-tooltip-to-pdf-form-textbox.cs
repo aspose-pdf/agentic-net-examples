@@ -1,3 +1,10 @@
+// Add Tooltip to PDF Form Field
+//
+// Creates a PDF document, adds a text box form field, and sets its AlternateName property to
+// display a tooltip that guides the user on the expected input format.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

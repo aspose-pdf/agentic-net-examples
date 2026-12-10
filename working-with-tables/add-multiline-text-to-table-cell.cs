@@ -1,3 +1,10 @@
+// Add Multiline Text to a Table Cell in PDF
+//
+// Demonstrates creating a table in a PDF, adding a header row, and inserting multiline text into a
+// cell by adding separate TextFragment objects with line‑break fragments.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

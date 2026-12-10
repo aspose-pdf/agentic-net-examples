@@ -1,3 +1,10 @@
+// Remove Low‑DPI Images from PDF
+//
+// Demonstrates how to scan each page of a PDF, detect images with a resolution below 72 DPI using
+// ImagePlacementAbsorber, and delete those low‑resolution images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Figure Annotation Border Thickness to 2 Points
+//
+// Shows how to add a square (figure) annotation to a PDF page and configure its border line
+// thickness to 2 points using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

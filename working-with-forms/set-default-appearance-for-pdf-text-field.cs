@@ -1,3 +1,10 @@
+// Set Default Appearance for PDF Text Box Field
+//
+// Shows how to define the default font, size, and color (DA) of a text box form field in a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Replace Placeholder with Current Date in PDF Form Field
+//
+// Loads a PDF, finds a text box form field, replaces its placeholder text with the current system
+// date formatted as "MMMM dd, yyyy", and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

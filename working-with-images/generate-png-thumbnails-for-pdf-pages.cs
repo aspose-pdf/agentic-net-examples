@@ -1,3 +1,10 @@
+// Create PNG Thumbnails for PDF Pages
+//
+// Loads a PDF, computes the DPI required to fit each page into a 150 × 200 pixel area, and renders
+// each page as a PNG thumbnail using Aspose.Pdf's PngDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

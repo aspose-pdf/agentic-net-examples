@@ -1,3 +1,10 @@
+// Mark Sensitive Form Fields as Non-Exportable
+//
+// Shows how to iterate through PDF form fields with Aspose.Pdf, detect sensitive fields, and set
+// their Exportable flag to false so they are omitted from exported form data.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

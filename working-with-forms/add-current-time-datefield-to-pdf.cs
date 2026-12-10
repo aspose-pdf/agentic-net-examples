@@ -1,3 +1,10 @@
+// Set Form Field Default to Current Time on PDF Load
+//
+// Demonstrates how to set a PDF form text box field's default value to the current system time
+// (HH:mm:ss) when the document is opened, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

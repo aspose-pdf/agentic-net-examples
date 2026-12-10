@@ -1,3 +1,11 @@
+// Add Filled Rectangle with Dashed Border to a PDF Graph
+//
+// The example creates a PDF document, adds a Graph container, and draws a rectangle with a light
+// gray fill and a black dashed border, demonstrating how to set fill color, border color, line
+// width, and dash pattern using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

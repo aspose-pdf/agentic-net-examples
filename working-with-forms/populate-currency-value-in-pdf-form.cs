@@ -1,3 +1,10 @@
+// Populate PDF Form Field with Formatted Currency
+//
+// Shows how to load a PDF, format a decimal as a currency string, and assign it to a text box form
+// field using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Globalization;

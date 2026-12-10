@@ -1,3 +1,10 @@
+// Add Rectangle with Shadow to PDF
+//
+// Shows how to draw a rectangle with a semi‑transparent offset shadow in a PDF using Aspose.Pdf's
+// drawing API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

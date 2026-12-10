@@ -1,3 +1,10 @@
+// Create PDF Graph with Shapes and Text Using Different Fonts
+//
+// Demonstrates generating a PDF that contains a graph with rectangle, ellipse, line, and triangle
+// shapes, each labeled with a TextFragment using various fonts and sizes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Fill PDF Form Fields and Flatten to Make Them Non-Editable
+//
+// Demonstrates loading a PDF, populating text box, checkbox, and radio button fields, then
+// flattening the form so the content becomes static and non‑editable before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

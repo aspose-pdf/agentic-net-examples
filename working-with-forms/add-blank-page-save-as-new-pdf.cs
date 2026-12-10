@@ -1,3 +1,10 @@
+// Add Text Annotation to PDF and Save As New File
+//
+// Shows how to open a PDF, place a text annotation on the first page, and save the modified
+// document to a new file to keep the original unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

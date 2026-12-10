@@ -1,3 +1,10 @@
+// Remove Embedded File from PDF Portfolio by Index
+//
+// Demonstrates how to delete a specific embedded file from a PDF Portfolio using its zero‑based
+// collection index and save the updated portfolio.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core Aspose.Pdf namespace

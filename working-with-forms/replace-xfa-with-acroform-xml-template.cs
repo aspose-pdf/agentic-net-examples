@@ -1,3 +1,10 @@
+// Replace XFA Form with AcroForm Using XML Template
+//
+// Shows how to remove an XFA form from a PDF and create an AcroForm by importing field definitions
+// from an XML template with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

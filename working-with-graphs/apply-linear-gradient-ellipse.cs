@@ -1,3 +1,10 @@
+// Apply Linear Gradient Fill to an Ellipse in a PDF Graph
+//
+// Shows how to create a Graph, add an Ellipse shape, and fill it with a blue‑to‑green axial
+// gradient using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

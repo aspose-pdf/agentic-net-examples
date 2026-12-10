@@ -1,3 +1,11 @@
+// Add Centered Bar Chart Graph to PDF Page
+//
+// Loads an existing PDF, creates a Graph containing a simple bar chart, centers it on the page
+// using alignment properties, adds the graph to the page's Paragraphs collection, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Tables to DataTable with TableAbsorber
+//
+// Demonstrates how to use Aspose.Pdf's TableAbsorber to locate tables in a PDF, extract cell text,
+// and populate a .NET DataTable for further processing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Data;

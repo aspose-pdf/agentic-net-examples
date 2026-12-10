@@ -1,3 +1,10 @@
+// Clip Graph to Rectangle in PDF
+//
+// Demonstrates how to define a clipping region for an Aspose.Pdf Graph by positioning and sizing it
+// to a rectangle, then drawing shapes that exceed the bounds so they are automatically clipped.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

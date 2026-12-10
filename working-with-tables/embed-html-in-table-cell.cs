@@ -1,3 +1,10 @@
+// Embed HTML in PDF Table Cell
+//
+// Demonstrates loading a PDF, creating a table, and inserting an HtmlFragment into a cell to render
+// formatted HTML content alongside plain text.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

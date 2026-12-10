@@ -1,3 +1,10 @@
+// Validate MIME Type and Attach File to PDF
+//
+// Demonstrates how to verify that an attachment's MIME type matches its file extension before
+// embedding it as a file attachment annotation in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

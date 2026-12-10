@@ -1,3 +1,9 @@
+// Validate Date Format Using Regular Expression
+//
+// Shows how to verify that a string matches the MM/DD/YYYY pattern by using a compiled Regex in C#.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Text.RegularExpressions;
 

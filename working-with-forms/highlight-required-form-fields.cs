@@ -1,3 +1,10 @@
+// Highlight Required Form Field Background Color
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating a specific text box form field, setting its
+// background color to highlight required input, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

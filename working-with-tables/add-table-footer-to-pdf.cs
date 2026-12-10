@@ -1,3 +1,10 @@
+// Add Footer Row to Tagged PDF Table
+//
+// Demonstrates how to create a table with header, body, and a footer row using the Tagged Content
+// API, and ensures the footer repeats on each page when the table spans multiple pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

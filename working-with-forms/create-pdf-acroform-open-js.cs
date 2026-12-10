@@ -1,3 +1,10 @@
+// Create PDF with AcroForm fields and document‑level JavaScript
+//
+// The example creates a PDF, adds a text box and a checkbox AcroForm field, and assigns a
+// document‑level JavaScript action that runs when the file is opened.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

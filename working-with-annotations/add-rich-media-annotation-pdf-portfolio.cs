@@ -1,3 +1,10 @@
+// Add Rich Media Portfolio Annotation with Initial View
+//
+// Demonstrates how to embed a PDF portfolio into a PDF using a RichMediaAnnotation and configure it
+// to open the first file automatically when the page is opened.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections;

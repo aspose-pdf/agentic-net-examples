@@ -1,3 +1,10 @@
+// Create PDF with AcroForm fields and tooltips
+//
+// Demonstrates generating a PDF containing AcroForm text boxes and a checkbox, assigning tooltips
+// via the AlternateName property, and adding descriptive labels using TextFragment.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

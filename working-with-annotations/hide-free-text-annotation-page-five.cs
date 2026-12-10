@@ -1,3 +1,10 @@
+// Make Free‑Text Annotation Invisible on a Specific Page
+//
+// Shows how to hide a free‑text annotation on page five of a PDF while preserving its data using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

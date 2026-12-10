@@ -1,3 +1,10 @@
+// Add Highlight Annotation with 70% Opacity to PDF
+//
+// Demonstrates how to add a highlight annotation to a PDF page and set its opacity to 70% for
+// subtle emphasis using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

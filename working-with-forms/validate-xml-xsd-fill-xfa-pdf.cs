@@ -1,3 +1,10 @@
+// Validate XML with XSD and Populate PDF Form
+//
+// The example validates an XML file against an XSD schema, extracts field values, and fills a PDF
+// form using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

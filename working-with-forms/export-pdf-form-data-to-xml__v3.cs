@@ -1,3 +1,10 @@
+// Export Filled PDF Form Data to XML
+//
+// Loads a PDF, fills its form fields with sample data, and serializes the filled fields to a local
+// XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Specialized;
 using System.IO;

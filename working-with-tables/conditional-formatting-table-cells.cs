@@ -1,3 +1,10 @@
+// Conditional Formatting of Table Cells in PDF
+//
+// Shows how to create a tagged PDF table with Aspose.Pdf and apply conditional formatting by
+// setting a background color for cells whose numeric values exceed a defined threshold.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

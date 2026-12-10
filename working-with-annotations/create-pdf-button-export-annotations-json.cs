@@ -1,3 +1,10 @@
+// Create PDF Button to Export Annotations as JSON
+//
+// Demonstrates how to add a push‑button form field to a PDF that runs JavaScript to collect all
+// annotations and output them as a JSON string.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

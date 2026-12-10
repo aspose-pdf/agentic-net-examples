@@ -1,3 +1,10 @@
+// Add Figure Annotation Using an External Image
+//
+// Demonstrates how to create a StampAnnotation that displays an external image as its appearance
+// and add it to a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

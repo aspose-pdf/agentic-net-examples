@@ -1,3 +1,10 @@
+// Add Scalable Footer Image to PDF Pages
+//
+// Shows how to insert a footer image on every page of a PDF and scale it proportionally to match
+// the page width using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Resize PDF Page Images to Half Size
+//
+// The example loads a PDF, iterates through each page's image resources, resizes every image to 50
+// % of its original dimensions using System.Drawing, replaces the image in the PDF, and saves the
+// result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

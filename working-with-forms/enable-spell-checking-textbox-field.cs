@@ -1,3 +1,10 @@
+// Enable Spell Checking for PDF Text Box
+//
+// Shows how to add a text box field to a PDF and enable its spell‑checking feature using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

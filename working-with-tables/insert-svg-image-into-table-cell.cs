@@ -1,3 +1,10 @@
+// Insert SVG Image into PDF Table Cell
+//
+// Shows how to embed an SVG file into a table cell of a PDF using Aspose.Pdf by creating an Image
+// object and adding it to the cell's paragraph collection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add JavaScript Button Annotation to PDF Page
+//
+// Demonstrates how to place a button form field on page 4 of a PDF and attach a JavaScript action
+// that shows an alert when the button is clicked.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

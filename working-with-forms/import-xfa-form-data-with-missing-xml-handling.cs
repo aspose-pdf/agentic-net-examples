@@ -1,3 +1,10 @@
+// Graceful Handling of Missing XML Import for PDF Form
+//
+// Demonstrates checking for the presence of the source PDF and XML data file, handling missing XML
+// imports gracefully, and saving the PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

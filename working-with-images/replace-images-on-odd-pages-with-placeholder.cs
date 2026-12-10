@@ -1,3 +1,10 @@
+// Replace Images on Odd Pages with Placeholder
+//
+// Shows how to iterate through a PDF, target odd‑numbered pages, and replace each existing image
+// with a placeholder graphic while preserving the original image dimensions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

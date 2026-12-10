@@ -1,3 +1,10 @@
+// Deserialize PDF and Add Column Chart with Labels
+//
+// Loads a PDF from a byte array, creates a Graph object to draw a column chart with axes, bars, and
+// text labels, then saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Clone Watermark Annotation and Apply to Multiple PDF Pages
+//
+// Demonstrates how to locate an existing WatermarkAnnotation, clone it, adjust its position for
+// each page, and add the clones to all subsequent pages in a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

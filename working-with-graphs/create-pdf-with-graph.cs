@@ -1,3 +1,10 @@
+// Create PDF with Column Chart in Memory
+//
+// Shows how to generate a PDF document in memory, draw a simple column chart using Aspose.Pdf Graph
+// primitives, and return the PDF as a byte array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

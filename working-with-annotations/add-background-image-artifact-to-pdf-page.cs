@@ -1,3 +1,10 @@
+// Add Background Image Artifact to PDF Page
+//
+// Shows how to create a BackgroundArtifact from an image file and attach it to a specific page's
+// Artifacts collection in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

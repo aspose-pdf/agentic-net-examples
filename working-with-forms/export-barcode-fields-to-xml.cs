@@ -1,3 +1,10 @@
+// Export PDF Barcode Fields to XML
+//
+// Demonstrates how to read barcode form fields from a PDF using Aspose.Pdf and write their names
+// and values to an XML file for inventory integration.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

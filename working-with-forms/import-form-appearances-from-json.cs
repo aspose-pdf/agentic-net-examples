@@ -1,3 +1,10 @@
+// Apply JSON-defined Appearance Settings to PDF Form Fields
+//
+// The example reads appearance parameters from a JSON file and applies font, color, border, and
+// background settings to matching text box fields in a PDF form using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

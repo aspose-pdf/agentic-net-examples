@@ -1,3 +1,10 @@
+// Add Filled Curve with Opacity and Border to PDF
+//
+// Shows how to draw a Bezier curve on a PDF page, apply a semi‑transparent fill color and set the
+// border thickness using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

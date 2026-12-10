@@ -1,3 +1,10 @@
+// Toggle Graph BoundsCheckMode in Aspose.Pdf
+//
+// Demonstrates how to switch the Graph.BoundsCheckMode between throwing an exception and ignoring
+// out‑of‑bounds shapes based on a user setting, and adds a sample shape to a PDF page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

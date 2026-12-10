@@ -1,3 +1,11 @@
+// Fill PDF Form and Encrypt with AES‑256
+//
+// The example opens a PDF form, populates various field types (text box, checkbox, radio button,
+// combo box) and then encrypts the document using AES‑256 with user and owner passwords and
+// specific permissions before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

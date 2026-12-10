@@ -1,3 +1,10 @@
+// Generate PDF Report with Bar Graph and Legend
+//
+// Creates a PDF document that contains a simple bar graph made of colored rectangles and a
+// corresponding legend, demonstrating basic drawing and text placement with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

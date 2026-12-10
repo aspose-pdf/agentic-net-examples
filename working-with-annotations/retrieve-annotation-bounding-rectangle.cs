@@ -1,3 +1,10 @@
+// Retrieve Annotation Bounding Rectangle and Log Dimensions
+//
+// Loads a PDF, accesses a specific annotation on a given page, extracts its bounding rectangle, and
+// logs the rectangle coordinates along with its width and height.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

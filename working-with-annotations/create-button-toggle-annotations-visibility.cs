@@ -1,3 +1,10 @@
+// Create Toggle Button to Show/Hide Annotations
+//
+// Shows how to add a button form field to a PDF page and attach JavaScript that toggles the hidden
+// state of all annotations on the current page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

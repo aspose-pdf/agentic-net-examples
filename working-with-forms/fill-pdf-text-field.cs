@@ -1,3 +1,10 @@
+// Fill Text Field in PDF using Aspose.Pdf
+//
+// Demonstrates loading an existing PDF, locating a specific text box form field, setting its value,
+// and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

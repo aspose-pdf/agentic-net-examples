@@ -1,3 +1,10 @@
+// Add Hidden Session Identifier Field to PDF
+//
+// Shows how to insert a hidden text box form field containing a session ID into an existing PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,9 @@
+// Delete PDF Attachment by Filename
+//
+// Demonstrates how to remove an embedded file from a PDF by matching its filename using Aspose.PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

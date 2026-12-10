@@ -1,3 +1,10 @@
+// Create Button Annotation with JavaScript to Highlight Text Fields
+//
+// Demonstrates how to add a push‑button form field to a PDF and attach a JavaScript action that
+// highlights all text fields on the current page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

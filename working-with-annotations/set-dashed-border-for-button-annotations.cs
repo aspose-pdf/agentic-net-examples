@@ -1,3 +1,10 @@
+// Set Dashed Border for Button Annotations in PDF
+//
+// Shows how to iterate through a PDF's pages and annotations and programmatically apply a 2‑point
+// dashed border to all button form fields using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

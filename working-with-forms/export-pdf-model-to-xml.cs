@@ -1,3 +1,11 @@
+// Export PDF Form Field Visibility to XML
+//
+// The example loads a PDF, reads the visibility state of each form field, and writes the field
+// names and their visibility flags to an XML file, allowing user preferences to be persisted across
+// sessions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

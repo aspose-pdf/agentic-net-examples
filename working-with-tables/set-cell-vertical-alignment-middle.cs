@@ -1,3 +1,10 @@
+// Set Cell Vertical Alignment to Middle in PDF Table
+//
+// Demonstrates how to create a table in a PDF, add a cell, and set its vertical alignment to middle
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

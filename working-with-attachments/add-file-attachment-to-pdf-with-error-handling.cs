@@ -1,3 +1,10 @@
+// Add Attachments to PDF with Missing File Handling
+//
+// Demonstrates how to embed multiple files into a PDF using Aspose.Pdf while gracefully handling
+// missing attachment files and reporting errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

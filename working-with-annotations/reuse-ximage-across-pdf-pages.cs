@@ -1,3 +1,10 @@
+// Reuse XImage Across PDF Pages
+//
+// Shows how to load an image once and add it to multiple pages of a PDF by inserting it into each
+// page's image collection and referencing the same data.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

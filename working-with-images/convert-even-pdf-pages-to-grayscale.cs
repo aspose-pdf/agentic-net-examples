@@ -1,3 +1,10 @@
+// Replace Images on Even PDF Pages with Grayscale
+//
+// Loads a PDF, iterates over even‑numbered pages, converts each embedded image to a grayscale PNG,
+// and replaces the original image in the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

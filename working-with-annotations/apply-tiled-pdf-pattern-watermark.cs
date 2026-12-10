@@ -1,3 +1,10 @@
+// Tile PDF Pattern as Watermark on All Pages
+//
+// Demonstrates how to use a single‑page PDF as a tiled background watermark by creating
+// WatermarkArtifact objects and adding them to each page of a document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

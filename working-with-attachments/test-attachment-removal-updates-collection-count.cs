@@ -1,3 +1,10 @@
+// Add and Remove PDF Attachments with Aspose.Pdf
+//
+// Demonstrates how to embed files into a PDF, delete a specific attachment, and verify the
+// attachment count before and after saving using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

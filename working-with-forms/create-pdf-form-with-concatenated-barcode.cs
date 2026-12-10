@@ -1,3 +1,10 @@
+// Create PDF Form with Concatenated Barcode Field
+//
+// Demonstrates how to build a PDF form with text fields, concatenate their values, and display the
+// result in a barcode field using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms; // Form field types and BarcodeType

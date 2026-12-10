@@ -1,3 +1,10 @@
+// Create Multiline Feedback Text Field in PDF
+//
+// Shows how to add a multiline TextBoxField named 'Feedback' with a 500‑character limit to a PDF
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using Aspose.Pdf;

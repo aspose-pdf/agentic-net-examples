@@ -1,3 +1,10 @@
+// Add Strikethrough Annotation with Author to PDF
+//
+// Demonstrates how to add a StrikeOut (strikethrough) annotation to a PDF page using Aspose.Pdf,
+// set the author via the Subject property, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

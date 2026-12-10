@@ -1,3 +1,10 @@
+// Insert Table After Specific Paragraph in Tagged PDF
+//
+// Demonstrates how to locate a paragraph in a tagged PDF, create a table element, and insert the
+// table immediately after the found paragraph.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

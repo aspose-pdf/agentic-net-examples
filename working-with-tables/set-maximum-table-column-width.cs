@@ -1,3 +1,10 @@
+// Limit Table Column Widths in PDF
+//
+// Shows how to enforce a maximum column width for a table in a PDF using Aspose.Pdf, preventing
+// columns from expanding beyond a defined point size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

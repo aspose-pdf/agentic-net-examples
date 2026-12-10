@@ -1,3 +1,10 @@
+// Change Figure Annotation Border Color to Dark Gray
+//
+// Loads a PDF, iterates through all pages and their annotations, and sets the border color of every
+// figure (markup) annotation to a dark gray shade before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

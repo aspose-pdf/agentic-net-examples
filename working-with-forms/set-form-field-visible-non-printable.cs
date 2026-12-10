@@ -1,3 +1,10 @@
+// Set Form Field Visible but Not Printable
+//
+// Loads a PDF, retrieves a form field by name, clears the Print flag so the field remains visible
+// on screen but is omitted from printing, and saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Create Localized PDF Label with JavaScript
+//
+// Shows how to add a hidden locale field and a read‑only label field to a PDF, embed a JavaScript
+// dictionary of translations, and update the label on document open and when the locale changes
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

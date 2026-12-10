@@ -1,3 +1,11 @@
+// Iterate PDF Annotations and Log Types, Rectangles, and Media Files
+//
+// The example opens a PDF, walks through each page's annotations, and prints the annotation type,
+// its rectangle coordinates, and any associated media file name (e.g., from file attachments or
+// rich media).
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Validate Graph Shape Placement with BoundsCheckMode
+//
+// Creates a PDF document containing a Graph, enables BoundsCheckMode.ThrowExceptionIfDoesNotFit to
+// ensure added shapes fit within the graph area, adds a rectangle, and saves the file. An
+// out‑of‑bounds shape (commented) would trigger an exception, demonstrating validation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

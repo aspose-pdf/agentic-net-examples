@@ -1,3 +1,10 @@
+// Set Maximum Length for PDF Password Field
+//
+// Shows how to open a PDF with Aspose.Pdf, locate a password text box field, set its maximum
+// allowed characters to 20, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

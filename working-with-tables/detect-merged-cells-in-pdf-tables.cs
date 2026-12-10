@@ -1,3 +1,10 @@
+// Detect Merged Cells in PDF Tables using TableAbsorber
+//
+// Loads a PDF, extracts tables with TableAbsorber, and examines each cell's RowSpan and ColumnSpan
+// (via reflection) to identify merged cells.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

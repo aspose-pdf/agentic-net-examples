@@ -1,3 +1,10 @@
+// Set Link Annotation Border Color and Width
+//
+// The example opens a PDF, iterates through all pages and link annotations, changes each link's
+// border color to red and its line width to three points, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

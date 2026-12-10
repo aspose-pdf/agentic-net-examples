@@ -1,3 +1,10 @@
+// Add Graph with Shapes to a New PDF Page
+//
+// Demonstrates loading an existing PDF, adding a blank page, creating a Graph object, drawing basic
+// shapes (line, ellipse, rectangle) on it, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

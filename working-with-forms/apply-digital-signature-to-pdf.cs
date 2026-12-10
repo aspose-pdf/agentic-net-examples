@@ -1,3 +1,10 @@
+// Add Visible Signature Field to PDF
+//
+// Shows how to load a PDF with filled form fields, create a visible signature field on a page, add
+// it to the form collection, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

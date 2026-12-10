@@ -1,3 +1,10 @@
+// Add Multiline Free‑Text Annotation with 1.5 Line Spacing
+//
+// Demonstrates how to add a free‑text annotation containing multiple lines and set its line spacing
+// to 1.5 using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

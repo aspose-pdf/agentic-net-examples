@@ -1,3 +1,10 @@
+// List Annotation Types on Page Four
+//
+// Loads a PDF, verifies it has at least four pages, retrieves page four, and prints the type name
+// of each annotation on that page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

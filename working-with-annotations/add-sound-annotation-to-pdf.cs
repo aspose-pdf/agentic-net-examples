@@ -1,3 +1,10 @@
+// Add Sound Annotation to PDF
+//
+// Demonstrates how to load a PDF, create a sound annotation using a WAV file, set its icon and
+// tooltip, add it to a page, and save the modified document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF Table with Minimum Column Widths
+//
+// Shows how to build a tagged PDF table using Aspose.Pdf, set explicit column widths, and define
+// minimum column widths to prevent columns from becoming too narrow.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core PDF types

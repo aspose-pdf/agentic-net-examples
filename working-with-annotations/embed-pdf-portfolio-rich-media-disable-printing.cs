@@ -1,3 +1,10 @@
+// Embed PDF Portfolio as Rich Media and Disable Printing
+//
+// Demonstrates how to embed a PDF portfolio into a PDF using a RichMediaAnnotation and how to
+// prevent printing of the annotation and the whole document via security permissions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.Collections;
 using System.IO;

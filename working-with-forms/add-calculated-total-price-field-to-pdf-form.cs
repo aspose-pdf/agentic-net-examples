@@ -1,3 +1,10 @@
+// Add Calculated Total Price Field to PDF Form
+//
+// Demonstrates how to add Quantity, Unit Price, and a read‑only Total Price text box to a PDF form
+// and use JavaScript to calculate the total whenever the source fields change.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

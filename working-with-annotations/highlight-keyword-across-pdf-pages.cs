@@ -1,3 +1,10 @@
+// Highlight Keyword Occurrences in PDF
+//
+// Shows how to search for a specific word in a PDF document and add highlight annotations to every
+// occurrence across all pages using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

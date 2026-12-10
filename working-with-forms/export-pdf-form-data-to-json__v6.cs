@@ -1,3 +1,10 @@
+// Export PDF Form Data to JSON
+//
+// Loads a PDF, extracts all form field names and values, serializes them to a formatted JSON
+// string, and writes the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

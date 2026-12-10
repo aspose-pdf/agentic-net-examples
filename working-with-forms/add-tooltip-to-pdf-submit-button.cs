@@ -1,3 +1,10 @@
+// Add Tooltip to PDF Submit Button
+//
+// Demonstrates how to set a tooltip (alternate name) on a submit button field in a PDF form using
+// Aspose.Pdf, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

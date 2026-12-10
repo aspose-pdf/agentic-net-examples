@@ -1,3 +1,10 @@
+// Batch Fill PDF Form Templates from CSV Data
+//
+// Shows how to load a PDF form template, read rows from a CSV file, populate matching text fields
+// for each row, and save each filled document as a separate PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

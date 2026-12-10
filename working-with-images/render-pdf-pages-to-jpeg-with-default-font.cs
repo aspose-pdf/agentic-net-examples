@@ -1,3 +1,10 @@
+// Render PDF Pages to JPEG with Default Font Substitution
+//
+// Demonstrates how to render each page of a PDF document to a JPEG image while configuring a
+// fallback font for missing glyphs using Aspose.Pdf's font substitution API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

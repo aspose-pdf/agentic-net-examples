@@ -1,3 +1,10 @@
+// Add Date Picker Field with Current Date to PDF
+//
+// Demonstrates how to create or open a PDF, add a TextBox form field that acts as a date picker,
+// set its default value to the system date, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

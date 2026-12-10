@@ -1,3 +1,10 @@
+// Set Rich Text Content in a PDF Form Field
+//
+// Shows how to assign HTML markup to a TextBoxField in a PDF form so the field displays rich‑text
+// formatting when viewed with a supporting PDF viewer, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

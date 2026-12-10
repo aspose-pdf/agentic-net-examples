@@ -1,3 +1,10 @@
+// Set Callout Leader Line Length for Free‑Text Annotation
+//
+// Demonstrates how to create a free‑text annotation with a callout and set the leader line length
+// to 20 points using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

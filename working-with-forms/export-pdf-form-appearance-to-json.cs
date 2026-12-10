@@ -1,3 +1,10 @@
+// Export PDF Form Field Appearance Settings to JSON
+//
+// Shows how to read appearance properties (font, size, colors, etc.) of form fields in a PDF using
+// Aspose.Pdf and write them to a JSON file for reuse in other templates.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

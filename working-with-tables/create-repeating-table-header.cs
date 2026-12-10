@@ -1,3 +1,10 @@
+// Create Repeating Table Header in a Tagged PDF
+//
+// Demonstrates how to add a table with a header row that repeats on each new page using
+// Aspose.Pdf's tagged PDF API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

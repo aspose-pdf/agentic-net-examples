@@ -1,3 +1,10 @@
+// Remove PDF Attachment by Index
+//
+// Shows how to delete an embedded file from a PDF using its zero‑based index with Aspose.Pdf,
+// including validation and index conversion.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

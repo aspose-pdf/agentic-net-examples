@@ -1,3 +1,10 @@
+// Add Checkbox Form Field Inside a Table Cell
+//
+// Demonstrates how to create a tagged PDF table and place a CheckboxField form element inside one
+// of its cells using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

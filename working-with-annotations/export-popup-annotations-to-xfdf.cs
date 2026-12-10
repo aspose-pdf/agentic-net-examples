@@ -1,3 +1,10 @@
+// Export Popup Annotations to XFDF
+//
+// Shows how to extract only popup annotations from a PDF document and write them to an XFDF file
+// for separate handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

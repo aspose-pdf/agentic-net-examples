@@ -1,3 +1,10 @@
+// Add Rectangle with Radial Gradient to PDF
+//
+// Shows how to draw a rectangle filled with a radial gradient that transitions from opaque red at
+// the centre to transparent edges on an existing PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

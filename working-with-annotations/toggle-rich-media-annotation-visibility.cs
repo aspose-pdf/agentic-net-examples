@@ -1,3 +1,10 @@
+// Toggle RichMedia Annotation Visibility with a Button
+//
+// Shows how to add a RichMedia annotation and a button field that runs JavaScript to toggle the
+// annotation's hidden state on click.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Form Field at Specific Index in PDF
+//
+// Demonstrates how to insert a new form field at a given zero‑based position within a PDF's form
+// field collection by reordering existing fields using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Add Visible Sound Annotation to PDF
+//
+// Demonstrates how to add a SoundAnnotation to a PDF using Aspose.Pdf, ensuring the audio plays
+// only when the annotation is visible on screen.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

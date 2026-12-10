@@ -1,3 +1,10 @@
+// Copy Form Fields from One PDF to Another
+//
+// Loads a source and a destination PDF, iterates the source AcroForm fields, adds them to the
+// destination form, and saves the merged document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

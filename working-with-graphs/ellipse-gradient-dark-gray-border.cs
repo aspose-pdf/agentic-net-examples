@@ -1,3 +1,10 @@
+// Apply Radial Gradient to Ellipse with Dark Gray Border
+//
+// Shows how to draw an ellipse in a PDF, fill it with a radial gradient, and set a dark gray stroke
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

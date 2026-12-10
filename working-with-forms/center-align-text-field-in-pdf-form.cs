@@ -1,3 +1,10 @@
+// Center Align Text Field in PDF
+//
+// Shows how to open a PDF, locate a TextBoxField by name, set its TextHorizontalAlignment to
+// Center, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

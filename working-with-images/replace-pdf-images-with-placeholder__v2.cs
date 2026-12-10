@@ -1,3 +1,10 @@
+// Replace Appendix Images with Placeholder in PDF
+//
+// Shows how to locate the appendix section in a PDF and replace all images on those pages with a
+// single placeholder image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

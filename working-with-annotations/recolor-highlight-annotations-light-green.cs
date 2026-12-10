@@ -1,3 +1,10 @@
+// Recolor Highlight Annotations to Light Green
+//
+// Shows how to load a PDF, locate all highlight annotations, change their color to a light green,
+// and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

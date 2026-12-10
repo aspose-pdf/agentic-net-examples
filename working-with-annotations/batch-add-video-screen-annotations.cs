@@ -1,3 +1,10 @@
+// Batch Add Video Screen Annotations to PDF Pages
+//
+// Demonstrates how to embed a different video file as a ScreenAnnotation on each page of a
+// multi‑page PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

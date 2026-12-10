@@ -1,3 +1,10 @@
+// Flatten PDF Form Fields to Static Content
+//
+// Loads a PDF, flattens all interactive form fields into static, non‑editable content, and saves
+// the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

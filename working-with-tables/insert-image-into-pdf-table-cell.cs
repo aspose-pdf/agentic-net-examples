@@ -1,3 +1,10 @@
+// Insert Image from Memory Stream into PDF Table Cell
+//
+// Demonstrates how to load an image into a MemoryStream and embed it into a table cell of a PDF
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

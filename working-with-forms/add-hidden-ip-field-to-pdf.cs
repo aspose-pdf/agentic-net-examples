@@ -1,3 +1,10 @@
+// Add Hidden IP Address Field to PDF with JavaScript
+//
+// Demonstrates how to insert a hidden text box form field into a PDF and attach JavaScript that
+// retrieves the viewer's IP address and stores it in that field using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

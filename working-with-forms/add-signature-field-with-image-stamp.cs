@@ -1,3 +1,10 @@
+// Add Signature Field with Image Stamp to PDF
+//
+// Demonstrates how to create a signature form field in a PDF using Aspose.Pdf, assign it the name
+// 'ClientSignature', and set its visual appearance to a predefined image stamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Auto‑Fit Table Columns in PDF
+//
+// Shows how to create a PDF with a table and automatically adjust column widths to fit the content
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

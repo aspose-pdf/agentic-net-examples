@@ -1,3 +1,10 @@
+// Merge PDFs while Preserving Unique AcroForm Field Names
+//
+// Demonstrates merging two PDFs that contain AcroForm fields, renaming conflicting fields in the
+// source document to keep all field names unique in the combined PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

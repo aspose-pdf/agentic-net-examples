@@ -1,3 +1,10 @@
+// Replace Background Artifact Image with High‑Resolution Version
+//
+// Demonstrates how to locate BackgroundArtifact objects on each PDF page and swap their image
+// streams for a higher‑resolution picture without altering the page layout.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

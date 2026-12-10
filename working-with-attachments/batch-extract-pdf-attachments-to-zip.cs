@@ -1,3 +1,10 @@
+// Batch Extract PDF Attachments to a ZIP Archive
+//
+// Shows how to iterate over multiple PDF files, extract their embedded attachments, and consolidate
+// them into a single ZIP archive using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

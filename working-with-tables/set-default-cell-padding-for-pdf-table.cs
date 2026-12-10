@@ -1,3 +1,10 @@
+// Set Default Cell Padding for a Tagged PDF Table
+//
+// Demonstrates how to define uniform cell padding for a table in a tagged PDF using Aspose.Pdf's
+// TableElement and MarginInfo.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

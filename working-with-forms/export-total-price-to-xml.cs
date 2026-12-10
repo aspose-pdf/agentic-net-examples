@@ -1,3 +1,10 @@
+// Extract Total Price from PDF and Export to XML
+//
+// Loads a PDF with Aspose.Pdf, extracts the total amount using TextAbsorber and a regular
+// expression, then writes the value to an XML file for invoicing integration.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.RegularExpressions;

@@ -1,3 +1,10 @@
+// Rotate Text Inside a PDF Table Cell
+//
+// Shows how to rotate text within a table cell of a PDF by setting the TextState.Rotation property
+// on a TextFragment using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

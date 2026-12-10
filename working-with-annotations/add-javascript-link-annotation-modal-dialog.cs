@@ -1,3 +1,10 @@
+// Add Link Annotation with JavaScript Modal Dialog
+//
+// Demonstrates how to create a clickable link annotation in a PDF that runs a JavaScript action to
+// show a custom modal alert dialog, and then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create Ellipse with Custom Fill in PDF
+//
+// Demonstrates how to create a PDF document, add an ellipse shape, assign a fill color (as a
+// placeholder for a pattern brush), verify the fill assignment, and save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

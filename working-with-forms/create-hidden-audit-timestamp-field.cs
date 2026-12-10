@@ -1,3 +1,10 @@
+// Add Hidden Creation Timestamp Field to PDF
+//
+// Shows how to create a PDF with a hidden text box form field that stores the document creation
+// timestamp for audit purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

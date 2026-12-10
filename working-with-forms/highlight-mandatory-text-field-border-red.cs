@@ -1,3 +1,10 @@
+// Set Red Border on PDF Text Field
+//
+// Shows how to load a PDF, locate a text box form field, change its border color to red (and
+// increase its width) to highlight mandatory information, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

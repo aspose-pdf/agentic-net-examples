@@ -1,3 +1,10 @@
+// Extract Embedded Files from PDF Portfolio
+//
+// Demonstrates how to load a PDF Portfolio with Aspose.Pdf, iterate over its embedded files, and
+// write each file to a structured directory preserving any folder hierarchy.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

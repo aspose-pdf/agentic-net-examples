@@ -1,3 +1,10 @@
+// Set Rectangle Fill Opacity Using ARGB in PDF
+//
+// Demonstrates how to create a PDF, add a rectangle with 50% fill opacity using an ARGB color
+// value, verify the color components, and save/load the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // only for verification of ARGB components

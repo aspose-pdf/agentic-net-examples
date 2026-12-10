@@ -1,3 +1,10 @@
+// Add 3D Annotation with Lighting and Material Settings
+//
+// Demonstrates how to embed a U3D/PRC model into a PDF as a 3D annotation, configure lighting,
+// render mode, and material properties for realistic rendering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

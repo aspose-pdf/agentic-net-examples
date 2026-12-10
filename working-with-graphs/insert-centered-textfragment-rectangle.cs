@@ -1,3 +1,10 @@
+// Add Centered TextFragment to PDF Rectangle
+//
+// Demonstrates how to insert a TextFragment with "Hello World" centered inside a defined rectangle
+// on a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

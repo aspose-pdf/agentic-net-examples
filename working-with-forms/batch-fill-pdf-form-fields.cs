@@ -1,3 +1,10 @@
+// Batch Fill PDF Form Fields with Same Values
+//
+// Shows how to iterate over a folder of PDF files, load each document with Aspose.Pdf, assign
+// predefined values to matching form fields, and save the updated PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

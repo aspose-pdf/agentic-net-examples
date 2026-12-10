@@ -1,3 +1,10 @@
+// Add Filled Circle to PDF Using Aspose.Pdf
+//
+// Demonstrates how to create a PDF document and draw a filled circle by defining its bounding
+// rectangle and styling it with fill and border colors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

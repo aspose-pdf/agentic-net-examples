@@ -1,3 +1,10 @@
+// Extract Tables from PDF using TableAbsorber
+//
+// Shows how to load a PDF document, use Aspose.Pdf.TableAbsorber to detect tables, and iterate over
+// the extracted tables to obtain page numbers, row counts and bounding rectangles.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

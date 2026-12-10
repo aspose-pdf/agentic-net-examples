@@ -1,3 +1,10 @@
+// Add Magenta Underline Annotation to PDF
+//
+// Demonstrates how to add an underline annotation to a PDF page, set its color to magenta and line
+// thickness to two points using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

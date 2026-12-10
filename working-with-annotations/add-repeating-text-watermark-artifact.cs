@@ -1,3 +1,10 @@
+// Add WatermarkArtifact Text to PDF Pages
+//
+// Demonstrates how to use Aspose.Pdf's WatermarkArtifact to place a semi‑transparent diagonal text
+// watermark on each page of a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

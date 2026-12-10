@@ -1,3 +1,10 @@
+// Translate Graph Element in PDF
+//
+// Demonstrates how to reposition a Graph object on a PDF page by setting its Left and Top
+// properties, and adds a rectangle shape inside the graph.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

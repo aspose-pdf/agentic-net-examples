@@ -1,3 +1,10 @@
+// Attach Remote File to PDF from Memory
+//
+// Demonstrates downloading a file from a URL into memory and attaching it to a PDF as a
+// file‑attachment annotation using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Net.Http;

@@ -1,3 +1,10 @@
+// Add Strikethrough Annotation to PDF Paragraph
+//
+// Shows how to locate the first paragraph on a PDF page with TextFragmentAbsorber and apply a
+// StrikeOutAnnotation, setting its author to "reviewer".
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

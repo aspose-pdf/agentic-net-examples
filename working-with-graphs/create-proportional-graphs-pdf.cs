@@ -1,3 +1,10 @@
+// Create PDF with Proportional Graphs on Each Page
+//
+// Demonstrates how to generate a PDF where each page contains a graph with axes, a bar, and a
+// circle sized proportionally to the page dimensions using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

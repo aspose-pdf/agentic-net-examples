@@ -1,3 +1,10 @@
+// Add PNG Logo to First Page of PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp from a PNG file, positioning
+// it on the first page, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

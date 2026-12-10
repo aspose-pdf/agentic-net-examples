@@ -1,3 +1,10 @@
+// Auto‑Update QR Code from Text Field in PDF Form
+//
+// Demonstrates how to link a QR‑code form field to a text field so the QR code updates
+// automatically using a JavaScript calculate action and Aspose.Pdf barcode rendering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

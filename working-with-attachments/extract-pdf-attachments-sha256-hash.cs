@@ -1,3 +1,10 @@
+// Extract PDF Attachments and Compute SHA-256 Hashes
+//
+// Loads a PDF, enumerates its embedded files, extracts each attachment into memory, and calculates
+// a SHA‑256 hash for integrity verification.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

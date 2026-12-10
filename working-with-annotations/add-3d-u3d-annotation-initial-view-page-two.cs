@@ -1,3 +1,10 @@
+// Add 3D U3D Annotation with Initial View on Page Two
+//
+// Demonstrates how to embed a U3D model as a 3D annotation in a PDF, set an initial view, and place
+// it on the second page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

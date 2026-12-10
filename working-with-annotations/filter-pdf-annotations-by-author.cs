@@ -1,3 +1,10 @@
+// Filter PDF Annotations by Author
+//
+// Loads a PDF, iterates through each page, and removes all annotations whose author (stored in the
+// Subject of a MarkupAnnotation) does not match the specified current user.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

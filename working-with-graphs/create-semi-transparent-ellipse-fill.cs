@@ -1,3 +1,10 @@
+// Create Semi-Transparent Ellipse in PDF
+//
+// Shows how to draw an ellipse with a semi‑transparent fill by using Color.FromArgb to set the
+// alpha channel, and save the result as a PDF with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

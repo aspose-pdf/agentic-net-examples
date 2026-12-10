@@ -1,3 +1,10 @@
+// Count Watermark Artifacts in a PDF Document
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and count the
+// WatermarkArtifact objects on each page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

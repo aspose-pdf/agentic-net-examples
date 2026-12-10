@@ -1,3 +1,10 @@
+// Replace Images on PDF Pages with a Logo
+//
+// Shows how to locate existing images on each PDF page using ImagePlacementAbsorber and replace
+// them with a new logo image by adding an ImageStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

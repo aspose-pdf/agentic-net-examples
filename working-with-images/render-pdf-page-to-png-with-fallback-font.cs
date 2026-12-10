@@ -1,3 +1,10 @@
+// Render PDF Page to PNG with Fallback Font
+//
+// Demonstrates loading a PDF, setting a fallback font via RenderingOptions, and rendering a
+// specific page to a PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Maximum Selections for PDF List Box
+//
+// Shows how to enable multi‑select on a ListBoxField in a PDF form and enforce a limit of three
+// selected items using JavaScript validation with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

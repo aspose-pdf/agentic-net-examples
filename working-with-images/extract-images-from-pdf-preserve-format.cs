@@ -1,3 +1,11 @@
+// Extract Raster Images from PDF Preserving Original Format
+//
+// The example opens a PDF with Aspose.Pdf, iterates through each page's image resources, saves each
+// image to a memory stream, detects its original format from the file header, and writes the image
+// to disk with the appropriate extension.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

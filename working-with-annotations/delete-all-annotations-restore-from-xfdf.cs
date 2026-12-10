@@ -1,3 +1,10 @@
+// Delete All PDF Annotations and Restore from XFDF
+//
+// Shows how to clear every annotation in a PDF document and then re‑import them from an XFDF backup
+// file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

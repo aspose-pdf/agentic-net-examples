@@ -1,3 +1,10 @@
+// Assign JavaScript OnLostFocus Action to PDF Form Field
+//
+// Shows how to add a JavaScript action to a PDF text box field that calculates the sum of two other
+// fields when the field loses focus, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

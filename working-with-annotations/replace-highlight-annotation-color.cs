@@ -1,3 +1,11 @@
+// Replace Highlight Annotation Color and Access Appearance Stream
+//
+// The example loads a PDF, iterates through its pages to find highlight annotations, accesses their
+// appearance streams, and changes the annotation color to a custom shade before saving the
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

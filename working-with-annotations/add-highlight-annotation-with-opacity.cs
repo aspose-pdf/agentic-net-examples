@@ -1,3 +1,10 @@
+// Add Highlight Annotation with Custom Opacity
+//
+// Demonstrates how to add a yellow highlight annotation with 50% opacity to a PDF page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

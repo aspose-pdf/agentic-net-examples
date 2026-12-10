@@ -1,3 +1,10 @@
+// Remove First Page Form Fields from PDF
+//
+// Shows how to delete all form fields that reside on the first page of a PDF using Aspose.Pdf,
+// producing a clean template page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

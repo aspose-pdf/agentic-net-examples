@@ -1,3 +1,10 @@
+// Add Auto‑Updating Date/Time Field to PDF
+//
+// Demonstrates how to insert a text box form field into a PDF and attach document‑level JavaScript
+// that sets the field to the current date and time each time the PDF is opened.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

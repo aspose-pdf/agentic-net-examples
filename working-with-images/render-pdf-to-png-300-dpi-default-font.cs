@@ -1,3 +1,10 @@
+// Render PDF Pages to PNG with 300 DPI and Default Font
+//
+// Loads a PDF, registers a fallback font, and converts each page to a 300‑DPI PNG image using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Extracted Vector Graphic Page into PDF
+//
+// Demonstrates how to extract a page containing a vector graphic from one PDF and insert it into
+// another PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

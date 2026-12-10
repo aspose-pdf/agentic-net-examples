@@ -1,3 +1,11 @@
+// Add Footnote References to Table Cells in a Tagged PDF
+//
+// The example loads an existing PDF, creates a tagged table, inserts superscript footnote markers
+// into table cells, adds matching footnote paragraphs at the end of the document, and saves the
+// updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

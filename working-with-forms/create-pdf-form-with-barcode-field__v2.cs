@@ -1,3 +1,10 @@
+// Create PDF Form with Barcode Field
+//
+// Shows how to generate a PDF form, add a textbox field, and embed a Code128 barcode generated from
+// a numeric identifier using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Drawing; // for System.Drawing.Color
 using Aspose.Pdf;

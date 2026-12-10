@@ -1,3 +1,10 @@
+// Add File Attachment to PDF and Save to Output Folder
+//
+// Demonstrates how to embed a file as an attachment in a PDF using Aspose.Pdf and save the modified
+// document to a specified output directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

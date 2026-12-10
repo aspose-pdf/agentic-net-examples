@@ -1,3 +1,10 @@
+// Import Annotations from FDF into PDF
+//
+// Demonstrates loading an FDF file, cloning its annotations, and adding them to the corresponding
+// pages of an existing PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

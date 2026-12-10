@@ -1,3 +1,10 @@
+// Import XFDF Annotations into Multiple PDFs in Parallel
+//
+// Shows how to load PDF files, import matching XFDF annotation data, and save the updated PDFs
+// using Aspose.Pdf while processing the files concurrently for better performance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

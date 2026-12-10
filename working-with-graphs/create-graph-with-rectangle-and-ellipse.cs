@@ -1,3 +1,10 @@
+// Create Graph with Shapes and Gradient Fills in PDF
+//
+// Demonstrates how to build a Graph containing rectangles and ellipses with solid, linear gradient,
+// radial gradient, and simulated hatch fills, and add it to a PDF page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

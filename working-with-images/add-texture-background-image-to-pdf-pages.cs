@@ -1,3 +1,10 @@
+// Add Background Image to PDF Pages with Transparency
+//
+// Shows how to load a PDF with Aspose.Pdf, place a semi‑transparent background image on each page
+// using ImageStamp, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

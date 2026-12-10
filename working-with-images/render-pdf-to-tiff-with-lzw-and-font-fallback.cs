@@ -1,3 +1,10 @@
+// Render PDF to Multi-Page TIFF with LZW Compression and Font Fallback
+//
+// Shows how to convert a PDF document to a multi-page TIFF using Aspose.Pdf, applying LZW
+// compression and setting a default font for missing characters.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

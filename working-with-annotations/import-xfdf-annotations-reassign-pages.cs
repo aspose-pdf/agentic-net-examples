@@ -1,3 +1,10 @@
+// Import XFDF Annotations with Page Mapping
+//
+// Demonstrates how to read an XFDF file, map its source page numbers to target PDF pages, and
+// create corresponding Aspose.Pdf annotations programmatically.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

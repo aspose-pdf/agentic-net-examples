@@ -1,3 +1,10 @@
+// Remove Specific Form Field from PDF
+//
+// Loads a PDF, checks for a named form field, removes it using the Form.Delete method, and saves
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

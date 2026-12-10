@@ -1,3 +1,10 @@
+// Replace Vector Graphic with Raster Image in PDF
+//
+// Demonstrates how to locate and remove a vector XObject operator from a PDF page and insert a
+// raster image at the same position using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

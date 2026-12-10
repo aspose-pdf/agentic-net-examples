@@ -1,3 +1,10 @@
+// Insert External Image into PDF Table Cell
+//
+// Demonstrates creating a PDF, adding a table, and placing an external image file into a table cell
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

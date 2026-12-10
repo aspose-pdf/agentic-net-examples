@@ -1,3 +1,10 @@
+// Export PDF Annotations to CSV
+//
+// Iterates through all pages of a PDF, extracts details of each annotation, and writes them to a
+// CSV file for auditing. Demonstrates type‑specific handling of text and link annotations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

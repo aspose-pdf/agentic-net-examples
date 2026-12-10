@@ -1,3 +1,10 @@
+// Add Dynamic Date Watermark Annotation to PDF Pages
+//
+// Demonstrates how to add a WatermarkAnnotation with a runtime‑generated date string to each page
+// of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

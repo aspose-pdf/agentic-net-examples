@@ -1,3 +1,10 @@
+// Extract Attachments from an Encrypted PDF
+//
+// Demonstrates how to open a password‑protected PDF, decrypt it, and extract all embedded file
+// attachments to a folder using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

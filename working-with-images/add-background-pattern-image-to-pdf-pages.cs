@@ -1,3 +1,10 @@
+// Add Background Pattern Image to PDF Pages
+//
+// Demonstrates how to overlay a semi‑transparent pattern image as a background on each page of a
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

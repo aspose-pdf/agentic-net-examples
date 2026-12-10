@@ -1,3 +1,10 @@
+// Create a Table with Header in a PDF using Aspose.Pdf
+//
+// Demonstrates how to programmatically create a PDF, add a table with header formatting, populate
+// rows and cells, and save the document using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

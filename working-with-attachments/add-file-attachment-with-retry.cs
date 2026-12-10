@@ -1,3 +1,10 @@
+// Add Attachment to PDF with Retry on Network Share
+//
+// Demonstrates adding a file attachment to a PDF stored on a network share using Aspose.Pdf, with a
+// retry mechanism that handles transient I/O errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading;

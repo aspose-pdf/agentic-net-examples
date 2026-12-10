@@ -1,3 +1,10 @@
+// Batch Replace Watermark Annotations with Current Date
+//
+// Loads a PDF, iterates through each page, finds all WatermarkAnnotation objects, updates their
+// text to include the current date, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

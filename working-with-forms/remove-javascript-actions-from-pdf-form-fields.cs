@@ -1,3 +1,10 @@
+// Remove JavaScript Actions from PDF Form Fields
+//
+// Shows how to load a PDF, iterate over all form fields, and clear any attached JavaScript actions
+// to enhance document security before distribution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

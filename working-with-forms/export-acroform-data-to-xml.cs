@@ -1,3 +1,10 @@
+// Export PDF AcroForm Data to XML
+//
+// Loads a PDF, extracts all AcroForm field values, and writes them to an XML file named
+// 'formdata.xml'.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

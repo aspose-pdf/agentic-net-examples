@@ -1,3 +1,11 @@
+// Add Auto‑Play Rich Media Annotation to PDF
+//
+// Demonstrates how to embed a video as a RichMediaAnnotation in a PDF and configure it to start
+// playing automatically when the page becomes visible, using reflection for version‑compatible
+// access.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

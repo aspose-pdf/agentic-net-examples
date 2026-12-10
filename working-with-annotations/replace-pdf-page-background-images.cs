@@ -1,3 +1,10 @@
+// Replace Background Artifacts with a New Image
+//
+// Iterates through all pages of a PDF, finds each BackgroundArtifact, and substitutes its
+// background image while preserving the original position.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

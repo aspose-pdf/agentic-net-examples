@@ -1,3 +1,10 @@
+// Filter PDF Form Fields by Type Using LINQ
+//
+// Demonstrates opening a PDF with Aspose.Pdf, accessing its form fields, and using a LINQ query to
+// retrieve only TextBoxField objects.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Import XFDF Annotations and Set Visibility by User Role
+//
+// Demonstrates loading a PDF, importing annotations from an XFDF file, and toggling their
+// visibility based on the current user's role.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

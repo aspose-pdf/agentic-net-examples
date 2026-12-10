@@ -1,3 +1,11 @@
+// Add Rich Media PDF Annotation (Read‑Only)
+//
+// Demonstrates embedding a PDF as a rich‑media annotation in another PDF using Aspose.Pdf with
+// reflection for version‑agnostic access, and disabling all interactive features to make the
+// annotation read‑only.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections;

@@ -1,3 +1,10 @@
+// Set Proportional Column Widths in a Tagged PDF Table
+//
+// Shows how to calculate column widths as percentages of the total width and apply them to a
+// TableElement in a tagged PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

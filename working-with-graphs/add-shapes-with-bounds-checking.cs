@@ -1,3 +1,10 @@
+// Handle Out-of-Bounds Shapes When Adding to PDF Graph
+//
+// Demonstrates how to catch exceptions caused by shapes that exceed page limits, log their
+// coordinates, and add only valid shapes to a Graph in an Aspose.Pdf document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

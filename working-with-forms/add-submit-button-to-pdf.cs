@@ -1,3 +1,10 @@
+// Configure PDF Submit Button Action and URL
+//
+// Demonstrates how to programmatically set a button field's OnActivated action to submit a PDF form
+// to a specified URL using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

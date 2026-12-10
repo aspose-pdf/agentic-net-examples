@@ -1,3 +1,10 @@
+// Style PDF Form Field Border and Color
+//
+// Shows how to load a PDF, locate a form field, and apply a corporate border style, width, and
+// color before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

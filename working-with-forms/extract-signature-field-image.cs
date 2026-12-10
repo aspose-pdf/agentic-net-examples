@@ -1,3 +1,10 @@
+// Extract Signature Field Appearance as Image
+//
+// Loads a PDF, locates a signature form field, extracts its visual appearance stream and saves it
+// as a PNG for audit logging.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

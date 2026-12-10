@@ -1,3 +1,10 @@
+// Add Table to Specific PDF Page
+//
+// Shows how to insert a table into a chosen page of a PDF by accessing the page via its index and
+// adding the table to the page's paragraph collection using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

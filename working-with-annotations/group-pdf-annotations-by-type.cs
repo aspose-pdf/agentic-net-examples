@@ -1,3 +1,10 @@
+// Group PDF Annotations by Type and Generate a Report
+//
+// The example loads a PDF, iterates through all pages, collects annotations, groups them by their
+// concrete type, and prints a summary with page number, position and contents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

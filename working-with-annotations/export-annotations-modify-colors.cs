@@ -1,3 +1,10 @@
+// Export Annotations to XFDF, Change Colors, and Re‑import
+//
+// Demonstrates how to export PDF annotations to an XFDF file, modify the annotation colors via XML,
+// and import the updated XFDF back into the PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

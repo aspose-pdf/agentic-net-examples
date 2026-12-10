@@ -1,3 +1,10 @@
+// Extract Watermark Annotations from PDF and Generate CSV Report
+//
+// The example opens a PDF, iterates through each page to find WatermarkAnnotation objects, and
+// writes their positions and opacity values to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

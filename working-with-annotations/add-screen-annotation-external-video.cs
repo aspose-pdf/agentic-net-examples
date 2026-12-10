@@ -1,3 +1,10 @@
+// Add Video Screen Annotation with Auto-Play to PDF
+//
+// Shows how to embed a ScreenAnnotation that points to an external video URL and starts playback
+// automatically in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

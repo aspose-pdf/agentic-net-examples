@@ -1,3 +1,10 @@
+// Set Highlight Annotation Opacity to 60%
+//
+// Shows how to iterate through PDF pages and change the opacity of all highlight annotations to 60%
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

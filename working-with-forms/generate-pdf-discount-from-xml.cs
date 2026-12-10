@@ -1,3 +1,10 @@
+// Import Discount Rates from XML and Apply to Total Price
+//
+// Demonstrates loading discount codes from an XML file into a dictionary and applying the selected
+// discount to a subtotal at runtime.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

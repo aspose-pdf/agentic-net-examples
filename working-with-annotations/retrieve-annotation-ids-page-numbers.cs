@@ -1,3 +1,10 @@
+// Map Annotation Names to PDF Page Numbers
+//
+// The example iterates through a PDF document, extracts each annotation's Name property, and builds
+// a dictionary that maps these names to their corresponding page numbers.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

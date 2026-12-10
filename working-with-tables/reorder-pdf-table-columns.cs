@@ -1,3 +1,10 @@
+// Reorder Table Columns in PDF
+//
+// Shows how to change the column order of a tagged PDF table by creating a new TableElement and
+// copying cells according to a specified index sequence.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

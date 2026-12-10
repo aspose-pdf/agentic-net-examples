@@ -1,3 +1,10 @@
+// Add Text Watermark to PDF Pages
+//
+// Demonstrates how to add a bold "Confidential" text watermark at the top of each page in a PDF
+// using Aspose.Pdf's TextStamp and related classes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

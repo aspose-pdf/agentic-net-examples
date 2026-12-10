@@ -1,3 +1,10 @@
+// Hide a PDF Form Field
+//
+// Shows how to hide a specific form field in a PDF by setting its Flags property to
+// AnnotationFlags.Hidden using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

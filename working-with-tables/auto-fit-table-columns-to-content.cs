@@ -1,3 +1,10 @@
+// AutoFit Table Columns to Content in PDF
+//
+// Demonstrates how to set ColumnAdjustment to AutoFitToContent on an Aspose.Pdf.Table so that
+// column widths automatically adjust to the cell contents before saving the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

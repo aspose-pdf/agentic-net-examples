@@ -1,3 +1,10 @@
+// Measure Ellipse Bounding Box with Gradient Fill in PDF
+//
+// Demonstrates how to draw an ellipse inside a Graph, apply a fill color, and retrieve its bounding
+// box coordinates in an Aspose.Pdf document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

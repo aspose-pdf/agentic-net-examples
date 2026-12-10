@@ -1,3 +1,11 @@
+// Remove Tables Containing a Keyword from a PDF
+//
+// Loads a PDF, scans its tagged structure for table elements, checks each cell for a specified
+// keyword (case‑insensitive), and removes any table that contains the keyword before saving the
+// result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

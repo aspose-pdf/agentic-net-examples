@@ -1,3 +1,10 @@
+// Extract and Log Image Alt Text from PDF
+//
+// Loads a PDF, iterates through each page and image, retrieves the alternative text for each image,
+// and writes the results to a log file for auditing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

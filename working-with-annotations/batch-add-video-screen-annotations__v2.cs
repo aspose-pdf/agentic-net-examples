@@ -1,3 +1,11 @@
+// Batch Add Video Screen Annotations to PDF Pages
+//
+// Demonstrates how to iterate through all pages of a PDF and add a ScreenAnnotation that plays a
+// video file, automatically sizing and centering the annotation while preserving the video aspect
+// ratio.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add List to Table Cell in Tagged PDF
+//
+// Shows how to create a tagged PDF table and insert a bullet list inside a table cell using
+// Aspose.Pdf's tagging API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

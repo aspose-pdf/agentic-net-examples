@@ -1,3 +1,10 @@
+// Process Form Submission in C# Console App
+//
+// Shows a basic C# console program that mimics server‑side handling of a form after client‑side
+// validation, outputting the submitted name and email.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 
 namespace FormValidationApp

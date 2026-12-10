@@ -1,3 +1,10 @@
+// Apply a Texture Brush to an Ellipse in a PDF
+//
+// Demonstrates how to load an image file as a texture brush and use it to fill an ellipse shape in
+// a PDF document using Aspose.Pdf drawing objects.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

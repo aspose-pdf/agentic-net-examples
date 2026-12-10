@@ -1,3 +1,10 @@
+// Create and Export a Bar Chart to PDF
+//
+// Demonstrates how to build a simple bar‑chart using Aspose.Pdf's Graph container and export it as
+// a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

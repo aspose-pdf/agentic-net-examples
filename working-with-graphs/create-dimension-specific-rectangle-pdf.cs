@@ -1,3 +1,10 @@
+// Add a Dimension‑Specific Rectangle to a PDF Graph
+//
+// Demonstrates loading a PDF, creating a Graph that spans the page, drawing a rectangle with
+// explicit dimensions and styling, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

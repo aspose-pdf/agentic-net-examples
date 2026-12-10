@@ -1,3 +1,10 @@
+// Auto‑Fit Table Row Height in PDF
+//
+// Demonstrates how to let a table row automatically adjust its height to fit wrapped content by
+// using the default auto‑fit behavior in Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

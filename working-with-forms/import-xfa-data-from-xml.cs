@@ -1,3 +1,10 @@
+// Import XFA Data from XML into PDF
+//
+// Shows how to load a PDF containing an XFA form, bind XML data to the form using BindXml, and save
+// the resulting filled PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

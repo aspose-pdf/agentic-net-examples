@@ -1,3 +1,10 @@
+// Verify PDF Attachment Increases File Size
+//
+// Demonstrates adding a file attachment to a PDF with Aspose.Pdf and checking that the resulting
+// PDF size grows as expected.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

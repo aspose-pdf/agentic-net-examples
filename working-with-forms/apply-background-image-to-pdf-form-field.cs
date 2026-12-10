@@ -1,3 +1,10 @@
+// Apply Background Image to PDF Form Button
+//
+// Loads a PDF, finds a button form field, hides its border, and adds an image stamp sized to the
+// field rectangle to act as a background image, then saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

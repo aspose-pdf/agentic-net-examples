@@ -1,3 +1,10 @@
+// Resize Embedded Raster Images in PDF
+//
+// Loads a PDF, extracts each raster XImage, resizes it using System.Drawing, and replaces the
+// original image in the PDF before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

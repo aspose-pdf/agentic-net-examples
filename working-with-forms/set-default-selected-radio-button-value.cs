@@ -1,3 +1,10 @@
+// Set Default Selected Radio Button Value in PDF Form
+//
+// Demonstrates how to programmatically set the default selected option of a radio button group in a
+// PDF form using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

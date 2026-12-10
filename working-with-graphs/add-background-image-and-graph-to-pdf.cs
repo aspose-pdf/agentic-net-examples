@@ -1,3 +1,10 @@
+// Add Background Image and Overlay Shapes to PDF
+//
+// Demonstrates how to place a background image on each PDF page using an ImageStamp and then draw
+// shapes (rectangle, ellipse) on top with a Graph object.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

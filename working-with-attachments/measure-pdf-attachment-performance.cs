@@ -1,3 +1,10 @@
+// Measure Performance of Adding, Extracting, and Removing PDF Attachments
+//
+// Demonstrates how to add an embedded file to a PDF, extract it, and then remove it while logging
+// the elapsed time for each operation using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.Diagnostics;
 using System.IO;

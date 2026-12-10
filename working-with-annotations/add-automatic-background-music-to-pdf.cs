@@ -1,3 +1,10 @@
+// Add Sound Annotation with Background Music to PDF
+//
+// Demonstrates how to embed a SoundAnnotation that plays a WAV/AIFF file in a PDF using Aspose.Pdf,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

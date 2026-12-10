@@ -1,3 +1,10 @@
+// Delete Raster Image from PDF Page
+//
+// Demonstrates how to locate a raster image on a PDF page, remove its Do operator from the content
+// stream, and delete the image from the page's resource dictionary using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

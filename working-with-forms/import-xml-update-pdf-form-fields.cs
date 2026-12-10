@@ -1,3 +1,10 @@
+// Update PDF Form Fields from XML Data
+//
+// Shows how to load an XML file, map element names to values, and update matching form fields in a
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

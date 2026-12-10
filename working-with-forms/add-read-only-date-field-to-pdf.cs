@@ -1,3 +1,10 @@
+// Set Date‑Time Form Field to Read‑Only in PDF
+//
+// Loads a PDF, populates a date‑time text box form field with the current timestamp, marks the
+// field as read‑only, and saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

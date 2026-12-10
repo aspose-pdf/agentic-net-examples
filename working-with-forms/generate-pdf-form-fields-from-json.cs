@@ -1,3 +1,10 @@
+// Generate AcroForm Fields from JSON Schema
+//
+// Shows how to read a JSON schema, map its properties to PDF form fields, and create a new PDF with
+// corresponding AcroForm fields using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

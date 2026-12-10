@@ -1,3 +1,10 @@
+// Align Watermark Annotations to Page Margins
+//
+// Shows how to iterate through PDF pages, locate WatermarkAnnotation objects, and reset their
+// rectangle so they align uniformly with specified page margins using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

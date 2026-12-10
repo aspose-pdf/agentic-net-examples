@@ -1,3 +1,10 @@
+// Import Annotations from FDF into PDF (Version‑Safe)
+//
+// Demonstrates loading a PDF, importing annotations from an FDF file, handling different Aspose.Pdf
+// versions via reflection, and saving the annotated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

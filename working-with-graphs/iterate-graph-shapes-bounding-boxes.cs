@@ -1,3 +1,10 @@
+// Iterate Graph Shapes and Log Bounding Boxes
+//
+// Loads a PDF, walks through each page's Graph objects, extracts the bounding box of each shape
+// (rectangles, ellipses, circles, arcs) and writes the coordinates to the console.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

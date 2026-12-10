@@ -1,3 +1,10 @@
+// Create Hidden Calculation Field with JavaScript in PDF
+//
+// Shows how to add visible text fields and a hidden read‑only field that automatically sums the
+// values of the visible fields using JavaScript in an Aspose.Pdf document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

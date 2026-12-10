@@ -1,3 +1,10 @@
+// Add QR Code Placeholders to PDF Pages
+//
+// Demonstrates how to replace images in a PDF with QR‑code placeholders by downloading QR images,
+// creating ImageStamp objects, and stamping each page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Net.Http;

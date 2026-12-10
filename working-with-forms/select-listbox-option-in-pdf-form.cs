@@ -1,3 +1,10 @@
+// Select ListBox Entry in PDF Form by Index
+//
+// Shows how to load a PDF, locate a ListBox form field, select an item using its zero‑based index,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

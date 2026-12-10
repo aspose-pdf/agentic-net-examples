@@ -1,3 +1,10 @@
+// Replace Title Page Images with High‑Resolution Banner
+//
+// Loads a PDF, removes existing images from the first (title) page, and overlays a high‑resolution
+// banner using an ImageStamp while preserving the original text layout.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

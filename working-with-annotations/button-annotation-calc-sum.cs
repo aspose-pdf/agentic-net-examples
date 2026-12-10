@@ -1,3 +1,10 @@
+// Create PDF Form with Sum Button Using JavaScript
+//
+// Demonstrates how to add text fields and a push button to a PDF, attach JavaScript to the button,
+// and calculate the sum of two input values at runtime.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

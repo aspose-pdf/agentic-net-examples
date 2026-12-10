@@ -1,3 +1,10 @@
+// Create PDF with AcroForm Fields Using Relative Positioning
+//
+// Demonstrates how to add AcroForm fields (a text box and a checkbox) to a PDF using page margins
+// and relative percentages for positioning.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

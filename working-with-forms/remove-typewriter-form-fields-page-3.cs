@@ -1,3 +1,10 @@
+// Remove Typewriter Form Fields from Page 3 Using TextFragmentAbsorber
+//
+// Loads a PDF, uses TextFragmentAbsorber on the third page, identifies all Typewriter form fields
+// on that page, and deletes them before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

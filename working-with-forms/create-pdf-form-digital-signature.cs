@@ -1,3 +1,10 @@
+// Create PDF Form with Digital Signature Field
+//
+// Shows how to add a digital signature field to a PDF form, configure a PKCS#7 signature using a
+// PFX certificate, and save the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

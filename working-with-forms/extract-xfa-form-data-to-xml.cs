@@ -1,3 +1,10 @@
+// Extract XFA Form Data from PDF to XML
+//
+// Shows how to load a PDF with Aspose.Pdf, detect XFA form data, retrieve the XFA datasets as XML,
+// and save the XML to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

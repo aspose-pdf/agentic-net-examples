@@ -1,3 +1,10 @@
+// Add 3D Annotation with Custom Camera to PDF
+//
+// Demonstrates how to embed a 3‑D model into a PDF and define a custom camera view using
+// Aspose.Pdf's 3D annotation API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

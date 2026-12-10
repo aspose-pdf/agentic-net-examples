@@ -1,3 +1,10 @@
+// Batch Apply Custom Font to PDF Form Text Fields
+//
+// Demonstrates how to load a TrueType font once and apply it to all text box fields in multiple PDF
+// documents stored in a network folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // kept for potential other drawing needs, but Color will be fully qualified

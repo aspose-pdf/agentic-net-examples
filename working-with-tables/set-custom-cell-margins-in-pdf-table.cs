@@ -1,3 +1,10 @@
+// Set Cell Margins in a PDF Table
+//
+// Shows how to configure individual cell margins using MarginInfo and apply it to a table cell in a
+// PDF document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

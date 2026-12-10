@@ -1,3 +1,11 @@
+// Batch Add Watermark to PDFs with Opacity Based on Page Count
+//
+// The example iterates through all PDF files in a folder, computes an opacity value from each
+// document's page count, and applies a centered "CONFIDENTIAL" text watermark to every page using
+// Aspose.Pdf's TextStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

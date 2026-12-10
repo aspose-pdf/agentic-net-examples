@@ -1,3 +1,10 @@
+// Skew Graph Element on X Axis in PDF
+//
+// Shows how to create a Graph, add a line shape, apply a 20‑degree skew on the X axis, and save the
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

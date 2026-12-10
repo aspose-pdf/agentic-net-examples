@@ -1,3 +1,10 @@
+// Add Non-Overlapping Rectangles to PDF
+//
+// Creates a PDF, adds a Graph container, and draws multiple rectangles of varying sizes while
+// checking bounds to prevent any overlap before adding each shape.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using Aspose.Pdf;

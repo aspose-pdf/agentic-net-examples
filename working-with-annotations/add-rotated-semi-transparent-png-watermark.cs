@@ -1,3 +1,10 @@
+// Add Semi‑Transparent Rotated PNG Watermark to PDF
+//
+// Demonstrates how to place a PNG logo as a semi‑transparent, 30‑degree rotated watermark on a PDF
+// page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

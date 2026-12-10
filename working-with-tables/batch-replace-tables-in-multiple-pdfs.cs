@@ -1,3 +1,10 @@
+// Batch Replace Tables in Multiple PDFs
+//
+// Demonstrates how to iterate through a folder of PDF files, locate each table on every page using
+// TableAbsorber, remove the original tables, and insert replacement tables.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

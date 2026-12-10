@@ -1,3 +1,10 @@
+// Add Radio Button Group Inside Table Cell
+//
+// Demonstrates creating a radio‑button group with Aspose.Pdf.Forms.RadioButtonField, adding
+// options, positioning them within a table cell, and saving the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create a Single-Page PDF Document
+//
+// Demonstrates how to create a new PDF document, add a default‑size page, and save it using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

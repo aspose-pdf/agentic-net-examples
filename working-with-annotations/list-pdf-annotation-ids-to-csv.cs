@@ -1,3 +1,10 @@
+// List PDF Annotation Names per Page to CSV
+//
+// Shows how to iterate through each page of a PDF, retrieve the Name of every annotation, and write
+// the page number and annotation name to a CSV file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

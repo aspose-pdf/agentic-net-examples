@@ -1,3 +1,10 @@
+// Create PDF Form with Dynamic Combo Box
+//
+// Demonstrates how to create a PDF document containing a combo box form field that users can edit
+// to add new items, providing a dynamic list.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Image with Alternative Text to PDF
+//
+// Demonstrates inserting an image into a PDF using Aspose.Pdf and assigning the AlternativeText
+// property for accessibility support.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

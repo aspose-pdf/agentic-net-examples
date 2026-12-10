@@ -1,3 +1,10 @@
+// Insert Table into Existing PDF Page
+//
+// Shows how to create an Aspose.Pdf.Table, apply basic styling, and place it at a specific X/Y
+// location on a chosen page of an existing PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

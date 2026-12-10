@@ -1,3 +1,10 @@
+// Validate Numeric TextBox Field Rejects Alphabetic Input
+//
+// Creates a PDF form with an "Age" TextBox field, sets a character limit, and demonstrates that
+// alphabetic input is not accepted as a valid numeric value.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

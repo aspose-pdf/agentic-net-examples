@@ -1,3 +1,10 @@
+// Add Filled Arc to PDF Graph
+//
+// Demonstrates creating a PDF document, adding a Graph container, drawing an Arc shape, filling it
+// with a custom color, and saving the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Create PDF with File Attachment Annotation
+//
+// Demonstrates how to add a file attachment annotation to a PDF using Aspose.Pdf, including setting
+// an icon, border, and attaching a placeholder PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

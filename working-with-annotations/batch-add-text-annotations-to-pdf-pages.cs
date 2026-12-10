@@ -1,3 +1,10 @@
+// Batch Add Text Annotations to PDF Pages
+//
+// Demonstrates how to load a PDF, iterate through all its pages, create a TextAnnotation for each
+// page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

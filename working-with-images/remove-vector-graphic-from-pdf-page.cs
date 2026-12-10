@@ -1,3 +1,10 @@
+// Remove First Vector Graphic from PDF Page
+//
+// Shows how to locate the first vector graphic (Path) in a PDF page's contents collection and
+// delete it using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

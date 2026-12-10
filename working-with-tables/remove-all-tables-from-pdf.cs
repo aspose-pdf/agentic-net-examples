@@ -1,3 +1,10 @@
+// Remove All Tables from a PDF Document
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, find Table objects in the
+// page's Paragraphs collection, remove them, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

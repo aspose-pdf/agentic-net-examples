@@ -1,3 +1,10 @@
+// Export PDF Annotations to XFDF Stream
+//
+// Demonstrates loading a PDF with Aspose.Pdf and exporting only its annotation data to an XFDF
+// stream using XfdfWriter, without saving the full document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

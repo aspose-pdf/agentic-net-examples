@@ -1,3 +1,10 @@
+// Add Centered Text to a PDF Table Cell
+//
+// Demonstrates loading an existing PDF, creating a table, adding a cell, and inserting a centered
+// paragraph (TextFragment) into that cell using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

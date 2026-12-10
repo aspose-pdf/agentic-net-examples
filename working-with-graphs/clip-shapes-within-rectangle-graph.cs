@@ -1,3 +1,10 @@
+// Clip Shapes Within a Rectangle Using Graph
+//
+// Demonstrates creating a Graph that spans the whole page, adding large shapes, and shows that the
+// Graph class does not provide a Clip property for restricting drawing to a rectangle.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

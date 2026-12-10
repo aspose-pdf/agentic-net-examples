@@ -1,3 +1,10 @@
+// Add Submit Button with JavaScript to PDF
+//
+// Shows how to create a button annotation in a PDF that runs JavaScript to submit the form data to
+// a specified HTTP endpoint using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

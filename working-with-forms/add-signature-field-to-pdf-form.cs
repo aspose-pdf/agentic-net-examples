@@ -1,3 +1,10 @@
+// Add Signature Field to PDF Form
+//
+// Shows how to insert a digital signature field into an existing PDF document using Aspose.Pdf and
+// save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

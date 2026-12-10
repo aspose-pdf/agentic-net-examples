@@ -1,3 +1,10 @@
+// Out‑of‑Bounds Rectangle Throws ArgumentException
+//
+// Demonstrates creating a PDF, adding a Graph with a rectangle that exceeds page bounds, and
+// asserting that Aspose.Pdf throws an ArgumentException.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

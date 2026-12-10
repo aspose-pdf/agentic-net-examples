@@ -1,3 +1,10 @@
+// Insert Hyperlink into Table Cell with LinkAnnotation
+//
+// Demonstrates how to create a tagged PDF table, add a paragraph to a cell, and overlay a
+// LinkAnnotation that turns the cell text into a clickable hyperlink.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

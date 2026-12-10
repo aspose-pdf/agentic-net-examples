@@ -1,3 +1,10 @@
+// AutoFit Table to Page Width in PDF
+//
+// Demonstrates how to create a PDF document with a table that automatically stretches to fill the
+// page width using Aspose.Pdf's auto‑fit feature.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

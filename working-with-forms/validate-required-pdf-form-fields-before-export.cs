@@ -1,3 +1,10 @@
+// Validate Required PDF Form Fields and Export to CSV
+//
+// Loads a PDF, checks that all required form fields contain values, and exports the filled form
+// data to a CSV file when validation passes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Replace JPEG Images with PNG in a PDF
+//
+// The example loads a PDF, scans each page for JPEG images, converts them to PNG using
+// System.Drawing, and replaces the original images while preserving their positions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

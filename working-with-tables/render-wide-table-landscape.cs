@@ -1,3 +1,10 @@
+// Create Landscape PDF with Wide Table
+//
+// Shows how to set a PDF page to landscape orientation and add a wide table that fits within the
+// page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

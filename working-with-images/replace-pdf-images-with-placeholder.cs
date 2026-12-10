@@ -1,3 +1,10 @@
+// Add Clickable Image Placeholders to PDF
+//
+// Demonstrates how to replace each image in a PDF with a visible placeholder and a hidden link
+// annotation that points to the original image URL.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Add Extracted Vector Graphics to a New PDF Page
+//
+// Shows how to collect XForm vector graphics from an existing PDF and insert them into a newly
+// created page of another PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

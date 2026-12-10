@@ -1,3 +1,10 @@
+// Replace JPEG Image on PDF Page with High-Resolution PNG
+//
+// Demonstrates how to locate a JPEG image in the resources of page three of a PDF and replace it
+// with a higher‑resolution PNG using Aspose.Pdf's image collection APIs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

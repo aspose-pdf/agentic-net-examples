@@ -1,3 +1,10 @@
+// Validate Required PDF Form Field with Red Border
+//
+// Shows how to check a PDF form field after submission and highlight it with a red border when the
+// required field is empty using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color

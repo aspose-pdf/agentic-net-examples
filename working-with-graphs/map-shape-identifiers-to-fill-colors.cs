@@ -1,3 +1,10 @@
+// Map Shape IDs to Fill Colors in PDF Graph
+//
+// Shows how to use a dictionary to associate shape identifiers with fill colors and apply those
+// colors when creating rectangle, circle, and ellipse shapes inside an Aspose.Pdf Graph.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using Aspose.Pdf;

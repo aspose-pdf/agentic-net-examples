@@ -1,3 +1,10 @@
+// Export PDF Form Data to XML with Custom Root Element
+//
+// Demonstrates reading PDF form fields with Aspose.Pdf and manually creating an XML document that
+// uses a custom root element to satisfy external system requirements.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

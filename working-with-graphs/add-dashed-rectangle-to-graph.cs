@@ -1,3 +1,10 @@
+// Add Dashed Rectangle Annotation to PDF Graph
+//
+// Shows how to place a rectangle with a 2‑point dashed border over an existing graph in a PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

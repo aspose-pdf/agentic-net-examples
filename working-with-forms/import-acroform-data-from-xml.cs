@@ -1,3 +1,11 @@
+// Import XML Form Data into PDF
+//
+// Demonstrates how to read AcroForm field values from an XML file and populate the corresponding
+// fields in a PDF using Aspose.Pdf. The example handles text boxes, checkboxes, radio buttons, list
+// boxes, and combo boxes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

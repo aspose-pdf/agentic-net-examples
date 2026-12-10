@@ -1,3 +1,10 @@
+// Select Radio Button Option in PDF Form
+//
+// Loads an existing PDF, locates a radio button field by name, selects a specified option, and
+// saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

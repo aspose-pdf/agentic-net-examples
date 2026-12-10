@@ -1,3 +1,10 @@
+// Validate TextBoxField Character Limit Truncation
+//
+// Creates a PDF, adds a TextBoxField with a maximum length of 50 characters, assigns a 60‑character
+// string, and verifies that the stored value is truncated to the defined limit.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

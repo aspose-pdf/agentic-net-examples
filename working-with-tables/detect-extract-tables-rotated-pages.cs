@@ -1,3 +1,10 @@
+// Detect Tables on Rotated PDF Pages with TableAbsorber
+//
+// The example loads a PDF, checks each page's rotation, and uses TableAbsorber to locate and report
+// tables only on rotated pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

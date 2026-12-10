@@ -1,3 +1,10 @@
+// Convert PDF to Multi‑Page TIFF with Default Font
+//
+// Demonstrates loading a PDF, substituting missing fonts with a default font, and converting the
+// entire document to a multi‑page TIFF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

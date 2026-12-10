@@ -1,3 +1,10 @@
+// Import CSV Data into PDF Form Fields
+//
+// Reads a CSV file containing field names and values, then populates the matching form fields in a
+// PDF document using Aspose.Pdf and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Batch Extract PDF Vector Graphics to SVG
+//
+// Demonstrates how to process multiple PDF files, extract each page's vector graphics as SVG files,
+// and store the results in dedicated folders for further analysis.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export PDF Form Data to JSON with Pretty-Printing
+//
+// Demonstrates how to load a PDF, read its form fields using Aspose.Pdf, collect field names and
+// values, and write the data to a formatted (indented) JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

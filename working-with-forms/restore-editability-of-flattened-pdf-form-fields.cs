@@ -1,3 +1,10 @@
+// Attempt to Unflatten a PDF Form (Not Supported)
+//
+// Demonstrates that Aspose.Pdf cannot restore a flattened form; the code loads a PDF, checks for a
+// form, and saves the document unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

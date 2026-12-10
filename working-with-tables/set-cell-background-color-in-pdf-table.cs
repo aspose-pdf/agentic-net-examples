@@ -1,3 +1,10 @@
+// Set Background Color for a PDF Table Cell
+//
+// Demonstrates how to create a tagged table in a PDF with Aspose.Pdf and apply a background color
+// to a specific table cell before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

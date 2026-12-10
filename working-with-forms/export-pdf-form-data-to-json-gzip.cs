@@ -1,3 +1,10 @@
+// Export PDF Form Data to JSON and GZip
+//
+// Shows how to extract form field values from a PDF using Aspose.Pdf, serialize the data to JSON,
+// and compress the JSON with GZip for efficient storage or transmission.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

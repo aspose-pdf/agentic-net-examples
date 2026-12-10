@@ -1,3 +1,10 @@
+// Add Blank Page to PDF Form
+//
+// Shows how to load an existing PDF form, append a new blank page, and save the document while
+// preserving all existing form fields.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

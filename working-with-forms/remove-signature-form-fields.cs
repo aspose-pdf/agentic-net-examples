@@ -1,3 +1,10 @@
+// Remove Signature Form Fields from PDF
+//
+// Demonstrates how to iterate through a PDF's form collection, identify signature fields, and
+// delete them using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

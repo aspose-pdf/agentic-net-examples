@@ -1,3 +1,10 @@
+// Import Form Data from JSON via REST API
+//
+// Demonstrates how to fetch JSON data from a REST endpoint and populate an AcroForm PDF using
+// Aspose.Pdf's ImportFromJson method, then save the filled document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Net.Http;

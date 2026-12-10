@@ -1,3 +1,10 @@
+// Lock All PDF Form Fields
+//
+// Shows how to load a PDF with Aspose.Pdf, set every form field to read‑only to prevent further
+// edits, and save the locked document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

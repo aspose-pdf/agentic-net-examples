@@ -1,3 +1,10 @@
+// Set Calculation Order for PDF Form Fields
+//
+// Demonstrates how to create or retrieve form fields, define a calculation order, enable
+// auto‑recalculation, and attach a JavaScript calculation script using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

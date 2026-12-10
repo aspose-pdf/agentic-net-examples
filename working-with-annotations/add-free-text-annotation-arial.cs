@@ -1,3 +1,10 @@
+// Add Free‑Text Annotation with Arial Font to PDF
+//
+// Demonstrates how to place a free‑text annotation on a PDF page using Aspose.Pdf, specifying Arial
+// font at 12‑point size and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

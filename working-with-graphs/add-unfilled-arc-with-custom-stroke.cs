@@ -1,3 +1,10 @@
+// Add Unfilled Dashed Arc to PDF Graph
+//
+// Shows how to create a Graph, add an unfilled Arc shape, configure its line width and dash
+// pattern, and save the result as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

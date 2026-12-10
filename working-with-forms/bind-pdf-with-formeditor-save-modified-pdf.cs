@@ -1,3 +1,10 @@
+// Set TextBox Form Field Value in PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, locate a text box form field by its name, assign a new
+// value, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

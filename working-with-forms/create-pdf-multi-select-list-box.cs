@@ -1,3 +1,10 @@
+// Create Multi‑Select List Box in PDF Form
+//
+// Demonstrates how to add a list box field that allows multiple selections to a PDF document using
+// Aspose.Pdf and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Callout Leader Line to Free‑Text Annotation
+//
+// Shows how to create a free‑text annotation with a callout leader line on a PDF page using
+// Aspose.Pdf and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color
