@@ -1,3 +1,10 @@
+// Style Table Header Row with Background Color and Bold Font
+//
+// Demonstrates how to create a PDF table using Aspose.Pdf and apply distinct styling to the header
+// row by setting a background color and bold font for each header cell.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Import FDF Data and Merge into PDF Form
+//
+// Shows how to load an existing PDF, parse a simple FDF file, assign the extracted values to
+// matching form fields, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.RegularExpressions;

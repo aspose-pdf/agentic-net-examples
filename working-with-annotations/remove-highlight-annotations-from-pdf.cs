@@ -1,3 +1,10 @@
+// Remove Highlight Annotations from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, find highlight annotations,
+// delete them, and save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

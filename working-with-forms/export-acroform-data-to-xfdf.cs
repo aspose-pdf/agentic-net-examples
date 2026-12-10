@@ -1,3 +1,10 @@
+// Extract AcroForm Data to XML and Save to Network Share
+//
+// Shows how to load a PDF with Aspose.Pdf, read its AcroForm fields, create an XML representation
+// of the field data, and write the XML file to a UNC network share.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

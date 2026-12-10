@@ -1,3 +1,10 @@
+// Merge Table Cells Using ColSpan in PDF
+//
+// Demonstrates how to merge three adjacent columns into a single cell in an Aspose.Pdf table by
+// setting the Cell.ColSpan property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

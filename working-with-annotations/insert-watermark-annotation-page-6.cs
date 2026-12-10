@@ -1,3 +1,11 @@
+// Insert Centered Watermark Annotation on Page Six
+//
+// Demonstrates how to add a WatermarkAnnotation with 30 % opacity, centered on the sixth page of a
+// PDF, using Aspose.Pdf. The example calculates the rectangle, sets text appearance, and saves the
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

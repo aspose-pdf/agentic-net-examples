@@ -1,3 +1,10 @@
+// Merge PDF Portfolios and Preserve Embedded File Metadata
+//
+// Demonstrates how to combine two PDF portfolios into a single document while copying all embedded
+// files and retaining their metadata such as creation and modification dates.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

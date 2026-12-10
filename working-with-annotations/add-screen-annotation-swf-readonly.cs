@@ -1,3 +1,10 @@
+// Add Read‑Only Screen Annotation with External SWF to PDF
+//
+// Demonstrates how to add a ScreenAnnotation that references an external SWF file to a PDF page and
+// mark it read‑only to prevent user editing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

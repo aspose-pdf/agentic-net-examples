@@ -1,3 +1,10 @@
+// Replace Last Page Images with Full-Width Banner
+//
+// Shows how to clear all images on the last page of a PDF and insert a single banner image that
+// spans the entire page width using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

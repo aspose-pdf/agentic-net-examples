@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG with Arial Font Rendering
+//
+// Demonstrates how to render each page of a PDF as a PNG image while forcing the default font to
+// Arial for consistent text appearance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

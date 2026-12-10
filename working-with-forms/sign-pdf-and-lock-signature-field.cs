@@ -1,3 +1,10 @@
+// Lock ClientSignature Field After Signing PDF
+//
+// Shows how to apply a PKCS#7 digital signature to a PDF signature field and then set the field to
+// read‑only to prevent further modifications during review.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

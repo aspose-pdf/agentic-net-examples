@@ -1,3 +1,10 @@
+// Link Popup Annotation to Highlight in PDF
+//
+// Demonstrates how to create a highlight annotation and a linked popup annotation on the first page
+// of a PDF using Aspose.Pdf, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

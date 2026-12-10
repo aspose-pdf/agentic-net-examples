@@ -1,3 +1,10 @@
+// Add QR Code Watermark to PDF
+//
+// Demonstrates how to create a PDF, add a blank page, and place a QR code image as a
+// semi‑transparent watermark in the top‑right corner using Aspose.Pdf's WatermarkArtifact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

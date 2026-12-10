@@ -1,3 +1,10 @@
+// Validate Imported XFDF Annotation Counts per PDF Page
+//
+// Demonstrates how to import annotations from an XFDF file into a PDF, verify the annotation count
+// on each page against expected values, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

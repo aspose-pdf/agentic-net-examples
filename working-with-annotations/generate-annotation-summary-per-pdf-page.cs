@@ -1,3 +1,10 @@
+// Generate Annotation Summary per PDF Page
+//
+// Opens a PDF, iterates through each page, collects the annotation type names present on the page,
+// and saves a JSON file that maps page numbers to those types.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Add New Page with AcroForm Fields to PDF
+//
+// Demonstrates how to append a fresh page to an existing PDF and place various AcroForm fields
+// (text box, checkbox, radio button group) on that page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

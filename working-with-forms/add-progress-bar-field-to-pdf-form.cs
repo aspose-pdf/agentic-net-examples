@@ -1,3 +1,10 @@
+// Add a Progress Bar to a PDF Form with JavaScript
+//
+// Demonstrates how to insert a TextBox field that acts as a progress bar in an existing PDF form
+// and update it dynamically using JavaScript actions tied to checkbox fields.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

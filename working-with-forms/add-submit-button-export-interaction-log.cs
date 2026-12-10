@@ -1,3 +1,10 @@
+// Export PDF Form Interaction Log to XML
+//
+// Loads a submitted PDF form, extracts each field's name and value, and writes the data to an XML
+// file for server‑side analysis.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

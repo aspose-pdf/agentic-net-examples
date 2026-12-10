@@ -1,3 +1,10 @@
+// Extract PDF Attachment Metadata to JSON
+//
+// Shows how to read embedded file information from a PDF using Aspose.Pdf and write the attachment
+// metadata, including creation date, to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

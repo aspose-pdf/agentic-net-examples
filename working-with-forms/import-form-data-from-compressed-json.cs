@@ -1,3 +1,10 @@
+// Import Form Data from GZip‑Compressed JSON into PDF
+//
+// Demonstrates decompressing a GZip‑compressed JSON payload and importing the form field values
+// into a PDF using Aspose.Pdf's ImportFromJson method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

@@ -1,3 +1,10 @@
+// Add Popup Annotation Linked to Text Annotation
+//
+// Demonstrates creating a TextAnnotation and attaching a PopupAnnotation with custom dimensions,
+// positioned relative to the parent markup, then saving the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create Collapsible PDF Form Section with Checkbox
+//
+// Demonstrates how to add a checkbox and a hidden text box to a PDF form and use JavaScript to
+// toggle the visibility of the text box, creating a collapsible section.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;

@@ -1,3 +1,11 @@
+// Create PDF with AcroForm Fields Using Absolute Coordinates
+//
+// The example demonstrates how to generate a PDF document and place AcroForm fields (text box,
+// checkbox, radio button group) at exact positions using absolute coordinates, customizing their
+// appearance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // System.Drawing.Color for field characteristics

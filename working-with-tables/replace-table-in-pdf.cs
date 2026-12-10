@@ -1,3 +1,10 @@
+// Replace Absorbed Table with New Table in PDF
+//
+// Demonstrates locating an absorbed table using TableAbsorber and replacing it with a newly created
+// Table at the same position in a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

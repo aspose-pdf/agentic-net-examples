@@ -1,3 +1,10 @@
+// Create PDF AcroForm Fields from JSON Schema
+//
+// Deserializes a JSON definition of form fields and dynamically adds TextBox, CheckBox, and
+// RadioButton AcroForm fields to a newly generated PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

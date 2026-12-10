@@ -1,3 +1,10 @@
+// Draw Straight Line with Simulated Rounded Caps in PDF Graph
+//
+// Creates a PDF document, adds a Graph container, draws a straight line between two points and
+// simulates rounded line caps by placing circles at the line ends.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

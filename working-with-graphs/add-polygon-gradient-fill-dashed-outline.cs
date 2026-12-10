@@ -1,3 +1,10 @@
+// Add Polygon to PDF Graph with Dashed Outline
+//
+// Creates a PDF document, adds a Graph object, draws a closed polygon using a Line shape, fills it
+// with a solid color (simulating a pattern), and applies a dashed outline to the polygon.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using Aspose.Pdf;

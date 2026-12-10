@@ -1,3 +1,10 @@
+// Extract Table Coordinates from PDF
+//
+// Demonstrates how to use Aspose.Pdf's TableAbsorber to locate tables in a PDF and retrieve each
+// table's bounding rectangle coordinates.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

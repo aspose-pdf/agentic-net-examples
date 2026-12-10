@@ -1,3 +1,10 @@
+// Change Button Annotation Background Color to Blue
+//
+// Loads a PDF, iterates through its form fields, finds button fields, sets their background color
+// to blue, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

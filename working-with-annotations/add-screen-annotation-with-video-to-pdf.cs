@@ -1,3 +1,10 @@
+// Add Video Screen Annotation to PDF Page
+//
+// Shows how to load a PDF, ensure it has at least three pages, and add a ScreenAnnotation that
+// plays a video file on page three.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

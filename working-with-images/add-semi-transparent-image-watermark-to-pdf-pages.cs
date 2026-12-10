@@ -1,3 +1,10 @@
+// Add Semi-Transparent Image Watermark to PDF Pages
+//
+// Shows how to apply a semi‑transparent image watermark to every page of a PDF using Aspose.Pdf,
+// with the opacity set from a configuration value.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

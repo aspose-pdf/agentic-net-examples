@@ -1,3 +1,10 @@
+// Create 3D Annotation with Custom Lighting
+//
+// Shows how to embed a 3D model into a PDF and apply a custom lighting scheme and render mode to
+// improve visual depth.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

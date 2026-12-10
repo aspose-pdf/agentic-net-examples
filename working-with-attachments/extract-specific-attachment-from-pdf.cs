@@ -1,3 +1,10 @@
+// Extract a Specific Attachment from a PDF
+//
+// Shows how to locate an embedded file in a PDF by its name and save it to a target directory using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

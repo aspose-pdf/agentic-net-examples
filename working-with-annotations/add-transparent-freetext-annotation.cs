@@ -1,3 +1,10 @@
+// Add Transparent Free‑Text Annotation to PDF
+//
+// Demonstrates how to add a free‑text annotation with a transparent background to a PDF page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

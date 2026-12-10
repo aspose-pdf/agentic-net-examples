@@ -1,3 +1,10 @@
+// Add Filled Arc with Radial Gradient to Graph
+//
+// Shows how to create a PDF graph, draw an arc shape, and apply a radial gradient fill using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

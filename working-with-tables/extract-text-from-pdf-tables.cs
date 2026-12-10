@@ -1,3 +1,10 @@
+// Extract Text from PDF Tables using TableAbsorber
+//
+// Demonstrates how to use Aspose.Pdf's TableAbsorber to locate tables in a PDF and retrieve the
+// concatenated text from each cell.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

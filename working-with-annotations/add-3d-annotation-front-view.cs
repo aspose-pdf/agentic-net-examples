@@ -1,3 +1,10 @@
+// Add 3D Annotation with Embedded Textures and Front View
+//
+// Demonstrates how to embed a U3D model that contains textures into a PDF as a 3D annotation and
+// set the default front view using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

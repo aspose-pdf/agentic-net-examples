@@ -1,3 +1,10 @@
+// Insert Column into PDF Table
+//
+// Demonstrates how to add a new column to a PDF table by inserting header, body, and footer cells
+// using Aspose.Pdf's logical structure API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

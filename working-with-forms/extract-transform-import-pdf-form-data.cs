@@ -1,3 +1,10 @@
+// Extract, Transform, and Import PDF Form Data
+//
+// Demonstrates how to read form fields from a source PDF, map and modify the data, and populate a
+// target PDF with the transformed values using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

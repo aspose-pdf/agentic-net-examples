@@ -1,3 +1,10 @@
+// Export Calculated Tax from PDF Form to XML
+//
+// Loads a PDF form, reads the 'Amount' field, computes a 10% tax, and writes the original amount
+// and tax value to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Gradient Rectangle with Transparency to PDF
+//
+// Creates a PDF with a rectangle filled by a linear gradient that fades from fully transparent to
+// fully opaque, demonstrating alpha channel usage in Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

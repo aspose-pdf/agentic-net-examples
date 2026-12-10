@@ -1,3 +1,10 @@
+// Add Streaming Video Rich Media Annotation with Download Disabled
+//
+// Demonstrates how to embed a streaming video in a PDF using a RichMediaAnnotation and how to
+// disable the download option for security purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

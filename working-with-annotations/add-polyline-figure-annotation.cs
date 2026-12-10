@@ -1,3 +1,10 @@
+// Add Polyline Figure Annotation to PDF
+//
+// Demonstrates how to create and add a custom polyline (figure) annotation to a PDF page using
+// Aspose.Pdf, including setting its appearance and properties.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

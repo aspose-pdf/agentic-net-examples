@@ -1,3 +1,10 @@
+// Insert DICOM Image with Custom Size into PDF
+//
+// Demonstrates loading a DICOM image from a file stream, setting its width and height to control
+// resolution, and adding it to a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

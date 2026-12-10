@@ -1,3 +1,10 @@
+// Post PDF Form Data as XML to a Remote Endpoint
+//
+// Loads a PDF, extracts its form fields, builds a simple XML representation of the field names and
+// values, and posts the XML to a specified web service using HttpClient.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

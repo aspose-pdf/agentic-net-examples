@@ -1,3 +1,10 @@
+// Delete Specific Annotation from PDF Page
+//
+// Demonstrates how to locate an annotation on page two of a PDF by its unique Name and remove it
+// using Aspose.Pdf, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

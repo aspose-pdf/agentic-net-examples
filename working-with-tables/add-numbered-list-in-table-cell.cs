@@ -1,3 +1,10 @@
+// Create Numbered List Inside a Table Cell
+//
+// Shows how to add a numbered list to a table cell by creating paragraph elements with list numbers
+// using Aspose.Pdf's tagging features.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

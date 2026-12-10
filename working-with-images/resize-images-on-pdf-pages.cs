@@ -1,3 +1,11 @@
+// Resize PDF Page Images Using a Configuration File
+//
+// Demonstrates how to read a JSON configuration that defines target dimensions per page, extract
+// each image from a PDF, resize it with System.Drawing, and replace the original image in the PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

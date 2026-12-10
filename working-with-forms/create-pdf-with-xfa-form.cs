@@ -1,3 +1,10 @@
+// Create PDF with XFA Text Box Field
+//
+// Shows how to generate a PDF, add a text box form field that will be part of an XFA form when XFA
+// support is enabled, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

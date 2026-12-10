@@ -1,3 +1,10 @@
+// Add Attachment to Password-Protected PDF
+//
+// Shows how to open a password‑protected PDF with Aspose.Pdf, embed a file attachment, and save the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

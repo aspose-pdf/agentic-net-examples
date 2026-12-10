@@ -1,3 +1,10 @@
+// Create PDF with AcroForm TextBox and Set Appearance
+//
+// Demonstrates how to create a new PDF, add a TextBox field to its AcroForm, and customize the
+// field's font, size, and colors using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using Aspose.Pdf;

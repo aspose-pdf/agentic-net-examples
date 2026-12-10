@@ -1,3 +1,10 @@
+// Non‑Uniform Graph Scaling in PDF
+//
+// Demonstrates how to create a simple graph in a PDF and apply different scaling factors on the X
+// and Y axes using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

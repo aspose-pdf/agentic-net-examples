@@ -1,3 +1,10 @@
+// Rotate Form Field Label with TextStamp
+//
+// Demonstrates how to add a rotated label for a PDF form field using a TextStamp and the
+// RotateAngle property, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Batch Convert PDFs to XML Form Data
+//
+// Shows how to process all PDF files in a directory and save each as XML form data using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

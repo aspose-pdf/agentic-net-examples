@@ -1,3 +1,10 @@
+// Import XFDF Annotations into PDF
+//
+// Shows how to load an existing PDF with Aspose.Pdf, optionally import XFDF annotation data, and
+// save the document while preserving its original layout and content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

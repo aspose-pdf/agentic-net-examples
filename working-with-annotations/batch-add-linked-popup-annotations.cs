@@ -1,3 +1,10 @@
+// Batch Add Linked Popup Annotations to PDF Pages
+//
+// Demonstrates how to iterate through all pages of a PDF, create a TextAnnotation on each page, and
+// attach a linked PopupAnnotation that displays additional details.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

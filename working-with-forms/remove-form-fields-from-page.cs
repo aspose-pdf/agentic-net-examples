@@ -1,3 +1,10 @@
+// Clear Form Fields on Page 5
+//
+// Demonstrates how to iterate through a PDF's form fields, select those located on page 5, and
+// delete them using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

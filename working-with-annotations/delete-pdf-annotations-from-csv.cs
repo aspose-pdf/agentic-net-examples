@@ -1,3 +1,10 @@
+// Delete PDF Annotations Using IDs from CSV
+//
+// Shows how to read annotation identifiers from a CSV file and remove matching annotations from a
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

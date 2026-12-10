@@ -1,3 +1,10 @@
+// Create Fixed-Width Table in PDF
+//
+// Shows how to set a table's total width to 500 points by using the ColumnWidths property and add
+// the table to a PDF document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

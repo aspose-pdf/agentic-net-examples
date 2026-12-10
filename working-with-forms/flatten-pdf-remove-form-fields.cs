@@ -1,3 +1,10 @@
+// Remove All Form Fields from PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, enumerating all interactive form fields, deleting
+// them, and saving the result as a plain, non‑interactive PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Generate Summary Report of PDF Form Fields
+//
+// The example scans a folder of PDFs, extracts each form field's name and value, and writes a CSV
+// summary report. It also records files without fields or processing errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

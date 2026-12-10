@@ -1,3 +1,10 @@
+// Remove All Sound Annotations from a PDF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, iterate through each page, identify
+// SoundAnnotation objects, delete them, and save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

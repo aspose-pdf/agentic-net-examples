@@ -1,3 +1,10 @@
+// Export PDF Table Structure to JSON
+//
+// Shows how to read tagged tables from a PDF with Aspose.Pdf, extract rows, cells and their
+// alternative text, and write the structure to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

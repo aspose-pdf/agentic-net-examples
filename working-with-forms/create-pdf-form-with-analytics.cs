@@ -1,3 +1,10 @@
+// Create PDF Form with Hidden Log Field for Analytics
+//
+// Demonstrates how to add a visible text box to a PDF form and log each interaction to a hidden
+// field using JavaScript actions with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

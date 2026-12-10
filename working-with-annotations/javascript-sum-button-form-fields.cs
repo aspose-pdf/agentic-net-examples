@@ -1,3 +1,10 @@
+// Create PDF Form with Sum Button Using JavaScript
+//
+// Demonstrates how to build a PDF with two input fields, a read‑only result field, and a button
+// that runs JavaScript to calculate and display the sum of the inputs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;

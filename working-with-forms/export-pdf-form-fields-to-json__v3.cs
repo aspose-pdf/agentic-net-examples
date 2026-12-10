@@ -1,3 +1,10 @@
+// Export PDF Form Fields to JSON Schema
+//
+// Demonstrates how to read form fields from a PDF using Aspose.Pdf, extract their properties, and
+// serialize the definitions into a JSON schema for external form builders.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Apply Custom Font to PDF Form Field
+//
+// Shows how to load an external TrueType/OpenType font and set it as the appearance of a text box
+// form field in a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

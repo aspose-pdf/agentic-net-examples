@@ -1,3 +1,10 @@
+// Add PaymentMethod Radio Button Group to PDF
+//
+// Demonstrates how to create a radio button group named 'PaymentMethod' with 'Credit' and 'Debit'
+// options in a PDF form using Aspose.Pdf and set a default selection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

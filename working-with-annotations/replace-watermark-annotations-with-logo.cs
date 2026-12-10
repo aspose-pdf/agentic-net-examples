@@ -1,3 +1,10 @@
+// Batch Replace Watermark Annotations with Corporate Logo
+//
+// Demonstrates how to iterate through all pages of a PDF, remove existing WatermarkAnnotations, and
+// replace them with a corporate logo image while keeping the original opacity and position.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

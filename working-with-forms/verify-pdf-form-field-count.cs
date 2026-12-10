@@ -1,3 +1,10 @@
+// Validate Form Field Count and Fill PDF Form
+//
+// Shows how to use Document.Form.Count to verify the expected number of form fields in a PDF, then
+// fill text and checkbox fields before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

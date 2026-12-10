@@ -1,3 +1,10 @@
+// Add Unicode Filename Attachment to PDF
+//
+// Demonstrates embedding a file with a Unicode (e.g., Chinese) filename into a PDF using Aspose.Pdf
+// and verifying the attachment name.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

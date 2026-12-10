@@ -1,3 +1,10 @@
+// Create Country Dropdown List in PDF
+//
+// Shows how to add a ComboBox form field named 'Country' to a PDF and populate it with a predefined
+// array of country names using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

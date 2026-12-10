@@ -1,3 +1,10 @@
+// Insert Gradient Filled Circle into PDF Graph
+//
+// Shows how to add a Graph to a PDF page and draw a circle with a radial gradient fill using two
+// colors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

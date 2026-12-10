@@ -1,3 +1,10 @@
+// Add Bates Numbering Artifact with Prefix to PDF
+//
+// Demonstrates how to add a Bates numbering artifact with a custom prefix and six‑digit format to
+// each page of a PDF using Aspose.PDF, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

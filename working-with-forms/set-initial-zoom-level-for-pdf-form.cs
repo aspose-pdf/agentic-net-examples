@@ -1,3 +1,10 @@
+// Set Initial Zoom Level for PDF Form Using JavaScript Action
+//
+// Shows how to load a PDF form, assign a JavaScript OpenAction to set the initial zoom percentage,
+// and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

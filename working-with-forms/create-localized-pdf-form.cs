@@ -1,3 +1,10 @@
+// Create Localized PDF Form with Dynamic Label
+//
+// Demonstrates how to build a PDF form with a locale selector that updates a label field's text
+// using JavaScript based on the selected language.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

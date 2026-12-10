@@ -1,3 +1,10 @@
+// Replace Images on Odd PDF Pages with QR Code Placeholders
+//
+// Loads a PDF, iterates over odd‑numbered pages, and substitutes each image with a QR‑code
+// placeholder that links to the original image source.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// List PDF Form Field Names
+//
+// Shows how to open a PDF with Aspose.Pdf, verify that it contains form fields, and enumerate the
+// names of all fields in the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq; // Needed for Count() extension method

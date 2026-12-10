@@ -1,3 +1,10 @@
+// Embed Attachment Metadata into PDF Document Information
+//
+// Demonstrates adding a file attachment to a PDF and storing its filename and size in the document
+// information dictionary before saving the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

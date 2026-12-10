@@ -1,3 +1,10 @@
+// Remove Invisible PDF Pages Based on XML Visibility Settings
+//
+// The example reads an XML file that defines visibility for PDF sections and deletes the
+// corresponding pages from the PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

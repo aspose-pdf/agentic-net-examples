@@ -1,3 +1,10 @@
+// Count Tables in a PDF using TableAbsorber
+//
+// Shows how to load a PDF with Aspose.Pdf, apply TableAbsorber to extract table structures, and
+// obtain the number of detected tables.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

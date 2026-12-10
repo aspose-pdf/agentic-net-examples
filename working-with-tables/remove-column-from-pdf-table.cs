@@ -1,3 +1,10 @@
+// Remove a Specific Column from a PDF Table
+//
+// Demonstrates how to delete a column from an Aspose.Pdf Table by removing the corresponding Cell
+// objects from each Row and updating the column widths.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

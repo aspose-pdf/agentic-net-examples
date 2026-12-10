@@ -1,3 +1,10 @@
+// Set Combo Box Items from Database in PDF Form
+//
+// Demonstrates how to populate a PDF form combo box with values retrieved from a database using
+// Aspose.Pdf, including clearing existing options and setting a default selection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Replace Table Cell Text in Tagged PDF
+//
+// Shows how to locate table cells in a tagged PDF, search for a specific keyword, and replace the
+// cell's content with new text using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

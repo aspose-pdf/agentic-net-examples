@@ -1,3 +1,10 @@
+// Add Solid Red Rectangle to PDF Using Graph
+//
+// Demonstrates how to create a Graph container, define a rectangle with absolute coordinates, apply
+// a solid red fill, and add it to a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Attach Byte Array as Embedded File to PDF
+//
+// Demonstrates how to create a FileSpecification from a byte array using a MemoryStream and embed
+// it into a PDF document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

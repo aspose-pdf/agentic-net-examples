@@ -1,3 +1,10 @@
+// Enable Table Splitting Across PDF Pages
+//
+// Demonstrates how to allow a table to automatically break across multiple PDF pages by setting
+// Table.IsBroken to true.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

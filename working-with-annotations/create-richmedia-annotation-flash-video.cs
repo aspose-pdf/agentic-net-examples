@@ -1,3 +1,11 @@
+// Create Rich Media Annotation with Flash Video and Playback Controls
+//
+// Demonstrates how to embed a Flash (SWF) video in a PDF using a RichMediaAnnotation and configure
+// its activation, deactivation, and presentation settings so that playback controls are visible on
+// the first page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

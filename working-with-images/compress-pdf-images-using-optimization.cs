@@ -1,3 +1,10 @@
+// Compress Large Images in PDF
+//
+// The example scans a PDF for images larger than 1 MB and applies Aspose.Pdf optimization to
+// compress those images, reducing the overall file size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

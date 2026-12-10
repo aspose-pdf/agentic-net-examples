@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG Images with Default Font
+//
+// Shows how to load a PDF, set RenderingOptions.DefaultFontName to "Times New Roman", and render
+// each page to a PNG image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

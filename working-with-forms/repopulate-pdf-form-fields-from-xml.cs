@@ -1,3 +1,10 @@
+// Import XML Data into PDF Form Fields
+//
+// Demonstrates loading an XML file containing field values and populating matching form fields in a
+// PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

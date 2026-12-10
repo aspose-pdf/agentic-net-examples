@@ -1,3 +1,10 @@
+// Add DICOM Image to PDF Using FileStream
+//
+// Shows how to open a DICOM medical image via a FileStream and embed it into a PDF page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

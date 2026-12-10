@@ -1,3 +1,10 @@
+// Create PDF Form with Language‑Dependent Labels
+//
+// Shows how to add a language selection combo box to a PDF form and dynamically change read‑only
+// label fields using JavaScript actions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

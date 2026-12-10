@@ -1,3 +1,10 @@
+// Apply Custom Font to PDF Form Text Fields
+//
+// Demonstrates loading a TrueType font and setting it as the default appearance for all text box
+// fields in a PDF form using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

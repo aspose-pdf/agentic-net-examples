@@ -1,3 +1,10 @@
+// Center Align Table in PDF
+//
+// Shows how to create a PDF document, add a table, and horizontally center the table using
+// Aspose.Pdf's Table.HorizontalAlignment property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

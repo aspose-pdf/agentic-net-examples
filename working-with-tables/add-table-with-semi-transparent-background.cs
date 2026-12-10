@@ -1,3 +1,10 @@
+// Add Background Color with Opacity to an Accessible PDF Table
+//
+// Demonstrates creating an accessible table in a PDF using Aspose.Pdf's tagged content API and
+// applying a semi‑transparent background color.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Update PDF Attachment Description
+//
+// Demonstrates how to locate an embedded file (attachment) in a PDF, modify its description, and
+// save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

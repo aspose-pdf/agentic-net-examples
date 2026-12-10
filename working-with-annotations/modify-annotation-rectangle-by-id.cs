@@ -1,3 +1,10 @@
+// Update Annotation Rectangle Coordinates in a PDF
+//
+// Loads a PDF, finds an annotation by its Name, modifies its rectangle (position and size), and
+// saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

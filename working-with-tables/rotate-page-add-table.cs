@@ -1,3 +1,10 @@
+// Rotate PDF Page and Insert Table
+//
+// Demonstrates how to rotate a PDF page by 90 degrees and then add a simple two‑column table to the
+// rotated page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

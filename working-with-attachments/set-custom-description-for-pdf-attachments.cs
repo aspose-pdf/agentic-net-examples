@@ -1,3 +1,10 @@
+// Set Custom Description and MIME Type for PDF Attachments
+//
+// The example loads a PDF, iterates through its embedded file attachments, assigns a custom
+// description and appropriate MIME type to each attachment, and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

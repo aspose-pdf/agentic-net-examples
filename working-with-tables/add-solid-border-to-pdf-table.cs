@@ -1,3 +1,10 @@
+// Apply Solid Border to PDF Table
+//
+// Creates a PDF document, adds a table, and sets a solid 1‑point border around the entire table
+// using Aspose.Pdf's BorderInfo.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Align Table to Right Margin in PDF
+//
+// Shows how to align a table to the right margin of a PDF page using Aspose.Pdf by setting the
+// HorizontalAlignment property and adjusting margins.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

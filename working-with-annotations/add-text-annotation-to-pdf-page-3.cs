@@ -1,3 +1,10 @@
+// Add Text Annotation to PDF Page Three
+//
+// Demonstrates loading a PDF with Aspose.Pdf, creating a text annotation on the third page, and
+// saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

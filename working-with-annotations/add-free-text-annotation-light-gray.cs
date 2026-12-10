@@ -1,3 +1,10 @@
+// Add Free‑Text Annotation with Gray Background and Rounded Corners
+//
+// The example loads a PDF, creates a free‑text annotation with a light gray background and rounded
+// corners, adds it to the first page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

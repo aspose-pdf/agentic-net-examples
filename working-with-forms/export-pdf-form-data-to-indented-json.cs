@@ -1,3 +1,10 @@
+// Export PDF Form Data to Indented JSON
+//
+// Demonstrates how to read form fields from a PDF using Aspose.Pdf, collect them into a dictionary,
+// and write the data as pretty‑printed JSON.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

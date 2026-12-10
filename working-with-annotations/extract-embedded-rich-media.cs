@@ -1,3 +1,10 @@
+// Extract Embedded Media from RichMedia Annotations
+//
+// Demonstrates how to locate RichMediaAnnotation objects in a PDF, retrieve their embedded files
+// via reflection, and save each file into a structured folder hierarchy.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections;

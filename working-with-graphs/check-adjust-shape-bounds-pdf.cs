@@ -1,3 +1,10 @@
+// Adjust Shape Bounds Within PDF Pages
+//
+// Demonstrates how to iterate through PDF pages, locate rectangle shapes, check their bounds
+// against the page size, and reposition them so they stay inside the page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

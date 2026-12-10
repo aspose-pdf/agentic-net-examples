@@ -1,3 +1,10 @@
+// Log PDF Form Field Modifications with Aspose.Pdf
+//
+// Opens a PDF, iterates through its form fields, updates each field based on its type, records the
+// old and new values to a log file, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

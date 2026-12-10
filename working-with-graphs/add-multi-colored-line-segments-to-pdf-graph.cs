@@ -1,3 +1,10 @@
+// Add Colored Continuous Line Segments to a PDF Graph
+//
+// Demonstrates how to create a PDF document, add a Graph, and draw multiple line segments with
+// different colors to represent a continuous data series.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

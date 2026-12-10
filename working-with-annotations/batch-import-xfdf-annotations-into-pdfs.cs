@@ -1,3 +1,10 @@
+// Batch Import XFDF Annotations into PDFs
+//
+// Shows how to loop through PDF files, locate matching XFDF files, and merge their annotations into
+// the PDFs, saving the merged documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

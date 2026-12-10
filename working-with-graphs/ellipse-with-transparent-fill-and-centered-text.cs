@@ -1,3 +1,10 @@
+// Add Ellipse with Border and Centered Text to PDF
+//
+// Demonstrates how to draw an ellipse with a thick border and semi‑transparent fill, then place a
+// centered text fragment inside it using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

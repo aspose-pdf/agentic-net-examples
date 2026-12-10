@@ -1,3 +1,10 @@
+// Delete PDF Portfolio Items by Description
+//
+// Shows how to remove embedded (portfolio) files from a PDF by matching their description text,
+// using Aspose.Pdf's embedded file collection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

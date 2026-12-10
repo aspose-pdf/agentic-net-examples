@@ -1,3 +1,10 @@
+// Extract Embedded File from PDF Portfolio by Index
+//
+// Shows how to open a PDF portfolio, retrieve an embedded file using its 1‑based index, and save it
+// to disk with the original file name and extension.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

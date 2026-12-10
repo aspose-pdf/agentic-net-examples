@@ -1,3 +1,10 @@
+// Load Tax Rates from XML into Hidden Field
+//
+// Shows how to read tax rates from an XML file, serialize them to JSON, and store the result in a
+// hidden field for client‑side calculations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.Xml.Linq;

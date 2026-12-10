@@ -1,3 +1,10 @@
+// Create PDF with Gender Radio Button Group
+//
+// Shows how to generate a new PDF, add an AcroForm radio button field for gender selection, set a
+// default option, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

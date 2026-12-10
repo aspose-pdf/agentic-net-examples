@@ -1,3 +1,11 @@
+// Get First RichMediaAnnotation on Page 5
+//
+// The example loads a PDF, verifies that page 5 exists, retrieves the first RichMediaAnnotation on
+// that page using a LINQ query, and displays its key properties while handling version differences
+// via reflection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

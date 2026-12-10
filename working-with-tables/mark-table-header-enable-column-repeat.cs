@@ -1,3 +1,11 @@
+// Repeat Table Header Column in Tagged PDF
+//
+// Demonstrates how to mark a column as a header (TH) and enable repeating header rows and columns
+// on each new page in a tagged PDF using Aspose.Pdf, with reflection for version‑agnostic flag
+// setting.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

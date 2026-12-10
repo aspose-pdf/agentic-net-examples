@@ -1,3 +1,10 @@
+// Export PDF Page Annotations to XFDF
+//
+// Demonstrates how to export annotations from a specific PDF page to an XFDF file and save it next
+// to the original PDF using Aspose.Pdf, loading the optional Xfdf assembly via reflection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // core API

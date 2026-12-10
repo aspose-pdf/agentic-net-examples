@@ -1,3 +1,10 @@
+// Create Multi‑Page PDF with Full‑Page Graphs
+//
+// Shows how to generate a PDF with several pages where each page contains a graph that fills the
+// page, including axes and a simple bar chart.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

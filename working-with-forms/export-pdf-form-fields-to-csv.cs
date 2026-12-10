@@ -1,3 +1,10 @@
+// Export PDF Form Fields to CSV
+//
+// Shows how to read form fields from a PDF using Aspose.Pdf and write their properties (name, type,
+// value, rectangle, etc.) to a CSV file for external analysis.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

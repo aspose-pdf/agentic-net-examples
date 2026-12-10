@@ -1,3 +1,10 @@
+// Insert Table Before First Image in PDF
+//
+// Shows how to detect an image on a PDF page and insert a table before it by adding the table at
+// the start of the page's paragraph collection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

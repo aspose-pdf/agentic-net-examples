@@ -1,3 +1,10 @@
+// Compress PDF Portfolio Using Optimization Options
+//
+// Shows how to load an existing PDF Portfolio, configure optimization settings to compress objects,
+// streams, and images, and save the compressed result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

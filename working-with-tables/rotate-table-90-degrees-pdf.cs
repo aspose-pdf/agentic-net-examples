@@ -1,3 +1,10 @@
+// Render a 90° Rotated Table in PDF
+//
+// Demonstrates how to rotate an entire PDF page by 90 degrees and add a table with cells to the
+// rotated page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

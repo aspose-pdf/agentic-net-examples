@@ -1,3 +1,10 @@
+// Map DataTable Columns to PDF Table Using Column Mapping
+//
+// Demonstrates how to map DataTable column names to different PDF table column names with a
+// dictionary and manually populate an Aspose.Pdf Table.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.Data;

@@ -1,3 +1,10 @@
+// Add Table After Paragraph in PDF
+//
+// Demonstrates how to insert a paragraph of text and then add a table to a PDF page using
+// Aspose.PDF, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

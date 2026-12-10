@@ -1,3 +1,10 @@
+// Set Maximum File Size for PDF File Attachment Field
+//
+// Shows how to limit a file attachment form field to 2 MB by applying a MaxFileSize constraint with
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

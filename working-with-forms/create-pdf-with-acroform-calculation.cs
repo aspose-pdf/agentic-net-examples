@@ -1,3 +1,10 @@
+// Create PDF with AcroForm fields and JavaScript calculation
+//
+// Demonstrates how to add AcroForm text fields to a PDF, embed JavaScript that computes a total
+// price, and trigger the script on document open and field changes using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

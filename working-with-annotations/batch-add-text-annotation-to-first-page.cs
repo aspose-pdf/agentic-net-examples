@@ -1,3 +1,10 @@
+// Batch Add Text Annotation to First Page of PDFs
+//
+// Demonstrates how to iterate through a folder of PDF files, add a standard text annotation to the
+// first page of each document, and save the annotated copies.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

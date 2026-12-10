@@ -1,3 +1,10 @@
+// Clone RichMediaAnnotations to a Summary Page
+//
+// Loads a PDF, creates a new summary page, clones all existing RichMediaAnnotations, and places the
+// clones on the new page before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

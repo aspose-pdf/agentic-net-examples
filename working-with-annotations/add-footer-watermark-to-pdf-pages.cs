@@ -1,3 +1,10 @@
+// Add Unique Watermark Annotation to PDF Footer
+//
+// Loads a PDF, iterates through each page, and adds a WatermarkAnnotation containing a unique GUID
+// to the footer area before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

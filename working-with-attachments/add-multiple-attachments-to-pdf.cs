@@ -1,3 +1,10 @@
+// Add Multiple Attachments to a PDF
+//
+// Shows how to attach several files to an existing PDF by iterating a collection of file paths,
+// creating FileSpecification objects, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

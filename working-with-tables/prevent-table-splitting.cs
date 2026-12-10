@@ -1,3 +1,10 @@
+// Disable Table Splitting in PDF
+//
+// Shows how to prevent an Aspose.Pdf table from breaking across pages by setting Table.IsBroken to
+// false and inserting the table into a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

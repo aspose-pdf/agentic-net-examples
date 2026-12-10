@@ -1,3 +1,10 @@
+// Batch Export PDF Annotations to XFDF Files
+//
+// Shows how to loop through PDF files in a directory and export each document's annotations to a
+// separate XFDF file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core Aspose.Pdf namespace

@@ -1,3 +1,10 @@
+// Set Line Ending Styles for a Figure Annotation
+//
+// Demonstrates how to add a line annotation to a PDF page and configure its start and end line
+// ending styles (circle and closed arrow) using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

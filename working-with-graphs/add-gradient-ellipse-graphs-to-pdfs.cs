@@ -1,3 +1,10 @@
+// Add Gradient Ellipses to PDFs in Parallel
+//
+// Demonstrates how to process multiple PDF files concurrently with Parallel.ForEach and add a graph
+// containing gradient‑filled ellipses to each document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

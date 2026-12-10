@@ -1,3 +1,10 @@
+// Set Default Value for PDF TextBox Form Field
+//
+// Shows how to load a PDF, locate a TextBox form field, assign a default value that appears when
+// the PDF is opened, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

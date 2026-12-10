@@ -1,3 +1,10 @@
+// Render Table on a New PDF Page
+//
+// Demonstrates how to create a PDF document, add a new page, build a table with header and data
+// rows, and place the table on the page using Aspose.Pdf for C#.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

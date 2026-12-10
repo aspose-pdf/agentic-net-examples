@@ -1,3 +1,10 @@
+// Add Hexagonal Polygon to PDF Graph
+//
+// Demonstrates creating a Graph in a PDF, drawing a regular six‑sided polygon (hexagon) with a Line
+// shape, and setting its border color and thickness.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

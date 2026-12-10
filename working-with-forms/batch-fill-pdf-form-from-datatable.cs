@@ -1,3 +1,10 @@
+// Batch Generate PDF Forms from a Template
+//
+// Loads a PDF form template, fills text fields with data from a collection of records, optionally
+// flattens the form, and saves a separate PDF for each record.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

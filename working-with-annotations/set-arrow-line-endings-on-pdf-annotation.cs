@@ -1,3 +1,9 @@
+// Add Arrow Line Annotation to PDF
+//
+// Shows how to create a line annotation with an arrow ending on a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

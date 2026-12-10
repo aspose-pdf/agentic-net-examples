@@ -1,3 +1,10 @@
+// Set Table Z‑Index on PDF Page
+//
+// Demonstrates how to assign a Z‑index to a Table in an existing PDF so that it appears above other
+// page elements, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

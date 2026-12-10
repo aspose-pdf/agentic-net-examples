@@ -1,3 +1,10 @@
+// Validate Attachment Size Before Adding to PDF
+//
+// Shows how to enforce a maximum file size limit and embed only qualifying files as attachments in
+// a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

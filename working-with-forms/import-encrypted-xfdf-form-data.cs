@@ -1,3 +1,10 @@
+// Import Encrypted XML Form Data into PDF
+//
+// Demonstrates how to decrypt an AES‑encrypted XML file, parse its form field values, and populate
+// a PDF form using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

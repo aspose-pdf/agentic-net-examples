@@ -1,3 +1,10 @@
+// Filter DataView Rows and Import to DataTable
+//
+// Shows how to apply a RowFilter on a DataView to keep rows where Amount > 100 and then import
+// those rows into a new DataTable.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Data;
 

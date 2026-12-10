@@ -1,3 +1,10 @@
+// Export and Re‑import PDF Annotations for Round‑Trip Verification
+//
+// Demonstrates how to export PDF annotations (simulated via a PDF copy) and re‑import them to
+// verify that annotation data remains intact after a round‑trip.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Watermark Opacity to 50% in PDF
+//
+// Shows how to retrieve all watermark artifacts on each PDF page and change their opacity to 50%
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core PDF API (Document, Page, Artifact, WatermarkArtifact)

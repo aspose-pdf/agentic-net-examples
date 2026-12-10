@@ -1,3 +1,11 @@
+// Resize Images in PDF by Scale Factor
+//
+// The example reads a scaling factor from a configuration file, extracts each image from a PDF,
+// resizes it using System.Drawing, replaces the original image in the PDF, and saves the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Globalization;

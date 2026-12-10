@@ -1,3 +1,10 @@
+// Create JavaScript Link Annotation to Show Document Word Count
+//
+// Demonstrates how to add a link annotation to a PDF that runs JavaScript to calculate and display
+// the total word count of the document when clicked.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

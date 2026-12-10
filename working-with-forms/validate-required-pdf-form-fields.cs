@@ -1,3 +1,10 @@
+// Validate Required PDF Form Fields Before Saving
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate over its form fields, check the Required flag,
+// verify that required fields are filled, and only save the document when validation passes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

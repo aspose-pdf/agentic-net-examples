@@ -1,3 +1,10 @@
+// Add JavaScript Listener to PDF Form Field
+//
+// Shows how to attach a JavaScript action to a PDF form field using Aspose.Pdf so the script runs
+// when the field's value changes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

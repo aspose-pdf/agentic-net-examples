@@ -1,3 +1,10 @@
+// Add Multiple Files to a PDF Portfolio in a Single Loop
+//
+// Demonstrates embedding various file types into a PDF portfolio by creating a FileSpecification
+// for each file and adding them to the document's collection within a single loop.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

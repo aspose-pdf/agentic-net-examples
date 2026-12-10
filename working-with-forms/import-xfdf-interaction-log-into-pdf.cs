@@ -1,3 +1,10 @@
+// Replay PDF Viewer Interactions from XML Log
+//
+// Shows how to load an XML interaction log and replay actions like page navigation, text
+// annotations, and zoom markers on a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

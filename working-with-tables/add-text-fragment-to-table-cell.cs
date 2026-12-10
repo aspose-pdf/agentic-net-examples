@@ -1,3 +1,10 @@
+// Add Text with Specific Font to a PDF Table Cell
+//
+// Shows how to create a table in a PDF, insert a TextFragment with a chosen font and size into a
+// cell, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

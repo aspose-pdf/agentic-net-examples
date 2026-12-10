@@ -1,3 +1,10 @@
+// Validate File Size Before Form Submission
+//
+// Shows how to verify that an uploaded file is 5 MB or smaller before allowing a form to be
+// submitted, using FileInfo to check the file size without loading the file into memory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 

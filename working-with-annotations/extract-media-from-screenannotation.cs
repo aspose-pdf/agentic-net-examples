@@ -1,3 +1,10 @@
+// Extract Media from ScreenAnnotation in PDF
+//
+// Loads a PDF, iterates through its pages to find ScreenAnnotation objects, extracts any embedded
+// media files via the RichMediaContent hierarchy, and saves them to disk for further analysis.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections;

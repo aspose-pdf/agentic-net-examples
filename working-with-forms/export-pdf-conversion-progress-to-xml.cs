@@ -1,3 +1,10 @@
+// Export PDF Form Progress Bar Value to XML
+//
+// Demonstrates how to read a progress bar field from a PDF form using Aspose.Pdf and write its
+// value to an XML file for external tracking.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

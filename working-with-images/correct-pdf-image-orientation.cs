@@ -1,3 +1,11 @@
+// Correct Image Orientation in PDF Using EXIF Data
+//
+// The example loads a PDF, extracts each embedded image, checks its EXIF orientation tag, rotates
+// or flips the image accordingly, and replaces the original image with the corrected version before
+// saving the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

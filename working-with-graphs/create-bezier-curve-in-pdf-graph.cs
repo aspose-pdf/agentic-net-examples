@@ -1,3 +1,10 @@
+// Create Bezier Curve in PDF with Aspose.Pdf
+//
+// Demonstrates how to draw a cubic Bezier curve using four control points in a PDF document and set
+// its stroke color and line width with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

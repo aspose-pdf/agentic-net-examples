@@ -1,3 +1,10 @@
+// Fill PDF Form Fields and Flatten Using Aspose.Pdf
+//
+// Demonstrates loading a PDF form, populating a text box and a check box, customizing appearance,
+// flattening the form, and saving the result with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

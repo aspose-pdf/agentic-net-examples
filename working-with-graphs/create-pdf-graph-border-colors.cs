@@ -1,3 +1,10 @@
+// Create PDF Graph with Shape Border Colors from Lookup Table
+//
+// Demonstrates how to generate a PDF containing a graph where each shape's border color is derived
+// from a dictionary lookup table.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using Aspose.Pdf;

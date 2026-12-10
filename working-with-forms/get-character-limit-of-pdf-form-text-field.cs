@@ -1,3 +1,10 @@
+// Get TextBox Field Character Limit
+//
+// Demonstrates how to load a PDF form, access a TextBox field, and retrieve its maximum character
+// limit using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

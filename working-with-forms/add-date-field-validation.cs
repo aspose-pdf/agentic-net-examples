@@ -1,3 +1,10 @@
+// Validate Date Picker Minimum Date in PDF Form
+//
+// Demonstrates adding JavaScript validation to a PDF date picker field so that dates earlier than
+// January 1, 2000 are rejected.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Check If a PDF Table Breaks Across Pages
+//
+// Loads a PDF, accesses its tagged content, finds the first table element and uses the
+// TableElement.IsBroken property to determine if the table spans multiple pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

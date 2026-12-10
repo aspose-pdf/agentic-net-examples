@@ -1,3 +1,10 @@
+// Create PDF with Hidden GUID Tracking Field
+//
+// Demonstrates how to generate a GUID at runtime and store it in a hidden text box form field
+// within a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

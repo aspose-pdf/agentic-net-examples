@@ -1,3 +1,11 @@
+// Insert Identical Graph and Watermark into Multiple PDFs
+//
+// The example iterates over PDF files in a folder, adds the same chart (Graph) and a
+// semi‑transparent watermark rectangle to each document, and saves the modified files to an output
+// directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

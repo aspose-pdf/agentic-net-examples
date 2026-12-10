@@ -1,3 +1,10 @@
+// Add Figure Annotations with Custom Line Width and Color
+//
+// Demonstrates how to programmatically add square (figure) annotations with a custom border color
+// and line width to selected pages of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

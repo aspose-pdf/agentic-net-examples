@@ -1,3 +1,9 @@
+// Add Company Logo to First Page of PDF
+//
+// Shows how to place a centered image stamp (logo) on the first page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

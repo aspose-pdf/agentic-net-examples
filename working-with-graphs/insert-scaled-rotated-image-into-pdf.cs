@@ -1,3 +1,10 @@
+// Insert and Rotate External Image in PDF
+//
+// Demonstrates loading an external image, scaling it proportionally to fit within given dimensions,
+// rotating it by a specified angle, and stamping it onto a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // kept for DPI information, but Image will be fully qualified

@@ -1,3 +1,10 @@
+// Create PDF Table from XML Definition
+//
+// Loads a table definition from an XML file, builds a tagged logical table structure with
+// Aspose.Pdf, and saves it as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

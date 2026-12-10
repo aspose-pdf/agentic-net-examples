@@ -1,3 +1,10 @@
+// Add Transparent PNG Overlay to PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, create an ImageStamp from a transparent PNG, and add it
+// as an overlay on each page so it appears above existing content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

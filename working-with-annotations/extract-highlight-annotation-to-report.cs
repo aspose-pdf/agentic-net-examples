@@ -1,3 +1,10 @@
+// Copy Highlight Annotations to a Report PDF
+//
+// Shows how to extract highlight annotations from a source PDF and recreate them in a new report
+// PDF by adding equivalent HighlightAnnotation objects.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

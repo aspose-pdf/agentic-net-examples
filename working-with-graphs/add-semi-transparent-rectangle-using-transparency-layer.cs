@@ -1,3 +1,10 @@
+// Add Semi-Transparent Rectangle Using Graph
+//
+// Shows how to create a Graph, draw a semi‑transparent rectangle with 50% opacity, and save the
+// result as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

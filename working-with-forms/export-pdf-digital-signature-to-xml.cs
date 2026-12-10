@@ -1,3 +1,11 @@
+// Export PDF Signature Information to XML Audit Log
+//
+// Loads a signed PDF, iterates over its form fields to find signature fields, extracts PKCS#7
+// details and the signing certificate, and writes the collected data to an XML file for audit
+// purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

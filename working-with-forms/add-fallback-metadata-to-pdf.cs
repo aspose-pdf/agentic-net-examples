@@ -1,3 +1,10 @@
+// Read XML with Default Values and Write to File
+//
+// Shows how to load an XML document, retrieve element values with fallback defaults, and write the
+// resolved data to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

@@ -1,3 +1,10 @@
+// Apply Different AutoFitBehavior Settings to Tables in a PDF
+//
+// Demonstrates how to set distinct ColumnAdjustment (AutoFitToContent and AutoFitToWindow) for
+// separate tables within the same PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

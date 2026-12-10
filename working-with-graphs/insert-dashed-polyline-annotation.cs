@@ -1,3 +1,10 @@
+// Add Dashed Polyline to PDF Graph
+//
+// Creates a PDF document, adds a graph, and inserts a polyline defined by multiple vertices with a
+// dashed line style.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

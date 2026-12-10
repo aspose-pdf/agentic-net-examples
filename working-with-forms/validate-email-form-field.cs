@@ -1,3 +1,10 @@
+// Validate Email and Add Annotation to PDF
+//
+// The example checks that an email address contains an '@' character before modifying and saving a
+// PDF. If the email is valid, it adds a text annotation with the email and writes the output file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

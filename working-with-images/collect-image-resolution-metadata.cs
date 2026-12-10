@@ -1,3 +1,10 @@
+// Collect Image Resolution Metadata from PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page's image resources, and
+// retrieve each image's width and height (in points) for reporting.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

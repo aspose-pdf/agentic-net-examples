@@ -1,3 +1,10 @@
+// Remove Popup Annotations from PDF
+//
+// Shows how to open a PDF with Aspose.Pdf, iterate through its pages, locate PopupAnnotation
+// objects, and delete them while preserving other markup annotations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

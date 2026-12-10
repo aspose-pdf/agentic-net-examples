@@ -1,3 +1,10 @@
+// Synchronize Code128 Barcode with Text Field in PDF
+//
+// Shows how to set a BarcodeField to Code128 and automatically update its value whenever a linked
+// TextBoxField changes, using JavaScript actions in Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

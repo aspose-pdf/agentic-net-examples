@@ -1,3 +1,10 @@
+// Export PDF Form Field Metadata to CSV
+//
+// Shows how to load a PDF with Aspose.Pdf, read each form field's name, type and default value, and
+// write the collected metadata to a CSV file for auditing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

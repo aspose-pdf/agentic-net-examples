@@ -1,3 +1,10 @@
+// Add Sound Annotation to Each PDF Page
+//
+// Shows how to iterate through all pages of a PDF and attach an invisible SoundAnnotation that
+// plays a notification tone when the page loads.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

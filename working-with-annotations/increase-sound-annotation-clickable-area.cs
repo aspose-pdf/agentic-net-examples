@@ -1,3 +1,10 @@
+// Increase SoundAnnotation Clickable Area by 20%
+//
+// Loads a PDF, finds all SoundAnnotation objects, enlarges their rectangle by 20% while keeping the
+// center unchanged, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

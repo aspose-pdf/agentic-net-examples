@@ -1,3 +1,11 @@
+// Add Embedded PDF to Existing PDF Portfolio
+//
+// Demonstrates how to embed a PDF file as a nested item inside an existing PDF Portfolio using
+// Aspose.Pdf. The example opens a portfolio, creates a file specification for the PDF, adds it to
+// the collection, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

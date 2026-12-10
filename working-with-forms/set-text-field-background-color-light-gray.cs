@@ -1,3 +1,10 @@
+// Set Text Field Background Color in PDF
+//
+// Shows how to load a PDF, locate a text box form field, and change its background color to light
+// gray using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

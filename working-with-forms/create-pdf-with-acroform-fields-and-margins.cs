@@ -1,3 +1,10 @@
+// Create PDF with AcroForm Fields and Page Margins
+//
+// Demonstrates how to create a PDF document, set uniform page margins, and add AcroForm fields (a
+// text box and a checkbox) using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

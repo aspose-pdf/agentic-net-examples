@@ -1,3 +1,10 @@
+// Bulk Fill PDF Form Fields with Graceful Missing-Field Handling
+//
+// Demonstrates how to fill multiple PDF form fields using Aspose.Pdf while safely skipping fields
+// that are missing or of an unexpected type.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

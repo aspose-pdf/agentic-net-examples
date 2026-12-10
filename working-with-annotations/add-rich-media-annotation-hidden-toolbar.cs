@@ -1,3 +1,11 @@
+// Add Rich Media Annotation with Hidden Toolbar to PDF
+//
+// Demonstrates embedding a media file (e.g., SWF) into a PDF using a RichMediaAnnotation and hiding
+// the playback toolbar. The example uses reflection to stay compatible with different Aspose.Pdf
+// versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

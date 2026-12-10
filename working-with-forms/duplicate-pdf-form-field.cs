@@ -1,3 +1,10 @@
+// Duplicate and Rename PDF Form Field
+//
+// Loads a PDF, clones an existing TextBox form field multiple times, gives each clone a unique
+// name, repositions them to avoid overlap, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

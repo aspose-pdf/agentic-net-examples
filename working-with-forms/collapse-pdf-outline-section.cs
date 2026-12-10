@@ -1,3 +1,10 @@
+// Set Collapsible Section to Initially Collapsed
+//
+// Shows how to make a PDF collapsible section start in a collapsed state by applying the Hidden
+// flag to a button field using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

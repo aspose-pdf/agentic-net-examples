@@ -1,3 +1,10 @@
+// Configure Shape Fill Colors from JSON for PDF Graph
+//
+// Demonstrates loading a JSON configuration to set default fill colors for rectangle and circle
+// shapes, then creating a PDF with those colored shapes using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

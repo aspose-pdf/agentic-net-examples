@@ -1,3 +1,10 @@
+// Serialize PDF Table to XML
+//
+// Creates a PDF document with a table using Aspose.Pdf, then converts the table's rows and cells
+// into a custom XML representation and saves both files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

@@ -1,3 +1,10 @@
+// Create PDF Submit Button with HTTP POST URL‑Encoded Form Data
+//
+// Demonstrates how to add a submit button to a PDF using Aspose.Pdf and configure it to send form
+// data via an HTTP POST request in URL‑encoded format.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using Aspose.Pdf;

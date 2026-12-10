@@ -1,3 +1,10 @@
+// Add Bar Graph to PDF Using Aspose.Pdf
+//
+// Shows how to load an existing PDF, create a simple bar‑graph with a Table and Graph shapes, and
+// save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Text Field Alignment to Right in PDF Form
+//
+// Shows how to open a PDF, locate a TextBoxField by name, set its horizontal alignment to right for
+// numeric entry, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Rounded Rectangle Annotation Around a Table
+//
+// The example loads a PDF, locates the first table element via tagged content, and adds a square
+// annotation (used to simulate a rounded‑corner rectangle) that surrounds the table.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

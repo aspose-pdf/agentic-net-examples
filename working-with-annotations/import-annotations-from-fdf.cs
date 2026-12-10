@@ -1,3 +1,10 @@
+// Import Annotations from FDF into PDF
+//
+// Shows how to load a PDF, parse a simple FDF file to populate matching form fields (annotations),
+// enumerate the imported annotations, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Create Footer Graph in PDF with Aspose.Pdf
+//
+// Demonstrates how to set page margins, position a Graph object in the footer area, draw a simple
+// column chart with axes and bars, add a title, and save the PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Protect PDF Form Field (Read‑Only)
+//
+// Shows how to load a PDF, locate a specific form field, set it to read‑only to protect it, and
+// save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

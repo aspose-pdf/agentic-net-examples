@@ -1,3 +1,10 @@
+// Stream PDF Form Data as XML for Immediate Download
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, extract its form fields, generate an XML
+// representation, and stream the result directly to an HttpResponse for download.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

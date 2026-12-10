@@ -1,3 +1,10 @@
+// Replace Specific Images on a PDF Page
+//
+// Demonstrates how to replace selected images on a given PDF page by mapping image indices to new
+// image files using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

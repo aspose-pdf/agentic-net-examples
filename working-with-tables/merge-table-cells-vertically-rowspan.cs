@@ -1,3 +1,10 @@
+// Merge Table Cells Using RowSpan in PDF
+//
+// Shows how to create a tagged PDF table with Aspose.Pdf and merge a cell across two rows by
+// setting the TableTDElement.RowSpan property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

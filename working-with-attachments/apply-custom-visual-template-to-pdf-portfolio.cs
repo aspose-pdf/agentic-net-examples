@@ -1,3 +1,10 @@
+// Add Custom Cover Page to PDF Portfolio
+//
+// Demonstrates how to insert a cover page with a background rectangle and styled text into a PDF
+// and turn the document into a portfolio by adding an attachment.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

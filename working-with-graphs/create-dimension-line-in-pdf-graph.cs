@@ -1,3 +1,10 @@
+// Create a Dimension Line in a PDF Graph
+//
+// Shows how to add a Graph to a PDF page and draw a dimension‑specific line with a caption using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

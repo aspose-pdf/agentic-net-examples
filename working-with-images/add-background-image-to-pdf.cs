@@ -1,3 +1,10 @@
+// Add Background Image to PDF with Opacity
+//
+// Shows how to load a PDF, create an ImageStamp for a background image, set it behind page content
+// with opacity, apply it to all pages, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

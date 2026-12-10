@@ -1,3 +1,10 @@
+// Add Rich Media Annotation with Video Playback on Double-Click
+//
+// The example demonstrates how to embed a video into a PDF as a RichMediaAnnotation and configure
+// it to start playback only when the user double‑clicks the annotation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

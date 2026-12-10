@@ -1,3 +1,10 @@
+// Add Filled Ellipse with Gradient to PDF Graph
+//
+// Demonstrates how to draw an ellipse inside a Graph container and fill it with a vertical axial
+// gradient in a PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

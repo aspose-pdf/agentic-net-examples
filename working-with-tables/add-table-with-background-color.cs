@@ -1,3 +1,10 @@
+// Add Gradient Background to PDF Table
+//
+// Shows how to create a table in a PDF and apply a linear gradient brush to its background using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Apply Alternating Row Background Colors to PDF Table
+//
+// The example loads a tagged PDF, locates the first table, and sets alternating background colors
+// for each row's cells, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

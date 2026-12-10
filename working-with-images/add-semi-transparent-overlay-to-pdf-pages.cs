@@ -1,3 +1,10 @@
+// Add Semi-Transparent Overlay to PDF Pages
+//
+// Shows how to read a theme JSON file and apply a full‑page semi‑transparent color overlay to each
+// page of a PDF using Aspose.Pdf annotations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

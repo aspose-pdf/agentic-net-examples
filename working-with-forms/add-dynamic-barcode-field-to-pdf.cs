@@ -1,3 +1,10 @@
+// Populate PDF Barcode Field with Dynamic Data
+//
+// Shows how to load a PDF template, generate a unique barcode value at runtime, assign it to a
+// BarcodeField in the form, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

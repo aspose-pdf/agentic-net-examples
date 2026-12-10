@@ -1,3 +1,10 @@
+// Create a Checked Checkbox Field in PDF
+//
+// Shows how to add a checkbox form field to a PDF and set its default state to checked using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms; // Required for form field classes

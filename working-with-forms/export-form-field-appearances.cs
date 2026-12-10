@@ -1,3 +1,10 @@
+// Export Form Field Appearance Streams to PDF Files
+//
+// Loads a PDF, iterates its form fields, extracts each field's normal appearance XObject, and saves
+// the appearance as a separate PDF for visual inspection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create Predefined Graph on PDF Page
+//
+// Shows how to build a predefined graph with a title, rectangle, ellipse, and line, add it to a PDF
+// page, and return the Graph object for further customization.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

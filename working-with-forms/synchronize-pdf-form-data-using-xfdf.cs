@@ -1,3 +1,10 @@
+// Synchronize PDF Form Data Using JSON Export/Import
+//
+// Exports form fields from a source PDF to a JSON file and imports them into a target PDF, updating
+// the target with the same data.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

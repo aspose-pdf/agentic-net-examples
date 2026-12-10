@@ -1,3 +1,10 @@
+// Add Word Document to PDF Portfolio
+//
+// Demonstrates how to embed a Word (.docx) file into an existing PDF portfolio using Aspose.Pdf's
+// Collection.Add method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create Link Annotation to Open URL
+//
+// Shows how to add a link annotation to a PDF page that opens an external URL when the user clicks
+// the annotation area, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

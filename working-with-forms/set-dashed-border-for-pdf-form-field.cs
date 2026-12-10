@@ -1,3 +1,10 @@
+// Set Dashed Border Style for PDF Form Field
+//
+// Shows how to load a PDF, locate a text box form field, and apply a gray dashed border using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

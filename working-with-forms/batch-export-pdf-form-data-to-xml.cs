@@ -1,3 +1,10 @@
+// Batch Export PDF Form Data to XML
+//
+// Shows how to loop through a directory of PDF files, read AcroForm fields with Aspose.Pdf, and
+// write each document's form data to an individual XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

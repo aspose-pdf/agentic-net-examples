@@ -1,3 +1,10 @@
+// Conditional PDF Form Section Using Checkbox
+//
+// Shows how to add a checkbox to a PDF form and attach JavaScript that toggles the visibility of
+// another field based on the checkbox state.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations; // JavascriptAction, AnnotationFlags

@@ -1,3 +1,10 @@
+// Set PDF Form Field to Read‑Only
+//
+// Loads a PDF, finds a specified form field, marks it as read‑only to prevent user modifications,
+// and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

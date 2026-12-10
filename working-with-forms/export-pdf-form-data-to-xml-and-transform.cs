@@ -1,3 +1,10 @@
+// Export PDF Form Data to XML and Transform with XSLT
+//
+// Shows how to extract AcroForm fields from a PDF into a custom XML file and then generate a
+// formatted report by applying an XSLT stylesheet.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

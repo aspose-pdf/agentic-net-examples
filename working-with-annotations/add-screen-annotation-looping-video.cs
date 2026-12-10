@@ -1,3 +1,10 @@
+// Add Video Screen Annotation to PDF
+//
+// Demonstrates how to embed a video file as a screen annotation in a PDF, configure its appearance,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

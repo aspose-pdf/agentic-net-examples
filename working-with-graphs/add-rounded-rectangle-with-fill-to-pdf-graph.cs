@@ -1,3 +1,10 @@
+// Insert Rounded Rectangle into PDF Graph with Fill Color
+//
+// Shows how to create a PDF, add a Graph container, draw a rectangle with rounded corners, apply a
+// solid fill color and border, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

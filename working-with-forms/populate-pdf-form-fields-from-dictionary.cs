@@ -1,3 +1,10 @@
+// Populate PDF Form Fields from a Dictionary
+//
+// Demonstrates loading a PDF, iterating over its form fields, and assigning values from a
+// case‑insensitive dictionary, then saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

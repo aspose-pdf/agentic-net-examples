@@ -1,3 +1,10 @@
+// Serialize PDF Form Fields to JSON Schema
+//
+// Loads a PDF document, iterates over its form fields and generates a JSON schema that captures
+// each field's type, required flag, maximum length and default value.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

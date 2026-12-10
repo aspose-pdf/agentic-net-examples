@@ -1,3 +1,10 @@
+// Render High‑DPI Images in a PDF Table
+//
+// Demonstrates how to insert high‑resolution images into a PDF table by enabling image resolution
+// handling and keeping image streams alive until the document is saved.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

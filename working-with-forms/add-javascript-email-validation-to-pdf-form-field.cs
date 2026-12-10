@@ -1,3 +1,10 @@
+// Add JavaScript Email Validation to PDF Form Field
+//
+// Shows how to load a PDF, locate a text box form field named "Email", and attach a JavaScript
+// action that validates the input contains an '@' character before accepting it.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

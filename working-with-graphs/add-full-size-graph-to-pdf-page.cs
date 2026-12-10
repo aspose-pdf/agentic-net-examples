@@ -1,3 +1,10 @@
+// Create a Graph Matching Page Size in PDF
+//
+// Demonstrates how to instantiate a Graph object with the same width and height as the PDF page,
+// add a shape, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

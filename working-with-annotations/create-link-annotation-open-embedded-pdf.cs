@@ -1,3 +1,10 @@
+// Create Link Annotation to Open Embedded PDF Attachment
+//
+// Demonstrates embedding a PDF file into a document and adding a link annotation that launches the
+// embedded attachment when clicked.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

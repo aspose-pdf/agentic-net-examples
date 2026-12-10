@@ -1,3 +1,10 @@
+// Create PDF Template with Form Fields
+//
+// Demonstrates how to generate a PDF document that contains labeled form fields (text boxes) which
+// can later be bound to dynamic data sources.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // Needed for System.Drawing.Color

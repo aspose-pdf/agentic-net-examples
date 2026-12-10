@@ -1,3 +1,10 @@
+// Fill PDF Form Fields from Byte Array
+//
+// Loads a PDF from a byte array, sets values for various form fields (text, checkbox, radio button,
+// list box) and returns the modified PDF as a byte array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

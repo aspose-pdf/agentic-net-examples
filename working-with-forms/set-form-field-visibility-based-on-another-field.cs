@@ -1,3 +1,10 @@
+// Set PDF Form Field Visibility Based on Another Field
+//
+// Shows how to programmatically hide or show a PDF form field by evaluating the value of a
+// different field using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

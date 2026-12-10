@@ -1,3 +1,10 @@
+// Convert Form Data JSON to CSV
+//
+// Shows how to read a JSON file with extracted form data, parse it into objects, and write the data
+// as a CSV file suitable for spreadsheet import.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

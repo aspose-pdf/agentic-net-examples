@@ -1,3 +1,10 @@
+// Add JavaScript Button to Calculate Total in PDF
+//
+// Demonstrates how to add an interactive button to a PDF that runs JavaScript to sum two numeric
+// fields and write the result to a total field.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

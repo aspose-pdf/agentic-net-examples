@@ -1,3 +1,10 @@
+// Create PDF with AcroForm Text Field
+//
+// Demonstrates how to create a new PDF document, add an AcroForm, and place a single‑line text box
+// field on the first page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

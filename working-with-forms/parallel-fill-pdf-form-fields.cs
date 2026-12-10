@@ -1,3 +1,10 @@
+// Parallel Fill PDF Form Fields in Batch
+//
+// Shows how to process multiple PDFs concurrently, set a text form field (e.g., "Name") for each
+// document, and save the results, leveraging Parallel.ForEach for improved batch performance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

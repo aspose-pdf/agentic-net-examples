@@ -1,3 +1,10 @@
+// Set Table Width to 80% of Page
+//
+// Shows how to calculate column widths so a table occupies 80% of the page width and assign them
+// via Table.ColumnWidths.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

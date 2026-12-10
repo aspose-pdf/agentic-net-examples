@@ -1,3 +1,10 @@
+// Add Diagonal Watermark to PDF Page
+//
+// Demonstrates how to place a semi‑transparent, rotated text watermark across a PDF page using
+// Aspose.Pdf's WatermarkArtifact, including font selection, opacity, and alignment.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

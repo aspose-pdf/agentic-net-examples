@@ -1,3 +1,10 @@
+// Create Ellipse in PDF Graph with Custom Radii and Stroke Color
+//
+// Shows how to add a Graph to a PDF page and draw an ellipse with specified horizontal and vertical
+// radii, setting the stroke color to blue while keeping the fill transparent.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

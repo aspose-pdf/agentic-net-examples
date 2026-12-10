@@ -1,3 +1,10 @@
+// Add In-Memory Attachment to PDF using Aspose.Pdf
+//
+// Demonstrates how to embed a file into a PDF directly from a MemoryStream without creating
+// temporary files on disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

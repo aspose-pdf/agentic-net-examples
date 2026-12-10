@@ -1,3 +1,10 @@
+// Create Graph in PDF and Serialize to Byte Array
+//
+// The example creates a PDF document, adds a Graph with a line series and axes, and then serializes
+// the PDF to a byte array for network transmission.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Underline Annotation Opacity to 50% in PDF
+//
+// Loads a PDF, locates underline annotations on a specified page, sets their opacity to 50 % and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

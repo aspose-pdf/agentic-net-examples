@@ -1,3 +1,10 @@
+// Add Company Logo Table to PDFs in Batch
+//
+// Shows how to iterate through a folder of PDF files, insert a table containing a logo image and
+// company name on the first page of each document, and save the updated PDFs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Copy Form Field to Another Page in PDF
+//
+// Shows how to duplicate an existing form field and place its visual appearance on a different page
+// within the same PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

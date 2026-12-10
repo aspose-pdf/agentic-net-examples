@@ -1,3 +1,10 @@
+// Replace PDF Images with Monochrome Version
+//
+// Shows how to iterate through each page of a PDF using Aspose.Pdf, remove existing images, and
+// replace them with a single monochrome image to achieve a uniform appearance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

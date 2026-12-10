@@ -1,3 +1,10 @@
+// Create PDF Form Fields from CSV Definition
+//
+// Shows how to read a CSV file that describes form field properties and programmatically generate a
+// PDF with matching form fields using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

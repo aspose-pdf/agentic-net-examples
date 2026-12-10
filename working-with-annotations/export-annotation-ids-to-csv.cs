@@ -1,3 +1,10 @@
+// Extract Annotation IDs and Authors to CSV
+//
+// Opens a PDF, iterates through each page and its annotations, retrieves the annotation identifier
+// and author, and writes the data to a CSV file for auditing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

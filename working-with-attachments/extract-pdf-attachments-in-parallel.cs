@@ -1,3 +1,10 @@
+// Extract PDF Attachments in Parallel
+//
+// Shows how to load multiple PDF files concurrently and extract their embedded attachments to
+// separate folders using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

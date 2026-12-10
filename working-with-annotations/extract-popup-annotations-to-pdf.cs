@@ -1,3 +1,10 @@
+// Extract Embedded PDF from Popup (File Attachment) Annotation
+//
+// Loads a PDF, locates a FileAttachment (popup) annotation, and saves the embedded file stream as a
+// separate PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

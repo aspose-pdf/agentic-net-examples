@@ -1,3 +1,10 @@
+// Resize Images in PDF Using Configurable Scale Factor
+//
+// Demonstrates how to read a scaling factor from appsettings.json and resize every image in a PDF
+// using Aspose.Pdf, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

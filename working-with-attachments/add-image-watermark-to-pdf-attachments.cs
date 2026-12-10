@@ -1,3 +1,10 @@
+// Batch Watermark PDF Attachments
+//
+// Shows how to iterate over embedded PDF attachments, apply a text watermark to each page, and
+// replace the attachment before saving the main document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

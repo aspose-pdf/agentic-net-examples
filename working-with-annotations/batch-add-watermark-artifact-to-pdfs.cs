@@ -1,3 +1,10 @@
+// Batch Add Image Watermark to Multiple PDFs
+//
+// Demonstrates how to apply the same image watermark to a collection of PDF files using a shared
+// ImageStamp, which keeps the image data embedded only once per document and reduces file size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Move Vector Graphic on PDF Page
+//
+// Demonstrates how to locate a vector graphic stored as an XForm in a PDF page and reposition it by
+// modifying its transformation Matrix.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core PDF API (Matrix lives here)

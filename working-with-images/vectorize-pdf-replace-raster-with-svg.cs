@@ -1,3 +1,10 @@
+// Replace Raster Images with Vector SVGs in PDF
+//
+// Demonstrates how to scan a PDF, locate raster images by name, and replace them with corresponding
+// SVG vector files using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

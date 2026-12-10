@@ -1,3 +1,10 @@
+// Export PDF Pages to BMP Images at 300 DPI
+//
+// Shows how to render each page of a PDF document to a high‑resolution BMP file (300 DPI) using
+// Aspose.Pdf's BmpDevice and Resolution classes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

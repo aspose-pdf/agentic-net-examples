@@ -1,3 +1,10 @@
+// Add Date Picker to PDF Form Field
+//
+// Shows how to insert a text box form field into a PDF and attach JavaScript that opens the
+// built‑in date picker when the field receives focus.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

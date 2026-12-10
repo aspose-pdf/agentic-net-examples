@@ -1,3 +1,11 @@
+// Generate CSV Report of PDF Form Fields
+//
+// Iterates through PDF files in a folder, extracts each form field's name, type, and character
+// limit, and writes the information to a CSV report. Demonstrates using Aspose.Pdf to access form
+// structures and retrieve field properties.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

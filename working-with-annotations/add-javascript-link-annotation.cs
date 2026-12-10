@@ -1,3 +1,10 @@
+// Add JavaScript Link Annotation to PDF
+//
+// Shows how to create a link annotation with a JavaScript action that opens a URL in a new browser
+// window using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

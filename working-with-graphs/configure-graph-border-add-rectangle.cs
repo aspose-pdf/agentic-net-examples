@@ -1,3 +1,10 @@
+// Add Custom Dashed Borders to PDF Page Using Graph
+//
+// Loads an existing PDF, creates a Graph that covers the page, sets line width and dash style, and
+// draws outer and inner rectangular borders with custom margins.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

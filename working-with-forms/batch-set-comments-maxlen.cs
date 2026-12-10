@@ -1,3 +1,11 @@
+// Batch Set 100‑Character Limit for Comments Field
+//
+// Iterates through all PDF files in a folder, loads each with Aspose.Pdf, locates the 'Comments'
+// text box field, sets its MaxLen property to 100 characters, and saves the modified PDF to an
+// output directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

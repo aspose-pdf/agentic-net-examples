@@ -1,3 +1,10 @@
+// Import Filtered DataView into PDF Table
+//
+// Demonstrates creating a DataView with a row filter, importing the filtered data (including column
+// headers) into an Aspose.Pdf.Table using ImportDataView, and saving the result as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Data;
 using Aspose.Pdf;

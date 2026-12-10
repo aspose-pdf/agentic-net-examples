@@ -1,3 +1,10 @@
+// Insert Graph Image and Logo Rectangle into PDFs
+//
+// Demonstrates how to batch‑process PDF files, adding a predefined graph image and a logo rectangle
+// (as a text stamp) to the first page of each document using Aspose.PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

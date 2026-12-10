@@ -1,3 +1,10 @@
+// Replace PDF Page Images with ICC‑Profiled Images
+//
+// Loads a PDF, clears existing page content, and inserts replacement images that already contain
+// ICC profiles using ImageStamp. Demonstrates positioning and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

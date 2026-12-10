@@ -1,3 +1,10 @@
+// Clone Rectangle, Change Fill Color, and Add to Graph
+//
+// Shows how to duplicate an Aspose.Pdf.Drawing.Rectangle, modify its fill color, and insert the
+// cloned shape into a Graph on a PDF page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

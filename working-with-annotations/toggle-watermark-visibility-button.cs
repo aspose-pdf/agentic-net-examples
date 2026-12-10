@@ -1,3 +1,10 @@
+// Add a Toggle Button to Show/Hide a Watermark Annotation
+//
+// Demonstrates how to add a WatermarkAnnotation to a PDF page and create a button field with
+// JavaScript that toggles the watermark's visibility when clicked.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export PDF Annotations to XFDF and Upload via REST
+//
+// Loads a PDF, exports its annotations to an XFDF file using Aspose.Pdf, and uploads the XFDF to a
+// REST API endpoint.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Net.Http;

@@ -1,3 +1,11 @@
+// Validate Incorrect Password Blocks Access to Encrypted PDF
+//
+// The example creates a PDF, encrypts it with a user password, attempts to open it with a wrong
+// password to confirm access is denied, and then opens it with the correct password to read the
+// content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

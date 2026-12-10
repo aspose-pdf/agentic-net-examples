@@ -1,3 +1,11 @@
+// Create Multi‑Page PDF with Different AcroForm Fields
+//
+// The example creates a three‑page PDF and adds a unique set of AcroForm fields to each page,
+// including text boxes, check boxes, radio buttons, list boxes, a signature placeholder, and a
+// combo box.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

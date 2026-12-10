@@ -1,3 +1,10 @@
+// Numeric Range Validation Utility
+//
+// Shows a simple method that checks whether an integer is within a specified inclusive range and
+// throws an exception if the range definition is invalid.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 
 public static class NumericValidator

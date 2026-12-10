@@ -1,3 +1,10 @@
+// Replace Image on PDF Page with New Image
+//
+// Shows how to replace an existing image on each page of a PDF with a new image loaded from a file
+// stream using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

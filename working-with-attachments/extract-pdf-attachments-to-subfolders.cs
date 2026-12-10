@@ -1,3 +1,10 @@
+// Extract PDF Attachments to Separate Subfolders
+//
+// Loads a PDF, enumerates its embedded files and writes each attachment into its own subfolder
+// under a root directory. Handles missing files and streams safely.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

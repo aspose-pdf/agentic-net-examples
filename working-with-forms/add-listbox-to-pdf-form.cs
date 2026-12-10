@@ -1,3 +1,10 @@
+// Create PDF with AcroForm List Box
+//
+// Shows how to generate a new PDF, add an AcroForm list box containing country options, and save
+// the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

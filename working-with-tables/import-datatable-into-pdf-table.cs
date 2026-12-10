@@ -1,3 +1,10 @@
+// Import DataTable into PDF Table
+//
+// Demonstrates how to import an in‑memory DataTable into an Aspose.Pdf Table and save the result as
+// a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Data;
 using Aspose.Pdf;

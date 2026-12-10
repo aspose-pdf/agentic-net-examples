@@ -1,3 +1,10 @@
+// Reorder PDF Portfolio Attachments
+//
+// Shows how to reorder the attachments (portfolio items) in a PDF by extracting them, clearing the
+// collection, and adding them back in a desired order using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

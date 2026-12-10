@@ -1,3 +1,10 @@
+// Export PDF Annotations to XFDF and Upload to Cloud Storage
+//
+// Demonstrates loading a PDF with Aspose.Pdf, exporting its annotations to an XFDF file, and
+// uploading the generated XFDF to a cloud storage bucket.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core Aspose.Pdf namespace

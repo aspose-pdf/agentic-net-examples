@@ -1,3 +1,10 @@
+// Add Shadow Effect to Table in PDF
+//
+// Shows how to simulate a shadow for a table by drawing a semi‑transparent FloatingBox behind the
+// table and positioning it with absolute coordinates.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

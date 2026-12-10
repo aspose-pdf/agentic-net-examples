@@ -1,3 +1,10 @@
+// Insert Raster Image into PDF Page
+//
+// Demonstrates how to load an existing PDF, create an ImageStamp from a raster file, position it at
+// absolute coordinates, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

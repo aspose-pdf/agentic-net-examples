@@ -1,3 +1,10 @@
+// Export PDF to MemoryStream and Save to Disk
+//
+// Demonstrates loading a PDF with Aspose.Pdf, saving it into a MemoryStream, and then writing the
+// stream contents to a file on disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

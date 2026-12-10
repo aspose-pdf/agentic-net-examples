@@ -1,3 +1,10 @@
+// Set Table Border Thickness in PDF
+//
+// Shows how to create a PDF document with a table and configure a 2‑point border for all cells
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

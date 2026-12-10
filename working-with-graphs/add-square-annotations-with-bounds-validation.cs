@@ -1,3 +1,10 @@
+// Add Rectangle Shape with Bounds Error Logging to PDF
+//
+// Demonstrates how to draw a rectangle on a PDF page using Aspose.Pdf and logs detailed coordinate
+// information when bounds checking throws an exception.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

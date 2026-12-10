@@ -1,3 +1,10 @@
+// Remove a Table from PDF using TableAbsorber
+//
+// Demonstrates how to detect tables in a PDF with TableAbsorber, remove a specific table, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

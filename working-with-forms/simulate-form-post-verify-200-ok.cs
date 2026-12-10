@@ -1,3 +1,10 @@
+// Unit Test for Form POST Request Returning 200 OK
+//
+// Demonstrates how to simulate a form POST using HttpClient in an NUnit test and assert that the
+// response status is 200 OK.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Net.Http;
 using System.Threading.Tasks;

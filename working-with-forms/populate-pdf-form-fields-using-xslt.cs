@@ -1,3 +1,10 @@
+// Transform XML with XSLT and Fill PDF Form Fields
+//
+// Demonstrates loading an XSLT stylesheet to transform XML data in memory and then populating an
+// Aspose.Pdf form with the transformed values before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

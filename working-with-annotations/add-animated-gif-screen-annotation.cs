@@ -1,3 +1,10 @@
+// Add Animated GIF as Screen Annotation on PDF Page
+//
+// Shows how to embed an animated GIF in a ScreenAnnotation on the third page of a PDF and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

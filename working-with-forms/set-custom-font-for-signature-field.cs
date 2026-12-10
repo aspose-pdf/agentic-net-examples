@@ -1,3 +1,10 @@
+// Set Custom Font for Signature Field
+//
+// Demonstrates how to load a TrueType font and assign it to a PDF signature form field using the
+// DefaultAppearance property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

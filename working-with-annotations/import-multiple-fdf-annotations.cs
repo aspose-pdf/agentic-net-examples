@@ -1,3 +1,11 @@
+// Consolidate Annotations from Multiple FDF Files into a PDF
+//
+// The example reads several custom FDF‑like files, parses annotation definitions, and adds the
+// corresponding Text or Highlight annotations to the appropriate pages of a PDF, producing a single
+// consolidated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

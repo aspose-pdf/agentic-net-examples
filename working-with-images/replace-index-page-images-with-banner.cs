@@ -1,3 +1,10 @@
+// Replace Index Page Images with a Banner Image
+//
+// Loads a PDF, clears all existing content on its first (index) page, adds a banner image as a
+// full‑width stamp positioned at the top, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

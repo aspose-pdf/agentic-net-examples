@@ -1,3 +1,10 @@
+// Create PDF Form with Barcode Field
+//
+// Shows how to generate a PDF document, add a TextBoxField, render a barcode into that field, and
+// save the form using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

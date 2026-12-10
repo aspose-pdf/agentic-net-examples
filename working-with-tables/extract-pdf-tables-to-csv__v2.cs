@@ -1,3 +1,10 @@
+// Extract PDF Tables to CSV using TableAbsorber
+//
+// Demonstrates how to use Aspose.Pdf's TableAbsorber to extract tables from each page of a PDF and
+// save them as CSV files, handling cell text concatenation and CSV escaping.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,11 @@
+// Embed Excel Workbook into PDF Portfolio with Description
+//
+// Demonstrates how to open an existing PDF portfolio, embed an Excel workbook as an attachment with
+// a custom description, set MIME type and relationship for PDF/A‑3 compliance, and save the updated
+// PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

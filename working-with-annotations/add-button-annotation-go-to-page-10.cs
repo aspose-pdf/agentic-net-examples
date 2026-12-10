@@ -1,3 +1,11 @@
+// Add GoTo Button to Navigate to Page 10
+//
+// Demonstrates how to create a push‑button form field that, when clicked, jumps to page 10 of the
+// same PDF document. The example also shows setting the button's appearance, border, and ensuring
+// the document has enough pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

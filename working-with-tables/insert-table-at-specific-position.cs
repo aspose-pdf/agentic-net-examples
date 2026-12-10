@@ -1,3 +1,10 @@
+// Insert Table at Specific Coordinates in PDF
+//
+// Demonstrates loading a PDF, creating a Table, positioning it using absolute Left and Top
+// coordinates, adding header and data rows, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

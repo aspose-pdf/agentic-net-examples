@@ -1,3 +1,10 @@
+// Create PDF with Multiple Tables and Different AutoFit Settings
+//
+// Demonstrates how to add several tables to a PDF, each bound to a separate DataTable and using its
+// own AutoFit configuration (auto‑fit to window vs. custom column widths).
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Data;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF Report with Multiple Tables
+//
+// Shows how to generate a PDF document using Aspose.Pdf, add titled tables from DataTable objects
+// on separate pages, and save the report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

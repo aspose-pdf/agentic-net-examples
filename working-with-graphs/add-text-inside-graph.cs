@@ -1,3 +1,10 @@
+// Add Text Annotation to PDF
+//
+// Shows how to place a text fragment on a PDF page at specific coordinates while setting font
+// family, size, and color using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

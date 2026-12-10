@@ -1,3 +1,10 @@
+// Create a Rotated Ellipse in a PDF
+//
+// Demonstrates how to draw an ellipse, rotate it 45 degrees using GraphInfo, and embed it in a PDF
+// document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

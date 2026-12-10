@@ -1,3 +1,10 @@
+// Save PDF with Incremental Update for Form Data
+//
+// Demonstrates copying a PDF, opening it with read/write access, updating a form field, and saving
+// using Aspose.Pdf's automatic incremental update to retain previous revisions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

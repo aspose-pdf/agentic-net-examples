@@ -1,3 +1,10 @@
+// List PDF Embedded Attachments and Their Sizes
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, access the EmbeddedFiles collection, iterate
+// through each attachment, and display its name and size in bytes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

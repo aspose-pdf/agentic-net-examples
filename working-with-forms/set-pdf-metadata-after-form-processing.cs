@@ -1,3 +1,10 @@
+// Set PDF Metadata After Form Processing
+//
+// Shows how to load a PDF, fill a form field, set document metadata such as author and title, and
+// save the updated file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

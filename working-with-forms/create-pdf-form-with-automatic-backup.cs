@@ -1,3 +1,10 @@
+// PDF Form with Automatic Backup on Field Modification
+//
+// Shows how to create a PDF form with Aspose.Pdf, add a text box field, and attach JavaScript that
+// saves a backup copy each time the field value changes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

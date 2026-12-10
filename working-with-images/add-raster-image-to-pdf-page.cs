@@ -1,3 +1,10 @@
+// Add Raster Image to PDF Page
+//
+// Shows how to insert a raster image into a newly created PDF page using Aspose.Pdf's Image class
+// and the Paragraphs collection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

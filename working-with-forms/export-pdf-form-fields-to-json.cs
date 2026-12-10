@@ -1,3 +1,11 @@
+// Extract PDF Form Fields to JSON
+//
+// Loads a PDF, iterates through all form fields, reads each field's value (handling text boxes,
+// checkboxes, radio groups, list boxes, and combo boxes), and serializes the collected data into a
+// formatted JSON string.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

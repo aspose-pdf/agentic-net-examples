@@ -1,3 +1,10 @@
+// Create Custom Star Shape in PDF
+//
+// Demonstrates drawing a star with a configurable number of points and a custom fill color in a PDF
+// using Aspose.Pdf low‑level drawing operators.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

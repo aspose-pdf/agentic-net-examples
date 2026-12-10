@@ -1,3 +1,10 @@
+// Get Rendered Table Width After Layout
+//
+// Demonstrates how to force layout of an Aspose.Pdf table, then obtain its calculated width using
+// column definitions or page width after layout.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

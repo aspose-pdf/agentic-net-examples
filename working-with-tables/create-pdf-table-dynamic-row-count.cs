@@ -1,3 +1,10 @@
+// Create Dynamic Table in Tagged PDF
+//
+// Shows how to count source records and generate a tagged PDF table with a dynamic number of rows
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

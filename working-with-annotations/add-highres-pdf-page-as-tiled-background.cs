@@ -1,3 +1,10 @@
+// Add Tiled High-Resolution PDF Background Using BackgroundArtifact
+//
+// Demonstrates how to use a high‑resolution PDF page as a tiled background for each page of a new
+// document by applying a BackgroundArtifact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

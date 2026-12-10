@@ -1,3 +1,10 @@
+// Remove Duplicate Images from PDF
+//
+// Iterates through each page of a PDF, computes a hash for every image, and removes images that
+// have identical raw byte data, producing a deduplicated PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

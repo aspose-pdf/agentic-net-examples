@@ -1,3 +1,10 @@
+// Create PDF Collage of Multiple Images
+//
+// Demonstrates how to place several image files on a single PDF page at specific coordinates using
+// Aspose.Pdf, forming a collage layout.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

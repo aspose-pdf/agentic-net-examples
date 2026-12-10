@@ -1,3 +1,10 @@
+// Create Rich Media Annotation with Video and Poster Image
+//
+// Demonstrates how to embed an MP4 video in a PDF using a RichMediaAnnotation and display a poster
+// image before playback, with runtime reflection for version‑agnostic support.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

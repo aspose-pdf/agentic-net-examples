@@ -1,3 +1,10 @@
+// Generate PDF Table from a DataTable
+//
+// Shows how to populate a DataTable, import it into an Aspose.Pdf Table, and save the table as a
+// PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Data;
 using Aspose.Pdf;

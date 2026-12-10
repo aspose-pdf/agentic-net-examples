@@ -1,3 +1,10 @@
+// Create a Graph with Specific Width and Height
+//
+// Demonstrates how to set the exact width and height of a Graph object in a PDF using Aspose.Pdf,
+// position it on a page, and add a simple shape.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Extract Vector Graphics from a PDF Page using GraphicsAbsorber
+//
+// Demonstrates how to use Aspose.Pdf's GraphicsAbsorber to extract vector graphic elements from a
+// specific PDF page and save each graphic as a separate PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

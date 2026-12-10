@@ -1,3 +1,10 @@
+// Set Export Value for Radio Button Option in PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, locate a radio button field, find a specific option,
+// assign its export value, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

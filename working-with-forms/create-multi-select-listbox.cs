@@ -1,3 +1,10 @@
+// Populate Multi-Select List Box in PDF Form
+//
+// Demonstrates how to load a PDF form, enable multi‑selection on a list box field, select multiple
+// options by their display or export values, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

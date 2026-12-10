@@ -1,3 +1,10 @@
+// Scale Shapes in a Graph by 150% Using Transform Property
+//
+// Demonstrates how to apply a 150 % scaling transform to rectangle and ellipse shapes within an
+// Aspose.Pdf Graph before rendering the graph onto a PDF page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

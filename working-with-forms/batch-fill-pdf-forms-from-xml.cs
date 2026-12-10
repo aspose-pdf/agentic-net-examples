@@ -1,3 +1,10 @@
+// Batch Fill PDF Forms from XML Files
+//
+// Demonstrates how to iterate over a folder of PDFs, locate matching XML files, and populate the
+// PDF form fields with the XML data, saving the filled PDFs to an output directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

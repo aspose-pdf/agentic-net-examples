@@ -1,3 +1,10 @@
+// Add Checkbox Field to PDF Form
+//
+// Shows how to open an existing PDF, create a checkbox form field named 'AgreeTerms', add it to the
+// document's form collection, and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

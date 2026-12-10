@@ -1,3 +1,10 @@
+// Delete a Form Field from a PDF
+//
+// Shows how to remove a specific form field (OldPhoneNumber) from a PDF using Aspose.Pdf's Document
+// and Form.Delete methods.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

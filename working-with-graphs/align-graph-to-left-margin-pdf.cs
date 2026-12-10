@@ -1,3 +1,10 @@
+// Add Graph Aligned to Left Margin with Offset
+//
+// Shows how to insert a Graph into an existing PDF, position it relative to the left margin using a
+// configurable offset, and draw a simple column chart with lines and rectangles.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

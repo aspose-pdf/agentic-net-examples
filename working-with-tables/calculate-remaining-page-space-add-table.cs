@@ -1,3 +1,10 @@
+// Add Table Within Remaining Page Space in a PDF
+//
+// Demonstrates how to compute the usable vertical space on a PDF page after accounting for margins
+// and existing text, then creates a table that fits within that space.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

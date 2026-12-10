@@ -1,3 +1,10 @@
+// Create Page Break Between Table Rows
+//
+// Shows how to split a table across multiple pages by adding a new page after specific rows using
+// Aspose.Pdf's Document, Page, Table, and related classes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

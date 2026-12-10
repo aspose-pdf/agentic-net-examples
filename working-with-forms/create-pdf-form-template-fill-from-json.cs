@@ -1,3 +1,10 @@
+// Create and Fill PDF Form from JSON Data
+//
+// Shows how to programmatically build a PDF form template with text and checkbox fields and then
+// populate those fields using values from a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

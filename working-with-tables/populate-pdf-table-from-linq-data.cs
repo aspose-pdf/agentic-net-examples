@@ -1,3 +1,10 @@
+// Create Tagged PDF Table from LINQ Query
+//
+// Demonstrates converting a LINQ query result into a DataTable and using Aspose.Pdf to build a
+// tagged PDF table populated with that data.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.Data;

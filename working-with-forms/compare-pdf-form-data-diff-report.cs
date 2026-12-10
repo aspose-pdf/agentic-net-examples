@@ -1,3 +1,10 @@
+// Compare PDF Form Fields and Generate Diff Report
+//
+// The example loads two PDF documents, extracts their form fields, compares the values, and writes
+// a text report highlighting any mismatched fields.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

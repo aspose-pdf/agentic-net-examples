@@ -1,3 +1,10 @@
+// Add Top-Positioned Checkbox to PDF AcroForm
+//
+// Creates a new PDF, adds a blank page, and inserts an AcroForm checkbox field positioned near the
+// top of the page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

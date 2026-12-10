@@ -1,3 +1,10 @@
+// Add Auto‑Numbered Column to a PDF Table
+//
+// Loads an existing PDF, creates a tagged table, and populates it with data while automatically
+// numbering each row in the first column.
+//
+// Aspose.PDF for .NET 26.11.0 example (Working with tables), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;
