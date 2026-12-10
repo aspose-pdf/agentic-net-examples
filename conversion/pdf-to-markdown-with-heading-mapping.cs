@@ -1,3 +1,10 @@
+// Convert PDF to Markdown with Custom Heading Levels
+//
+// Loads a PDF, extracts text fragments using Aspose.Pdf, maps font sizes to Markdown heading
+// prefixes, and writes the generated Markdown to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

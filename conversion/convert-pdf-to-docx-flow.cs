@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Flow Recognition
+//
+// Demonstrates loading a PDF using Aspose.Pdf and saving it as a DOCX file with DocSaveOptions
+// configured for Flow recognition mode.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Flow Recognition
+//
+// Demonstrates how to convert a local PDF file to a DOCX document using Aspose.Pdf's DocSaveOptions
+// with Flow recognition mode and a custom horizontal proximity setting.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

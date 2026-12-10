@@ -1,3 +1,10 @@
+// Convert PDF to PPTX and Create PDF/A for Archival
+//
+// Demonstrates converting a PDF file to a PPTX presentation using Aspose.Pdf, then generating a
+// PDF/A‑1b archival version from the same source PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

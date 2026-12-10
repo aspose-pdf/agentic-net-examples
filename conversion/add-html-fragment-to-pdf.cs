@@ -1,3 +1,10 @@
+// Insert HTML Fragment into PDF via XML and Direct API
+//
+// Demonstrates creating an HtmlFragment element with CDATA‑wrapped HTML, inserting it into the
+// PDF's exported XML, and adding the same HTML directly to a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

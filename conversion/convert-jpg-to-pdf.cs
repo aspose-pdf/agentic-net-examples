@@ -1,3 +1,10 @@
+// Convert JPG Image to PDF
+//
+// Shows how to load a JPEG file into an Aspose.Pdf.Image, place it on a PDF page, and save the
+// result as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

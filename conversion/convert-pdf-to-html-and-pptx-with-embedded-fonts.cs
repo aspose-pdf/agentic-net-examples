@@ -1,3 +1,10 @@
+// Convert PDF to HTML and PPTX using Aspose.Pdf
+//
+// Shows how to convert a PDF file to HTML with embedded resources and directly to PPTX using
+// Aspose.Pdf, including handling of Windows‑only GDI+ requirements.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // HtmlSaveOptions and SaveFormat are in this namespace

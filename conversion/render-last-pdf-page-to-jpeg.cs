@@ -1,3 +1,10 @@
+// Render Last PDF Page to JPEG at 600 DPI
+//
+// Loads a PDF, extracts the final page, and renders it to a high‑resolution JPEG image using
+// Aspose.Pdf's JpegDevice at 600 DPI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

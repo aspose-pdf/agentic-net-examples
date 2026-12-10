@@ -1,3 +1,10 @@
+// Convert PDF to Responsive HTML
+//
+// Shows how to convert a PDF document to a single HTML file with Aspose.Pdf and inject a responsive
+// CSS stylesheet for mobile‑friendly rendering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert Second Half of PDF to JPEG Images at 350 DPI
+//
+// Loads a PDF, selects the pages belonging to the second half, and renders each page as a 350 DPI
+// JPEG image saved locally using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

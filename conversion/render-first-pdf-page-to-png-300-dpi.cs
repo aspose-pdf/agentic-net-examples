@@ -1,3 +1,10 @@
+// Render First PDF Page to PNG at 300 DPI
+//
+// Shows how to load a PDF with Aspose.Pdf, create a PngDevice with 300 DPI resolution, and render
+// the first page to a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

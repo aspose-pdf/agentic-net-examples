@@ -1,3 +1,10 @@
+// Export Tables from Page 3 to Excel
+//
+// Shows how to extract the third page of a PDF and export any tables on that page to an XLSX file
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core PDF API and SaveOptions are here

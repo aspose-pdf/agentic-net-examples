@@ -1,3 +1,10 @@
+// Convert PDF Pages to BMP Images Preserving Original Size
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages, and saving each page as
+// a BMP image while matching the original page dimensions using a 72 DPI resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

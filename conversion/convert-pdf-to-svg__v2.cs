@@ -1,3 +1,10 @@
+// Convert PDF to SVG with Embedded CSS
+//
+// Shows how to load a PDF document with Aspose.Pdf and save it as an SVG file while embedding CSS
+// styles using SvgSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

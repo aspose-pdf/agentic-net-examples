@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Layers Preserved
+//
+// Shows how to convert a PDF document to HTML using Aspose.Pdf while preserving marked‑content
+// layers as separate HTML layers.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

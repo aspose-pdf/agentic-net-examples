@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A‑4 with Simple Font Substitution
+//
+// Demonstrates how to register a fallback font using SimpleFontSubstitution, convert a PDF to
+// PDF/A‑4 compliance, and save the result while handling conversion errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

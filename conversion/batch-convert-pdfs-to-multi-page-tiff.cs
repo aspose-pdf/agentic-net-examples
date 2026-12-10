@@ -1,3 +1,10 @@
+// Batch Convert PDFs to Multi‑Page TIFF
+//
+// Demonstrates how to combine multiple PDF files into a single document and convert it to a
+// multi‑page TIFF archive using Aspose.Pdf with default DPI and compression.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

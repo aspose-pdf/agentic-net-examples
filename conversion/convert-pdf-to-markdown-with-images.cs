@@ -1,3 +1,10 @@
+// Convert PDF to Markdown with Image Tags
+//
+// Demonstrates loading a PDF with Aspose.Pdf, configuring Markdown export options to use <img> tags
+// and specify an images folder, and saving the document as a Markdown file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core PDF API and SaveOptions subclasses

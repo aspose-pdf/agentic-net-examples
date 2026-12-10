@@ -1,3 +1,10 @@
+// Convert TIFF Image to PDF with Aspose.Pdf
+//
+// Demonstrates loading a TIFF file via the Aspose.Pdf.Image.File property, placing it on a PDF
+// page, optionally scaling it, and saving the result as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

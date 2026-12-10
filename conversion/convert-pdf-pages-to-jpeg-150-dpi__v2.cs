@@ -1,3 +1,10 @@
+// Convert PDF Pages to JPEG Images with 150 DPI
+//
+// Shows how to convert each page of a PDF document into separate JPEG files using Aspose.Pdf's
+// JpegDevice with a 150 DPI resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert MHTML to PDF with Default Page Setup
+//
+// Demonstrates loading an MHTML file using Aspose.Pdf's MhtLoadOptions with default page settings
+// and saving it directly as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

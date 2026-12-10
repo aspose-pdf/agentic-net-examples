@@ -1,3 +1,10 @@
+// Bind XML Data to PDF Using XSD Schema
+//
+// Demonstrates loading a PDF template, validating XML against an XSD schema, binding the XML data
+// to the PDF, and saving the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

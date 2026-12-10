@@ -1,3 +1,10 @@
+// Convert Third PDF Page to PNG with Helvetica Font
+//
+// Loads a PDF, substitutes missing fonts with Helvetica, and renders the third page to a PNG image
+// at 150 DPI using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

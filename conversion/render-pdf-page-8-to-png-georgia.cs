@@ -1,3 +1,10 @@
+// Render PDF Page 8 to PNG with Georgia Font
+//
+// Demonstrates how to substitute missing fonts with Georgia, load a PDF, and render its eighth page
+// to a 300 DPI PNG image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF Pages to EMF Images
+//
+// Demonstrates rendering each page of a PDF document to separate EMF image files using Aspose.Pdf's
+// EmfDevice with a 200 DPI resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

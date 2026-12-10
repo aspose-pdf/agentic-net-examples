@@ -1,3 +1,10 @@
+// Update TextSegment in PDF XML and Bind to Template
+//
+// Shows how to locate a TextSegment element by Id in the XML representation of a PDF, modify its
+// text, and then bind the updated XML to a PDF template using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

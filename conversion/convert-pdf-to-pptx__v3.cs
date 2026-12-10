@@ -1,3 +1,10 @@
+// Convert PDF to PPTX with Embedded Custom Fonts
+//
+// Shows how to convert a PDF document to a PPTX presentation while registering custom
+// TrueType/OpenType fonts so they are embedded in the resulting file for consistent rendering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create Landscape PDF via XML Binding
+//
+// Shows how to generate a PDF in landscape orientation by defining a PageInfo with
+// IsLandscape='true' in an XML string and binding that XML to an Aspose.Pdf Document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

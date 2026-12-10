@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-4 with ICC Profile
+//
+// Demonstrates converting a PDF document to PDF/X‑4 format while embedding an ICC color profile
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Embed ZUGFeRD XML and Convert PDF to PDF/A‑3B
+//
+// Loads a PDF, embeds a ZUGFeRD factur‑x.xml file as an associated file, converts the document to
+// PDF/A‑3B while preserving the embedded file, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

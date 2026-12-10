@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Custom Metadata
+//
+// Shows how to convert a PDF to DOCX using Aspose.Pdf while setting custom metadata properties such
+// as Author and Title.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

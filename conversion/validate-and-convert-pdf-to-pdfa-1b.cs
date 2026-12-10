@@ -1,3 +1,10 @@
+// Validate and Convert PDF to PDF/A-1b
+//
+// Shows how to validate a PDF for PDF/A-1b compliance, generate an XML validation report, convert
+// the document to PDF/A-1b, and save the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

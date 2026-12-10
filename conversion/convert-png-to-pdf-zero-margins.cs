@@ -1,3 +1,10 @@
+// Convert PNG Image to PDF with Zero Margins
+//
+// Demonstrates loading a PNG from a stream, adding it to a PDF page, and setting all page margins
+// to zero before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

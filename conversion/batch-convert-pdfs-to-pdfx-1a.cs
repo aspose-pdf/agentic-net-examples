@@ -1,3 +1,10 @@
+// Batch Convert PDFs to PDF/X-1a:2001 with ICC Profile
+//
+// Demonstrates iterating over a folder of PDF files, applying an ICC profile, and converting each
+// document to PDF/X‑1a:2001 using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

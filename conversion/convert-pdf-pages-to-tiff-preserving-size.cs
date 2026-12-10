@@ -1,3 +1,10 @@
+// Convert PDF Pages to TIFF Images While Preserving Page Size
+//
+// The example loads a PDF, extracts each page into a single‑page document, and rasterizes it to a
+// TIFF file using a 300 DPI resolution, ensuring the original page dimensions are retained.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

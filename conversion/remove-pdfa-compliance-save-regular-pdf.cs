@@ -1,3 +1,10 @@
+// Remove PDF/A‑1b Compliance and Save as Regular PDF
+//
+// Loads a PDF/A‑1b document, converts it to a standard PDF by changing the PDF version, and saves
+// the resulting non‑PDF/A file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

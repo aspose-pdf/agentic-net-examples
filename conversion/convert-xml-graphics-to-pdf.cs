@@ -1,3 +1,10 @@
+// Convert XML Graphics Definition to PDF using Aspose.Pdf
+//
+// Shows how to load a PDF document defined in an XML file that follows the Aspose.Pdf XML schema
+// and save it as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace (contains Document, XmlLoadOptions, etc.)

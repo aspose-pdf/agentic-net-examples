@@ -1,3 +1,10 @@
+// Render 12th PDF Page to PNG with Impact Font
+//
+// Loads a PDF, substitutes missing fonts with Impact, and rasterizes the 12th page to a 300 DPI PNG
+// image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

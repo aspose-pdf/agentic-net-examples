@@ -1,3 +1,10 @@
+// Convert PDF Pages to SVG Images
+//
+// Shows how to load a PDF, extract each page into a single‑page document, and save each page as an
+// SVG file using SvgSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // All SaveOptions (including SvgSaveOptions) are in this namespace

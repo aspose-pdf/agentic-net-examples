@@ -1,3 +1,10 @@
+// Convert First PDF Page to PNG with Arial Font
+//
+// Demonstrates rendering the first page of a PDF to a PNG image at 300 DPI while substituting
+// missing fonts with Arial using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

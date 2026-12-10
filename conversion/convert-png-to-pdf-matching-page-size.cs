@@ -1,3 +1,10 @@
+// Convert PNG Image to PDF with Matching Page Size
+//
+// Demonstrates loading a PNG file, calculating its size in points, creating a PDF page that matches
+// those dimensions, and inserting the image to fill the page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

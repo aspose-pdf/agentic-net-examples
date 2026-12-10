@@ -1,3 +1,10 @@
+// Render 20th PDF Page to PNG with Font Fallback
+//
+// Demonstrates how to render the 20th page of a PDF document to a PNG image at 300 DPI while
+// registering a fallback to Times New Roman for any missing fonts.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

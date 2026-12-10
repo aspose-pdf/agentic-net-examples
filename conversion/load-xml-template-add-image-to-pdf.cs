@@ -1,3 +1,10 @@
+// Load XML Template and Add Image to PDF
+//
+// Demonstrates loading a PDF layout from an XML file, inserting an image using a relative file
+// path, and saving the resulting PDF with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert Text File to PDF with Monospace Font
+//
+// Shows how to read a local text file line by line, create a PDF using Aspose.Pdf, add each line as
+// a paragraph with a monospace (Courier) font, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

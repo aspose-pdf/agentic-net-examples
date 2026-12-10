@@ -1,3 +1,10 @@
+// Convert PDF to CSV using Aspose.Pdf
+//
+// Demonstrates loading a PDF document with Aspose.Pdf and saving it as a CSV file by configuring
+// ExcelSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

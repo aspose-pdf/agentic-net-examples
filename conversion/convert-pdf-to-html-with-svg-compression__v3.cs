@@ -1,3 +1,10 @@
+// Convert PDF to HTML with SVG Export and Compression
+//
+// Demonstrates converting a PDF to a single HTML file while exporting raster images as external SVG
+// files, moving those SVGs to a custom folder, and compressing them with GZip.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

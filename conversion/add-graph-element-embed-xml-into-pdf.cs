@@ -1,3 +1,10 @@
+// Add Graph Element to XML and Embed into PDF
+//
+// Shows how to programmatically insert a <Graph> element with <Circle> and <GraphInfo> into an XML
+// file, embed the modified XML into a PDF using Aspose.Pdf, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

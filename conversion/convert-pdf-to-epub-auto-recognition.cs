@@ -1,3 +1,10 @@
+// Convert PDF to EPUB with Automatic Content Recognition
+//
+// Demonstrates loading a PDF using Aspose.Pdf, configuring EpubSaveOptions for automatic content
+// recognition, and saving the document as an EPUB file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert HTML to PDF with Embedded Fonts
+//
+// Demonstrates converting an HTML file to PDF using Aspose.Pdf while keeping the default
+// font‑embedding setting enabled.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

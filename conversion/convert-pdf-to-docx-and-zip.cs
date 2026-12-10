@@ -1,3 +1,10 @@
+// Convert PDF to DOCX and Zip the Result
+//
+// Demonstrates converting a PDF file to DOCX using Aspose.Pdf and then compressing the generated
+// DOCX into a ZIP archive for storage.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

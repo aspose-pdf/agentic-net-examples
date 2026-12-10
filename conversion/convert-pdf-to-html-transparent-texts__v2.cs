@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Transparent and Shadowed Text Preservation
+//
+// Demonstrates loading a PDF and saving it as HTML while preserving transparent text and rendering
+// shadowed text as transparent for full text fidelity.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to DOCX and then to PDF/A
+//
+// Demonstrates how to use Aspose.Pdf to convert a PDF file to DOCX format and then create a
+// PDF/A‑1b compliant document from the DOCX output, including conversion logging.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

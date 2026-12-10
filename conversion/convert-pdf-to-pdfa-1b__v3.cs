@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A-1b with Error Handling
+//
+// Demonstrates converting a PDF to PDF/A‑1b using Aspose.Pdf, generating a conversion log and
+// skipping problematic objects via ConvertErrorAction.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

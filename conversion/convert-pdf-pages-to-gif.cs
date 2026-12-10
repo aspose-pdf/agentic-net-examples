@@ -1,3 +1,10 @@
+// Convert PDF Pages to GIF Images
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, and save every page as an
+// individual GIF file using GifDevice with default resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

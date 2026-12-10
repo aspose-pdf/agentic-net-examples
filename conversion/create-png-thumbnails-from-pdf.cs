@@ -1,3 +1,10 @@
+// Create PNG Thumbnails from PDF Pages
+//
+// Demonstrates how to generate 120‑pixel wide PNG thumbnails for each page of a PDF using
+// Aspose.Pdf by calculating the required DPI and rendering with a PngDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

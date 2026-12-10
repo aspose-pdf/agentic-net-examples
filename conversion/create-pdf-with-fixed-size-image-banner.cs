@@ -1,3 +1,11 @@
+// Create PDF with Fixed-Size Image Banner
+//
+// The example creates a new PDF document, adds a single page with a fixed width of 120 points and
+// height of 180 points, places a bitmap image (banner.bmp) that fills the page, and saves the
+// result as banner120x180.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

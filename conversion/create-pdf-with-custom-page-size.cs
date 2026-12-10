@@ -1,3 +1,10 @@
+// Create PDF with Custom Page Size
+//
+// Demonstrates how to set custom width and height for a PDF page using Aspose.Pdf's PageInfo and
+// add a simple text fragment.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

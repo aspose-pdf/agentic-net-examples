@@ -1,3 +1,10 @@
+// Convert PDF to MobiXml with Aspose.Pdf
+//
+// Shows how to open a PDF document using Aspose.Pdf and save it as a MobiXml file with default
+// settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Document, MobiXmlSaveOptions are in this namespace

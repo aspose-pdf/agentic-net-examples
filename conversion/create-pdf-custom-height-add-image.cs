@@ -1,3 +1,10 @@
+// Create PDF with Custom Page Height and Add Image Banner
+//
+// Demonstrates how to create a new PDF, set a custom page height of 700 points, insert an image
+// banner, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

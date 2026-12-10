@@ -1,3 +1,10 @@
+// Embed Factur‑X XML and Convert PDF to PDF/A‑3B
+//
+// Demonstrates how to embed a Factur‑X XML file into a PDF with a custom description, set its MIME
+// type and AF relationship, then convert the document to PDF/A‑3B and save it.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to LaTeX with Image Extraction
+//
+// Demonstrates loading a PDF, configuring LaTeXSaveOptions to specify an output directory for
+// extracted images, and saving the document as a LaTeX file using Aspose.PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Document and all SaveOptions are in this namespace

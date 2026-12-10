@@ -1,3 +1,10 @@
+// Convert PDF to Word DOC using Aspose.Pdf
+//
+// The example loads a PDF file with Aspose.Pdf and saves it as a Microsoft Word DOC file using
+// DocSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

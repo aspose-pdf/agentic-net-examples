@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG with Transparent Background
+//
+// Shows how to render each page of a PDF as a separate PNG image using Aspose.Pdf's PngDevice,
+// enabling a transparent background and setting a custom resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

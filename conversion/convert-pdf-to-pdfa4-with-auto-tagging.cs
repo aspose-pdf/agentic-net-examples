@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A-4 with Auto-Tagging
+//
+// Demonstrates enabling Aspose.Pdf auto‑tagging globally and converting a PDF document to PDF/A‑4
+// format, including saving a conversion log.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

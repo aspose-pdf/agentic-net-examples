@@ -1,3 +1,10 @@
+// Convert Pre‑Formatted Text File to PDF with Monospace Font
+//
+// Loads a plain‑text file, adds each line as a separate paragraph using a Courier monospace font,
+// and saves the result as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

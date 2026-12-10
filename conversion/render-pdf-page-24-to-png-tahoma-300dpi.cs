@@ -1,3 +1,10 @@
+// Render PDF Page 24 to PNG with Tahoma Font at 300 DPI
+//
+// Demonstrates loading a PDF, substituting missing fonts with Tahoma, and rendering the 24th page
+// to a high‑resolution PNG (300 DPI) using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

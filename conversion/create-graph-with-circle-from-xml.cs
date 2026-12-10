@@ -1,3 +1,10 @@
+// Create Graph with Circle from XML and Save to PDF
+//
+// The example loads an XML file, extracts graph parameters, creates an Aspose.Pdf Graph containing
+// a Circle shape, and saves the result as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

@@ -1,3 +1,10 @@
+// Convert PDF to XLSM with a Blank First Column
+//
+// Demonstrates how to convert a PDF document to an XLSM workbook using Aspose.Pdf, enabling the
+// InsertBlankColumnAtFirst option to add an empty column at the start of the sheet.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // All SaveOptions subclasses, including ExcelSaveOptions, are in this namespace

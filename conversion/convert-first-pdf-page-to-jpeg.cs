@@ -1,3 +1,10 @@
+// Convert First PDF Page to JPEG Image
+//
+// Shows how to load a PDF with Aspose.Pdf, retrieve the first page, and render it as a JPEG image
+// using JpegDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

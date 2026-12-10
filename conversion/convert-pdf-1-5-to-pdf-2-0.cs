@@ -1,3 +1,10 @@
+// Convert PDF 1.5 to PDF 2.0 Preserving Metadata
+//
+// Demonstrates loading a PDF, converting it to PDF 2.0 format while preserving all metadata, and
+// saving the converted file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

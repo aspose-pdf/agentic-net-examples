@@ -1,3 +1,10 @@
+// Convert Text File to PDF with Aspose.Pdf
+//
+// Demonstrates loading a plain‑text file, wrapping its content in a TextFragment, adding it to a
+// new PDF page, and saving the result as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

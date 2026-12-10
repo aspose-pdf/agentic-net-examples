@@ -1,3 +1,10 @@
+// Convert PDF to EPUB with Custom Cover Image
+//
+// Demonstrates loading a PDF, adding metadata, inserting a cover page with an image, and saving the
+// document as an EPUB file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

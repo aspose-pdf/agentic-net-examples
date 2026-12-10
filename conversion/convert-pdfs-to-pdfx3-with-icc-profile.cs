@@ -1,3 +1,10 @@
+// Convert PDFs to PDF/X-3 with ICC Profile Embedding
+//
+// Demonstrates how to batch‑convert PDF files to the PDF/X‑3:2003 standard, embed an ICC color
+// profile as an OutputIntent, and generate a conversion log using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

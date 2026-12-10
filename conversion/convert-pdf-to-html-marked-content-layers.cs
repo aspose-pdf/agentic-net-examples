@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Marked Content Layers
+//
+// Shows how to convert a PDF document to HTML using Aspose.Pdf while preserving PDF marked content
+// as separate HTML layers by enabling ConvertMarkedContentToLayers.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

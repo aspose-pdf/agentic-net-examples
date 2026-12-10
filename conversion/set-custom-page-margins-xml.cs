@@ -1,3 +1,10 @@
+// Set Custom Page Margins via XML in PDF
+//
+// Demonstrates how to programmatically define custom page margins using an XML snippet, bind it to
+// a PDF document, and save the updated file with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

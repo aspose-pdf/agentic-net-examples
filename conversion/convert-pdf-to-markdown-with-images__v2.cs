@@ -1,3 +1,10 @@
+// Convert PDF to Markdown with Embedded Images
+//
+// Demonstrates loading a PDF file and saving it as a Markdown document while extracting images into
+// a separate folder using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // All SaveOptions subclasses are in this namespace

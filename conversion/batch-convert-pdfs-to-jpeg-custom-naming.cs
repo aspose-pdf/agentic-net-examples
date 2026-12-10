@@ -1,3 +1,10 @@
+// Batch Convert PDFs to JPEG Images with Custom Naming
+//
+// Shows how to iterate through PDF files in a folder, render each page to a JPEG image using
+// Aspose.Pdf, and save the images using a custom naming pattern.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

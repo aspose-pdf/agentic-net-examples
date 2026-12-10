@@ -1,3 +1,10 @@
+// Convert PDF to XPS with Custom Page Size and Landscape Orientation
+//
+// Shows how to convert a PDF document to XPS while applying a custom width, height, and landscape
+// orientation to each page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

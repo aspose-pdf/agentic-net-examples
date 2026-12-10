@@ -1,3 +1,10 @@
+// Convert First PDF Page to Single-Page TIFF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, configuring TiffSettings, and using TiffDevice to
+// convert the first page into a single‑page TIFF image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

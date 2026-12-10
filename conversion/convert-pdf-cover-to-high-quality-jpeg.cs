@@ -1,3 +1,10 @@
+// Convert PDF Cover Page to High-Quality JPEG
+//
+// Loads a PDF, verifies it has pages, and renders the first (cover) page to a JPEG image using
+// Aspose.Pdf with 300 DPI and maximum quality (100).
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

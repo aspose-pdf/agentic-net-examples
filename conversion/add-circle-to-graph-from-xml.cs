@@ -1,3 +1,10 @@
+// Add Circle Shape to a Graph in a PDF Loaded from XML
+//
+// Demonstrates loading a PDF from its XML representation, locating the first Graph object, adding a
+// styled Circle shape to it, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

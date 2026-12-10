@@ -1,3 +1,10 @@
+// Enable Auto‑Tagging for PDF/A Conversion
+//
+// Demonstrates how to enable auto‑tagging globally and assign AutoTaggingSettings to
+// PdfFormatConversionOptions to convert a PDF to PDF/A using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

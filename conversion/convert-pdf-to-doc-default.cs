@@ -1,3 +1,10 @@
+// Convert PDF to DOC using Aspose.Pdf
+//
+// Demonstrates how to load a PDF file with Aspose.Pdf and save it as a DOC document using default
+// conversion options.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core PDF classes and DocSaveOptions are here

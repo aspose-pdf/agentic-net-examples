@@ -1,3 +1,10 @@
+// Convert PDF Pages to High-Resolution JPEG Images
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through each page, and rasterizing it to a
+// 720 DPI JPEG file saved to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

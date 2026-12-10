@@ -1,3 +1,10 @@
+// Convert HTML to PDF Using Print Media Type
+//
+// Demonstrates how to convert an HTML file to PDF while applying CSS @media print rules by setting
+// HtmlLoadOptions.HtmlMediaType to Print.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

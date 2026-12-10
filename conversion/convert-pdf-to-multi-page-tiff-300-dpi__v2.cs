@@ -1,3 +1,11 @@
+// Convert PDF to Multi-Page TIFF at 300 DPI
+//
+// This example demonstrates loading a PDF document and converting all its pages into a single
+// multi-page TIFF file using Aspose.Pdf's TiffDevice with a custom 300 DPI resolution and optional
+// TIFF settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDFs to PDF/X-4 with ICC Profile using Aspose.Pdf
+//
+// Loads each PDF in a folder, converts it to PDF/X-4 format (optionally applying an ICC profile),
+// and saves the compliant file with a modified name.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

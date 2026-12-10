@@ -1,3 +1,10 @@
+// Convert PDF to PPTX and Extract Annotation Notes
+//
+// The example loads a PDF, extracts text from any text annotations on each page, and then converts
+// the PDF directly to a PPTX file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

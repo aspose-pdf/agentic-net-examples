@@ -1,3 +1,10 @@
+// Convert PDF Pages to JPEG Images Preserving Original Size
+//
+// Shows how to convert each page of a PDF document to a JPEG image while keeping the original page
+// dimensions by using a 72 DPI JpegDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

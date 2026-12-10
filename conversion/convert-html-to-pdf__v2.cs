@@ -1,3 +1,9 @@
+// Convert HTML to PDF and Save
+//
+// Shows how to load an HTML file with Aspose.Pdf Document and save it directly as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

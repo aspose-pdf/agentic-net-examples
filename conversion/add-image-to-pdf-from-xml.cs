@@ -1,3 +1,10 @@
+// Add Image to PDF Loaded from XML
+//
+// Demonstrates loading a PDF structure from an XML file, inserting an image onto the first page,
+// and saving the result as a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

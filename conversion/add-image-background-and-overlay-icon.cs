@@ -1,3 +1,10 @@
+// Add Image Background and Overlay Icon to PDF
+//
+// Creates a new PDF, adds a page, places a TIFF image as a fixed-width background, then overlays a
+// PNG icon on top before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

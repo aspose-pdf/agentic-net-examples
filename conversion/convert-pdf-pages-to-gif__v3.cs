@@ -1,3 +1,10 @@
+// Convert PDF Pages to GIF Images with Original Dimensions
+//
+// Demonstrates how to render each page of a PDF as a GIF image while preserving the page's original
+// size by using a 72 DPI resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

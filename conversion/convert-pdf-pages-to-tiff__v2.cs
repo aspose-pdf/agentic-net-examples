@@ -1,3 +1,10 @@
+// Convert PDF Pages to TIFF Images
+//
+// Demonstrates how to load a PDF document and convert each page into a separate TIFF image using
+// Aspose.Pdf's TiffDevice with default resolution settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

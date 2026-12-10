@@ -1,3 +1,10 @@
+// Convert PostScript to PDF with Custom Font Folders
+//
+// Demonstrates loading a PostScript file using PsLoadOptions, specifying custom font directories,
+// and converting it to a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

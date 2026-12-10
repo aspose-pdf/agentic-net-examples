@@ -1,3 +1,10 @@
+// Convert PDF to DOCX and Extract Images
+//
+// Demonstrates how to convert a PDF file to DOCX format using Aspose.Pdf and then extract all
+// embedded images from the PDF into a specified folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

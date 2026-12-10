@@ -1,3 +1,10 @@
+// Convert PDF to HTML Body Markup
+//
+// Demonstrates how to load a PDF with Aspose.Pdf and save it as HTML containing only the <body>
+// content by configuring HtmlSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

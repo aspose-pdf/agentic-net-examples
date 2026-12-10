@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Automatic Content Detection
+//
+// Demonstrates how to load a PDF file and save it as a DOCX document using Aspose.Pdf with
+// DocSaveOptions set to automatic content detection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

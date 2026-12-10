@@ -1,3 +1,10 @@
+// Convert PDF to Markdown
+//
+// Demonstrates loading a PDF file with Aspose.Pdf and saving it as a Markdown document using the
+// default MarkdownSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Aspose.Pdf contains Document and all SaveOptions subclasses

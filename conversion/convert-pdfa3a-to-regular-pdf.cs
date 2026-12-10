@@ -1,3 +1,10 @@
+// Convert PDF/A‑3a to Regular PDF
+//
+// Loads a PDF/A‑3a document, removes its PDF/A compliance using Document.Convert, and saves it as a
+// standard PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-1a with ICC Profile
+//
+// Demonstrates how to convert an existing PDF to PDF/X-1a:2001 compliance using an ICC profile as
+// an OutputIntent and save the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

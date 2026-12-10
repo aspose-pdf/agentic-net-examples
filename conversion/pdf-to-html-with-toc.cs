@@ -1,3 +1,10 @@
+// Convert PDF to HTML Pages and Generate Table of Contents
+//
+// Shows how to use Aspose.Pdf to convert a PDF into separate HTML files per page and create a
+// simple HTML table of contents linking each page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

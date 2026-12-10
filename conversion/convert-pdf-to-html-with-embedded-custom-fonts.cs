@@ -1,3 +1,10 @@
+// Convert PDF to HTML and Embed Custom Fonts
+//
+// Shows how to convert a PDF into a single HTML file with embedded resources using Aspose.Pdf, then
+// adds @font-face rules to the generated CSS to embed custom TrueType fonts.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

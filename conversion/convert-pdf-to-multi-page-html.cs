@@ -1,3 +1,10 @@
+// Convert PDF to Multi-Page HTML with SplitIntoPages
+//
+// Demonstrates converting a PDF document to HTML where each PDF page is saved as a separate HTML
+// page using Aspose.Pdf's SplitIntoPages option, with platform‑specific GDI+ handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

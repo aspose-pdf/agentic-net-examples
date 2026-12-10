@@ -1,3 +1,10 @@
+// Convert PDF to LaTeX with Custom Symbol Macros
+//
+// Shows how to extract text from a PDF using Aspose.Pdf, replace special symbols with LaTeX macro
+// definitions, and write the result to a .tex file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

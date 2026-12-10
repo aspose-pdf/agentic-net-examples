@@ -1,3 +1,10 @@
+// Convert PDF to PPTX and Compress the Resulting File
+//
+// Shows how to convert a PDF document to PPTX using Aspose.Pdf and then recompress the PPTX (a ZIP
+// archive) with optimal compression to reduce its size for distribution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

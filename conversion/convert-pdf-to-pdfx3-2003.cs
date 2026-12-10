@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-3:2003 Compliance
+//
+// Shows how to load a PDF, convert it to PDF/X-3:2003 compliance while preserving its content, and
+// save the resulting file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

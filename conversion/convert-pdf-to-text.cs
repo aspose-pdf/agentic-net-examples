@@ -1,3 +1,10 @@
+// Extract Text from PDF to a Text File
+//
+// Demonstrates loading a PDF with Aspose.Pdf, extracting the textual content of each page using
+// TextDevice, and writing the result to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

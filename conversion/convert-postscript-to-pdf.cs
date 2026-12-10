@@ -1,3 +1,10 @@
+// Convert PostScript to PDF with Aspose.Pdf
+//
+// Demonstrates loading a PostScript (.ps) file using PsLoadOptions and saving it as a PDF using the
+// Aspose.Pdf Document class.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

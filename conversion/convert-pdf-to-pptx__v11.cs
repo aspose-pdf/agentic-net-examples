@@ -1,3 +1,10 @@
+// Convert PDF to PowerPoint (PPTX)
+//
+// Shows how to load a PDF document with Aspose.Pdf and save it as a PPTX file using the default
+// PptxSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

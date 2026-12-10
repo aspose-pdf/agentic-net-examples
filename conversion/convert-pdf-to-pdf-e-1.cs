@@ -1,3 +1,10 @@
+// Convert PDF to PDF/E-1 with Aspose.Pdf
+//
+// Demonstrates loading a PDF, converting it to PDF/E‑1 format with error logging, and saving the
+// compliant document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

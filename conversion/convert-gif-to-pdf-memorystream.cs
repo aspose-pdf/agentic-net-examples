@@ -1,3 +1,10 @@
+// Convert GIF Image to PDF Using MemoryStream
+//
+// Demonstrates loading a GIF from a MemoryStream and embedding it into a PDF page with Aspose.Pdf,
+// then saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

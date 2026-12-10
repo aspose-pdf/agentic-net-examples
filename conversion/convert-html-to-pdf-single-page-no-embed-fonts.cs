@@ -1,3 +1,10 @@
+// Convert HTML to PDF with No Embedded Fonts and Single-Page Rendering
+//
+// Demonstrates how to load an HTML file using Aspose.Pdf with fonts not embedded and render the
+// entire content onto a single PDF page, then save it as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

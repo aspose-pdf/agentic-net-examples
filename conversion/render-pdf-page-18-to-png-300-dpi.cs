@@ -1,3 +1,10 @@
+// Render PDF Page 18 to PNG with Times New Roman at 300 DPI
+//
+// Loads a PDF, ensures Times New Roman is used for missing fonts, and renders the 18th page to a
+// PNG image at 300 DPI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

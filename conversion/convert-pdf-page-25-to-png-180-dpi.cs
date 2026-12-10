@@ -1,3 +1,10 @@
+// Convert PDF Page 25 to PNG with Arial Font at 180 DPI
+//
+// The example loads a PDF, substitutes missing fonts with Arial, extracts the 25th page, and
+// renders it as a 180 DPI PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

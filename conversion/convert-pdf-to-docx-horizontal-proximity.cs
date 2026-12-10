@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Custom Horizontal Proximity
+//
+// Shows how to convert a local PDF file to DOCX using Aspose.Pdf's DocSaveOptions, specifying the
+// DocX format and adjusting the RelativeHorizontalProximity setting.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

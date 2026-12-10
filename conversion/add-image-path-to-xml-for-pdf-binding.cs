@@ -1,3 +1,11 @@
+// Add Image Path to XML for PDF Data Binding
+//
+// Demonstrates how to insert an image file path into an XML document at runtime and bind the
+// modified XML to a PDF template using Aspose.Pdf, resulting in a PDF with the image placeholder
+// populated.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

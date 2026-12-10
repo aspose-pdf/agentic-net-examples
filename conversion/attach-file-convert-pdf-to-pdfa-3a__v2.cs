@@ -1,3 +1,10 @@
+// Attach a File and Convert PDF to PDF/A‑3a with Auto‑Tagging
+//
+// Demonstrates how to embed an external file into a PDF, enable global auto‑tagging, convert the
+// document to PDF/A‑3a, and save the result using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

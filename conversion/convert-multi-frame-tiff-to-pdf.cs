@@ -1,3 +1,10 @@
+// Convert Multi‑frame TIFF to Multi‑page PDF
+//
+// Shows how to load a multi‑frame TIFF, extract each frame as PNG, and add each frame as an image
+// on separate pages of an Aspose.Pdf document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;                 // For loading TIFF frames (Windows GDI+)

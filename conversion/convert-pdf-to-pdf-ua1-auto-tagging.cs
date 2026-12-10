@@ -1,3 +1,10 @@
+// Convert PDF to PDF/UA-1 with Automatic Tagging
+//
+// Demonstrates how to enable Aspose.Pdf automatic tagging, configure conversion options for
+// PDF/UA‑1, convert a PDF document, and save the tagged PDF/UA‑1 output.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

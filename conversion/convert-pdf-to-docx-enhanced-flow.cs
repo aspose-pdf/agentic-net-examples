@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Enhanced Recognition
+//
+// Shows how to load a PDF using Aspose.Pdf, configure DocSaveOptions for DOCX output (which enables
+// enhanced recognition for complex tables and graphics), and save the converted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

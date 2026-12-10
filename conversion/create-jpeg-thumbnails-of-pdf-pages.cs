@@ -1,3 +1,10 @@
+// Create JPEG Thumbnails of PDF Pages
+//
+// Shows how to generate a JPEG thumbnail for each page of a PDF document, scaling the image to a
+// fixed 80‑pixel height using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

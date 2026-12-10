@@ -1,3 +1,10 @@
+// Convert Even PDF Pages to JPEG Images
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate over even-numbered pages, and convert each page
+// to a 300 DPI JPEG using JpegDevice, saving the images to a folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

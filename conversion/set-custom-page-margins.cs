@@ -1,3 +1,10 @@
+// Set Custom Page Margins in PDF
+//
+// Creates a PDF, adds a page, applies 1‑inch margins using MarginInfo, and writes a sample
+// paragraph to demonstrate the margin settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

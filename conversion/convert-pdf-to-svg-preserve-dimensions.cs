@@ -1,3 +1,10 @@
+// Convert PDF Pages to SVG While Preserving Original Dimensions
+//
+// Shows how to export each page of a PDF as an SVG file, keeping the exact page size by copying the
+// MediaBox dimensions to PageInfo before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

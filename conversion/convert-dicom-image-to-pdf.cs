@@ -1,3 +1,10 @@
+// Convert DICOM Image to PDF
+//
+// Demonstrates how to load a DICOM image, set its file type explicitly, and embed it into a PDF
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

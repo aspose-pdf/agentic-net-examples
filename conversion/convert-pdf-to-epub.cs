@@ -1,3 +1,10 @@
+// Convert PDF to EPUB
+//
+// Shows how to load a PDF document and save it as an EPUB file using Aspose.Pdf with the default
+// conversion settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // All SaveOptions classes are in this namespace

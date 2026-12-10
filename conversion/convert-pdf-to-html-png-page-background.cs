@@ -1,3 +1,10 @@
+// Convert PDF to HTML with PNG Page Background Images
+//
+// Demonstrates converting a PDF document to a single HTML file while embedding raster images as PNG
+// page backgrounds using HtmlSaveOptions.RasterImagesSavingMode.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Logo Image to Each PDF Page
+//
+// Demonstrates how to create a new PDF, add multiple pages, and place the same image (logo.gif) on
+// every page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

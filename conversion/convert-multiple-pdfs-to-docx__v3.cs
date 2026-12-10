@@ -1,3 +1,10 @@
+// Convert Multiple PDFs to DOCX with Flow Recognition
+//
+// Shows how to convert three local PDF files to DOCX using Aspose.Pdf's DocSaveOptions with flow
+// recognition mode and bullet list detection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

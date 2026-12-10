@@ -1,3 +1,10 @@
+// Convert PDF Page 21 to PNG at 250 DPI
+//
+// Loads a PDF file, extracts the 21st page, and renders it as a PNG image using a 250 DPI
+// resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

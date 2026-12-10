@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-4 with Font Substitution
+//
+// Shows how to convert an existing PDF to PDF/X-4 compliance using Aspose.Pdf, optionally
+// registering a generic font substitution and saving the converted file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

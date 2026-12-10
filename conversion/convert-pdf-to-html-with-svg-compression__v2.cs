@@ -1,3 +1,10 @@
+// Convert PDF to HTML with SVG Compression
+//
+// Demonstrates converting a PDF document to HTML while compressing any embedded SVG graphics using
+// Aspose.Pdf's HtmlSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // All SaveOptions are in this namespace

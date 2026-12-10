@@ -1,3 +1,11 @@
+// Add HTML CDATA Fragment to XML and Bind to PDF
+//
+// The example creates or loads an XML document, programmatically adds an HtmlFragment element
+// containing CDATA HTML markup, saves it temporarily, and binds the XML to a PDF template using
+// Aspose.Pdf to generate the final PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

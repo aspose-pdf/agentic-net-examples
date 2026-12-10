@@ -1,3 +1,10 @@
+// Convert PDF 1.3 to PDF 2.0 Preserving Metadata
+//
+// Shows how to load a PDF, upgrade it to PDF 2.0 using Document.Convert, and save the result while
+// keeping all Document.Info fields unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

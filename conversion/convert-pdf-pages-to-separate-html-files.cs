@@ -1,3 +1,10 @@
+// Convert PDF Pages to Separate HTML Files
+//
+// Shows how to load a PDF with Aspose.Pdf, configure HtmlSaveOptions to split each page into its
+// own HTML file, and save the output while handling platform‑specific limitations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

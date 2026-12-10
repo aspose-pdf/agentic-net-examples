@@ -1,3 +1,10 @@
+// Convert Seventh PDF Page to PNG with Verdana Font at 300 DPI
+//
+// Shows how to render the 7th page of a PDF document to a PNG image at 300 DPI, using Verdana as a
+// fallback font for missing glyphs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

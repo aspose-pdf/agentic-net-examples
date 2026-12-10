@@ -1,3 +1,11 @@
+// Insert Multiple HTML Fragments into PDF Pages from XML
+//
+// The example loads an XML file containing HTML fragments with page and position attributes,
+// creates or expands PDF pages as needed, and places each fragment at the specified coordinates
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

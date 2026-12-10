@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Enhanced Flow and Bullet Recognition
+//
+// Demonstrates converting a local PDF file to a DOCX document using Aspose.Pdf's DocSaveOptions
+// with enhanced flow recognition mode and bullet list detection enabled.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

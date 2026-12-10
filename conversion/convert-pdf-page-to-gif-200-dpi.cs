@@ -1,3 +1,10 @@
+// Convert PDF Page to GIF at 200 DPI
+//
+// Shows how to load a PDF, select the fourth page, and render it as a GIF image with a 200 DPI
+// resolution using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

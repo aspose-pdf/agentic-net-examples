@@ -1,3 +1,10 @@
+// Convert PDF to LaTeX using Aspose.Pdf
+//
+// Loads a PDF file, creates a TeXSaveOptions object, and saves the document as a LaTeX (.tex) file
+// in a specified output directory using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

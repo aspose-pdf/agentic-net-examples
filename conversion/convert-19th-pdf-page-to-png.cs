@@ -1,3 +1,10 @@
+// Convert 19th PDF Page to PNG with Courier New Font
+//
+// Demonstrates loading a PDF, substituting missing fonts with Courier New, and rendering the 19th
+// page to a 300 DPI PNG image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

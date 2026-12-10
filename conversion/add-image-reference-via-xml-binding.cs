@@ -1,3 +1,10 @@
+// Add Image Reference via XML Binding to PDF
+//
+// Shows how to export a tagged PDF to XML, insert an <Image File="..."/> element, bind the modified
+// XML back to the PDF, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

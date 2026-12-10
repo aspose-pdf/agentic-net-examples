@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A‑3b with Font Substitution
+//
+// Shows how to load a PDF, register font substitutions for missing fonts, convert the document to
+// PDF/A‑3b format with error logging, and save the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

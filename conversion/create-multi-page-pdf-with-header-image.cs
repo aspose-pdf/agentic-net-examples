@@ -1,3 +1,10 @@
+// Create Multi-Page PDF with Header Image
+//
+// Demonstrates how to generate a PDF with three pages, add a header image to the first page, and
+// save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

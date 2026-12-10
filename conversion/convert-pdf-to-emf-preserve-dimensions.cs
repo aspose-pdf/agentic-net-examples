@@ -1,3 +1,10 @@
+// Convert PDF Pages to EMF Images Preserving Original Dimensions
+//
+// Shows how to export each PDF page to an EMF file while keeping the original page size by
+// calculating pixel dimensions from the page's width and height and using Aspose.Pdf's EmfDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

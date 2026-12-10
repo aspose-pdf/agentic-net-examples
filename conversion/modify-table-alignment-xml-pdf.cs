@@ -1,3 +1,10 @@
+// Modify Table Alignment in XML Before PDF Generation
+//
+// Shows how to load an XML file, change the Alignment attribute of the first <Table> element, and
+// then save a PDF template using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

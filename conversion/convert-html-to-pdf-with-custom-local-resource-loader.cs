@@ -1,3 +1,10 @@
+// Convert HTML to PDF with Custom Local Resource Loader
+//
+// This example shows how to convert an HTML file to PDF using Aspose.Pdf while restricting external
+// resources to local files via a custom resource loader.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 

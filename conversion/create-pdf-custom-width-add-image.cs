@@ -1,3 +1,10 @@
+// Create PDF with Custom Page Width and Add Image
+//
+// Shows how to create a new PDF document, set the page width to 500 points, insert an image, and
+// save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

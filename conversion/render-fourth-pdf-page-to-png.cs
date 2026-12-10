@@ -1,3 +1,10 @@
+// Render Fourth PDF Page to PNG with Times New Roman Font
+//
+// Shows how to load a PDF, set Times New Roman as a fallback font, and render the fourth page to a
+// 300 DPI PNG image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

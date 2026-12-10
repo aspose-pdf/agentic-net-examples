@@ -1,3 +1,10 @@
+// Convert PDF to Macro-Enabled Excel (XLSM)
+//
+// Demonstrates how to load a PDF document and save it as a macro‑enabled XLSM workbook using
+// Aspose.Pdf's ExcelSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

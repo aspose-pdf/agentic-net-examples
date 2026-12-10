@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG Images
+//
+// Shows how to load a PDF document and export each page as a separate PNG image at 300 DPI using
+// Aspose.Pdf's PngDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

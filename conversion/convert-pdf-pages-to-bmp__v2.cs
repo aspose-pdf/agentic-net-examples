@@ -1,3 +1,10 @@
+// Convert PDF Pages to BMP Images
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and render each page to a BMP
+// file using BmpDevice at the default resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

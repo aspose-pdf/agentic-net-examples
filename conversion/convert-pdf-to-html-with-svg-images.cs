@@ -1,3 +1,11 @@
+// Convert PDF to HTML and Export SVG Images
+//
+// Demonstrates how to convert a PDF document to a single HTML file using Aspose.Pdf while saving
+// raster images as external PNGs referenced via SVG, and then moves the generated SVG files to a
+// user‑specified folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

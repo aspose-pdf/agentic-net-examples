@@ -1,3 +1,10 @@
+// Convert PDF to PDF/E-1 Compliance
+//
+// Loads a PDF file, converts it to the PDF/E-1 standard with logging, and saves the resulting
+// compliant document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

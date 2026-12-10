@@ -1,3 +1,10 @@
+// Bind Image to XML PDF Template and Save
+//
+// Loads an XML template as a PDF document, finds an image form field by its Id, sets the field's
+// source file, and saves the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

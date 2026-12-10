@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A‑4 with Error Handling
+//
+// Shows how to load a PDF, convert it to PDF/A‑4 using ConvertErrorAction to attempt conversion of
+// problematic elements, and save the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

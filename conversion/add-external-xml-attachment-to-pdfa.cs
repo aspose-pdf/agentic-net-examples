@@ -1,3 +1,10 @@
+// Add XML Attachment to PDF/A-1b Document
+//
+// Shows how to convert a PDF to PDF/A‑1b format and embed an external XML file as an attachment
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

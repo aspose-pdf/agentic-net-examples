@@ -1,3 +1,10 @@
+// Create Centered Table with Header in PDF
+//
+// Demonstrates how to build a table with header and data rows, set alignment and column widths, and
+// save it as a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

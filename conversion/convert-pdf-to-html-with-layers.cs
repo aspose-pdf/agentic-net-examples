@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Separate Layers
+//
+// Shows how to convert a PDF file to HTML while preserving optional content groups (layers) as
+// distinct HTML layers using HtmlSaveOptions.ConvertMarkedContentToLayers.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

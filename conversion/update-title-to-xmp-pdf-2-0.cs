@@ -1,3 +1,10 @@
+// Update PDF Title and Convert to PDF 2.0 (move deprecated fields to XMP)
+//
+// The example loads a PDF, updates its document title, converts the file to PDF 2.0 which
+// automatically migrates deprecated Info dictionary entries to XMP metadata, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

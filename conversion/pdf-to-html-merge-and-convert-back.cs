@@ -1,3 +1,10 @@
+// Split PDF into HTML pages, combine them, and convert back to PDF
+//
+// Demonstrates using Aspose.Pdf to convert a PDF into separate HTML files per page, merge those
+// HTML pages into a single document, and then convert the combined HTML back into a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

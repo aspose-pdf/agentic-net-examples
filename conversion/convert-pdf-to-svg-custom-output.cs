@@ -1,3 +1,10 @@
+// Convert PDF to SVG Files with Custom Output Folder
+//
+// Demonstrates loading a PDF with Aspose.Pdf, configuring SvgSaveOptions to treat the target file
+// name as a directory, and saving each page as separate SVG files in a specified output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Render Second PDF Page to PNG with Font Fallback
+//
+// Loads a PDF, registers a Times New Roman fallback for missing fonts, and renders the second page
+// to a 300 DPI PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

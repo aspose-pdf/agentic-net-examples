@@ -1,3 +1,10 @@
+// Validate and Convert PDF to PDF/A‑3b with Font Substitution
+//
+// The example loads a PDF, registers a simple font substitution, validates the document against
+// PDF/A‑3b, converts it to PDF/A‑3b handling errors, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to EMF Images Preserving Vector Data
+//
+// Demonstrates converting each page of a PDF into EMF vector images using Aspose.Pdf's EmfDevice
+// with configurable DPI and handling Windows GDI+ platform requirements.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

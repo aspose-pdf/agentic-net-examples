@@ -1,3 +1,10 @@
+// Convert PDF to HTML with PNG Background Rendering
+//
+// Loads a PDF file and converts it to a single HTML document, embedding all resources and rendering
+// background images as PNGs embedded in SVG.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

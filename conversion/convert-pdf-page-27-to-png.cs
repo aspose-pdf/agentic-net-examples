@@ -1,3 +1,10 @@
+// Convert PDF Page 27 to PNG with Comic Sans MS Fallback
+//
+// Loads a PDF, substitutes missing fonts with Comic Sans MS, and renders the 27th page to a 200 DPI
+// PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

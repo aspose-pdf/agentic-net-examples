@@ -1,3 +1,10 @@
+// Convert PDF to PNG with Bradley Contrast Enhancement
+//
+// Shows how to convert each page of a PDF to PNG using Aspose.Pdf and then apply a manual Bradley
+// local contrast algorithm to improve image contrast.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

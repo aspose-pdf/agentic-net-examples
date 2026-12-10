@@ -1,3 +1,10 @@
+// Convert PDF to PPTX with Custom Progress Handler
+//
+// Demonstrates how to convert a PDF document to PPTX format using Aspose.Pdf while assigning a
+// custom progress handler to monitor conversion progress.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

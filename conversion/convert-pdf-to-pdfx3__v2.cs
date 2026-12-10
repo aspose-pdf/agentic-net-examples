@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-3 and Save to Stream
+//
+// Demonstrates loading a PDF, converting it to PDF/X‑3 using PdfFormatConversionOptions, and
+// persisting the result from a MemoryStream to a local file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

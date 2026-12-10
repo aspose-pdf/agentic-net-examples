@@ -1,3 +1,10 @@
+// Batch Convert PDFs to PPTX with SlidesAsImages
+//
+// Shows how to convert all PDF files in a directory to PPTX presentations using Aspose.Pdf,
+// rasterizing each slide as an image by enabling the SlidesAsImages option.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF with Custom Page Size and Image
+//
+// Demonstrates how to create a new PDF, set a custom page size (600 × 800 points), embed an image
+// from a file stream, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Convert PDF to DOCX and Generate Conversion Report
+//
+// Demonstrates loading a PDF with Aspose.Pdf, converting it to DOCX format, measuring conversion
+// time, and writing a JSON report with statistics such as page count, conversion duration, and
+// output file size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Diagnostics;

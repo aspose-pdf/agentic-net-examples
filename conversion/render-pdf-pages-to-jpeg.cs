@@ -1,3 +1,10 @@
+// Render PDF Pages to JPEG Images
+//
+// Loads a PDF document, iterates through each page, and saves every page as a 300 DPI JPEG file in
+// an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to XLSM Workbook
+//
+// Shows how to load a PDF document with Aspose.Pdf and save it as an XLSM workbook using
+// ExcelSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A‑3b with Error Action
+//
+// Demonstrates converting a PDF file to PDF/A‑3b format using Aspose.Pdf and specifying a
+// ConvertErrorAction to control error handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

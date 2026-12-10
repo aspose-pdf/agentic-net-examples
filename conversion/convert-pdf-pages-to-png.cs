@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG Images
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, and save the pages as PNG
+// files using PngDevice at the default resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

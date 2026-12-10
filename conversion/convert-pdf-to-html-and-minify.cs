@@ -1,3 +1,10 @@
+// Convert PDF to HTML and Minify the Output
+//
+// Demonstrates how to use Aspose.Pdf to convert a PDF document into separate HTML pages and then
+// minify the generated HTML files to reduce size and improve loading speed.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.RegularExpressions;

@@ -1,3 +1,10 @@
+// Convert PDF to PPTX with Custom Document Properties
+//
+// Demonstrates loading a PDF, adding built‑in and custom document properties, and saving it as a
+// PPTX presentation using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

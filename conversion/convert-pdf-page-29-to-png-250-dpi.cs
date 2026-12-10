@@ -1,3 +1,10 @@
+// Convert PDF Page 29 to PNG at 250 DPI with Lucida Console Font
+//
+// Demonstrates how to extract the 29th page of a PDF and render it as a 250 DPI PNG image while
+// substituting missing fonts with Lucida Console using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

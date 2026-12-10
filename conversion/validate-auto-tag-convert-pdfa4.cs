@@ -1,3 +1,10 @@
+// Validate PDF, Enable Auto‑Tagging and Convert to PDF/A‑4
+//
+// Loads a PDF, validates it against PDF/UA‑1, enables auto‑tagging, converts the document to
+// PDF/A‑4 format and saves both the converted file and the validation XML report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

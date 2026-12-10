@@ -1,3 +1,10 @@
+// Convert PDF to UTF-8 Text with Preserved Line Breaks
+//
+// Shows how to extract text from a PDF using Aspose.Pdf while keeping line breaks and save it to a
+// UTF-8 encoded text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create GIF Thumbnails from PDF Pages
+//
+// Shows how to generate GIF thumbnail images for each page of a PDF with a fixed height of 80
+// pixels using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

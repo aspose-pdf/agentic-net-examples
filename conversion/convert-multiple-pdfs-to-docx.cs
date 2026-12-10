@@ -1,3 +1,10 @@
+// Convert Multiple PDFs to DOCX
+//
+// Shows how to load several PDF files and save each as a DOCX document using Aspose.Pdf's
+// DocSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // DocSaveOptions and Document are in this namespace

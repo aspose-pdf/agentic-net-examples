@@ -1,3 +1,10 @@
+// Add a Cell to a Table in a PDF Loaded from XML
+//
+// The example loads a PDF structure from an XML file, locates the first table, adds a new cell with
+// specified text to the first row, and saves the modified document as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

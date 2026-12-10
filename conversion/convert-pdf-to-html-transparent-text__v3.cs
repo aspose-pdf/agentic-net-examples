@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Transparent Text Preservation
+//
+// Shows how to convert a PDF file to HTML using Aspose.Pdf while retaining transparent text
+// appearance and embedding all resources.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

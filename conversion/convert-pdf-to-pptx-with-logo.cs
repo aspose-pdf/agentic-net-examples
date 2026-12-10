@@ -1,3 +1,10 @@
+// Convert PDF to PPTX with Logo on Each Slide
+//
+// Shows how to load a PDF, add an image stamp (company logo) to every page, and then save the
+// modified document as a PPTX using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDFs to PDF/X-4 Format
+//
+// Shows how to batch‑process PDF files in a folder, convert each one to PDF/X‑4 using Aspose.Pdf,
+// and save the compliant documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

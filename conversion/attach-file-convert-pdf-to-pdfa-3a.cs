@@ -1,3 +1,10 @@
+// Attach File and Convert PDF to PDF/A‑3a
+//
+// Shows how to embed an external file into a PDF, convert the document to PDF/A‑3a compliance, and
+// save the resulting file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

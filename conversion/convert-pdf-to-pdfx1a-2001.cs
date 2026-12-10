@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-1a:2001 Compliance
+//
+// Demonstrates loading a PDF, converting it to PDF/X‑1a:2001 using the default output‑intent
+// profile, logging conversion issues, and saving the compliant file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

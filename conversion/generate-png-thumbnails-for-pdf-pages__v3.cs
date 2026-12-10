@@ -1,3 +1,9 @@
+// Generate PNG Thumbnails for PDF Pages
+//
+// Creates 90 × 130 pixel PNG thumbnails for each page of a PDF and saves them to a local folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

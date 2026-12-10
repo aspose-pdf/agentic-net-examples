@@ -1,3 +1,10 @@
+// Extract Visible Text from PDF to Plain Text
+//
+// Shows how to load a PDF with Aspose.Pdf, configure a TextAbsorber to extract only visible text,
+// and write the extracted content to a .txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
