@@ -1,7 +1,7 @@
 {
   "category": "text",
   "nuget_version": "26.11.0",
-  "last_updated": "2026-12-09T07:39:52Z",
+  "last_updated": "2026-12-10T18:40:49Z",
   "examples": {
     "add-textfragment-at-specific-position": {
       "title": "Add TextFragment at Specific Position in PDF",
@@ -23,7 +23,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72231"
     },
@@ -47,7 +47,7 @@
         "Aspose.Pdf.Text.TextState"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72232"
     },
@@ -72,7 +72,7 @@
         "Aspose.Pdf.Page"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72233"
     },
@@ -96,7 +96,7 @@
         "Aspose.Pdf.Text.Position"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72234"
     },
@@ -119,7 +119,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72235"
     },
@@ -143,7 +143,7 @@
         "Aspose.Pdf.Page.Paragraphs.Add"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72236"
     },
@@ -167,7 +167,7 @@
         "Aspose.Pdf.Page.Paragraphs.Add"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72237"
     },
@@ -191,7 +191,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72238"
     },
@@ -214,7 +214,7 @@
         "Aspose.Pdf.Image"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72239"
     },
@@ -239,7 +239,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72240"
     },
@@ -264,7 +264,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72241"
     },
@@ -288,7 +288,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72242"
     },
@@ -311,7 +311,7 @@
         "Aspose.Pdf.FontRepository.FindFont"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72243"
     },
@@ -335,7 +335,7 @@
         "Aspose.Pdf.Position"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72244"
     },
@@ -360,7 +360,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72245"
     },
@@ -385,7 +385,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72246"
     },
@@ -407,7 +407,7 @@
         "Aspose.Pdf.Text.Font.MeasureString"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72247"
     },
@@ -430,7 +430,7 @@
         "Aspose.Pdf.Text.Paragraphs"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72248"
     },
@@ -454,7 +454,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72249"
     },
@@ -477,7 +477,7 @@
         "Aspose.Pdf.Rectangle"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72250"
     },
@@ -501,7 +501,7 @@
         "Aspose.Pdf.Annotations.AnnotationFlags"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72251"
     },
@@ -524,7 +524,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72252"
     },
@@ -550,7 +550,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72253"
     },
@@ -576,7 +576,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72254"
     },
@@ -600,7 +600,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72255"
     },
@@ -624,7 +624,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72256"
     },
@@ -649,7 +649,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72257"
     },
@@ -675,7 +675,7 @@
         "Aspose.Pdf.BorderInfo"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72258"
     },
@@ -700,7 +700,7 @@
         "Aspose.Pdf.Row"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72259"
     },
@@ -725,7 +725,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72260"
     },
@@ -749,7 +749,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72261"
     },
@@ -774,7 +774,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72262"
     },
@@ -798,7 +798,7 @@
         "Aspose.Pdf.Annotations.Border"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72263"
     },
@@ -823,7 +823,7 @@
         "Aspose.Pdf.Page.Paragraphs.Add"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72264"
     },
@@ -847,7 +847,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72265"
     },
@@ -872,7 +872,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72266"
     },
@@ -896,7 +896,7 @@
         "Aspose.Pdf.Page"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72267"
     },
@@ -920,7 +920,7 @@
         "Aspose.Pdf.Text.Position"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72268"
     },
@@ -944,7 +944,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72269"
     },
@@ -967,7 +967,7 @@
         "Aspose.Pdf.Color"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72270"
     },
@@ -991,7 +991,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72271"
     },
@@ -1014,7 +1014,7 @@
         "Aspose.Pdf.Text.TextState.FontSize"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72272"
     },
@@ -1038,7 +1038,7 @@
         "Aspose.Pdf.Color"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72274"
     },
@@ -1063,7 +1063,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72275"
     },
@@ -1087,7 +1087,7 @@
         "Aspose.Pdf.VerticalAlignment"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72276"
     },
@@ -1111,7 +1111,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72277"
     },
@@ -1135,7 +1135,7 @@
         "Aspose.Pdf.Page.Paragraphs.Add"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72278"
     },
@@ -1159,7 +1159,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72279"
     },
@@ -1183,7 +1183,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72280"
     },
@@ -1203,7 +1203,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72281"
     },
@@ -1224,7 +1224,7 @@
         "Aspose.Pdf.Document.Dispose"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72282"
     },
@@ -1247,7 +1247,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72283"
     },
@@ -1270,7 +1270,7 @@
         "Aspose.Pdf.PageInfo"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72284"
     },
@@ -1294,7 +1294,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72285"
     },
@@ -1317,7 +1317,7 @@
         "Aspose.Pdf.FloatingBox.Top"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72286"
     },
@@ -1342,7 +1342,7 @@
         "Aspose.Pdf.Page.Paragraphs.Add"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72288"
     },
@@ -1367,7 +1367,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72289"
     },
@@ -1390,7 +1390,7 @@
         "Aspose.Pdf.Drawing.Color"
       ],
       "difficulty": "advanced",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72290"
     },
@@ -1415,7 +1415,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72291"
     },
@@ -1439,7 +1439,7 @@
         "Aspose.Pdf.BorderInfo"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72292"
     },
@@ -1463,7 +1463,7 @@
         "Aspose.Pdf.Drawing.Color"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72293"
     },
@@ -1487,7 +1487,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72294"
     },
@@ -1510,7 +1510,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72301"
     },
@@ -1533,7 +1533,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72302"
     },
@@ -1557,7 +1557,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72303"
     },
@@ -1582,7 +1582,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72304"
     },
@@ -1605,7 +1605,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72305"
     },
@@ -1628,7 +1628,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72306"
     },
@@ -1652,7 +1652,7 @@
         "Aspose.Pdf.Pages.Accept"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72307"
     },
@@ -1675,7 +1675,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72308"
     },
@@ -1698,7 +1698,7 @@
         "Aspose.Pdf.Text.TextState"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72309"
     },
@@ -1722,7 +1722,7 @@
         "Aspose.Pdf.PageCollection.Accept"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72310"
     },
@@ -1745,7 +1745,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72311"
     },
@@ -1768,7 +1768,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72312"
     },
@@ -1792,7 +1792,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72313"
     },
@@ -1815,7 +1815,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72314"
     },
@@ -1839,7 +1839,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72315"
     },
@@ -1864,7 +1864,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72316"
     },
@@ -1889,7 +1889,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72317"
     },
@@ -1913,7 +1913,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72319"
     },
@@ -1937,7 +1937,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72320"
     },
@@ -1960,7 +1960,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72321"
     },
@@ -1985,7 +1985,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72322"
     },
@@ -2009,7 +2009,7 @@
         "Aspose.Pdf.OperatorCollection.Delete"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72323"
     },
@@ -2032,7 +2032,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72324"
     },
@@ -2055,7 +2055,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72325"
     },
@@ -2078,7 +2078,7 @@
         "Aspose.Pdf.Position"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72326"
     },
@@ -2102,7 +2102,7 @@
         "Aspose.Pdf.Rectangle"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72327"
     },
@@ -2126,7 +2126,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72328"
     },
@@ -2150,7 +2150,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72329"
     },
@@ -2173,7 +2173,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72330"
     },
@@ -2196,7 +2196,7 @@
         "Aspose.Pdf.Color"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72331"
     },
@@ -2219,7 +2219,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72332"
     },
@@ -2242,7 +2242,7 @@
         "Aspose.Pdf.Text.TextState"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72333"
     },
@@ -2265,7 +2265,7 @@
         "Aspose.Pdf.Text.TextSegment"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72334"
     },
@@ -2289,7 +2289,7 @@
         "Aspose.Pdf.Color"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72335"
     },
@@ -2312,7 +2312,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72337"
     },
@@ -2335,7 +2335,7 @@
         "Aspose.Pdf.PageCollection.Accept"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72338"
     },
@@ -2360,7 +2360,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72339"
     },
@@ -2383,7 +2383,7 @@
         "Aspose.Pdf.Color"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72341"
     },
@@ -2405,7 +2405,7 @@
         "Aspose.Pdf.Text.TextAbsorber.Text"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72344"
     },
@@ -2429,7 +2429,7 @@
         "Aspose.Pdf.Page"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72346"
     },
@@ -2452,7 +2452,7 @@
         "Aspose.Pdf.Color"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72347"
     },
@@ -2475,7 +2475,7 @@
         "Aspose.Pdf.Text.TextState"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72349"
     },
@@ -2501,7 +2501,7 @@
         "Aspose.Pdf.Annotations.Border"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72350"
     },
@@ -2524,7 +2524,7 @@
         "Aspose.Pdf.Color"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72351"
     },
@@ -2548,7 +2548,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72353"
     },
@@ -2572,7 +2572,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72354"
     },
@@ -2596,7 +2596,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72355"
     },
@@ -2620,7 +2620,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72295"
     },
@@ -2643,7 +2643,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72296"
     },
@@ -2667,7 +2667,7 @@
         "Aspose.Pdf.PageCollection.Accept"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72297"
     },
@@ -2692,7 +2692,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72298"
     },
@@ -2716,7 +2716,7 @@
         "Aspose.Pdf.PageCollection.Accept"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72299"
     },
@@ -2741,7 +2741,7 @@
         "Aspose.Pdf.Color"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72342"
     },
@@ -2766,7 +2766,7 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72345"
     },
@@ -2789,7 +2789,7 @@
         "Aspose.Pdf.Text.TextExtractionOptions"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72343"
     },
@@ -2813,9 +2813,83 @@
         "Aspose.Pdf.Color"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-12-09T07:39:52Z",
+      "generated_at": "2026-12-10T18:40:49Z",
       "status": "verified",
       "task_id": "72352"
+    },
+    "append-combined-text-paragraph-to-pdf": {
+      "title": "Append Combined Text Paragraph to PDF",
+      "filename": "append-combined-text-paragraph-to-pdf.cs",
+      "description": "The example loads an existing PDF, creates several TextFragment objects, combines them into a TextParagraph, and appends the paragraph to the first page using TextBuilder before saving the document.",
+      "tags": [
+        "pdf",
+        "text",
+        "paragraph",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextParagraph",
+        "Aspose.Pdf.Text.TextBuilder",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFormattingOptions"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-10T18:40:49Z",
+      "status": "verified",
+      "task_id": "72287"
+    },
+    "replace-helvetica-with-calibri-remove-unused-fonts": {
+      "title": "Replace Helvetica with Calibri and Remove Unused Fonts in PDF",
+      "filename": "replace-helvetica-with-calibri-remove-unused-fonts.cs",
+      "description": "The example loads a PDF, replaces all Helvetica font occurrences with Calibri using TextFragmentAbsorber and TextEditOptions, and automatically removes any fonts that become unused before saving.",
+      "tags": [
+        "font-replacement",
+        "pdf",
+        "text-edit",
+        "remove-unused-fonts",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextEditOptions",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Text.TextFragment.TextState.Font",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-10T18:40:49Z",
+      "status": "verified",
+      "task_id": "72318"
+    },
+    "replace-times-new-roman-with-arial": {
+      "title": "Replace Times New Roman with Arial and Remove Unused Fonts",
+      "filename": "replace-times-new-roman-with-arial.cs",
+      "description": "Loads a PDF, replaces all occurrences of the Times New Roman font with Arial using a TextFragmentAbsorber, and automatically removes any fonts that become unused.",
+      "tags": [
+        "font-replacement",
+        "pdf",
+        "text-edit",
+        "unused-fonts",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextEditOptions",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Text.TextFragment.TextState.Font",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-10T18:40:49Z",
+      "status": "verified",
+      "task_id": "72300"
     }
   }
 }
