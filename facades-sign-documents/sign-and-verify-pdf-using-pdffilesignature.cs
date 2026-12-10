@@ -1,3 +1,10 @@
+// Sign and Verify PDF Using PdfFileSignature
+//
+// Shows how to digitally sign a PDF with a PFX certificate using
+// Aspose.Pdf.Facades.PdfFileSignature and then immediately verify the signature's authenticity.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

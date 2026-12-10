@@ -1,3 +1,10 @@
+// Move Origin and Center Content on PDF Pages 61‑63
+//
+// The example loads a PDF, shifts the content origin by (5, -5) and sets horizontal alignment to
+// Center for pages 61 through 63 using a TextStamp, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core PDF classes (Document, Page, TextStamp, HorizontalAlignment)

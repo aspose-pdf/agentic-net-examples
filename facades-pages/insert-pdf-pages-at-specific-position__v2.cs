@@ -1,3 +1,10 @@
+// Insert PDF Pages at a Specific Position
+//
+// Demonstrates how to insert pages 2‑4 from one PDF into another PDF at page 34 using Aspose.Pdf's
+// Document and Pages.Insert APIs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

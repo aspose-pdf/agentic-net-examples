@@ -1,3 +1,10 @@
+// List PDF Files Requiring an Open Password
+//
+// Scans a folder for PDF files, uses Aspose.Pdf.Facades.PdfFileInfo to detect PDFs that are
+// protected with an open password, and writes the paths of those files to a text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

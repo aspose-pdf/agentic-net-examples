@@ -1,3 +1,10 @@
+// Shrink PDF Page Contents by 5% Using PdfPageEditor
+//
+// Demonstrates how to uniformly scale down the contents of every page in a PDF by applying a 5 %
+// negative margin using the PdfPageEditor.Zoom property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

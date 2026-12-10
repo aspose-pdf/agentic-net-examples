@@ -1,3 +1,10 @@
+// Set Ledger Page Size and Transition Duration on Specific PDF Pages
+//
+// The example loads a PDF, changes pages 58‑60 to Ledger (11" x 17") size, applies a 4‑second page
+// transition using PdfPageEditor, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

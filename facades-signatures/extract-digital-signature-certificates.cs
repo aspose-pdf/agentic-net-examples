@@ -1,3 +1,10 @@
+// Extract Digital Signature Certificates from PDF
+//
+// Loads a signed PDF, iterates over all digital signature fields, extracts each embedded X.509
+// certificate and saves it as a PFX file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

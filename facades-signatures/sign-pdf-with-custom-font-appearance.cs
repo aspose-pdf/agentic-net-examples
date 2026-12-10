@@ -1,3 +1,10 @@
+// Sign PDF with Custom Font Appearance using Aspose.Pdf
+//
+// Demonstrates how to load a PDF, register a custom TrueType font, configure a custom signature
+// appearance, and apply a PKCS7 digital signature using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

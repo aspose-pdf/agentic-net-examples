@@ -1,3 +1,10 @@
+// Insert Pages from One PDF into Another Using PdfFileEditor
+//
+// Demonstrates how to insert pages 3‑9 from a source PDF into a target PDF at page 59 and save the
+// merged document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

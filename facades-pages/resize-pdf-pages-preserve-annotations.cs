@@ -1,3 +1,10 @@
+// Resize PDF Pages While Preserving Annotations
+//
+// Shows how to load a PDF, change each page to A4 size, and save it while keeping all annotations
+// and interactive elements intact using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

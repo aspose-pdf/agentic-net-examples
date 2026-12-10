@@ -1,3 +1,10 @@
+// Extract Signing Certificate Serial Number from PDF Signatures
+//
+// Demonstrates how to open a signed PDF, enumerate its digital signatures, extract each signing
+// certificate, and log the certificate's serial number for audit purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

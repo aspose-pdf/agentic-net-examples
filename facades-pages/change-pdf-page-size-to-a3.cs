@@ -1,3 +1,10 @@
+// Resize PDF Pages to A3 Size
+//
+// Shows how to load a PDF with Aspose.Pdf, set each page's width and height to A3 dimensions, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Sign PDF with Hidden Signature Appearance
+//
+// Demonstrates applying a cryptographic digital signature to a PDF while keeping the visual
+// signature field invisible, using Aspose.Pdf's PdfFileSignature and PKCS7 classes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

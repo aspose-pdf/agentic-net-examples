@@ -1,3 +1,10 @@
+// Restrict PDF Permissions to Printing Only
+//
+// The example loads a PDF, encrypts it with permissions that forbid all actions except printing,
+// and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

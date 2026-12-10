@@ -1,3 +1,11 @@
+// Encrypt or Decrypt PDF Based on Encryption Status
+//
+// The example checks whether a PDF file is already encrypted and either decrypts it with the owner
+// password or encrypts it with user/owner passwords using AES‑256, demonstrating conditional
+// security handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

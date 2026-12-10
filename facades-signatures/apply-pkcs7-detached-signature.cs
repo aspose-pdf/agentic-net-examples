@@ -1,3 +1,10 @@
+// Apply PKCS#7 Detached Signature with Visual Appearance
+//
+// Demonstrates how to bind a PDF, define a 200x100 rectangle, apply a PKCS#7 detached digital
+// signature, and save the signed document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for Rectangle and Color

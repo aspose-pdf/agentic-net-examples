@@ -1,3 +1,10 @@
+// Rotate PDF Page and Reset Orientation
+//
+// Shows how to rotate the first page of a PDF by 90 degrees using Aspose.Pdf, save the result, then
+// load the rotated file, reset the rotation to its original state, and save again.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

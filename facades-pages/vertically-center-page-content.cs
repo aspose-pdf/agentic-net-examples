@@ -1,3 +1,11 @@
+// Vertically Center Content on PDF Page 3 Using PdfContentEditor
+//
+// Demonstrates loading a PDF with PdfContentEditor, attempting to align the content of page 3 to
+// the middle vertically, and saving the document, while noting the need for a newer Aspose.Pdf
+// version for the Alignment feature.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // PdfContentEditor

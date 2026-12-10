@@ -1,3 +1,10 @@
+// List PDF Signatures and Generate Report
+//
+// The example loads a PDF, binds it to the PdfFileSignature facade, retrieves all signature field
+// names, and writes a summary report to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Encrypt PDF with Password and Allow Printing
+//
+// Demonstrates loading a PDF, applying user and owner passwords, enabling only printing permission,
+// and saving the secured document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

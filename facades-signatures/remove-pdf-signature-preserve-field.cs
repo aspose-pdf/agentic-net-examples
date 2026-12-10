@@ -1,3 +1,10 @@
+// Remove PDF Signature While Preserving Its Field
+//
+// Demonstrates how to bind an existing PDF, remove a specific digital signature while keeping the
+// empty signature field, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

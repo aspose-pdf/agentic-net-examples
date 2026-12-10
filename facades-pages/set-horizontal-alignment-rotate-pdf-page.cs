@@ -1,3 +1,10 @@
+// Set Horizontal Alignment and Rotate PDF Page
+//
+// Demonstrates how to use Aspose.Pdf's PdfPageEditor to set the horizontal alignment to left and
+// rotate a specific page (page 47) of a PDF, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

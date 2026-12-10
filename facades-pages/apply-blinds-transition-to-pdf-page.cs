@@ -1,3 +1,10 @@
+// Apply Blinds Transition to a PDF Page
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfPageEditor to set a page transition (Blinds effect)
+// with a 5‑second duration on page 17 of a PDF and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

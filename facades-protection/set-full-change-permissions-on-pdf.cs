@@ -1,3 +1,10 @@
+// Set Full Change Permissions on a PDF and Save
+//
+// Loads a PDF, applies the highest level of change privileges using Aspose.Pdf security APIs with
+// AES‑256 encryption, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

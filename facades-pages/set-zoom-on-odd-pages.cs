@@ -1,3 +1,10 @@
+// Apply Zoom to Odd PDF Pages
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfPageEditor to apply a 1.2× zoom factor to all
+// odd‑numbered pages of a PDF and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

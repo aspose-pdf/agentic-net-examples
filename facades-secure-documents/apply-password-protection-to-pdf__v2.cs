@@ -1,3 +1,10 @@
+// Apply Password Protection to Existing PDF
+//
+// Shows how to load an existing PDF and add user and owner passwords with specific permissions
+// using AES‑256 encryption without recreating the document object.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

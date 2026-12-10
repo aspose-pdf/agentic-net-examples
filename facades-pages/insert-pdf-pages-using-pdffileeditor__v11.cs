@@ -1,3 +1,10 @@
+// Insert PDF Pages Using PdfFileEditor
+//
+// Demonstrates how to insert pages 4‑9 from a source PDF into a target PDF at a specific location
+// using Aspose.Pdf.Facades.PdfFileEditor and save the combined document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

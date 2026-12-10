@@ -1,3 +1,10 @@
+// Encrypt PDFs with Algorithm Based on File Name
+//
+// Shows how to load PDFs, choose a CryptoAlgorithm according to naming conventions, apply passwords
+// and permissions, encrypt the document, and save the encrypted file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

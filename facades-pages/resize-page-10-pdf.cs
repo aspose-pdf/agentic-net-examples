@@ -1,3 +1,10 @@
+// Resize PDF Page 10 Dimensions
+//
+// Demonstrates loading a PDF with Aspose.Pdf, accessing page 10, adjusting its width to 95% and
+// height to 105% via PageInfo, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

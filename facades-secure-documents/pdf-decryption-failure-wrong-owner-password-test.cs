@@ -1,3 +1,10 @@
+// Decrypt PDF with Incorrect Owner Password Throws Exception
+//
+// Demonstrates encrypting a PDF with user and owner passwords, then attempting to open it with a
+// wrong owner password and verifying that an InvalidPasswordException is thrown.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

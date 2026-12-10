@@ -1,3 +1,10 @@
+// Apply Copy Permission to PDF Using Aspose.Pdf
+//
+// Demonstrates loading a PDF, restricting all permissions except copy (extract content) using
+// Aspose.Pdf's encryption API, and saving the secured document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

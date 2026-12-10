@@ -1,3 +1,10 @@
+// Get Page Size After Rotation
+//
+// Loads a PDF, rotates a specified page by 90 degrees, then reads and displays the page's width and
+// height after the rotation, and optionally saves the rotated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Load PDF and Rotate First Page with PdfPageEditor
+//
+// Demonstrates loading a PDF from a local file using Aspose.Pdf.Facades.PdfPageEditor, optionally
+// rotating the first page, and saving the edited document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

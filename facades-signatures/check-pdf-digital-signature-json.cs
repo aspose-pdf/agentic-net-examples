@@ -1,3 +1,10 @@
+// Check PDF for Digital Signature and Output Result to JSON
+//
+// Loads a PDF, binds it to Aspose.Pdf's signature handler, determines if any digital signatures are
+// present, and writes the boolean result to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

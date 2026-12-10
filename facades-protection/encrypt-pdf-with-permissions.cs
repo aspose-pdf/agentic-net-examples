@@ -1,3 +1,10 @@
+// Encrypt PDF with Permissions Using Aspose.Pdf
+//
+// Loads a PDF, applies AES‑256 encryption with specific permissions (printing and content
+// extraction), and saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 

@@ -1,3 +1,11 @@
+// Set Page Transition Duration Based on Title Length
+//
+// Demonstrates how to apply a page transition to each PDF page and adjust the transition duration
+// according to the length of a title (simulated with the page number). The example uses Aspose.Pdf
+// to edit pages in a loop and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

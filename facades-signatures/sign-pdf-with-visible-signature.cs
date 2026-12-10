@@ -1,3 +1,10 @@
+// Sign PDF with Visible Signature and Custom Font
+//
+// Demonstrates how to load a PDF, configure a PKCS7 digital signature with custom font settings,
+// apply a visible signature using the Facades API, and save the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

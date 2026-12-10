@@ -1,3 +1,10 @@
+// Extract PDF Signature Metadata to CSV
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileSignature to read signature field information
+// (reason and contact) from a PDF and export the data into a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

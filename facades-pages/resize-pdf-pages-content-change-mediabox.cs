@@ -1,3 +1,10 @@
+// Resize PDF Pages Content with ChangeMediaBox
+//
+// Demonstrates how to resize the content area of all pages in a PDF to 80% width and 90% height
+// while updating the MediaBox using Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

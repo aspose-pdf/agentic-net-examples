@@ -1,3 +1,10 @@
+// Set PDF Page Size to Letter Portrait
+//
+// Shows how to resize every page of a PDF to the standard Letter portrait dimensions (8.5" x 11")
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

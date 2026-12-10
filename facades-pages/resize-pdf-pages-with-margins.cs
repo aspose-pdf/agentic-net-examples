@@ -1,3 +1,10 @@
+// Resize PDF Pages with Margins Using PdfPageEditor
+//
+// Shows how to load a PDF, select pages 4‑6, apply a 12 % margin by scaling the page content with
+// PdfPageEditor, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

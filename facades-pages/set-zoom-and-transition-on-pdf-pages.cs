@@ -1,3 +1,10 @@
+// Set Zoom and Transition on Specific PDF Pages
+//
+// Shows how to use Aspose.Pdf.Facades.PdfPageEditor to apply a zoom factor and a page transition to
+// pages 49‑51 of a PDF and then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

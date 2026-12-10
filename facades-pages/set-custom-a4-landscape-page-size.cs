@@ -1,3 +1,10 @@
+// Set PDF Pages to A4 Landscape Size
+//
+// Shows how to change every page in a PDF to A4 landscape dimensions by setting PageInfo.Width and
+// PageInfo.Height with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

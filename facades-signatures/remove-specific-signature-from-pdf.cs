@@ -1,3 +1,10 @@
+// Remove Specific Signature from PDF using PdfFileSignature
+//
+// Demonstrates loading a PDF, binding the PdfFileSignature facade, removing a signature named
+// "Signature5", verifying its removal, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

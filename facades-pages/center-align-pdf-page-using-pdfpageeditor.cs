@@ -1,3 +1,10 @@
+// Center Align PDF Page Using PdfPageEditor
+//
+// Demonstrates how to set the horizontal alignment of page 10 to Center using
+// Aspose.Pdf.Facades.PdfPageEditor and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Trim, Art, and Bleed Boxes from PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, read the TrimBox of page 2, ArtBox of page 3, and
+// BleedBox of page 4, and write the rectangle data to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

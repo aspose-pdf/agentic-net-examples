@@ -1,3 +1,10 @@
+// Generate PDF Page Count Report
+//
+// The example opens a PDF file using Aspose.Pdf.Facades.PdfPageEditor, retrieves the total number
+// of pages, and writes the count to a plain‑text report file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,11 @@
+// Sign PDF with Custom Font Appearance
+//
+// Demonstrates loading a PDF, binding it with PdfFileSignature, configuring a PKCS7 digital
+// signature with a custom visual appearance that uses a specific font family, and saving the signed
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color and Rectangle

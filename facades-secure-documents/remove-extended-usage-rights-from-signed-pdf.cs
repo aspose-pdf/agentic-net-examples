@@ -1,3 +1,10 @@
+// Remove Usage Rights from Signed PDF
+//
+// Demonstrates how to load a signed PDF, remove any extended usage rights, and save the resulting
+// document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

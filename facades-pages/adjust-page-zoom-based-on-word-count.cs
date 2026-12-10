@@ -1,3 +1,10 @@
+// Adjust Page Zoom Based on Word Count
+//
+// Demonstrates how to extract text from each PDF page, compute a zoom factor from the word count,
+// and apply per‑page zoom using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

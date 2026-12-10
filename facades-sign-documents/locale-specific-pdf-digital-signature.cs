@@ -1,3 +1,11 @@
+// Locale‑Specific PDF Signature Appearance
+//
+// Demonstrates how to apply digital signatures with visual appearance that adapts to German,
+// Spanish, and Japanese locales using Aspose.Pdf. It sets culture‑aware labels, fonts, and
+// signature metadata per page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Globalization;

@@ -1,3 +1,10 @@
+// Set Ledger Page Size and Zoom on Specific PDF Pages
+//
+// Shows how to resize selected pages to Ledger dimensions and apply a 1.15 zoom factor using
+// Aspose.Pdf Document API and PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

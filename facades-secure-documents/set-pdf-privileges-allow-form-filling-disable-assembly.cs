@@ -1,3 +1,10 @@
+// Enable Form Filling and Disable Document Assembly in PDF
+//
+// Demonstrates how to encrypt a PDF with AES‑256 while granting only the FillForm permission,
+// effectively allowing form filling and preventing document assembly.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

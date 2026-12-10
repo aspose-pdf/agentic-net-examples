@@ -1,3 +1,10 @@
+// Set Display Duration for a PDF Page
+//
+// Shows how to configure the slide‑show display duration of page 5 in a PDF to five seconds using
+// Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

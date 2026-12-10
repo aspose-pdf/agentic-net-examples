@@ -1,3 +1,10 @@
+// Set Display Duration for Even-Numbered PDF Pages
+//
+// Shows how to assign a custom display duration to even-numbered pages in a PDF using Aspose.Pdf's
+// PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

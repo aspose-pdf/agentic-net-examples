@@ -1,3 +1,10 @@
+// Set Ledger Size and Center Vertical Alignment for Page 48
+//
+// Demonstrates how to change page 48 to Ledger (11" x 17") size using the Document API, then apply
+// a vertical center alignment with PdfPageEditor, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Detect Open Password Requirement in PDF
+//
+// The example loads a PDF, binds it to PdfFileInfo to inspect its security settings, and writes a
+// message to a text file if the document requires an open password.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

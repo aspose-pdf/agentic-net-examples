@@ -1,3 +1,10 @@
+// Apply Rotation, Resize, and Zoom to PDF Pages
+//
+// Shows how to rotate pages, change their dimensions, and zoom the page content of a PDF using
+// Aspose.Pdf and the PdfPageEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

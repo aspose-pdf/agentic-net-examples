@@ -1,3 +1,10 @@
+// Generate PDF Preview and Final Output with Zoom Scaling
+//
+// Shows how to render the first page of a PDF as a half‑size PNG preview and then save the document
+// with original size using Aspose.Pdf's PngDevice and PdfPageEditor zoom settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

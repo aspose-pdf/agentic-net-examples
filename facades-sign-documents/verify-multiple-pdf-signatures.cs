@@ -1,3 +1,10 @@
+// Verify Multiple Signatures in a PDF
+//
+// Demonstrates how to bind a PDF, retrieve all signature names, and verify each signature
+// individually using Aspose.Pdf.Facades.PdfFileSignature.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

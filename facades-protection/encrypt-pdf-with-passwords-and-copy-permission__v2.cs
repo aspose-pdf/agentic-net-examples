@@ -1,3 +1,10 @@
+// Encrypt PDF with Passwords and Allow Copy
+//
+// Shows how to load a PDF, apply AES‑256 encryption with user and owner passwords, enable content
+// extraction (copy) permission, and save the secured document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

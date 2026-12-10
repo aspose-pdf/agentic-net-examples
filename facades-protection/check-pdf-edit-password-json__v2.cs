@@ -1,3 +1,10 @@
+// Check PDF for Edit Password and Write JSON Message
+//
+// Shows how to bind a PDF with PdfFileInfo, detect if an edit password is required, and output a
+// JSON file containing a notification message.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

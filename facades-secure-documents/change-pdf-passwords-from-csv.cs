@@ -1,3 +1,10 @@
+// Change User and Owner Passwords for PDFs from CSV
+//
+// Shows how to read a CSV file containing PDF paths and new passwords, then apply user and owner
+// password encryption to each PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

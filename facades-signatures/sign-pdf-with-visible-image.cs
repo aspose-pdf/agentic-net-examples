@@ -1,3 +1,10 @@
+// Digitally Sign PDF with Visible Image using Aspose.Pdf
+//
+// Demonstrates how to load a PDF, apply a digital PKCS#7 signature with a visible image appearance,
+// and save the signed document using Aspose.Pdf Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

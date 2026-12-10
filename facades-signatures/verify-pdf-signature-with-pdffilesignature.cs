@@ -1,3 +1,10 @@
+// Verify PDF Signature with PdfFileSignature
+//
+// The example loads a PDF, binds it to a PdfFileSignature facade, verifies the digital signature
+// named "Signature2", and writes the verification result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Apply Page Transitions Based on Index Modulo Three
+//
+// Shows how to assign different page transition effects to each PDF page using PdfPageEditor,
+// selecting the transition type according to the page index modulo three.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

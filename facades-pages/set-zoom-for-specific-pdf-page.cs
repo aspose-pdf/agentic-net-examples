@@ -1,3 +1,10 @@
+// Set Zoom for Specific PDF Page Using PdfPageEditor
+//
+// Demonstrates opening a PDF with PdfPageEditor, selecting page 5, applying a zoom factor of 1.3,
+// and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

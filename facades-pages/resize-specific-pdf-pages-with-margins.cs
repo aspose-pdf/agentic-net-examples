@@ -1,3 +1,10 @@
+// Resize Specific PDF Pages with Margins Using PdfPageEditor
+//
+// Shows how to shrink the content of pages 6‑8 by applying 15 % margins with PdfPageEditor and save
+// the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

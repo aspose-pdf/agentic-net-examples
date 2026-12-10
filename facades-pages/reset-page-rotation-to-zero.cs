@@ -1,3 +1,10 @@
+// Reset Page Rotation in PDF
+//
+// Shows how to reset the rotation of a specific PDF page (page 6) to 0 degrees using
+// Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

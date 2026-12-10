@@ -1,3 +1,10 @@
+// Insert Pages from One PDF into Another
+//
+// Demonstrates extracting pages 2‑5 from a source PDF and inserting them at page 25 of a target PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Zoom to 100% for All PDF Pages
+//
+// Demonstrates how to set the zoom factor to 1.0 (100 %) for every page of a PDF using
+// Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

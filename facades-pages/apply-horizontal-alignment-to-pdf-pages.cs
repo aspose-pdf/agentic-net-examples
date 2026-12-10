@@ -1,3 +1,10 @@
+// Apply Left Horizontal Alignment to All PDF Pages
+//
+// Shows how to left‑justify the content of every page in a PDF using Aspose.Pdf's PdfPageEditor and
+// the HorizontalAlignment property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

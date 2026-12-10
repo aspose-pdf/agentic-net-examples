@@ -1,3 +1,10 @@
+// Set Rotation and Zoom on Specific PDF Pages
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfPageEditor to set rotation to 0° and zoom to 100%
+// for pages 64‑66 of a PDF and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

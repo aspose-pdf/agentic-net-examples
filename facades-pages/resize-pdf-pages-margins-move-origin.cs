@@ -1,3 +1,10 @@
+// Resize PDF Pages with Margins and Move Page Origin
+//
+// Shows how to shrink the content of pages 2‑4 to create a 7 % margin using PdfPageEditor, then
+// shift the origin of page 3 by adjusting its CropBox.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

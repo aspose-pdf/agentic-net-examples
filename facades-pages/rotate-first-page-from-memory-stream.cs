@@ -1,3 +1,11 @@
+// Rotate PDF Page from Memory Stream
+//
+// Demonstrates loading a PDF from an in‑memory byte array into PdfPageEditor, rotating the first
+// page, and saving the modified document back to a file without using the file system for the
+// source PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Sign PDF with Visible PKCS#1 Signature at Bottom Center
+//
+// Demonstrates loading a PDF, calculating a bottom‑center signature rectangle on the first page,
+// binding a PdfFileSignature, creating a PKCS#7 signature (using PKCS#1 internally), applying a
+// visible signature, and saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

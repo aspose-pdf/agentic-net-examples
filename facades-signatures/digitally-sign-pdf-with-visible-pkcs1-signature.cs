@@ -1,3 +1,10 @@
+// Digitally Sign PDF with Visible PKCS#1 Signature
+//
+// The example loads a PDF, creates a PKCS#1 digital signature using a PFX certificate, places a
+// visible signature rectangle on the first page, and saves the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

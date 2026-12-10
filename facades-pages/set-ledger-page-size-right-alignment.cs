@@ -1,3 +1,10 @@
+// Set Ledger Page Size and Right Alignment for Specific PDF Pages
+//
+// Demonstrates how to change the page size to Ledger and align the content to the right for pages
+// 37‑39 of a PDF using Aspose.Pdf's PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

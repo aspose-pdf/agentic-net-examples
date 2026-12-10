@@ -1,3 +1,10 @@
+// Check if PDF Has an Open Password
+//
+// Demonstrates how to bind a PDF to PdfFileInfo, evaluate its HasOpenPassword property, and write
+// the result to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

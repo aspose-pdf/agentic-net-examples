@@ -1,3 +1,10 @@
+// Sign PDF Invisibly and Hide "Digitally signed by" Caption
+//
+// Demonstrates how to bind a PDF to PdfFileSignature, create a PKCS7 signature, hide the default
+// "Digitally signed by" label using a custom appearance, and save the signed PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

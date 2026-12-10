@@ -1,3 +1,10 @@
+// Extract PDF Images and List Signature Names into a ZIP
+//
+// The example binds a PDF to the signature handler, lists all embedded signature names, extracts
+// every image from each page, and packages the images into a ZIP archive.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

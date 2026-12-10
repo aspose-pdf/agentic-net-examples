@@ -1,3 +1,10 @@
+// Rotate Even Pages 2‑20 by 180 Degrees
+//
+// Shows how to use Aspose.Pdf.Facades.PdfPageEditor to select even pages from 2 to 20 and rotate
+// them 180° before saving the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

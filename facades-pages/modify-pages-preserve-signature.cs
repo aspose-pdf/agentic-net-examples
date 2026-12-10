@@ -1,3 +1,10 @@
+// Rotate First Page of a Signed PDF
+//
+// Shows how to rotate a specific page in a digitally signed PDF using PdfPageEditor, preserving the
+// existing signature.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

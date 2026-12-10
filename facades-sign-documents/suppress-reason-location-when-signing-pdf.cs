@@ -1,3 +1,10 @@
+// Suppress Signature Reason and Location in PDF
+//
+// Demonstrates how to create an invisible signature field and sign a PDF while suppressing the
+// Reason, Location, and ContactInfo texts using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

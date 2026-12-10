@@ -1,3 +1,10 @@
+// Retrieve PDF Page Size, Rotation, and MediaBox
+//
+// Demonstrates how to open a PDF, bind it to PdfPageEditor, and extract the size of page 8, the
+// rotation of page 9, and the media box of page 10, then save the information as JSON.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Retrieve PDF Page Count and Write to Metadata File
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, obtain the total number of pages, and store the
+// count in a simple metadata text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create ContentsResizeParameters with Uniform Margins
+//
+// Demonstrates how to instantiate a ContentsResizeParameters object with absolute margins of five
+// points on all sides, ready for use with PdfFileEditor to resize page contents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf.Facades;
 

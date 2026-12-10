@@ -1,3 +1,10 @@
+// Sign PDF with PKCS#7 Signature and Visual Appearance
+//
+// Demonstrates how to bind a PDF, create a PKCS#7 digital signature, place a visible signature
+// rectangle, and save the signed document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

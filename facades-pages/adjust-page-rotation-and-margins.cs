@@ -1,3 +1,10 @@
+// Adjust Page Rotation and Margins Using PdfPageEditor
+//
+// Demonstrates how to set a specific PDF page's rotation to 0° and apply 5‑point margins using
+// Aspose.Pdf's PdfPageEditor and MarginInfo classes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Retrieve Page 14 Size and Rotation Using PdfPageEditor
+//
+// Demonstrates how to bind a PDF with PdfPageEditor, obtain the dimensions and rotation of a
+// specific page, and export the information to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Extract Signing Certificate from PDF Signature Field
+//
+// Loads a PDF, locates a signature field named 'LegalSignature', extracts the embedded signing
+// certificate, and saves it as a .cer file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

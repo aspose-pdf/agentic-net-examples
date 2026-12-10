@@ -1,3 +1,10 @@
+// Shift Page Origin Using PdfPageEditor
+//
+// Shows how to load a PDF with PdfPageEditor, shift the origin of a specific page by a given
+// offset, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

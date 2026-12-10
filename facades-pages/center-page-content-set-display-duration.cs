@@ -1,3 +1,10 @@
+// Center Page Content and Set Display Duration on PDF Page
+//
+// Demonstrates how to center the content of a specific PDF page and set its display duration to
+// four seconds using Aspose.Pdf's PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

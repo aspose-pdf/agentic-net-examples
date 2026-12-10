@@ -1,3 +1,10 @@
+// Resize Selected PDF Pages with Absolute Margins
+//
+// Demonstrates how to resize the contents of specific pages (2 and 4) in a PDF by applying 10‑point
+// absolute margins using PdfFileEditor.ResizeContents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Pages into PDF at Specific Position
+//
+// Demonstrates how to insert selected pages from one PDF into another PDF at a given page number
+// using Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

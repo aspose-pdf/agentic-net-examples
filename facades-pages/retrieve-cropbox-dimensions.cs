@@ -1,3 +1,10 @@
+// Retrieve CropBox Dimensions of a PDF Page
+//
+// Shows how to open a PDF with PdfPageEditor, obtain the CropBox of page 7, and write the box
+// dimensions to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

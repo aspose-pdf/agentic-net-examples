@@ -1,3 +1,10 @@
+// Get PDF Page Size and Export to CSV
+//
+// Demonstrates how to bind a PDF with PdfPageEditor, retrieve the width and height of a specific
+// page, and write those dimensions to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Globalization;

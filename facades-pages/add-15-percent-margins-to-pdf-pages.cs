@@ -1,3 +1,10 @@
+// Apply 15% Margin Resize for Booklet Layout
+//
+// Shows how to add a 15% margin on each side of selected PDF pages to create a booklet‑friendly
+// layout using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

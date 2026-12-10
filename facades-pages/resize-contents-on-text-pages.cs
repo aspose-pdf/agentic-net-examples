@@ -1,3 +1,10 @@
+// Resize PDF Contents Only on Pages Containing Text
+//
+// The example detects which pages of a PDF contain any text and then enlarges the contents of only
+// those pages using Aspose.Pdf's page editor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

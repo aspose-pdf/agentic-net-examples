@@ -1,3 +1,10 @@
+// Shift Page Origin and Apply Zoom Using PdfPageEditor
+//
+// Loads a PDF, applies a 1.7 zoom factor to page 5, shifts its origin by setting left and bottom
+// margins, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

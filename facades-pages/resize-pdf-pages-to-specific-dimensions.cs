@@ -1,3 +1,10 @@
+// Resize PDF Pages to Specific Dimensions
+//
+// Demonstrates how to load a PDF, change each page's width and height, optionally adjust the
+// MediaBox, and save the result using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

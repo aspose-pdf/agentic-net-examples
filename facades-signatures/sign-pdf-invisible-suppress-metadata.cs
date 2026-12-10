@@ -1,3 +1,11 @@
+// Sign PDF Invisibly and Suppress Metadata
+//
+// Loads a PDF, binds it to PdfFileSignature, creates a PKCS#7 certificate, adds an invisible
+// digital signature while suppressing Reason, Location, and ContactInfo fields, and saves the
+// signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

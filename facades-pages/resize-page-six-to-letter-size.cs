@@ -1,3 +1,10 @@
+// Set Page Six to Letter Size in PDF
+//
+// Shows how to load a PDF, verify that page 6 exists, and resize that page to Letter dimensions
+// (8.5" x 11") using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

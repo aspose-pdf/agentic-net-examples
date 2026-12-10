@@ -1,3 +1,10 @@
+// Extract MediaBox and CropBox Dimensions of a PDF Page to CSV
+//
+// Shows how to open a PDF with Aspose.Pdf, get the MediaBox (and CropBox) size of page 4, and write
+// those dimensions to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

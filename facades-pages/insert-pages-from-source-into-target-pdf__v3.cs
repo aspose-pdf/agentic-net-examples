@@ -1,3 +1,10 @@
+// Insert Pages from Source PDF into Target PDF
+//
+// Demonstrates how to extract pages 1‑2 from a source PDF and insert them at page 51 of a target
+// PDF, then save the combined document using Aspose.Pdf's Facades and Document APIs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

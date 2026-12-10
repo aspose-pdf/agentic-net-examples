@@ -1,3 +1,10 @@
+// Zoom PDF Pages Containing Images
+//
+// Shows how to detect pages that have image resources in a PDF and apply a zoom factor only to
+// those pages using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

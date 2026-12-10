@@ -1,3 +1,10 @@
+// Sign PDF with Reason and Location
+//
+// Demonstrates how to digitally sign a PDF using Aspose.Pdf.Facades, setting the signature reason
+// to "Approved for release" and the location to "New York" with a visible signature.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

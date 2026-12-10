@@ -1,3 +1,10 @@
+// Remove First Signature from PDF using PdfFileSignature
+//
+// Shows how to load a signed PDF, get its signature names, delete the first signature, and save the
+// resulting document without that signature.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

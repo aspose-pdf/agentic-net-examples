@@ -1,3 +1,10 @@
+// Add Invisible PKCS#1 Signature to PDF Page
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileSignature to apply an invisible PKCS#1 digital
+// signature on the second page of a PDF and save the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

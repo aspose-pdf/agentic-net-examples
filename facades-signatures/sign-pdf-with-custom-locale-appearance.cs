@@ -1,3 +1,10 @@
+// Sign PDF with Custom Locale Appearance
+//
+// Demonstrates loading a PDF, creating a PKCS7 digital signature with a French culture custom
+// appearance, applying a visible signature, and saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Globalization;

@@ -1,3 +1,11 @@
+// Decrypt and Modify PDF with Aspose.Pdf
+//
+// The example loads a PDF, detects if it is encrypted, decrypts it using a user password, adds a
+// text fragment to the first page, and saves the modified file. It also shows basic usage of the
+// PdfFileEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set PDF Privileges: Allow Print, Block Copy
+//
+// Loads a PDF, encrypts it with an owner password, and sets permissions to allow printing while
+// disabling content extraction (copying). The modified PDF is then saved to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Document, Permissions, CryptoAlgorithm

@@ -1,3 +1,10 @@
+// Verify PDF Signatures and Log Results to JSON
+//
+// Demonstrates how to open a signed PDF, verify each digital signature, and write the verification
+// status to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

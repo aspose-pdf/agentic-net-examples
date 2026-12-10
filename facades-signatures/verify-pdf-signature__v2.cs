@@ -1,3 +1,10 @@
+// Verify PDF Signature Using PdfFileSignature
+//
+// Demonstrates how to bind a PDF file to a PdfFileSignature object, verify a specific digital
+// signature, and save the (unchanged) PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

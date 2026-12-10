@@ -1,3 +1,10 @@
+// Remove a Specific Signature and List Remaining Signatures
+//
+// Demonstrates how to bind a PDF with PdfFileSignature, remove a given digital signature, save the
+// updated document, and export the remaining signature names to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

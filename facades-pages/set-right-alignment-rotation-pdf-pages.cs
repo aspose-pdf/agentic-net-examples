@@ -1,3 +1,10 @@
+// Set Right Alignment and 270° Rotation on PDF Pages
+//
+// Demonstrates how to use PdfPageEditor to apply right horizontal alignment and a 270-degree
+// rotation to specific pages (52‑54) of a PDF and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

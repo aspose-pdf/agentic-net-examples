@@ -1,3 +1,10 @@
+// Move Page Origin and Apply Zoom with PdfPageEditor
+//
+// Demonstrates how to shift the lower‑left corner of page 2 to (0,20) by adjusting its MediaBox and
+// then apply a 0.9 zoom factor using PdfPageEditor, finally saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

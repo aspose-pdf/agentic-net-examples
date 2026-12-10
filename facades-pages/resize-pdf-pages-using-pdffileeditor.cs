@@ -1,3 +1,10 @@
+// Resize PDF Pages Using Scaling Factors
+//
+// Demonstrates how to enlarge all pages of a PDF by 110% width and 120% height using
+// PdfFileEditor.ResizeContents with margin‑based resize parameters.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

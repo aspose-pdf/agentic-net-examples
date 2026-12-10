@@ -1,3 +1,10 @@
+// Extract Trim Box Dimensions from PDF Page
+//
+// Demonstrates how to load a PDF with PdfPageEditor, retrieve the Trim box size of the first page,
+// and write the width and height to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

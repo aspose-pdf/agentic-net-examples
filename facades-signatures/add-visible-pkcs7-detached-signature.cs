@@ -1,3 +1,10 @@
+// Add Visible PKCS#7 Detached Signature with Image
+//
+// Demonstrates how to apply a visible PKCS#7 detached digital signature to a PDF using
+// Aspose.Pdf.Facades, including a custom appearance with an image and signature details.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

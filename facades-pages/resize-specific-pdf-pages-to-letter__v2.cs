@@ -1,3 +1,10 @@
+// Resize Specific PDF Pages to Letter Size
+//
+// Demonstrates how to use PdfPageEditor to resize pages 2‑4 of a PDF to Letter dimensions and save
+// the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

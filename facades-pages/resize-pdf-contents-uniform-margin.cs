@@ -1,3 +1,10 @@
+// Resize PDF Page Contents with Uniform Margins
+//
+// Shows how to apply equal margins to the contents of all pages in a PDF using Aspose.Pdf's
+// ContentsResizeParameters and PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Verify PDF Signatures and Generate Summary
+//
+// The example loads a PDF, binds it to PdfFileSignature, enumerates all digital signatures,
+// verifies each one, and writes a validation summary to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

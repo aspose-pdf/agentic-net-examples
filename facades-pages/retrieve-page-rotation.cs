@@ -1,3 +1,10 @@
+// Get Page Rotation Angle Using PdfPageEditor
+//
+// Demonstrates how to bind a PDF file and retrieve the rotation angle of a specific page (page 4)
+// using Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

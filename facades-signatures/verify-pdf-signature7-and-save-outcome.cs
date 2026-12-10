@@ -1,3 +1,10 @@
+// Verify a Specific PDF Signature and Save Result
+//
+// Loads a PDF, binds it to the PdfFileSignature facade, verifies the signature named "Signature7",
+// and writes the verification result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

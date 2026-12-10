@@ -1,3 +1,10 @@
+// Set Page Origin and Vertical Alignment on Specific PDF Pages
+//
+// Demonstrates how to move the page origin to (-10,5) and set the vertical alignment to Top for
+// pages 43‑45 using Aspose.Pdf's PdfPageEditor, then saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

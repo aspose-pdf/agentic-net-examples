@@ -1,3 +1,10 @@
+// Encrypt PDF and Return as MemoryStream
+//
+// Loads a PDF, applies AES‑256 encryption with user and owner passwords, and saves the encrypted
+// document into a MemoryStream ready for network transmission.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

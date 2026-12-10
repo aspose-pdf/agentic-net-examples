@@ -1,3 +1,10 @@
+// Disable Transition Animation on Page 6 of a PDF
+//
+// Shows how to set the transition duration to zero for a specific page using
+// Aspose.Pdf.Facades.PdfPageEditor, thereby disabling the page transition animation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

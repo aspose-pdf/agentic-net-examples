@@ -1,3 +1,10 @@
+// Decrypt Encrypted PDF After Encryption Check
+//
+// Demonstrates how to verify if a PDF is encrypted using PdfFileInfo and, if so, decrypt it with a
+// password via Document, saving an unencrypted copy.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Document class for loading/saving PDFs

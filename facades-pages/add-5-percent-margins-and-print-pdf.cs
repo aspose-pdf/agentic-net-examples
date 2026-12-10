@@ -1,3 +1,10 @@
+// Resize PDF Pages by 5% to Add White Margin
+//
+// Shows how to increase each PDF page size by 5 % using Aspose.Pdf, creating extra white space
+// around the existing content before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Enable Copy Permission on PDF without Password
+//
+// Demonstrates loading a PDF, applying an encryption with no passwords, and enabling the AllowCopy
+// (ExtractContent) permission, then saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

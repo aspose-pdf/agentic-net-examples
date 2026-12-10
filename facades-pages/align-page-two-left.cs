@@ -1,3 +1,10 @@
+// Left‑justify Text on Second PDF Page
+//
+// Demonstrates how to add a left‑aligned text fragment to the second page of a PDF using
+// Aspose.Pdf's Alignment property and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

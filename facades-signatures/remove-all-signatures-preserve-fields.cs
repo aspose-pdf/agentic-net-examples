@@ -1,3 +1,10 @@
+// Remove All Signatures While Preserving Form Fields from PDF
+//
+// Demonstrates how to load a PDF, enumerate its digital signature fields, remove each signature
+// while keeping the associated form fields, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

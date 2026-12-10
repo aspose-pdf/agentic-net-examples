@@ -1,3 +1,10 @@
+// Resize PDF Contents and Set Fixed Page Size
+//
+// Demonstrates how to resize the contents of all pages in a PDF using PdfFileEditor.ResizeContents
+// and then set each page to a specific size (500 × 700 points) before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

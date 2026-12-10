@@ -1,3 +1,10 @@
+// Set Slide Transition Duration in PDF Presentation
+//
+// Shows how to apply a uniform transition type and display duration (in seconds) to every page of a
+// PDF, turning it into a timed presentation using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

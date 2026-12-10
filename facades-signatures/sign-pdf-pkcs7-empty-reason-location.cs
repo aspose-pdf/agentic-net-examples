@@ -1,3 +1,10 @@
+// Sign PDF with PKCS7 and Empty Reason/Location
+//
+// Demonstrates loading a PDF, binding it to PdfFileSignature, creating a PKCS7 signature with empty
+// Reason and Location fields, and saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Extract Signature Images from a PDF
+//
+// Loads a signed PDF, enumerates all signature fields using PdfFileSignature, extracts each
+// signature as a JPEG image, and saves the images to separate files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

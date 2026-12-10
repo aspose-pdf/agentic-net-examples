@@ -1,3 +1,10 @@
+// Sign PDF with PKCS7 using Aspose.Pdf
+//
+// Demonstrates loading a PDF, creating a temporary self‑signed certificate, adding an invisible
+// signature field, signing the document with PKCS7, and saving the signed PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

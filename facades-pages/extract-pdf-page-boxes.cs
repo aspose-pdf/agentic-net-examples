@@ -1,3 +1,10 @@
+// Extract Trim, Art, and Bleed Boxes from PDF Pages
+//
+// Loads a PDF with PdfPageEditor, reads the TrimBox of page 1, the ArtBox of page 2, and the
+// BleedBox of page 3, then exports the box coordinates to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

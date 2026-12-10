@@ -1,3 +1,10 @@
+// Export TrimBox and CropBox of a PDF Page to CSV
+//
+// Loads a PDF, retrieves the TrimBox and CropBox dimensions of a specified page, and writes those
+// values to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

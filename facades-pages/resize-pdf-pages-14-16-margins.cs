@@ -1,3 +1,10 @@
+// Resize PDF Pages 14‑16 with 9% Margins
+//
+// Shows how to apply uniform 9% margins to specific pages (14‑16) of a PDF using Aspose.Pdf's
+// Document, Page, and MarginInfo classes, then save the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

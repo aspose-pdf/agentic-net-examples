@@ -1,3 +1,10 @@
+// Resize PDF Contents Using Custom Margins
+//
+// Demonstrates how to create a ContentsResizeParameters instance with specific margins and use
+// PdfFileEditor to resize the contents of all pages in a PDF, then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

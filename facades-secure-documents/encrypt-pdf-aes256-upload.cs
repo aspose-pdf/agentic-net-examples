@@ -1,3 +1,10 @@
+// Encrypt PDF with AES‑256 and Upload to Cloud Bucket
+//
+// Shows how to encrypt a PDF using AES‑256 with user and owner passwords, then upload the encrypted
+// bytes to a cloud storage bucket (simulated by a local file).
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Page Transition Duration for a Range of PDF Pages
+//
+// Demonstrates how to select a range of pages using PdfPageEditor and apply a 1‑second fade
+// transition to them.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Extract Certificate Details from Signed PDF Fields
+//
+// Shows how to load a signed PDF, enumerate its signature fields, extract the embedded X.509
+// certificate, and output issuer, subject, and validity dates.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

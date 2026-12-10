@@ -1,3 +1,10 @@
+// Set Absolute Margins with Auto Left Margin
+//
+// Demonstrates how to load a PDF, keep the left margin automatic, and apply fixed 10‑point margins
+// to the right, top, and bottom of every page, then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

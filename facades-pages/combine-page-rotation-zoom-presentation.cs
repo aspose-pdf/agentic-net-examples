@@ -1,3 +1,10 @@
+// Rotate and Zoom PDF Pages for Presentation
+//
+// Shows how to rotate each PDF page 90° clockwise and apply a zoom factor by resizing the page
+// dimensions using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

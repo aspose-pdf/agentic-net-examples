@@ -1,3 +1,10 @@
+// Edit PDF Pages In Memory Using PdfPageEditor
+//
+// Shows how to create a PDF in memory, rotate a page with PdfPageEditor, and save the edited
+// document to another memory stream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

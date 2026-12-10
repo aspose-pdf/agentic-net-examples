@@ -1,3 +1,10 @@
+// Set Left Horizontal Alignment on Odd PDF Pages
+//
+// Shows how to use Aspose.Pdf's PdfPageEditor to apply left horizontal alignment to odd-numbered
+// pages (1‑19) of a PDF and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Protect PDF with Print‑Only Permission
+//
+// Demonstrates loading a PDF, applying AES‑256 encryption with user and owner passwords, and
+// restricting permissions to allow only printing before saving the protected file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Bottom Alignment and Transition on PDF Page
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfPageEditor to set the vertical alignment to Bottom
+// and apply a page transition of type 2 on a specific page, then save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

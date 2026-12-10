@@ -1,3 +1,10 @@
+// Apply Fade Transition to PDF Page
+//
+// Shows how to set a fade transition and a two‑second duration for a specific page in a PDF using
+// Aspose.Pdf.Facades.PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

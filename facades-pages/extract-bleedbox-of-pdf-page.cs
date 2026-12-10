@@ -1,3 +1,10 @@
+// Extract BleedBox of a PDF Page Using PdfPageEditor
+//
+// Demonstrates loading a PDF with PdfPageEditor, retrieving the BleedBox of page 3, and saving its
+// coordinates to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

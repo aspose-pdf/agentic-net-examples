@@ -1,3 +1,10 @@
+// Get Media Box Size of Page 9 and Export to CSV
+//
+// Loads a PDF, retrieves the MediaBox dimensions of page 9, calculates width and height, and writes
+// the values to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

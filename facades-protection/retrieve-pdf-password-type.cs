@@ -1,3 +1,10 @@
+// Retrieve PDF Password Type and Save to Text File
+//
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades, read its PasswordType (None,
+// UserPassword, OwnerPassword, Both), and write the result to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

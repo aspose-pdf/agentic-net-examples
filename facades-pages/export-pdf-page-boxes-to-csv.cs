@@ -1,3 +1,10 @@
+// Export PDF Page Trim and Art Box Sizes to CSV
+//
+// Loads a PDF, retrieves the TrimBox and ArtBox (or MediaBox fallback) of a specific page, and
+// writes the dimensions to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

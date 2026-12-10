@@ -1,3 +1,11 @@
+// Process Encrypted PDF with Password Using PdfPageEditor and Document
+//
+// Demonstrates loading an encrypted PDF with a password, applying page‑level alignment via
+// PdfPageEditor, then performing further manipulations such as page deletion and adding a text
+// annotation using the Document API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

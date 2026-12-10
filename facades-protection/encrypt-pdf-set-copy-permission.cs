@@ -1,3 +1,10 @@
+// Encrypt PDF and Set Copy Permission with Aspose.Pdf
+//
+// Demonstrates loading a PDF, applying encryption with an owner password, and configuring
+// permissions to allow content modification and copying, then saving the protected document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

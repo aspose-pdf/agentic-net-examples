@@ -1,3 +1,10 @@
+// Insert Pages from Source PDF into Target PDF
+//
+// Demonstrates how to copy pages 3‑5 from a source PDF and insert them at page 32 of a target PDF
+// using Aspose.Pdf's PdfFileEditor. The result is saved as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

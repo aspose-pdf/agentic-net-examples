@@ -1,3 +1,10 @@
+// Resize PDF Pages Using MediaBox Margins
+//
+// Loads a PDF, reduces each page size by applying a 12 % margin on all sides by modifying the
+// MediaBox via PageInfo, and saves the resized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Document, Page, PageInfo

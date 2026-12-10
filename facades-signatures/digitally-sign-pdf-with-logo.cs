@@ -1,3 +1,10 @@
+// Digitally Sign PDF with Visual Logo using PdfFileSignature
+//
+// Shows how to bind a PDF, set a logo image as the signature appearance, configure a PKCS#7 digital
+// signature, and save the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

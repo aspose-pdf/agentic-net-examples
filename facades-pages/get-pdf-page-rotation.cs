@@ -1,3 +1,10 @@
+// Get Rotation Angle of a PDF Page
+//
+// Demonstrates loading a PDF with PdfPageEditor, retrieving the rotation angle of page 4, and
+// saving the result to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

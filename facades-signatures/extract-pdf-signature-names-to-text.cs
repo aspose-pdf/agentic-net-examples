@@ -1,3 +1,10 @@
+// Extract PDF Signature Field Names to Text File
+//
+// Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfFileSignature, retrieve all signature
+// field names using GetSignatureNames, and write the names to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

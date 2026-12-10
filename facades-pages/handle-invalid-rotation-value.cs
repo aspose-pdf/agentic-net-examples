@@ -1,3 +1,10 @@
+// Validate and Apply PDF Page Rotation Safely
+//
+// Demonstrates how to validate a rotation angle before setting it on a PDF page using Aspose.Pdf,
+// handling invalid values and preventing runtime errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

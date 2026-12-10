@@ -1,3 +1,10 @@
+// Check PDF for Extended Usage Rights
+//
+// Shows how to detect whether a PDF file contains extended usage rights by using the
+// PdfFileSignature class from Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

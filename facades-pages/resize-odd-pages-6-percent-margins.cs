@@ -1,3 +1,10 @@
+// Resize Odd Pages with 6% Margins in PDF
+//
+// Shows how to load a PDF, iterate over odd‑numbered pages, apply a 6 % margin by adjusting page
+// dimensions and margin settings, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Sign PDF with PKCS#12 and Visible Signature Covering Half Page
+//
+// Demonstrates loading a PDF, calculating a rectangle that spans half the page width, creating a
+// PKCS#12 (PFX) signature, applying a visible signature using the PdfFileSignature facade, and
+// saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

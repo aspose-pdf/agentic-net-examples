@@ -1,3 +1,10 @@
+// Retrieve PDF Page Size and Rotation and Save to JSON
+//
+// The example opens a PDF, binds it to PdfPageEditor, extracts the size of the first page and the
+// rotation of the second page, and writes this information to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

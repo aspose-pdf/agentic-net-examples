@@ -1,3 +1,10 @@
+// Horizontally Center Specific PDF Pages
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfPageEditor to horizontally center selected pages
+// (30, 32, 34) in a PDF and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

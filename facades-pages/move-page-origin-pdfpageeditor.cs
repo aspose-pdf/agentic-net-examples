@@ -1,3 +1,11 @@
+// Move Page Origin Using PdfPageEditor
+//
+// Demonstrates how to shift the origin of a specific PDF page (page 24) by using
+// Aspose.Pdf.Facades.PdfPageEditor with GetPages, ProcessPages, and MovePosition, then saving the
+// result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

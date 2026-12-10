@@ -1,3 +1,10 @@
+// Remove Existing Signature and Re‑sign PDF with Updated Certificate
+//
+// Shows how to delete the first digital signature from a PDF and then apply a new PKCS#7 signature
+// using a different certificate.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

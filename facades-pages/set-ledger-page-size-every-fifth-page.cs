@@ -1,3 +1,10 @@
+// Set Ledger Page Size on Every Fifth PDF Page
+//
+// Loads a PDF, limits processing to the first 25 pages, and changes the page size to Ledger (17" x
+// 11") on every fifth page before saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

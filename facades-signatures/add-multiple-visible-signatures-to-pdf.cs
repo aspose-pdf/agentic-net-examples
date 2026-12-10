@@ -1,3 +1,10 @@
+// Add Multiple Visible Signatures to a PDF using PdfFileSignature
+//
+// Demonstrates how to bind a PDF, apply two visible digital signatures on different pages, and save
+// the resulting multi‑signed document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,10 @@
+// Export PDF Page Box Coordinates to CSV
+//
+// Shows how to open a PDF with Aspose.Pdf, retrieve the TrimBox, ArtBox, and BleedBox of specific
+// pages, and write their coordinates to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

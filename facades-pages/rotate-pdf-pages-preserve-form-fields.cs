@@ -1,3 +1,10 @@
+// Rotate PDF Pages While Preserving Form Fields
+//
+// Demonstrates loading a PDF, rotating each page 90° clockwise, and saving the document while
+// keeping interactive form fields intact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

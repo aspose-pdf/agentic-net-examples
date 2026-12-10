@@ -1,3 +1,10 @@
+// Scale a Specific PDF Page Using PdfPageEditor
+//
+// Demonstrates loading a PDF with PdfPageEditor, applying a 0.5 zoom factor to page 5, and saving
+// the scaled PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

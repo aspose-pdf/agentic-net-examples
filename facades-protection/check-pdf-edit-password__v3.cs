@@ -1,3 +1,10 @@
+// Check if PDF Requires Edit (Owner) Password
+//
+// Loads a PDF, uses Aspose.Pdf.Facades.PdfFileInfo to detect whether an edit/owner password is
+// required, and writes the boolean result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

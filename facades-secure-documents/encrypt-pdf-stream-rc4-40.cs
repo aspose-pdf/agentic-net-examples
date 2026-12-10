@@ -1,3 +1,10 @@
+// Encrypt PDF Stream with RC4‑40 using Aspose.Pdf
+//
+// Demonstrates how to load a PDF from a stream, apply RC4‑40 encryption with user and owner
+// passwords, and return the encrypted PDF as a new stream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Get Page 6 Dimensions Using PdfPageEditor
+//
+// Demonstrates opening a PDF with PdfPageEditor, retrieving the width and height of page 6, and
+// saving those dimensions to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

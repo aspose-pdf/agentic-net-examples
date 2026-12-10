@@ -1,3 +1,10 @@
+// Extract Trim and Bleed Box Sizes from a PDF Page
+//
+// Shows how to open a PDF with Aspose.Pdf, read the TrimBox and BleedBox of a given page, and
+// export the box dimensions to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core API for accessing page boxes

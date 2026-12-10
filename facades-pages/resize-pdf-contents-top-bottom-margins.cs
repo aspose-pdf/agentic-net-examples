@@ -1,3 +1,10 @@
+// Resize PDF Contents with Custom Top and Bottom Margins
+//
+// Demonstrates how to adjust the vertical spacing of all pages in a PDF by applying different top
+// and bottom margins using Aspose.Pdf's ContentsResizeParameters and ResizeContents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

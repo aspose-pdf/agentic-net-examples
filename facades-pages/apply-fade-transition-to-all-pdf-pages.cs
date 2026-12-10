@@ -1,3 +1,10 @@
+// Set Fade Transition for All PDF Pages
+//
+// Demonstrates how to apply a Fade page transition to every page of a PDF using Aspose.Pdf's
+// PdfPageEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

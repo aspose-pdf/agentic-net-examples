@@ -1,3 +1,10 @@
+// Resize PDF Pages with Margins and Apply Zoom to a Specific Page
+//
+// The example loads a PDF, sets 14 % margins on pages 5‑7 using the Document API, then applies a
+// 1.1 zoom factor to page 6 with PdfPageEditor, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

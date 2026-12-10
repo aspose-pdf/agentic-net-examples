@@ -1,3 +1,10 @@
+// Create Custom PDF Signature Appearance and Hide Default Caption
+//
+// Demonstrates signing a PDF with Aspose.Pdf, applying a custom signature image, and removing the
+// default "Digitally signed by" label using SignatureCustomAppearance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // required for System.Drawing.Rectangle

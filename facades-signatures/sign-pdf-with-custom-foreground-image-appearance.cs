@@ -1,3 +1,10 @@
+// Sign PDF with Custom Foreground Image Appearance
+//
+// Shows how to load a PDF, apply a digital signature with a custom foreground image using
+// SignatureCustomAppearance, and save the signed document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

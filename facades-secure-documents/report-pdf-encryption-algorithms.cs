@@ -1,3 +1,10 @@
+// Generate PDF Encryption Report
+//
+// Scans a directory of PDF files, determines if each document is encrypted, and writes a CSV report
+// with the encryption status (algorithm not exposed).
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,9 @@
+// Set Zoom and Rotation on Specific PDF Pages
+//
+// Shows how to rotate pages 40‑42 by 180° and apply a 0.8 zoom factor using Aspose.Pdf classes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

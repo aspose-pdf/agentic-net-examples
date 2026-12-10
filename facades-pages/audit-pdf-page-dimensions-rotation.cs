@@ -1,3 +1,10 @@
+// Log PDF Page Dimensions and Rotation Before and After Editing
+//
+// Demonstrates how to record each page's width, height, and rotation before and after adding a text
+// stamp, writing the information to an audit log file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

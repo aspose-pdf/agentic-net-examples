@@ -1,3 +1,10 @@
+// Extract Embedded Certificate from PDF Signature and Save as PFX
+//
+// Demonstrates how to bind a PDF, locate its digital signatures, extract the embedded PKCS#12
+// certificate from the first signature, and write it to a .pfx file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

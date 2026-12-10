@@ -1,3 +1,10 @@
+// Extract ArtBox Dimensions of a PDF Page and Save to CSV
+//
+// Shows how to open a PDF with PdfPageEditor, retrieve the ArtBox rectangle of page 4, and write
+// its coordinates and size to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

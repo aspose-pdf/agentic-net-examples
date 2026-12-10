@@ -1,3 +1,10 @@
+// Encrypt PDFs and Log Processing Time
+//
+// Loads each PDF from a folder, applies password protection with AES‑256 encryption and specific
+// permissions, saves the encrypted file, and logs the time taken for each encryption operation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades secure documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Diagnostics;

@@ -1,3 +1,10 @@
+// Export Page 3 Dimensions to CSV using PdfPageEditor
+//
+// Demonstrates loading a PDF with PdfPageEditor, retrieving the size of page 3, and writing the
+// width and height (in points) to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades pages), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

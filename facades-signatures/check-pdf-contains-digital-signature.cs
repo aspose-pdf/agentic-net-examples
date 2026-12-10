@@ -1,3 +1,10 @@
+// Check if PDF Contains a Digital Signature
+//
+// Loads a PDF, binds it to Aspose.Pdf's PdfFileSignature facade, checks whether any digital
+// signature is present, and writes the result (True/False) to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Verify PDF Signature13 and Save Result
+//
+// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfFileSignature, verify a specific digital
+// signature named 'Signature13', and write the verification outcome to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

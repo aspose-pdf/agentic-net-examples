@@ -1,3 +1,10 @@
+// Create and Sign a PDF Signature Field on a Specific Page
+//
+// Demonstrates how to add a signature field to a chosen page of a PDF and then digitally sign it
+// using a PKCS#7 certificate with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

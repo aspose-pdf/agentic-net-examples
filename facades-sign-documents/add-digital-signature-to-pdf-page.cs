@@ -1,3 +1,10 @@
+// Sign PDF with Visible Signature on First Page
+//
+// Demonstrates how to bind a PDF, create a visible digital signature using a PFX certificate, and
+// apply it to page one with Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades sign documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Rectangle
