@@ -1,3 +1,10 @@
+// Add WatermarkArtifact to Multiple PDF Pages
+//
+// Loads a PDF, creates a WatermarkArtifact with text, adds it to the first page, copies its
+// properties to a new instance for the second page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

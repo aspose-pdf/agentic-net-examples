@@ -1,3 +1,10 @@
+// Set PDF Open Action to GoTo Page 3 with XYZ Destination
+//
+// Demonstrates loading a PDF, creating an XYZExplicitDestination for page three, assigning it to a
+// GoToAction, setting the document's OpenAction, and saving the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Actions), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

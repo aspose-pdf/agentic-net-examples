@@ -1,3 +1,10 @@
+// Remove Open Action from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, clear the document's OpenAction to prevent any automatic
+// action on opening, and save the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Actions), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

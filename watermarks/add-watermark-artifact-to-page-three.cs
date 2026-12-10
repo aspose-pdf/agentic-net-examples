@@ -1,3 +1,10 @@
+// Add Watermark Artifact to Page 3 of a PDF
+//
+// Demonstrates loading a PDF, creating a default WatermarkArtifact, adding it to the third page,
+// and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

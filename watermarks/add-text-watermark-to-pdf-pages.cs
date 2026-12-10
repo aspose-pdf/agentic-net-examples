@@ -1,3 +1,10 @@
+// Add Text Watermark to PDF Pages
+//
+// Demonstrates loading a PDF, creating a WatermarkArtifact with a Courier font, applying it to each
+// page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

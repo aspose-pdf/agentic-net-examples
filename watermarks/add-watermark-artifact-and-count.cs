@@ -1,3 +1,10 @@
+// Add Watermark Artifact and Count PDF Artifacts
+//
+// The example loads a PDF, adds a WatermarkArtifact to each page, enumerates all page artifacts to
+// count them, saves the modified PDF, and writes the count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

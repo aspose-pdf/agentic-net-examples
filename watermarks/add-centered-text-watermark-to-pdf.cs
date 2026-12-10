@@ -1,3 +1,10 @@
+// Add Centered Text Watermark to All PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, create a centered semi‑transparent text stamp, apply it
+// to every page, and save the watermarked document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

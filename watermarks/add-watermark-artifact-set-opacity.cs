@@ -1,3 +1,10 @@
+// Add Watermark Artifact and Set Opacity
+//
+// Demonstrates loading a PDF, adding a WatermarkArtifact with text and alignment, changing its
+// opacity after insertion, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

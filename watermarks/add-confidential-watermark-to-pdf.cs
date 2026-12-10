@@ -1,3 +1,10 @@
+// Add Confidential Text Watermark to PDF Pages
+//
+// The example loads an existing PDF, adds a semi‑transparent red "CONFIDENTIAL" watermark to every
+// page using WatermarkArtifact, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

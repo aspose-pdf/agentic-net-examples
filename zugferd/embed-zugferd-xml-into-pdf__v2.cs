@@ -1,3 +1,10 @@
+// Embed ZUGFeRD XML into a PDF without PDF/A conversion
+//
+// Demonstrates loading an existing PDF, creating a FileSpecification for a ZUGFeRD (Factur‑X) XML
+// file, embedding it as an attached file, and saving the result as a plain PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (ZUGFeRD), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

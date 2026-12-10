@@ -1,3 +1,10 @@
+// Set Open Action to Navigate to Page Five
+//
+// Demonstrates how to load a PDF, create an XYZ explicit destination for page five, assign it to a
+// GoTo action, set it as the document's open action, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Actions), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

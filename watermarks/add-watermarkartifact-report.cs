@@ -1,3 +1,10 @@
+// Add WatermarkArtifact to PDF Pages and Report Properties
+//
+// Loads a PDF, adds a WatermarkArtifact to each page, saves the modified document, and then
+// iterates through the pages to output a report of all watermark properties.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;                     // Core PDF classes

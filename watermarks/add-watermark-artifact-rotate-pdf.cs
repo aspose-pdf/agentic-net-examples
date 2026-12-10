@@ -1,3 +1,10 @@
+// Add Watermark Artifact and Rotate It in PDF
+//
+// Demonstrates loading a PDF, adding a WatermarkArtifact to the first page, setting its rotation to
+// 90 degrees, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

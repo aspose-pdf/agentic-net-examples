@@ -1,3 +1,10 @@
+// Add Foreground Watermark to Last PDF Page
+//
+// Shows how to load a PDF, create a WatermarkArtifact with styled text, add it as a foreground
+// artifact to the document's last page, and save the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

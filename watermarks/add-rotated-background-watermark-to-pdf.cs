@@ -1,3 +1,10 @@
+// Add Rotated Background Watermark to PDF Pages
+//
+// Shows how to load a PDF, add a 45-degree semi‑transparent background watermark artifact to each
+// page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

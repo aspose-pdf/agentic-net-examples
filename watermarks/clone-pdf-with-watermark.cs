@@ -1,3 +1,10 @@
+// Clone PDF and Preserve Watermark Artifacts
+//
+// Loads a PDF, adds a WatermarkArtifact to each page, clones the document by copying pages
+// (preserving the watermarks), and saves the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

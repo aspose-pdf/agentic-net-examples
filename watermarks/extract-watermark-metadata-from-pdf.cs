@@ -1,3 +1,11 @@
+// Extract Watermark Metadata from PDF Pages
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating each page's artifacts, extracting
+// WatermarkArtifact properties (text, opacity, rotation), and exporting the collected data to a
+// JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;
