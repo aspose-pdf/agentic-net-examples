@@ -1,3 +1,11 @@
+// Center Align and Style PhoneNumber Form Field in PDF
+//
+// The example loads a PDF, binds a FormEditor facade, sets the facade to center alignment with a
+// gray background and light gray border, decorates the "PhoneNumber" field, and saves the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color

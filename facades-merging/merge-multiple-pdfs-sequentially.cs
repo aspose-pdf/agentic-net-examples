@@ -1,3 +1,10 @@
+// Merge Multiple PDFs Sequentially
+//
+// Shows how to combine three PDF files into a single document by copying the first file and
+// appending the others using Aspose.Pdf's Document and Pages.Insert methods.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Document for page manipulation

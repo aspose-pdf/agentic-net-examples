@@ -1,3 +1,10 @@
+// Set Justified Alignment and Style for a PDF Form Field
+//
+// Demonstrates how to open a PDF with FormEditor, set a form field's text alignment to justified,
+// apply a border and background style, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color

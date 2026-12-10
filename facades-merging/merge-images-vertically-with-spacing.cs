@@ -1,3 +1,10 @@
+// Merge Images Vertically with Spacing and Save as JPEG
+//
+// Demonstrates how to load multiple image files, merge them vertically with a specified spacing
+// using PdfConverter.MergeImages, and save the result as a JPEG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

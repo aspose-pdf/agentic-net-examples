@@ -1,3 +1,10 @@
+// Create 4×4 N‑up PDF with A5 Page Size
+//
+// Demonstrates how to generate a 4×4 N‑up layout from a source PDF and resize the resulting pages
+// to A5 using Aspose.Pdf's PdfFileEditor and Document classes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

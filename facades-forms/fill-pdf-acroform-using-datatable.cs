@@ -1,3 +1,10 @@
+// Fill PDF AcroForm Using DataTable with Column Mapping
+//
+// Demonstrates how to rename DataTable columns to match AcroForm field names and populate a PDF
+// form using Aspose.Pdf's AutoFiller.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

@@ -1,3 +1,10 @@
+// Apply Default Decoration to All Text Fields in a PDF
+//
+// The example loads a PDF, configures default font, colors, border, and alignment via FormEditor’s
+// FormFieldFacade, and applies these settings to every text field in the document before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

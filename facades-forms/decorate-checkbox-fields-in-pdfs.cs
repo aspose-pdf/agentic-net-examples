@@ -1,3 +1,10 @@
+// Apply Consistent Decoration to Checkbox Fields in PDFs
+//
+// Shows how to batch‑process PDFs in a directory, use FormEditor to set uniform border and
+// background colors for all checkbox form fields, and save the decorated files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

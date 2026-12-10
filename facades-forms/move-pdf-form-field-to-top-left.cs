@@ -1,3 +1,10 @@
+// Move PDF Form Field to Top‑Left Corner
+//
+// Shows how to reposition an existing form field named "Logo" to the top‑left corner of the first
+// page with a defined width and height using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

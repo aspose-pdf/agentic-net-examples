@@ -1,3 +1,10 @@
+// Copy Inner Form Field to Another Page
+//
+// Shows how to load a PDF with FormEditor, copy an inner form field to a different page, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,12 @@
+// Add Orange Arial Footer to PDF
+//
+// Demonstrates loading a PDF with PdfFileStamp, creating an orange Arial footer using
+// FormattedText, applying it to all pages with an 8‑point bottom margin, and saving the stamped
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

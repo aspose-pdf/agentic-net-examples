@@ -1,3 +1,10 @@
+// Add Required ListBox Field to PDF Form
+//
+// Shows how to load a PDF, bind a FormEditor, add a required ListBox field on page two, and save
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

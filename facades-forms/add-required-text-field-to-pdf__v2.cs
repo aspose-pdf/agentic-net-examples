@@ -1,3 +1,10 @@
+// Add Required Text Field to PDF with FormEditor
+//
+// Shows how to load an existing PDF, add a required text form field on page one using FormEditor,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

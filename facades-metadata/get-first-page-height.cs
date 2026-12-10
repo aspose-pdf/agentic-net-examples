@@ -1,3 +1,10 @@
+// Get First Page Height from PDF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the height of the
+// first page, and write the value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

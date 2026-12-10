@@ -1,3 +1,10 @@
+// Create 2×3 N‑up PDF with A5 Page Size
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to generate an N‑up PDF (2 columns × 3
+// rows) from a source document, saving the result as an A5‑sized PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

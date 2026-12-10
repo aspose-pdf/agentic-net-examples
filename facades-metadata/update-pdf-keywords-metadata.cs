@@ -1,3 +1,10 @@
+// Update PDF Keywords Metadata Using PdfFileInfo Stream
+//
+// Demonstrates how to open a PDF from a read‑only stream with Aspose.Pdf.Facades.PdfFileInfo,
+// modify the Keywords metadata field, and save the updated document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

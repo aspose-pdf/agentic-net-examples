@@ -1,3 +1,10 @@
+// Add Hidden SessionId Field to PDFs in Batch
+//
+// Demonstrates how to iterate over a folder of PDF files, generate a GUID for each, and add a
+// hidden text field named "SessionId" to the first page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

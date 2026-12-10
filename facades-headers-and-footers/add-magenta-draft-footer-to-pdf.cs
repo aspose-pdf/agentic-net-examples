@@ -1,3 +1,11 @@
+// Add Magenta Draft Footer to PDF with PdfFileStamp
+//
+// Demonstrates how to bind an existing PDF, create a magenta "Draft" footer using FormattedText,
+// add it with a bottom margin, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing;               // for Color

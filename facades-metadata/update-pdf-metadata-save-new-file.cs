@@ -1,3 +1,10 @@
+// Update PDF Metadata with PdfFileInfo SaveNewInfo
+//
+// Shows how to load a PDF, modify its title, author, subject, and keywords, and save the updated
+// metadata using PdfFileInfo.SaveNewInfo.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

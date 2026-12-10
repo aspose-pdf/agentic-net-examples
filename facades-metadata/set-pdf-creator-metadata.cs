@@ -1,3 +1,10 @@
+// Set Custom Creator Metadata in PDF
+//
+// Demonstrates how to assign a custom Creator value to a PDF using Aspose.Pdf.Facades.PdfFileInfo
+// and persist the change with SaveNewInfo.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

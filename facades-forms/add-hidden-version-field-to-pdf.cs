@@ -1,3 +1,10 @@
+// Add Hidden Numeric Field to PDF Form
+//
+// Shows how to create a hidden numeric form field named "Version" with a value of 2 in a PDF
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

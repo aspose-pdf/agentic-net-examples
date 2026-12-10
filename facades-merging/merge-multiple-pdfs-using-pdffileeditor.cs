@@ -1,3 +1,11 @@
+// Merge Multiple PDFs Using PdfFileEditor and MemoryStream
+//
+// Demonstrates how to concatenate three PDF files by feeding their streams to
+// PdfFileEditor.Concatenate, storing the result in a MemoryStream, and saving the merged document
+// to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

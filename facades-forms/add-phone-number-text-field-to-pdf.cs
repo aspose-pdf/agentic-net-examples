@@ -1,3 +1,10 @@
+// Add PhoneNumber Text Field to PDF using FormEditor
+//
+// Demonstrates binding an existing PDF, adding a text form field named "PhoneNumber" on page 1 at
+// specific coordinates, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

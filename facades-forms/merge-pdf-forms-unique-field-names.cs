@@ -1,3 +1,10 @@
+// Rename Duplicate PDF Form Field Names in Batch
+//
+// Demonstrates how to detect duplicate form field names in a PDF and rename them with incremental
+// indexes using Aspose.Pdf's Form and FormEditor facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

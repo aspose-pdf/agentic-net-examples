@@ -1,3 +1,10 @@
+// Retrieve PDF Page Width with PdfFileInfo
+//
+// Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, obtain the width of a
+// specific page, and save the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

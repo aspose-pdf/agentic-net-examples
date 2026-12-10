@@ -1,3 +1,10 @@
+// Add Email Address Text Field to PDF Page with FormEditor
+//
+// Shows how to bind an existing PDF, add a text form field named EmailAddress on page 2 at specific
+// coordinates, and save the modified document using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

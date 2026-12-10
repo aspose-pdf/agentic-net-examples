@@ -1,3 +1,10 @@
+// Concatenate PDFs and Insert a Blank Page
+//
+// Demonstrates how to merge multiple PDF streams using PdfFileEditor, add a placeholder PDF for
+// missing files, insert a blank page after the third page, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

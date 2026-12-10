@@ -1,3 +1,10 @@
+// Export PDF Form Fields to JSON Using Aspose.Pdf Form Facade
+//
+// Shows how to bind a PDF form, import XML data into it, and export the populated form fields to a
+// JSON file with Aspose.Pdf.Facades.Form.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

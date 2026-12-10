@@ -1,3 +1,10 @@
+// Remove Button Fields from PDF Form
+//
+// Shows how to load a PDF, locate all button form fields, delete them, and save the resulting
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

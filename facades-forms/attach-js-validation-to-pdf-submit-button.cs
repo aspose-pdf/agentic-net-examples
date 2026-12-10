@@ -1,3 +1,10 @@
+// Add JavaScript Validation to PDF Submit Button
+//
+// Demonstrates how to add a push‑button to a PDF and attach JavaScript that validates required
+// fields before submitting the form using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

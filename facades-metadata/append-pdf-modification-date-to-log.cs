@@ -1,3 +1,10 @@
+// Append PDF Modification Date to Log File
+//
+// Demonstrates loading a PDF with PdfFileInfo, extracting its ModDate metadata, and appending the
+// formatted date to a text log file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

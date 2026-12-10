@@ -1,3 +1,10 @@
+// Fill PDF Form Field Using Aspose.Pdf.Facades.Form
+//
+// Demonstrates how to bind an existing PDF, fill a textbox form field, and save the updated
+// document using Aspose.Pdf.Facades.Form.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

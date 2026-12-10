@@ -1,3 +1,10 @@
+// Set Right Justification for PDF TextBox Fields
+//
+// Demonstrates how to iterate through all form fields in a PDF, identify TextBox fields, and set
+// their text alignment to right before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

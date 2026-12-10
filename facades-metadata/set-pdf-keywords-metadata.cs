@@ -1,3 +1,10 @@
+// Set PDF Keywords Metadata Using PdfFileInfo
+//
+// Demonstrates how to assign the Keywords metadata field of a PDF document using
+// Aspose.Pdf.Facades.PdfFileInfo, save the updated file, and verify the change.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

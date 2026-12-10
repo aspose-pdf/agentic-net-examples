@@ -1,3 +1,10 @@
+// Set Form Field JavaScript with FormEditor
+//
+// Shows how to load a PDF, bind it to Aspose.Pdf.Facades.FormEditor, assign a JavaScript script to
+// a form field, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

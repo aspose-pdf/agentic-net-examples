@@ -1,3 +1,10 @@
+// Extract Standard PDF Metadata to CSV
+//
+// Demonstrates loading a PDF with PdfFileInfo, reading its standard metadata properties, and
+// writing them to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

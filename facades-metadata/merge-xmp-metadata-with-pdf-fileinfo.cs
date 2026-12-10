@@ -1,3 +1,10 @@
+// Merge XMP Metadata Packet into PDF Document
+//
+// Shows how to load an XMP packet, extract simple properties, register a custom namespace, and
+// merge those values into a PDF's metadata using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

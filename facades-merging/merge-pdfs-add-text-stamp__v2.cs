@@ -1,3 +1,10 @@
+// Merge PDFs and Apply a Text Stamp
+//
+// Demonstrates how to concatenate multiple PDF files using PdfFileEditor, add a red "Confidential"
+// text stamp to the first page, and save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

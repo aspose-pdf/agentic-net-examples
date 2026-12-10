@@ -1,3 +1,10 @@
+// Create PDF Form Fields from JSON
+//
+// Reads a JSON file that defines form fields and programmatically adds matching TextBox, CheckBox,
+// RadioButton, and ComboBox fields to a new PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

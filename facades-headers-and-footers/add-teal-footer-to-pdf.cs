@@ -1,3 +1,11 @@
+// Add Teal Footer to PDF Using PdfFileStamp
+//
+// Demonstrates loading a PDF with PdfFileStamp, creating a teal Courier New footer via
+// FormattedText, adding it to each page with a bottom margin, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

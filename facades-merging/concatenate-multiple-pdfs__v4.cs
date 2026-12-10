@@ -1,3 +1,10 @@
+// Concatenate Multiple PDFs into a Single Document
+//
+// Demonstrates how to merge five PDF files into one using
+// Aspose.Pdf.Facades.PdfFileEditor.Concatenate and save the result locally.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

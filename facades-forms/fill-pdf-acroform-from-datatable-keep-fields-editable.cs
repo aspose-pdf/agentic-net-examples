@@ -1,3 +1,10 @@
+// Fill PDF AcroForm from DataTable While Keeping Selected Fields Editable
+//
+// Demonstrates using Aspose.Pdf's AutoFiller to populate an AcroForm from a synthetic DataTable and
+// specifying fields that should remain editable after saving the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

@@ -1,3 +1,10 @@
+// Add Text Field to PDF Page Using FormEditor
+//
+// Demonstrates how to add a text form field named 'CustomerName' to page 1 of an existing PDF using
+// the Aspose.Pdf Facades FormEditor API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

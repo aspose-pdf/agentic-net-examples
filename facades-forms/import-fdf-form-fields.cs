@@ -1,3 +1,10 @@
+// Import Form Field Values from FDF using FormEditor
+//
+// Demonstrates how to bind an existing PDF, import form field values from an external FDF file, and
+// save the updated PDF using the Aspose.Pdf Form facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

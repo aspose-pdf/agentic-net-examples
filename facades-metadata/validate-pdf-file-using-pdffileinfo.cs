@@ -1,3 +1,10 @@
+// Validate PDF File Using PdfFileInfo
+//
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, verify its validity via the
+// IsPdfFile property, and write the verification result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

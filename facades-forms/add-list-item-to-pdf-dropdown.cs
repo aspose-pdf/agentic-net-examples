@@ -1,3 +1,10 @@
+// Add List Item to Dropdown Field in PDF
+//
+// Demonstrates how to use Aspose.Pdf.Facades.FormEditor to add a new option to an existing dropdown
+// (combo box) form field in a PDF document and save the changes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

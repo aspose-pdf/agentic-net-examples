@@ -1,3 +1,10 @@
+// Draw Polygon and Attach JavaScript Link in PDF
+//
+// Loads an existing PDF, draws a blue polygon using the low‑level Graph API, and adds a clickable
+// area that runs JavaScript to set a variable, then saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

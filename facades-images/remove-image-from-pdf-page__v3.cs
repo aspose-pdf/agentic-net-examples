@@ -1,3 +1,10 @@
+// Remove Image from Specific PDF Page Using PdfContentEditor
+//
+// Demonstrates how to bind a PDF, delete an image located at given coordinates on page 40, and save
+// the cleaned document using Aspose.Pdf's PdfContentEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

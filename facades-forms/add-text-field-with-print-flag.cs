@@ -1,3 +1,10 @@
+// Add Text Field with Print Flag to PDF
+//
+// Demonstrates how to open an existing PDF, add a text form field named "Comments", set its Print
+// appearance flag, and save the result using Aspose.Pdf's FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

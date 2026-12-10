@@ -1,3 +1,10 @@
+// Add Required Text Field to PDF Form
+//
+// Shows how to bind an existing PDF, add a required text field named "Feedback" on page 1 using
+// FormEditor, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

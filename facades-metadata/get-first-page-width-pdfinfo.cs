@@ -1,3 +1,10 @@
+// Get First Page Width Using PdfFileInfo
+//
+// Demonstrates how to load a PDF with the PdfFileInfo facade, retrieve the width of the first page,
+// and save the value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Fill PDF Form Fields and Save Document
+//
+// Loads a PDF, fills the Name, Email, and Phone form fields with sample data, and saves the updated
+// file as MultiFill.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

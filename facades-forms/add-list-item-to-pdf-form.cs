@@ -1,3 +1,10 @@
+// Add List Item to PDF Form and Set Default Selection
+//
+// Demonstrates binding a PDF with FormEditor, adding a new list item to a form field, then using
+// Form to set that item as the default selection and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

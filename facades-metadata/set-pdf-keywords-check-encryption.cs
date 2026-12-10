@@ -1,3 +1,10 @@
+// Set PDF Keywords and Check Encryption Using PdfFileInfo
+//
+// Demonstrates how to load a PDF with PdfFileInfo, assign Keywords metadata, save the document, and
+// determine whether the PDF is encrypted, then log the results.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

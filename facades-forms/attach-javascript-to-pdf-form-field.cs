@@ -1,3 +1,10 @@
+// Attach JavaScript to Update Total Price from Quantity Field
+//
+// Shows how to bind a PDF with FormEditor, add a JavaScript action to the "Quantity" field that
+// calculates the "TotalPrice" field, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

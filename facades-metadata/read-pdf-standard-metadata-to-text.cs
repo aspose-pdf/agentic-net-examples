@@ -1,3 +1,10 @@
+// Read PDF Standard Metadata and Write to Text File
+//
+// Demonstrates how to load a PDF with PdfFileInfo, extract its standard metadata properties, and
+// save each property as a separate line in a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

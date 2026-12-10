@@ -1,3 +1,11 @@
+// Add Maroon Verdana Footer to PDF using PdfFileStamp
+//
+// Demonstrates loading a PDF with PdfFileStamp, creating a maroon Verdana footer via FormattedText,
+// applying it with a 22‑point bottom margin, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

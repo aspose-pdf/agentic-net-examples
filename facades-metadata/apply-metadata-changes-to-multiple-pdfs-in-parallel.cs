@@ -1,3 +1,10 @@
+// Parallel Batch Update of PDF Metadata
+//
+// Demonstrates how to apply metadata changes to multiple PDF files concurrently using the Task
+// Parallel Library and Aspose.Pdf.Facades.PdfFileInfo.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

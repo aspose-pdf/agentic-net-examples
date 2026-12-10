@@ -1,3 +1,10 @@
+// Create A5 Booklet PDF
+//
+// Demonstrates how to generate a booklet PDF with A5 page size from an existing PDF using
+// Aspose.Pdf's PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

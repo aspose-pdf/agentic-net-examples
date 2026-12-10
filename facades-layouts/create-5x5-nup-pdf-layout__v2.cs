@@ -1,3 +1,10 @@
+// Create 5x5 N-up PDF Layout
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to generate a 5×5 N‑up layout from a
+// single PDF and save it as a new document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,11 @@
+// Add Orange Symbol Header to PDF with PdfFileStamp
+//
+// Demonstrates loading a PDF, creating a formatted orange "Symbol" header using FormattedText,
+// adding it with a top margin via PdfFileStamp, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

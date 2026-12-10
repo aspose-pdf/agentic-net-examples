@@ -1,3 +1,10 @@
+// Add JPG Image to Specific PDF Page Using PdfFileMend
+//
+// Demonstrates how to bind an existing PDF with PdfFileMend, insert a JPG image onto page 19 at
+// specified coordinates, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,11 @@
+// Add Header Image to PDF Using PdfFileStamp
+//
+// Shows how to bind an existing PDF, insert a header image from a TIFF file via a FileStream with a
+// top margin, and save the stamped PDF using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

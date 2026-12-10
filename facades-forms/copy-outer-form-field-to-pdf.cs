@@ -1,3 +1,10 @@
+// Copy Outer Form Field from Template to PDF
+//
+// Shows how to bind a PDF, copy a visible form field from a template PDF onto a specific page, and
+// save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

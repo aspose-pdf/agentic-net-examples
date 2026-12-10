@@ -1,3 +1,10 @@
+// Add Reset Form Button to PDF
+//
+// Shows how to create a push button in a PDF that clears all form fields when clicked, using
+// Aspose.Pdf's form and JavaScript features.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

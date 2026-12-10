@@ -1,3 +1,10 @@
+// Extract PDF Creation and Modification Dates
+//
+// Demonstrates how to load a PDF with PdfFileInfo, read its CreationDate and ModDate metadata, and
+// write those values to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

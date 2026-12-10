@@ -1,3 +1,10 @@
+// Copy Outer Field Definition to New Field on Page 5
+//
+// Shows how to copy the appearance (outer) definition of an existing PDF form field to a newly
+// created field on a specified page using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // FormEditor resides here

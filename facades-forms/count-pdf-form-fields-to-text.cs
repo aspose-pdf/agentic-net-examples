@@ -1,3 +1,10 @@
+// Count PDF Form Fields and Save to Text File
+//
+// Demonstrates how to bind a PDF to the Aspose.Pdf.Facades.Form facade, count the number of form
+// fields, and write the count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

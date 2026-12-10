@@ -1,3 +1,10 @@
+// Batch Add Hidden ProcessedDate Field to PDFs
+//
+// Demonstrates how to iterate over PDF files in a folder, add a hidden TextBoxField named
+// "ProcessedDate" to each document, populate it with a GUID, and save the changes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

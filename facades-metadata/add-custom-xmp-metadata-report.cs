@@ -1,3 +1,10 @@
+// Add Custom XMP Metadata and Create a PDF Report
+//
+// Demonstrates how to bind a PDF to the XMP metadata facade, register a custom namespace, add a
+// custom metadata entry, and export all metadata entries to a text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

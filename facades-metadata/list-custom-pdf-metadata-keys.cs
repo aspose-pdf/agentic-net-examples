@@ -1,3 +1,10 @@
+// Retrieve Custom PDF Metadata Keys Alphabetically
+//
+// The example loads a PDF, filters out standard metadata entries, and lists all custom metadata
+// keys in alphabetical order along with their values.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

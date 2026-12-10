@@ -1,3 +1,10 @@
+// Set Maximum Length for PDF TextBox Field
+//
+// Demonstrates how to load a PDF form, locate a TextBox field named "Location", set its maximum
+// character limit to 12, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

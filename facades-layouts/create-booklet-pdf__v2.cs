@@ -1,3 +1,10 @@
+// Create Booklet PDF from Existing Document
+//
+// Demonstrates how to generate a booklet layout from an existing PDF file using Aspose.Pdf's
+// PdfFileEditor and save the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

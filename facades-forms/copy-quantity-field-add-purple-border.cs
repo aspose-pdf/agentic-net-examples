@@ -1,3 +1,10 @@
+// Copy Quantity Field and Add Purple Border with FormEditor
+//
+// Shows how to bind a PDF, duplicate a form field, move it to a specific location, apply a purple
+// border using FormEditor, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,11 @@
+// Add Dark Red Footer to PDF with PdfFileStamp
+//
+// Shows how to load a PDF, create a dark‑red FormattedText footer with a 14‑point bottom margin,
+// and stamp it onto every page using PdfFileStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

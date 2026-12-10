@@ -1,3 +1,10 @@
+// Create Booklet Layout for Double‑Sided Printing
+//
+// Demonstrates how to use Aspose.Pdf's PdfFileEditor to generate a booklet layout suitable for
+// double‑sided printing with a single API call.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

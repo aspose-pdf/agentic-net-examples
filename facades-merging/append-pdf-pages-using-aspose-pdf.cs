@@ -1,3 +1,10 @@
+// Append PDF Pages to Another PDF
+//
+// Demonstrates how to load two PDF documents with Aspose.Pdf, append all pages from a source PDF to
+// the end of a destination PDF, and save the merged result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

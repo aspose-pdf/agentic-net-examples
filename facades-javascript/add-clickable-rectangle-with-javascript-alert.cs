@@ -1,3 +1,10 @@
+// Add Clickable Rectangle with JavaScript Alert to PDF
+//
+// Loads a PDF, draws a visible rectangle on the first page, and attaches a JavaScript action that
+// shows an alert when the rectangle is clicked, then saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

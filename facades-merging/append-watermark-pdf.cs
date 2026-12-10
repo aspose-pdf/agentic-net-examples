@@ -1,3 +1,10 @@
+// Append Watermark PDF to Existing PDF
+//
+// Demonstrates verifying input files and using Aspose.Pdf.Facades.PdfFileEditor to concatenate a
+// source PDF with a single‑page watermark PDF, saving the combined result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

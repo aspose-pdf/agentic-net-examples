@@ -1,3 +1,10 @@
+// Fill Multiline TextBox Form Field in PDF
+//
+// Demonstrates loading a PDF, accessing the 'Description' form field, assigning multiline text, and
+// saving the updated document as Multiline.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

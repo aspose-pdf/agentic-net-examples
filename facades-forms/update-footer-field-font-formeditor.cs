@@ -1,3 +1,11 @@
+// Update Footer Form Field Font to Times New Roman with FormEditor
+//
+// Demonstrates opening a PDF with FormEditor, applying a visual facade to the "Footer" form field
+// to set its font to Times New Roman, making the field read‑only, and saving the modified document
+// as FooterFont.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

@@ -1,3 +1,10 @@
+// Import Form Field Layout from JSON to PDF
+//
+// Reads a JSON file that defines form field positions and types, then creates a new PDF with those
+// fields placed on the specified pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

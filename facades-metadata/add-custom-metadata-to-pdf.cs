@@ -1,3 +1,10 @@
+// Add Custom Metadata to PDF using PdfFileInfo
+//
+// Demonstrates how to add a custom metadata entry to a PDF file with Aspose.Pdf.Facades PdfFileInfo
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;   // PdfFileInfo resides here

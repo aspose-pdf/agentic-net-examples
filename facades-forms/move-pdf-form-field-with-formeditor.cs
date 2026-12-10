@@ -1,3 +1,10 @@
+// Move PDF Form Field with FormEditor
+//
+// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.FormEditor, move a specific form field to
+// new coordinates, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;

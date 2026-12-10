@@ -1,3 +1,10 @@
+// Create 2x3 N-up PDF Layout
+//
+// Demonstrates how to generate a PDF where each page contains two rows and three columns of the
+// original pages using Aspose.Pdf's PdfFileEditor.MakeNUp method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Decorate and Move a PDF Form Field with FormEditor
+//
+// Shows how to bind a PDF, add a gray border to the "Comments" form field, reposition it on page 2,
+// and save the modified document using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

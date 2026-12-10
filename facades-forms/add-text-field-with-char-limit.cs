@@ -1,3 +1,10 @@
+// Add Text Field with Character Limit to PDF
+//
+// Shows how to bind an existing PDF, add a text field named OrderID on page 1 at a specific
+// location, set a maximum character limit, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

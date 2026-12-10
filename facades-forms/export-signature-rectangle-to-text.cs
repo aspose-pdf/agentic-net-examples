@@ -1,3 +1,10 @@
+// Export Signature Field Rectangle to Text File
+//
+// Shows how to locate a signature field in a PDF with Aspose.Pdf, retrieve its rectangle
+// coordinates, and write them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Set PDF Form Field to Read‑Only Using FormEditor
+//
+// Loads a PDF, binds it to FormEditor, marks the "Version" form field as read‑only, and saves the
+// modified document. Includes fallback creation of a placeholder PDF if the source file is missing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

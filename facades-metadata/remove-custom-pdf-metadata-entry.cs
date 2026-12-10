@@ -1,3 +1,10 @@
+// Clear Obsolete Custom Metadata Field from PDF
+//
+// Demonstrates how to bind a PDF with PdfFileInfo, remove a specific custom metadata entry by
+// setting its value to an empty string, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

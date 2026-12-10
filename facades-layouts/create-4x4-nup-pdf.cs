@@ -1,3 +1,10 @@
+// Create 4x4 N‑up PDF using PdfFileEditor
+//
+// Loads a PDF, arranges its pages in a 4×4 N‑up layout with PdfFileEditor, and saves the result as
+// a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

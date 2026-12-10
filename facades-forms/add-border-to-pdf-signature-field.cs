@@ -1,3 +1,11 @@
+// Add Border and Decoration to PDF Signature Field
+//
+// Shows how to bind a PDF with Aspose.Pdf.Facades.FormEditor, configure a FormFieldFacade to
+// increase the signature field's border thickness and color, apply the decoration, and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

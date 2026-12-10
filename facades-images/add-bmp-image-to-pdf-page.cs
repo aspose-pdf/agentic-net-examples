@@ -1,3 +1,10 @@
+// Add BMP Image to Specific PDF Page using PdfFileMend
+//
+// Demonstrates how to bind an existing PDF, insert a BMP image onto page 16 at coordinates (50,50)
+// with optional size, and save the modified document using Aspose.Pdf.Facades.PdfFileMend.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

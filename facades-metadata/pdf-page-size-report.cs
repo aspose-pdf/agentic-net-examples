@@ -1,3 +1,10 @@
+// Generate PDF Page Size Report
+//
+// Loads a PDF, uses PdfFileInfo to obtain the page count, reads each page's width and height, and
+// writes the dimensions to a text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

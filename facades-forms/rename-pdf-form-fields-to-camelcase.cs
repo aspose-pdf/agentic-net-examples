@@ -1,3 +1,10 @@
+// Rename PDF Form Fields to camelCase
+//
+// The example reads all form field names from a PDF, converts each name to camelCase, and renames
+// the fields using Aspose.Pdf.Facades FormEditor, then saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

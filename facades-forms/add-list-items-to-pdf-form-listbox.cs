@@ -1,3 +1,10 @@
+// Add List Items to a PDF Form ListBox
+//
+// Shows how to bind an existing PDF, add "Morning" and "Afternoon" entries to a ListBox form field
+// named "Shift", and save the updated document using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

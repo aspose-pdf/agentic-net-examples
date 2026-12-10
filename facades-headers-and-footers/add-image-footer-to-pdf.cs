@@ -1,3 +1,11 @@
+// Add Image Footer to PDF Using PdfFileStamp
+//
+// Shows how to bind a PDF, create an image stamp from a FileStream, position it 40 points above the
+// bottom edge as a footer, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

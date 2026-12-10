@@ -1,3 +1,10 @@
+// Fill Hidden SessionID Field in PDF with GUID
+//
+// Shows how to load a PDF, locate a form field named "SessionID", assign a newly generated GUID to
+// it, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

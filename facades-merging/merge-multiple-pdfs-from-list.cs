@@ -1,3 +1,10 @@
+// Merge Multiple PDFs from a List File
+//
+// Shows how to read PDF file paths from a text file, verify their existence, and concatenate them
+// into a single PDF using Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

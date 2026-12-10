@@ -1,3 +1,10 @@
+// Copy Form Fields from Template PDF to Another PDF
+//
+// Demonstrates how to extract form field definitions from a template PDF and copy them into another
+// PDF using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

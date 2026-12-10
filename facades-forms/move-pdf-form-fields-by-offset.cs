@@ -1,3 +1,10 @@
+// Move PDF Form Fields by Offset
+//
+// Loads a PDF, iterates through all form fields, shifts each field's rectangle by a fixed (10,15)
+// point offset, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

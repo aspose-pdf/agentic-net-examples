@@ -1,3 +1,10 @@
+// Repair PDF and Convert Pages 2‑4 to JPEG Images
+//
+// Shows how to bind (repair) a PDF with PdfFileMend and then render pages 2 through 4 as separate
+// JPEG files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

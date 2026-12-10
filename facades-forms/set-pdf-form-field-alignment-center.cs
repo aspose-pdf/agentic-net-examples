@@ -1,3 +1,10 @@
+// Set PDF Form Field Alignment to Center
+//
+// Shows how to load a PDF, bind it with FormEditor, set the alignment of the "Comments" form field
+// to center, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

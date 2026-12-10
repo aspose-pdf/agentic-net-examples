@@ -1,3 +1,10 @@
+// Invert Title Field Colors Using FormEditor
+//
+// Binds a PDF to Aspose.Pdf.Facades.FormEditor, inverts the background and text colors of a
+// specific form field, adds a decorative border, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color used by FormEditor.Facade

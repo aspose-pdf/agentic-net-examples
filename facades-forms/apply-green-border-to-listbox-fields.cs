@@ -1,3 +1,10 @@
+// Apply Green Border to ListBox Form Fields with FormEditor
+//
+// Demonstrates loading a PDF, binding it to a FormEditor, setting the FormFieldFacade border color
+// to green, and decorating only ListBox fields before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,10 @@
+// Set PDF Language Property Using Tagged Content
+//
+// Demonstrates how to read basic PDF metadata with PdfFileInfo and set the document language to
+// "en-US" using the TaggedContent API, then save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

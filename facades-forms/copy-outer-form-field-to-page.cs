@@ -1,3 +1,10 @@
+// Copy Outer Form Field to Specific Page
+//
+// Shows how to bind a PDF, copy an outer form field from a template PDF onto a designated page, and
+// save the modified document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

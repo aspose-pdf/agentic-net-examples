@@ -1,3 +1,10 @@
+// Remove ListBox Option from PDF Form
+//
+// Shows how to load a PDF, locate a ListBox form field, delete a specific option, and save the
+// cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

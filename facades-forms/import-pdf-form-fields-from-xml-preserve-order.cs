@@ -1,3 +1,10 @@
+// Import PDF Form Fields from XML Preserving Field Order
+//
+// Shows how to load a PDF, import form field values from an XML file using the Form facade, and
+// save the updated PDF while keeping the original field order.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

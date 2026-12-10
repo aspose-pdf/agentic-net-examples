@@ -1,3 +1,10 @@
+// Set Required Attribute on PDF Form Field
+//
+// Demonstrates how to bind a PDF to FormEditor, set the Required property flag on a form field, and
+// save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

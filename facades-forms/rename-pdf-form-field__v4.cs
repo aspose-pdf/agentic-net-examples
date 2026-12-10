@@ -1,3 +1,10 @@
+// Rename PDF Form Field Using FormEditor
+//
+// Demonstrates how to load a PDF, bind it to the FormEditor facade, rename a form field, and save
+// the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Extract and Sort PDF Form Field Names Descending
+//
+// Demonstrates how to load a PDF using Aspose.Pdf.Facades.Form, retrieve all form field names, sort
+// them in descending order, and write the sorted list to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

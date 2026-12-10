@@ -1,3 +1,10 @@
+// Add and Replace Image in PDF using PdfFileMend
+//
+// Shows how to bind a PDF, add an image at specific page coordinates, and replace it by adding
+// another image at the same location using Aspose.Pdf.Facades.PdfFileMend.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

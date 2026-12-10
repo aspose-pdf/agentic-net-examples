@@ -1,3 +1,10 @@
+// Apply Italic Font and Gray Background to PDF Form Footer
+//
+// Shows how to locate a PDF form field named "Footer" and style it with an italic Arial font and a
+// light gray background using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

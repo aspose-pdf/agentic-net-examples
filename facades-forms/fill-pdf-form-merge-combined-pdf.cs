@@ -1,3 +1,10 @@
+// Fill PDF Form with DataTable and Merge into Combined PDF
+//
+// Demonstrates creating a DataTable that matches PDF form fields, using AutoFiller to populate a
+// template for each record, and merging the filled PDFs into a single combined document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.Collections.Generic;

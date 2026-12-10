@@ -1,3 +1,10 @@
+// Attach JavaScript to PDF Form Field
+//
+// Shows how to use Aspose.Pdf's FormEditor facade to add a JavaScript action that clears a form
+// field when it receives focus.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

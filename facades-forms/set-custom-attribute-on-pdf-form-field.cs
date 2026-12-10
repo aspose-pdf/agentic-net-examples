@@ -1,3 +1,10 @@
+// Assign Custom Data Attribute to PDF Form Field
+//
+// Shows how to add a custom "data-id" attribute to a PDF form field by injecting a JavaScript
+// snippet with Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

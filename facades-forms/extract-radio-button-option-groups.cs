@@ -1,3 +1,10 @@
+// Extract Radio Button Option Groups from PDF
+//
+// Loads a PDF, enumerates all radio‑button option fields, groups them by their field name, and
+// writes each option's name and value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

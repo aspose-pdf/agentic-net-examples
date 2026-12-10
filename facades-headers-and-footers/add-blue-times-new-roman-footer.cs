@@ -1,3 +1,11 @@
+// Add Blue Times New Roman Footer to PDF
+//
+// Demonstrates binding an existing PDF with PdfFileStamp, creating a blue Times New Roman footer
+// using FormattedText, adding it to each page with a 30‑point bottom margin, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Fill PDF AcroForm from DataTable using AutoFiller
+//
+// Demonstrates binding a PDF template to Aspose.Pdf.Facades.AutoFiller, importing field values from
+// a DataTable, and saving the populated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

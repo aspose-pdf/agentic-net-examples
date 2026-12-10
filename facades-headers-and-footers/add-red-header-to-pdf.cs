@@ -1,3 +1,11 @@
+// Add Red Header to PDF Using PdfFileStamp
+//
+// Shows how to bind a PDF with PdfFileStamp, create a red Arial header via FormattedText, add it
+// with a 20‑point top margin, and save the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

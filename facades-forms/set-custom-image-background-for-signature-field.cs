@@ -1,3 +1,10 @@
+// Apply Custom Image Background to PDF Signature Field
+//
+// Shows how to set a custom visual appearance with an image background for a PDF signature field
+// using Aspose.Pdf Facades API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

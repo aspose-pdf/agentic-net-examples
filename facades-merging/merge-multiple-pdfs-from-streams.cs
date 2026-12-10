@@ -1,3 +1,10 @@
+// Merge Multiple PDFs from Streams
+//
+// Demonstrates how to ensure source PDFs exist, load them into a Stream[] array, concatenate the
+// documents with PdfFileEditor, and output the merged PDF via a MemoryStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

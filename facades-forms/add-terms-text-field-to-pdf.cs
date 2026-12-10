@@ -1,3 +1,10 @@
+// Add Terms Text Field to PDF
+//
+// Demonstrates loading an existing PDF, creating a TextBoxField named "Terms", setting its font to
+// Arial, adding it to the document's form, and saving the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

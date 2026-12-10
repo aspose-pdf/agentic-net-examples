@@ -1,3 +1,10 @@
+// Concatenate PDFs and Add Page Number Stamps
+//
+// Shows how to merge two PDF files using PdfFileEditor and then stamp each page with its page
+// number using TextStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

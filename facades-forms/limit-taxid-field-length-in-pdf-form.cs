@@ -1,3 +1,10 @@
+// Limit TaxID Field Length in PDF Form
+//
+// Demonstrates loading a PDF form, binding it with FormEditor, setting a maximum character limit
+// for the "TaxID" field, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

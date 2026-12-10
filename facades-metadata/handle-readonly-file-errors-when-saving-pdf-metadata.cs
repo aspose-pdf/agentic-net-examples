@@ -1,3 +1,11 @@
+// Update PDF Metadata with Read‑Only File Handling
+//
+// Demonstrates how to modify PDF document information using Aspose.Pdf.Facades and gracefully
+// handle an IOException caused by a read‑only file attribute, including clearing the attribute and
+// retrying.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

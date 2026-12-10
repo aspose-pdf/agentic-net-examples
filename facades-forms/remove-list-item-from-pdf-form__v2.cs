@@ -1,3 +1,10 @@
+// Remove List Item from PDF Form Using FormEditor
+//
+// Demonstrates how to bind a PDF, delete a specific list box item (Canada) from the CountryList
+// field, and save the modified document using Aspose.Pdf FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

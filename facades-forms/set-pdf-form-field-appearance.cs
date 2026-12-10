@@ -1,3 +1,10 @@
+// Set PDF Form Field Appearance Using FormEditor
+//
+// Shows how to load a PDF with FormEditor, change the appearance of a form field using
+// AnnotationFlags, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

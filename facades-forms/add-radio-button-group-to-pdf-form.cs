@@ -1,3 +1,10 @@
+// Add Radio Button Group to PDF Form
+//
+// Shows how to insert a radio button group named PaymentMethod with "Credit" and "PayPal" options
+// on page 3 of an existing PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

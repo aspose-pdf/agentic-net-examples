@@ -1,3 +1,10 @@
+// Check PDF Encryption Status and Save Result
+//
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, determine whether it is
+// encrypted, and write the boolean result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

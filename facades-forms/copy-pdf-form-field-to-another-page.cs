@@ -1,3 +1,10 @@
+// Copy PDF Form Field to Another Page
+//
+// Shows how to read a form field value using the Form facade and add a new text field with the same
+// value on a different page using FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

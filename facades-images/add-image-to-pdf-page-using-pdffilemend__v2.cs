@@ -1,3 +1,10 @@
+// Add Image to Specific PDF Page Using PdfFileMend
+//
+// Demonstrates loading a PDF, inserting an image onto page six with PdfFileMend while specifying a
+// placement rectangle, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

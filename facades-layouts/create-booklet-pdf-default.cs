@@ -1,3 +1,10 @@
+// Create Booklet PDF with Default Settings
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to convert an existing PDF into a
+// booklet using the default settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

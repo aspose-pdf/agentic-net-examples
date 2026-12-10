@@ -1,3 +1,10 @@
+// Read and Update XMP Metadata in a PDF
+//
+// Shows how to bind a PDF to PdfXmpMetadata, retrieve existing XMP metadata, add a custom property
+// under a custom namespace, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

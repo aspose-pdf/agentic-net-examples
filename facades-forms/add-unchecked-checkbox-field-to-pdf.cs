@@ -1,3 +1,10 @@
+// Add Unchecked Checkbox Field to PDF Form
+//
+// Shows how to insert an unchecked checkbox named "AgreeTerms" on page 2 of an existing PDF using
+// the Aspose.Pdf Facades FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

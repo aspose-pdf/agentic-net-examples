@@ -1,3 +1,10 @@
+// Apply Custom Font to PDF Form Text Fields
+//
+// Shows how to load a PDF, iterate over its form fields, and set the Arial Bold font for all text
+// box fields using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

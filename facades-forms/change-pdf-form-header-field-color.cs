@@ -1,3 +1,10 @@
+// Change PDF Form Header Field Color Using FormEditor
+//
+// Shows how to open a PDF with FormEditor, set the border and background color of a specific form
+// field to blue, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,10 @@
+// Copy Form Field to Another Page in PDF
+//
+// Shows how to load a PDF, retrieve a TextBoxField, create a duplicate of that field on a different
+// page, and save the combined document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

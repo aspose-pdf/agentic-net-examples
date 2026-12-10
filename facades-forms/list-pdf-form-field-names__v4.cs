@@ -1,3 +1,10 @@
+// List PDF Form Field Names and Save to Text File
+//
+// Shows how to load a PDF using Aspose.Pdf.Facades.Form, retrieve all form field names, and write
+// them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

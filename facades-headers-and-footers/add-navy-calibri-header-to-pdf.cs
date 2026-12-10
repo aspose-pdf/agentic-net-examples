@@ -1,3 +1,11 @@
+// Add Navy Calibri Header to PDF
+//
+// Loads an existing PDF, creates a navy Calibri header using FormattedText, adds it with a top
+// margin of 18 points via PdfFileStamp, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

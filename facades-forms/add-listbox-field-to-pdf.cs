@@ -1,3 +1,10 @@
+// Add ListBox Field to PDF Using FormEditor
+//
+// Shows how to bind an existing PDF with FormEditor, create a ListBox form field on page three,
+// populate it with items, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

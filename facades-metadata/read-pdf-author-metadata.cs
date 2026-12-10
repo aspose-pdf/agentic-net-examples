@@ -1,3 +1,10 @@
+// Read PDF Author Metadata with PdfFileInfo
+//
+// Demonstrates how to open a PDF file using Aspose.Pdf.Facades.PdfFileInfo and retrieve the Author
+// metadata property, outputting it to the console.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

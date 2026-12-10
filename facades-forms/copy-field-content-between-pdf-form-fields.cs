@@ -1,3 +1,10 @@
+// Copy Form Field Value Between PDF Fields
+//
+// Shows how to read a value from one PDF form field and write it to another field in the same
+// document using Aspose.Pdf.Facades.Form.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

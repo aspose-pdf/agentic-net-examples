@@ -1,3 +1,10 @@
+// Replace Images in PDF with PdfContentEditor
+//
+// Demonstrates how to bind an existing PDF, replace specific images on given pages using
+// PdfContentEditor, and save the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

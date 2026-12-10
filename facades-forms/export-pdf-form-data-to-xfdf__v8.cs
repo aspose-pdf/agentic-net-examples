@@ -1,3 +1,10 @@
+// Export PDF Form Data to XFDF using Aspose.Pdf.Facades.Form
+//
+// Demonstrates how to bind a PDF document to the Aspose.Pdf.Facades.Form class and export its form
+// field values to an XFDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,11 @@
+// Capture, Update, and Audit PDF Metadata with CSV
+//
+// The example reads a PDF's original metadata using PdfFileInfo, updates the metadata via
+// Document.Info, saves the modified PDF, and logs both original and new values to a CSV file for
+// auditing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

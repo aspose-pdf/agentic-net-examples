@@ -1,3 +1,10 @@
+// Rename ListBox Field in PDF Form
+//
+// Demonstrates loading a PDF, checking for a specific form field, renaming the ListBox field using
+// FormEditor, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

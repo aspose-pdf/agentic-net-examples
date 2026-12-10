@@ -1,3 +1,10 @@
+// Extract List/Combo Box Options from a PDF Form
+//
+// Loads a PDF form, locates a list or combo box field named SurveyQ, retrieves all selectable
+// options, and writes them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

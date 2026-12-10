@@ -1,3 +1,10 @@
+// Update PDF Title Metadata with PdfFileInfo
+//
+// Demonstrates how to modify the Title property of a PDF using Aspose.Pdf.Facades.PdfFileInfo and
+// save the updated metadata to a new file without re‑saving the whole document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

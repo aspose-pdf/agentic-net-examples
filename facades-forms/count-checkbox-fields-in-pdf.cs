@@ -1,3 +1,10 @@
+// Count Checkbox Fields in a PDF and Save to Text File
+//
+// Loads a PDF document, counts the checkbox form fields using Aspose.Pdf.Forms, and writes the
+// total count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

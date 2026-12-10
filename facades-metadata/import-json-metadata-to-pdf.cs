@@ -1,3 +1,10 @@
+// Import JSON Metadata and Apply to PDFs
+//
+// Reads a JSON file containing PDF metadata entries and applies the specified title, author,
+// subject, keywords, and creation date to each PDF using Aspose.Pdf.Facades.PdfFileInfo.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

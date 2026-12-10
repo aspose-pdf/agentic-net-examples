@@ -1,3 +1,10 @@
+// Rename PDF Form Field Using FormEditor
+//
+// Loads a PDF, checks for a form field named 'Address', renames it to 'StreetAddress' with
+// FormEditor, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

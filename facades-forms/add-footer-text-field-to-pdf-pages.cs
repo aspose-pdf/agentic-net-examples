@@ -1,3 +1,11 @@
+// Add Footer Text Field to Each PDF Page
+//
+// Demonstrates how to bind an existing PDF with Aspose.Pdf.Facades.FormEditor, add a single‑line
+// footer text field to every page, set its alignment to justified, and save the result as
+// Footer.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

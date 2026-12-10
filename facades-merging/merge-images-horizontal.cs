@@ -1,3 +1,10 @@
+// Merge Multiple Images Horizontally into a JPEG
+//
+// Demonstrates how to combine several image streams into a single JPEG image arranged side‑by‑side
+// using Aspose.Pdf's PdfConverter.MergeImages method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

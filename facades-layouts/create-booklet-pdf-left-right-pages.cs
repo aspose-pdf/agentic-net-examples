@@ -1,3 +1,10 @@
+// Create Booklet PDF Using Left/Right Page Arrays
+//
+// Shows how to use Aspose.Pdf.Facades.PdfFileEditor to generate a booklet PDF by providing custom
+// left‑hand and right‑hand page order through FileStream objects.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

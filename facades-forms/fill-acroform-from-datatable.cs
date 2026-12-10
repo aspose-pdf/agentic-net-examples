@@ -1,3 +1,10 @@
+// Fill AcroForm Template from DataTable and Save to PDF
+//
+// Shows how to bind an AcroForm PDF template, import field values from a synthetic DataTable using
+// AutoFiller, and write the filled PDF to a file via a MemoryStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

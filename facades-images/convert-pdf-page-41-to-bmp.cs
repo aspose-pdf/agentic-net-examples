@@ -1,3 +1,10 @@
+// Convert PDF Page 41 to BMP using PdfConverter
+//
+// Shows how to bind a PDF with Aspose.Pdf.Facades.PdfConverter, render page 41 to a TIFF at 150
+// DPI, and then convert the TIFF to a BMP file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

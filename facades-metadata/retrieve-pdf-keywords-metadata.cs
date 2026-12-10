@@ -1,3 +1,10 @@
+// Read PDF Keywords Metadata with PdfFileInfo
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to retrieve the Keywords metadata field
+// from a PDF without loading the full document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

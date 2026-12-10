@@ -1,3 +1,10 @@
+// Add Rectangle and JavaScript Submit Link to PDF
+//
+// Loads a PDF, draws a visible black rectangle on page two using a SquareAnnotation, overlays a
+// JavaScript link that submits form data to a URL, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

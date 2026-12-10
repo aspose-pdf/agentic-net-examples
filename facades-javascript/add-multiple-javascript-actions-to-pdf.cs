@@ -1,3 +1,10 @@
+// Add Multiple JavaScript Actions to PDF
+//
+// Shows how to combine several JavaScript statements into a single OpenAction for a PDF document
+// using Aspose.Pdf and save the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

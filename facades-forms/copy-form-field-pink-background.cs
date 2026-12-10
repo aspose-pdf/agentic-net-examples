@@ -1,3 +1,10 @@
+// Copy Form Field and Apply Pink Background with FormEditor
+//
+// Shows how to bind a PDF, duplicate a form field onto a specific page, reposition it, set a pink
+// background, and save the modified document using Aspose.Pdf FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

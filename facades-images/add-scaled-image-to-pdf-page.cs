@@ -1,3 +1,10 @@
+// Add Scaled Image to Specific PDF Page
+//
+// Demonstrates loading a PDF, inserting an image onto page four with custom width and height using
+// PdfFileMend, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

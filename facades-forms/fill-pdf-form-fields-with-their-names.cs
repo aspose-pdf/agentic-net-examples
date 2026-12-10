@@ -1,3 +1,10 @@
+// Fill PDF Form Fields with Their Names using Aspose.Pdf.Facades
+//
+// Shows how to bind a PDF with the Form facade, iterate over all form fields, fill each field with
+// its own name, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

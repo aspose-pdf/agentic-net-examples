@@ -1,3 +1,10 @@
+// Read Custom PDF Metadata Safely
+//
+// Shows how to load a PDF with Aspose.Pdf, verify the presence of a custom metadata key, and read
+// its value only if it exists.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Copy PDF Form Field to New Field on First Page
+//
+// Demonstrates loading a PDF, binding a FormEditor, copying an inner form field to a new field on
+// page 1, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

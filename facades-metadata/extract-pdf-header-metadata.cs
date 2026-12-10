@@ -1,3 +1,10 @@
+// Extract PDF Header Metadata to Text File
+//
+// Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, reads the Header dictionary, and writes each
+// metadata key‑value pair to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

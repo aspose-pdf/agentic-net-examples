@@ -1,3 +1,10 @@
+// Fill AcroForm Template from DataTable and Save Combined PDF
+//
+// Demonstrates how to bind an AcroForm PDF, import multiple DataTable rows with case‑matching field
+// names using AutoFiller, and save the result as a single combined PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

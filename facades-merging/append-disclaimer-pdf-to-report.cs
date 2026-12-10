@@ -1,3 +1,10 @@
+// Append Disclaimer PDF to Report
+//
+// Shows how to load a report PDF and a disclaimer PDF with Aspose.Pdf, append the disclaimer pages
+// to the end of the report, and save the merged document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Document class for PDF manipulation

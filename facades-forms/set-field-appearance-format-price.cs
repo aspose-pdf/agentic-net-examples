@@ -1,3 +1,10 @@
+// Set Price Field Appearance in PDF Form
+//
+// Demonstrates using the FormEditor facade to bind a PDF, set the appearance of the "Price" form
+// field with SetFieldAppearance, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

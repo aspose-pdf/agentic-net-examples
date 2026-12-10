@@ -1,3 +1,10 @@
+// Export PDF Form Field Border Thickness to JSON
+//
+// Loads a PDF, reads each form field's border width, and writes the field names with their
+// thickness values to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

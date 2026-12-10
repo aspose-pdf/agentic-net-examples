@@ -1,3 +1,10 @@
+// Set Form Field Appearance Using FormEditor
+//
+// Loads a PDF, uses the FormEditor facade to set the appearance flags of the "Comments" form field
+// (making it printable), and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

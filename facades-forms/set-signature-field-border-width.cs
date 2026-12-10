@@ -1,3 +1,10 @@
+// Set Border Width for PDF Form Field
+//
+// Demonstrates how to apply a custom border thickness of 2 points to a specific form field
+// (Signature) in a PDF using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

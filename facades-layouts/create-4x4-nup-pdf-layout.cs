@@ -1,3 +1,10 @@
+// Create 4x4 N-up PDF Layout
+//
+// Demonstrates using Aspose.Pdf.Facades.PdfFileEditor to generate a PDF with a 4‑by‑4 N‑up layout
+// (four rows and four columns) from an existing document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

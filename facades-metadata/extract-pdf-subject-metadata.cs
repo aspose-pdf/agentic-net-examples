@@ -1,3 +1,10 @@
+// Extract PDF Subject Metadata to Text File
+//
+// Shows how to open a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the Subject metadata property,
+// and write it to a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

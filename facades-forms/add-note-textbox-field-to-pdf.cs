@@ -1,3 +1,10 @@
+// Add Note TextBox Field to PDF
+//
+// Demonstrates opening an existing PDF, creating a multiline TextBox form field as a note,
+// customizing its appearance, adding it to the form, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,10 @@
+// Merge PDFs without Bookmarks Using PdfFileEditor
+//
+// Demonstrates how to concatenate two PDF files while disabling the copying of outlines (bookmarks)
+// using Aspose.Pdf.Facades.PdfFileEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

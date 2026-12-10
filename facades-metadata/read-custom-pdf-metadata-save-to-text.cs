@@ -1,3 +1,10 @@
+// Read Custom PDF Metadata and Save to Text File
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, retrieve a custom metadata value using
+// GetMetaInfo, and write that value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

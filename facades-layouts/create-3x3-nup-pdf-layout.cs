@@ -1,3 +1,10 @@
+// Create 3x3 N-up PDF Layout
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to combine nine pages into a single page
+// arranged in three rows and three columns with the MakeNUp method.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

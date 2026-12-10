@@ -1,3 +1,10 @@
+// Change PDF Form Field Background Color Using FormEditor
+//
+// Shows how to load a PDF, configure a FormFieldFacade with a custom background color, apply it to
+// the "Summary" form field using FormEditor, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

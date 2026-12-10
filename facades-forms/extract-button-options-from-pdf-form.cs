@@ -1,3 +1,10 @@
+// Extract Button Option Values from PDF Form
+//
+// Demonstrates how to load a PDF, enumerate choice fields (list boxes, combo boxes, radio buttons),
+// retrieve each option's display name and export value, and write the results to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

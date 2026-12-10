@@ -1,3 +1,10 @@
+// Add Text Field with Appearance Flag to PDF
+//
+// Demonstrates how to open an existing PDF, add a single‑line text field named "Notes" using
+// FormEditor, set an appearance flag via AnnotationFlags, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

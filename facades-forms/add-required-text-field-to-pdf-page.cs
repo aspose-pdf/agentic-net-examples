@@ -1,3 +1,10 @@
+// Add Required Text Field to PDF Page Using FormEditor
+//
+// Demonstrates how to bind a PDF with FormEditor, add a required text field named "ApplicantName"
+// on page three, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

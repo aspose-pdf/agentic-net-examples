@@ -1,3 +1,10 @@
+// Add and Enumerate XMP Metadata in a PDF
+//
+// Demonstrates how to bind a PDF to the PdfXmpMetadata facade, register namespaces, add or replace
+// XMP properties, save the PDF, and then read back and list all leaf metadata elements.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

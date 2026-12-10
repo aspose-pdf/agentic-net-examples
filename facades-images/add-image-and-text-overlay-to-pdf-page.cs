@@ -1,3 +1,10 @@
+// Add Image and Text Overlay to PDF Page with PdfFileMend
+//
+// Shows how to bind an existing PDF, place an image on page 33 at (250,250) and add formatted text
+// overlay using the PdfFileMend facade, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

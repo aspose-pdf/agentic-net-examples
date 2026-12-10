@@ -1,3 +1,11 @@
+// Add Header to PDF Using PdfFileStamp
+//
+// Demonstrates how to bind an existing PDF, create formatted header lines with specific margins,
+// add them as headers, and save the stamped PDF using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

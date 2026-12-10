@@ -1,3 +1,10 @@
+// Update PDF Metadata with a Version Field
+//
+// Loads an existing PDF, adds or updates a custom metadata entry named "Version" while preserving
+// all other metadata, and saves the result to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

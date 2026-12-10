@@ -1,3 +1,10 @@
+// Increase Header Field Font Size and Decorate PDF Form
+//
+// Shows how to bind a PDF with FormEditor, configure a facade to enlarge and style the Header form
+// field, apply the decoration, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // System.Drawing.Color, System.Drawing.FontStyle

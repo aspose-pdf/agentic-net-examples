@@ -1,3 +1,10 @@
+// Add Confirmation Dialog to Submit Button in PDF Form
+//
+// Demonstrates locating a button field in a PDF form and attaching a JavaScript action that shows a
+// confirmation dialog before submitting the form.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

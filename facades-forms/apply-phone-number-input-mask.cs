@@ -1,3 +1,10 @@
+// Set Input Mask on PDF Form Field
+//
+// Demonstrates how to apply an input mask to a PDF form field by attaching a JavaScript snippet
+// using Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

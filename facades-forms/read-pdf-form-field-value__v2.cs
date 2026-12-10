@@ -1,3 +1,10 @@
+// Read PDF Form Field Value and Save to Text File
+//
+// Shows how to bind a PDF form with Aspose.Pdf.Facades.Form, get the current value of a specific
+// field, and write that value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

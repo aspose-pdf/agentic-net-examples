@@ -1,3 +1,10 @@
+// Create 2×2 N‑up PDF Layout
+//
+// Shows how to generate a PDF with a 2‑by‑2 N‑up layout (2 rows, 2 columns) using
+// Aspose.Pdf.Facades.PdfFileEditor.MakeNUp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

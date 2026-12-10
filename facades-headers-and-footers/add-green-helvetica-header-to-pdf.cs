@@ -1,3 +1,11 @@
+// Add Green Helvetica Header to PDF using PdfFileStamp
+//
+// Demonstrates loading a PDF with PdfFileStamp, creating a green Helvetica header using
+// FormattedText with a top margin, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color

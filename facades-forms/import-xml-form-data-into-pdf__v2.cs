@@ -1,3 +1,10 @@
+// Import XML Form Data into PDF using Aspose.Pdf.Facades.Form
+//
+// Demonstrates how to bind an existing PDF, import form field values from an XML file, and save the
+// populated PDF using the Aspose.Pdf.Facades.Form class.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

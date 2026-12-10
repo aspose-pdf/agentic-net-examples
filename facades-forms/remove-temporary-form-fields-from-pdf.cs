@@ -1,3 +1,11 @@
+// Remove Temporary Form Fields from PDF
+//
+// Demonstrates how to delete form fields whose names start with "Temp_" from a PDF using
+// Aspose.Pdf.Facades. The example loads the document, identifies temporary fields, removes them,
+// and saves the cleaned PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

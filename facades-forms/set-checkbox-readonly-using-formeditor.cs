@@ -1,3 +1,10 @@
+// Set Checkbox to Read‑Only Using FormEditor
+//
+// Shows how to load a PDF, set a checkbox form field to read‑only using the PropertyFlag enum with
+// FormEditor, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

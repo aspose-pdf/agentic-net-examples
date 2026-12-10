@@ -1,3 +1,10 @@
+// Align and Decorate Text Form Fields in PDF
+//
+// Shows how to load a PDF with FormEditor, set left alignment and visual styling via
+// FormFieldFacade, decorate all text box fields, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

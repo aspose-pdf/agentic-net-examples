@@ -1,3 +1,11 @@
+// Set and Verify PDF Author Metadata
+//
+// Demonstrates loading a PDF with PdfFileInfo, setting the Author metadata, saving the modified
+// file, reloading it to verify the Author value, and writing the verification result to a text
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

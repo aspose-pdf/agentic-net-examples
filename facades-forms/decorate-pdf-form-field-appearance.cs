@@ -1,3 +1,10 @@
+// Decorate PDF Form Field with Custom Appearance
+//
+// Demonstrates using Aspose.Pdf Facades to apply a custom border color, background shade, and font
+// style to an existing form field named "CustomerName" in a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

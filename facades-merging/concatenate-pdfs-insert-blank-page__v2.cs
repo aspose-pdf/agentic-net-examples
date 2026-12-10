@@ -1,3 +1,10 @@
+// Concatenate PDFs and Insert a Blank Page
+//
+// Demonstrates how to merge two PDF files using PdfFileEditor, then load the merged document,
+// insert a blank page at its midpoint, and save the final PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

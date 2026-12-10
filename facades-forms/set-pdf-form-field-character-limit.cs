@@ -1,3 +1,10 @@
+// Set Character Limit for PDF Form Field Using FormEditor
+//
+// Shows how to load a PDF, restrict a form field (zipCode) to a maximum of five characters with
+// FormEditor.SetFieldLimit, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;   // FormEditor is in this namespace

@@ -1,3 +1,10 @@
+// Add JavaScript Open Action to PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, attach a JavaScript action that runs when the document
+// is opened, and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;

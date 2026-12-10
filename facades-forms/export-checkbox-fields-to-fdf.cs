@@ -1,3 +1,10 @@
+// Export Checkbox Field Definitions to FDF
+//
+// Shows how to load a PDF, iterate its form fields, select only checkbox fields, and write their
+// definitions to an FDF file using a simple custom writer.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

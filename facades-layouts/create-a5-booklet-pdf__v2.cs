@@ -1,3 +1,10 @@
+// Create A5 Booklet PDF Using PdfFileEditor
+//
+// Shows how to open a PDF via FileStream and use Aspose.Pdf.Facades.PdfFileEditor.MakeBooklet to
+// generate an A5 booklet saved as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

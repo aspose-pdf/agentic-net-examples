@@ -1,3 +1,10 @@
+// Replace PNG Image on PDF Page with BMP
+//
+// Shows how to delete an existing PNG image on a specific PDF page and insert a BMP image at
+// defined coordinates using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

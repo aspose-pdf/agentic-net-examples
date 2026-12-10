@@ -1,3 +1,10 @@
+// Create Custom Booklet PDF with A5 Page Size
+//
+// Shows how to load a PDF, define custom left/right page ordering, and use
+// PdfFileEditor.MakeBooklet to generate a booklet with A5 pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

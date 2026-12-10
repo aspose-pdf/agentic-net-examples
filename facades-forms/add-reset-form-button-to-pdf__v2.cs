@@ -1,3 +1,10 @@
+// Add Reset Form Button to PDF Using FormEditor
+//
+// Shows how to bind a source PDF, add a push‑button field on page 2, attach JavaScript to reset the
+// form, and save the result with Aspose.Pdf.Facades.FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

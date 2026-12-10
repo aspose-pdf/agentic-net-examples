@@ -1,3 +1,10 @@
+// Set Date Field to Read‑Only in PDF Form
+//
+// Shows how to bind an existing PDF form, mark the "Date" field as read‑only using PropertyFlag,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // FormEditor and PropertyFlag are defined here
