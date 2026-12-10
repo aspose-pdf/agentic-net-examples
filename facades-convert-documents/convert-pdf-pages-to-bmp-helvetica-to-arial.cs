@@ -1,3 +1,11 @@
+// Convert PDF Pages 5-7 to BMP with Helvetica to Arial Substitution
+//
+// The example loads a PDF, applies a Helvetica‑to‑Arial font substitution, and renders pages 5
+// through 7 as BMP images at 300 DPI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

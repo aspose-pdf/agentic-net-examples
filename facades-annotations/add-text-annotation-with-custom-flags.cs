@@ -1,3 +1,10 @@
+// Add Custom Annotation Flags to PDF
+//
+// Demonstrates how to load a PDF, retrieve an annotation, combine existing flags with standard and
+// user‑defined custom flags, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

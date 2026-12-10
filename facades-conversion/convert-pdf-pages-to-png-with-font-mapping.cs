@@ -1,3 +1,10 @@
+// Convert PDF Pages 3-6 to PNG with Custom Font Mapping
+//
+// Shows how to load a PDF with PdfConverter, apply a custom font substitution, set rendering
+// resolution, and convert pages 3 through 6 into PNG images using an intermediate TIFF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

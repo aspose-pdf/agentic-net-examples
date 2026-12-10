@@ -1,3 +1,10 @@
+// Merge Multiple XFDF Annotations into a PDF
+//
+// Shows how to bind a PDF with PdfAnnotationEditor, import annotations from several XFDF files, and
+// save the merged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

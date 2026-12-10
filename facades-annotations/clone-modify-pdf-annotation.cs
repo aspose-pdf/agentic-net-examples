@@ -1,3 +1,10 @@
+// Clone and Modify PDF Annotation
+//
+// Shows how to clone an existing annotation on a PDF page, adjust its properties, and add the
+// cloned annotation back to the same page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

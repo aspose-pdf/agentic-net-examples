@@ -1,3 +1,10 @@
+// Add Chapter and Section Bookmarks to PDF
+//
+// Demonstrates loading a PDF, creating a parent bookmark for Chapter 7 and child bookmarks for
+// Sections 7.1 and 7.2, then saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

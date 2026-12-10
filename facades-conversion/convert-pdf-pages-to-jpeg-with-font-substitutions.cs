@@ -1,3 +1,10 @@
+// Convert PDF Pages to JPEG with Font Substitutions
+//
+// The example loads a PDF, registers missing‑font substitutions via FontRepository, and converts
+// the first three pages to JPEG images using JpegDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;                     // Document class

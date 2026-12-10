@@ -1,3 +1,10 @@
+// Add Multiple Bookmarks to PDF
+//
+// Shows how to bind an existing PDF, create several page bookmarks, and save the updated file using
+// Aspose.Pdf's PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

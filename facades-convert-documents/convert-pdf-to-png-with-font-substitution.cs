@@ -1,3 +1,11 @@
+// Convert PDF to PNG with Font Substitution
+//
+// Demonstrates how to render each page of a PDF as a PNG image while substituting missing Helvetica
+// fonts with Times New Roman using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

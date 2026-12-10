@@ -1,3 +1,10 @@
+// Convert PDF Pages 1-5 to GIF Using PdfConverter
+//
+// Shows how to load a PDF, bind it with PdfConverter, set the CropBox resolution to 72 DPI, and
+// convert the first five pages into GIF images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

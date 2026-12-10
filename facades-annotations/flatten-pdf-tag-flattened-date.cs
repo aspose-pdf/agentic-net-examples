@@ -1,3 +1,10 @@
+// Flatten PDF and Add Flatten Date Metadata
+//
+// Loads a PDF, flattens its annotations and form fields, adds a custom metadata entry "FlattenDate"
+// with the current UTC timestamp, updates the standard modification date, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Bookmark to PDF Using PdfBookmarkEditor
+//
+// Shows how to bind an existing PDF, create a page bookmark, and save the updated file with
+// Aspose.Pdf's PdfBookmarkEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

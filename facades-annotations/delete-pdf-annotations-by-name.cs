@@ -1,3 +1,10 @@
+// Delete PDF Annotations by Name
+//
+// Shows how to remove specific PDF annotations using Aspose.Pdf.Facades by providing the annotation
+// name directly as a string literal or via a variable, then saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

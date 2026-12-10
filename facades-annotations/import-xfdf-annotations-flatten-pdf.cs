@@ -1,3 +1,10 @@
+// Import XFDF Annotations and Flatten PDF
+//
+// Demonstrates loading a PDF, importing annotations from an XFDF file, flattening those annotations
+// into the page content, and saving the resulting PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

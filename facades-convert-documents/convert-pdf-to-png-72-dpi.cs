@@ -1,3 +1,11 @@
+// Convert PDF to PNG Preview Images (72 DPI)
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and save each page as a PNG
+// image at 72 DPI for quick preview generation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Remove All Annotations from a PDF
+//
+// Shows how to bind a PDF with PdfAnnotationEditor, delete every annotation, and save the cleaned
+// document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

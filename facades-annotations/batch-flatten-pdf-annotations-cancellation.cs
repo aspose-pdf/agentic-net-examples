@@ -1,3 +1,10 @@
+// Batch Flatten PDF Annotations with Cancellation Support
+//
+// Demonstrates flattening annotations in multiple PDF files using Aspose.Pdf's PdfAnnotationEditor
+// while allowing the operation to be cancelled via a CancellationToken.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading;

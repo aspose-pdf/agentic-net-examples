@@ -1,3 +1,11 @@
+// Convert FDF to XML with FormDataConverter
+//
+// Demonstrates how to read an FDF file and convert its contents to XML using Aspose.Pdf's
+// FormDataConverter with FileStream handling, supporting file names that contain underscores and
+// hyphens.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

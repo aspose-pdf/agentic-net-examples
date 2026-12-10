@@ -1,3 +1,10 @@
+// Add Gray Italic Bookmarks to All PDF Pages
+//
+// Demonstrates loading a PDF, determining its page count, and using PdfBookmarkEditor to create
+// gray italic bookmarks for each page before saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using System.IO;

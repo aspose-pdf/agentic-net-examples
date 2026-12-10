@@ -1,3 +1,10 @@
+// Convert PDF Pages to High-Resolution JPEG with Font Substitution
+//
+// Demonstrates loading a PDF, configuring font substitution, setting a 300 DPI resolution, and
+// converting the first two pages to JPEG images using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

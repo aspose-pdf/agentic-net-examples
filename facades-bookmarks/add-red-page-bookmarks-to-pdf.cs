@@ -1,3 +1,10 @@
+// Add Red Page Bookmarks to PDF using PdfBookmarkEditor
+//
+// Demonstrates loading a PDF, creating a bookmark for each page with a red title color and no
+// style, and saving the updated document using Aspose.Pdf's PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

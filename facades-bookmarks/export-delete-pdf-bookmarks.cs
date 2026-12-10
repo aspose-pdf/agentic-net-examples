@@ -1,3 +1,10 @@
+// Export and Delete PDF Bookmarks with PdfBookmarkEditor
+//
+// Shows how to bind a PDF, export its bookmarks to an XML file, remove all bookmarks, and save the
+// resulting PDF using Aspose.Pdf.Facades.PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

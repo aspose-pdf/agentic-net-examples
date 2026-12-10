@@ -1,3 +1,11 @@
+// Batch Rename PDF Annotation Names with Standard Prefix
+//
+// Shows how to iterate through PDF pages and their annotations to prepend a standardized prefix to
+// each annotation name, processing all PDFs in a folder and saving the modified files using
+// Aspose.Pdf and the PdfContentEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

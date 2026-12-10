@@ -1,3 +1,10 @@
+// Merge PDF Annotations Without Overwriting Existing Ones
+//
+// Exports annotations from a source PDF to XFDF and imports them into another PDF while preserving
+// any existing annotations, demonstrating how to disable overwrite during import.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

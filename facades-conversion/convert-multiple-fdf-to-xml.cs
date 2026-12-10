@@ -1,3 +1,10 @@
+// Convert Multiple FDF Files to XML Using FormDataConverter
+//
+// Demonstrates how to batch‑convert all FDF files in a directory to XML files with matching
+// filenames using Aspose.Pdf's FormDataConverter.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

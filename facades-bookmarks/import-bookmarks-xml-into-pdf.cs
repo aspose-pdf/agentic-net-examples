@@ -1,3 +1,10 @@
+// Import Bookmarks from XML into PDF using PdfBookmarkEditor
+//
+// Shows how to bind an existing PDF, import a bookmark hierarchy from an XML file, and save the
+// updated PDF using Aspose.Pdf's PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

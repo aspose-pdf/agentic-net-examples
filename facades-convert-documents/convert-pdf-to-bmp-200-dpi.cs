@@ -1,3 +1,11 @@
+// Convert PDF Pages to BMP Images at 200 DPI
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages, and saving each page as
+// a BMP image using a 200 DPI resolution and the default CropBox.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

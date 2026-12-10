@@ -1,3 +1,10 @@
+// Delete an Annotation and Export Remaining Annotations to XFDF
+//
+// Shows how to bind a PDF with PdfAnnotationEditor, remove a specific annotation by name, and
+// export the remaining annotations from selected pages to an XFDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Add Bold Bookmarks to All PDF Pages
+//
+// Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating a bold bookmark for each
+// page, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

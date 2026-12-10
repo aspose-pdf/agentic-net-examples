@@ -1,3 +1,10 @@
+// Convert Specific PDF Pages to High‑Quality TIFF with Custom Font Mapping
+//
+// Demonstrates loading a PDF, adding a custom TrueType font substitution, setting a 300 DPI
+// resolution, and converting pages 5‑6 to separate high‑quality TIFF images using PdfConverter.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

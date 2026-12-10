@@ -1,3 +1,10 @@
+// Clone PDF Annotation, Change Its Color, and Add to Another Page
+//
+// Demonstrates how to clone an existing annotation from one page, modify its color, and place the
+// cloned annotation on a different page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Remove Link Annotations from PDF Pages
+//
+// Demonstrates how to delete all link annotations on a specific page range (pages 3‑7) of a PDF
+// using Aspose.Pdf and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

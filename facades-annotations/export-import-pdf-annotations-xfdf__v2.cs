@@ -1,3 +1,10 @@
+// Export and Import PDF Annotations via XFDF
+//
+// Demonstrates how to export annotations from a source PDF to an XFDF file and then import that
+// XFDF into another PDF to duplicate the annotation layout.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

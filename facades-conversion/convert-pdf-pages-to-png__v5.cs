@@ -1,3 +1,10 @@
+// Convert PDF Pages 2-4 to PNG Images
+//
+// Shows how to load a PDF with PdfConverter, set a page range (pages 2‑4), and convert each
+// selected page to a PNG image file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

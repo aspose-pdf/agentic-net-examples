@@ -1,3 +1,11 @@
+// Convert PDF to PNG with Font Substitution
+//
+// Demonstrates converting each page of a PDF to PNG images while registering simple font
+// substitutions for any missing fonts before conversion.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

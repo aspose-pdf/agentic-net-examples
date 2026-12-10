@@ -1,3 +1,10 @@
+// Add Line Annotation to PDF
+//
+// Shows how to load a PDF, create a default line annotation on page 1, and save the modified
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

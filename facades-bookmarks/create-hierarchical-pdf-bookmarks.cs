@@ -1,3 +1,10 @@
+// Create Hierarchical Bookmarks in a PDF
+//
+// Shows how to bind a PDF with PdfBookmarkEditor, build a root bookmark with child chapter entries,
+// and save the document with the new outline.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

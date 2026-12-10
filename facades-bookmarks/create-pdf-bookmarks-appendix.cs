@@ -1,3 +1,11 @@
+// Create PDF Bookmarks for Specific Pages
+//
+// Demonstrates loading a PDF with PdfBookmarkEditor, adding flat (and optionally hierarchical)
+// bookmarks for pages 22 and 24 titled "Appendix" and "Appendix B", and saving the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

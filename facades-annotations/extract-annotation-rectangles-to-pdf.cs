@@ -1,3 +1,10 @@
+// Extract Annotation Rectangles and Visualize as PDF Pages
+//
+// Loads a PDF, extracts the bounding rectangles of all annotations, and creates a new PDF where
+// each annotation is shown on its own page as a red rectangle with an optional type label.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

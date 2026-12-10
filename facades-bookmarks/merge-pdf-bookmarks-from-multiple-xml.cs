@@ -1,3 +1,10 @@
+// Merge PDF Bookmarks from Multiple XML Files
+//
+// Shows how to bind a PDF, import bookmark structures from two XML files, and save the combined
+// bookmark hierarchy using PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

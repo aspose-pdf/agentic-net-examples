@@ -1,3 +1,10 @@
+// Remove Free Text Annotations from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, locate FreeText annotations,
+// delete them, and save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Add File Attachment to PDF and Verify Embedded Files
+//
+// Demonstrates how to embed a file attachment into a PDF using Aspose.Pdf, save the document, and
+// then enumerate the EmbeddedFiles collection to confirm the attachment.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

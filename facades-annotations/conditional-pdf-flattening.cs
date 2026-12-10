@@ -1,3 +1,10 @@
+// Conditional PDF Flattening with Signature Preservation
+//
+// The example loads a PDF, checks for any digital signature fields, and only flattens the form when
+// no signatures are present, thereby preserving signature validity.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

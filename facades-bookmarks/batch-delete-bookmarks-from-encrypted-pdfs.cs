@@ -1,3 +1,10 @@
+// Batch Delete Bookmarks from Encrypted PDFs
+//
+// Shows how to open password‑protected PDF files, bind them to a PdfBookmarkEditor, delete all
+// existing bookmarks, and save the changes back to the original files in a batch operation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

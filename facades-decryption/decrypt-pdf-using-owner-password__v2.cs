@@ -1,3 +1,10 @@
+// Decrypt PDF Using Owner Password with Aspose.Pdf
+//
+// Demonstrates how to load an encrypted PDF by providing the owner password, decrypt it in memory,
+// and save the unencrypted version using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades decryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

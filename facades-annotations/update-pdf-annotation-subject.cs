@@ -1,3 +1,10 @@
+// Update PDF Annotation Subject
+//
+// Loads a PDF, accesses a specific annotation on page 2, changes its Subject property to "Updated",
+// and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

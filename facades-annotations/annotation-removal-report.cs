@@ -1,3 +1,10 @@
+// Generate Annotation Removal Report for PDF Files
+//
+// Counts and removes all annotations from each PDF in a folder, saves the cleaned PDFs, and creates
+// a CSV‑style report showing how many annotations were removed per file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

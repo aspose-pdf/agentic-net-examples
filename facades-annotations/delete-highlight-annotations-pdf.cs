@@ -1,3 +1,10 @@
+// Delete Highlight Annotations from PDF using PdfAnnotationEditor
+//
+// Shows how to load a PDF with PdfAnnotationEditor, remove all highlight annotations, and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

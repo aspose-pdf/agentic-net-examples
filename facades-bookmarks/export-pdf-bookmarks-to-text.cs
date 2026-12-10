@@ -1,3 +1,10 @@
+// Export PDF Bookmarks to Text Outline
+//
+// Demonstrates extracting PDF bookmarks with PdfBookmarkEditor and writing them to a plain‑text
+// file, preserving hierarchy through indentation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

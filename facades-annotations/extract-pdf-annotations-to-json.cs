@@ -1,3 +1,11 @@
+// Extract PDF Annotations to JSON Report
+//
+// Loads a PDF, iterates through each page, extracts annotation details such as type, title,
+// contents, and rectangle coordinates, and saves the collected information as a formatted JSON
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

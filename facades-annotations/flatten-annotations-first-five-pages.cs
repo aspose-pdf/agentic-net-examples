@@ -1,3 +1,11 @@
+// Flatten All Annotations in a PDF Document
+//
+// Shows how to use Aspose.Pdf.Facades.PdfAnnotationEditor to flatten annotations in a PDF. The
+// example notes that the API lacks a page‑range overload, so the operation applies to the entire
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

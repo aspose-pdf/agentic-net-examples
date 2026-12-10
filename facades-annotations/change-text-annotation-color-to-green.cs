@@ -1,3 +1,10 @@
+// Change Text Annotation Color to Green
+//
+// Shows how to load a PDF, locate a TextAnnotation on a page, set its color to green, and save the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

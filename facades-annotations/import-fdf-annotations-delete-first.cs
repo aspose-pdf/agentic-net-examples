@@ -1,3 +1,10 @@
+// Import FDF Annotations and Delete First Annotation on Page 1
+//
+// Demonstrates how to import annotations from an FDF file into a PDF using PdfAnnotationEditor,
+// remove the first annotation on the first page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF Pages to TIFF Images Using PdfConverter
+//
+// Loads a PDF, binds it to the PdfConverter facade, sets rendering resolution, and converts pages
+// 1‑2 to separate TIFF files while preserving form appearances.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

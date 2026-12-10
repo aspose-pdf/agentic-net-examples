@@ -1,3 +1,10 @@
+// Remove All Annotations from a PDF
+//
+// Demonstrates loading a PDF, binding a PdfAnnotationEditor, deleting all annotations, and saving
+// the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

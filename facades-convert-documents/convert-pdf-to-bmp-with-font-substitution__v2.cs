@@ -1,3 +1,11 @@
+// Convert PDF to BMP with Font Substitution
+//
+// Demonstrates loading a PDF, registering a Times New Roman to Calibri font substitution, and
+// converting each page to BMP images using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

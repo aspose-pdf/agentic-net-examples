@@ -1,3 +1,10 @@
+// Convert PDF Pages 2-4 to JPEG Images Preserving Form Appearance
+//
+// Loads a PDF, creates a JPEG device, and renders pages 2 through 4 to JPEG files while keeping the
+// visual appearance of form fields.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Change Line Annotation Color to Red
+//
+// Loads a PDF, locates the first line annotation on a specified page, changes its color to red, and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

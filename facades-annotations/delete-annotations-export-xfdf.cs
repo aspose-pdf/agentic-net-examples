@@ -1,3 +1,10 @@
+// Delete Specific Annotations and Export Remaining to XFDF
+//
+// The example removes all TextAnnotation objects from a PDF, saves the cleaned document, and then
+// exports the remaining annotations to an XFDF file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

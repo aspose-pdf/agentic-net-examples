@@ -1,3 +1,10 @@
+// Create JavaScript Bookmarks in PDF
+//
+// Shows how to add outline bookmarks with JavaScript actions to an existing PDF document using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

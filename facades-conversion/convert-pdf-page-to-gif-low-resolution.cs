@@ -1,3 +1,10 @@
+// Convert PDF Page to GIF with Low Resolution and Font Substitution
+//
+// Loads a PDF, substitutes missing fonts, sets a low 72 DPI resolution using PdfConverter, and
+// converts page 5 to a GIF image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

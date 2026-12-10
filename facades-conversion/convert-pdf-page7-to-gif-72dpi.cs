@@ -1,3 +1,10 @@
+// Convert PDF Page 7 to GIF with 72 DPI
+//
+// Shows how to bind a PDF, select page 7, set a 72 DPI resolution, and export the page as a GIF
+// image using PdfConverter.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

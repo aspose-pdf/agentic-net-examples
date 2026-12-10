@@ -1,3 +1,11 @@
+// Convert PDF Pages to JPEG Preview Images
+//
+// Shows how to load a PDF with Aspose.Pdf, define a page range (1‑3), and convert each page to a
+// JPEG image using a specific resolution and quality.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

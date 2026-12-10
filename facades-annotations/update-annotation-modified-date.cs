@@ -1,3 +1,10 @@
+// Update Annotation Modified Date to Current Time
+//
+// Demonstrates how to iterate through all markup annotations in a PDF and set their Modified
+// property to the current system time, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

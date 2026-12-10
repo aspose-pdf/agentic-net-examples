@@ -1,3 +1,11 @@
+// Extract PDF Annotation Details and Log to JSON
+//
+// The example loads a PDF, iterates through each page's annotations, extracts key properties (type,
+// title, contents, rectangle coordinates) and writes the collected information as indented JSON to
+// a log file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

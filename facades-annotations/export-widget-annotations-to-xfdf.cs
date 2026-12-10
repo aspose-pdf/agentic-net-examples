@@ -1,3 +1,10 @@
+// Export Widget Annotations from PDF to XFDF
+//
+// Demonstrates how to bind a PDF file with PdfAnnotationEditor and export widget (form field)
+// annotations from a specific page range to an XFDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

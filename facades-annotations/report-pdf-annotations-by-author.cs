@@ -1,3 +1,10 @@
+// Extract and Report PDF Annotations Grouped by Author
+//
+// Shows how to read all annotations from a PDF, determine the author from the
+// MarkupAnnotation.Title property, group them by author, and output a simple console report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

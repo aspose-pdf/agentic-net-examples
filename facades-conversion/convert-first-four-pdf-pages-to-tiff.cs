@@ -1,3 +1,10 @@
+// Convert First Four PDF Pages to TIFF Images
+//
+// Shows how to load a PDF with PdfConverter, limit the conversion to pages 1‑4, and save each of
+// those pages as separate TIFF files using the default workflow.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

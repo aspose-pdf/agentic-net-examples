@@ -1,3 +1,10 @@
+// Import Form Field Values from FDF into PDF
+//
+// Demonstrates how to load a PDF, import form field values from an FDF file using the Form facade,
+// and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

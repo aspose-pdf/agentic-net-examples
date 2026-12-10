@@ -1,3 +1,10 @@
+// Convert PDF Page to BMP Using CropBox and 72 DPI
+//
+// The example loads a PDF, sets a 72 DPI resolution, applies the CropBox coordinate type, and
+// converts page 5 to a BMP image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

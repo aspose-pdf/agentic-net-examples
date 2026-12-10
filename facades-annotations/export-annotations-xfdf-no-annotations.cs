@@ -1,3 +1,10 @@
+// Export Annotations to XFDF When PDF Has No Annotations
+//
+// Creates a minimal PDF without any annotations, uses PdfAnnotationEditor to export annotations to
+// an XFDF file, and verifies that a valid XFDF root element is produced.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

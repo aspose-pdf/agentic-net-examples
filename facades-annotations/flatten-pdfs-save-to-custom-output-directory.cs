@@ -1,3 +1,10 @@
+// Flatten PDF Form Fields and Save to Custom Directory
+//
+// Loads a PDF, flattens all form fields into static content, and saves the resulting file into a
+// user‑specified output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

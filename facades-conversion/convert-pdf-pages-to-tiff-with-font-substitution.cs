@@ -1,3 +1,10 @@
+// Convert PDF Pages 1-3 to TIFF with Font Substitution
+//
+// The example loads a PDF, adds a font substitution rule, selects pages 1 through 3, and converts
+// them into a multi‑page TIFF image using the PdfConverter facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

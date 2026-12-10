@@ -1,3 +1,10 @@
+// Validate PDF Integrity After Adding Text Annotation
+//
+// Loads a PDF, adds a text annotation, validates the document's integrity by attempting to save it
+// to a memory stream, and saves the file only if no corruption is detected.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF Pages to TIFF Starting from Page 3
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfConverter to convert all pages from a specified
+// start page (page 3) of a PDF into separate TIFF images with the default resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

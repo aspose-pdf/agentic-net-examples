@@ -1,3 +1,10 @@
+// Convert PDF Pages to BMP with Font Substitution
+//
+// Demonstrates loading a PDF using PdfConverter, configuring a font substitution, setting a page
+// range and resolution, and converting the selected pages to BMP images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

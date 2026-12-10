@@ -1,3 +1,10 @@
+// Delete All Annotations and Verify Removal
+//
+// The example counts PDF annotations before and after using Aspose.Pdf, deletes all annotations
+// with PdfAnnotationEditor, and verifies that the expected number of items were removed.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

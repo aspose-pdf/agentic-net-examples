@@ -1,3 +1,10 @@
+// Export PDF Bookmark Hierarchy to JSON
+//
+// Shows how to extract the bookmark tree from a PDF with Aspose.Pdf.Facades, capture each node's
+// title, level, and page number, and write the hierarchy to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

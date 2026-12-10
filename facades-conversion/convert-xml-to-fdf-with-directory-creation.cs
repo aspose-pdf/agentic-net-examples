@@ -1,3 +1,10 @@
+// Convert XML to FDF with Automatic Directory Creation
+//
+// Demonstrates how to convert an XML file to an FDF file using Aspose.Pdf's FormDataConverter,
+// creating the output directory if it does not already exist.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

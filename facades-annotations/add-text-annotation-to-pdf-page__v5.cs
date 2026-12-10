@@ -1,3 +1,10 @@
+// Add Text Annotation to PDF Page
+//
+// Shows how to load a PDF, create a TextAnnotation titled "Comment" on page 2, and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Test ExportAnnotationsXfdf Throws on Unbound PdfAnnotationEditor
+//
+// Demonstrates how to verify that calling ExportAnnotationsXfdf on a PdfAnnotationEditor that
+// hasn't been bound to a PDF document throws an exception.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

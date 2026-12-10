@@ -1,3 +1,11 @@
+// Convert PDF Pages 2-6 to BMP Images
+//
+// Demonstrates loading a PDF with Aspose.Pdf, selecting a page range (2 to 6), and saving each page
+// as a BMP image at a specified resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

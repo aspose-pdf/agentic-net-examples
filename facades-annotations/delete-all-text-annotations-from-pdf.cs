@@ -1,3 +1,10 @@
+// Delete All Text Annotations from a PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page's annotations, remove any Text
+// annotations, and save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

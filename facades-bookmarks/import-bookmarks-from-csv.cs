@@ -1,3 +1,10 @@
+// Import Bookmarks from CSV into PDF
+//
+// Shows how to read a CSV file, parse each line into title, level, and destination, and add those
+// bookmarks to an existing PDF using Aspose.Pdf's PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

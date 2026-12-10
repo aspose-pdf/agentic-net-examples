@@ -1,3 +1,10 @@
+// Add Text Annotation to PDF with PdfContentEditor
+//
+// Demonstrates loading a PDF using PdfContentEditor, creating a TextAnnotation titled "Note" on the
+// first page, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

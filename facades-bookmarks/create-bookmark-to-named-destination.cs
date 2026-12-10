@@ -1,3 +1,10 @@
+// Create Bookmark to Named Destination
+//
+// Shows how to add a top‑level bookmark that links to an existing named destination in a PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

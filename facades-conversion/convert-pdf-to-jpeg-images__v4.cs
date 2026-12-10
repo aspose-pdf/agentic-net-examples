@@ -1,3 +1,10 @@
+// Convert PDF to JPEG Images with PdfConverter
+//
+// Shows how to load a PDF using PdfConverter, set a 96 dpi resolution, and export every page as a
+// JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

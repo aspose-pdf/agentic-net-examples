@@ -1,3 +1,10 @@
+// Add Free Text Annotation to PDF Page
+//
+// Shows how to load a PDF, create a free‑text annotation with custom appearance and border, add it
+// to the first page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

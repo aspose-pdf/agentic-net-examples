@@ -1,3 +1,10 @@
+// Import FDF Data into PDF Using FormDataConverter
+//
+// Demonstrates how to bind a PDF template, open an FDF file from a read‑only directory with
+// FileAccess.Read, import the form data using Aspose.Pdf.Facades.Form, and save the filled PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

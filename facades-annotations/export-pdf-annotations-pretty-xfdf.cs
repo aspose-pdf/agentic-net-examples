@@ -1,3 +1,10 @@
+// Export PDF Annotations to Pretty‑Printed XFDF
+//
+// Demonstrates exporting all annotations from a PDF to an XFDF file and saving the XML with
+// indentation for easy manual editing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

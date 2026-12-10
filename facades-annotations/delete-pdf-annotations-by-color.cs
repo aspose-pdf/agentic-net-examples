@@ -1,3 +1,10 @@
+// Delete Annotations by Specific RGB Color
+//
+// Shows how to iterate through PDF annotations and remove those whose Color matches a given RGB
+// value using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

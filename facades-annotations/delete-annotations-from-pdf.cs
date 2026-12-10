@@ -1,3 +1,10 @@
+// Delete All Annotations from a PDF
+//
+// Creates a PDF with two text annotations, verifies their count, clears all annotations from the
+// first page, and asserts that the PDF contains no remaining annotations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

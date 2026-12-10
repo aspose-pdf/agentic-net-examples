@@ -1,3 +1,10 @@
+// Batch Add "Reviewed" Bookmark to PDF Files
+//
+// Demonstrates how to iterate through a folder of PDFs, determine each document's last page, and
+// append a "Reviewed" bookmark using Aspose.Pdf's bookmark editor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

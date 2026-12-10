@@ -1,3 +1,10 @@
+// Convert PDF Page to BMP with Font Substitution
+//
+// Demonstrates loading a PDF, configuring fallback font substitutions, and rendering a specific
+// page to a BMP image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

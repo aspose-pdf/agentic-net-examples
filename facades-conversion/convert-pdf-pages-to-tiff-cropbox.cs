@@ -1,3 +1,10 @@
+// Convert PDF Pages 3‑4 to TIFF Using CropBox
+//
+// Shows how to load a PDF with PdfConverter, bind it, set the page range, rely on the CropBox
+// (default) and convert pages 3 and 4 to separate TIFF images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

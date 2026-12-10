@@ -1,3 +1,10 @@
+// Batch Add Table of Contents Bookmark to PDFs
+//
+// Shows how to loop through all PDF files in a folder and add a standard "Table of Contents"
+// bookmark to each document using Aspose.Pdf's PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

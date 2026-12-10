@@ -1,3 +1,10 @@
+// Add Highlight Annotation to PDF
+//
+// Loads a PDF document, creates a yellow highlight annotation on a defined rectangle of the first
+// page, and saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

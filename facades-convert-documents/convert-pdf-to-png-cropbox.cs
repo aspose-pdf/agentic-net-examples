@@ -1,3 +1,11 @@
+// Convert PDF Pages to PNG Using CropBox
+//
+// Demonstrates how to convert each page of a PDF document to PNG images with Aspose.Pdf, rendering
+// only the visible area defined by the CropBox and saving the images to a folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

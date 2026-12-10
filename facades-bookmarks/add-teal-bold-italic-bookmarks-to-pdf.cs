@@ -1,3 +1,10 @@
+// Add Teal Bold Italic Bookmarks to All PDF Pages
+//
+// Shows how to load a PDF with PdfBookmarkEditor, create a teal‑colored bold italic bookmark for
+// each page, and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

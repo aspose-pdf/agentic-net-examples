@@ -1,3 +1,11 @@
+// Convert PDF Pages to PNG Images in Reverse Order
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate its pages from the last to the first, and render
+// each page to a PNG file using PngDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

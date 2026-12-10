@@ -1,3 +1,10 @@
+// Convert PDF Pages 1-3 to GIF Images with Font Substitution
+//
+// Loads a PDF, adds a font substitution, and uses PdfConverter to render pages 1‑3 as GIF images
+// (via TIFF output).
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

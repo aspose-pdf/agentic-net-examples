@@ -1,3 +1,10 @@
+// Extract PDF Bookmarks and Save as XML Summary
+//
+// Shows how to bind a PDF using PdfBookmarkEditor, extract its bookmark hierarchy, and write the
+// details to an XML summary file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

@@ -1,3 +1,9 @@
+// Convert XML Form Data to FDF
+//
+// Shows how to use Aspose.Pdf.Facades.FormDataConverter to convert XML form data into an FDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

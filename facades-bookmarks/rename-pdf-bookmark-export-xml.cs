@@ -1,3 +1,10 @@
+// Rename PDF Bookmark and Export to XML
+//
+// Shows how to bind a PDF with PdfBookmarkEditor, rename a specific bookmark, and export the
+// updated bookmarks to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

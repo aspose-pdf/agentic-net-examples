@@ -1,3 +1,10 @@
+// Log and Update Annotation Modification Timestamps
+//
+// Demonstrates how to read, log, and modify the Modified timestamp of markup annotations in a PDF,
+// including changing annotation color and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

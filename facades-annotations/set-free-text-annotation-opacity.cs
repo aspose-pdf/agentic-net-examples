@@ -1,3 +1,10 @@
+// Set Opacity of a Free Text Annotation in a PDF
+//
+// Demonstrates how to create a FreeText annotation, set its opacity to 50 % and save the modified
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color used by DefaultAppearance

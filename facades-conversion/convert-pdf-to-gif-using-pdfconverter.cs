@@ -1,3 +1,10 @@
+// Convert PDF to GIF Images Using PdfConverter
+//
+// Demonstrates how to bind a PDF with PdfConverter, set the start page, and then convert each page
+// to separate GIF images using GifDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

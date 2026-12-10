@@ -1,3 +1,10 @@
+// Add Orange Bold Bookmarks to Each PDF Page
+//
+// Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating orange-colored bold
+// bookmarks for every page, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

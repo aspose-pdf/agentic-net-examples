@@ -1,3 +1,10 @@
+// Replace PDF Bookmarks Using PdfBookmarkEditor
+//
+// Shows how to bind a PDF, delete all existing bookmarks, import new bookmarks from an XML file,
+// and save the updated PDF using Aspose.Pdf.Facades.PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

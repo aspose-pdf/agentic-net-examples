@@ -1,3 +1,10 @@
+// Add File Attachment to PDF and List Embedded Files
+//
+// The example loads an existing PDF, attaches a text file as an embedded file with a description,
+// saves the modified PDF, and then enumerates all embedded attachments.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

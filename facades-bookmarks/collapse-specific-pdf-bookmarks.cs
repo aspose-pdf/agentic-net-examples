@@ -1,3 +1,11 @@
+// Collapse Specific PDF Bookmarks on Open
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating bookmarks by title, setting their Open
+// property to false so they appear collapsed when the document is opened, and saving the updated
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

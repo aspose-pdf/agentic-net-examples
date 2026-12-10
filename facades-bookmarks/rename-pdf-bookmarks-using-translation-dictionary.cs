@@ -1,3 +1,10 @@
+// Rename PDF Bookmarks Using a Translation Dictionary
+//
+// Demonstrates how to rename PDF bookmarks based on a case‑insensitive translation dictionary using
+// Aspose.Pdf.Facades.PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

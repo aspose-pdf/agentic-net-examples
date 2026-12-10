@@ -1,3 +1,11 @@
+// Convert PDF to JPEG Images with 300 DPI
+//
+// Shows how to load a PDF using Aspose.Pdf, configure a JpegDevice at 300 DPI, and save each page
+// as a JPEG image while using the page's CropBox for precise cropping.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Text Annotation to PDF Page
+//
+// Demonstrates loading a PDF, binding it to a PdfAnnotationEditor, creating a TextAnnotation on
+// page 5 with an author, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

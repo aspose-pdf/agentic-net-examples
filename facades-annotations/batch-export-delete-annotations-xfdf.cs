@@ -1,3 +1,10 @@
+// Export PDF Annotations to XFDF, Delete Them, and Archive
+//
+// Processes each PDF in a folder, exports its annotations to an XFDF file, removes the annotations
+// from the PDF, saves the cleaned PDF, and finally archives all XFDF files into a ZIP archive.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

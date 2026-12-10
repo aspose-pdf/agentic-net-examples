@@ -1,3 +1,10 @@
+// Convert PDF Pages to Images Using PdfConverter
+//
+// Loads a PDF, binds it to Aspose.Pdf.Facades.PdfConverter, sets a page range (2‑5) and 144 DPI
+// resolution, then converts the selected pages to image files (TIFF) and saves them.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

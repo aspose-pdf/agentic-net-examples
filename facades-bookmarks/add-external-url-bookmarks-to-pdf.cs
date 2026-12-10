@@ -1,3 +1,9 @@
+// Add External URL Bookmarks to PDF
+//
+// Shows how to create PDF bookmarks that open external web URLs using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

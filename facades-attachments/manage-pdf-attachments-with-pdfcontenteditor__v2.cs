@@ -1,3 +1,10 @@
+// Manage PDF Attachments with PdfContentEditor
+//
+// The example shows how to bind a PDF using PdfContentEditor, add file attachments via the Document
+// API, delete all attachments, and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

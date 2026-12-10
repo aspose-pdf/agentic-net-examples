@@ -1,3 +1,10 @@
+// Export Highlight Annotations to XFDF
+//
+// Shows how to filter PDF annotations by the type "Highlight" and export them to an XFDF file using
+// the PdfAnnotationEditor overload that accepts annotation type names.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;          // PdfAnnotationEditor

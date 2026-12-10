@@ -1,3 +1,10 @@
+// Remove All Annotations from PDFs in Parallel
+//
+// Demonstrates how to delete all annotations from multiple PDF files concurrently using Aspose.Pdf
+// and Parallel.ForEach.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

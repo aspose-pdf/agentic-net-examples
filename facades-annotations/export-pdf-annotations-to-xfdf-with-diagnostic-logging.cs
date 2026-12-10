@@ -1,3 +1,10 @@
+// Export XFDF with Diagnostic Logging
+//
+// Shows how to export PDF form data to an XFDF file using the Form facade and write the full XFDF
+// content to a log file for diagnostic purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

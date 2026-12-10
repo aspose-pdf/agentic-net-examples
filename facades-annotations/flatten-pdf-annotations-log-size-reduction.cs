@@ -1,3 +1,10 @@
+// Flatten PDF Annotations and Log Size Reduction
+//
+// Loads a PDF, flattens all its annotations using PdfAnnotationEditor, saves the flattened file,
+// and logs the original and new file sizes with the percentage reduction for audit purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

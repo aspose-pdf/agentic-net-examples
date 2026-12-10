@@ -1,3 +1,10 @@
+// Export PDF Annotations to XFDF with Custom Namespace
+//
+// Demonstrates exporting all annotations from a PDF to an XFDF file and injecting a custom XML
+// namespace to meet enterprise XML standards.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

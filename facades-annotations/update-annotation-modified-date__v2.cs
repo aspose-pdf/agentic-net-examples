@@ -1,3 +1,10 @@
+// Update Annotation Modified Date on a PDF Page
+//
+// Loads a PDF, selects a specific annotation on page 5, updates its Modified date to the current
+// time, and saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

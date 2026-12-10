@@ -1,3 +1,10 @@
+// Add Navy Italic Bookmarks to All PDF Pages
+//
+// Loads a PDF, binds it with PdfBookmarkEditor, creates a navy‑colored italic top‑level bookmark
+// for each page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

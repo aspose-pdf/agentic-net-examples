@@ -1,3 +1,10 @@
+// Remove All Attachments from PDF
+//
+// Demonstrates how to open a PDF with Aspose.Pdf.Facades, delete every embedded attachment, and
+// save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

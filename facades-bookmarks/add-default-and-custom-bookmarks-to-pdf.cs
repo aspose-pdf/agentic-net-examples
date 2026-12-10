@@ -1,3 +1,10 @@
+// Add Default and Custom Bookmarks to PDF
+//
+// Shows how to load a PDF with PdfBookmarkEditor, generate default page bookmarks, add a custom
+// bookmark on a specific page, and save the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

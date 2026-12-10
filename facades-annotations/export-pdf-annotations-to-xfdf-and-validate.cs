@@ -1,3 +1,10 @@
+// Validate XFDF File Against Schema
+//
+// Shows how to load an exported XFDF file and validate it against the XFDF XSD schema using .NET
+// XML validation facilities.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

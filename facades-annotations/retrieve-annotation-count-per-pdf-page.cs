@@ -1,3 +1,10 @@
+// Get Annotation Count Per PDF Page
+//
+// Demonstrates how to load a PDF with Aspose.Pdf and retrieve the number of annotations on each
+// page, returning the results in a dictionary for reporting.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

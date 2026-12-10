@@ -1,3 +1,10 @@
+// Update Annotation Subject and Color
+//
+// Demonstrates how to change the subject (title) and color of an existing PDF annotation by
+// creating a new TextAnnotation and replacing the original one.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

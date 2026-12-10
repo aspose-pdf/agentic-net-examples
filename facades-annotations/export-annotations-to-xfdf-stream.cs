@@ -1,3 +1,10 @@
+// Export PDF Annotations to XFDF Memory Stream
+//
+// Demonstrates binding a PDF, exporting annotations from pages 1 and 2 to XFDF format using a
+// memory stream, and reading the XFDF content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Remove All Annotations and Add a New Text Annotation
+//
+// The example loads a PDF, clears all existing annotations using PdfAnnotationEditor, creates a new
+// TextAnnotation on the first page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

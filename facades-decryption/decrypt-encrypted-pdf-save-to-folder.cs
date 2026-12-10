@@ -1,3 +1,10 @@
+// Decrypt Encrypted PDF and Save to Folder
+//
+// The example checks if a PDF is encrypted, decrypts it using the owner password with
+// Aspose.Pdf.Facades, and saves the decrypted file to a specified output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades decryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

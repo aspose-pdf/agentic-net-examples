@@ -1,3 +1,10 @@
+// Recolor Free Text Annotations to Gray
+//
+// Shows how to load a PDF, iterate over its pages, locate Free Text annotations, change their color
+// to gray, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

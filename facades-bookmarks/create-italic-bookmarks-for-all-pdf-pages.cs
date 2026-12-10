@@ -1,3 +1,10 @@
+// Create Italic Bookmarks for All PDF Pages
+//
+// Demonstrates loading a PDF with PdfBookmarkEditor, building a root bookmark styled in italic and
+// adding a child bookmark for each page, then saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

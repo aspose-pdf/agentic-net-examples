@@ -1,3 +1,11 @@
+// Validate PDF Bookmarks Against Generated Table of Contents
+//
+// The example extracts PDF bookmarks using the Facades API, builds a simple table of contents from
+// the first line of each page, compares the bookmark page numbers with the TOC entries, and writes
+// a consistency report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

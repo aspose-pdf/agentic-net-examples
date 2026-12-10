@@ -1,3 +1,11 @@
+// Annotation Workflow with Diagnostic Logging
+//
+// Demonstrates loading a PDF, adding a text annotation, saving an intermediate file, then using
+// PdfAnnotationEditor to delete and flatten annotations, while logging each step to a verbose log
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

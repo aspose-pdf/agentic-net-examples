@@ -1,3 +1,10 @@
+// Convert PDF Pages 2-4 to High-Resolution PNG
+//
+// Shows how to load a PDF with PdfConverter, set a page range and 300 DPI resolution, and convert
+// the selected pages to PNG images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

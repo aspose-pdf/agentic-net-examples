@@ -1,3 +1,10 @@
+// PdfAnnotationEditor Binding Health Check
+//
+// Demonstrates how to verify that Aspose.Pdf's PdfAnnotationEditor can bind to a PDF and save
+// without errors, creating a minimal sample PDF if none exists.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Merge Multiple XFDF Files and Import into PDF
+//
+// Shows how to combine several XFDF annotation files into a single XFDF document and import the
+// merged annotations into a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

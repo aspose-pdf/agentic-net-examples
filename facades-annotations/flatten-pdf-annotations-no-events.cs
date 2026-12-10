@@ -1,3 +1,10 @@
+// Flatten PDF Annotations Without Triggering Events
+//
+// Demonstrates how to load a PDF, bind it to PdfAnnotationEditor, flatten all annotations while
+// disabling event calls, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Convert PDF to PNG Images in Parallel
+//
+// Shows how to convert each page of a PDF into separate PNG files using Aspose.Pdf while processing
+// pages concurrently to improve performance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

@@ -1,3 +1,10 @@
+// Validate PDF Bookmark Count After Saving
+//
+// Loads a PDF, saves it to a new file, extracts its bookmarks using PdfBookmarkEditor, and checks
+// that the number of bookmarks matches the expected value.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

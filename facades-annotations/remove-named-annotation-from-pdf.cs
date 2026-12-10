@@ -1,3 +1,10 @@
+// Remove a Named Annotation from PDF Using PdfAnnotationEditor
+//
+// Demonstrates how to bind a PDF, import annotations from an XFDF file, delete a specific
+// annotation by name, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

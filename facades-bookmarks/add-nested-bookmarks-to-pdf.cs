@@ -1,3 +1,10 @@
+// Add Nested Bookmarks to PDF with PdfBookmarkEditor
+//
+// Demonstrates loading a PDF, creating a three‑level bookmark hierarchy (Volume 1 → Chapter 1 →
+// Section 1.1) and saving the updated document using PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

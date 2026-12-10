@@ -1,3 +1,10 @@
+// Import XFDF Annotations to Specific PDF Pages
+//
+// Shows how to load XFDF annotation data, define a page range, and copy those annotations onto the
+// matching pages of an existing PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

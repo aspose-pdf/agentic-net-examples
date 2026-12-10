@@ -1,3 +1,10 @@
+// Delete All PDF Attachments and Add New Files
+//
+// Demonstrates how to remove every attachment from a PDF using PdfContentEditor, then add new file
+// attachments with the Document API and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

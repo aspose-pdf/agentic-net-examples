@@ -1,3 +1,10 @@
+// Convert PDF Pages 5-7 to TIFF Images
+//
+// Demonstrates loading a PDF with PdfConverter, defining a page range (5‑7), and converting each
+// page in that range to separate TIFF files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

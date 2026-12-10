@@ -1,3 +1,10 @@
+// Convert PDF Pages 3-6 to BMP at 72 DPI
+//
+// Shows how to use Aspose.Pdf.Facades.PdfConverter to load a PDF, set a 72 DPI resolution, select
+// pages 3 through 6, and convert each page to a BMP image while rendering form appearances.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

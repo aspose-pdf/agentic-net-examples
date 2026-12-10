@@ -1,3 +1,10 @@
+// Change Annotation Color on PDF Page
+//
+// Demonstrates how to load a PDF with PdfAnnotationEditor, access the first annotation on page 3,
+// set its color to green, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

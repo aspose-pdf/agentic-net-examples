@@ -1,3 +1,11 @@
+// Convert Unicode XML to FDF with Form Facade
+//
+// Demonstrates how to import an XML file containing Unicode characters into a PDF form and export
+// it as an FDF file using Aspose.Pdf's Form facade while preserving the original encoding via
+// streams.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

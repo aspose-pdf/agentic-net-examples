@@ -1,3 +1,10 @@
+// Convert XML Form Data with Spaces to FDF using Form Facade
+//
+// Demonstrates how to handle file names containing spaces and use the Form facade to import XML
+// form data and export it as an FDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

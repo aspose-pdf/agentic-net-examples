@@ -1,3 +1,10 @@
+// Add Line Annotation and Export Annotations to XFDF
+//
+// Shows how to insert a line annotation into a PDF document and then export all annotations to an
+// XFDF file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

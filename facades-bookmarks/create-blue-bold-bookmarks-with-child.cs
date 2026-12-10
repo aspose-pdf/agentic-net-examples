@@ -1,3 +1,10 @@
+// Create Blue Bold Bookmarks for All Pages with a Child Bookmark
+//
+// Demonstrates loading a PDF, binding it to PdfBookmarkEditor, adding blue bold bookmarks for each
+// page, inserting a child bookmark under page six, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

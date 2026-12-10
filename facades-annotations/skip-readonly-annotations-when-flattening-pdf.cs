@@ -1,3 +1,11 @@
+// Batch Flatten PDF Annotations While Skipping Read‑Only
+//
+// Demonstrates how to process a folder of PDF files, flattening all annotations except those marked
+// as read‑only using Aspose.Pdf. The example shows batch loading, page iteration, and conditional
+// flattening based on annotation flags.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

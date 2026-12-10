@@ -1,3 +1,11 @@
+// Flatten PDF Annotations with Custom Settings
+//
+// Loads a PDF, binds it to PdfAnnotationEditor, configures FlattenSettings to disable CallEvents
+// and enable redaction and appearance updates, flattens all annotations, and saves the flattened
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

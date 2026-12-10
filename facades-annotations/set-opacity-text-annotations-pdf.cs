@@ -1,3 +1,10 @@
+// Set Opacity of Text Annotations in PDF
+//
+// Loads a PDF, iterates through each page to find TextAnnotation objects, sets their opacity to
+// 0.4, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Folder Watcher to Flatten PDF Annotations
+//
+// Demonstrates a background service that watches a directory for new PDF files and uses
+// Aspose.Pdf.Facades to flatten their annotations into a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading;

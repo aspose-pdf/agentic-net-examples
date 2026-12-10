@@ -1,3 +1,10 @@
+// Modify Annotation Subject in PDF
+//
+// Creates a PDF with a text annotation, updates the annotation's Subject property, and verifies the
+// change after saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

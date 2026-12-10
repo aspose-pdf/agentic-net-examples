@@ -1,3 +1,10 @@
+// Convert Specific PDF Page to TIFF using PdfConverter
+//
+// Demonstrates loading a PDF, binding it to PdfConverter, setting the page range to page 4,
+// configuring form presentation mode to Production, and converting that page to a TIFF image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

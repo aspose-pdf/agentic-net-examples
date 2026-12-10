@@ -1,3 +1,10 @@
+// Redact Specific Pages with Colored Rectangles using PdfAnnotationEditor
+//
+// The example loads a PDF, creates redaction annotations with specific fill colors on pages 2 and
+// 3, and saves the redacted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

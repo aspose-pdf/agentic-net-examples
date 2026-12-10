@@ -1,3 +1,10 @@
+// Add GoTo Bookmark to PDF Page Six
+//
+// Shows how to load a PDF with PdfBookmarkEditor, create a GoTo bookmark that points to page six,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

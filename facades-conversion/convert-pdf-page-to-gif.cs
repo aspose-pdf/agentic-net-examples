@@ -1,3 +1,10 @@
+// Convert Specific PDF Page to GIF using PdfConverter
+//
+// Shows how to load a PDF with PdfConverter, limit conversion to page 2, and save that page as a
+// GIF image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

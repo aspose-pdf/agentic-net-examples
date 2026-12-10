@@ -1,3 +1,10 @@
+// Convert FDF File with Spaces to XML
+//
+// Demonstrates how to use Aspose.Pdf's FormDataConverter to convert an FDF file whose name contains
+// spaces into an XML file, with proper stream handling via using blocks.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

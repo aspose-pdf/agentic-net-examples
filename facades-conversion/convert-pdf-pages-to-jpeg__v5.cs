@@ -1,3 +1,10 @@
+// Convert PDF Pages to JPEG Images Using PdfConverter
+//
+// Shows how to load a PDF with Aspose.Pdf.Facades.PdfConverter, bind it, convert each page to a
+// JPEG image, and ensure resources are released by calling Close.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

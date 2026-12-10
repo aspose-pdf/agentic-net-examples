@@ -1,3 +1,10 @@
+// List Annotation Names in a PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page's annotations, and print the
+// Name property of every annotation to the console.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

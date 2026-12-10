@@ -1,3 +1,10 @@
+// Add Text Annotation to PDF Page and Update Modified Date
+//
+// Demonstrates loading a PDF, binding it with PdfAnnotationEditor, adding a TextAnnotation on page
+// 4, updating the document's Modified date, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

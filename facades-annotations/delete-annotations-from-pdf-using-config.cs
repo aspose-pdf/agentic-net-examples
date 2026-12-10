@@ -1,3 +1,10 @@
+// Delete PDF Annotations Using JSON Configuration
+//
+// Shows how to create or read a JSON file that lists annotation types, map them to
+// Aspose.Pdf.AnnotationType values, and delete those annotations from each page of a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

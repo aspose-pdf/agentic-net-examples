@@ -1,3 +1,10 @@
+// Convert PDF Pages to TIFF with Custom Font Mapping
+//
+// Demonstrates loading a PDF with PdfConverter, adding a custom font substitution, setting a page
+// range (5‑7) and resolution (150 DPI), and converting each page to separate TIFF images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

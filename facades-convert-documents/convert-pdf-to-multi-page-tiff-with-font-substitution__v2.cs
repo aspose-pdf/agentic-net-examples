@@ -1,3 +1,11 @@
+// Convert PDF to Multi-Page TIFF with Font Substitution
+//
+// Shows how to convert a PDF document to a multi-page TIFF image using Aspose.Pdf, applying Symbol
+// to Arial Unicode MS font substitution and configuring resolution and compression.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to Multi‑Page TIFF using PdfConverter
+//
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfConverter, bind it, convert all pages
+// to a multi‑page TIFF image, and release resources.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

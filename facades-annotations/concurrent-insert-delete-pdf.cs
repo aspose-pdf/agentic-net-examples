@@ -1,3 +1,10 @@
+// Concurrent Import and Delete PDF Pages
+//
+// Demonstrates thread‑safe concurrent importing of pages from one PDF and deleting pages from
+// another using synchronization primitives.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading;

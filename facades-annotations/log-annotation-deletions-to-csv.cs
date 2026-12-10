@@ -1,3 +1,11 @@
+// Log and Delete PDF Annotations
+//
+// The example iterates through each page of a PDF, logs every annotation's name, type, and page
+// number to a CSV file, deletes the annotations using PdfAnnotationEditor, and saves the cleaned
+// PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

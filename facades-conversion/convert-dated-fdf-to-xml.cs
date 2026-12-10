@@ -1,3 +1,11 @@
+// Convert Dated FDF Files to XML with FormDataConverter
+//
+// The example scans an input folder for FDF files that contain a date stamp in their names, then
+// uses Aspose.Pdf.Facades.FormDataConverter to transform each file into an XML document while
+// preserving the original filename.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

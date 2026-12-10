@@ -1,3 +1,11 @@
+// Update PDF Bookmark Zoom Level to 150% Using PdfBookmarkEditor
+//
+// Shows how to use Aspose.Pdf.Facades.PdfBookmarkEditor to extract, modify, and re‑add PDF
+// bookmarks so that each bookmark opens the page at a 150% XYZ zoom, handling nested bookmarks
+// recursively.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

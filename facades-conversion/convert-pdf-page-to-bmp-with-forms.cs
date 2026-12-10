@@ -1,3 +1,10 @@
+// Convert PDF Page to BMP with Form Fields Rendered
+//
+// Demonstrates loading a PDF, binding it to PdfConverter, setting Production form presentation
+// mode, and converting page 3 to a BMP image with form fields rendered.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

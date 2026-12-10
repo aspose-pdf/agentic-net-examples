@@ -1,3 +1,10 @@
+// Convert FDF to XML and Rename File with Creation Date
+//
+// Demonstrates using Aspose.Pdf's FormDataConverter to transform an FDF file into XML and then
+// renames the resulting XML file to include the original file's creation timestamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

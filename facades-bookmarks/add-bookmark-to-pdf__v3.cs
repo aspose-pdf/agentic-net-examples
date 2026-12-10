@@ -1,3 +1,10 @@
+// Add Bookmark to PDF Document
+//
+// Loads a PDF, creates an outline bookmark titled "Editor Reference" that jumps to page 14, and
+// saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

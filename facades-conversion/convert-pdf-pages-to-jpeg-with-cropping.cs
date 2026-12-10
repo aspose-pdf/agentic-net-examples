@@ -1,3 +1,10 @@
+// Convert PDF Pages 1-5 to Cropped JPEG Images
+//
+// Loads a PDF, sets the conversion range to pages 1‑5, applies the CropBox coordinate type, and
+// converts each page to a JPEG image at a specified resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

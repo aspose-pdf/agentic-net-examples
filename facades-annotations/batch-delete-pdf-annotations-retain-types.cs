@@ -1,3 +1,10 @@
+// Retain Specific Annotation Types During PDF Batch Deletion
+//
+// Demonstrates loading a JSON configuration that lists annotation types to keep, then iterates
+// through a PDF and deletes all other annotations using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

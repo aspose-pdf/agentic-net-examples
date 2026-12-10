@@ -1,3 +1,10 @@
+// Update PDF Bookmark Title Using PdfBookmarkEditor
+//
+// Demonstrates how to bind a PDF, export its bookmarks to XML, modify a bookmark title, import the
+// updated bookmarks back, and save the PDF using Aspose.Pdf's PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

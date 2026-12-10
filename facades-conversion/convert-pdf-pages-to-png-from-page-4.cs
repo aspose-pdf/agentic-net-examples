@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG Starting from Page 4
+//
+// Shows how to load a PDF with Aspose.Pdf.Facades.PdfConverter, set the start page to 4, and
+// convert all subsequent pages to PNG images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

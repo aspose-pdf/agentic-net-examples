@@ -1,3 +1,10 @@
+// Export and Import PDF Bookmarks with PdfBookmarkEditor
+//
+// Shows how to bind a PDF using PdfBookmarkEditor, export its existing bookmarks to an XML file,
+// import additional bookmarks from another XML, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

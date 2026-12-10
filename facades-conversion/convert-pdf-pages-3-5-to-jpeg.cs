@@ -1,3 +1,10 @@
+// Convert PDF Pages 3-5 to JPEG Images
+//
+// Shows how to load a PDF with PdfConverter, set a page range (pages 3 to 5), and convert each
+// selected page to a JPEG image saved in a folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

@@ -1,3 +1,10 @@
+// Remove Stamp Annotations from PDF
+//
+// Shows how to bind a PDF with PdfAnnotationEditor, delete all stamp‑type annotations, and save the
+// cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

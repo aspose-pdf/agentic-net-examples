@@ -1,3 +1,10 @@
+// Modify PDF Annotation Author and Title with PdfAnnotationEditor
+//
+// The example loads a PDF, binds it to PdfAnnotationEditor, extracts annotations on page 6, updates
+// the second annotation's author and title (or contents), and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Black Page Bookmarks to PDF with PdfBookmarkEditor
+//
+// Demonstrates how to load a PDF, create a black‑colored top‑level bookmark for each page, and save
+// the updated document using Aspose.Pdf's PdfBookmarkEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

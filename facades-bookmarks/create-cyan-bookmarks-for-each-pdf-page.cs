@@ -1,3 +1,10 @@
+// Create Cyan Bookmarks for Each PDF Page
+//
+// Demonstrates loading a PDF, determining its page count, and adding a cyan‑colored regular
+// bookmark for every page using Aspose.Pdf's PdfBookmarkEditor, then saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color
