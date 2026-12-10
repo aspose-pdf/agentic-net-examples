@@ -1,3 +1,10 @@
+// Export PDF Pages to Separate Files
+//
+// Shows how to split a PDF into individual page PDFs by iterating over each page with Aspose.Pdf
+// and saving each page as its own document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

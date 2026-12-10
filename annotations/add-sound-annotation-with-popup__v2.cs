@@ -1,3 +1,10 @@
+// Add Sound Annotation with Popup to PDF Page
+//
+// Demonstrates loading a PDF, creating a SoundAnnotation titled "Background Music" with a popup
+// window on page 2, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

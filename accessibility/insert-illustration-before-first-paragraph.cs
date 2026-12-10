@@ -1,3 +1,10 @@
+// Insert Illustration Element Before First Paragraph in Tagged PDF
+//
+// Shows how to load a PDF, use the tagged content API to locate the first paragraph element, create
+// a FigureElement as an illustration, insert it before that paragraph, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

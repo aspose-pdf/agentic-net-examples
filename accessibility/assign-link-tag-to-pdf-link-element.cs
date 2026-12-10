@@ -1,3 +1,10 @@
+// Assign Link Tag to PDF Link Element
+//
+// The example loads a PDF, finds the first link element in its tagged structure, assigns the PDF
+// tag "Link" to that element, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

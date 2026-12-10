@@ -1,3 +1,10 @@
+// Add Bates Numbering to PDF Pages
+//
+// Shows how to load a PDF, generate sequential Bates numbers, apply them as TextStamp artifacts on
+// each page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

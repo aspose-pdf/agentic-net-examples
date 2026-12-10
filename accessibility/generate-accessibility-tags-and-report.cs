@@ -1,3 +1,10 @@
+// Generate Accessibility Tags and Tag Report for PDF
+//
+// Loads a PDF, enables automatic tagging, accesses the logical structure tree, ensures text
+// elements are tagged, prints a comprehensive tag report, and saves the tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

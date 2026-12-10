@@ -1,3 +1,10 @@
+// Remove Caption from Image Tag in a Tagged PDF
+//
+// Loads a tagged PDF, locates the first Figure (image) element, removes its caption child using
+// RemoveChild, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Parallel PDF Comparison Using Aspose.Pdf
+//
+// Demonstrates how to compare multiple PDF files concurrently by checking page counts and full text
+// content with Aspose.Pdf, collecting results in a thread‑safe collection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,11 @@
+// Check PDF/UA Compliance and Log Result
+//
+// Demonstrates how to programmatically validate a PDF against PDF/UA‑1 using Aspose.Pdf and output
+// the boolean compliance result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

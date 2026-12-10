@@ -1,3 +1,11 @@
+// Insert Table with Header and Body into PDF Tagged Structure
+//
+// Demonstrates how to load a PDF, access its tagged content, create a table element with header and
+// body rows using InsertChild, and save the updated document. This showcases building accessible
+// PDF structures programmatically.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Increase Ink Annotation Border Width on PDF Page
+//
+// Shows how to load a PDF, locate InkAnnotations on page three, set their border width to 3 points,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

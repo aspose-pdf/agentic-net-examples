@@ -1,3 +1,10 @@
+// Add File Attachment to PDF and Retrieve Its Description
+//
+// Demonstrates how to embed a file into a PDF using Aspose.Pdf, set a description for the
+// attachment, and then read that description back and save it to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Save PDF via MemoryStream to File
+//
+// Loads an existing PDF using Aspose.Pdf, saves it into a MemoryStream, then writes the stream
+// contents to a new output file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

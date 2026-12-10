@@ -1,3 +1,10 @@
+// Flatten All Annotations in a PDF
+//
+// Loads a PDF, iterates through each page, flattens every annotation using Annotation.Flatten(),
+// and saves the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

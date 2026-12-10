@@ -1,3 +1,10 @@
+// Enumerate Annotations on a PDF Page
+//
+// Loads a PDF, verifies it has at least 14 pages, accesses page 14, iterates over any annotations
+// on that page, and saves the (unchanged) document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

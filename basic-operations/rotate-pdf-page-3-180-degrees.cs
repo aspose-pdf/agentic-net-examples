@@ -1,3 +1,10 @@
+// Rotate Third Page of PDF from Byte Array
+//
+// Shows how to load a PDF from a byte array, rotate the third page by 180 degrees, and save the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

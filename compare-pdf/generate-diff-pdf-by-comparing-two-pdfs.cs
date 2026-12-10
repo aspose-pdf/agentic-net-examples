@@ -1,3 +1,10 @@
+// Generate Diff PDF with Side‑by‑Side Comparison
+//
+// Loads two PDF files, compares them side‑by‑side using Aspose.Pdf.Comparison, and saves a diff PDF
+// that highlights the changes to a specified output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X‑3 with ICC Profile Preservation
+//
+// Shows how to load a PDF using Aspose.Pdf, convert it to PDF/X‑3 while retaining existing ICC
+// color profiles, and save the converted file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

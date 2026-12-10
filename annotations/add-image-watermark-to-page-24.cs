@@ -1,3 +1,10 @@
+// Add Image Watermark to Specific PDF Page
+//
+// Shows how to load a PDF, verify it has at least 24 pages, and apply an image watermark with 30%
+// opacity to page 24 using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

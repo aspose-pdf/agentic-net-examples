@@ -1,3 +1,10 @@
+// Add Accessible Paragraph to Existing Tagged PDF
+//
+// Demonstrates loading a PDF while preserving its existing tag structure, creating a new paragraph
+// element, adding it to the logical structure, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

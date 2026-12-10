@@ -1,3 +1,10 @@
+// Add Square Annotation to PDF Page 12
+//
+// Demonstrates loading a PDF, verifying it has at least twelve pages, and adding a navy‑colored
+// square annotation with a title and subject to page 12 before saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

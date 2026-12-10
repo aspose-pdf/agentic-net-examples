@@ -1,3 +1,10 @@
+// Add StrikeOut Annotation to Specific Word in PDF
+//
+// Shows how to locate a specific word in a PDF using TextFragmentAbsorber and apply a strike‑out
+// annotation to each occurrence before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

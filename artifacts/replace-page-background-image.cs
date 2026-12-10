@@ -1,3 +1,10 @@
+// Replace Background Image of a PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, locate or create a BackgroundArtifact on page two,
+// replace its background image with a new image, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

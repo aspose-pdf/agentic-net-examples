@@ -1,3 +1,10 @@
+// Add Custom Header to a Tagged PDF Section
+//
+// Demonstrates loading a PDF, enabling tagged content, creating a custom section with a level‑1
+// header, assigning a custom PDF tag, and saving the updated tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

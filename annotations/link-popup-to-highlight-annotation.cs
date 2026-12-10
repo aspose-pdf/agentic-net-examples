@@ -1,3 +1,10 @@
+// Link a Popup Annotation to a Highlight Annotation
+//
+// Demonstrates how to locate an existing HighlightAnnotation in a PDF, create a PopupAnnotation
+// with custom contents, link it to the highlight, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

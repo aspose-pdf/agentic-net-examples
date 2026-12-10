@@ -1,3 +1,10 @@
+// Add Video Rich Media Annotation to PDF Page
+//
+// Demonstrates loading a PDF, embedding a video as a Rich Media annotation on page 4, and saving
+// the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

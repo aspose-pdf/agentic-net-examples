@@ -1,3 +1,10 @@
+// Extract Caret Annotation Flags to CSV
+//
+// Loads a PDF, iterates through all pages, extracts every CaretAnnotation, reads its Flags bitmask,
+// and writes the page number, annotation index and flag value to a CSV report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

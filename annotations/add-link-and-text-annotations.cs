@@ -1,3 +1,10 @@
+// Add Link and Text Annotations and Retrieve Link Destination
+//
+// Demonstrates loading a PDF, adding a link annotation that navigates to another page, adding a
+// text annotation, reading the link's destination, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

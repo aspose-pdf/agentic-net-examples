@@ -1,3 +1,10 @@
+// Generate Red-Highlight PNG Diff of First Pages of Two PDFs
+//
+// Loads two PDF files, compares their first pages using Aspose.Pdf's GraphicalPdfComparer, and
+// saves a PNG image highlighting differences in red.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

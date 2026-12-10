@@ -1,3 +1,11 @@
+// Retrieve Bookmark Destination Page Number and Save to Text File
+//
+// Loads a PDF, searches for the bookmark named "Chapter One", extracts its destination page number
+// (handling explicit and action‑based destinations), and writes the page number to a text file
+// without modifying the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

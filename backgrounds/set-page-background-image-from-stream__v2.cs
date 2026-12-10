@@ -1,3 +1,10 @@
+// Set Page Background Image from Stream
+//
+// Shows how to create a PDF document, add a page, load an image from a file stream and assign it as
+// the page's background, then save the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

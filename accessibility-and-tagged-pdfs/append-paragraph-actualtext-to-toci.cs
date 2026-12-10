@@ -1,3 +1,11 @@
+// Append Paragraph with ActualText to TOCI in Tagged PDF
+//
+// Demonstrates creating a TOCI placeholder in a PDF's logical structure, adding a paragraph element
+// beneath it, and setting the ActualText property to improve accessibility using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

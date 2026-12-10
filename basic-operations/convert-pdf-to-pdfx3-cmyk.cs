@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-3 with CMYK Color Spaces
+//
+// Loads an existing PDF, converts it to PDF/X‑3 format to meet PDF/X‑3 compliance (including CMYK
+// color space conversion), and saves the result as a new PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

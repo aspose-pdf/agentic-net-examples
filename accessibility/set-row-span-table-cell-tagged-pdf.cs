@@ -1,3 +1,10 @@
+// Set Row Span for a Table Cell in a Tagged PDF
+//
+// Demonstrates loading a tagged PDF, locating a specific table cell by its displayed text, setting
+// its RowSpan property to merge rows, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Insert PDF Page into Another PDF at Specific Position
+//
+// Demonstrates how to load two PDF documents with Aspose.Pdf, extract a page from the source PDF,
+// and insert it into a target PDF at a given 1‑based position, then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

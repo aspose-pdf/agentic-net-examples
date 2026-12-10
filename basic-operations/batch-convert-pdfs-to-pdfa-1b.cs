@@ -1,3 +1,10 @@
+// Batch Convert PDFs to PDF/A‑1b
+//
+// Shows how to iterate over PDF files in a folder, convert each to PDF/A‑1b compliance with
+// Aspose.Pdf, and save the converted files to an output directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

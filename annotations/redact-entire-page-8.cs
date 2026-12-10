@@ -1,3 +1,10 @@
+// Redact Entire Page 8 in PDF
+//
+// Demonstrates loading a PDF, creating a RedactionAnnotation that covers the whole of page 8,
+// disabling repeat, applying the redaction, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract PDF Tagged Structure to JSON
+//
+// Shows how to read a PDF's tagged logical structure with Aspose.Pdf, build a hierarchical model of
+// StructureElements, and serialize the hierarchy to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

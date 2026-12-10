@@ -1,3 +1,10 @@
+// Generate PNG Diff Image Between Two PDFs
+//
+// Loads two PDF files, configures a GraphicalPdfComparer to highlight differences in green, and
+// creates a PNG image showing the visual diff of the first pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

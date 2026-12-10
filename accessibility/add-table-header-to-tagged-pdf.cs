@@ -1,3 +1,10 @@
+// Add Table Header to Tagged PDF
+//
+// Demonstrates loading a tagged PDF, creating a table element with a header row, attaching it to
+// the document's structure tree, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

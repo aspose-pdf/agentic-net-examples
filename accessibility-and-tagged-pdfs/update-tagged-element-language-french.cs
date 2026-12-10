@@ -1,3 +1,11 @@
+// Update Language Property of Tagged PDF Element to French
+//
+// Shows how to load a tagged PDF, locate a paragraph element, set its Language property to French
+// (fr-FR), and save the document, triggering revalidation of accessibility compliance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

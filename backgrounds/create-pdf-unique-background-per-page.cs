@@ -1,3 +1,10 @@
+// Create PDF with Unique Background Image per Page
+//
+// Shows how to generate a PDF, add five pages, set a different background image on each page, and
+// save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

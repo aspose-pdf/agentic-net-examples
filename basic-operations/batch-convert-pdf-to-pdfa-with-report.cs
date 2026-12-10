@@ -1,3 +1,10 @@
+// Batch Convert PDFs to PDF/A‑1b with Compression
+//
+// Demonstrates processing a folder of PDF files, applying resource optimization, converting each
+// document to PDF/A‑1b format, and creating a CSV summary report of the conversion results.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

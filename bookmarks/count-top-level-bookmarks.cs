@@ -1,3 +1,10 @@
+// Count Top-Level Bookmarks in PDF
+//
+// Loads a PDF file, retrieves the number of top‑level bookmarks (outlines) and writes that count to
+// a text file while leaving the PDF unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

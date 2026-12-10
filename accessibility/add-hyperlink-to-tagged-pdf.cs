@@ -1,3 +1,10 @@
+// Add Hyperlink to Tagged PDF Structure
+//
+// Demonstrates loading a tagged PDF, creating a LinkElement via ITaggedContent, attaching it to the
+// structure tree, and saving the document with an accessible hyperlink.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

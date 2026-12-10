@@ -1,3 +1,10 @@
+// Add StrikeOut Annotations to All Phrase Occurrences
+//
+// Shows how to locate a specific text phrase in a PDF with TextFragmentAbsorber, apply a
+// StrikeOutAnnotation to each found fragment, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

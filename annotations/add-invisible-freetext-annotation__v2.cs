@@ -1,3 +1,10 @@
+// Add Invisible FreeText Annotation with Custom Font Size
+//
+// Demonstrates how to create a FreeTextAnnotation with an invisible flag and a custom font size,
+// add it to a PDF page, and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

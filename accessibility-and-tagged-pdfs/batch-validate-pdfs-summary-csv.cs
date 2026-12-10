@@ -1,3 +1,11 @@
+// Batch PDF Validation with XML Logs and CSV Summary
+//
+// Iterates through a folder of PDF files, validates each using Aspose.Pdf, creates an XML log for
+// every file, and produces a CSV summary of the validation results.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Text;

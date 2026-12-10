@@ -1,3 +1,10 @@
+// Create PDF/A‑1b Document with Text Paragraph
+//
+// Demonstrates how to create a PDF, add a text paragraph to the first page, and convert it to
+// PDF/A‑1b compliance using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

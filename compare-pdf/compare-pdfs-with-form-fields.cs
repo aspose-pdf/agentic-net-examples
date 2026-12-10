@@ -1,3 +1,10 @@
+// Compare PDFs Including Form Field Values
+//
+// Shows how to perform a side‑by‑side visual comparison of two PDF documents with Aspose.Pdf,
+// ensuring that form field values are taken into account in the diff.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

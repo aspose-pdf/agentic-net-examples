@@ -1,3 +1,10 @@
+// Add and Update a Top-Level Bookmark in a PDF
+//
+// Demonstrates how to create a top‑level bookmark (outline) on the first page of a PDF, modify its
+// title, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

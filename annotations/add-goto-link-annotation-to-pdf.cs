@@ -1,3 +1,10 @@
+// Add GoTo Link Annotation to PDF
+//
+// Demonstrates loading a PDF, creating an XYZ explicit destination on page 2, adding a
+// LinkAnnotation with a GoToAction on page 1, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Align Paragraph Elements Left in Tagged PDF
+//
+// Shows how to load a PDF, traverse its logical structure to locate paragraph elements, set their
+// justification to left alignment, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

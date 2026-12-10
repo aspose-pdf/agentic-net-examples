@@ -1,3 +1,10 @@
+// Add Custom Tag to Structure Element in Tagged PDF
+//
+// Shows how to load a tagged PDF, create a paragraph structure element, assign a custom tag using
+// SetTag, attach it to the structure tree, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

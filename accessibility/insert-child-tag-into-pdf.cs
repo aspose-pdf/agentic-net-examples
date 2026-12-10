@@ -1,3 +1,10 @@
+// Insert Child Tag into Existing PDF Structure
+//
+// Demonstrates loading a PDF while preserving its accessibility tags, creating a new paragraph
+// element, inserting it as a child of an existing tag, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Detect Visual Differences Between Two PDFs
+//
+// Shows how to compare two PDF files page‑by‑page using Aspose.Pdf's GraphicalPdfComparer to find
+// pixel‑level visual differences and optionally export diff images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

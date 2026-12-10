@@ -1,3 +1,10 @@
+// Exclude Annotations from PDF Comparison
+//
+// Demonstrates how to collect annotation bounding rectangles from two PDFs and exclude those areas
+// from a side‑by‑side visual comparison using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

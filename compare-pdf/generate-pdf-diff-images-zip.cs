@@ -1,3 +1,10 @@
+// Export PDF Comparison Diff Images to ZIP Archive
+//
+// Shows how to compare two PDFs with Aspose.Pdf, generate a side‑by‑side comparison PDF, render
+// each diff page to PNG, and bundle the images into a ZIP file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

@@ -1,3 +1,10 @@
+// Write PDF Comparison Diff Directly to HTTP Response
+//
+// Demonstrates how to compare two PDFs and stream the side‑by‑side diff PDF straight to an HTTP
+// response using Aspose.Pdf's comparison API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

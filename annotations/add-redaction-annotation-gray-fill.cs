@@ -1,3 +1,10 @@
+// Add Redaction Annotation with Gray Fill and Black Border
+//
+// Loads a PDF, creates a redaction annotation with a gray fill and black border on page 5, adds it
+// to the page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

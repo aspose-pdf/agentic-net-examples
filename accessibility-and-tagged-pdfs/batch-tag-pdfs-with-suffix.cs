@@ -1,3 +1,12 @@
+// Batch Auto‑Tag PDFs and Save with Suffix
+//
+// Processes all PDF files in a folder, enables Aspose.Pdf auto‑tagging, adds basic structure
+// elements when missing, sets language and title metadata, and saves each file with a configurable
+// suffix.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

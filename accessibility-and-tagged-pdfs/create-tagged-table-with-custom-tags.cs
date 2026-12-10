@@ -1,3 +1,11 @@
+// Tag Table Cells with Custom Data Types in a PDF
+//
+// Demonstrates creating a tagged PDF, adding a table structure, and assigning custom data‑type tags
+// to header and data cells using the AlternativeText property.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

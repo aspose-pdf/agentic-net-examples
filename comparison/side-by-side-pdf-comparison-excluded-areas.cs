@@ -1,3 +1,10 @@
+// Side-by-side PDF Comparison with Excluded Areas
+//
+// Demonstrates loading two PDFs, defining exclusion rectangles, and generating a side‑by‑side
+// comparison PDF using Aspose.Pdf's comparison API.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

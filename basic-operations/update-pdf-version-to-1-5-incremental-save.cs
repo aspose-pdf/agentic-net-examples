@@ -1,3 +1,10 @@
+// Change PDF Version and Apply Incremental Update
+//
+// Demonstrates loading a PDF, converting it to version 1.5 using Aspose.Pdf, and then saving it
+// with an incremental update by reopening the file with a read/write stream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

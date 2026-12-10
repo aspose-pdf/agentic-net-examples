@@ -1,3 +1,10 @@
+// Download PDF from URL and Save Locally with Aspose.Pdf
+//
+// Demonstrates how to fetch a PDF file from a network URL using a WebRequest, load it into an
+// Aspose.Pdf Document from a stream, and save it to the local file system.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Net;

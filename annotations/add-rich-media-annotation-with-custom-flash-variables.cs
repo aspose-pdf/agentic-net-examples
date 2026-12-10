@@ -1,3 +1,11 @@
+// Add Rich Media Annotation with Custom Flash Variables to PDF
+//
+// Demonstrates loading a PDF, creating a RichMediaAnnotation on page 3, setting custom Flash
+// variables (using reflection for version compatibility), updating the annotation, and saving the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

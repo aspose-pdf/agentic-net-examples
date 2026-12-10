@@ -1,3 +1,11 @@
+// Extract Image IDs with Missing Alt Text from Validation XML
+//
+// Loads an XML validation report, filters errors that indicate missing alternative text, and
+// outputs a distinct list of affected image IDs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

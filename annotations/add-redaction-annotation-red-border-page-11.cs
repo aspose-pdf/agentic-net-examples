@@ -1,3 +1,10 @@
+// Add Redaction Annotation with Red Border to PDF Page 11
+//
+// The example loads a PDF, creates a RedactionAnnotation on page 11 with only the border color set
+// to red, adds it to the page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

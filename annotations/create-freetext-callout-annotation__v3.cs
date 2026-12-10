@@ -1,3 +1,10 @@
+// Create FreeText Callout Annotation in PDF
+//
+// Demonstrates how to add a FreeText annotation with callout lines, custom appearance, border, and
+// arrow tip to a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,10 @@
+// Compare PDFs with Excluded Areas Using Side‑by‑Side Comparison
+//
+// Shows how to compare two PDF documents side‑by‑side while excluding specific rectangular regions
+// from each file using Aspose.Pdf comparison options.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

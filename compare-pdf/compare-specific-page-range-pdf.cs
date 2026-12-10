@@ -1,3 +1,10 @@
+// Compare Selected Page Range of Two PDFs
+//
+// Loads two PDF documents, extracts text from a specified page range using Aspose.Pdf, and compares
+// the extracted content to determine if the pages are identical.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

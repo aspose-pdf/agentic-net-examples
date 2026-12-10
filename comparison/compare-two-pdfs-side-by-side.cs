@@ -1,3 +1,10 @@
+// Compare Two PDFs Side‑by‑Side and Save Result
+//
+// Demonstrates loading two PDF files, performing a side‑by‑side comparison using Aspose.Pdf's
+// default options, and saving the comparison result as a new PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

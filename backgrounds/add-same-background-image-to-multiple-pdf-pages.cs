@@ -1,3 +1,10 @@
+// Add Same Background Image to Multiple PDF Pages
+//
+// Demonstrates creating a three‑page PDF and attaching the same background image to each page using
+// a BackgroundArtifact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

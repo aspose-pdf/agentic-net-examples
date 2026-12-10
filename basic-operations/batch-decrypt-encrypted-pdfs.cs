@@ -1,3 +1,10 @@
+// Decrypt Multiple PDFs Using Owner Password
+//
+// Demonstrates opening encrypted PDF files with a shared owner password, removing their encryption,
+// and saving unprotected copies to a designated output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

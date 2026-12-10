@@ -1,3 +1,11 @@
+// Propagate Language Attribute in Tagged PDF
+//
+// Shows how to set a default language on the root structure element of a tagged PDF and recursively
+// propagate it to all descendant elements using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Polyline Annotation with Opacity to PDF
+//
+// Demonstrates loading an existing PDF, creating a polyline annotation with specified vertices,
+// subject, and opacity, adding it to the first page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

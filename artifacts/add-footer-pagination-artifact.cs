@@ -1,3 +1,10 @@
+// Add Footer Pagination Artifact to PDF Page
+//
+// Loads a PDF, creates a pagination footer artifact containing the page number, adds it to page
+// six, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

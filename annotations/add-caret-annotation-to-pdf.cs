@@ -1,3 +1,10 @@
+// Add Red Caret Annotation to PDF Page
+//
+// Demonstrates loading a PDF, creating a red caret annotation with a title on the first page, and
+// saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

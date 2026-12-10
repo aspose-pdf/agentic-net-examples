@@ -1,3 +1,10 @@
+// Add Custom XMP Metadata to PDF
+//
+// Loads a PDF file, inserts a custom XMP metadata entry, and saves the document while preserving
+// all existing metadata.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

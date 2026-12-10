@@ -1,3 +1,10 @@
+// Rotate Second Page of PDF by 90 Degrees
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, verify the presence of a second page, rotate that
+// page 90 degrees clockwise, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

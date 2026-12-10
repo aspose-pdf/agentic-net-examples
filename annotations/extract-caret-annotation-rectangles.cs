@@ -1,3 +1,10 @@
+// Extract Caret Annotation Rectangles from a PDF Page
+//
+// Loads a PDF, accesses page 3, filters for CaretAnnotation objects, and writes each annotation's
+// rectangle coordinates to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

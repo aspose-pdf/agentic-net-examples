@@ -1,3 +1,10 @@
+// Compress PDF Using Default Settings
+//
+// Loads a PDF with Aspose.Pdf, saves it without explicit compression options (using default
+// compression), and reports the original and compressed file sizes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

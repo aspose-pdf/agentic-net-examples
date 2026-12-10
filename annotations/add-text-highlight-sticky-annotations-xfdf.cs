@@ -1,3 +1,10 @@
+// Add Text, Highlight and Sticky Note Annotations and Export to XFDF
+//
+// The example loads a PDF, adds a text fragment, a highlight annotation and a sticky note, exports
+// all annotations to XFDF using a MemoryStream, and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Remove Bates Numbering Artifacts from PDF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, iterate through each page's artifact collection,
+// delete any Bates numbering artifacts, and save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

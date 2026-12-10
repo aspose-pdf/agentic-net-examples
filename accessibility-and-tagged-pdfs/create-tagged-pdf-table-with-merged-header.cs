@@ -1,3 +1,11 @@
+// Create Tagged Table Header with TH Role and ActualText
+//
+// The example loads a PDF, enables tagged PDF support, creates a table structure with a header row,
+// assigns the TH role to header cells, and sets the /ActualText attribute for each header.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

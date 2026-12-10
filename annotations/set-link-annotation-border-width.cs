@@ -1,3 +1,10 @@
+// Set Link Annotation Border Width on Page 5
+//
+// Loads a PDF, finds the first LinkAnnotation on page 5, changes its border width to 2 points, and
+// saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

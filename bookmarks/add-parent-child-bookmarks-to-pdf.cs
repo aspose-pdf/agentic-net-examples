@@ -1,3 +1,11 @@
+// Add Parent-Child Bookmarks to PDF
+//
+// Loads a PDF, verifies it has at least 51 pages, creates a parent bookmark "Index" on page 50 and
+// a child bookmark "A-Z" on page 51 using XYZExplicitDestination, and saves the result as
+// index.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

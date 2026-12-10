@@ -1,3 +1,10 @@
+// Count PDF Pagination Artifacts and Save to JSON
+//
+// Loads a PDF using Aspose.Pdf, counts the total number of pages (pagination artifacts), and writes
+// the count to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

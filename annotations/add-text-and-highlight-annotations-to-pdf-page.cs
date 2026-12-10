@@ -1,3 +1,10 @@
+// Add Text and Highlight Annotations to a PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, add a text annotation and a highlight annotation to page
+// 8, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

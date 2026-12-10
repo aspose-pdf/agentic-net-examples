@@ -1,3 +1,10 @@
+// Add SWF Screen Annotation to PDF
+//
+// Demonstrates how to load an existing PDF, create a ScreenAnnotation that references a local SWF
+// file, place it on the first page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

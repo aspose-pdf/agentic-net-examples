@@ -1,3 +1,10 @@
+// Delete and Add Top-Level Bookmark in PDF
+//
+// Demonstrates how to load a PDF, remove an existing bookmark, create a new top‑level bookmark that
+// points to the first page, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

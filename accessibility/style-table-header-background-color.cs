@@ -1,3 +1,10 @@
+// Style Table Header Background Color in Tagged PDF
+//
+// Loads a tagged PDF, locates all table header (TH) elements in the tag structure, applies a light
+// gray background color to each header cell, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Remove a Child Element from a Heading in a Tagged PDF
+//
+// Demonstrates loading a tagged PDF, locating a heading element in the logical structure, removing
+// its first child element, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

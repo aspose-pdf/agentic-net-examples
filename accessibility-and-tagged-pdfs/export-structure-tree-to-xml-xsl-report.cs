@@ -1,3 +1,11 @@
+// Export PDF Structure Tree to XML and Generate Report via XSLT
+//
+// Shows how to export a PDF's logical structure tree to an XML file using Aspose.Pdf and then
+// transform that XML with XSLT to produce an HTML report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Xml.Xsl;

@@ -1,3 +1,11 @@
+// Set Language Attribute for All Tagged PDF Structure Elements
+//
+// Shows how to assign a default language (e.g., en-US) to a PDF's tagged content and propagate it
+// to every structure element using Aspose.Pdf, handling library version differences via reflection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

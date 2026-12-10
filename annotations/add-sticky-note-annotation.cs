@@ -1,3 +1,10 @@
+// Add Sticky Note Annotation to PDF
+//
+// Demonstrates loading a PDF, creating a TextAnnotation (sticky note) on the first page, retrieving
+// its contents, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

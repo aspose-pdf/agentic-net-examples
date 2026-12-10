@@ -1,3 +1,10 @@
+// Create Tagged Table with Header, Body, and Footer in PDF
+//
+// Demonstrates loading a tagged PDF, building a logical table structure (thead, tbody, tfoot) with
+// cells, and saving the updated PDF while preserving accessibility tags.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

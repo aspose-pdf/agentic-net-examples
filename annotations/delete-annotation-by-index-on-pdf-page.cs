@@ -1,3 +1,10 @@
+// Delete Annotation by Index on PDF Page
+//
+// The example loads a PDF, verifies that page 4 exists, removes the annotation at zero‑based index
+// 2 from that page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

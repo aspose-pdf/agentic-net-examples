@@ -1,3 +1,10 @@
+// Set Document Title in Tagged PDF
+//
+// Shows how to load a tagged PDF, set its accessible document title, and save the updated file
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

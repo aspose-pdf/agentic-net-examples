@@ -1,3 +1,10 @@
+// Add Rich Media Annotation to PDF Page
+//
+// Shows how to load a PDF, create a RichMediaAnnotation on page 16, attach a SWF media file and a
+// poster image using reflection for version‑agnostic support, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

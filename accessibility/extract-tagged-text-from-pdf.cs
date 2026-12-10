@@ -1,3 +1,10 @@
+// Extract Tagged Text from PDF
+//
+// Shows how to read a PDF's tagged content, recursively collect the ActualText of each structure
+// element, and write the consolidated text to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

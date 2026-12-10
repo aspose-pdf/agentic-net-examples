@@ -1,3 +1,10 @@
+// Add Thick Teal Line Annotation to PDF Page 16
+//
+// Demonstrates loading a PDF, adding a 5‑point teal line annotation on page 16, and saving the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export Background Artifact Image Names from Page 7 to CSV
+//
+// Loads a PDF, extracts BackgroundArtifact objects from the seventh page, and writes their internal
+// image names to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

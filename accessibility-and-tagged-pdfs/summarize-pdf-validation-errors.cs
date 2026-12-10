@@ -1,3 +1,11 @@
+// Parse XML Validation Report for Error Summary
+//
+// Shows how to load an XML validation report, group errors by their code attribute, and display the
+// most frequent violation messages using LINQ.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,11 @@
+// Add Attachments to PDF and Export Descriptions to CSV
+//
+// The example adds file attachments to a PDF using Aspose.Pdf, saves the document, then reopens it
+// to enumerate the embedded files and writes each attachment's filename and description to a CSV
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

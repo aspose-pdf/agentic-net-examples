@@ -1,3 +1,10 @@
+// Set StrikeOut Annotation Color to Red on a Specific PDF Page
+//
+// Loads a PDF, finds all StrikeOut annotations on page 9, changes their color to red, and saves the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

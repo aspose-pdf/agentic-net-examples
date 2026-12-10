@@ -1,3 +1,10 @@
+// Open Child Bookmarks Under a Specific Bookmark
+//
+// Loads a PDF, finds the bookmark titled "Chapter One", sets the Open property of all its direct
+// child bookmarks to true, and saves the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.Collections;
 using System.IO;

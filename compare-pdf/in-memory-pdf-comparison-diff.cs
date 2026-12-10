@@ -1,3 +1,11 @@
+// Merge Two PDFs into a Comparison Document
+//
+// Shows how to load two PDFs from in‑memory byte arrays, add a title and separator page, merge
+// their pages into a single PDF, and return the result as a byte array without creating temporary
+// files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

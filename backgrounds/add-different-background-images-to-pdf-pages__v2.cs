@@ -1,3 +1,10 @@
+// Add Different Background Images to PDF Pages
+//
+// Shows how to load image files as BackgroundArtifact objects, assign each to a separate PDF page,
+// and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

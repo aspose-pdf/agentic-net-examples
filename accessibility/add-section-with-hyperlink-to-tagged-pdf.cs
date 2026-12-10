@@ -1,3 +1,11 @@
+// Add Section with Hyperlink to Tagged PDF
+//
+// Loads an existing PDF, accesses its tagged content, creates a new section containing a heading
+// and a paragraph with a clickable hyperlink, attaches the section to the logical structure tree,
+// and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

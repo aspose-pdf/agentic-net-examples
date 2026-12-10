@@ -1,3 +1,10 @@
+// Set Custom Image Similarity Tolerance for PDF Comparison
+//
+// Shows how to configure a GraphicalPdfComparer with a custom threshold to compare scanned PDFs and
+// generate a diff PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

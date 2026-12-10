@@ -1,3 +1,11 @@
+// Create Custom Tagged Section with Language in PDF
+//
+// Loads a tagged PDF, creates a custom Div element with a user-defined tag, sets a specific
+// language for the element, adds a paragraph of text, attaches it to the structure tree, and saves
+// the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

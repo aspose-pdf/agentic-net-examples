@@ -1,3 +1,10 @@
+// Add Blue Text Watermark to PDF Page 15
+//
+// The example loads a PDF, creates a WatermarkAnnotation with blue 24‑point text on page 15, and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Section with Header and Note to Tagged PDF
+//
+// The example loads an existing tagged PDF, creates a new Section element containing a level‑1
+// Header and an embedded Note, attaches them to the structure tree, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

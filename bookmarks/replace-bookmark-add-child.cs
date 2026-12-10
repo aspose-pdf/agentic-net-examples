@@ -1,3 +1,10 @@
+// Replace a Bookmark and Add a Child Bookmark in PDF
+//
+// Loads a PDF, removes an existing bookmark, then creates a new child bookmark under a parent
+// outline that points to page 4, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

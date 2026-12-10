@@ -1,3 +1,10 @@
+// Set Minimum Row Height for Table Rows in a Tagged PDF
+//
+// Demonstrates how to load a tagged PDF, locate all table row elements in the logical structure
+// tree, set a minimum row height, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

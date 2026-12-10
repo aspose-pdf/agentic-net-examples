@@ -1,3 +1,10 @@
+// Compare PDFs with Different Page Sizes and Text Content
+//
+// Loads two PDF files, checks for page count and size differences, extracts pure text from each
+// page, and reports whether dimensions and text match.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

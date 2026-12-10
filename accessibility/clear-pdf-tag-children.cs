@@ -1,3 +1,10 @@
+// Clear All Children from PDF Tag Structure
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, access its logical (tagged) structure, remove all
+// child elements from a structure element, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

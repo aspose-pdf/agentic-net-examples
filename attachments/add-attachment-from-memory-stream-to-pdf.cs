@@ -1,3 +1,10 @@
+// Add Attachment from Memory Stream to PDF
+//
+// Shows how to load an existing PDF, create an attachment from a memory stream with a custom name,
+// embed it as an embedded file, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

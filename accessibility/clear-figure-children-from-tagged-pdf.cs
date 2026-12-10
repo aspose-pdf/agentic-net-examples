@@ -1,3 +1,10 @@
+// Clear Child Elements from Figure Tags in a Tagged PDF
+//
+// Loads a PDF, verifies it contains a tagged structure, finds all Figure elements, removes their
+// child elements with ClearChilds, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

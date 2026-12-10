@@ -1,3 +1,10 @@
+// Add and Delete Link Annotation in PDF
+//
+// Shows how to load a PDF, add a link annotation to a page, remove it by its index, and save the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

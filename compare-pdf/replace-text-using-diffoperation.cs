@@ -1,3 +1,10 @@
+// Replace PDF Text with Content from Another PDF
+//
+// Loads two PDF files, extracts the text from each page of the first PDF, clears the corresponding
+// page in the second PDF, and inserts the extracted text, then saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

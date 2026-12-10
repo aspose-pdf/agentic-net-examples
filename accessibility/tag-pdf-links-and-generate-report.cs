@@ -1,3 +1,10 @@
+// Tag PDF Links and Generate Verification Report
+//
+// Demonstrates loading a PDF with Aspose.Pdf, accessing its logical structure to find link
+// elements, adding alternative text, creating a verification report, and saving the tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

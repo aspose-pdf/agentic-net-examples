@@ -1,3 +1,10 @@
+// Create PDF with Image Background Using BackgroundArtifact
+//
+// Shows how to load an image into a memory stream, create BackgroundArtifact objects, apply the
+// same background to multiple PDF pages, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,11 @@
+// Compare PDF Text While Ignoring Compression Differences
+//
+// Loads two PDFs with different compression settings, extracts their pure text using Aspose.Pdf,
+// and compares the extracted strings to verify that compression does not affect textual
+// differences.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

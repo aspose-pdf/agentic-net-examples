@@ -1,3 +1,11 @@
+// Add ActualText Alt Text to Images in a Tagged PDF
+//
+// Demonstrates how to create Figure elements for images in a PDF, set their AlternativeText (mapped
+// to /ActualText for screen‑readers), and save the document as a tagged PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

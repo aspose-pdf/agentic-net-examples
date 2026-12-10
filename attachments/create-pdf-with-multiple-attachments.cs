@@ -1,3 +1,10 @@
+// Create PDF with Multiple Attachments and Descriptions
+//
+// Demonstrates how to create a PDF, embed three different files each with a custom description, and
+// save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

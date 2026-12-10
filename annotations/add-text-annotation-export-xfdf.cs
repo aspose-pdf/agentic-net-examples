@@ -1,3 +1,10 @@
+// Add Text Annotation and Export to XFDF
+//
+// Shows how to load a PDF, add a text annotation to the first page, export all text annotations to
+// an XFDF file via a FileStream, and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Paragraph into PDF Logical Structure
+//
+// Loads a PDF, enables tagging, creates a paragraph element and inserts it as the first child of
+// the root logical structure element, then saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

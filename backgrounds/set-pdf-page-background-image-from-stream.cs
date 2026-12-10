@@ -1,3 +1,10 @@
+// Set PDF Page Background Image from Stream
+//
+// Shows how to open an image file as a stream, assign it to a page's BackgroundImage property, and
+// keep the stream open until the PDF is saved.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

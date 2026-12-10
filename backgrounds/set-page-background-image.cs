@@ -1,3 +1,10 @@
+// Set Page Background Image in PDF
+//
+// Demonstrates loading an image file and assigning it as the background image of a PDF page using
+// Aspose.PDF, then saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Extract Text from Tagged PDF Structure Tree
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, verify that it is tagged, and recursively
+// traverse its structure tree to retrieve visible and alternative text from each element.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

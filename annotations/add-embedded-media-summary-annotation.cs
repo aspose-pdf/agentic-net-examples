@@ -1,3 +1,10 @@
+// Add Summary of Embedded Media as FreeText Annotation
+//
+// The example loads a PDF, extracts the list of embedded files (media resources), builds a textual
+// summary, and adds it as a FreeTextAnnotation on the first page before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

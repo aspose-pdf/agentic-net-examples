@@ -1,3 +1,10 @@
+// Generate PNG Diff Image Between Two PDFs at 150 DPI
+//
+// Loads two PDF files, configures GraphicalPdfComparer to 150 DPI, creates a pixel-difference image
+// of the first pages, and saves it as a PNG.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using System.Drawing.Imaging;

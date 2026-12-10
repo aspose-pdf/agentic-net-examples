@@ -1,3 +1,10 @@
+// Add Polyline Annotation to PDF
+//
+// Demonstrates loading a PDF, creating an orange polyline annotation titled "Route" with 70%
+// opacity, adding it to the first page, and saving the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create FreeText Callout Annotation with Arrow
+//
+// Demonstrates how to add a FreeText annotation with a callout intent and an arrow ending style to
+// a PDF page using Aspose.Pdf, then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

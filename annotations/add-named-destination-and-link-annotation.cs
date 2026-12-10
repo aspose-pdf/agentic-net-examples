@@ -1,3 +1,10 @@
+// Add Named Destination and Link Annotation to PDF
+//
+// Demonstrates how to create a named destination on a specific page, attach a GoToAction link
+// annotation to it, and save the updated PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

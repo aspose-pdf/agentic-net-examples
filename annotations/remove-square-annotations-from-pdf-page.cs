@@ -1,3 +1,10 @@
+// Remove Square Annotations from PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, find all SquareAnnotation objects on page 4, delete
+// them, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Create Nested Table Inside Paragraph and Validate Tagging Hierarchy
+//
+// Shows how to add a paragraph containing an outer table with a nested table using Aspose.Pdf's
+// tagging API, then walks the structure to verify the correct hierarchy.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

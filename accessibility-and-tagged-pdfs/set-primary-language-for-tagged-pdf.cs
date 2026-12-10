@@ -1,3 +1,11 @@
+// Add Language Attribute to PDF Structure Tree
+//
+// Shows how to set the primary language for a PDF's tagged structure tree using Aspose.Pdf,
+// ensuring accessibility metadata is applied.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Update Caret Annotation Titles in PDF
+//
+// Loads a PDF, iterates through its pages to find CaretAnnotation objects, prepends "Updated-" to
+// each annotation's Title, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

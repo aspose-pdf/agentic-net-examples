@@ -1,3 +1,10 @@
+// Count WatermarkArtifacts per PDF Page and Generate Report
+//
+// Loads a PDF, iterates through each page, counts the WatermarkArtifact objects using LINQ, and
+// writes a summary report to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

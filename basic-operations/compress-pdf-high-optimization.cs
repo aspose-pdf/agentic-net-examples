@@ -1,3 +1,10 @@
+// Save PDF with High Compression and Compare File Size
+//
+// Demonstrates applying high‑level compression to a PDF using Aspose.Pdf's OptimizationOptions,
+// saving the optimized document, and comparing its size with a default‑saved PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create Link Annotation with Dashed Border
+//
+// The example loads a PDF, adds a link annotation that points to a URL, sets its border to a
+// 1‑point dashed pattern [3,2], and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Compare PDFs Page‑by‑Page and Generate HTML Diff
+//
+// Loads two PDF documents, compares their text content page by page within a specified extraction
+// area, and outputs the differences as an HTML report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

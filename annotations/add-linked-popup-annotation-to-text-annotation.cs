@@ -1,3 +1,10 @@
+// Add Popup Annotation Linked to Text Annotation
+//
+// The example opens an existing PDF, creates a TextAnnotation on page 2, adds a PopupAnnotation
+// linked to it, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

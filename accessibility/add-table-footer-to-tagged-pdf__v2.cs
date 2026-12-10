@@ -1,3 +1,10 @@
+// Add Table Footer to Tagged PDF
+//
+// Loads a tagged PDF, sets language and title for accessibility, creates a table with a footer
+// element, adds a row and cell containing text, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Batch PDF Comparison with Parallel Processing
+//
+// Demonstrates how to compare a large set of PDF files against a reference PDF using parallel
+// processing with a bounded degree of concurrency, extracting and comparing text content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Concurrent;

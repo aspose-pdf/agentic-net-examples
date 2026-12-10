@@ -1,3 +1,11 @@
+// Set ActualText on a Span for Pronunciation in a Tagged PDF
+//
+// Shows how to create a tagged PDF, add a span element with visible text and hidden pronunciation
+// using the ActualText property, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

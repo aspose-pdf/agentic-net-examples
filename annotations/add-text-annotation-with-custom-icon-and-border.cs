@@ -1,3 +1,10 @@
+// Add Text Annotation with Custom Icon and Border to PDF Page
+//
+// Demonstrates how to add a TextAnnotation to a specific PDF page, configure a custom icon, color,
+// and border style, and then save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

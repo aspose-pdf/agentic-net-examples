@@ -1,3 +1,10 @@
+// Insert Caption Under Figure in a Tagged PDF
+//
+// Demonstrates how to load a tagged PDF, locate a Figure element in the logical structure, create a
+// paragraph caption, attach it as a child of the figure, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

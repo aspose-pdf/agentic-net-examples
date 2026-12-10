@@ -1,3 +1,10 @@
+// Redact PDF Page with Overlay Text
+//
+// Demonstrates loading a PDF, adding a RedactionAnnotation with overlay text "Top Secret" on page
+// 9, applying the redaction, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

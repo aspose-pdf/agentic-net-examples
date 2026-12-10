@@ -1,3 +1,11 @@
+// Export PDF Structure Tree to JSON
+//
+// Shows how to load a tagged PDF, traverse its logical structure tree, and serialize the hierarchy
+// to a JSON file for accessibility analysis.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

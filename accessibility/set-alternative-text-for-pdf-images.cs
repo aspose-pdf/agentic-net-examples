@@ -1,3 +1,10 @@
+// Set Alternative Text for PDF Images
+//
+// Demonstrates how to iterate through all images in a PDF, assign descriptive alternative text for
+// accessibility, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

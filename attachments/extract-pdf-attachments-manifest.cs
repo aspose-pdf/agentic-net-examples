@@ -1,3 +1,10 @@
+// Extract PDF File Attachments and Generate Manifest
+//
+// The example iterates through all pages of a PDF, extracts each FileAttachmentAnnotation to a
+// local folder, and creates a JSON manifest that lists the extracted file names and their sizes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

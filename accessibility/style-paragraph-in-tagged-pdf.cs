@@ -1,3 +1,10 @@
+// Apply Bold Red Styling to Paragraph in Tagged PDF
+//
+// Loads a tagged PDF, finds the first paragraph element in the structure tree, and applies bold
+// Arial font with red color using StructureTextState, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

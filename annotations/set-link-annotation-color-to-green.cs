@@ -1,3 +1,10 @@
+// Set Link Annotation Color to Green
+//
+// Loads a PDF, iterates through its pages to find link annotations, changes each annotation's color
+// to green, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

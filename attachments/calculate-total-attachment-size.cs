@@ -1,3 +1,10 @@
+// Calculate Total Size of PDF Attachments
+//
+// Loads a PDF, iterates through all embedded file attachments, sums their byte sizes, and writes
+// the total size to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

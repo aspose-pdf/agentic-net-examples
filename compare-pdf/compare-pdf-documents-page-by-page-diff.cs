@@ -1,3 +1,10 @@
+// Compare PDF Page Dimensions and Generate Summary Report
+//
+// Loads two PDF files, compares their page counts and page dimensions, and creates a diff PDF
+// containing a summary of any differences.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

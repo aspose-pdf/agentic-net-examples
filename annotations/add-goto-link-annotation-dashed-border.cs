@@ -1,3 +1,10 @@
+// Add GoTo Link Annotation with Dashed Border to PDF
+//
+// Demonstrates loading a PDF, creating a LinkAnnotation that navigates to another page using
+// GoToAction, applying a dashed border of width 1, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

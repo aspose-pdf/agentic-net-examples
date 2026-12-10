@@ -1,3 +1,10 @@
+// Encrypt PDF Allowing Only Form Filling
+//
+// Demonstrates opening a PDF, applying AES‑256 encryption with permissions that restrict the
+// document to form‑filling only, and saving the encrypted file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

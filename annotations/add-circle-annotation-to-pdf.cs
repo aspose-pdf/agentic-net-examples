@@ -1,3 +1,10 @@
+// Create Circle Annotation in PDF
+//
+// Demonstrates loading a PDF, adding a red circle annotation with a specific radius, color, and
+// opacity, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

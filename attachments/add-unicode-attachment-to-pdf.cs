@@ -1,3 +1,10 @@
+// Add Unicode Attachment to PDF
+//
+// Demonstrates embedding a file with a Unicode name into a PDF using Aspose.Pdf's FileSpecification
+// and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

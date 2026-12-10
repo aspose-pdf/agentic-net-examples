@@ -1,3 +1,10 @@
+// Remove Link Annotations from a Specific PDF Page
+//
+// Demonstrates how to load a PDF, locate page 4, collect all LinkAnnotation objects on that page,
+// delete them, and save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

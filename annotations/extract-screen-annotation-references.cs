@@ -1,3 +1,10 @@
+// Extract Screen Annotation File References from PDF Page
+//
+// Loads a PDF, accesses page 4, collects the file references stored in ScreenAnnotation objects,
+// and writes them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

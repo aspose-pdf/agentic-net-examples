@@ -1,3 +1,10 @@
+// Extract PDF Attachments and Write Report
+//
+// Loads a PDF, enumerates all embedded file attachments, and writes each attachment's original file
+// name to a plain‑text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

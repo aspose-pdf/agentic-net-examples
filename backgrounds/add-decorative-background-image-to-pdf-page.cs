@@ -1,3 +1,10 @@
+// Add Decorative Background Image to PDF Page
+//
+// Demonstrates how to place an image as a background on the first page of a PDF using Aspose.Pdf
+// and then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

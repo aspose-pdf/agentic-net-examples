@@ -1,3 +1,10 @@
+// Move Text Fragment to New Position in PDF
+//
+// Shows how to load a PDF, locate a specific text fragment with TextFragmentAbsorber, change its
+// Position, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

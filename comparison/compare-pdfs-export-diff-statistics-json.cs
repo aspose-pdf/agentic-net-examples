@@ -1,3 +1,10 @@
+// Compare Two PDFs and Export Difference Statistics as JSON
+//
+// Demonstrates how to load two PDF files, perform side‑by‑side visual comparison and text‑based
+// comparison, and save the resulting diff PDF and a JSON file containing comparison statistics.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

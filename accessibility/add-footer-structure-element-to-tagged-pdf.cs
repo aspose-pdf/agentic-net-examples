@@ -1,3 +1,10 @@
+// Add Footer Structure Element to Tagged PDF
+//
+// Loads an existing PDF, creates a paragraph element as a footer, attaches it to the document's
+// tagged structure tree, and saves the PDF with updated accessibility metadata.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

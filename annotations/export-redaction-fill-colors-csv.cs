@@ -1,3 +1,10 @@
+// Export Redaction Annotation Fill Colors to CSV
+//
+// Loads a PDF, extracts all RedactionAnnotation objects, reads their FillColor values, and writes a
+// CSV report with page number, annotation index, and RGB components.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Globalization;

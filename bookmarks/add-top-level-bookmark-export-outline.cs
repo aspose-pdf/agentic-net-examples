@@ -1,3 +1,10 @@
+// Add Top-Level Bookmark and Export Outline Hierarchy
+//
+// Demonstrates how to add a top‑level bookmark pointing to page 2, set it to open on document load,
+// and export the entire bookmark hierarchy to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert List Items into Tagged PDF Structure
+//
+// Shows how to load a tagged PDF, create list item elements with label and body, insert them into
+// an existing List element using InsertChild, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

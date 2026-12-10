@@ -1,3 +1,10 @@
+// Export Text Annotations to XFDF and Remove Them
+//
+// The example loads a PDF, adds a text annotation, exports all text annotations to XFDF using a
+// MemoryStream, deletes the added annotation, and saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

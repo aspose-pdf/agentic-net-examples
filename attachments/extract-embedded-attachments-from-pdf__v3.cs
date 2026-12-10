@@ -1,3 +1,10 @@
+// Extract Embedded File Attachments from PDF
+//
+// Shows how to iterate over a PDF's embedded file specifications, retrieve each attachment's
+// original name, and save the attachment content to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Flatten PDF Annotations
+//
+// Opens a PDF, iterates through each page's annotations, flattens them into the page content, and
+// saves the result as AnnotationsFlattened.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

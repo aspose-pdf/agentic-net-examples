@@ -1,3 +1,10 @@
+// Generate PNG Diff Images for PDFs at 300 DPI
+//
+// Loads two PDF files, configures a GraphicalPdfComparer with a 300 DPI resolution, and creates
+// per‑page PNG images that highlight visual differences.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

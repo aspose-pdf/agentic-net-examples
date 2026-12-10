@@ -1,3 +1,10 @@
+// Add Table to Tagged PDF
+//
+// Shows how to load a tagged PDF, create a table with a body, rows, and cells using the
+// Aspose.Pdf.Tagged API, attach it to the structure tree, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

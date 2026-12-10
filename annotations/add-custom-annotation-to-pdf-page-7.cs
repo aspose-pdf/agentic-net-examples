@@ -1,3 +1,10 @@
+// Add Custom Text Annotation to PDF Page 7
+//
+// Demonstrates loading a PDF with Aspose.Pdf, adding a custom text annotation to page 7, and saving
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

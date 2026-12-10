@@ -1,3 +1,10 @@
+// Add Child Bookmark to PDF Outline
+//
+// Shows how to locate an existing bookmark in a PDF, create a child bookmark that points to a
+// specific page, set it to be expanded, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

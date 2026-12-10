@@ -1,3 +1,10 @@
+// Compare PDFs Excluding Tables and Save Diff as JSON
+//
+// Shows how to load two PDF documents, set ComparisonOptions to exclude tables, run a page‑by‑page
+// text comparison, and write the differences to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

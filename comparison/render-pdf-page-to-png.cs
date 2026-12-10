@@ -1,3 +1,10 @@
+// Render PDF Page to PNG Image
+//
+// Loads a PDF document, renders a specified page to a PNG image using Aspose.Pdf.Devices, and saves
+// the image file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

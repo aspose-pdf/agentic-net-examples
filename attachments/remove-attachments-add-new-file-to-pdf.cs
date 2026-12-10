@@ -1,3 +1,10 @@
+// Remove All Attachments and Add a New File Attachment to PDF
+//
+// The example loads a PDF, deletes any existing embedded file attachments, adds a new file as an
+// attachment, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

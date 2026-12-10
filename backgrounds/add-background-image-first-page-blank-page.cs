@@ -1,3 +1,10 @@
+// Add Background Image to First Page and Append Blank Page
+//
+// Loads an existing PDF (or creates a new one), applies a background image to the first page using
+// an ImageStamp, adds a blank page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

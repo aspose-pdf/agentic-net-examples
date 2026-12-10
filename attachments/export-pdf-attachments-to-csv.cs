@@ -1,3 +1,10 @@
+// Export PDF Attachments to CSV
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate over its EmbeddedFiles collection, and write
+// each attachment's name and description to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

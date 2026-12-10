@@ -1,3 +1,10 @@
+// Batch PDF Encryption with Configurable Passwords
+//
+// The example reads a JSON configuration file that defines multiple encryption jobs, encrypts each
+// PDF using Aspose.Pdf with specified user and owner passwords, and logs success or error messages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

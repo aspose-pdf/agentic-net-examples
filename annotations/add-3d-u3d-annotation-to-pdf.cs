@@ -1,3 +1,10 @@
+// Add 3D U3D Annotation to PDF Page
+//
+// Shows how to load a PDF, embed a U3D model as a PDF3DAnnotation on page 7, configure a view and
+// border, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

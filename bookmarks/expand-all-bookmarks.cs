@@ -1,3 +1,10 @@
+// Expand All Bookmarks in a PDF
+//
+// Loads a PDF, recursively sets the Open property of every bookmark (outline) to true, and saves
+// the result as a new file with all bookmarks expanded.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

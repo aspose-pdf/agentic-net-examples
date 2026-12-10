@@ -1,3 +1,11 @@
+// Add Tagged Headers and Paragraphs with Font Styling to PDF
+//
+// Loads an existing PDF, enables tagged PDF accessibility, creates header and paragraph structure
+// elements with distinct font styles, attaches them to the structure tree, and saves the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

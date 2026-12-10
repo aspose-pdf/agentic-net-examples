@@ -1,3 +1,10 @@
+// Load PDF from MemoryStream, Convert to Version 1.4, and Save
+//
+// Demonstrates loading a PDF from a MemoryStream, converting it to PDF version 1.4 using
+// Aspose.Pdf, and saving the resulting file to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

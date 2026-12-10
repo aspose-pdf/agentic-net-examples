@@ -1,3 +1,10 @@
+// Set PDF Document Metadata (Author, Title, Subject)
+//
+// Opens an existing PDF, assigns author, title, and subject information, saves the file, and then
+// reopens it to verify the metadata values.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

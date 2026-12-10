@@ -1,3 +1,10 @@
+// Extract PDF Attachments and Generate Summary
+//
+// The example opens a PDF, extracts all embedded file attachments to a folder, and creates a
+// summary text file that maps each original file name to its extraction path.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

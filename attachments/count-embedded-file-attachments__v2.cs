@@ -1,3 +1,10 @@
+// Count Embedded File Attachments in a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, enumerating its embedded file specifications,
+// counting them, and writing the total to a text report file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

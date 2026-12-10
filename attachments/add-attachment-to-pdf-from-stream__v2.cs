@@ -1,3 +1,10 @@
+// Add Attachment to PDF from Stream and List Embedded Files
+//
+// Demonstrates how to embed a file into a PDF using a memory stream, set a custom description and
+// MIME type, save the document, and then enumerate the embedded files for verification.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

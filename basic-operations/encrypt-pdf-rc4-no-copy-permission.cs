@@ -1,3 +1,10 @@
+// Encrypt PDF with RC4 and Verify Permissions
+//
+// Shows how to encrypt a PDF using RC4 (128‑bit) with restricted copying, programmatically check
+// the security settings, and optionally decrypt the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Basic operations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

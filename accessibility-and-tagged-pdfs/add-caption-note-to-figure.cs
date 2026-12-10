@@ -1,3 +1,11 @@
+// Add Caption Note to Figure in Tagged PDF
+//
+// The example loads a PDF, enables tagged PDF features, creates a figure element with alternative
+// text, adds a note element as a caption under the figure, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

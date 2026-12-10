@@ -1,3 +1,10 @@
+// Add Tagged Header with Paragraphs and Font Sizes
+//
+// Loads an existing PDF, creates a level‑1 header in the tagged structure, adds two paragraph
+// children with different font sizes using StructureTextState, and saves the tagged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

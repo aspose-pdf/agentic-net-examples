@@ -1,3 +1,10 @@
+// Compare PDFs with Unicode Text Extraction
+//
+// Loads two PDF files, extracts their Unicode text using Aspose.Pdf's TextAbsorber, and reports
+// line‑by‑line differences to verify multilingual content handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Compare PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

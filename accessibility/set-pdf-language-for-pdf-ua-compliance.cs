@@ -1,3 +1,10 @@
+// Set PDF Language for PDF/UA Compliance
+//
+// Demonstrates loading a tagged PDF, setting its document language to English to satisfy PDF/UA
+// accessibility requirements, and saving the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

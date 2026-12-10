@@ -1,3 +1,10 @@
+// Extract Tagged PDF Structure Tree to XML
+//
+// Shows how to obtain the root structure element of a tagged PDF and save the logical structure
+// tree as an XML file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

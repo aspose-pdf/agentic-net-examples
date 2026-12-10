@@ -1,3 +1,11 @@
+// Batch PDF Validation with XML Logs and HTML Dashboard
+//
+// Processes all PDFs in a folder, checks basic compliance, saves an XML log for each file, and
+// generates an HTML dashboard summarizing compliance percentages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

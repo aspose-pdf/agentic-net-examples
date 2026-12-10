@@ -1,3 +1,10 @@
+// Add Page Navigation Buttons to PDF
+//
+// Loads a PDF, creates LinkAnnotation buttons on page 12 for First, Previous, Next, and Last page
+// navigation, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

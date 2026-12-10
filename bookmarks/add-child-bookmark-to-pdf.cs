@@ -1,3 +1,10 @@
+// Add Child Bookmark to Existing PDF
+//
+// Loads a PDF, finds the "Chapter One" outline item, creates a child bookmark "Section 1.1" that
+// jumps to page 6, and saves the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

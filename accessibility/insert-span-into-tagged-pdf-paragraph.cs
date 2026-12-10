@@ -1,3 +1,10 @@
+// Insert Span Element into Tagged PDF Paragraph
+//
+// Shows how to load a tagged PDF, create a ParagraphElement and a SpanElement, insert the span into
+// the paragraph, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

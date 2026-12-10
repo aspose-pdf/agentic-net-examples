@@ -1,3 +1,10 @@
+// Enumerate PDF Structure Elements and Export to JSON
+//
+// The example opens a tagged PDF, enumerates the child structure elements using the ElementList
+// class, and writes selected element information to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

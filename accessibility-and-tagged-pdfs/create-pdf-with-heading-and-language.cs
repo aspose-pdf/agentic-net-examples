@@ -1,3 +1,11 @@
+// Create Tagged PDF with Heading and Language Attribute
+//
+// Shows how to create a new PDF, enable tagged PDF, set the document language, add an H1 heading
+// element with its own language attribute, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Accessibility and tagged PDFs), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

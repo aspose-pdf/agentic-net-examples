@@ -1,3 +1,10 @@
+// Remove Watermark Annotations from a Specific PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, locate WatermarkAnnotation objects on a given page,
+// delete them, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

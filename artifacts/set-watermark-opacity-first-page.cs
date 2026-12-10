@@ -1,3 +1,10 @@
+// Set Watermark Opacity on First PDF Page
+//
+// Loads a PDF, iterates over WatermarkArtifact objects on the first page, sets their opacity to
+// 0.5, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

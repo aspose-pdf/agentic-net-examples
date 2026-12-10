@@ -1,3 +1,10 @@
+// Generate Visual Difference Image Between Two PDFs
+//
+// Shows how to compare the first pages of two PDF documents with Aspose.Pdf's GraphicalPdfComparer,
+// create a pixel‑level difference image, and save it as a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,10 @@
+// Add Attachments to PDF and Save Descriptions
+//
+// Loads an existing PDF, embeds two files as attachments, saves the updated PDF, then extracts each
+// attachment's description and writes them to separate text files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

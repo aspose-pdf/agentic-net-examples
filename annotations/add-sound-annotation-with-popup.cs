@@ -1,3 +1,10 @@
+// Add Sound Annotation with Popup to PDF Page
+//
+// Shows how to load a PDF, embed a WAV file as a SoundAnnotation on page 2, set a custom color and
+// title, attach a PopupAnnotation, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
