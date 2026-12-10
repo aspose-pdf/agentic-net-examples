@@ -1,0 +1,707 @@
+{
+  "category": "Accessibility and Tagged PDFs",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-10T06:41:55Z",
+  "examples": {
+    "Access-a-particular-structure-element-through-StructureTreeRoot-to-adjust-accessibility-input-PDF": {
+      "title": "Access A Particular Structure Element Through Structuretreeroot To Adjust Accessibility Input Pdf",
+      "filename": "Access-a-particular-structure-element-through-StructureTreeRoot-to-adjust-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Access-standard-metadata-fields-via-Document.Info-to-manage-PDF-tags-input-PDF": {
+      "title": "Access Standard Metadata Fields Via Document.Info To Manage Pdf Tags Input Pdf",
+      "filename": "Access-standard-metadata-fields-via-Document.Info-to-manage-PDF-tags-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Access-the-StructureTreeRoot-to-iterate-over-structure-elements-in-a-PDF-input-PDF": {
+      "title": "Access The Structuretreeroot To Iterate Over Structure Elements In A Pdf Input Pdf",
+      "filename": "Access-the-StructureTreeRoot-to-iterate-over-structure-elements-in-a-PDF-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-cells-and-content-to-PDF-tables-for-accessibility-input-PDF": {
+      "title": "Add Cells And Content To Pdf Tables For Accessibility Input Pdf",
+      "filename": "Add-cells-and-content-to-PDF-tables-for-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-custom-tags-to-a-PDF-for-enhanced-accessibility-input-PDF": {
+      "title": "Add Custom Tags To A Pdf For Enhanced Accessibility Input Pdf",
+      "filename": "Add-custom-tags-to-a-PDF-for-enhanced-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-structure-elements-to-enhance-PDF-accessibility-input-PDF": {
+      "title": "Add Structure Elements To Enhance Pdf Accessibility Input Pdf",
+      "filename": "Add-structure-elements-to-enhance-PDF-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Change-alternate-text-of-images-in-PDF-for-better-accessibility-input-PDF": {
+      "title": "Change Alternate Text Of Images In Pdf For Better Accessibility Input Pdf",
+      "filename": "Change-alternate-text-of-images-in-PDF-for-better-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Change-element-types-within-PDF-structure-to-meet-accessibility-standards-input-PDF": {
+      "title": "Change Element Types Within Pdf Structure To Meet Accessibility Standards Input Pdf",
+      "filename": "Change-element-types-within-PDF-structure-to-meet-accessibility-standards-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Collect-alternate-text-from-PDF-images-for-screen-readers-input-PDF": {
+      "title": "Collect Alternate Text From Pdf Images For Screen Readers Input Pdf",
+      "filename": "Collect-alternate-text-from-PDF-images-for-screen-readers-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-table-structure-in-a-tagged-PDF-input-PDF": {
+      "title": "Create A Table Structure In A Tagged Pdf Input Pdf",
+      "filename": "Create-a-table-structure-in-a-tagged-PDF-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-table-structure-within-a-tagged-PDF-for-accessibility-input-PDF": {
+      "title": "Create A Table Structure Within A Tagged Pdf For Accessibility Input Pdf",
+      "filename": "Create-a-table-structure-within-a-tagged-PDF-for-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-an-accessible-PDF-and-save-the-document-as-a-tagged-PDF-output-PDF": {
+      "title": "Create An Accessible Pdf And Save The Document As A Tagged Pdf Output Pdf",
+      "filename": "Create-an-accessible-PDF-and-save-the-document-as-a-tagged-PDF-output-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-an-accessible-PDF-by-assigning-alternate-text-to-images-input-PDF": {
+      "title": "Create An Accessible Pdf By Assigning Alternate Text To Images Input Pdf",
+      "filename": "Create-an-accessible-PDF-by-assigning-alternate-text-to-images-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-an-accessible-PDF-by-creating-a-StructureTreeRoot-and-adding-structure-elements-input-PDF": {
+      "title": "Create An Accessible Pdf By Creating A Structuretreeroot And Adding Structure Elements Input Pdf",
+      "filename": "Create-an-accessible-PDF-by-creating-a-StructureTreeRoot-and-adding-structure-elements-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-an-accessible-PDF-by-instantiating-a-new-Document-object-input-PDF": {
+      "title": "Create An Accessible Pdf By Instantiating A New Document Object Input Pdf",
+      "filename": "Create-an-accessible-PDF-by-instantiating-a-new-Document-object-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-an-accessible-tagged-PDF-input-PDF": {
+      "title": "Create An Accessible Tagged Pdf Input Pdf",
+      "filename": "Create-an-accessible-tagged-PDF-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Define-table-headers-in-a-PDF-using-TableHeader-attribute-for-accessibility-input-PDF": {
+      "title": "Define Table Headers In A Pdf Using Tableheader Attribute For Accessibility Input Pdf",
+      "filename": "Define-table-headers-in-a-PDF-using-TableHeader-attribute-for-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Define-the-document-language-for-PDF-accessibility-input-PDF": {
+      "title": "Define The Document Language For Pdf Accessibility Input Pdf",
+      "filename": "Define-the-document-language-for-PDF-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Edit-PDF-accessibility-tags-by-using-Document.Info-to-access-standard-metadata-fields-input-PDF": {
+      "title": "Edit Pdf Accessibility Tags By Using Document.Info To Access Standard Metadata Fields Input Pdf",
+      "filename": "Edit-PDF-accessibility-tags-by-using-Document.Info-to-access-standard-metadata-fields-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Edit-PDF-file-tags-to-improve-accessibility-input-PDF": {
+      "title": "Edit Pdf File Tags To Improve Accessibility Input Pdf",
+      "filename": "Edit-PDF-file-tags-to-improve-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-accessibility-in-PDF-by-adding-structure-elements-as-outlined-input-PDF": {
+      "title": "Enable Accessibility In Pdf By Adding Structure Elements As Outlined Input Pdf",
+      "filename": "Enable-accessibility-in-PDF-by-adding-structure-elements-as-outlined-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-accessibility-in-PDF-by-adding-structure-elements-to-the-PDF-input-PDF": {
+      "title": "Enable Accessibility In Pdf By Adding Structure Elements To The Pdf Input Pdf",
+      "filename": "Enable-accessibility-in-PDF-by-adding-structure-elements-to-the-PDF-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-accessibility-in-PDF-by-assigning-alternate-text-to-images-as-per-instructions-input-PDF": {
+      "title": "Enable Accessibility In Pdf By Assigning Alternate Text To Images As Per Instructions Input Pdf",
+      "filename": "Enable-accessibility-in-PDF-by-assigning-alternate-text-to-images-as-per-instructions-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-accessibility-in-PDF-by-creating-a-tagged-PDF-as-described-in-the-guide-input-PDF": {
+      "title": "Enable Accessibility In Pdf By Creating A Tagged Pdf As Described In The Guide Input Pdf",
+      "filename": "Enable-accessibility-in-PDF-by-creating-a-tagged-PDF-as-described-in-the-guide-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-accessibility-in-PDF-by-creating-a-tagged-PDF-using-Aspose.PDF-for-.NET-input-PDF": {
+      "title": "Enable Accessibility In Pdf By Creating A Tagged Pdf Using Aspose.Pdf For .Net Input Pdf",
+      "filename": "Enable-accessibility-in-PDF-by-creating-a-tagged-PDF-using-Aspose.PDF-for-.NET-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-accessibility-in-PDF-by-defining-the-PDF-language-according-to-the-guide-input-PDF": {
+      "title": "Enable Accessibility In Pdf By Defining The Pdf Language According To The Guide Input Pdf",
+      "filename": "Enable-accessibility-in-PDF-by-defining-the-PDF-language-according-to-the-guide-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-accessibility-in-PDF-by-providing-a-document-title-as-shown-input-PDF": {
+      "title": "Enable Accessibility In Pdf By Providing A Document Title As Shown Input Pdf",
+      "filename": "Enable-accessibility-in-PDF-by-providing-a-document-title-as-shown-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-accessibility-in-PDF-by-setting-alternate-text-for-images-input-PDF": {
+      "title": "Enable Accessibility In Pdf By Setting Alternate Text For Images Input Pdf",
+      "filename": "Enable-accessibility-in-PDF-by-setting-alternate-text-for-images-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-accessibility-in-PDF-by-setting-the-document-language-input-PDF": {
+      "title": "Enable Accessibility In Pdf By Setting The Document Language Input Pdf",
+      "filename": "Enable-accessibility-in-PDF-by-setting-the-document-language-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-accessibility-in-PDF-by-setting-the-document-title-input-PDF": {
+      "title": "Enable Accessibility In Pdf By Setting The Document Title Input Pdf",
+      "filename": "Enable-accessibility-in-PDF-by-setting-the-document-title-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enhance-PDF-accessibility-by-adding-Row-and-Cell-elements-to-a-table-input-PDF": {
+      "title": "Enhance Pdf Accessibility By Adding Row And Cell Elements To A Table Input Pdf",
+      "filename": "Enhance-PDF-accessibility-by-adding-Row-and-Cell-elements-to-a-table-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enhance-PDF-accessibility-by-creating-a-Table-element-under-StructureTreeRoot-input-PDF": {
+      "title": "Enhance Pdf Accessibility By Creating A Table Element Under Structuretreeroot Input Pdf",
+      "filename": "Enhance-PDF-accessibility-by-creating-a-Table-element-under-StructureTreeRoot-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enhance-PDF-accessibility-by-marking-header-rows-using-the-TableHeader-attribute-input-PDF": {
+      "title": "Enhance Pdf Accessibility By Marking Header Rows Using The Tableheader Attribute Input Pdf",
+      "filename": "Enhance-PDF-accessibility-by-marking-header-rows-using-the-TableHeader-attribute-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Export-PDF-accessibility-content-to-a-file-output-PDF": {
+      "title": "Export Pdf Accessibility Content To A File Output Pdf",
+      "filename": "Export-PDF-accessibility-content-to-a-file-output-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Export-PDF-accessibility-data-to-an-external-file-output-PDF": {
+      "title": "Export Pdf Accessibility Data To An External File Output Pdf",
+      "filename": "Export-PDF-accessibility-data-to-an-external-file-output-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Export-content-from-a-tagged-PDF-to-a-file-output-PDF": {
+      "title": "Export Content From A Tagged Pdf To A File Output Pdf",
+      "filename": "Export-content-from-a-tagged-PDF-to-a-file-output-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-alternate-text-from-PDF-images-input-PDF": {
+      "title": "Extract Alternate Text From Pdf Images Input Pdf",
+      "filename": "Extract-alternate-text-from-PDF-images-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-alternate-text-from-images-in-a-PDF-for-accessibility-input-PDF": {
+      "title": "Extract Alternate Text From Images In A Pdf For Accessibility Input Pdf",
+      "filename": "Extract-alternate-text-from-images-in-a-PDF-for-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-language-settings-from-a-PDF-document-input-PDF": {
+      "title": "Extract Language Settings From A Pdf Document Input Pdf",
+      "filename": "Extract-language-settings-from-a-PDF-document-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-tagged-content-from-PDF-files-input-PDF": {
+      "title": "Extract Tagged Content From Pdf Files Input Pdf",
+      "filename": "Extract-tagged-content-from-PDF-files-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-tagged-content-from-a-PDF-for-accessibility-purposes-input-PDF": {
+      "title": "Extract Tagged Content From A Pdf For Accessibility Purposes Input Pdf",
+      "filename": "Extract-tagged-content-from-a-PDF-for-accessibility-purposes-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-tagged-content-from-existing-PDF-documents-for-accessibility-input-PDF": {
+      "title": "Extract Tagged Content From Existing Pdf Documents For Accessibility Input Pdf",
+      "filename": "Extract-tagged-content-from-existing-PDF-documents-for-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Finalize-the-accessible-PDF-by-saving-it-as-a-tagged-PDF-output-PDF": {
+      "title": "Finalize The Accessible Pdf By Saving It As A Tagged Pdf Output Pdf",
+      "filename": "Finalize-the-accessible-PDF-by-saving-it-as-a-tagged-PDF-output-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Gather-tagged-content-from-a-PDF-to-support-accessibility-input-PDF": {
+      "title": "Gather Tagged Content From A Pdf To Support Accessibility Input Pdf",
+      "filename": "Gather-tagged-content-from-a-PDF-to-support-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Initialize-StructureTreeRoot-and-add-structure-elements-for-PDF-accessibility-input-PDF": {
+      "title": "Initialize Structuretreeroot And Add Structure Elements For Pdf Accessibility Input Pdf",
+      "filename": "Initialize-StructureTreeRoot-and-add-structure-elements-for-PDF-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Initialize-a-new-Document-to-start-building-an-accessible-PDF-input-PDF": {
+      "title": "Initialize A New Document To Start Building An Accessible Pdf Input Pdf",
+      "filename": "Initialize-a-new-Document-to-start-building-an-accessible-PDF-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-rows-and-cells-into-a-PDF-table-to-organize-accessible-content-input-PDF": {
+      "title": "Insert Rows And Cells Into A Pdf Table To Organize Accessible Content Input Pdf",
+      "filename": "Insert-rows-and-cells-into-a-PDF-table-to-organize-accessible-content-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Load-a-PDF-document-using-Document.Load-for-accessibility-processing-input-PDF": {
+      "title": "Load A Pdf Document Using Document.Load For Accessibility Processing Input Pdf",
+      "filename": "Load-a-PDF-document-using-Document.Load-for-accessibility-processing-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Modify-accessibility-in-PDF-by-navigating-to-a-specific-structure-element-via-StructureTreeRoot-inp": {
+      "title": "Modify Accessibility In Pdf By Navigating To A Specific Structure Element Via Structuretreeroot Inp",
+      "filename": "Modify-accessibility-in-PDF-by-navigating-to-a-specific-structure-element-via-StructureTreeRoot-inp.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Modify-accessibility-in-PDF-by-updating-Image.AlternateText-for-images-input-PDF": {
+      "title": "Modify Accessibility In Pdf By Updating Image.Alternatetext For Images Input Pdf",
+      "filename": "Modify-accessibility-in-PDF-by-updating-Image.AlternateText-for-images-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Modify-existing-tags-in-a-PDF-to-maintain-accessibility-compliance-input-PDF": {
+      "title": "Modify Existing Tags In A Pdf To Maintain Accessibility Compliance Input Pdf",
+      "filename": "Modify-existing-tags-in-a-PDF-to-maintain-accessibility-compliance-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Modify-structure-elements-in-a-PDF-for-accessibility-compliance-input-PDF": {
+      "title": "Modify Structure Elements In A Pdf For Accessibility Compliance Input Pdf",
+      "filename": "Modify-structure-elements-in-a-PDF-for-accessibility-compliance-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Obtain-image-alternate-text-via-Image.AlternateText-for-accessibility-input-PDF": {
+      "title": "Obtain Image Alternate Text Via Image.Alternatetext For Accessibility Input Pdf",
+      "filename": "Obtain-image-alternate-text-via-Image.AlternateText-for-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-a-PDF-with-Document.Load-to-begin-accessibility-extraction-input-PDF": {
+      "title": "Open A Pdf With Document.Load To Begin Accessibility Extraction Input Pdf",
+      "filename": "Open-a-PDF-with-Document.Load-to-begin-accessibility-extraction-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Pull-tagged-content-from-existing-PDFs-for-compliance-checks-input-PDF": {
+      "title": "Pull Tagged Content From Existing Pdfs For Compliance Checks Input Pdf",
+      "filename": "Pull-tagged-content-from-existing-PDFs-for-compliance-checks-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Read-structure-elements-from-a-PDF-for-accessibility-analysis-input-PDF": {
+      "title": "Read Structure Elements From A Pdf For Accessibility Analysis Input Pdf",
+      "filename": "Read-structure-elements-from-a-PDF-for-accessibility-analysis-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Read-the-document-language-information-from-a-PDF-input-PDF": {
+      "title": "Read The Document Language Information From A Pdf Input Pdf",
+      "filename": "Read-the-document-language-information-from-a-PDF-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-tags-from-a-PDF-as-part-of-accessibility-cleanup-input-PDF": {
+      "title": "Remove Tags From A Pdf As Part Of Accessibility Cleanup Input Pdf",
+      "filename": "Remove-tags-from-a-PDF-as-part-of-accessibility-cleanup-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-alternate-text-from-images-using-Image.AlternateText-in-a-PDF-input-PDF": {
+      "title": "Retrieve Alternate Text From Images Using Image.Alternatetext In A Pdf Input Pdf",
+      "filename": "Retrieve-alternate-text-from-images-using-Image.AlternateText-in-a-PDF-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-changes-made-to-PDF-accessibility-properties-output-PDF": {
+      "title": "Save Changes Made To Pdf Accessibility Properties Output Pdf",
+      "filename": "Save-changes-made-to-PDF-accessibility-properties-output-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-the-PDF-after-editing-tags-to-preserve-accessibility-changes-output-PDF": {
+      "title": "Save The Pdf After Editing Tags To Preserve Accessibility Changes Output Pdf",
+      "filename": "Save-the-PDF-after-editing-tags-to-preserve-accessibility-changes-output-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-the-accessible-PDF-as-a-tagged-PDF-output-PDF": {
+      "title": "Save The Accessible Pdf As A Tagged Pdf Output Pdf",
+      "filename": "Save-the-accessible-PDF-as-a-tagged-PDF-output-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-the-tagged-PDF-after-adding-table-structures-output-PDF": {
+      "title": "Save The Tagged Pdf After Adding Table Structures Output Pdf",
+      "filename": "Save-the-tagged-PDF-after-adding-table-structures-output-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-alternate-text-for-images-in-PDF-for-accessibility-input-PDF": {
+      "title": "Set Alternate Text For Images In Pdf For Accessibility Input Pdf",
+      "filename": "Set-alternate-text-for-images-in-PDF-for-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-alternate-text-for-images-to-improve-PDF-accessibility-input-PDF": {
+      "title": "Set Alternate Text For Images To Improve Pdf Accessibility Input Pdf",
+      "filename": "Set-alternate-text-for-images-to-improve-PDF-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-properties-of-structure-elements-in-a-PDF-to-improve-accessibility-input-PDF": {
+      "title": "Set Properties Of Structure Elements In A Pdf To Improve Accessibility Input Pdf",
+      "filename": "Set-properties-of-structure-elements-in-a-PDF-to-improve-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-table-headers-in-a-tagged-PDF-to-aid-navigation-input-PDF": {
+      "title": "Set Table Headers In A Tagged Pdf To Aid Navigation Input Pdf",
+      "filename": "Set-table-headers-in-a-tagged-PDF-to-aid-navigation-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Traverse-the-StructureTreeRoot-to-process-PDF-structure-elements-input-PDF": {
+      "title": "Traverse The Structuretreeroot To Process Pdf Structure Elements Input Pdf",
+      "filename": "Traverse-the-StructureTreeRoot-to-process-PDF-structure-elements-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Update-alternate-text-of-PDF-images-to-enhance-accessibility-input-PDF": {
+      "title": "Update Alternate Text Of Pdf Images To Enhance Accessibility Input Pdf",
+      "filename": "Update-alternate-text-of-PDF-images-to-enhance-accessibility-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Work-with-tables-in-tagged-PDFs-to-improve-document-structure-input-PDF": {
+      "title": "Work With Tables In Tagged Pdfs To Improve Document Structure Input Pdf",
+      "filename": "Work-with-tables-in-tagged-PDFs-to-improve-document-structure-input-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    }
+  }
+}

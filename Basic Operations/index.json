@@ -1,0 +1,787 @@
+{
+  "category": "Basic Operations",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-10T06:41:55Z",
+  "examples": {
+    "Basic-operations-with-PDF-documents-using-HTML-format": {
+      "title": "Basic Operations With Pdf Documents Using Html Format",
+      "filename": "Basic-operations-with-PDF-documents-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Basic-operations-with-PDF-documents-using-PDF-format": {
+      "title": "Basic Operations With Pdf Documents Using Pdf Format",
+      "filename": "Basic-operations-with-PDF-documents-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Convert-PDF-document-from-HTML-to-PDF-format": {
+      "title": "Convert Pdf Document From Html To Pdf Format",
+      "filename": "Convert-PDF-document-from-HTML-to-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Convert-PDF-document-from-HTML-to-SVG-format": {
+      "title": "Convert Pdf Document From Html To Svg Format",
+      "filename": "Convert-PDF-document-from-HTML-to-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Convert-PDF-document-from-PDF-to-PDF-format": {
+      "title": "Convert Pdf Document From Pdf To Pdf Format",
+      "filename": "Convert-PDF-document-from-PDF-to-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Convert-PDF-document-from-PDF-to-SVG-format": {
+      "title": "Convert Pdf Document From Pdf To Svg Format",
+      "filename": "Convert-PDF-document-from-PDF-to-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Convert-PDF-document-from-PDF-to-XML-format": {
+      "title": "Convert Pdf Document From Pdf To Xml Format",
+      "filename": "Convert-PDF-document-from-PDF-to-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Convert-a-document-to-a-PDF-X-3-format-document-from-HTML-to-SVG-format": {
+      "title": "Convert A Document To A Pdf X 3 Format Document From Html To Svg Format",
+      "filename": "Convert-a-document-to-a-PDF-X-3-format-document-from-HTML-to-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Convert-a-document-to-a-PDF-X-3-format-document-from-PDF-to-PDF-format": {
+      "title": "Convert A Document To A Pdf X 3 Format Document From Pdf To Pdf Format",
+      "filename": "Convert-a-document-to-a-PDF-X-3-format-document-from-PDF-to-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Convert-a-document-to-a-PDF-X-3-format-document-from-PDF-to-XML-format": {
+      "title": "Convert A Document To A Pdf X 3 Format Document From Pdf To Xml Format",
+      "filename": "Convert-a-document-to-a-PDF-X-3-format-document-from-PDF-to-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-PDF-document-programmatically-using-HTML-format": {
+      "title": "Create Pdf Document Programmatically Using Html Format",
+      "filename": "Create-PDF-document-programmatically-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-PDF-document-programmatically-using-SVG-format": {
+      "title": "Create Pdf Document Programmatically Using Svg Format",
+      "filename": "Create-PDF-document-programmatically-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Encrypt-and-Decrypt-PDF-File-using-CGM-format": {
+      "title": "Encrypt And Decrypt Pdf File Using Cgm Format",
+      "filename": "Encrypt-and-Decrypt-PDF-File-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Encrypt-and-Decrypt-PDF-File-using-HTML-format": {
+      "title": "Encrypt And Decrypt Pdf File Using Html Format",
+      "filename": "Encrypt-and-Decrypt-PDF-File-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Encrypt-and-Decrypt-PDF-File-using-PDF-format": {
+      "title": "Encrypt And Decrypt Pdf File Using Pdf Format",
+      "filename": "Encrypt-and-Decrypt-PDF-File-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Encrypt-and-Decrypt-PDF-File-using-SVG-format": {
+      "title": "Encrypt And Decrypt Pdf File Using Svg Format",
+      "filename": "Encrypt-and-Decrypt-PDF-File-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-Create-PDF-File-using-C-using-HTML-format": {
+      "title": "How To Create Pdf File Using C Using Html Format",
+      "filename": "How-to-Create-PDF-File-using-C-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-Create-PDF-File-using-C-using-PDF-format": {
+      "title": "How To Create Pdf File Using C Using Pdf Format",
+      "filename": "How-to-Create-PDF-File-using-C-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-Create-PDF-File-using-C-using-SVG-format": {
+      "title": "How To Create Pdf File Using C Using Svg Format",
+      "filename": "How-to-Create-PDF-File-using-C-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Merge-PDF-using-CGM-format": {
+      "title": "Merge Pdf Using Cgm Format",
+      "filename": "Merge-PDF-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Merge-PDF-using-HTML-format": {
+      "title": "Merge Pdf Using Html Format",
+      "filename": "Merge-PDF-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Merge-PDF-using-PDF-format": {
+      "title": "Merge Pdf Using Pdf Format",
+      "filename": "Merge-PDF-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-PDF-document-programmatically-using-CGM-format": {
+      "title": "Open Pdf Document Programmatically Using Cgm Format",
+      "filename": "Open-PDF-document-programmatically-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-PDF-document-programmatically-using-EPUB-format": {
+      "title": "Open Pdf Document Programmatically Using Epub Format",
+      "filename": "Open-PDF-document-programmatically-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-PDF-document-programmatically-using-HTML-format": {
+      "title": "Open Pdf Document Programmatically Using Html Format",
+      "filename": "Open-PDF-document-programmatically-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-PDF-document-programmatically-using-MHT-format": {
+      "title": "Open Pdf Document Programmatically Using Mht Format",
+      "filename": "Open-PDF-document-programmatically-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-PDF-document-programmatically-using-PCL-format": {
+      "title": "Open Pdf Document Programmatically Using Pcl Format",
+      "filename": "Open-PDF-document-programmatically-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-PDF-document-programmatically-using-PDF-format": {
+      "title": "Open Pdf Document Programmatically Using Pdf Format",
+      "filename": "Open-PDF-document-programmatically-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-PDF-document-programmatically-using-PS-format": {
+      "title": "Open Pdf Document Programmatically Using Ps Format",
+      "filename": "Open-PDF-document-programmatically-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-PDF-document-programmatically-using-TeX-format": {
+      "title": "Open Pdf Document Programmatically Using Tex Format",
+      "filename": "Open-PDF-document-programmatically-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-encrypted-PDF-document-using-CGM-format": {
+      "title": "Open Encrypted Pdf Document Using Cgm Format",
+      "filename": "Open-encrypted-PDF-document-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-encrypted-PDF-document-using-EPUB-format": {
+      "title": "Open Encrypted Pdf Document Using Epub Format",
+      "filename": "Open-encrypted-PDF-document-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-encrypted-PDF-document-using-HTML-format": {
+      "title": "Open Encrypted Pdf Document Using Html Format",
+      "filename": "Open-encrypted-PDF-document-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-encrypted-PDF-document-using-MHT-format": {
+      "title": "Open Encrypted Pdf Document Using Mht Format",
+      "filename": "Open-encrypted-PDF-document-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-encrypted-PDF-document-using-PDF-format": {
+      "title": "Open Encrypted Pdf Document Using Pdf Format",
+      "filename": "Open-encrypted-PDF-document-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-encrypted-PDF-document-using-TeX-format": {
+      "title": "Open Encrypted Pdf Document Using Tex Format",
+      "filename": "Open-encrypted-PDF-document-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-from-stream-using-CGM-format": {
+      "title": "Open Existing Pdf Document From Stream Using Cgm Format",
+      "filename": "Open-existing-PDF-document-from-stream-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-from-stream-using-EPUB-format": {
+      "title": "Open Existing Pdf Document From Stream Using Epub Format",
+      "filename": "Open-existing-PDF-document-from-stream-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-from-stream-using-HTML-format": {
+      "title": "Open Existing Pdf Document From Stream Using Html Format",
+      "filename": "Open-existing-PDF-document-from-stream-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-from-stream-using-MHT-format": {
+      "title": "Open Existing Pdf Document From Stream Using Mht Format",
+      "filename": "Open-existing-PDF-document-from-stream-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-from-stream-using-PCL-format": {
+      "title": "Open Existing Pdf Document From Stream Using Pcl Format",
+      "filename": "Open-existing-PDF-document-from-stream-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-from-stream-using-PDF-format": {
+      "title": "Open Existing Pdf Document From Stream Using Pdf Format",
+      "filename": "Open-existing-PDF-document-from-stream-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-from-stream-using-PS-format": {
+      "title": "Open Existing Pdf Document From Stream Using Ps Format",
+      "filename": "Open-existing-PDF-document-from-stream-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-from-stream-using-TeX-format": {
+      "title": "Open Existing Pdf Document From Stream Using Tex Format",
+      "filename": "Open-existing-PDF-document-from-stream-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-using-CGM-format": {
+      "title": "Open Existing Pdf Document Using Cgm Format",
+      "filename": "Open-existing-PDF-document-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-using-EPUB-format": {
+      "title": "Open Existing Pdf Document Using Epub Format",
+      "filename": "Open-existing-PDF-document-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-using-HTML-format": {
+      "title": "Open Existing Pdf Document Using Html Format",
+      "filename": "Open-existing-PDF-document-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-using-MHT-format": {
+      "title": "Open Existing Pdf Document Using Mht Format",
+      "filename": "Open-existing-PDF-document-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-using-PCL-format": {
+      "title": "Open Existing Pdf Document Using Pcl Format",
+      "filename": "Open-existing-PDF-document-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-using-PDF-format": {
+      "title": "Open Existing Pdf Document Using Pdf Format",
+      "filename": "Open-existing-PDF-document-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-using-PS-format": {
+      "title": "Open Existing Pdf Document Using Ps Format",
+      "filename": "Open-existing-PDF-document-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Open-existing-PDF-document-using-TeX-format": {
+      "title": "Open Existing Pdf Document Using Tex Format",
+      "filename": "Open-existing-PDF-document-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-PDF-A-or-PDF-X-format-from-HTML-to-SVG-format": {
+      "title": "Save Pdf A Or Pdf X Format From Html To Svg Format",
+      "filename": "Save-PDF-A-or-PDF-X-format-from-HTML-to-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-PDF-A-or-PDF-X-format-from-PDF-to-PDF-format": {
+      "title": "Save Pdf A Or Pdf X Format From Pdf To Pdf Format",
+      "filename": "Save-PDF-A-or-PDF-X-format-from-PDF-to-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-PDF-document-programmatically-from-HTML-to-SVG-format": {
+      "title": "Save Pdf Document Programmatically From Html To Svg Format",
+      "filename": "Save-PDF-document-programmatically-from-HTML-to-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-PDF-document-programmatically-from-PDF-to-PDF-format": {
+      "title": "Save Pdf Document Programmatically From Pdf To Pdf Format",
+      "filename": "Save-PDF-document-programmatically-from-PDF-to-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-PDF-document-programmatically-from-PDF-to-XML-format": {
+      "title": "Save Pdf Document Programmatically From Pdf To Xml Format",
+      "filename": "Save-PDF-document-programmatically-from-PDF-to-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-PDF-document-to-file-system-from-HTML-to-SVG-format": {
+      "title": "Save Pdf Document To File System From Html To Svg Format",
+      "filename": "Save-PDF-document-to-file-system-from-HTML-to-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-PDF-document-to-file-system-from-PDF-to-PDF-format": {
+      "title": "Save Pdf Document To File System From Pdf To Pdf Format",
+      "filename": "Save-PDF-document-to-file-system-from-PDF-to-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-PDF-document-to-stream-from-HTML-to-SVG-format": {
+      "title": "Save Pdf Document To Stream From Html To Svg Format",
+      "filename": "Save-PDF-document-to-stream-from-HTML-to-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-PDF-document-to-stream-from-PDF-to-PDF-format": {
+      "title": "Save Pdf Document To Stream From Pdf To Pdf Format",
+      "filename": "Save-PDF-document-to-stream-from-PDF-to-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-files-using-HTML-format": {
+      "title": "Split Pdf Files Using Html Format",
+      "filename": "Split-PDF-files-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-files-using-PDF-format": {
+      "title": "Split Pdf Files Using Pdf Format",
+      "filename": "Split-PDF-files-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-files-using-SVG-format": {
+      "title": "Split Pdf Files Using Svg Format",
+      "filename": "Split-PDF-files-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-into-multiple-files-or-separate-pdfs-using-HTML-format": {
+      "title": "Split Pdf Into Multiple Files Or Separate Pdfs Using Html Format",
+      "filename": "Split-PDF-into-multiple-files-or-separate-pdfs-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-into-multiple-files-or-separate-pdfs-using-PDF-format": {
+      "title": "Split Pdf Into Multiple Files Or Separate Pdfs Using Pdf Format",
+      "filename": "Split-PDF-into-multiple-files-or-separate-pdfs-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-into-multiple-files-using-HTML-format": {
+      "title": "Split Pdf Into Multiple Files Using Html Format",
+      "filename": "Split-PDF-into-multiple-files-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-into-multiple-files-using-PDF-format": {
+      "title": "Split Pdf Into Multiple Files Using Pdf Format",
+      "filename": "Split-PDF-into-multiple-files-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-programmatically-using-HTML-format": {
+      "title": "Split Pdf Programmatically Using Html Format",
+      "filename": "Split-PDF-programmatically-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-programmatically-using-PDF-format": {
+      "title": "Split Pdf Programmatically Using Pdf Format",
+      "filename": "Split-PDF-programmatically-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-using-CGM-format": {
+      "title": "Split Pdf Using Cgm Format",
+      "filename": "Split-PDF-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-using-HTML-format": {
+      "title": "Split Pdf Using Html Format",
+      "filename": "Split-PDF-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-using-PDF-format": {
+      "title": "Split Pdf Using Pdf Format",
+      "filename": "Split-PDF-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Split-PDF-using-SVG-format": {
+      "title": "Split Pdf Using Svg Format",
+      "filename": "Split-PDF-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "This-topic-shows-how-to-split-PDF-pages-into-individual-PDF-file-using-HTML-format": {
+      "title": "This Topic Shows How To Split Pdf Pages Into Individual Pdf File Using Html Format",
+      "filename": "This-topic-shows-how-to-split-PDF-pages-into-individual-PDF-file-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "This-topic-shows-how-to-split-PDF-pages-into-individual-PDF-file-using-PDF-format": {
+      "title": "This Topic Shows How To Split Pdf Pages Into Individual Pdf File Using Pdf Format",
+      "filename": "This-topic-shows-how-to-split-PDF-pages-into-individual-PDF-file-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "This-topic-shows-how-to-split-PDF-pages-into-individual-PDF-files-using-HTML-format": {
+      "title": "This Topic Shows How To Split Pdf Pages Into Individual Pdf Files Using Html Format",
+      "filename": "This-topic-shows-how-to-split-PDF-pages-into-individual-PDF-files-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "This-topic-shows-how-to-split-PDF-pages-into-individual-PDF-files-using-PDF-format": {
+      "title": "This Topic Shows How To Split Pdf Pages Into Individual Pdf Files Using Pdf Format",
+      "filename": "This-topic-shows-how-to-split-PDF-pages-into-individual-PDF-files-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    }
+  }
+}

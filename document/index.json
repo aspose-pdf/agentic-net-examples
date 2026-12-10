@@ -1,2768 +1,727 @@
 {
-  "category": "document",
-  "nuget_version": "26.10.0",
-  "last_updated": "2026-11-05T15:53:30Z",
+  "category": "Document",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-10T06:41:55Z",
   "examples": {
-    "create-pdf-custom-title-page": {
-      "title": "Create PDF Title Page with Custom Font and Color",
-      "filename": "create-pdf-custom-title-page.cs",
-      "description": "Demonstrates creating a new PDF, adding a title page with a light‑gray background, and placing a centered title using a custom font, size, and color.",
-      "tags": [
-        "pdf",
-        "title-page",
-        "custom-font",
-        "color",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Color.FromRgb",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Text.FontRepository.FindFont",
-        "Aspose.Pdf.Position",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19821"
-    },
-    "insert-image-into-pdf-absolute-coordinates": {
-      "title": "Insert High‑Resolution Image into PDF with Absolute Positioning",
-      "filename": "insert-image-into-pdf-absolute-coordinates.cs",
-      "description": "Demonstrates loading a high‑resolution image, converting its pixel size to PDF points, and placing it on a PDF page at specific X/Y coordinates using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "image",
-        "absolute-position",
-        "Aspose.Pdf",
-        "C#"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Drawing.ImageStamp",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19822"
-    },
-    "create-searchable-pdf-from-scanned-images": {
-      "title": "Create Searchable PDF by Adding Invisible OCR Text",
-      "filename": "create-searchable-pdf-from-scanned-images.cs",
-      "description": "Demonstrates loading a scanned PDF, extracting OCR text (placeholder), and overlaying it as invisible text using Aspose.Pdf to produce a searchable PDF.",
-      "tags": [
-        "pdf",
-        "ocr",
-        "searchable",
-        "invisible-text",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Text.FontRepository.FindFont",
-        "Aspose.Pdf.Text.Color.FromArgb",
-        "Aspose.Pdf.Position",
-        "Aspose.Pdf.Page.Paragraphs.Add",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19823"
-    },
-    "add-indented-paragraph-with-line-spacing": {
-      "title": "Add Indentation and Line Spacing to PDF Text",
-      "filename": "add-indented-paragraph-with-line-spacing.cs",
-      "description": "Loads an existing PDF, creates a TextFragment, applies a left margin for paragraph indentation and sets line spacing, then adds it to the first page and saves the document.",
-      "tags": [
-        "pdf",
-        "indentation",
-        "line-spacing",
-        "textfragment",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Text.MarginInfo",
-        "Aspose.Pdf.Text.TextState",
-        "Aspose.Pdf.FontRepository",
-        "Aspose.Pdf.Color"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19824"
-    },
-    "add-multi-level-toc-to-pdf": {
-      "title": "Add Table of Contents to PDF with Aspose.Pdf",
-      "filename": "add-multi-level-toc-to-pdf.cs",
-      "description": "Demonstrates how to detect headings in an existing PDF, insert a new page, and create a clickable table of contents that links to each heading's page using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "toc",
-        "aspose",
-        "heading-detection",
-        "link-annotation"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.GoToAction",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Position"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19825"
-    },
-    "remove-page-from-pdf": {
-      "title": "Remove a Page from PDF and Renumber Remaining Pages",
-      "filename": "remove-page-from-pdf.cs",
-      "description": "Demonstrates loading a PDF with Aspose.Pdf, deleting a specific page, and saving the document. Remaining pages are automatically renumbered.",
-      "tags": [
-        "pdf",
-        "page-removal",
-        "aspose-pdf",
-        "csharp",
-        "document-manipulation"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.PageCollection",
-        "Aspose.Pdf.PageCollection.Delete",
-        "Aspose.Pdf.PageCollection.Count",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19827"
-    },
-    "insert-blank-cover-page-into-pdf": {
-      "title": "Insert Blank Cover Page into PDF",
-      "filename": "insert-blank-cover-page-into-pdf.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, insert a new blank page at the beginning as a cover sheet, and save the updated document.",
-      "tags": [
-        "pdf",
-        "cover-page",
-        "insert-page",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Pages",
-        "Aspose.Pdf.Pages.Insert",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19828"
-    },
-    "replace-word-in-pdf": {
-      "title": "Replace Text in PDF While Preserving Formatting",
-      "filename": "replace-word-in-pdf.cs",
-      "description": "Shows how to search for a specific word in a PDF and replace it with another word using Aspose.Pdf, keeping the original font, size, and color.",
-      "tags": [
-        "pdf",
-        "text-replacement",
-        "aspose",
-        "search",
-        "formatting"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Text.TextFragmentAbsorber",
-        "Aspose.Pdf.Text.TextSearchOptions",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Page"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19829"
-    },
-    "extract-images-from-pdf-to-png": {
-      "title": "Extract Images from PDF and Save as PNG",
-      "filename": "extract-images-from-pdf-to-png.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, iterate through each page's image resources, and save each image as a PNG file while preserving its original resolution.",
-      "tags": [
-        "pdf",
-        "image-extraction",
-        "png",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.XImage",
-        "Aspose.Pdf.XImageCollection",
-        "Aspose.Pdf.XImage.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19830"
-    },
-    "add-digital-signature-to-pdf": {
-      "title": "Add Digital Signature to PDF with Self‑Signed Certificate",
-      "filename": "add-digital-signature-to-pdf.cs",
-      "description": "Shows how to generate a self‑signed certificate, create a signature field on a PDF page, and apply a digital signature using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "digital-signature",
-        "self-signed",
-        "Aspose.Pdf",
-        "C#"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Forms.SignatureField",
-        "Aspose.Pdf.Forms.PKCS7",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Form"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19831"
-    },
-    "validate-pdf-a1a-compliance-report": {
-      "title": "Validate PDF for PDF/A‑1A Compliance and Generate Report",
-      "filename": "validate-pdf-a1a-compliance-report.cs",
-      "description": "Shows how to use Aspose.Pdf to validate a PDF file against PDF/A‑1A conformance and create a detailed validation report with a summary.",
-      "tags": [
-        "pdf",
-        "pdfa",
-        "validation",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Validate",
-        "Aspose.Pdf.PdfFormat"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19832"
-    },
-    "validate-pdf-a1b-compliance": {
-      "title": "Validate PDF for PDF/A-1B Compliance",
-      "filename": "validate-pdf-a1b-compliance.cs",
-      "description": "Shows how to use Aspose.Pdf to validate a PDF file against PDF/A‑1B standards and write any non‑conformant elements to a log file.",
-      "tags": [
-        "pdf",
-        "pdfa",
-        "validation",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Validate",
-        "Aspose.Pdf.PdfFormat"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19833"
-    },
-    "remove-metadata-javascript-embedded-files-pdf": {
-      "title": "Clean PDF Metadata, JavaScript, and Embedded Files",
-      "filename": "remove-metadata-javascript-embedded-files-pdf.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, remove standard document information, clear XMP metadata, delete document‑level JavaScript, and strip embedded file attachments before saving the cleaned file.",
-      "tags": [
-        "pdf",
-        "metadata",
-        "cleanup",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.DocumentInfo",
-        "Aspose.Pdf.Metadata",
-        "Aspose.Pdf.EmbeddedFilesCollection",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19834"
-    },
-    "set-pdf-expiration-date": {
-      "title": "Set PDF Expiration with JavaScript",
-      "filename": "set-pdf-expiration-date.cs",
-      "description": "Shows how to embed JavaScript in a PDF using Aspose.Pdf to make the document automatically expire on a specified date when opened.",
-      "tags": [
-        "pdf",
-        "javascript",
-        "expiration",
-        "openaction",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Annotations.JavascriptAction",
-        "Document.OpenAction",
-        "Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19835"
-    },
-    "flatten-pdf-form-fields": {
-      "title": "Flatten PDF Form Fields to Static Content",
-      "filename": "flatten-pdf-form-fields.cs",
-      "description": "Demonstrates how to convert all interactive form fields in a PDF into static content using Aspose.Pdf, and then save the flattened document.",
-      "tags": [
-        "pdf",
-        "form",
-        "flatten",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Form",
-        "Aspose.Pdf.Form.Flatten",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19836"
-    },
-    "check-pdf-incremental-updates": {
-      "title": "Detect Incremental Updates in PDF",
-      "filename": "check-pdf-incremental-updates.cs",
-      "description": "Shows how to determine whether a PDF has been modified after its creation by inspecting incremental update information via Aspose.Pdf and reflection.",
-      "tags": [
-        "pdf",
-        "incremental",
-        "reflection",
-        "aspose",
-        "document"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.UpdateInfo",
-        "Aspose.Pdf.UpdateInfo.IsIncrementalUpdate",
-        "Aspose.Pdf.UpdateInfo.UpdateCount",
-        "Aspose.Pdf.Document.Dispose"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19837"
-    },
-    "add-watermark-layer-merge-layers": {
-      "title": "Add Watermark Artifact Layer to PDF Pages",
-      "filename": "add-watermark-layer-merge-layers.cs",
-      "description": "Demonstrates how to create a watermark artifact as an optional‑content layer, apply it to each page of an existing PDF, and save the merged result using Aspose.Pdf.",
-      "tags": [
-        "watermark",
-        "pdf",
-        "artifact",
-        "layer",
-        "Aspose.Pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Text.TextState",
-        "Aspose.Pdf.WatermarkArtifact",
-        "Aspose.Pdf.WatermarkArtifact.SetTextAndState",
-        "Aspose.Pdf.Page.Artifacts.Add",
-        "Aspose.Pdf.Color.FromRgb"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19839"
-    },
-    "add-accessibility-tags-to-pdf": {
-      "title": "Add Accessibility Tags to PDF (Headings, Paragraphs, Table)",
-      "filename": "add-accessibility-tags-to-pdf.cs",
-      "description": "Demonstrates how to load a PDF, enable tagged content, and add accessibility tags such as headings, paragraphs, and a table with proper structure and alternative text using Aspose.Pdf.",
-      "tags": [
-        "accessibility",
-        "tagged-pdf",
-        "heading",
-        "paragraph",
-        "table"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.TableElement",
-        "Aspose.Pdf.Tagged.TableTHeadElement"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19840"
-    },
-    "attach-portfolio-pdf-set-description-metadata": {
-      "title": "Attach PDF Portfolio and Set Description Metadata",
-      "filename": "attach-portfolio-pdf-set-description-metadata.cs",
-      "description": "This example demonstrates how to attach another PDF as a portfolio file to an existing PDF document using Aspose.Pdf, and how to set a custom description metadata entry.",
-      "tags": [
-        "pdf",
-        "portfolio",
-        "metadata",
-        "attachment",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Collection",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Document.Info",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19841"
-    },
-    "update-pdf-author-title-metadata": {
-      "title": "Read and Update PDF Metadata (Author and Title)",
-      "filename": "update-pdf-author-title-metadata.cs",
-      "description": "Demonstrates how to open a PDF with Aspose.Pdf, read its existing author and title metadata, modify these fields, and save the updated document.",
-      "tags": [
-        "pdf",
-        "metadata",
-        "author",
-        "title",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.DocumentInfo",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.DocumentInfo.Author",
-        "Aspose.Pdf.DocumentInfo.Title"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19842"
-    },
-    "apply-password-protection-to-pdf": {
-      "title": "Encrypt PDF with User and Owner Passwords and Set Permissions",
-      "filename": "apply-password-protection-to-pdf.cs",
-      "description": "The example loads a PDF, applies AES‑256 encryption with separate user and owner passwords, defines allowed permissions, and saves the protected document.",
-      "tags": [
-        "pdf-encryption",
-        "password-protection",
-        "permissions",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Permissions",
-        "Aspose.Pdf.CryptoAlgorithm",
-        "Aspose.Pdf.Document.Encrypt",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19843"
-    },
-    "print-pdf-using-default-handler": {
-      "title": "Print PDF Document from .NET Using Shell Verb",
-      "filename": "print-pdf-using-default-handler.cs",
-      "description": "Shows how to verify a PDF with Aspose.Pdf and then send it to the default printer using the operating system's \"print\" verb via Process.Start.",
-      "tags": [
-        "pdf",
-        "printing",
-        "aspose",
-        "process",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.PdfException"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19844"
-    },
-    "interrupt-resume-large-pdf-save": {
-      "title": "Incremental Save of Large PDF in Batches",
-      "filename": "interrupt-resume-large-pdf-save.cs",
-      "description": "Demonstrates how to save a large PDF incrementally by processing pages in batches, releasing resources after each batch, and resuming the save operation.",
-      "tags": [
-        "pdf",
-        "incremental",
-        "batch",
-        "memory-management",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.PageCollection",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Document.Dispose"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19845"
-    },
-    "generate-crash-report-pdf": {
-      "title": "Generate Crash Report PDF with Exception Details",
-      "filename": "generate-crash-report-pdf.cs",
-      "description": "Creates a PDF file that contains the type, message, and stack trace of a caught exception using Aspose.Pdf. Demonstrates basic document creation, text placement, and saving.",
-      "tags": [
-        "pdf",
-        "crash-report",
-        "exception",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Text.Position",
-        "Aspose.Pdf.Color"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19846"
-    },
-    "embed-zugferd-xml-into-pdf": {
-      "title": "Embed ZUGFeRD XML into PDF and Verify Extraction",
-      "filename": "embed-zugferd-xml-into-pdf.cs",
-      "description": "Demonstrates how to embed a ZUGFeRD invoice XML file into a PDF, convert the document to PDF/A‑3B for compliance, and then extract the embedded XML to confirm it was stored correctly.",
-      "tags": [
-        "ZUGFeRD",
-        "PDF/A-3B",
-        "embedding",
-        "Aspose.Pdf",
-        "XML"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.PdfFormat",
-        "Aspose.Pdf.ConvertErrorAction",
-        "Aspose.Pdf.AFRelationship",
-        "Aspose.Pdf.EmbeddedFiles"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19847"
-    },
-    "add-javascript-open-action-to-pdf": {
-      "title": "Add JavaScript Open Action to PDF",
-      "filename": "add-javascript-open-action-to-pdf.cs",
-      "description": "Demonstrates how to attach a JavaScript action that runs when a PDF is opened, displaying an alert dialog. The example loads an existing PDF, sets the OpenAction, and saves the result.",
-      "tags": [
-        "javascript",
-        "pdf",
-        "open-action",
-        "alert",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Annotations.JavascriptAction",
-        "Aspose.Pdf.Document.OpenAction",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19848"
-    },
-    "combine-multiple-html-to-pdf": {
-      "title": "Create PDF from Multiple HTML Strings with Custom Page Size",
-      "filename": "combine-multiple-html-to-pdf.cs",
-      "description": "Demonstrates how to render several HTML strings into individual PDF pages using Aspose.Pdf, apply a fixed A4 page size, and merge them into a single PDF document.",
-      "tags": [
-        "pdf",
-        "html",
-        "aspose.pdf",
-        "merge",
-        "page-size"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.HtmlLoadOptions",
-        "Aspose.Pdf.PageInfo",
-        "Aspose.Pdf.Document.Pages.Add",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19849"
-    },
-    "add-styled-table-alternating-row-colors": {
-      "title": "Add Styled Table with Borders and Alternating Row Colors to PDF",
-      "filename": "add-styled-table-alternating-row-colors.cs",
-      "description": "Shows how to create a three‑column table, apply outer and cell borders, style the header, add alternating background colors for data rows, and insert the table into a PDF page using Aspose.Pdf.",
-      "tags": [
-        "table",
-        "pdf",
-        "borders",
-        "styling",
-        "alternating-rows"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Table",
-        "Aspose.Pdf.Row",
-        "Aspose.Pdf.Cell",
-        "Aspose.Pdf.Drawing.BorderInfo",
-        "Aspose.Pdf.Text.TextState"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19850"
-    },
-    "add-hyperlink-annotation-to-pdf": {
-      "title": "Add Hyperlink Annotation to PDF",
-      "filename": "add-hyperlink-annotation-to-pdf.cs",
-      "description": "Demonstrates how to insert a clickable hyperlink annotation that opens an external website in a PDF using Aspose.Pdf.",
-      "tags": [
-        "hyperlink",
-        "annotation",
-        "pdf",
-        "Aspose.Pdf",
-        "C#"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.GoToURIAction",
-        "Aspose.Pdf.Annotations.Border",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19851"
-    },
-    "replace-image-in-pdf-page": {
-      "title": "Replace Image on PDF Page",
-      "filename": "replace-image-in-pdf-page.cs",
-      "description": "Shows how to replace an existing raster image on a specific PDF page with a new image while preserving its layout (position, size, rotation) using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "image",
-        "replace",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Image",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Page.Paragraphs"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19852"
-    },
-    "add-page-numbers-to-pdf-footer": {
-      "title": "Add Page Numbers to PDF Footer",
-      "filename": "add-page-numbers-to-pdf-footer.cs",
-      "description": "Shows how to insert sequential page numbers at the bottom center of each page in a PDF using Aspose.Pdf's TextStamp.",
-      "tags": [
-        "pdf",
-        "page-number",
-        "footer",
-        "textstamp",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextStamp",
-        "Aspose.Pdf.Text.FontRepository",
-        "Aspose.Pdf.Color",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19853"
-    },
-    "create-pdf-multiple-sections-different-page-sizes": {
-      "title": "Create PDF with Multiple Page Sizes and Orientations",
-      "filename": "create-pdf-multiple-sections-different-page-sizes.cs",
-      "description": "Shows how to add pages of different sizes and orientations (portrait and landscape) to a single PDF document using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "page-size",
-        "orientation",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.PageSize",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Page.SetPageSize",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19854"
-    },
-    "merge-pdfs-with-bookmarks": {
-      "title": "Merge PDFs and Preserve Bookmarks",
-      "filename": "merge-pdfs-with-bookmarks.cs",
-      "description": "Shows how to combine two PDF files into a single document while keeping the original bookmark (outline) hierarchy using Aspose.Pdf.",
-      "tags": [
-        "pdf merge",
-        "bookmarks",
-        "outlines",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Pages.Add",
-        "Aspose.Pdf.Document.Outlines",
-        "Aspose.Pdf.OutlineItemCollection",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19855"
-    },
-    "extract-text-from-pdf-pages": {
-      "title": "Extract Text from Specific PDF Pages",
-      "filename": "extract-text-from-pdf-pages.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, extract text from a defined page range using TextAbsorber, and write the result to a plain text file.",
-      "tags": [
-        "pdf",
-        "text-extraction",
-        "page-range",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Pages",
-        "Aspose.Pdf.Page.Accept",
-        "Aspose.Pdf.Text.TextAbsorber",
-        "Aspose.Pdf.Text.TextAbsorber.ExtractionOptions",
-        "Aspose.Pdf.Text.TextExtractionOptions",
-        "Aspose.Pdf.Text.TextExtractionOptions.TextFormattingMode",
-        "Aspose.Pdf.Text.TextAbsorber.Text"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19856"
-    },
-    "add-company-logo-header-to-pdf-pages": {
-      "title": "Add Company Logo Header to PDF Pages",
-      "filename": "add-company-logo-header-to-pdf-pages.cs",
-      "description": "Shows how to load an existing PDF with Aspose.Pdf, create an ImageStamp for a logo, position it as a header on every page, and save the modified document.",
-      "tags": [
-        "pdf",
-        "header",
-        "logo",
-        "image-stamp",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.ImageStamp",
-        "Aspose.Pdf.HorizontalAlignment",
-        "Aspose.Pdf.VerticalAlignment",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Page.AddStamp"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19857"
-    },
-    "set-pdf-document-metadata": {
-      "title": "Set PDF Document Properties (Creation Date, Modification Date, Keywords)",
-      "filename": "set-pdf-document-metadata.cs",
-      "description": "Shows how to create a PDF with Aspose.Pdf, add a page, and set the document's creation date, modification date, and custom keywords before saving.",
-      "tags": [
-        "pdf",
-        "metadata",
-        "aspose-pdf",
-        "creation-date",
-        "keywords"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.DocumentInfo.CreationDate",
-        "Aspose.Pdf.DocumentInfo.ModDate",
-        "Aspose.Pdf.DocumentInfo.Keywords",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19858"
-    },
-    "create-pdf-with-embedded-truetype-font": {
-      "title": "Create PDF with Embedded TrueType Font",
-      "filename": "create-pdf-with-embedded-truetype-font.cs",
-      "description": "Demonstrates how to register a TrueType font, set it to be embedded, and generate a PDF using Aspose.Pdf so the text renders consistently on any device.",
-      "tags": [
-        "pdf",
-        "font-embedding",
-        "truetype",
-        "aspose.pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.FontRepository",
-        "Aspose.Pdf.SimpleFontSubstitution",
-        "Aspose.Pdf.Font",
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Text.TextState"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19859"
-    },
-    "apply-semi-transparent-image-watermark": {
-      "title": "Add Semi-Transparent Text Watermark to PDF Pages",
-      "filename": "apply-semi-transparent-image-watermark.cs",
-      "description": "Demonstrates loading a PDF, creating a semi‑transparent TextStamp, and applying it as a watermark to every page before saving the document.",
-      "tags": [
-        "watermark",
-        "pdf",
-        "text-stamp",
-        "opacity",
-        "Aspose.Pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.TextStamp",
-        "Aspose.Pdf.TextStamp.TextState",
-        "Aspose.Pdf.Color"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19860"
-    },
-    "create-clickable-table-of-contents": {
-      "title": "Create Clickable Table of Contents in PDF",
-      "filename": "create-clickable-table-of-contents.cs",
-      "description": "Demonstrates how to generate a PDF with a Table of Contents where each entry is a clickable link that jumps to the corresponding section heading using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "toc",
-        "link-annotation",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.GoToAction",
-        "Aspose.Pdf.Rectangle"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19861"
-    },
-    "remove-all-annotations-from-pdf": {
-      "title": "Remove All Annotations from a PDF",
-      "filename": "remove-all-annotations-from-pdf.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, iterate through each page, clear all annotations, and save a clean, annotation‑free document.",
-      "tags": [
-        "pdf",
-        "annotations",
-        "aspose-pdf",
-        "cleanup",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Annotations",
-        "Aspose.Pdf.Page.Annotations.Clear",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19862"
-    },
-    "add-signature-field-to-pdf": {
-      "title": "Add Signature Field with Styled Appearance to PDF",
-      "filename": "add-signature-field-to-pdf.cs",
-      "description": "Demonstrates how to load a PDF, create a signature form field, customize its background, border and placeholder text appearance, and save the updated document.",
-      "tags": [
-        "signature",
-        "form-field",
-        "appearance",
-        "pdf",
-        "Aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Forms.SignatureField",
-        "Aspose.Pdf.Annotations.Border",
-        "Aspose.Pdf.Annotations.DefaultAppearance"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19863"
-    },
-    "encrypt-pdf-aes256-restrict-permissions": {
-      "title": "Encrypt PDF with AES‑256 and Restrict Printing/Copying",
-      "filename": "encrypt-pdf-aes256-restrict-permissions.cs",
-      "description": "Shows how to apply AES‑256 encryption to a PDF, set user and owner passwords, and disable printing and copying permissions using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "encryption",
-        "aes256",
-        "permissions",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Encrypt",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Permissions",
-        "Aspose.Pdf.CryptoAlgorithm"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19864"
-    },
-    "create-pdf-portfolio": {
-      "title": "Create PDF Portfolio with Embedded PDFs",
-      "filename": "create-pdf-portfolio.cs",
-      "description": "Demonstrates how to build a PDF portfolio by embedding multiple PDF files into a single container using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "portfolio",
-        "embedding",
-        "aspose.pdf",
-        "c#"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Collection",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Collection.Add"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19865"
-    },
-    "add-custom-document-info-and-xmp-metadata": {
-      "title": "Add Custom XML Metadata to PDF",
-      "filename": "add-custom-document-info-and-xmp-metadata.cs",
-      "description": "Demonstrates how to embed custom XML metadata and simple key/value pairs into a PDF using Aspose.Pdf's DocumentInfo dictionary, then save the updated file.",
-      "tags": [
-        "metadata",
-        "xml",
-        "pdf",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.DocumentInfo",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Document.Info",
-        "Aspose.Pdf.DocumentInfo.this[string]"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19866"
-    },
-    "add-line-annotation-with-custom-color-thickness": {
-      "title": "Add Line Annotation with Custom Color and Thickness to PDF",
-      "filename": "add-line-annotation-with-custom-color-thickness.cs",
-      "description": "Shows how to locate specific text in a PDF using TextFragmentAbsorber and overlay it with a line annotation that has a custom red color and 2‑point thickness using Aspose.Pdf.",
-      "tags": [
-        "line-annotation",
-        "text-search",
-        "custom-appearance",
-        "pdf",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Text.TextFragmentAbsorber",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Annotations.LineAnnotation",
-        "Aspose.Pdf.Color.FromRgb",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Point"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19867"
-    },
-    "replace-pdf-page-with-html": {
-      "title": "Replace PDF Page with HTML‑Generated Page",
-      "filename": "replace-pdf-page-with-html.cs",
-      "description": "Shows how to replace a specific page in an existing PDF with a new page created from HTML using Aspose.Pdf's HTML‑to‑PDF conversion.",
-      "tags": [
-        "pdf",
-        "html-to-pdf",
-        "page-replacement",
-        "document-manipulation",
-        "aspnet"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.HtmlLoadOptions",
-        "Aspose.Pdf.PageCollection",
-        "Aspose.Pdf.PageCollection.Delete",
-        "Aspose.Pdf.PageCollection.Insert",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19868"
-    },
-    "add-javascript-sum-calculation-to-pdf-form": {
-      "title": "Add JavaScript Sum Calculation to PDF Form",
-      "filename": "add-javascript-sum-calculation-to-pdf-form.cs",
-      "description": "Demonstrates creating a PDF with two input fields, a read‑only result field, and a button that runs JavaScript to calculate and display the sum of the inputs.",
-      "tags": [
-        "pdf",
-        "javascript",
-        "form",
-        "calculation",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Forms.TextBoxField",
-        "Aspose.Pdf.Forms.ButtonField",
-        "Aspose.Pdf.Annotations.JavascriptAction",
-        "Aspose.Pdf.Forms.DefaultAppearance"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19869"
-    },
-    "generate-dynamic-pdf-table": {
-      "title": "Create PDF with Dynamic Table and Accessibility Tags",
-      "filename": "generate-dynamic-pdf-table.cs",
-      "description": "Shows how to generate a PDF with a table whose rows are added dynamically from a collection and how to add accessibility tags to the table using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "table",
-        "dynamic",
-        "accessibility",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Table",
-        "Aspose.Pdf.Row",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.TableElement",
-        "Aspose.Pdf.LogicalStructure.TableTHeadElement",
-        "Aspose.Pdf.LogicalStructure.TableTBodyElement"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19870"
-    },
-    "create-zugferd-compliant-pdf-invoice": {
-      "title": "Create ZUGFeRD‑Compliant PDF Invoice with Embedded XML",
-      "filename": "create-zugferd-compliant-pdf-invoice.cs",
-      "description": "Demonstrates how to generate a PDF invoice using Aspose.Pdf and embed ZUGFeRD XML data as an attached file to meet the ZUGFeRD standard.",
-      "tags": [
-        "ZUGFeRD",
-        "PDF",
-        "Aspose.Pdf",
-        "XML",
-        "Invoice"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFiles",
-        "Aspose.Pdf.AFRelationship"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19871"
-    },
-    "create-pdf-clickable-index": {
-      "title": "Create PDF with Clickable Index",
-      "filename": "create-pdf-clickable-index.cs",
-      "description": "Shows how to generate a PDF that contains an index page where each entry links to its corresponding section using link annotations and explicit XYZ destinations.",
-      "tags": [
-        "pdf",
-        "index",
-        "link",
-        "annotation",
-        "navigation"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.XYZExplicitDestination",
-        "Aspose.Pdf.Rectangle"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19872"
-    },
-    "add-background-template-to-pdf-pages": {
-      "title": "Add Background Image to All PDF Pages",
-      "filename": "add-background-template-to-pdf-pages.cs",
-      "description": "Shows how to apply a background image to every page of a PDF using Aspose.Pdf by creating an ImageStamp sized to each page and adding it as a background stamp.",
-      "tags": [
-        "pdf",
-        "background",
-        "image",
-        "stamp",
-        "Aspose.Pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.ImageStamp",
-        "Aspose.Pdf.PageInfo",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19873"
-    },
-    "add-signature-image-stamp-to-last-page": {
-      "title": "Add Signature Appearance with Image on Last PDF Page",
-      "filename": "add-signature-image-stamp-to-last-page.cs",
-      "description": "Demonstrates how to create a signature field on the last page of a PDF and apply a custom image as its visual appearance using Aspose.Pdf.",
-      "tags": [
-        "signature",
-        "image",
-        "pdf",
-        "appearance",
-        "Aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Forms.SignatureField",
-        "Aspose.Pdf.ImageStamp",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Form",
-        "Aspose.Pdf.PageCollection"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19874"
-    },
-    "extract-embedded-files-from-pdf-portfolio": {
-      "title": "Extract Embedded Files from PDF Portfolio",
-      "filename": "extract-embedded-files-from-pdf-portfolio.cs",
-      "description": "Demonstrates how to open a PDF portfolio with Aspose.Pdf, enumerate its embedded files, and save each file to a specified directory while handling name collisions.",
-      "tags": [
-        "pdf",
-        "embedded-files",
-        "extraction",
-        "portfolio",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.FileSpecification.Name",
-        "Aspose.Pdf.FileSpecification.Contents"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19875"
-    },
-    "create-readonly-text-field-with-default-value": {
-      "title": "Create Read‑Only Text Field in PDF",
-      "filename": "create-readonly-text-field-with-default-value.cs",
-      "description": "Shows how to add a text box form field with a default value and set it to read‑only, including basic appearance settings, using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "form",
-        "readonly",
-        "textbox",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Forms.TextBoxField",
-        "Aspose.Pdf.Annotations.Border",
-        "Aspose.Pdf.Forms.DefaultAppearance"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19877"
-    },
-    "create-pdf-with-clickable-email-link": {
-      "title": "Create PDF with Clickable Email Link",
-      "filename": "create-pdf-with-clickable-email-link.cs",
-      "description": "Shows how to generate a PDF that contains a clickable mailto: link using Aspose.Pdf annotations.",
-      "tags": [
-        "pdf",
-        "email-link",
-        "mailto",
-        "annotation",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.GoToURIAction",
-        "Aspose.Pdf.Rectangle"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19878"
-    },
-    "add-captions-below-images-in-pdf": {
-      "title": "Add Captions Below Each Image in a PDF",
-      "filename": "add-captions-below-images-in-pdf.cs",
-      "description": "Demonstrates how to iterate through PDF pages, locate images, and add a styled caption paragraph beneath each image using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "caption",
-        "image",
-        "textfragment",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.XImage",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Text.TextState",
-        "Aspose.Pdf.FontRepository",
-        "Aspose.Pdf.Position",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19879"
-    },
-    "create-pdf-toc-with-dot-leaders": {
-      "title": "Create PDF Table of Contents with Dot Leaders",
-      "filename": "create-pdf-toc-with-dot-leaders.cs",
-      "description": "Demonstrates how to generate a PDF containing a table of contents where each entry includes custom dot leaders between the title and page number using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "table-of-contents",
-        "dot-leaders",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Table",
-        "Aspose.Pdf.Row",
-        "Aspose.Pdf.Cell",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Text.FontRepository.FindFont",
-        "Aspose.Pdf.Color"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19880"
-    },
-    "add-popup-note-annotation": {
-      "title": "Add Pop‑up Note Annotation to PDF",
-      "filename": "add-popup-note-annotation.cs",
-      "description": "Demonstrates how to load a PDF, create a TextAnnotation (pop‑up note) with a title and contents, place it on a page, and save the updated document.",
-      "tags": [
-        "pdf",
-        "annotation",
-        "popup",
-        "textannotation",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Annotations.TextAnnotation",
-        "Aspose.Pdf.Annotations.TextIcon"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19881"
-    },
-    "create-pdf-header-with-current-date": {
-      "title": "Create PDF Header with Current Date Using JavaScript",
-      "filename": "create-pdf-header-with-current-date.cs",
-      "description": "Shows how to add a read‑only text box in the PDF header and fill it with the current date via a JavaScript open action using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "header",
-        "javascript",
-        "date",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Forms.TextBoxField",
-        "Aspose.Pdf.Forms.DefaultAppearance",
-        "Aspose.Pdf.Forms.Border",
-        "Aspose.Pdf.Annotations.JavascriptAction"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19882"
-    },
-    "digitally-sign-pdf-with-timestamp": {
-      "title": "Digitally Sign PDF with Timestamp from TSA",
-      "filename": "digitally-sign-pdf-with-timestamp.cs",
-      "description": "Shows how to add a digital signature to a PDF using Aspose.Pdf and include a trusted timestamp from a Time‑Stamp Authority.",
-      "tags": [
-        "pdf",
-        "digital-signature",
-        "timestamp",
-        "aspose-pdf",
-        "tsa"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Forms.SignatureField",
-        "Aspose.Pdf.Forms.PKCS7",
-        "Aspose.Pdf.Forms.TimestampSettings",
-        "Aspose.Pdf.Forms.SignatureField.Sign",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19883"
-    },
-    "create-5x7-inch-postcard-pdf": {
-      "title": "Create 5x7 Inch Postcard PDF",
-      "filename": "create-5x7-inch-postcard-pdf.cs",
-      "description": "Demonstrates how to generate a PDF with a custom 5x7‑inch page size and add a simple text fragment using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "custom-page-size",
-        "postcard",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Page.SetPageSize",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Text.Position",
-        "Aspose.Pdf.Page.Paragraphs.Add",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19884"
-    },
-    "add-background-color-to-pdf-page": {
-      "title": "Add Semi-Transparent Background Color to PDF Page",
-      "filename": "add-background-color-to-pdf-page.cs",
-      "description": "Shows how to add a semi‑transparent light‑gray rectangle as a background to the first page of a PDF using Aspose.Pdf drawing objects.",
-      "tags": [
-        "pdf",
-        "background",
-        "rectangle",
-        "opacity",
-        "Aspose.Pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Drawing.Graph",
-        "Aspose.Pdf.Drawing.Rectangle",
-        "Aspose.Pdf.Color",
-        "Aspose.Pdf.Page.Paragraphs.Insert",
-        "Aspose.Pdf.Drawing.Graph.Shapes.Add"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19885"
-    },
-    "insert-pdf-page-into-another": {
-      "title": "Insert a Page from One PDF into Another",
-      "filename": "insert-pdf-page-into-another.cs",
-      "description": "Demonstrates extracting a specific page from a source PDF and inserting it into a target PDF at a given 1‑based position using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "page-insertion",
-        "aspose-pdf",
-        "csharp",
-        "document-manipulation"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.PageCollection.Insert",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Document.Pages"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19886"
-    },
-    "create-pdf-with-dropdown-list": {
-      "title": "Create PDF Form with Dropdown List",
-      "filename": "create-pdf-with-dropdown-list.cs",
-      "description": "Demonstrates how to generate a PDF document containing a ComboBox (dropdown) form field, populate its options from an array, set a default selection, and save the file.",
-      "tags": [
-        "pdf",
-        "form",
-        "dropdown",
-        "combobox",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Forms.ComboBoxField",
-        "Aspose.Pdf.Forms.ComboBoxField.AddOption",
-        "Aspose.Pdf.Document.Form.Add",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19887"
-    },
-    "add-page-count-footer-to-pdf": {
-      "title": "Add Custom Footer with Page Numbers to PDF",
-      "filename": "add-page-count-footer-to-pdf.cs",
-      "description": "Shows how to insert a centered footer on each PDF page that displays \"Page X of Y\" using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "footer",
-        "page-number",
-        "textstamp",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextStamp",
-        "Aspose.Pdf.Text.TextState",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19888"
-    },
-    "remove-javascript-from-pdf": {
-      "title": "Remove JavaScript Actions from PDF",
-      "filename": "remove-javascript-from-pdf.cs",
-      "description": "Demonstrates how to strip all JavaScript from a PDF, including document‑level scripts, page actions, and annotation actions, using Aspose.Pdf and reflection.",
-      "tags": [
-        "javascript",
-        "pdf",
-        "security",
-        "aspose",
-        "cleanup"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Annotations.Annotation",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.WidgetAnnotation",
-        "Aspose.Pdf.Annotations.JavascriptAction"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19889"
-    },
-    "create-pdf-with-merged-header-table": {
-      "title": "Create PDF Table with Merged Header Cells",
-      "filename": "create-pdf-with-merged-header-table.cs",
-      "description": "Shows how to generate a PDF containing a table where the first header row has a cell that spans all columns, followed by regular column headers and data rows.",
-      "tags": [
-        "pdf",
-        "table",
-        "merged-header",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Table",
-        "Aspose.Pdf.Row",
-        "Aspose.Pdf.Cell",
-        "Aspose.Pdf.Text.TextState",
-        "Aspose.Pdf.FontRepository.FindFont"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19890"
-    },
-    "add-link-annotation-open-pdf-attachment": {
-      "title": "Add Clickable Attachment Annotation to PDF",
-      "filename": "add-link-annotation-open-pdf-attachment.cs",
-      "description": "Demonstrates embedding a PDF file into another PDF and creating a file‑attachment annotation that opens the embedded document when clicked.",
-      "tags": [
-        "attachment",
-        "annotation",
-        "pdf",
-        "link",
-        "Aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Annotations.FileAttachmentAnnotation",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Annotations.FileIcon"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19891"
-    },
-    "create-rotated-landscape-pdf-page": {
-      "title": "Create Landscape PDF Page",
-      "filename": "create-rotated-landscape-pdf-page.cs",
-      "description": "Shows how to create a PDF, add a page, set its dimensions to landscape orientation, insert a text fragment, and save the document using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "landscape",
-        "page-orientation",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.PageInfo",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19892"
-    },
-    "add-checked-checkbox-form-field": {
-      "title": "Add Checkbox Form Field to PDF",
-      "filename": "add-checked-checkbox-form-field.cs",
-      "description": "Shows how to insert a checkbox form field into an existing PDF document and set its default state to checked using Aspose.Pdf.",
-      "tags": [
-        "checkbox",
-        "form-field",
-        "pdf",
-        "Aspose.Pdf",
-        "C#"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Forms.CheckboxField",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19893"
-    },
-    "extract-pdf-outline-hierarchy": {
-      "title": "Extract and Print PDF Outline Hierarchy",
-      "filename": "extract-pdf-outline-hierarchy.cs",
-      "description": "Demonstrates opening a PDF with Aspose.Pdf, accessing its outline (bookmarks) collection, and recursively printing the hierarchy as a tree structure.",
-      "tags": [
-        "pdf",
-        "outline",
-        "bookmarks",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.OutlineItemCollection",
-        "Aspose.Pdf.Document.Outlines",
-        "Aspose.Pdf.Document.Count",
-        "Aspose.Pdf.Document.Dispose"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19894"
-    },
-    "create-pdf-table-with-rich-text": {
-      "title": "Create PDF Table with Rich Text Formatting",
-      "filename": "create-pdf-table-with-rich-text.cs",
-      "description": "Shows how to generate a PDF document containing a table where each cell includes text with different styles such as bold, italic, color, and underline using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "table",
-        "rich-text",
-        "formatting",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Table",
-        "Aspose.Pdf.Row",
-        "Aspose.Pdf.Cell",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Color.FromRgb",
-        "Aspose.Pdf.FontStyles"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19895"
-    },
-    "add-diagonal-text-stamp-to-pdf": {
-      "title": "Add Diagonal Text Stamp to PDF Pages",
-      "filename": "add-diagonal-text-stamp-to-pdf.cs",
-      "description": "Shows how to load a PDF, iterate through its pages, and add a rotated text stamp (e.g., CONFIDENTIAL) across each page using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "watermark",
-        "text-stamp",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.TextStamp",
-        "Aspose.Pdf.Text.TextState",
-        "Aspose.Pdf.FontRepository.FindFont",
-        "Aspose.Pdf.Color.FromRgb",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19896"
-    },
-    "insert-automatic-page-numbers-into-pdf": {
-      "title": "Add Automatic Page Numbers to PDF",
-      "filename": "insert-automatic-page-numbers-into-pdf.cs",
-      "description": "Demonstrates how to insert a page number stamp that updates automatically when pages are added or removed in a PDF using Aspose.Pdf.",
-      "tags": [
-        "page-number",
-        "stamp",
-        "pdf",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.PageNumberStamp",
-        "Aspose.Pdf.Text.FontRepository",
-        "Aspose.Pdf.Text.TextState",
-        "Aspose.Pdf.Color"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19897"
-    },
-    "create-pdf-with-background-template": {
-      "title": "Create PDF with Template Background Page",
-      "filename": "create-pdf-with-background-template.cs",
-      "description": "Shows how to load a PDF page as a background template and clone it to generate multiple pages in a new PDF using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "template",
-        "background",
-        "pages",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Document.Pages.Add",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Text.TextFragment"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19898"
-    },
-    "extract-text-from-pdf-to-utf8-file": {
-      "title": "Extract Text from PDF to UTF-8 File",
-      "filename": "extract-text-from-pdf-to-utf8-file.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, extract all plain text using TextAbsorber, and write the result to a UTF‑8 encoded text file.",
-      "tags": [
-        "pdf",
-        "text-extraction",
-        "aspose",
-        "utf-8",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Text.TextAbsorber",
-        "Aspose.Pdf.Text.TextExtractionOptions",
-        "Aspose.Pdf.PageCollection.Accept",
-        "Aspose.Pdf.Text.TextAbsorber.Text"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19900"
-    },
-    "add-javascript-sum-numeric-pdf-form-fields": {
-      "title": "Add JavaScript to Sum Numeric PDF Form Fields",
-      "filename": "add-javascript-sum-numeric-pdf-form-fields.cs",
-      "description": "Shows how to embed a custom JavaScript function in a PDF with Aspose.Pdf to calculate and display the total of numeric form fields on document open or when fields lose focus.",
-      "tags": [
-        "javascript",
-        "pdf",
-        "form",
-        "calculation",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.JavascriptAction",
-        "Aspose.Pdf.Forms.Form",
-        "Aspose.Pdf.Forms.FormField",
-        "Aspose.Pdf.Forms.FieldActions"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19902"
-    },
-    "extract-xmp-metadata-from-pdf": {
-      "title": "Extract XMP Metadata from PDF to XML",
-      "filename": "extract-xmp-metadata-from-pdf.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, read its embedded XMP metadata, and write the metadata to an XML file.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "xml",
-        "extraction"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Metadata"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19903"
-    },
-    "create-multi-page-table-pdf": {
-      "title": "Create Multi‑Page Table in PDF with Aspose.Pdf",
-      "filename": "create-multi-page-table-pdf.cs",
-      "description": "Shows how to generate a PDF containing a table that automatically flows across multiple pages, with a repeating header row, using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "table",
-        "multi-page",
-        "aspose.pdf",
-        "c#"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Table",
-        "Aspose.Pdf.Row",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19904"
-    },
-    "add-line-separator-annotation-to-pdf-page": {
-      "title": "Add Line Separator Annotation to PDF",
-      "filename": "add-line-separator-annotation-to-pdf-page.cs",
-      "description": "Shows how to insert a horizontal line annotation as a section separator on a PDF page using Aspose.Pdf.",
-      "tags": [
-        "line-annotation",
-        "pdf-separator",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Point",
-        "Aspose.Pdf.Annotations.LineAnnotation",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19905"
-    },
-    "set-pdf-page-rotation-90-degrees": {
-      "title": "Set PDF Page Rotation to 90 Degrees",
-      "filename": "set-pdf-page-rotation-90-degrees.cs",
-      "description": "Shows how to open a PDF with Aspose.Pdf, rotate each page 90° for portrait display on landscape devices, and save the modified document.",
-      "tags": [
-        "pdf",
-        "rotation",
-        "aspose-pdf",
-        "page-orientation",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rotation",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Document.Pages"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19906"
-    },
-    "create-pdf-with-date-picker": {
-      "title": "Create PDF with Date Picker TextBox Field",
-      "filename": "create-pdf-with-date-picker.cs",
-      "description": "Shows how to generate a PDF document and add a TextBoxField that functions as a date picker, including setting a default date value.",
-      "tags": [
-        "pdf",
-        "form",
-        "date-picker",
-        "textboxfield",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Forms.TextBoxField",
-        "Aspose.Pdf.Form.Add",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19907"
-    },
-    "extract-hyperlinks-from-pdf": {
-      "title": "Extract Hyperlinks from PDF and Save to Text File",
-      "filename": "extract-hyperlinks-from-pdf.cs",
-      "description": "Loads a PDF, iterates through its pages and link annotations, collects URI actions, and writes the extracted hyperlinks to a plain‑text file.",
-      "tags": [
-        "pdf",
-        "hyperlink",
-        "extraction",
-        "text-output",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Annotations.Annotation",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.GoToURIAction"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19908"
-    },
-    "load-pdf-into-document": {
-      "title": "Load PDF and Read Document Metadata",
-      "filename": "load-pdf-into-document.cs",
-      "description": "Demonstrates checking for a PDF file, loading it into an Aspose.Pdf Document, and retrieving basic metadata such as page count, title, and author.",
-      "tags": [
-        "pdf",
-        "load",
-        "metadata",
-        "aspose.pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Pages",
-        "Aspose.Pdf.DocumentInfo",
-        "Aspose.Pdf.Document.Info"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19909"
-    },
-    "sanitize-pdf-remove-embedded-scripts": {
-      "title": "Sanitize PDF by Removing Embedded JavaScript",
-      "filename": "sanitize-pdf-remove-embedded-scripts.cs",
-      "description": "The example loads a PDF, optionally deletes attached files, configures HiddenDataSanitizationOptions to remove JavaScript actions, sanitizes the document, and saves the cleaned PDF.",
-      "tags": [
-        "pdf",
-        "sanitization",
-        "javascript",
-        "hidden-data",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19911"
-    },
-    "sanitize-pdf-remove-metadata-private-info": {
-      "title": "Remove Search Index and Private Info from PDF",
-      "filename": "sanitize-pdf-remove-metadata-private-info.cs",
-      "description": "Demonstrates how to enable the RemoveSearchIndexAndPrivateInfo flag to clear PDF metadata using Aspose.Pdf's hidden‑data sanitization feature and save the sanitized document.",
-      "tags": [
-        "pdf",
-        "metadata",
-        "sanitization",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19912"
-    },
-    "convert-pdf-pages-to-rasterized-images-html": {
-      "title": "Convert PDF to HTML with Rasterized Pages",
-      "filename": "convert-pdf-pages-to-rasterized-images-html.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, configure HtmlSaveOptions to rasterize each page as external PNG images (referenced via SVG), and save the output as a single HTML file.",
-      "tags": [
-        "pdf",
-        "html",
-        "rasterize",
-        "aspose.pdf",
-        "image"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.HtmlSaveOptions",
-        "Aspose.Pdf.HtmlSaveOptions.RasterImagesSavingModes",
-        "Aspose.Pdf.HtmlSaveOptions.PartsEmbeddingModes",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19913"
-    },
-    "compress-pdf-images-and-export-jpeg-quality-80": {
-      "title": "Convert PDF Pages to JPEG Images with Quality 80",
-      "filename": "compress-pdf-images-and-export-jpeg-quality-80.cs",
-      "description": "Demonstrates loading a PDF, iterating through its pages, and saving each page as a JPEG image using Aspose.Pdf with a compression quality of 80.",
-      "tags": [
-        "pdf",
-        "jpeg",
-        "image-conversion",
-        "compression",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Devices.JpegDevice",
-        "Aspose.Pdf.Devices.Resolution",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Devices.JpegDevice.Process"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19914"
-    },
-    "convert-pdf-pages-to-jpeg-no-compression": {
-      "title": "Convert PDF Pages to PNG Images without Compression",
-      "filename": "convert-pdf-pages-to-jpeg-no-compression.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and save each page as a lossless PNG image, ensuring no compression is applied during conversion.",
-      "tags": [
-        "pdf",
-        "png",
-        "image-conversion",
-        "aspose",
-        "compression"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Devices.PngDevice",
-        "Aspose.Pdf.Devices.PngDevice.Process",
-        "Aspose.Pdf.PageCollection",
-        "Aspose.Pdf.Page"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19915"
-    },
-    "convert-pdf-pages-to-png-images": {
-      "title": "Sanitize PDF and Convert Pages to PNG Images",
-      "filename": "convert-pdf-pages-to-png-images.cs",
-      "description": "Shows how to remove hidden data from a PDF using HiddenDataSanitizer and then render each page as a separate PNG image file.",
-      "tags": [
-        "pdf",
-        "sanitization",
-        "image-conversion",
-        "hidden-data",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
-        "Aspose.Pdf.Devices.PngDevice",
-        "Aspose.Pdf.Devices.Resolution",
-        "Aspose.Pdf.PageCollection",
-        "Aspose.Pdf.Devices.PngDevice.Process"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19916"
-    },
-    "remove-annotations-and-attachments": {
-      "title": "Remove Annotations and Attachments from PDF",
-      "filename": "remove-annotations-and-attachments.cs",
-      "description": "Shows how to delete all page annotations (comments, markup) and embedded file attachments from a PDF and save the cleaned document using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "annotations",
-        "attachments",
-        "aspose.pdf",
-        "cleanup"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.AnnotationCollection.Delete",
-        "Aspose.Pdf.EmbeddedFileCollection.Delete",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19918"
-    },
-    "sanitize-pdfs-remove-metadata": {
-      "title": "Sanitize PDFs by Removing Metadata and Annotations",
-      "filename": "sanitize-pdfs-remove-metadata.cs",
-      "description": "Demonstrates loading PDF files, clearing their metadata and annotations, and saving the sanitized copies to a target directory.",
-      "tags": [
-        "pdf",
-        "sanitization",
-        "metadata",
-        "annotations",
-        "aspose.pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.DocumentInfo",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Page.Annotations",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19919"
-    },
-    "generate-pdf-crash-report": {
-      "title": "Generate Crash Report for PDF Loading Errors",
-      "filename": "generate-pdf-crash-report.cs",
-      "description": "Demonstrates catching a PdfException, configuring CrashReportOptions, and generating a crash report file with Aspose.Pdf.",
-      "tags": [
-        "PdfException",
-        "CrashReport",
-        "ErrorHandling",
-        "Aspose.Pdf",
-        "Document"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.PdfException",
-        "Aspose.Pdf.CrashReportOptions",
-        "Aspose.Pdf.PdfException.GenerateCrashReport"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19920"
-    },
-    "customize-crash-report-filename-message": {
-      "title": "Encrypt, Decrypt and Convert PDF to HTML",
-      "filename": "customize-crash-report-filename-message.cs",
-      "description": "Demonstrates how to encrypt a PDF with user and owner passwords, decrypt it, extract its text, and save the document as an HTML file using Aspose.Pdf.",
-      "tags": [
-        "pdf-encryption",
-        "pdf-decryption",
-        "text-extraction",
-        "html-conversion",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Permissions",
-        "Aspose.Pdf.CryptoAlgorithm",
-        "Aspose.Pdf.Text.TextAbsorber",
-        "Aspose.Pdf.HtmlSaveOptions"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19921"
-    },
-    "generate-crash-report-with-custom-output-directory": {
-      "title": "Generate Crash Report to Specified Directory with Aspose.Pdf",
-      "filename": "generate-crash-report-with-custom-output-directory.cs",
-      "description": "Shows how to configure CrashReportOptions to output a crash report to a custom folder and verify that the report file is created after an exception.",
-      "tags": [
-        "crash-report",
-        "error-handling",
-        "Aspose.Pdf",
-        "directory",
-        "exception"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.CrashReportOptions",
-        "Aspose.Pdf.PdfException.GenerateCrashReport"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19922"
-    },
-    "pdf-processing-with-crash-report": {
-      "title": "Process PDF with Text Extraction and Detailed Error Logging",
-      "filename": "pdf-processing-with-crash-report.cs",
-      "description": "Shows how to load a PDF, extract its text, save the document, and capture any exceptions with a comprehensive crash‑report written to a log file.",
-      "tags": [
-        "pdf",
-        "text-extraction",
-        "error-logging",
-        "aspose-pdf",
-        "exception-handling"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Text.TextAbsorber",
-        "Aspose.Pdf.PdfException",
-        "Aspose.Pdf.PageCollection",
-        "Aspose.Pdf.Page"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19923"
-    },
-    "add-level-1-heading-to-pdf": {
-      "title": "Add Level 1 Heading to PDF",
-      "filename": "add-level-1-heading-to-pdf.cs",
-      "description": "Demonstrates how to create a new PDF document, set its language and title, and add a Level 1 heading using Aspose.Pdf's tagged content API, then save the file.",
-      "tags": [
-        "pdf",
-        "heading",
-        "tagged-content",
-        "aspose-pdf",
-        "document"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19924"
-    },
-    "add-hierarchical-numbered-headings": {
-      "title": "Apply Decimal Numbering to PDF Headings",
-      "filename": "add-hierarchical-numbered-headings.cs",
-      "description": "Shows how to add hierarchical headings with Arabic decimal numbering to a PDF document using Aspose.Pdf.",
-      "tags": [
-        "heading",
-        "numbering",
-        "pdf",
-        "Aspose.Pdf",
-        "hierarchical"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Heading",
-        "Aspose.Pdf.Text.NumberingStyle",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19925"
-    },
-    "structured-toc-with-headings": {
-      "title": "Create Table of Contents with Various Numbering Styles",
-      "filename": "structured-toc-with-headings.cs",
-      "description": "Demonstrates how to add multiple Heading objects with different NumberingStyle values to build a structured table of contents in a PDF using Aspose.Pdf.",
-      "tags": [
-        "toc",
-        "heading",
-        "numbering",
-        "pdf",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.Heading",
-        "Aspose.Pdf.Text.NumberingStyle",
-        "Aspose.Pdf.Text.TextSegment",
-        "Aspose.Pdf.Text.TextState",
-        "Aspose.Pdf.FontRepository",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19926"
-    },
-    "add-new-bookmark-to-pdf-outline": {
-      "title": "Insert New Bookmark into PDF Outline",
-      "filename": "add-new-bookmark-to-pdf-outline.cs",
-      "description": "Shows how to add a top‑level outline (bookmark) to an existing PDF, place it at a specific index in the outline hierarchy, and save the updated document using Aspose.Pdf.",
-      "tags": [
-        "bookmark",
-        "outline",
-        "pdf",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.OutlineItemCollection",
-        "Aspose.Pdf.Annotations.GoToAction",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Document.Pages"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19927"
-    },
-    "add-dynamic-heading-to-pdf": {
-      "title": "Add Dynamic Heading to PDF Using Tagged Content",
-      "filename": "add-dynamic-heading-to-pdf.cs",
-      "description": "Shows how to load a PDF, create a level‑1 heading with dynamic text (user name and date) via the tagged content API, and save the updated document.",
-      "tags": [
-        "pdf",
-        "heading",
-        "dynamic-text",
-        "tagged-content",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.AutoTaggingSettings",
-        "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.StructureElement"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19928"
-    },
-    "create-pdf-numbered-headings-sanitize": {
-      "title": "Create and Sanitize PDF Headings with Aspose.Pdf",
-      "filename": "create-pdf-numbered-headings-sanitize.cs",
-      "description": "Demonstrates how to generate a tagged PDF containing hierarchical headings and then produce a sanitized version that retains only the heading structure and numbering.",
-      "tags": [
-        "pdf",
-        "headings",
-        "tagged-pdf",
-        "sanitization",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.HeaderElement",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.FontRepository"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19929"
-    },
-    "batch-sanitize-pdfs": {
-      "title": "Batch Sanitize PDFs by Removing Metadata, Scripts, Attachments, and Annotations",
-      "filename": "batch-sanitize-pdfs.cs",
-      "description": "Processes all PDF files in a folder, clears document metadata, removes JavaScript actions, embedded files, and page annotations, then saves cleaned copies to an output directory.",
-      "tags": [
-        "pdf",
-        "sanitization",
-        "metadata",
-        "annotations",
-        "batch-processing"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.DocumentInfo",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.EmbeddedFileCollection",
-        "Aspose.Pdf.Annotation"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19931"
-    },
-    "sanitize-pdf-remove-hidden-data": {
-      "title": "Sanitize PDF by Removing Hidden Data",
-      "filename": "sanitize-pdf-remove-hidden-data.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, strip hidden information such as annotations, metadata, and embedded files, and save the cleaned document to a new file.",
-      "tags": [
-        "pdf",
-        "sanitization",
-        "metadata",
-        "annotations",
-        "aspnet"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.DocumentInfo",
-        "Aspose.Pdf.EmbeddedFileCollection",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Document.Metadata",
-        "Aspose.Pdf.Document.Sanitize"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19932"
-    },
-    "check-hidden-annotations-in-pdf": {
-      "title": "Check for Hidden Annotations After PDF Sanitization",
-      "filename": "check-hidden-annotations-in-pdf.cs",
-      "description": "Loads a PDF, sanitizes it using Aspose.Pdf's hidden‑data sanitizer (or falls back to manual removal), and then verifies whether any annotations with the Hidden flag remain.",
-      "tags": [
-        "pdf",
-        "sanitization",
-        "hidden-annotations",
-        "security",
-        "aspnet"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Annotations.Annotation",
-        "Aspose.Pdf.Annotations.AnnotationFlags",
-        "Aspose.Pdf.Security.HiddenDataSanitizer",
-        "Aspose.Pdf.Security.HiddenDataSanitizationOptions"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19933"
-    },
-    "sanitize-pdf-remove-hidden-data-keep-metadata": {
-      "title": "Sanitize PDF Hidden Data While Keeping Metadata",
-      "filename": "sanitize-pdf-remove-hidden-data-keep-metadata.cs",
-      "description": "Demonstrates how to configure Aspose.Pdf's HiddenDataSanitizer to remove all hidden content from a PDF while preserving the document metadata. The example also shows how to delete embedded files before sanitization.",
-      "tags": [
-        "pdf",
-        "sanitization",
-        "metadata",
-        "hidden-data",
-        "aspnet"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
-        "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19934"
-    },
-    "convert-pdf-pages-to-high-resolution-tiff": {
-      "title": "Convert PDF Pages to High-Resolution TIFF Images",
-      "filename": "convert-pdf-pages-to-high-resolution-tiff.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, create a TiffDevice at a specified DPI, and save each page as an individual TIFF file.",
-      "tags": [
-        "pdf",
-        "tiff",
-        "conversion",
-        "dpi",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Devices.TiffDevice",
-        "Aspose.Pdf.Devices.Resolution",
-        "Aspose.Pdf.PageCollection",
-        "Aspose.Pdf.Devices.TiffDevice.Process"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19936"
-    },
-    "roman-numeral-headings-pdf": {
-      "title": "Create PDF with Roman Numeral Headings and Verify Sequence",
-      "filename": "roman-numeral-headings-pdf.cs",
-      "description": "Generates a PDF where each section heading is prefixed with a Roman numeral, then reads the document back to ensure the numerals appear in the correct sequential order.",
-      "tags": [
-        "pdf",
-        "roman-numerals",
-        "headings",
-        "validation",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Text.TextAbsorber",
-        "Aspose.Pdf.Position"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19938"
-    },
-    "sanitize-pdf-add-heading": {
-      "title": "Create Tagged, Navigable PDF with Clean Content",
-      "filename": "sanitize-pdf-add-heading.cs",
-      "description": "Demonstrates loading an existing PDF, copying its pages to a new document, and using Aspose.Pdf tagging APIs to add language, title, headings and paragraphs, producing an accessible, navigable PDF.",
-      "tags": [
-        "pdf",
-        "tagging",
-        "accessibility",
-        "aspose",
-        "navigation"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.AutoTaggingSettings",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19939"
-    },
-    "log-pdf-sanitization-start-end-times": {
-      "title": "Sanitize PDF by Removing Metadata and Annotations with Audit Logging",
-      "filename": "log-pdf-sanitization-start-end-times.cs",
-      "description": "Demonstrates how to clean a PDF by clearing its metadata and annotations, then saving the sanitized file while recording start and end timestamps for each step in an audit log.",
-      "tags": [
-        "pdf",
-        "sanitization",
-        "metadata",
-        "annotations",
-        "logging"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.DocumentInfo",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Page.Annotations"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19942"
-    },
-    "add-page-with-text-to-pdf": {
-      "title": "Convert PDF to HTML with Progress Indicator",
-      "filename": "add-page-with-text-to-pdf.cs",
-      "description": "Shows how to load a PDF, convert it to HTML using Aspose.Pdf, and manually update a console progress bar to reflect start and completion.",
-      "tags": [
-        "pdf",
-        "html",
-        "conversion",
-        "progress",
-        "console"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.HtmlSaveOptions",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.HtmlSaveOptions.PartsEmbeddingModes",
-        "Aspose.Pdf.HtmlSaveOptions.RasterImagesSavingModes"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19838"
-    },
-    "magazine-pdf-creator": {
-      "title": "Create Magazine-Style PDF with Two-Column Layout and Advertisement",
-      "filename": "magazine-pdf-creator.cs",
-      "description": "Shows how to generate a PDF with a two‑column article layout using a table and optionally add a full‑page advertisement image.",
-      "tags": [
-        "pdf",
-        "magazine",
-        "two-column",
-        "advertisement",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Table",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.ImageStamp",
-        "Aspose.Pdf.FontRepository.FindFont",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19876"
-    },
-    "remove-all-annotations-from-pdf__v2": {
-      "title": "Remove All Annotations from PDF using HiddenDataSanitizer",
-      "filename": "remove-all-annotations-from-pdf__v2.cs",
-      "description": "Demonstrates how to configure HiddenDataSanitizerOptions to strip every annotation from a PDF and save the sanitized document.",
-      "tags": [
-        "pdf",
-        "sanitization",
-        "annotations",
-        "aspose",
-        "hidden-data"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizationOptions",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Security.HiddenDataSanitization.HiddenDataSanitizer.Sanitize"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19910"
-    },
-    "convert-pdf-pages-to-png-images__v2": {
-      "title": "Convert PDF Pages to PNG Images",
-      "filename": "convert-pdf-pages-to-png-images__v2.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, iterate through each page, and save each page as an individual PNG image file.",
-      "tags": [
-        "pdf",
-        "png",
-        "aspose.pdf",
-        "image-conversion",
-        "page-processing"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.PageCollection",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Devices.PngDevice",
-        "Aspose.Pdf.Devices.PngDevice.Process"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19937"
-    },
-    "generate-pdf-crash-report__v2": {
-      "title": "Extract Text from PDF with Custom Crash Report",
-      "filename": "generate-pdf-crash-report__v2.cs",
-      "description": "Demonstrates loading a PDF, extracting all its text using Aspose.Pdf, and saving the document while generating a detailed custom crash report on errors.",
-      "tags": [
-        "pdf",
-        "text-extraction",
-        "error-handling",
-        "aspose-pdf",
-        "crash-report"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Text.TextAbsorber",
-        "Aspose.Pdf.PageCollection.Accept",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19940"
-    },
-    "customize-toc-formatting": {
-      "title": "Add Bookmark to PDF Document",
-      "filename": "customize-toc-formatting.cs",
-      "description": "Shows how to load a PDF, create a top‑level bookmark (outline) that links to the first page, and save the modified file.",
-      "tags": [
-        "bookmark",
-        "outline",
-        "pdf",
-        "aspose",
-        "navigation"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.OutlineItemCollection",
-        "Aspose.Pdf.Annotations.XYZExplicitDestination",
-        "Aspose.Pdf.Document.Outlines",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19826"
-    },
-    "create-pdf-radio-button-group": {
-      "title": "Create PDF Quiz Form with Radio Buttons",
-      "filename": "create-pdf-radio-button-group.cs",
-      "description": "Demonstrates how to generate a PDF containing a multiple‑choice quiz using Aspose.Pdf, adding radio‑button groups for each question and setting a default selection.",
-      "tags": [
-        "pdf",
-        "form",
-        "radiobutton",
-        "quiz",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Forms.RadioButtonField",
-        "Aspose.Pdf.Forms.RadioButtonOptionField",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-05T15:53:30Z",
-      "status": "verified",
-      "task_id": "19901"
+    "add-a-custom-text-watermark-to-an-existing-PDF-document-input-format-PDF": {
+      "title": "Add A Custom Text Watermark To An Existing Pdf Document Input Format Pdf",
+      "filename": "add-a-custom-text-watermark-to-an-existing-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "add-a-heading-with-specific-level-to-a-PDF-page-and-generate-a-table-of-contents-output-format-PDF": {
+      "title": "Add A Heading With Specific Level To A Pdf Page And Generate A Table Of Contents Output Format Pdf",
+      "filename": "add-a-heading-with-specific-level-to-a-PDF-page-and-generate-a-table-of-contents-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "add-content-to-a-PDF-layer-input-format-PDF": {
+      "title": "Add Content To A Pdf Layer Input Format Pdf",
+      "filename": "add-content-to-a-PDF-layer-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "add-headings-to-a-PDF-input-format-PDF": {
+      "title": "Add Headings To A Pdf Input Format Pdf",
+      "filename": "add-headings-to-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "add-images-to-a-PDF-document-input-format-PDF": {
+      "title": "Add Images To A Pdf Document Input Format Pdf",
+      "filename": "add-images-to-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "add-pages-from-one-PDF-to-another-input-format-PDF": {
+      "title": "Add Pages From One Pdf To Another Input Format Pdf",
+      "filename": "add-pages-from-one-PDF-to-another-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "add-pages-to-a-PDF-document-input-format-PDF": {
+      "title": "Add Pages To A Pdf Document Input Format Pdf",
+      "filename": "add-pages-to-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "add-text-to-a-PDF-document-input-format-PDF": {
+      "title": "Add Text To A Pdf Document Input Format Pdf",
+      "filename": "add-text-to-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "add-text-to-a-PDF-layer-input-format-PDF": {
+      "title": "Add Text To A Pdf Layer Input Format Pdf",
+      "filename": "add-text-to-a-PDF-layer-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "add-watermarks-headers-footers-and-customize-page-margins-input-format-PDF": {
+      "title": "Add Watermarks Headers Footers And Customize Page Margins Input Format Pdf",
+      "filename": "add-watermarks-headers-footers-and-customize-page-margins-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "add-watermarks-to-a-PDF-input-format-PDF": {
+      "title": "Add Watermarks To A Pdf Input Format Pdf",
+      "filename": "add-watermarks-to-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "apply-encryption-using-doc.Encrypt-userPassword-ownerPassword-Permissions.All-EncryptionAlgor": {
+      "title": "Apply Encryption Using Doc.Encrypt Userpassword Ownerpassword Permissions.All Encryptionalgor",
+      "filename": "apply-encryption-using-doc.Encrypt-userPassword-ownerPassword-Permissions.All-EncryptionAlgor.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "apply-page-layouts-to-a-PDF-input-format-PDF": {
+      "title": "Apply Page Layouts To A Pdf Input Format Pdf",
+      "filename": "apply-page-layouts-to-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "apply-text-styles-in-a-PDF-input-format-PDF": {
+      "title": "Apply Text Styles In A Pdf Input Format Pdf",
+      "filename": "apply-text-styles-in-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "capture-exceptions-during-PDF-processing-input-format-PDF": {
+      "title": "Capture Exceptions During Pdf Processing Input Format Pdf",
+      "filename": "capture-exceptions-during-PDF-processing-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "clean-the-PDF-document-using-PdfCleaner-input-format-PDF": {
+      "title": "Clean The Pdf Document Using Pdfcleaner Input Format Pdf",
+      "filename": "clean-the-PDF-document-using-PdfCleaner-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "clear-hidden-data-from-a-PDF-input-format-PDF": {
+      "title": "Clear Hidden Data From A Pdf Input Format Pdf",
+      "filename": "clear-hidden-data-from-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "close-a-PDF-document-input-format-PDF": {
+      "title": "Close A Pdf Document Input Format Pdf",
+      "filename": "close-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "combine-PDF-documents-input-format-PDF": {
+      "title": "Combine Pdf Documents Input Format Pdf",
+      "filename": "combine-PDF-documents-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "compress-a-PDF-document-input-format-PDF": {
+      "title": "Compress A Pdf Document Input Format Pdf",
+      "filename": "compress-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "compress-images-and-remove-unused-objects-to-reduce-PDF-file-size-input-format-PDF": {
+      "title": "Compress Images And Remove Unused Objects To Reduce Pdf File Size Input Format Pdf",
+      "filename": "compress-images-and-remove-unused-objects-to-reduce-PDF-file-size-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "compress-images-remove-unused-objects-and-apply-other-optimizations-input-format-PDF": {
+      "title": "Compress Images Remove Unused Objects And Apply Other Optimizations Input Format Pdf",
+      "filename": "compress-images-remove-unused-objects-and-apply-other-optimizations-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "configure-document-security-input-format-PDF": {
+      "title": "Configure Document Security Input Format Pdf",
+      "filename": "configure-document-security-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "control-layer-visibility-input-format-PDF": {
+      "title": "Control Layer Visibility Input Format Pdf",
+      "filename": "control-layer-visibility-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "create-a-blank-PDF-document-output-format-PDF": {
+      "title": "Create A Blank Pdf Document Output Format Pdf",
+      "filename": "create-a-blank-PDF-document-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "create-a-new-PDF-layer-input-format-PDF": {
+      "title": "Create A New Pdf Layer Input Format Pdf",
+      "filename": "create-a-new-PDF-layer-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "create-diagnostic-PDF-content-input-format-PDF": {
+      "title": "Create Diagnostic Pdf Content Input Format Pdf",
+      "filename": "create-diagnostic-PDF-content-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "delete-PDF-metadata-input-format-PDF": {
+      "title": "Delete Pdf Metadata Input Format Pdf",
+      "filename": "delete-PDF-metadata-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "delete-page-2-from-a-PDF-document-input-format-PDF": {
+      "title": "Delete Page 2 From A Pdf Document Input Format Pdf",
+      "filename": "delete-page-2-from-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "delete-pages-from-a-PDF-input-format-PDF": {
+      "title": "Delete Pages From A Pdf Input Format Pdf",
+      "filename": "delete-pages-from-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "edit-document-information-input-format-PDF": {
+      "title": "Edit Document Information Input Format Pdf",
+      "filename": "edit-document-information-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "edit-document-properties-input-format-PDF": {
+      "title": "Edit Document Properties Input Format Pdf",
+      "filename": "edit-document-properties-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "eliminate-hidden-content-in-a-PDF-input-format-PDF": {
+      "title": "Eliminate Hidden Content In A Pdf Input Format Pdf",
+      "filename": "eliminate-hidden-content-in-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "eliminate-redundant-objects-in-a-PDF-input-format-PDF": {
+      "title": "Eliminate Redundant Objects In A Pdf Input Format Pdf",
+      "filename": "eliminate-redundant-objects-in-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "encrypt-a-PDF-document-with-user-and-owner-passwords-and-set-permissions-input-format-PDF": {
+      "title": "Encrypt A Pdf Document With User And Owner Passwords And Set Permissions Input Format Pdf",
+      "filename": "encrypt-a-PDF-document-with-user-and-owner-passwords-and-set-permissions-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "export-PDF-layers-input-format-PDF": {
+      "title": "Export Pdf Layers Input Format Pdf",
+      "filename": "export-PDF-layers-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "export-layers-from-a-PDF-input-format-PDF": {
+      "title": "Export Layers From A Pdf Input Format Pdf",
+      "filename": "export-layers-from-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "extract-pages-from-a-PDF-document-input-format-PDF": {
+      "title": "Extract Pages From A Pdf Document Input Format Pdf",
+      "filename": "extract-pages-from-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "extract-specific-pages-from-a-PDF-input-format-PDF": {
+      "title": "Extract Specific Pages From A Pdf Input Format Pdf",
+      "filename": "extract-specific-pages-from-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "format-a-PDF-document-input-format-PDF": {
+      "title": "Format A Pdf Document Input Format Pdf",
+      "filename": "format-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "generate-a-table-of-contents-for-a-PDF-output-format-PDF": {
+      "title": "Generate A Table Of Contents For A Pdf Output Format Pdf",
+      "filename": "generate-a-table-of-contents-for-a-PDF-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "insert-watermarks-into-a-PDF-input-format-PDF": {
+      "title": "Insert Watermarks Into A Pdf Input Format Pdf",
+      "filename": "insert-watermarks-into-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "manage-PDF-documents-input-format-PDF": {
+      "title": "Manage Pdf Documents Input Format Pdf",
+      "filename": "manage-PDF-documents-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "manipulate-a-PDF-document-input-format-PDF": {
+      "title": "Manipulate A Pdf Document Input Format Pdf",
+      "filename": "manipulate-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "merge-multiple-PDF-documents-input-format-PDF": {
+      "title": "Merge Multiple Pdf Documents Input Format Pdf",
+      "filename": "merge-multiple-PDF-documents-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "merge-two-PDF-documents-into-a-single-PDF-file-input-format-PDF-output-format-PDF": {
+      "title": "Merge Two Pdf Documents Into A Single Pdf File Input Format Pdf Output Format Pdf",
+      "filename": "merge-two-PDF-documents-into-a-single-PDF-file-input-format-PDF-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "modify-document-structure-input-format-PDF": {
+      "title": "Modify Document Structure Input Format Pdf",
+      "filename": "modify-document-structure-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "open-a-PDF-document-input-format-PDF": {
+      "title": "Open A Pdf Document Input Format Pdf",
+      "filename": "open-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "optimize-a-PDF-document-input-format-PDF": {
+      "title": "Optimize A Pdf Document Input Format Pdf",
+      "filename": "optimize-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "optimize-images-within-a-PDF-input-format-PDF": {
+      "title": "Optimize Images Within A Pdf Input Format Pdf",
+      "filename": "optimize-images-within-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "optimize-the-PDF-and-save-as-optimized.pdf-output-format-PDF": {
+      "title": "Optimize The Pdf And Save As Optimized.Pdf Output Format Pdf",
+      "filename": "optimize-the-PDF-and-save-as-optimized.pdf-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "reduce-PDF-file-size-input-format-PDF": {
+      "title": "Reduce Pdf File Size Input Format Pdf",
+      "filename": "reduce-PDF-file-size-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "remove-all-metadata-and-hidden-layers-and-save-sanitized-PDF-input-format-PDF-output-format-PDF": {
+      "title": "Remove All Metadata And Hidden Layers And Save Sanitized Pdf Input Format Pdf Output Format Pdf",
+      "filename": "remove-all-metadata-and-hidden-layers-and-save-sanitized-PDF-input-format-PDF-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "remove-hidden-content-from-a-PDF-input-format-PDF": {
+      "title": "Remove Hidden Content From A Pdf Input Format Pdf",
+      "filename": "remove-hidden-content-from-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "remove-metadata-from-a-PDF-input-format-PDF": {
+      "title": "Remove Metadata From A Pdf Input Format Pdf",
+      "filename": "remove-metadata-from-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "remove-redundant-objects-from-a-PDF-input-format-PDF": {
+      "title": "Remove Redundant Objects From A Pdf Input Format Pdf",
+      "filename": "remove-redundant-objects-from-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "rotate-pages-in-a-PDF-input-format-PDF": {
+      "title": "Rotate Pages In A Pdf Input Format Pdf",
+      "filename": "rotate-pages-in-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "sanitize-a-PDF-document-input-format-PDF": {
+      "title": "Sanitize A Pdf Document Input Format Pdf",
+      "filename": "sanitize-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "save-PDF-with-layers-as-layers.pdf-output-format-PDF": {
+      "title": "Save Pdf With Layers As Layers.Pdf Output Format Pdf",
+      "filename": "save-PDF-with-layers-as-layers.pdf-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "save-a-PDF-document-output-format-PDF": {
+      "title": "Save A Pdf Document Output Format Pdf",
+      "filename": "save-a-PDF-document-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "save-the-PDF-document-output-format-PDF": {
+      "title": "Save The Pdf Document Output Format Pdf",
+      "filename": "save-the-PDF-document-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "save-the-document-to-a-file-stream-or-memory-buffer-in-various-formats-input-format-PDF-output": {
+      "title": "Save The Document To A File Stream Or Memory Buffer In Various Formats Input Format Pdf Output",
+      "filename": "save-the-document-to-a-file-stream-or-memory-buffer-in-various-formats-input-format-PDF-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "save-the-document-using-doc.Save-output.pdf-output-format-PDF": {
+      "title": "Save The Document Using Doc.Save Output.Pdf Output Format Pdf",
+      "filename": "save-the-document-using-doc.Save-output.pdf-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "save-the-merged-PDF-document-output-format-PDF": {
+      "title": "Save The Merged Pdf Document Output Format Pdf",
+      "filename": "save-the-merged-PDF-document-output-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "set-font-properties-in-a-PDF-input-format-PDF": {
+      "title": "Set Font Properties In A Pdf Input Format Pdf",
+      "filename": "set-font-properties-in-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "set-heading-levels-in-a-PDF-input-format-PDF": {
+      "title": "Set Heading Levels In A Pdf Input Format Pdf",
+      "filename": "set-heading-levels-in-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "set-layer-visibility-to-hidden-input-format-PDF": {
+      "title": "Set Layer Visibility To Hidden Input Format Pdf",
+      "filename": "set-layer-visibility-to-hidden-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "split-a-PDF-document-input-format-PDF": {
+      "title": "Split A Pdf Document Input Format Pdf",
+      "filename": "split-a-PDF-document-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "split-a-PDF-document-into-parts-input-format-PDF": {
+      "title": "Split A Pdf Document Into Parts Input Format Pdf",
+      "filename": "split-a-PDF-document-into-parts-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "work-with-PDF-layers-input-format-PDF": {
+      "title": "Work With Pdf Layers Input Format Pdf",
+      "filename": "work-with-PDF-layers-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "work-with-colors-in-a-PDF-input-format-PDF": {
+      "title": "Work With Colors In A Pdf Input Format Pdf",
+      "filename": "work-with-colors-in-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "work-with-headings-in-a-PDF-input-format-PDF": {
+      "title": "Work With Headings In A Pdf Input Format Pdf",
+      "filename": "work-with-headings-in-a-PDF-input-format-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
     }
   }
 }

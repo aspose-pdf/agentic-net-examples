@@ -1,0 +1,957 @@
+{
+  "category": "Working with Attachments",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-10T06:41:55Z",
+  "examples": {
+    "Add-an-attachment-to-a-PDF-document-and-extract-and-save-an-attachment-using-PDF-input-and-save-as-P": {
+      "title": "Add An Attachment To A Pdf Document And Extract And Save An Attachment Using Pdf Input And Save As P",
+      "filename": "Add-an-attachment-to-a-PDF-document-and-extract-and-save-an-attachment-using-PDF-input-and-save-as-P.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-an-attachment-to-a-PDF-document-using-PDF-input-and-save-as-PDF": {
+      "title": "Add An Attachment To A Pdf Document Using Pdf Input And Save As Pdf",
+      "filename": "Add-an-attachment-to-a-PDF-document-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-an-attachment-to-a-tagged-PDF-then-extract-and-save-that-attachment-as-a-separate-PDF-file": {
+      "title": "Add An Attachment To A Tagged Pdf Then Extract And Save That Attachment As A Separate Pdf File",
+      "filename": "Add-an-attachment-to-a-tagged-PDF-then-extract-and-save-that-attachment-as-a-separate-PDF-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Aspose.PDF-allows-you-to-access-a-PDF-file-s-XMP-metadata-to-get-a-PDF-file-s-metadata-use-PDF-inpu": {
+      "title": "Aspose.Pdf Allows You To Access A Pdf File S Xmp Metadata To Get A Pdf File S Metadata Use Pdf Inpu",
+      "filename": "Aspose.PDF-allows-you-to-access-a-PDF-file-s-XMP-metadata-to-get-a-PDF-file-s-metadata-use-PDF-inpu.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Aspose.PDF-allows-you-to-set-metadata-in-a-PDF-file-to-set-this-use-PDF-input-and-save-as-PDF": {
+      "title": "Aspose.Pdf Allows You To Set Metadata In A Pdf File To Set This Use Pdf Input And Save As Pdf",
+      "filename": "Aspose.PDF-allows-you-to-set-metadata-in-a-PDF-file-to-set-this-use-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Aspose.PDF-can-remove-attachments-from-PDF-files-a-PDF-document-s-attachments-are-held-in-the-Docum": {
+      "title": "Aspose.Pdf Can Remove Attachments From Pdf Files A Pdf Document S Attachments Are Held In The Docum",
+      "filename": "Aspose.PDF-can-remove-attachments-from-PDF-files-a-PDF-document-s-attachments-are-held-in-the-Docum.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Aspose.PDF-for-.NET-allows-you-to-set-file-specific-information-such-as-author-creation-date-subje": {
+      "title": "Aspose.Pdf For .Net Allows You To Set File Specific Information Such As Author Creation Date Subje",
+      "filename": "Aspose.PDF-for-.NET-allows-you-to-set-file-specific-information-such-as-author-creation-date-subje.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Assign-a-custom-XMP-metadata-heading-to-a-PDF-document-using-the-source-PDF-as-input": {
+      "title": "Assign A Custom Xmp Metadata Heading To A Pdf Document Using The Source Pdf As Input",
+      "filename": "Assign-a-custom-XMP-metadata-heading-to-a-PDF-document-using-the-source-PDF-as-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Assign-custom-metadata-to-a-PDF-document-using-its-Metadata-property-and-output-the-modified-file-as": {
+      "title": "Assign Custom Metadata To A Pdf Document Using Its Metadata Property And Output The Modified File As",
+      "filename": "Assign-custom-metadata-to-a-PDF-document-using-its-Metadata-property-and-output-the-modified-file-as.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Assign-property-values-from-an-input-PDF-and-write-the-updated-document-back-to-PDF-format": {
+      "title": "Assign Property Values From An Input Pdf And Write The Updated Document Back To Pdf Format",
+      "filename": "Assign-property-values-from-an-input-PDF-and-write-the-updated-document-back-to-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Attach-a-file-to-a-PDF-then-retrieve-and-save-the-embedded-attachment-as-a-separate-PDF-document": {
+      "title": "Attach A File To A Pdf Then Retrieve And Save The Embedded Attachment As A Separate Pdf Document",
+      "filename": "Attach-a-file-to-a-PDF-then-retrieve-and-save-the-embedded-attachment-as-a-separate-PDF-document.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Attach-an-external-PDF-file-to-an-existing-PDF-document-and-save-the-result-as-a-new-PDF": {
+      "title": "Attach An External Pdf File To An Existing Pdf Document And Save The Result As A New Pdf",
+      "filename": "Attach-an-external-PDF-file-to-an-existing-PDF-document-and-save-the-result-as-a-new-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Call-the-EmbeddedFiles-collection-s-Delete-method-using-PDF-input-and-save-as-PDF": {
+      "title": "Call The Embeddedfiles Collection S Delete Method Using Pdf Input And Save As Pdf",
+      "filename": "Call-the-EmbeddedFiles-collection-s-Delete-method-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-Document-object-and-open-the-input-PDF-file-using-PDF-input-and-save-as-PDF": {
+      "title": "Create A Document Object And Open The Input Pdf File Using Pdf Input And Save As Pdf",
+      "filename": "Create-a-Document-object-and-open-the-input-PDF-file-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-Document-object-using-PDF-input-and-save-as-PDF": {
+      "title": "Create A Document Object Using Pdf Input And Save As Pdf",
+      "filename": "Create-a-Document-object-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-DocumentInfo-object-using-PDF-input-and-save-as-PDF": {
+      "title": "Create A Documentinfo Object Using Pdf Input And Save As Pdf",
+      "filename": "Create-a-DocumentInfo-object-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-custom-metadata-namespace-with-a-prefix-add-prefixed-metadata-to-a-PDF-then-save-the-outp": {
+      "title": "Create A Custom Metadata Namespace With A Prefix Add Prefixed Metadata To A Pdf Then Save The Outp",
+      "filename": "Create-a-custom-metadata-namespace-with-a-prefix-add-prefixed-metadata-to-a-PDF-then-save-the-outp.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Delete-a-specific-attachment-from-a-PDF-file-and-save-the-modified-document-as-a-new-PDF": {
+      "title": "Delete A Specific Attachment From A Pdf File And Save The Modified Document As A New Pdf",
+      "filename": "Delete-a-specific-attachment-from-a-PDF-file-and-save-the-modified-document-as-a-new-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Delete-all-attachments-associated-with-a-PDF-file-using-PDF-input-and-save-as-PDF": {
+      "title": "Delete All Attachments Associated With A Pdf File Using Pdf Input And Save As Pdf",
+      "filename": "Delete-all-attachments-associated-with-a-PDF-file-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Execute-advanced-PDF-attachment-manipulations-delete-a-specified-attachment-and-save-the-updated-d": {
+      "title": "Execute Advanced Pdf Attachment Manipulations Delete A Specified Attachment And Save The Updated D",
+      "filename": "Execute-advanced-PDF-attachment-manipulations-delete-a-specified-attachment-and-save-the-updated-d.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Execute-advanced-attachment-manipulations-delete-a-specified-attachment-from-a-PDF-and-save-the-mo": {
+      "title": "Execute Advanced Attachment Manipulations Delete A Specified Attachment From A Pdf And Save The Mo",
+      "filename": "Execute-advanced-attachment-manipulations-delete-a-specified-attachment-from-a-PDF-and-save-the-mo.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Execute-advanced-attachment-manipulations-extracting-a-PDF-attachment-from-a-source-PDF-and-saving": {
+      "title": "Execute Advanced Attachment Manipulations Extracting A Pdf Attachment From A Source Pdf And Saving",
+      "filename": "Execute-advanced-attachment-manipulations-extracting-a-PDF-attachment-from-a-source-PDF-and-saving.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-all-embedded-PDF-attachments-from-an-input-PDF-and-write-each-attachment-to-separate-PDF-fil": {
+      "title": "Extract All Embedded Pdf Attachments From An Input Pdf And Write Each Attachment To Separate Pdf Fil",
+      "filename": "Extract-all-embedded-PDF-attachments-from-an-input-PDF-and-write-each-attachment-to-separate-PDF-fil.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-an-attachment-from-a-PDF-portfolio-save-it-as-PDF-and-remove-it-from-the-original-PDF": {
+      "title": "Extract An Attachment From A Pdf Portfolio Save It As Pdf And Remove It From The Original Pdf",
+      "filename": "Extract-an-attachment-from-a-PDF-portfolio-save-it-as-PDF-and-remove-it-from-the-original-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-an-embedded-PDF-attachment-from-a-source-PDF-document-and-save-it-as-a-separate-PDF-file": {
+      "title": "Extract An Embedded Pdf Attachment From A Source Pdf Document And Save It As A Separate Pdf File",
+      "filename": "Extract-an-embedded-PDF-attachment-from-a-source-PDF-document-and-save-it-as-a-separate-PDF-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-and-save-an-attachment-and-remove-an-attachment-from-an-existing-PDF-portfolio-file-using-PD": {
+      "title": "Extract And Save An Attachment And Remove An Attachment From An Existing Pdf Portfolio File Using Pd",
+      "filename": "Extract-and-save-an-attachment-and-remove-an-attachment-from-an-existing-PDF-portfolio-file-using-PD.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-and-save-an-attachment-heading-using-PDF-input": {
+      "title": "Extract And Save An Attachment Heading Using Pdf Input",
+      "filename": "Extract-and-save-an-attachment-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-and-save-an-attachment-using-PDF-input-and-save-as-PDF": {
+      "title": "Extract And Save An Attachment Using Pdf Input And Save As Pdf",
+      "filename": "Extract-and-save-an-attachment-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-every-attachment-from-the-supplied-PDF-document-including-those-associated-with-heading-ele": {
+      "title": "Extract Every Attachment From The Supplied Pdf Document Including Those Associated With Heading Ele",
+      "filename": "Extract-every-attachment-from-the-supplied-PDF-document-including-those-associated-with-heading-ele.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-the-embedded-attachment-from-a-PDF-file-and-save-it-to-a-specified-location": {
+      "title": "Extract The Embedded Attachment From A Pdf File And Save It To A Specified Location",
+      "filename": "Extract-the-embedded-attachment-from-a-PDF-file-and-save-it-to-a-specified-location.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-PDF-file-information-heading-using-PDF-input": {
+      "title": "Get Pdf File Information Heading Using Pdf Input",
+      "filename": "Get-PDF-file-information-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-XMP-metadata-from-a-PDF-file-heading-using-PDF-input": {
+      "title": "Get Xmp Metadata From A Pdf File Heading Using Pdf Input",
+      "filename": "Get-XMP-metadata-from-a-PDF-file-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-all-attachments-heading-using-PDF-input": {
+      "title": "Get All Attachments Heading Using Pdf Input",
+      "filename": "Get-all-attachments-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-attachments-contained-in-FileAttachmentAnnotation-objects-heading-using-PDF-input": {
+      "title": "Get Attachments Contained In Fileattachmentannotation Objects Heading Using Pdf Input",
+      "filename": "Get-attachments-contained-in-FileAttachmentAnnotation-objects-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-individual-attachment-heading-using-PDF-input": {
+      "title": "Get Individual Attachment Heading Using Pdf Input",
+      "filename": "Get-individual-attachment-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-the-file-s-metadata-using-the-Metadata-property-using-PDF-input-and-save-as-PDF": {
+      "title": "Get The File S Metadata Using The Metadata Property Using Pdf Input And Save As Pdf",
+      "filename": "Get-the-file-s-metadata-using-the-Metadata-property-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-metadata-with-a-prefix-heading-using-PDF-input": {
+      "title": "Insert Metadata With A Prefix Heading Using Pdf Input",
+      "filename": "Insert-metadata-with-a-prefix-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Instantiate-a-Document-load-the-specified-PDF-file-and-save-the-content-back-as-a-PDF-document": {
+      "title": "Instantiate A Document Load The Specified Pdf File And Save The Content Back As A Pdf Document",
+      "filename": "Instantiate-a-Document-load-the-specified-PDF-file-and-save-the-content-back-as-a-PDF-document.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Instantiate-a-DocumentInfo-instance-from-a-PDF-source-and-persist-it-back-as-a-PDF-file": {
+      "title": "Instantiate A Documentinfo Instance From A Pdf Source And Persist It Back As A Pdf File",
+      "filename": "Instantiate-a-DocumentInfo-instance-from-a-PDF-source-and-persist-it-back-as-a-PDF-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Instantiate-a-PDF-document-object-from-an-input-file-and-persist-it-as-a-new-PDF-document": {
+      "title": "Instantiate A Pdf Document Object From An Input File And Persist It As A New Pdf Document",
+      "filename": "Instantiate-a-PDF-document-object-from-an-input-file-and-persist-it-as-a-new-PDF-document.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Invoke-the-Delete-method-on-the-EmbeddedFiles-collection-for-a-PDF-input-and-output-the-modified-PDF": {
+      "title": "Invoke The Delete Method On The Embeddedfiles Collection For A Pdf Input And Output The Modified Pdf",
+      "filename": "Invoke-the-Delete-method-on-the-EmbeddedFiles-collection-for-a-PDF-input-and-output-the-modified-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Invoke-the-Document-class-Save-method-to-write-the-modified-PDF-input-back-to-a-PDF-file": {
+      "title": "Invoke The Document Class Save Method To Write The Modified Pdf Input Back To A Pdf File",
+      "filename": "Invoke-the-Document-class-Save-method-to-write-the-modified-PDF-input-back-to-a-PDF-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Iterate-the-Document-s-EmbeddedFiles-collection-of-FileSpecification-objects-from-a-PDF-and-save-the": {
+      "title": "Iterate The Document S Embeddedfiles Collection Of Filespecification Objects From A Pdf And Save The",
+      "filename": "Iterate-the-Document-s-EmbeddedFiles-collection-of-FileSpecification-objects-from-a-PDF-and-save-the.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Loop-through-the-Document-object-s-EmbeddedFiles-collection-which-contains-all-attachments-where-e": {
+      "title": "Loop Through The Document Object S Embeddedfiles Collection Which Contains All Attachments Where E",
+      "filename": "Loop-through-the-Document-object-s-EmbeddedFiles-collection-which-contains-all-attachments-where-e.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-PDF-attachments-add-extract-or-remove-embedded-files-by-processing-the-PDF-document-as": {
+      "title": "Manipulate Pdf Attachments Add Extract Or Remove Embedded Files By Processing The Pdf Document As",
+      "filename": "Manipulate-PDF-attachments-add-extract-or-remove-embedded-files-by-processing-the-PDF-document-as.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-vector-graphics-embed-ZUGFeRD-data-run-JavaScript-compare-PDF-navigation-using-PDF-inp": {
+      "title": "Manipulate Vector Graphics Embed Zugferd Data Run Javascript Compare Pdf Navigation Using Pdf Inp",
+      "filename": "Manipulate-vector-graphics-embed-ZUGFeRD-data-run-JavaScript-compare-PDF-navigation-using-PDF-inp.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Overview-get-started-basic-operations-convert-a-PDF-document-and-parse-PDF-documents-using-PDF-i": {
+      "title": "Overview Get Started Basic Operations Convert A Pdf Document And Parse Pdf Documents Using Pdf I",
+      "filename": "Overview-get-started-basic-operations-convert-a-PDF-document-and-parse-PDF-documents-using-PDF-i.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Perform-advanced-operations-on-attachments-and-extract-and-save-an-attachment-using-PDF-input-and-sa": {
+      "title": "Perform Advanced Operations On Attachments And Extract And Save An Attachment Using Pdf Input And Sa",
+      "filename": "Perform-advanced-operations-on-attachments-and-extract-and-save-an-attachment-using-PDF-input-and-sa.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Perform-advanced-operations-on-attachments-and-remove-an-attachment-using-PDF-input-and-save-as-PDF": {
+      "title": "Perform Advanced Operations On Attachments And Remove An Attachment Using Pdf Input And Save As Pdf",
+      "filename": "Perform-advanced-operations-on-attachments-and-remove-an-attachment-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Perform-advanced-operations-on-attachments-remove-an-attachment-from-an-existing-PDF-and-remove-an": {
+      "title": "Perform Advanced Operations On Attachments Remove An Attachment From An Existing Pdf And Remove An",
+      "filename": "Perform-advanced-operations-on-attachments-remove-an-attachment-from-an-existing-PDF-and-remove-an.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Programmatically-assign-a-heading-to-a-PDF-file-s-metadata-using-an-input-PDF-document": {
+      "title": "Programmatically Assign A Heading To A Pdf File S Metadata Using An Input Pdf Document",
+      "filename": "Programmatically-assign-a-heading-to-a-PDF-file-s-metadata-using-an-input-PDF-document.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Provide-an-overview-get-started-guide-core-PDF-operations-document-conversion-and-parsing-using": {
+      "title": "Provide An Overview Get Started Guide Core Pdf Operations Document Conversion And Parsing Using",
+      "filename": "Provide-an-overview-get-started-guide-core-PDF-operations-document-conversion-and-parsing-using.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Read-modify-and-write-PDF-metadata-in-C-by-loading-a-PDF-document-as-the-input-source": {
+      "title": "Read Modify And Write Pdf Metadata In C By Loading A Pdf Document As The Input Source",
+      "filename": "Read-modify-and-write-PDF-metadata-in-C-by-loading-a-PDF-document-as-the-input-source.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-a-heading-attachment-from-a-PDF-document-programmatically-using-the-provided-PDF-input": {
+      "title": "Remove A Heading Attachment From A Pdf Document Programmatically Using The Provided Pdf Input",
+      "filename": "Remove-a-heading-attachment-from-a-PDF-document-programmatically-using-the-provided-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-a-specific-attachment-from-an-input-PDF-document-and-save-the-resulting-file-as-a-new-PDF": {
+      "title": "Remove A Specific Attachment From An Input Pdf Document And Save The Resulting File As A New Pdf",
+      "filename": "Remove-a-specific-attachment-from-an-input-PDF-document-and-save-the-resulting-file-as-a-new-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-a-specified-attachment-from-a-PDF-file-and-output-the-resulting-document-as-a-new-PDF": {
+      "title": "Remove A Specified Attachment From A Pdf File And Output The Resulting Document As A New Pdf",
+      "filename": "Remove-a-specified-attachment-from-a-PDF-file-and-output-the-resulting-document-as-a-new-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-all-attachments-from-an-input-PDF-document-and-write-the-resulting-file-back-as-a-PDF": {
+      "title": "Remove All Attachments From An Input Pdf Document And Write The Resulting File Back As A Pdf",
+      "filename": "Remove-all-attachments-from-an-input-PDF-document-and-write-the-resulting-file-back-as-a-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-all-attachments-from-an-input-PDF-file-and-write-the-resulting-document-to-a-new-PDF": {
+      "title": "Remove All Attachments From An Input Pdf File And Write The Resulting Document To A New Pdf",
+      "filename": "Remove-all-attachments-from-an-input-PDF-file-and-write-the-resulting-document-to-a-new-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-an-attachment-from-PDF-Aspose-using-PDF-input-and-save-as-PDF": {
+      "title": "Remove An Attachment From Pdf Aspose Using Pdf Input And Save As Pdf",
+      "filename": "Remove-an-attachment-from-PDF-Aspose-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-an-attachment-from-PDF-heading-using-PDF-input": {
+      "title": "Remove An Attachment From Pdf Heading Using Pdf Input",
+      "filename": "Remove-an-attachment-from-PDF-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-an-attachment-from-a-PDF-using-PDF-input-and-save-as-PDF": {
+      "title": "Remove An Attachment From A Pdf Using Pdf Input And Save As Pdf",
+      "filename": "Remove-an-attachment-from-a-PDF-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-an-attachment-from-an-existing-PDF-using-PDF-input-and-save-as-PDF": {
+      "title": "Remove An Attachment From An Existing Pdf Using Pdf Input And Save As Pdf",
+      "filename": "Remove-an-attachment-from-an-existing-PDF-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-attachments-from-PDF-files-using-PDF-input-and-save-as-PDF": {
+      "title": "Remove Attachments From Pdf Files Using Pdf Input And Save As Pdf",
+      "filename": "Remove-attachments-from-PDF-files-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Remove-embedded-file-attachments-from-a-PDF-by-clearing-the-Document-s-EmbeddedFiles-collection-and": {
+      "title": "Remove Embedded File Attachments From A Pdf By Clearing The Document S Embeddedfiles Collection And",
+      "filename": "Remove-embedded-file-attachments-from-a-PDF-by-clearing-the-Document-s-EmbeddedFiles-collection-and.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-PDF-metadata-from-an-input-document-and-embed-it-into-a-newly-generated-PDF-file": {
+      "title": "Retrieve Pdf Metadata From An Input Document And Embed It Into A Newly Generated Pdf File",
+      "filename": "Retrieve-PDF-metadata-from-an-input-document-and-embed-it-into-a-newly-generated-PDF-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-a-PDF-s-XMP-metadata-by-loading-the-document-with-PDF-input-and-saving-it-back-as-PDF": {
+      "title": "Retrieve A Pdf S Xmp Metadata By Loading The Document With Pdf Input And Saving It Back As Pdf",
+      "filename": "Retrieve-a-PDF-s-XMP-metadata-by-loading-the-document-with-PDF-input-and-saving-it-back-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-a-PDF-s-metadata-via-the-Metadata-property-and-save-it-into-a-new-PDF-file": {
+      "title": "Retrieve A Pdf S Metadata Via The Metadata Property And Save It Into A New Pdf File",
+      "filename": "Retrieve-a-PDF-s-metadata-via-the-Metadata-property-and-save-it-into-a-new-PDF-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-a-specific-attachment-heading-from-an-input-PDF-document-using-the-API-programmatically": {
+      "title": "Retrieve A Specific Attachment Heading From An Input Pdf Document Using The Api Programmatically",
+      "filename": "Retrieve-a-specific-attachment-heading-from-an-input-PDF-document-using-the-API-programmatically.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-all-attachments-from-a-PDF-document-for-separate-storage-or-removal-processing-PDF-input-a": {
+      "title": "Retrieve All Attachments From A Pdf Document For Separate Storage Or Removal Processing Pdf Input A",
+      "filename": "Retrieve-all-attachments-from-a-PDF-document-for-separate-storage-or-removal-processing-PDF-input-a.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-all-attachments-from-a-PDF-file-using-PDF-input-and-save-as-PDF": {
+      "title": "Retrieve All Attachments From A Pdf File Using Pdf Input And Save As Pdf",
+      "filename": "Retrieve-all-attachments-from-a-PDF-file-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-all-embedded-attachments-from-a-PDF-file-and-write-them-into-a-new-PDF-document": {
+      "title": "Retrieve All Embedded Attachments From A Pdf File And Write Them Into A New Pdf Document",
+      "filename": "Retrieve-all-embedded-attachments-from-a-PDF-file-and-write-them-into-a-new-PDF-document.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-attachments-stored-in-FileAttachmentAnnotation-objects-from-a-PDF-document-input-using-the": {
+      "title": "Retrieve Attachments Stored In Fileattachmentannotation Objects From A Pdf Document Input Using The",
+      "filename": "Retrieve-attachments-stored-in-FileAttachmentAnnotation-objects-from-a-PDF-document-input-using-the.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-the-XMP-metadata-from-a-PDF-document-s-heading-using-a-PDF-input-stream": {
+      "title": "Retrieve The Xmp Metadata From A Pdf Document S Heading Using A Pdf Input Stream",
+      "filename": "Retrieve-the-XMP-metadata-from-a-PDF-document-s-heading-using-a-PDF-input-stream.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-the-heading-information-from-a-PDF-document-programmatically-using-a-PDF-input-stream": {
+      "title": "Retrieve The Heading Information From A Pdf Document Programmatically Using A Pdf Input Stream",
+      "filename": "Retrieve-the-heading-information-from-a-PDF-document-programmatically-using-a-PDF-input-stream.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-the-updated-document-using-the-Document-class-s-Save-method-using-PDF-input-and-save-as-PDF": {
+      "title": "Save The Updated Document Using The Document Class S Save Method Using Pdf Input And Save As Pdf",
+      "filename": "Save-the-updated-document-using-the-Document-class-s-Save-method-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-the-updated-document-using-the-Save-method-of-the-Document-object-using-PDF-input-and-save-as-P": {
+      "title": "Save The Updated Document Using The Save Method Of The Document Object Using Pdf Input And Save As P",
+      "filename": "Save-the-updated-document-using-the-Save-method-of-the-Document-object-using-PDF-input-and-save-as-P.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Save-the-updated-file-using-the-Document-object-s-Save-method-using-PDF-input-and-save-as-PDF": {
+      "title": "Save The Updated File Using The Document Object S Save Method Using Pdf Input And Save As Pdf",
+      "filename": "Save-the-updated-file-using-the-Document-object-s-Save-method-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-PDF-document-metadata-by-loading-a-PDF-as-input-modifying-its-properties-and-saving-the-result": {
+      "title": "Set Pdf Document Metadata By Loading A Pdf As Input Modifying Its Properties And Saving The Result",
+      "filename": "Set-PDF-document-metadata-by-loading-a-PDF-as-input-modifying-its-properties-and-saving-the-result.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-PDF-file-information-heading-using-PDF-input": {
+      "title": "Set Pdf File Information Heading Using Pdf Input",
+      "filename": "Set-PDF-file-information-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-PDF-metadata-from-an-input-file-and-save-the-modified-document-as-a-PDF": {
+      "title": "Set Pdf Metadata From An Input File And Save The Modified Document As A Pdf",
+      "filename": "Set-PDF-metadata-from-an-input-file-and-save-the-modified-document-as-a-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-XMP-metadata-in-a-PDF-file-heading-using-PDF-input": {
+      "title": "Set Xmp Metadata In A Pdf File Heading Using Pdf Input",
+      "filename": "Set-XMP-metadata-in-a-PDF-file-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-author-creation-date-subject-and-title-metadata-on-a-PDF-by-loading-and-re-saving-the-documen": {
+      "title": "Set Author Creation Date Subject And Title Metadata On A Pdf By Loading And Re Saving The Documen",
+      "filename": "Set-author-creation-date-subject-and-title-metadata-on-a-PDF-by-loading-and-re-saving-the-documen.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-metadata-values-using-the-Metadata-property-using-PDF-input-and-save-as-PDF": {
+      "title": "Set Metadata Values Using The Metadata Property Using Pdf Input And Save As Pdf",
+      "filename": "Set-metadata-values-using-the-Metadata-property-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-the-values-of-the-properties-using-PDF-input-and-save-as-PDF": {
+      "title": "Set The Values Of The Properties Using Pdf Input And Save As Pdf",
+      "filename": "Set-the-values-of-the-properties-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Show-how-to-get-all-attachments-from-a-PDF-document-using-PDF-input-and-save-as-PDF": {
+      "title": "Show How To Get All Attachments From A Pdf Document Using Pdf Input And Save As Pdf",
+      "filename": "Show-how-to-get-all-attachments-from-a-PDF-document-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Show-how-to-remove-attachments-from-a-PDF-document-using-PDF-input-and-save-as-PDF": {
+      "title": "Show How To Remove Attachments From A Pdf Document Using Pdf Input And Save As Pdf",
+      "filename": "Show-how-to-remove-attachments-from-a-PDF-document-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Some-developers-need-to-create-a-new-metadata-namespace-with-a-prefix-the-following-code-snippet-sh": {
+      "title": "Some Developers Need To Create A New Metadata Namespace With A Prefix The Following Code Snippet Sh",
+      "filename": "Some-developers-need-to-create-a-new-metadata-namespace-with-a-prefix-the-following-code-snippet-sh.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Strip-all-attachments-from-an-input-PDF-and-write-the-resulting-document-as-a-new-PDF-file": {
+      "title": "Strip All Attachments From An Input Pdf And Write The Resulting Document As A New Pdf File",
+      "filename": "Strip-all-attachments-from-an-input-PDF-and-write-the-resulting-document-as-a-new-PDF-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Tagged-PDF-add-an-attachment-to-a-PDF-document-and-extract-and-save-an-attachment-using-PDF-input-a": {
+      "title": "Tagged Pdf Add An Attachment To A Pdf Document And Extract And Save An Attachment Using Pdf Input A",
+      "filename": "Tagged-PDF-add-an-attachment-to-a-PDF-document-and-extract-and-save-an-attachment-using-PDF-input-a.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "The-following-code-snippet-shows-how-to-get-metadata-from-the-PDF-file-using-PDF-input-and-save-as-P": {
+      "title": "The Following Code Snippet Shows How To Get Metadata From The Pdf File Using Pdf Input And Save As P",
+      "filename": "The-following-code-snippet-shows-how-to-get-metadata-from-the-PDF-file-using-PDF-input-and-save-as-P.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "The-following-code-snippet-shows-how-to-set-PDF-file-information-using-PDF-input-and-save-as-PDF": {
+      "title": "The Following Code Snippet Shows How To Set Pdf File Information Using Pdf Input And Save As Pdf",
+      "filename": "The-following-code-snippet-shows-how-to-set-PDF-file-information-using-PDF-input-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Use-Aspose.PDF-to-get-all-attachments-from-a-PDF-document-which-is-useful-for-saving-documents-sepa": {
+      "title": "Use Aspose.Pdf To Get All Attachments From A Pdf Document Which Is Useful For Saving Documents Sepa",
+      "filename": "Use-Aspose.PDF-to-get-all-attachments-from-a-PDF-document-which-is-useful-for-saving-documents-sepa.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Work-with-attachments-in-PDF-using-PDF-input": {
+      "title": "Work With Attachments In Pdf Using Pdf Input",
+      "filename": "Work-with-attachments-in-PDF-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Work-with-vector-graphics-ZUGFeRD-JavaScript-and-compare-PDF-navigation-using-PDF-input-and-save": {
+      "title": "Work With Vector Graphics Zugferd Javascript And Compare Pdf Navigation Using Pdf Input And Save",
+      "filename": "Work-with-vector-graphics-ZUGFeRD-JavaScript-and-compare-PDF-navigation-using-PDF-input-and-save.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Working-with-PDF-file-metadata-in-C-heading-using-PDF-input": {
+      "title": "Working With Pdf File Metadata In C Heading Using Pdf Input",
+      "filename": "Working-with-PDF-file-metadata-in-C-heading-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    }
+  }
+}

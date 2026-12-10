@@ -1,0 +1,2527 @@
+{
+  "category": "Working with Annotations",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-10T06:41:55Z",
+  "examples": {
+    "Add-Delete-and-Get-Annotation-using-CGM-format": {
+      "title": "Add Delete And Get Annotation Using Cgm Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-EPUB-format": {
+      "title": "Add Delete And Get Annotation Using Epub Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-MD-format": {
+      "title": "Add Delete And Get Annotation Using Md Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-MHT-format": {
+      "title": "Add Delete And Get Annotation Using Mht Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-OFD-format": {
+      "title": "Add Delete And Get Annotation Using Ofd Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-PCL-format": {
+      "title": "Add Delete And Get Annotation Using Pcl Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-PDF-format": {
+      "title": "Add Delete And Get Annotation Using Pdf Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-PS-format": {
+      "title": "Add Delete And Get Annotation Using Ps Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-SVG-format": {
+      "title": "Add Delete And Get Annotation Using Svg Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-TeX-format": {
+      "title": "Add Delete And Get Annotation Using Tex Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-XML-format": {
+      "title": "Add Delete And Get Annotation Using Xml Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Delete-and-Get-Annotation-using-XPS-format": {
+      "title": "Add Delete And Get Annotation Using Xps Format",
+      "filename": "Add-Delete-and-Get-Annotation-using-XPS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-CGM-format": {
+      "title": "Add Figures Annotations Using C Using Cgm Format",
+      "filename": "Add-Figures-Annotations-using-C-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-EPUB-format": {
+      "title": "Add Figures Annotations Using C Using Epub Format",
+      "filename": "Add-Figures-Annotations-using-C-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-HTML-format": {
+      "title": "Add Figures Annotations Using C Using Html Format",
+      "filename": "Add-Figures-Annotations-using-C-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-MD-format": {
+      "title": "Add Figures Annotations Using C Using Md Format",
+      "filename": "Add-Figures-Annotations-using-C-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-MHT-format": {
+      "title": "Add Figures Annotations Using C Using Mht Format",
+      "filename": "Add-Figures-Annotations-using-C-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-OFD-format": {
+      "title": "Add Figures Annotations Using C Using Ofd Format",
+      "filename": "Add-Figures-Annotations-using-C-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-PDF-format": {
+      "title": "Add Figures Annotations Using C Using Pdf Format",
+      "filename": "Add-Figures-Annotations-using-C-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-PS-format": {
+      "title": "Add Figures Annotations Using C Using Ps Format",
+      "filename": "Add-Figures-Annotations-using-C-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-SVG-format": {
+      "title": "Add Figures Annotations Using C Using Svg Format",
+      "filename": "Add-Figures-Annotations-using-C-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-TeX-format": {
+      "title": "Add Figures Annotations Using C Using Tex Format",
+      "filename": "Add-Figures-Annotations-using-C-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-XML-format": {
+      "title": "Add Figures Annotations Using C Using Xml Format",
+      "filename": "Add-Figures-Annotations-using-C-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Figures-Annotations-using-C-using-XPS-format": {
+      "title": "Add Figures Annotations Using C Using Xps Format",
+      "filename": "Add-Figures-Annotations-using-C-using-XPS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Reference-of-a-single-Image-multiple-times-in-a-PDF-Document-using-CGM-format": {
+      "title": "Add Reference Of A Single Image Multiple Times In A Pdf Document Using Cgm Format",
+      "filename": "Add-Reference-of-a-single-Image-multiple-times-in-a-PDF-Document-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Reference-of-a-single-Image-multiple-times-in-a-PDF-Document-using-PDF-format": {
+      "title": "Add Reference Of A Single Image Multiple Times In A Pdf Document Using Pdf Format",
+      "filename": "Add-Reference-of-a-single-Image-multiple-times-in-a-PDF-Document-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-CGM-format": {
+      "title": "Add Screen Annotation Using Cgm Format",
+      "filename": "Add-Screen-Annotation-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-EPUB-format": {
+      "title": "Add Screen Annotation Using Epub Format",
+      "filename": "Add-Screen-Annotation-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-HTML-format": {
+      "title": "Add Screen Annotation Using Html Format",
+      "filename": "Add-Screen-Annotation-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-MD-format": {
+      "title": "Add Screen Annotation Using Md Format",
+      "filename": "Add-Screen-Annotation-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-MHT-format": {
+      "title": "Add Screen Annotation Using Mht Format",
+      "filename": "Add-Screen-Annotation-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-OFD-format": {
+      "title": "Add Screen Annotation Using Ofd Format",
+      "filename": "Add-Screen-Annotation-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-PCL-format": {
+      "title": "Add Screen Annotation Using Pcl Format",
+      "filename": "Add-Screen-Annotation-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-PDF-format": {
+      "title": "Add Screen Annotation Using Pdf Format",
+      "filename": "Add-Screen-Annotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-PS-format": {
+      "title": "Add Screen Annotation Using Ps Format",
+      "filename": "Add-Screen-Annotation-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-SVG-format": {
+      "title": "Add Screen Annotation Using Svg Format",
+      "filename": "Add-Screen-Annotation-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-TeX-format": {
+      "title": "Add Screen Annotation Using Tex Format",
+      "filename": "Add-Screen-Annotation-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-XML-format": {
+      "title": "Add Screen Annotation Using Xml Format",
+      "filename": "Add-Screen-Annotation-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-XPS-format": {
+      "title": "Add Screen Annotation Using Xps Format",
+      "filename": "Add-Screen-Annotation-using-XPS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Screen-Annotation-using-XSLFO-format": {
+      "title": "Add Screen Annotation Using Xslfo Format",
+      "filename": "Add-Screen-Annotation-using-XSLFO-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Sound-Annotation-using-CGM-format": {
+      "title": "Add Sound Annotation Using Cgm Format",
+      "filename": "Add-Sound-Annotation-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Sound-Annotation-using-PDF-format": {
+      "title": "Add Sound Annotation Using Pdf Format",
+      "filename": "Add-Sound-Annotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-CGM-format": {
+      "title": "Add Text Markup Annotation Using Cgm Format",
+      "filename": "Add-Text-Markup-Annotation-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-HTML-format": {
+      "title": "Add Text Markup Annotation Using Html Format",
+      "filename": "Add-Text-Markup-Annotation-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-MD-format": {
+      "title": "Add Text Markup Annotation Using Md Format",
+      "filename": "Add-Text-Markup-Annotation-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-OFD-format": {
+      "title": "Add Text Markup Annotation Using Ofd Format",
+      "filename": "Add-Text-Markup-Annotation-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-PCL-format": {
+      "title": "Add Text Markup Annotation Using Pcl Format",
+      "filename": "Add-Text-Markup-Annotation-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-PDF-format": {
+      "title": "Add Text Markup Annotation Using Pdf Format",
+      "filename": "Add-Text-Markup-Annotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-PS-format": {
+      "title": "Add Text Markup Annotation Using Ps Format",
+      "filename": "Add-Text-Markup-Annotation-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-SVG-format": {
+      "title": "Add Text Markup Annotation Using Svg Format",
+      "filename": "Add-Text-Markup-Annotation-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-TeX-format": {
+      "title": "Add Text Markup Annotation Using Tex Format",
+      "filename": "Add-Text-Markup-Annotation-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-XML-format": {
+      "title": "Add Text Markup Annotation Using Xml Format",
+      "filename": "Add-Text-Markup-Annotation-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-XPS-format": {
+      "title": "Add Text Markup Annotation Using Xps Format",
+      "filename": "Add-Text-Markup-Annotation-using-XPS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Text-Markup-Annotation-using-XSLFO-format": {
+      "title": "Add Text Markup Annotation Using Xslfo Format",
+      "filename": "Add-Text-Markup-Annotation-using-XSLFO-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-CGM-format": {
+      "title": "Add Watermark Annotation Using Cgm Format",
+      "filename": "Add-Watermark-Annotation-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-EPUB-format": {
+      "title": "Add Watermark Annotation Using Epub Format",
+      "filename": "Add-Watermark-Annotation-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-HTML-format": {
+      "title": "Add Watermark Annotation Using Html Format",
+      "filename": "Add-Watermark-Annotation-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-MD-format": {
+      "title": "Add Watermark Annotation Using Md Format",
+      "filename": "Add-Watermark-Annotation-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-MHT-format": {
+      "title": "Add Watermark Annotation Using Mht Format",
+      "filename": "Add-Watermark-Annotation-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-OFD-format": {
+      "title": "Add Watermark Annotation Using Ofd Format",
+      "filename": "Add-Watermark-Annotation-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-PCL-format": {
+      "title": "Add Watermark Annotation Using Pcl Format",
+      "filename": "Add-Watermark-Annotation-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-PDF-format": {
+      "title": "Add Watermark Annotation Using Pdf Format",
+      "filename": "Add-Watermark-Annotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-PS-format": {
+      "title": "Add Watermark Annotation Using Ps Format",
+      "filename": "Add-Watermark-Annotation-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-SVG-format": {
+      "title": "Add Watermark Annotation Using Svg Format",
+      "filename": "Add-Watermark-Annotation-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-TeX-format": {
+      "title": "Add Watermark Annotation Using Tex Format",
+      "filename": "Add-Watermark-Annotation-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Add-Watermark-Annotation-using-XML-format": {
+      "title": "Add Watermark Annotation Using Xml Format",
+      "filename": "Add-Watermark-Annotation-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Lines-or-Arrows-using-PDF-format": {
+      "title": "Adding Lines Or Arrows Using Pdf Format",
+      "filename": "Adding-Lines-or-Arrows-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-CGM-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Cgm Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-EPUB-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Epub Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-HTML-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Html Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-MD-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Md Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-MHT-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Mht Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-OFD-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Ofd Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-PCL-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Pcl Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-PDF-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Pdf Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-PS-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Ps Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-SVG-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Svg Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-TeX-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Tex Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-XML-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Xml Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-XPS-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Xps Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-XPS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Link-Annotation-into-existing-PDF-file-using-XSLFO-format": {
+      "title": "Adding Link Annotation Into Existing Pdf File Using Xslfo Format",
+      "filename": "Adding-Link-Annotation-into-existing-PDF-file-using-XSLFO-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Shapes-and-Figures-on-Page-using-CGM-format": {
+      "title": "Adding Shapes And Figures On Page Using Cgm Format",
+      "filename": "Adding-Shapes-and-Figures-on-Page-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Shapes-and-Figures-on-Page-using-EPUB-format": {
+      "title": "Adding Shapes And Figures On Page Using Epub Format",
+      "filename": "Adding-Shapes-and-Figures-on-Page-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Shapes-and-Figures-on-Page-using-HTML-format": {
+      "title": "Adding Shapes And Figures On Page Using Html Format",
+      "filename": "Adding-Shapes-and-Figures-on-Page-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Shapes-and-Figures-on-Page-using-MHT-format": {
+      "title": "Adding Shapes And Figures On Page Using Mht Format",
+      "filename": "Adding-Shapes-and-Figures-on-Page-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Shapes-and-Figures-on-Page-using-OFD-format": {
+      "title": "Adding Shapes And Figures On Page Using Ofd Format",
+      "filename": "Adding-Shapes-and-Figures-on-Page-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Shapes-and-Figures-on-Page-using-PCL-format": {
+      "title": "Adding Shapes And Figures On Page Using Pcl Format",
+      "filename": "Adding-Shapes-and-Figures-on-Page-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Shapes-and-Figures-on-Page-using-SVG-format": {
+      "title": "Adding Shapes And Figures On Page Using Svg Format",
+      "filename": "Adding-Shapes-and-Figures-on-Page-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Shapes-and-Figures-on-Page-using-TeX-format": {
+      "title": "Adding Shapes And Figures On Page Using Tex Format",
+      "filename": "Adding-Shapes-and-Figures-on-Page-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-Shapes-and-Figures-on-Page-using-XSLFO-format": {
+      "title": "Adding Shapes And Figures On Page Using Xslfo Format",
+      "filename": "Adding-Shapes-and-Figures-on-Page-using-XSLFO-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-decorated-Link-Annotation-using-CGM-format": {
+      "title": "Adding Decorated Link Annotation Using Cgm Format",
+      "filename": "Adding-decorated-Link-Annotation-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Adding-decorated-Link-Annotation-using-PDF-format": {
+      "title": "Adding Decorated Link Annotation Using Pdf Format",
+      "filename": "Adding-decorated-Link-Annotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Delete-All-Annotations-from-Page-of-PDF-File-using-PDF-format": {
+      "title": "Delete All Annotations From Page Of Pdf File Using Pdf Format",
+      "filename": "Delete-All-Annotations-from-Page-of-PDF-File-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Delete-Particular-Annotation-from-PDF-File-using-PDF-format": {
+      "title": "Delete Particular Annotation From Pdf File Using Pdf Format",
+      "filename": "Delete-Particular-Annotation-from-PDF-File-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-CGM-format": {
+      "title": "Extra Annotations Using C Using Cgm Format",
+      "filename": "Extra-Annotations-using-C-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-EPUB-format": {
+      "title": "Extra Annotations Using C Using Epub Format",
+      "filename": "Extra-Annotations-using-C-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-HTML-format": {
+      "title": "Extra Annotations Using C Using Html Format",
+      "filename": "Extra-Annotations-using-C-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-MD-format": {
+      "title": "Extra Annotations Using C Using Md Format",
+      "filename": "Extra-Annotations-using-C-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-MHT-format": {
+      "title": "Extra Annotations Using C Using Mht Format",
+      "filename": "Extra-Annotations-using-C-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-OFD-format": {
+      "title": "Extra Annotations Using C Using Ofd Format",
+      "filename": "Extra-Annotations-using-C-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-PCL-format": {
+      "title": "Extra Annotations Using C Using Pcl Format",
+      "filename": "Extra-Annotations-using-C-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-PDF-format": {
+      "title": "Extra Annotations Using C Using Pdf Format",
+      "filename": "Extra-Annotations-using-C-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-PS-format": {
+      "title": "Extra Annotations Using C Using Ps Format",
+      "filename": "Extra-Annotations-using-C-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-SVG-format": {
+      "title": "Extra Annotations Using C Using Svg Format",
+      "filename": "Extra-Annotations-using-C-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-XML-format": {
+      "title": "Extra Annotations Using C Using Xml Format",
+      "filename": "Extra-Annotations-using-C-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extra-Annotations-using-C-using-XSLFO-format": {
+      "title": "Extra Annotations Using C Using Xslfo Format",
+      "filename": "Extra-Annotations-using-C-using-XSLFO-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-All-Annotations-from-Page-of-PDF-Document-using-PDF-format": {
+      "title": "Get All Annotations From Page Of Pdf Document Using Pdf Format",
+      "filename": "Get-All-Annotations-from-Page-of-PDF-Document-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-Particular-Annotation-from-PDF-File-using-PDF-format": {
+      "title": "Get Particular Annotation From Pdf File Using Pdf Format",
+      "filename": "Get-Particular-Annotation-from-PDF-File-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-Resource-of-Annotation-using-PDF-format": {
+      "title": "Get Resource Of Annotation Using Pdf Format",
+      "filename": "Get-Resource-of-Annotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-Text-Markup-Annotation-using-CGM-format": {
+      "title": "Get Text Markup Annotation Using Cgm Format",
+      "filename": "Get-Text-Markup-Annotation-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Get-Text-Markup-Annotation-using-PDF-format": {
+      "title": "Get Text Markup Annotation Using Pdf Format",
+      "filename": "Get-Text-Markup-Annotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-CGM-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Cgm Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-HTML-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Html Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-MD-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Md Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-MHT-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Mht Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-OFD-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Ofd Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-PCL-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Pcl Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-PDF-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Pdf Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-PS-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Ps Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-SVG-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Svg Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-TeX-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Tex Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-XML-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Xml Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Caret-Annotation-into-existing-PDF-file-using-XSLFO-format": {
+      "title": "How To Add Caret Annotation Into Existing Pdf File Using Xslfo Format",
+      "filename": "How-to-add-Caret-Annotation-into-existing-PDF-file-using-XSLFO-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Popup-Annotation-using-PDF-format": {
+      "title": "How To Add Popup Annotation Using Pdf Format",
+      "filename": "How-to-add-Popup-Annotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Text-Annotation-into-existing-PDF-file-using-EPUB-format": {
+      "title": "How To Add Text Annotation Into Existing Pdf File Using Epub Format",
+      "filename": "How-to-add-Text-Annotation-into-existing-PDF-file-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-Text-Annotation-into-existing-PDF-file-using-PDF-format": {
+      "title": "How To Add Text Annotation Into Existing Pdf File Using Pdf Format",
+      "filename": "How-to-add-Text-Annotation-into-existing-PDF-file-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "How-to-add-or-Create-new-Free-Text-Annotation-using-PDF-format": {
+      "title": "How To Add Or Create New Free Text Annotation Using Pdf Format",
+      "filename": "How-to-add-or-Create-new-Free-Text-Annotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-CGM-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Cgm Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-CGM-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-EPUB-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Epub Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-EPUB-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-HTML-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Html Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-HTML-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-MD-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Md Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-MD-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-MHT-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Mht Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-MHT-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-OFD-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Ofd Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-OFD-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-PCL-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Pcl Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-PCL-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-PDF-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Pdf Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-PDF-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-PS-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Ps Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-PS-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-SVG-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Svg Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-SVG-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-TeX-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Tex Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-TeX-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-XML-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Xml Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-XML-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-XPS-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Xps Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-XPS-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-FDF-format-annotations-to-PDF-using-XSLFO-format-and-save-as-PDF": {
+      "title": "Import Fdf Format Annotations To Pdf Using Xslfo Format And Save As Pdf",
+      "filename": "Import-FDF-format-annotations-to-PDF-using-XSLFO-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-CGM-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Cgm Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-CGM-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-EPUB-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Epub Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-EPUB-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-HTML-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Html Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-HTML-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-MD-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Md Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-MD-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-MHT-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Mht Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-MHT-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-OFD-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Ofd Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-OFD-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-PCL-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Pcl Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-PCL-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-PDF-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Pdf Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-PDF-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-PDF-format": {
+      "title": "Import And Export Annotations To Xfdf Using Pdf Format",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-PS-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Ps Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-PS-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-SVG-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Svg Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-SVG-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-TeX-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Tex Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-TeX-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-XML-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Xml Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-XML-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-XPS-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Xps Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-XPS-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-Export-Annotations-to-XFDF-using-XSLFO-format-and-save-as-PDF": {
+      "title": "Import And Export Annotations To Xfdf Using Xslfo Format And Save As Pdf",
+      "filename": "Import-and-Export-Annotations-to-XFDF-using-XSLFO-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-CGM-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Cgm Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-CGM-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-EPUB-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Epub Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-EPUB-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-HTML-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Html Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-HTML-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-MD-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Md Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-MD-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-MHT-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Mht Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-MHT-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-OFD-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Ofd Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-OFD-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-PCL-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Pcl Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-PCL-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-PDF-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Pdf Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-PDF-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-PS-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Ps Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-PS-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-SVG-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Svg Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-SVG-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-TeX-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Tex Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-TeX-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-XML-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Xml Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-XML-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-XPS-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Xps Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-XPS-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Import-and-export-annotation-with-XFDF-format-using-XSLFO-format-and-save-as-PDF": {
+      "title": "Import And Export Annotation With Xfdf Format Using Xslfo Format And Save As Pdf",
+      "filename": "Import-and-export-annotation-with-XFDF-format-using-XSLFO-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Make-Free-Text-Annotation-Invisible-using-PDF-format": {
+      "title": "Make Free Text Annotation Invisible Using Pdf Format",
+      "filename": "Make-Free-Text-Annotation-Invisible-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Highlight-Annotation-using-C-using-CGM-format": {
+      "title": "Pdf Highlight Annotation Using C Using Cgm Format",
+      "filename": "PDF-Highlight-Annotation-using-C-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Highlight-Annotation-using-C-using-HTML-format": {
+      "title": "Pdf Highlight Annotation Using C Using Html Format",
+      "filename": "PDF-Highlight-Annotation-using-C-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Highlight-Annotation-using-C-using-MD-format": {
+      "title": "Pdf Highlight Annotation Using C Using Md Format",
+      "filename": "PDF-Highlight-Annotation-using-C-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Highlight-Annotation-using-C-using-MHT-format": {
+      "title": "Pdf Highlight Annotation Using C Using Mht Format",
+      "filename": "PDF-Highlight-Annotation-using-C-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Highlight-Annotation-using-C-using-OFD-format": {
+      "title": "Pdf Highlight Annotation Using C Using Ofd Format",
+      "filename": "PDF-Highlight-Annotation-using-C-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Highlight-Annotation-using-C-using-PCL-format": {
+      "title": "Pdf Highlight Annotation Using C Using Pcl Format",
+      "filename": "PDF-Highlight-Annotation-using-C-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Highlight-Annotation-using-C-using-PDF-format": {
+      "title": "Pdf Highlight Annotation Using C Using Pdf Format",
+      "filename": "PDF-Highlight-Annotation-using-C-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Highlight-Annotation-using-C-using-PS-format": {
+      "title": "Pdf Highlight Annotation Using C Using Ps Format",
+      "filename": "PDF-Highlight-Annotation-using-C-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Highlight-Annotation-using-C-using-XML-format": {
+      "title": "Pdf Highlight Annotation Using C Using Xml Format",
+      "filename": "PDF-Highlight-Annotation-using-C-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Highlight-Annotation-using-C-using-XSLFO-format": {
+      "title": "Pdf Highlight Annotation Using C Using Xslfo Format",
+      "filename": "PDF-Highlight-Annotation-using-C-using-XSLFO-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-CGM-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Cgm Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-EPUB-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Epub Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-HTML-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Html Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-MD-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Md Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-MHT-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Mht Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-OFD-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Ofd Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-PCL-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Pcl Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-PDF-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Pdf Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-PS-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Ps Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-TeX-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Tex Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-XML-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Xml Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-XPS-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Xps Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-XPS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-Multimedia-Annotation-using-C-using-XSLFO-format": {
+      "title": "Pdf Multimedia Annotation Using C Using Xslfo Format",
+      "filename": "PDF-Multimedia-Annotation-using-C-using-XSLFO-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-CGM-format": {
+      "title": "Pdf Sticky Annotations Using C Using Cgm Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-EPUB-format": {
+      "title": "Pdf Sticky Annotations Using C Using Epub Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-MD-format": {
+      "title": "Pdf Sticky Annotations Using C Using Md Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-MHT-format": {
+      "title": "Pdf Sticky Annotations Using C Using Mht Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-OFD-format": {
+      "title": "Pdf Sticky Annotations Using C Using Ofd Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-PCL-format": {
+      "title": "Pdf Sticky Annotations Using C Using Pcl Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-PDF-format": {
+      "title": "Pdf Sticky Annotations Using C Using Pdf Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-PS-format": {
+      "title": "Pdf Sticky Annotations Using C Using Ps Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-SVG-format": {
+      "title": "Pdf Sticky Annotations Using C Using Svg Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-TeX-format": {
+      "title": "Pdf Sticky Annotations Using C Using Tex Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-XML-format": {
+      "title": "Pdf Sticky Annotations Using C Using Xml Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-XPS-format": {
+      "title": "Pdf Sticky Annotations Using C Using Xps Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-XPS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "PDF-sticky-Annotations-using-C-using-XSLFO-format": {
+      "title": "Pdf Sticky Annotations Using C Using Xslfo Format",
+      "filename": "PDF-sticky-Annotations-using-C-using-XSLFO-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Redact-certain-page-region-with-Redaction-Annotation-using-CGM-format": {
+      "title": "Redact Certain Page Region With Redaction Annotation Using Cgm Format",
+      "filename": "Redact-certain-page-region-with-Redaction-Annotation-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-CGM-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Cgm Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-EPUB-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Epub Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-EPUB-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-HTML-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Html Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-MD-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Md Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-MHT-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Mht Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-OFD-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Ofd Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-PCL-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Pcl Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-PDF-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Pdf Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-PS-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Ps Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-SVG-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Svg Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-TeX-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Tex Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-XML-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Xml Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-XPS-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Xps Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-XPS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-for-a-TextFragment-in-the-PDF-file-using-XSLFO-format": {
+      "title": "Search For A Textfragment In The Pdf File Using Xslfo Format",
+      "filename": "Search-for-a-TextFragment-in-the-PDF-file-using-XSLFO-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-Callout-Property-for-FreeTextAnnotation-using-PDF-format": {
+      "title": "Set Callout Property For Freetextannotation Using Pdf Format",
+      "filename": "Set-Callout-Property-for-FreeTextAnnotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-Callout-Property-for-XFDF-File-using-PDF-format": {
+      "title": "Set Callout Property For Xfdf File Using Pdf Format",
+      "filename": "Set-Callout-Property-for-XFDF-File-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Set-Formatting-of-FreeTextAnnotation-using-PDF-format": {
+      "title": "Set Formatting Of Freetextannotation Using Pdf Format",
+      "filename": "Set-Formatting-of-FreeTextAnnotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Strike-Out-Words-using-StrikeOutAnnotation-using-PDF-format": {
+      "title": "Strike Out Words Using Strikeoutannotation Using Pdf Format",
+      "filename": "Strike-Out-Words-using-StrikeOutAnnotation-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-CGM-format": {
+      "title": "Using Link Annotations In Pdf Using Cgm Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-HTML-format": {
+      "title": "Using Link Annotations In Pdf Using Html Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-MD-format": {
+      "title": "Using Link Annotations In Pdf Using Md Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-MD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-MHT-format": {
+      "title": "Using Link Annotations In Pdf Using Mht Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-MHT-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-OFD-format": {
+      "title": "Using Link Annotations In Pdf Using Ofd Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-OFD-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-PCL-format": {
+      "title": "Using Link Annotations In Pdf Using Pcl Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-PCL-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-PDF-format": {
+      "title": "Using Link Annotations In Pdf Using Pdf Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-PS-format": {
+      "title": "Using Link Annotations In Pdf Using Ps Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-PS-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-SVG-format": {
+      "title": "Using Link Annotations In Pdf Using Svg Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-SVG-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-TeX-format": {
+      "title": "Using Link Annotations In Pdf Using Tex Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-TeX-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Link-Annotations-in-PDF-using-XML-format": {
+      "title": "Using Link Annotations In Pdf Using Xml Format",
+      "filename": "Using-Link-Annotations-in-PDF-using-XML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Text-Annotation-for-PDF-using-CGM-format": {
+      "title": "Using Text Annotation For Pdf Using Cgm Format",
+      "filename": "Using-Text-Annotation-for-PDF-using-CGM-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Using-Text-Annotation-for-PDF-using-PDF-format": {
+      "title": "Using Text Annotation For Pdf Using Pdf Format",
+      "filename": "Using-Text-Annotation-for-PDF-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Working-with-Annotations-using-HTML-format": {
+      "title": "Working With Annotations Using Html Format",
+      "filename": "Working-with-Annotations-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Working-with-Annotations-using-PDF-format": {
+      "title": "Working With Annotations Using Pdf Format",
+      "filename": "Working-with-Annotations-using-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-CGM-format-and-save-as-PDF": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Cgm Format And Save As Pdf",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-CGM-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-HTML-format-and-save-as-PDF": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Html Format And Save As Pdf",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-HTML-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-HTML-format": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Html Format",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-HTML-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-MD-format-and-save-as-PDF": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Md Format And Save As Pdf",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-MD-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-MHT-format-and-save-as-PDF": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Mht Format And Save As Pdf",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-MHT-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-OFD-format-and-save-as-PDF": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Ofd Format And Save As Pdf",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-OFD-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-PCL-format-and-save-as-PDF": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Pcl Format And Save As Pdf",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-PCL-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-PDF-format-and-save-as-PDF": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Pdf Format And Save As Pdf",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-PDF-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-PS-format-and-save-as-PDF": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Ps Format And Save As Pdf",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-PS-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-SVG-format-and-save-as-PDF": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Svg Format And Save As Pdf",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-SVG-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Yet-another-way-to-export-import-annotations-at-once-using-XML-format-and-save-as-PDF": {
+      "title": "Yet Another Way To Export Import Annotations At Once Using Xml Format And Save As Pdf",
+      "filename": "Yet-another-way-to-export-import-annotations-at-once-using-XML-format-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    }
+  }
+}

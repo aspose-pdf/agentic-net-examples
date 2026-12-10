@@ -1,0 +1,627 @@
+{
+  "category": "Working With Text",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-10T06:41:55Z",
+  "examples": {
+    "Adjust-the-font-size-of-text-within-a-PDF-document-while-preserving-the-original-layout-and-formatti": {
+      "title": "Adjust The Font Size Of Text Within A Pdf Document While Preserving The Original Layout And Formatti",
+      "filename": "Adjust-the-font-size-of-text-within-a-PDF-document-while-preserving-the-original-layout-and-formatti.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Apply-a-new-font-style-size-and-color-to-a-specific-text-fragment-within-a-PDF-document": {
+      "title": "Apply A New Font Style Size And Color To A Specific Text Fragment Within A Pdf Document",
+      "filename": "Apply-a-new-font-style-size-and-color-to-a-specific-text-fragment-within-a-PDF-document.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Apply-advanced-text-formatting-to-content-within-a-PDF-document-while-maintaining-PDF-file-integrity": {
+      "title": "Apply Advanced Text Formatting To Content Within A Pdf Document While Maintaining Pdf File Integrity",
+      "filename": "Apply-advanced-text-formatting-to-content-within-a-PDF-document-while-maintaining-PDF-file-integrity.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Apply-underline-strikeout-and-other-text-effects-to-text-within-a-PDF-document-programmatically": {
+      "title": "Apply Underline Strikeout And Other Text Effects To Text Within A Pdf Document Programmatically",
+      "filename": "Apply-underline-strikeout-and-other-text-effects-to-text-within-a-PDF-document-programmatically.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Apply-visual-text-effects-to-PDF-documents-programmatically-preserving-layout-and-rendering-fidelit": {
+      "title": "Apply Visual Text Effects To Pdf Documents Programmatically Preserving Layout And Rendering Fidelit",
+      "filename": "Apply-visual-text-effects-to-PDF-documents-programmatically-preserving-layout-and-rendering-fidelit.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Attach-a-tooltip-to-a-specific-text-fragment-within-a-PDF-document-displaying-custom-hover-text": {
+      "title": "Attach A Tooltip To A Specific Text Fragment Within A Pdf Document Displaying Custom Hover Text",
+      "filename": "Attach-a-tooltip-to-a-specific-text-fragment-within-a-PDF-document-displaying-custom-hover-text.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Attach-descriptive-tooltips-to-specific-text-elements-within-a-PDF-document-to-provide-contextual-in": {
+      "title": "Attach Descriptive Tooltips To Specific Text Elements Within A Pdf Document To Provide Contextual In",
+      "filename": "Attach-descriptive-tooltips-to-specific-text-elements-within-a-PDF-document-to-provide-contextual-in.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Calculate-appropriate-line-break-positions-for-a-text-string-according-to-the-PDF-page-width-constra": {
+      "title": "Calculate Appropriate Line Break Positions For A Text String According To The Pdf Page Width Constra",
+      "filename": "Calculate-appropriate-line-break-positions-for-a-text-string-according-to-the-PDF-page-width-constra.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Calculate-line-breaks-by-comparing-element-width-against-the-page-s-available-width-when-generating": {
+      "title": "Calculate Line Breaks By Comparing Element Width Against The Page S Available Width When Generating",
+      "filename": "Calculate-line-breaks-by-comparing-element-width-against-the-page-s-available-width-when-generating.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Configure-the-TextSearchOptions-for-PDF-processing-when-required-to-customize-case-sensitivity-whol": {
+      "title": "Configure The Textsearchoptions For Pdf Processing When Required To Customize Case Sensitivity Whol",
+      "filename": "Configure-the-TextSearchOptions-for-PDF-processing-when-required-to-customize-case-sensitivity-whol.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Configure-the-position-of-a-floating-annotation-box-within-a-PDF-document-using-precise-coordinate-s": {
+      "title": "Configure The Position Of A Floating Annotation Box Within A Pdf Document Using Precise Coordinate S",
+      "filename": "Configure-the-position-of-a-floating-annotation-box-within-a-PDF-document-using-precise-coordinate-s.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Configure-tooltip-attributes-for-PDF-elements-to-display-custom-hover-text-during-document-interacti": {
+      "title": "Configure Tooltip Attributes For Pdf Elements To Display Custom Hover Text During Document Interacti",
+      "filename": "Configure-tooltip-attributes-for-PDF-elements-to-display-custom-hover-text-during-document-interacti.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-PDF-tooltip-annotation-that-displays-custom-text-when-hovering-over-specified-document-elem": {
+      "title": "Create A Pdf Tooltip Annotation That Displays Custom Text When Hovering Over Specified Document Elem",
+      "filename": "Create-a-PDF-tooltip-annotation-that-displays-custom-text-when-hovering-over-specified-document-elem.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-new-PDF-document-and-insert-text-using-specified-font-size-and-color-settings": {
+      "title": "Create A New Pdf Document And Insert Text Using Specified Font Size And Color Settings",
+      "filename": "Create-a-new-PDF-document-and-insert-text-using-specified-font-size-and-color-settings.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-new-PDF-file-and-insert-specified-text-content-while-maintaining-PDF-compliance": {
+      "title": "Create A New Pdf File And Insert Specified Text Content While Maintaining Pdf Compliance",
+      "filename": "Create-a-new-PDF-file-and-insert-specified-text-content-while-maintaining-PDF-compliance.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Determine-the-rendered-width-of-a-specified-text-string-within-a-PDF-document-using-appropriate-meas": {
+      "title": "Determine The Rendered Width Of A Specified Text String Within A Pdf Document Using Appropriate Meas",
+      "filename": "Determine-the-rendered-width-of-a-specified-text-string-within-a-PDF-document-using-appropriate-meas.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Enable-the-PDF-document-to-accept-an-absorber-element-ensuring-proper-integration-during-processing": {
+      "title": "Enable The Pdf Document To Accept An Absorber Element Ensuring Proper Integration During Processing",
+      "filename": "Enable-the-PDF-document-to-accept-an-absorber-element-ensuring-proper-integration-during-processing.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Export-the-current-document-to-a-PDF-file-preserving-its-layout-fonts-and-formatting": {
+      "title": "Export The Current Document To A Pdf File Preserving Its Layout Fonts And Formatting",
+      "filename": "Export-the-current-document-to-a-PDF-file-preserving-its-layout-fonts-and-formatting.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Extract-textual-content-from-a-PDF-document-using-the-TextAbsorber-utility-while-maintaining-layout": {
+      "title": "Extract Textual Content From A Pdf Document Using The Textabsorber Utility While Maintaining Layout",
+      "filename": "Extract-textual-content-from-a-PDF-document-using-the-TextAbsorber-utility-while-maintaining-layout.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Identify-line-break-positions-within-a-PDF-document-for-accurate-text-extraction-and-processing": {
+      "title": "Identify Line Break Positions Within A Pdf Document For Accurate Text Extraction And Processing",
+      "filename": "Identify-line-break-positions-within-a-PDF-document-for-accurate-text-extraction-and-processing.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-a-FloatingBox-object-into-a-PDF-page-s-Paragraphs-collection-programmatically-using-the-API": {
+      "title": "Insert A Floatingbox Object Into A Pdf Page S Paragraphs Collection Programmatically Using The Api",
+      "filename": "Insert-a-FloatingBox-object-into-a-PDF-page-s-Paragraphs-collection-programmatically-using-the-API.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-a-TextFragment-object-into-the-target-page-s-Paragraphs-collection-when-generating-a-PDF-docu": {
+      "title": "Insert A Textfragment Object Into The Target Page S Paragraphs Collection When Generating A Pdf Docu",
+      "filename": "Insert-a-TextFragment-object-into-the-target-page-s-Paragraphs-collection-when-generating-a-PDF-docu.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-a-TextFragment-object-onto-a-specific-page-within-a-PDF-document-using-the-API": {
+      "title": "Insert A Textfragment Object Onto A Specific Page Within A Pdf Document Using The Api",
+      "filename": "Insert-a-TextFragment-object-onto-a-specific-page-within-a-PDF-document-using-the-API.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-a-floating-annotation-at-designated-coordinates-on-a-PDF-page-and-populate-it-with-text-or-im": {
+      "title": "Insert A Floating Annotation At Designated Coordinates On A Pdf Page And Populate It With Text Or Im",
+      "filename": "Insert-a-floating-annotation-at-designated-coordinates-on-a-PDF-page-and-populate-it-with-text-or-im.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-colored-text-into-a-PDF-document-specifying-RGB-values-and-preserving-existing-layout": {
+      "title": "Insert Colored Text Into A Pdf Document Specifying Rgb Values And Preserving Existing Layout",
+      "filename": "Insert-colored-text-into-a-PDF-document-specifying-RGB-values-and-preserving-existing-layout.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-content-into-a-floating-box-within-a-PDF-file-while-maintaining-layout-integrity": {
+      "title": "Insert Content Into A Floating Box Within A Pdf File While Maintaining Layout Integrity",
+      "filename": "Insert-content-into-a-floating-box-within-a-PDF-file-while-maintaining-layout-integrity.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-custom-text-into-a-PDF-at-specified-coordinates-without-altering-the-existing-content": {
+      "title": "Insert Custom Text Into A Pdf At Specified Coordinates Without Altering The Existing Content",
+      "filename": "Insert-custom-text-into-a-PDF-at-specified-coordinates-without-altering-the-existing-content.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-custom-text-into-a-PDF-document-at-specified-X-Y-coordinates-while-preserving-existing-conten": {
+      "title": "Insert Custom Text Into A Pdf Document At Specified X Y Coordinates While Preserving Existing Conten",
+      "filename": "Insert-custom-text-into-a-PDF-document-at-specified-X-Y-coordinates-while-preserving-existing-conten.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-custom-text-into-a-PDF-document-programmatically-ensuring-correct-encoding-and-precise-place": {
+      "title": "Insert Custom Text Into A Pdf Document Programmatically Ensuring Correct Encoding And Precise Place",
+      "filename": "Insert-custom-text-into-a-PDF-document-programmatically-ensuring-correct-encoding-and-precise-place.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-custom-text-into-a-PDF-document-using-a-specified-font-family-and-point-size": {
+      "title": "Insert Custom Text Into A Pdf Document Using A Specified Font Family And Point Size",
+      "filename": "Insert-custom-text-into-a-PDF-document-using-a-specified-font-family-and-point-size.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-custom-text-into-a-designated-page-of-a-PDF-document-while-maintaining-its-existing-layout": {
+      "title": "Insert Custom Text Into A Designated Page Of A Pdf Document While Maintaining Its Existing Layout",
+      "filename": "Insert-custom-text-into-a-designated-page-of-a-PDF-document-while-maintaining-its-existing-layout.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-custom-text-into-an-existing-PDF-file-while-maintaining-the-original-document-layout": {
+      "title": "Insert Custom Text Into An Existing Pdf File While Maintaining The Original Document Layout",
+      "filename": "Insert-custom-text-into-an-existing-PDF-file-while-maintaining-the-original-document-layout.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-paragraphs-images-or-other-elements-into-a-FloatingBox-within-a-PDF-document-programmatical": {
+      "title": "Insert Paragraphs Images Or Other Elements Into A Floatingbox Within A Pdf Document Programmatical",
+      "filename": "Insert-paragraphs-images-or-other-elements-into-a-FloatingBox-within-a-PDF-document-programmatical.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Instantiate-a-FloatingBox-element-within-a-PDF-document-to-position-overlay-content-precisely-on-pag": {
+      "title": "Instantiate A Floatingbox Element Within A Pdf Document To Position Overlay Content Precisely On Pag",
+      "filename": "Instantiate-a-FloatingBox-element-within-a-PDF-document-to-position-overlay-content-precisely-on-pag.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Instantiate-a-PDF-Document-object-to-enable-programmatic-creation-and-manipulation-of-PDF-content-vi": {
+      "title": "Instantiate A Pdf Document Object To Enable Programmatic Creation And Manipulation Of Pdf Content Vi",
+      "filename": "Instantiate-a-PDF-Document-object-to-enable-programmatic-creation-and-manipulation-of-PDF-content-vi.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Instantiate-a-TextAbsorber-to-efficiently-extract-text-from-PDF-documents-using-the-provided-API": {
+      "title": "Instantiate A Textabsorber To Efficiently Extract Text From Pdf Documents Using The Provided Api",
+      "filename": "Instantiate-a-TextAbsorber-to-efficiently-extract-text-from-PDF-documents-using-the-provided-API.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Instantiate-a-TextFragment-containing-the-specified-text-for-programmatic-insertion-into-a-PDF-docum": {
+      "title": "Instantiate A Textfragment Containing The Specified Text For Programmatic Insertion Into A Pdf Docum",
+      "filename": "Instantiate-a-TextFragment-containing-the-specified-text-for-programmatic-insertion-into-a-PDF-docum.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Instantiate-a-TextFragment-that-holds-the-measurement-text-and-embed-it-into-a-PDF-document-for-proc": {
+      "title": "Instantiate A Textfragment That Holds The Measurement Text And Embed It Into A Pdf Document For Proc",
+      "filename": "Instantiate-a-TextFragment-that-holds-the-measurement-text-and-embed-it-into-a-PDF-document-for-proc.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Instantiate-a-TextFragment-within-a-PDF-document-to-programmatically-add-modify-or-retrieve-text-c": {
+      "title": "Instantiate A Textfragment Within A Pdf Document To Programmatically Add Modify Or Retrieve Text C",
+      "filename": "Instantiate-a-TextFragment-within-a-PDF-document-to-programmatically-add-modify-or-retrieve-text-c.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Instantiate-a-TextFragmentAbsorber-with-the-specified-text-to-be-replaced-in-a-PDF-document": {
+      "title": "Instantiate A Textfragmentabsorber With The Specified Text To Be Replaced In A Pdf Document",
+      "filename": "Instantiate-a-TextFragmentAbsorber-with-the-specified-text-to-be-replaced-in-a-PDF-document.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Locate-a-given-string-within-a-PDF-document-and-output-each-occurrence-as-separate-PDF-files": {
+      "title": "Locate A Given String Within A Pdf Document And Output Each Occurrence As Separate Pdf Files",
+      "filename": "Locate-a-given-string-within-a-PDF-document-and-output-each-occurrence-as-separate-PDF-files.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Loop-through-all-extracted-TextFragment-objects-and-substitute-their-existing-content-within-the-PDF": {
+      "title": "Loop Through All Extracted Textfragment Objects And Substitute Their Existing Content Within The Pdf",
+      "filename": "Loop-through-all-extracted-TextFragment-objects-and-substitute-their-existing-content-within-the-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Modify-the-font-style-of-text-within-a-PDF-document-programmatically-while-maintaining-layout-integr": {
+      "title": "Modify The Font Style Of Text Within A Pdf Document Programmatically While Maintaining Layout Integr",
+      "filename": "Modify-the-font-style-of-text-within-a-PDF-document-programmatically-while-maintaining-layout-integr.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Modify-the-text-color-of-a-PDF-document-by-applying-a-new-font-color-to-selected-text": {
+      "title": "Modify The Text Color Of A Pdf Document By Applying A New Font Color To Selected Text",
+      "filename": "Modify-the-text-color-of-a-PDF-document-by-applying-a-new-font-color-to-selected-text.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Obtain-the-coordinates-of-each-text-element-within-a-PDF-document-for-precise-layout-analysis": {
+      "title": "Obtain The Coordinates Of Each Text Element Within A Pdf Document For Precise Layout Analysis",
+      "filename": "Obtain-the-coordinates-of-each-text-element-within-a-PDF-document-for-precise-layout-analysis.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Perform-simple-text-replacement-in-PDF-documents-while-preserving-existing-content-formatting-and-st": {
+      "title": "Perform Simple Text Replacement In Pdf Documents While Preserving Existing Content Formatting And St",
+      "filename": "Perform-simple-text-replacement-in-PDF-documents-while-preserving-existing-content-formatting-and-st.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Programmatically-add-a-floating-box-element-to-a-PDF-document-while-preserving-layout-integrity": {
+      "title": "Programmatically Add A Floating Box Element To A Pdf Document While Preserving Layout Integrity",
+      "filename": "Programmatically-add-a-floating-box-element-to-a-PDF-document-while-preserving-layout-integrity.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Programmatically-obtain-the-extracted-text-from-a-PDF-document-using-the-TextAbsorber.Text-property": {
+      "title": "Programmatically Obtain The Extracted Text From A Pdf Document Using The Textabsorber.Text Property",
+      "filename": "Programmatically-obtain-the-extracted-text-from-a-PDF-document-using-the-TextAbsorber.Text-property.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Replace-a-given-string-in-a-PDF-document-with-new-text-preserving-the-original-PDF-formatting": {
+      "title": "Replace A Given String In A Pdf Document With New Text Preserving The Original Pdf Formatting",
+      "filename": "Replace-a-given-string-in-a-PDF-document-with-new-text-preserving-the-original-PDF-formatting.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Replace-specified-text-in-a-PDF-document-while-retaining-its-original-formatting-and-layout-attribut": {
+      "title": "Replace Specified Text In A Pdf Document While Retaining Its Original Formatting And Layout Attribut",
+      "filename": "Replace-specified-text-in-a-PDF-document-while-retaining-its-original-formatting-and-layout-attribut.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Replace-specified-text-strings-within-a-PDF-document-while-preserving-formatting-layout-and-docume": {
+      "title": "Replace Specified Text Strings Within A Pdf Document While Preserving Formatting Layout And Docume",
+      "filename": "Replace-specified-text-strings-within-a-PDF-document-while-preserving-formatting-layout-and-docume.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-text-content-from-designated-pages-of-a-PDF-document-returning-it-as-plain-strings": {
+      "title": "Retrieve Text Content From Designated Pages Of A Pdf Document Returning It As Plain Strings",
+      "filename": "Retrieve-text-content-from-designated-pages-of-a-PDF-document-returning-it-as-plain-strings.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Retrieve-the-complete-textual-content-from-a-PDF-file-and-output-it-as-plain-text": {
+      "title": "Retrieve The Complete Textual Content From A Pdf File And Output It As Plain Text",
+      "filename": "Retrieve-the-complete-textual-content-from-a-PDF-file-and-output-it-as-plain-text.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Rotate-a-selected-text-fragment-on-a-PDF-page-by-a-specified-angle-while-preserving-the-PDF-format": {
+      "title": "Rotate A Selected Text Fragment On A Pdf Page By A Specified Angle While Preserving The Pdf Format",
+      "filename": "Rotate-a-selected-text-fragment-on-a-PDF-page-by-a-specified-angle-while-preserving-the-PDF-format.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Rotate-selected-text-elements-within-a-PDF-document-while-preserving-layout-and-file-integrity": {
+      "title": "Rotate Selected Text Elements Within A Pdf Document While Preserving Layout And File Integrity",
+      "filename": "Rotate-selected-text-elements-within-a-PDF-document-while-preserving-layout-and-file-integrity.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Rotate-specific-text-elements-within-a-PDF-page-s-content-stream-according-to-a-specified-angle": {
+      "title": "Rotate Specific Text Elements Within A Pdf Page S Content Stream According To A Specified Angle",
+      "filename": "Rotate-specific-text-elements-within-a-PDF-page-s-content-stream-according-to-a-specified-angle.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Rotate-specific-text-fragments-within-a-PDF-document-by-applying-transformation-matrices-to-the-Text": {
+      "title": "Rotate Specific Text Fragments Within A Pdf Document By Applying Transformation Matrices To The Text",
+      "filename": "Rotate-specific-text-fragments-within-a-PDF-document-by-applying-transformation-matrices-to-the-Text.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Search-a-PDF-document-for-specific-strings-and-extract-the-matching-text-outputting-it-as-a-PDF-fil": {
+      "title": "Search A Pdf Document For Specific Strings And Extract The Matching Text Outputting It As A Pdf Fil",
+      "filename": "Search-a-PDF-document-for-specific-strings-and-extract-the-matching-text-outputting-it-as-a-PDF-fil.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Store-the-updated-PDF-document-back-to-a-PDF-file-on-disk-ensuring-format-consistency": {
+      "title": "Store The Updated Pdf Document Back To A Pdf File On Disk Ensuring Format Consistency",
+      "filename": "Store-the-updated-PDF-document-back-to-a-PDF-file-on-disk-ensuring-format-consistency.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Use-Page.Rotate-to-rotate-the-entire-page-content-within-a-PDF-document-programmatically-during-proc": {
+      "title": "Use Page.Rotate To Rotate The Entire Page Content Within A Pdf Document Programmatically During Proc",
+      "filename": "Use-Page.Rotate-to-rotate-the-entire-page-content-within-a-PDF-document-programmatically-during-proc.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Utilize-TextAbsorber-and-TextFragmentAbsorber-to-extract-structured-text-content-from-PDF-documents": {
+      "title": "Utilize Textabsorber And Textfragmentabsorber To Extract Structured Text Content From Pdf Documents",
+      "filename": "Utilize-TextAbsorber-and-TextFragmentAbsorber-to-extract-structured-text-content-from-PDF-documents.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Utilize-TextFragment-to-locate-line-break-characters-within-PDF-documents-for-accurate-text-processi": {
+      "title": "Utilize Textfragment To Locate Line Break Characters Within Pdf Documents For Accurate Text Processi",
+      "filename": "Utilize-TextFragment-to-locate-line-break-characters-within-PDF-documents-for-accurate-text-processi.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    }
+  }
+}

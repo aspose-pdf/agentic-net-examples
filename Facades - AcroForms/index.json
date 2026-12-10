@@ -1,0 +1,357 @@
+{
+  "category": "Facades - AcroForms",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-10T06:41:55Z",
+  "examples": {
+    "Manipulate-AcroForm-fields-to-ExportFdf-fdfOutputStream-Save-PDF-document-using-PDF-input-and": {
+      "title": "Manipulate Acroform Fields To Exportfdf Fdfoutputstream Save Pdf Document Using Pdf Input And",
+      "filename": "Manipulate-AcroForm-fields-to-ExportFdf-fdfOutputStream-Save-PDF-document-using-PDF-input-and.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-ExportJson-jsonStream-Import-values-to-the-JSON-file-using-PD": {
+      "title": "Manipulate Acroform Fields To Exportjson Jsonstream Import Values To The Json File Using Pd",
+      "filename": "Manipulate-AcroForm-fields-to-ExportJson-jsonStream-Import-values-to-the-JSON-file-using-PD.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-ExportXfdf-xfdfOutputStream-Save-PDF-document-using-PDF-input-an": {
+      "title": "Manipulate Acroform Fields To Exportxfdf Xfdfoutputstream Save Pdf Document Using Pdf Input An",
+      "filename": "Manipulate-AcroForm-fields-to-ExportXfdf-xfdfOutputStream-Save-PDF-document-using-PDF-input-an.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-ExportXml-xmlOutputStream-Import-data-from-FDF-into-a-PDF-fil": {
+      "title": "Manipulate Acroform Fields To Exportxml Xmloutputstream Import Data From Fdf Into A Pdf Fil",
+      "filename": "Manipulate-AcroForm-fields-to-ExportXml-xmlOutputStream-Import-data-from-FDF-into-a-PDF-fil.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-Import-data-from-FDF-into-a-PDF-file-export-data-to-FDF-from-a-PDF-fil": {
+      "title": "Manipulate Acroform Fields To Import Data From Fdf Into A Pdf File Export Data To Fdf From A Pdf Fil",
+      "filename": "Manipulate-AcroForm-fields-to-Import-data-from-FDF-into-a-PDF-file-export-data-to-FDF-from-a-PDF-fil.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-Import-data-from-XFDF-into-a-PDF-file-export-data-to-XFDF-from-a-PDF-f": {
+      "title": "Manipulate Acroform Fields To Import Data From Xfdf Into A Pdf File Export Data To Xfdf From A Pdf F",
+      "filename": "Manipulate-AcroForm-fields-to-Import-data-from-XFDF-into-a-PDF-file-export-data-to-XFDF-from-a-PDF-f.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-Import-from-JSON-file-using-FileStream-jsonStream-new-FileS-using": {
+      "title": "Manipulate Acroform Fields To Import From Json File Using Filestream Jsonstream New Files Using",
+      "filename": "Manipulate-AcroForm-fields-to-Import-from-JSON-file-using-FileStream-jsonStream-new-FileS-using.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-ImportFdf-fdfInputStream-Save-PDF-document-using-PDF-input-and-P": {
+      "title": "Manipulate Acroform Fields To Importfdf Fdfinputstream Save Pdf Document Using Pdf Input And P",
+      "filename": "Manipulate-AcroForm-fields-to-ImportFdf-fdfInputStream-Save-PDF-document-using-PDF-input-and-P.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-ImportXfdf-xfdfInputStream-Save-PDF-document-using-PDF-input-and": {
+      "title": "Manipulate Acroform Fields To Importxfdf Xfdfinputstream Save Pdf Document Using Pdf Input And",
+      "filename": "Manipulate-AcroForm-fields-to-ImportXfdf-xfdfInputStream-Save-PDF-document-using-PDF-input-and.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-ImportXml-xmlInputStream-Save-PDF-document-using-PDF-input-and-P": {
+      "title": "Manipulate Acroform Fields To Importxml Xmlinputstream Save Pdf Document Using Pdf Input And P",
+      "filename": "Manipulate-AcroForm-fields-to-ImportXml-xmlInputStream-Save-PDF-document-using-PDF-input-and-P.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-convert-PDF-document-using-PDF-input-and-PDF-output": {
+      "title": "Manipulate Acroform Fields To Convert Pdf Document Using Pdf Input And Pdf Output",
+      "filename": "Manipulate-AcroForm-fields-to-convert-PDF-document-using-PDF-input-and-PDF-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-convert-data-from-one-format-to-another-using-PDF-input-and-PDF-output": {
+      "title": "Manipulate Acroform Fields To Convert Data From One Format To Another Using Pdf Input And Pdf Output",
+      "filename": "Manipulate-AcroForm-fields-to-convert-data-from-one-format-to-another-using-PDF-input-and-PDF-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-convert-documents-using-PDF-input-and-PDF-output": {
+      "title": "Manipulate Acroform Fields To Convert Documents Using Pdf Input And Pdf Output",
+      "filename": "Manipulate-AcroForm-fields-to-convert-documents-using-PDF-input-and-PDF-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-explain-what-is-FDF-format-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Explain What Is Fdf Format Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-explain-what-is-FDF-format-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-explain-what-is-XFDF-format-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Explain What Is Xfdf Format Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-explain-what-is-XFDF-format-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-explain-what-is-XML-format-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Explain What Is Xml Format Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-explain-what-is-XML-format-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-export-data-to-FDF-from-a-PDF-file-using-PDF-input-and-PDF-output": {
+      "title": "Manipulate Acroform Fields To Export Data To Fdf From A Pdf File Using Pdf Input And Pdf Output",
+      "filename": "Manipulate-AcroForm-fields-to-export-data-to-FDF-from-a-PDF-file-using-PDF-input-and-PDF-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-export-data-to-XFDF-from-a-PDF-file-using-PDF-input-and-PDF-output": {
+      "title": "Manipulate Acroform Fields To Export Data To Xfdf From A Pdf File Using Pdf Input And Pdf Output",
+      "filename": "Manipulate-AcroForm-fields-to-export-data-to-XFDF-from-a-PDF-file-using-PDF-input-and-PDF-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-export-data-to-XML-from-a-PDF-file-using-PDF-input-and-PDF-output": {
+      "title": "Manipulate Acroform Fields To Export Data To Xml From A Pdf File Using Pdf Input And Pdf Output",
+      "filename": "Manipulate-AcroForm-fields-to-export-data-to-XML-from-a-PDF-file-using-PDF-input-and-PDF-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-export-values-from-fields-to-the-JSON-file-using-PDF-input-and-PDF-out": {
+      "title": "Manipulate Acroform Fields To Export Values From Fields To The Json File Using Pdf Input And Pdf Out",
+      "filename": "Manipulate-AcroForm-fields-to-export-values-from-fields-to-the-JSON-file-using-PDF-input-and-PDF-out.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-export-values-of-PDF-form-fields-to-an-FDF-or-XFDF-file-using-PDF-inpu": {
+      "title": "Manipulate Acroform Fields To Export Values Of Pdf Form Fields To An Fdf Or Xfdf File Using Pdf Inpu",
+      "filename": "Manipulate-AcroForm-fields-to-export-values-of-PDF-form-fields-to-an-FDF-or-XFDF-file-using-PDF-inpu.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-extract-images-and-text-from-document-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Extract Images And Text From Document Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-extract-images-and-text-from-document-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-get-button-option-value-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Get Button Option Value Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-get-button-option-value-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-get-button-option-values-from-an-existing-PDF-file-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Get Button Option Values From An Existing Pdf File Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-get-button-option-values-from-an-existing-PDF-file-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-get-current-button-option-value-from-an-existing-PDF-file-using-PDF-in": {
+      "title": "Manipulate Acroform Fields To Get Current Button Option Value From An Existing Pdf File Using Pdf In",
+      "filename": "Manipulate-AcroForm-fields-to-get-current-button-option-value-from-an-existing-PDF-file-using-PDF-in.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-identify-form-fields-names-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Identify Form Fields Names Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-identify-form-fields-names-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-implementation-details-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Implementation Details Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-implementation-details-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-import-and-export-data-using-PDF-input-and-PDF-output": {
+      "title": "Manipulate Acroform Fields To Import And Export Data Using Pdf Input And Pdf Output",
+      "filename": "Manipulate-AcroForm-fields-to-import-and-export-data-using-PDF-input-and-PDF-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-import-data-from-FDF-into-a-PDF-file-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Import Data From Fdf Into A Pdf File Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-import-data-from-FDF-into-a-PDF-file-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-import-data-from-XFDF-into-a-PDF-file-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Import Data From Xfdf Into A Pdf File Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-import-data-from-XFDF-into-a-PDF-file-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-import-values-to-fields-from-the-JSON-file-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Import Values To Fields From The Json File Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-import-values-to-fields-from-the-JSON-file-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-justify-text-in-a-textbox-field-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Justify Text In A Textbox Field Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-justify-text-in-a-textbox-field-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-print-documents-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Print Documents Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-print-documents-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-unravel-forms-using-PDF-input": {
+      "title": "Manipulate Acroform Fields To Unravel Forms Using Pdf Input",
+      "filename": "Manipulate-AcroForm-fields-to-unravel-forms-using-PDF-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Manipulate-AcroForm-fields-to-what-s-the-difference-between-FDF-XML-and-XFDF-formats-using-PDF-inp": {
+      "title": "Manipulate Acroform Fields To What S The Difference Between Fdf Xml And Xfdf Formats Using Pdf Inp",
+      "filename": "Manipulate-AcroForm-fields-to-what-s-the-difference-between-FDF-XML-and-XFDF-formats-using-PDF-inp.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    }
+  }
+}

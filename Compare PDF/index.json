@@ -1,0 +1,307 @@
+{
+  "category": "Compare PDF",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-10T06:41:55Z",
+  "examples": {
+    "Choose-to-compare-specific-pages-or-entire-PDF-documents-and-save-the-result-as-PDF": {
+      "title": "Choose To Compare Specific Pages Or Entire Pdf Documents And Save The Result As Pdf",
+      "filename": "Choose-to-compare-specific-pages-or-entire-PDF-documents-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-document1-with-another-PDF-document-and-save-the-comparison-result-as-PDF": {
+      "title": "Compare Pdf Document1 With Another Pdf Document And Save The Comparison Result As Pdf",
+      "filename": "Compare-PDF-document1-with-another-PDF-document-and-save-the-comparison-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-documents-and-pages-and-output-a-PDF-document": {
+      "title": "Compare Pdf Documents And Pages And Output A Pdf Document",
+      "filename": "Compare-PDF-documents-and-pages-and-output-a-PDF-document.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-documents-and-pages-and-output-the-comparison-as-a-PDF-file": {
+      "title": "Compare Pdf Documents And Pages And Output The Comparison As A Pdf File",
+      "filename": "Compare-PDF-documents-and-pages-and-output-the-comparison-as-a-PDF-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-documents-and-pages-and-output-the-comparison-result-as-PDF": {
+      "title": "Compare Pdf Documents And Pages And Output The Comparison Result As Pdf",
+      "filename": "Compare-PDF-documents-and-pages-and-output-the-comparison-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-documents-and-save-the-comparison-result-as-PDF": {
+      "title": "Compare Pdf Documents And Save The Comparison Result As Pdf",
+      "filename": "Compare-PDF-documents-and-save-the-comparison-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-documents-in-various-scenarios-and-save-the-comparison-as-PDF": {
+      "title": "Compare Pdf Documents In Various Scenarios And Save The Comparison As Pdf",
+      "filename": "Compare-PDF-documents-in-various-scenarios-and-save-the-comparison-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-documents-using-GraphicalPdfComparer-and-save-the-comparison-result-as-PDF": {
+      "title": "Compare Pdf Documents Using Graphicalpdfcomparer And Save The Comparison Result As Pdf",
+      "filename": "Compare-PDF-documents-using-GraphicalPdfComparer-and-save-the-comparison-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-documents-using-GraphicalPdfComparer-when-collaborating-and-save-the-result-as-PDF": {
+      "title": "Compare Pdf Documents Using Graphicalpdfcomparer When Collaborating And Save The Result As Pdf",
+      "filename": "Compare-PDF-documents-using-GraphicalPdfComparer-when-collaborating-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-documents-using-GraphicalPdfComparer-when-collaborating-on-documents-and-save-the-result-as-PDF": {
+      "title": "Compare Pdf Documents Using Graphicalpdfcomparer When Collaborating On Documents And Save The Result As Pdf",
+      "filename": "Compare-PDF-documents-using-GraphicalPdfComparer-when-collaborating-on-documents-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-documents-when-working-with-them-and-save-the-result-as-PDF": {
+      "title": "Compare Pdf Documents When Working With Them And Save The Result As Pdf",
+      "filename": "Compare-PDF-documents-when-working-with-them-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-PDF-documents-while-working-with-vector-graphics-ZUGFeRD-or-JavaScript-and-save-the-result-as-PDF": {
+      "title": "Compare Pdf Documents While Working With Vector Graphics Zugferd Or Javascript And Save The Result As Pdf",
+      "filename": "Compare-PDF-documents-while-working-with-vector-graphics-ZUGFeRD-or-JavaScript-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-specific-pages-or-entire-PDF-documents-as-described-in-contents-and-save-the-result-as-PDF": {
+      "title": "Compare Specific Pages Or Entire Pdf Documents As Described In Contents And Save The Result As Pdf",
+      "filename": "Compare-specific-pages-or-entire-PDF-documents-as-described-in-contents-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-the-content-of-two-PDF-documents-when-needed-and-save-the-comparison-as-PDF": {
+      "title": "Compare The Content Of Two Pdf Documents When Needed And Save The Comparison As Pdf",
+      "filename": "Compare-the-content-of-two-PDF-documents-when-needed-and-save-the-comparison-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-the-entire-content-of-two-PDF-documents-and-save-the-comparison-result-as-PDF": {
+      "title": "Compare The Entire Content Of Two Pdf Documents And Save The Comparison Result As Pdf",
+      "filename": "Compare-the-entire-content-of-two-PDF-documents-and-save-the-comparison-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-the-first-pages-of-two-PDF-documents-and-save-the-comparison-result-as-PDF": {
+      "title": "Compare The First Pages Of Two Pdf Documents And Save The Comparison Result As Pdf",
+      "filename": "Compare-the-first-pages-of-two-PDF-documents-and-save-the-comparison-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-two-PDF-documents-and-save-the-comparison-result-as-PDF": {
+      "title": "Compare Two Pdf Documents And Save The Comparison Result As Pdf",
+      "filename": "Compare-two-PDF-documents-and-save-the-comparison-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-two-PDF-documents-document2-with-ComparisonOptions-and-save-as-PDF": {
+      "title": "Compare Two Pdf Documents Document2 With Comparisonoptions And Save As Pdf",
+      "filename": "Compare-two-PDF-documents-document2-with-ComparisonOptions-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Compare-two-PDF-documents-with-specified-ComparisonOptions-and-save-the-result-as-PDF": {
+      "title": "Compare Two Pdf Documents With Specified Comparisonoptions And Save The Result As Pdf",
+      "filename": "Compare-two-PDF-documents-with-specified-ComparisonOptions-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Convert-a-PDF-document-during-comparison-and-save-the-output-as-PDF": {
+      "title": "Convert A Pdf Document During Comparison And Save The Output As Pdf",
+      "filename": "Convert-a-PDF-document-during-comparison-and-save-the-output-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Execute-CompareDocumentsPageByPage-to-compare-PDFs-page-by-page-and-save-the-result-as-PDF": {
+      "title": "Execute Comparedocumentspagebypage To Compare Pdfs Page By Page And Save The Result As Pdf",
+      "filename": "Execute-CompareDocumentsPageByPage-to-compare-PDFs-page-by-page-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Execute-CompareDocumentsPageByPage-with-directory-path-to-compare-PDFs-and-save-the-result-as-PDF": {
+      "title": "Execute Comparedocumentspagebypage With Directory Path To Compare Pdfs And Save The Result As Pdf",
+      "filename": "Execute-CompareDocumentsPageByPage-with-directory-path-to-compare-PDFs-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Generate-a-PDF-comparison-using-Aspose-s-listed-methods-and-save-the-result-as-PDF": {
+      "title": "Generate A Pdf Comparison Using Aspose S Listed Methods And Save The Result As Pdf",
+      "filename": "Generate-a-PDF-comparison-using-Aspose-s-listed-methods-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Generate-a-comparison-of-PDF-documents-using-one-of-the-listed-methods-and-save-as-PDF": {
+      "title": "Generate A Comparison Of Pdf Documents Using One Of The Listed Methods And Save As Pdf",
+      "filename": "Generate-a-comparison-of-PDF-documents-using-one-of-the-listed-methods-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Perform-advanced-Compare-PDF-operations-on-PDF-documents-and-save-the-result-as-PDF": {
+      "title": "Perform Advanced Compare Pdf Operations On Pdf Documents And Save The Result As Pdf",
+      "filename": "Perform-advanced-Compare-PDF-operations-on-PDF-documents-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Perform-advanced-Compare-PDF-operations-with-specific-content-comparison-and-save-as-PDF": {
+      "title": "Perform Advanced Compare Pdf Operations With Specific Content Comparison And Save As Pdf",
+      "filename": "Perform-advanced-Compare-PDF-operations-with-specific-content-comparison-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Use-GraphicalPdfComparer-to-compare-PDFs-and-save-the-differences-as-a-PDF-document": {
+      "title": "Use Graphicalpdfcomparer To Compare Pdfs And Save The Differences As A Pdf Document",
+      "filename": "Use-GraphicalPdfComparer-to-compare-PDFs-and-save-the-differences-as-a-PDF-document.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Use-the-first-code-snippet-to-compare-the-first-pages-of-two-PDF-documents-and-save-as-PDF": {
+      "title": "Use The First Code Snippet To Compare The First Pages Of Two Pdf Documents And Save As Pdf",
+      "filename": "Use-the-first-code-snippet-to-compare-the-first-pages-of-two-PDF-documents-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Use-the-first-code-snippet-to-compare-the-first-pages-of-two-PDF-documents-and-save-the-result-as-PDF": {
+      "title": "Use The First Code Snippet To Compare The First Pages Of Two Pdf Documents And Save The Result As Pdf",
+      "filename": "Use-the-first-code-snippet-to-compare-the-first-pages-of-two-PDF-documents-and-save-the-result-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Use-the-second-code-snippet-to-compare-the-entire-content-of-two-PDF-documents-and-save-as-PDF": {
+      "title": "Use The Second Code Snippet To Compare The Entire Content Of Two Pdf Documents And Save As Pdf",
+      "filename": "Use-the-second-code-snippet-to-compare-the-entire-content-of-two-PDF-documents-and-save-as-PDF.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    }
+  }
+}

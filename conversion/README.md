@@ -1,606 +1,243 @@
 # Conversion
 
-> **Conversion** in PDF using C# / .NET -- **593** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Conversion** in PDF using C# / .NET -- **230** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
-- Category: `conversion`
-- Examples: 593
+- Category: `Conversion`
+- Examples: 230
 - NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 
-- [`add-cell-to-table-from-xml.cs`](./add-cell-to-table-from-xml.cs) -- Add cell to table from xml
-- [`add-circle-to-graph-from-xml.cs`](./add-circle-to-graph-from-xml.cs) -- Add circle to graph from xml
-- [`add-external-text-file-attachment-to-pdfa3b.cs`](./add-external-text-file-attachment-to-pdfa3b.cs) -- Add external text file attachment to pdfa3b
-- [`add-external-xml-attachment-to-pdfa.cs`](./add-external-xml-attachment-to-pdfa.cs) -- Add external xml attachment to pdfa
-- [`add-graph-element-embed-xml-into-pdf.cs`](./add-graph-element-embed-xml-into-pdf.cs) -- Add graph element embed xml into pdf
-- [`add-html-cdata-fragment-to-xml-for-pdf-binding.cs`](./add-html-cdata-fragment-to-xml-for-pdf-binding.cs) -- Add html cdata fragment to xml for pdf binding
-- [`add-html-fragment-to-pdf.cs`](./add-html-fragment-to-pdf.cs) -- Add html fragment to pdf
-- [`add-image-background-and-overlay-icon.cs`](./add-image-background-and-overlay-icon.cs) -- Add image background and overlay icon
-- [`add-image-path-to-xml-for-pdf-binding.cs`](./add-image-path-to-xml-for-pdf-binding.cs) -- Add image path to xml for pdf binding
-- [`add-image-reference-via-xml-binding.cs`](./add-image-reference-via-xml-binding.cs) -- Add image reference via xml binding
-- [`add-image-to-pdf-from-xml.cs`](./add-image-to-pdf-from-xml.cs) -- Add image to pdf from xml
-- [`add-image-with-fixed-height-to-pdf.cs`](./add-image-with-fixed-height-to-pdf.cs) -- Add image with fixed height to pdf
-- [`add-logo-to-each-pdf-page.cs`](./add-logo-to-each-pdf-page.cs) -- Add logo to each pdf page
-- [`add-row-to-table-from-xml-pdf.cs`](./add-row-to-table-from-xml-pdf.cs) -- Add row to table from xml pdf
-- [`add-table-with-alignment-to-pdf.cs`](./add-table-with-alignment-to-pdf.cs) -- Add table with alignment to pdf
-- [`adjust-pageinfo-margins-and-generate-pdf.cs`](./adjust-pageinfo-margins-and-generate-pdf.cs) -- Adjust pageinfo margins and generate pdf
-- [`attach-file-convert-pdf-to-pdfa-3a.cs`](./attach-file-convert-pdf-to-pdfa-3a.cs) -- Attach file convert pdf to pdfa 3a
-- [`attach-file-convert-pdf-to-pdfa-3a__v2.cs`](./attach-file-convert-pdf-to-pdfa-3a__v2.cs) -- Attach file convert pdf to pdfa 3a  v2
-- [`attach-file-convert-pdf-to-pdfa-3a__v3.cs`](./attach-file-convert-pdf-to-pdfa-3a__v3.cs) -- Attach file convert pdf to pdfa 3a  v3
-- [`batch-convert-pdf-to-pdfe1-with-validation.cs`](./batch-convert-pdf-to-pdfe1-with-validation.cs) -- Batch convert pdf to pdfe1 with validation
-- [`batch-convert-pdfs-to-jpeg-custom-naming.cs`](./batch-convert-pdfs-to-jpeg-custom-naming.cs) -- Batch convert pdfs to jpeg custom naming
-- [`batch-convert-pdfs-to-multi-page-tiff.cs`](./batch-convert-pdfs-to-multi-page-tiff.cs) -- Batch convert pdfs to multi page tiff
-- [`batch-convert-pdfs-to-pdf-e1-with-validation.cs`](./batch-convert-pdfs-to-pdf-e1-with-validation.cs) -- Batch convert pdfs to pdf e1 with validation
-- [`batch-convert-pdfs-to-pdfx-1a-2003.cs`](./batch-convert-pdfs-to-pdfx-1a-2003.cs) -- Batch convert pdfs to pdfx 1a 2003
-- [`batch-convert-pdfs-to-pdfx-1a.cs`](./batch-convert-pdfs-to-pdfx-1a.cs) -- Batch convert pdfs to pdfx 1a
-- [`batch-convert-pdfs-to-png.cs`](./batch-convert-pdfs-to-png.cs) -- Batch convert pdfs to png
-- [`batch-convert-pdfs-to-pptx-slides-as-images.cs`](./batch-convert-pdfs-to-pptx-slides-as-images.cs) -- Batch convert pdfs to pptx slides as images
-- [`bind-custom-pageinfo-xml-to-pdf.cs`](./bind-custom-pageinfo-xml-to-pdf.cs) -- Bind custom pageinfo xml to pdf
-- [`bind-image-to-xml-pdf-template.cs`](./bind-image-to-xml-pdf-template.cs) -- Bind image to xml pdf template
-- [`bind-xml-data-to-pdf-after-placeholder-replacement.cs`](./bind-xml-data-to-pdf-after-placeholder-replacement.cs) -- Bind xml data to pdf after placeholder replacement
-- [`bind-xml-data-to-pdf-using-xsd.cs`](./bind-xml-data-to-pdf-using-xsd.cs) -- Bind xml data to pdf using xsd
-- [`bind-xml-to-pdf-custom-landscape-page.cs`](./bind-xml-to-pdf-custom-landscape-page.cs) -- Bind xml to pdf custom landscape page
-- [`combine-html-table-image-pdf.cs`](./combine-html-table-image-pdf.cs) -- Combine html table image pdf
-- [`convert-13th-pdf-page-to-png-180-dpi.cs`](./convert-13th-pdf-page-to-png-180-dpi.cs) -- Convert 13th pdf page to png 180 dpi
-- [`convert-19th-pdf-page-to-png.cs`](./convert-19th-pdf-page-to-png.cs) -- Convert 19th pdf page to png
-- [`convert-9th-pdf-page-to-png-250-dpi-tahoma.cs`](./convert-9th-pdf-page-to-png-250-dpi-tahoma.cs) -- Convert 9th pdf page to png 250 dpi tahoma
-- [`convert-bmp-memorystream-to-pdf.cs`](./convert-bmp-memorystream-to-pdf.cs) -- Convert bmp memorystream to pdf
-- [`convert-bmp-to-pdf.cs`](./convert-bmp-to-pdf.cs) -- Convert bmp to pdf
-- [`convert-cdr-image-to-pdf.cs`](./convert-cdr-image-to-pdf.cs) -- Convert cdr image to pdf
-- [`convert-cgm-to-pdf-using-cgmloadoptions.cs`](./convert-cgm-to-pdf-using-cgmloadoptions.cs) -- Convert cgm to pdf using cgmloadoptions
-- [`convert-dicom-image-to-pdf.cs`](./convert-dicom-image-to-pdf.cs) -- Convert dicom image to pdf
-- [`convert-dicom-image-to-pdf__v2.cs`](./convert-dicom-image-to-pdf__v2.cs) -- Convert dicom image to pdf  v2
-- [`convert-djvu-to-pdf.cs`](./convert-djvu-to-pdf.cs) -- Convert djvu to pdf
-- [`convert-emf-to-pdf.cs`](./convert-emf-to-pdf.cs) -- Convert emf to pdf
-- [`convert-emf-to-pdf__v2.cs`](./convert-emf-to-pdf__v2.cs) -- Convert emf to pdf  v2
-- [`convert-epub-to-pdf-custom-page-size.cs`](./convert-epub-to-pdf-custom-page-size.cs) -- Convert epub to pdf custom page size
-- [`convert-epub-to-pdf.cs`](./convert-epub-to-pdf.cs) -- Convert epub to pdf
-- [`convert-even-pdf-pages-to-jpeg.cs`](./convert-even-pdf-pages-to-jpeg.cs) -- Convert even pdf pages to jpeg
-- [`convert-fifth-pdf-page-to-png-courier-200-dpi.cs`](./convert-fifth-pdf-page-to-png-courier-200-dpi.cs) -- Convert fifth pdf page to png courier 200 dpi
-- [`convert-first-half-pdf-to-png.cs`](./convert-first-half-pdf-to-png.cs) -- Convert first half pdf to png
-- [`convert-first-pdf-page-to-bmp.cs`](./convert-first-pdf-page-to-bmp.cs) -- Convert first pdf page to bmp
-- [`convert-first-pdf-page-to-emf.cs`](./convert-first-pdf-page-to-emf.cs) -- Convert first pdf page to emf
-- [`convert-first-pdf-page-to-gif.cs`](./convert-first-pdf-page-to-gif.cs) -- Convert first pdf page to gif
-- [`convert-first-pdf-page-to-high-res-jpeg.cs`](./convert-first-pdf-page-to-high-res-jpeg.cs) -- Convert first pdf page to high res jpeg
-- [`convert-first-pdf-page-to-jpeg.cs`](./convert-first-pdf-page-to-jpeg.cs) -- Convert first pdf page to jpeg
-- [`convert-first-pdf-page-to-png.cs`](./convert-first-pdf-page-to-png.cs) -- Convert first pdf page to png
-- [`convert-first-pdf-page-to-png__v2.cs`](./convert-first-pdf-page-to-png__v2.cs) -- Convert first pdf page to png  v2
-- [`convert-first-pdf-page-to-single-page-tiff.cs`](./convert-first-pdf-page-to-single-page-tiff.cs) -- Convert first pdf page to single page tiff
-- [`convert-first-pdf-page-to-svg.cs`](./convert-first-pdf-page-to-svg.cs) -- Convert first pdf page to svg
-- [`convert-gif-to-pdf-memorystream.cs`](./convert-gif-to-pdf-memorystream.cs) -- Convert gif to pdf memorystream
-- [`convert-gif-to-pdf.cs`](./convert-gif-to-pdf.cs) -- Convert gif to pdf
-- [`convert-html-to-pdf-default-options.cs`](./convert-html-to-pdf-default-options.cs) -- Convert html to pdf default options
-- [`convert-html-to-pdf-default.cs`](./convert-html-to-pdf-default.cs) -- Convert html to pdf default
-- [`convert-html-to-pdf-embedded-fonts.cs`](./convert-html-to-pdf-embedded-fonts.cs) -- Convert html to pdf embedded fonts
-- [`convert-html-to-pdf-local-resources.cs`](./convert-html-to-pdf-local-resources.cs) -- Convert html to pdf local resources
-- [`convert-html-to-pdf-local-resources__v2.cs`](./convert-html-to-pdf-local-resources__v2.cs) -- Convert html to pdf local resources  v2
-- [`convert-html-to-pdf-memory-stream.cs`](./convert-html-to-pdf-memory-stream.cs) -- Convert html to pdf memory stream
-- [`convert-html-to-pdf-no-embed-fonts.cs`](./convert-html-to-pdf-no-embed-fonts.cs) -- Convert html to pdf no embed fonts
-- [`convert-html-to-pdf-print-media.cs`](./convert-html-to-pdf-print-media.cs) -- Convert html to pdf print media
-- [`convert-html-to-pdf-single-page-no-embed-fonts.cs`](./convert-html-to-pdf-single-page-no-embed-fonts.cs) -- Convert html to pdf single page no embed fonts
-- [`convert-html-to-pdf-with-custom-local-resource-loader.cs`](./convert-html-to-pdf-with-custom-local-resource-loader.cs) -- Convert html to pdf with custom local resource loader
-- [`convert-html-to-pdf.cs`](./convert-html-to-pdf.cs) -- Convert html to pdf
-- [`convert-html-to-pdf__v2.cs`](./convert-html-to-pdf__v2.cs) -- Convert html to pdf  v2
-- [`convert-html-to-single-page-pdf.cs`](./convert-html-to-single-page-pdf.cs) -- Convert html to single page pdf
-- [`convert-html-to-single-page-pdf__v2.cs`](./convert-html-to-single-page-pdf__v2.cs) -- Convert html to single page pdf  v2
-- [`convert-html-to-single-page-pdf__v3.cs`](./convert-html-to-single-page-pdf__v3.cs) -- Convert html to single page pdf  v3
-- [`convert-html-to-single-page-pdf__v4.cs`](./convert-html-to-single-page-pdf__v4.cs) -- Convert html to single page pdf  v4
-- [`convert-jpeg-to-pdf-from-stream.cs`](./convert-jpeg-to-pdf-from-stream.cs) -- Convert jpeg to pdf from stream
-- [`convert-jpg-to-pdf.cs`](./convert-jpg-to-pdf.cs) -- Convert jpg to pdf
-- [`convert-last-pdf-page-to-gif.cs`](./convert-last-pdf-page-to-gif.cs) -- Convert last pdf page to gif
-- [`convert-latex-to-pdf.cs`](./convert-latex-to-pdf.cs) -- Convert latex to pdf
-- [`convert-latex-to-pdf__v2.cs`](./convert-latex-to-pdf__v2.cs) -- Convert latex to pdf  v2
-- [`convert-local-html-to-pdf.cs`](./convert-local-html-to-pdf.cs) -- Convert local html to pdf
-- [`convert-markdown-to-pdf-preserving-code-blocks.cs`](./convert-markdown-to-pdf-preserving-code-blocks.cs) -- Convert markdown to pdf preserving code blocks
-- [`convert-markdown-to-pdf.cs`](./convert-markdown-to-pdf.cs) -- Convert markdown to pdf
-- [`convert-mhtml-to-pdf-default-page-setup.cs`](./convert-mhtml-to-pdf-default-page-setup.cs) -- Convert mhtml to pdf default page setup
-- [`convert-mhtml-to-pdf-with-custom-page-setup.cs`](./convert-mhtml-to-pdf-with-custom-page-setup.cs) -- Convert mhtml to pdf with custom page setup
-- [`convert-mhtml-to-pdf.cs`](./convert-mhtml-to-pdf.cs) -- Convert mhtml to pdf
-- [`convert-middle-pdf-page-to-jpeg.cs`](./convert-middle-pdf-page-to-jpeg.cs) -- Convert middle pdf page to jpeg
-- [`convert-multi-frame-tiff-to-pdf.cs`](./convert-multi-frame-tiff-to-pdf.cs) -- Convert multi frame tiff to pdf
-- [`convert-multiple-pdfs-to-docx-enhanced-flow.cs`](./convert-multiple-pdfs-to-docx-enhanced-flow.cs) -- Convert multiple pdfs to docx enhanced flow
-- [`convert-multiple-pdfs-to-docx-flow.cs`](./convert-multiple-pdfs-to-docx-flow.cs) -- Convert multiple pdfs to docx flow
-- [`convert-multiple-pdfs-to-docx-with-bullet-recognition.cs`](./convert-multiple-pdfs-to-docx-with-bullet-recognition.cs) -- Convert multiple pdfs to docx with bullet recognition
-- [`convert-multiple-pdfs-to-docx.cs`](./convert-multiple-pdfs-to-docx.cs) -- Convert multiple pdfs to docx
-- [`convert-multiple-pdfs-to-docx__v2.cs`](./convert-multiple-pdfs-to-docx__v2.cs) -- Convert multiple pdfs to docx  v2
-- [`convert-multiple-pdfs-to-docx__v3.cs`](./convert-multiple-pdfs-to-docx__v3.cs) -- Convert multiple pdfs to docx  v3
-- [`convert-ofd-to-pdf.cs`](./convert-ofd-to-pdf.cs) -- Convert ofd to pdf
-- [`convert-ofd-to-pdf__v2.cs`](./convert-ofd-to-pdf__v2.cs) -- Convert ofd to pdf  v2
-- [`convert-pcl-to-pdf-hpgl2.cs`](./convert-pcl-to-pdf-hpgl2.cs) -- Convert pcl to pdf hpgl2
-- [`convert-pcl-to-pdf.cs`](./convert-pcl-to-pdf.cs) -- Convert pcl to pdf
-- [`convert-pcl-to-pdf__v2.cs`](./convert-pcl-to-pdf__v2.cs) -- Convert pcl to pdf  v2
-- [`convert-pdf-1-5-to-pdf-2-0.cs`](./convert-pdf-1-5-to-pdf-2-0.cs) -- Convert pdf 1 5 to pdf 2 0
-- [`convert-pdf-13-to-pdf-20.cs`](./convert-pdf-13-to-pdf-20.cs) -- Convert pdf 13 to pdf 20
-- [`convert-pdf-cover-to-high-quality-jpeg.cs`](./convert-pdf-cover-to-high-quality-jpeg.cs) -- Convert pdf cover to high quality jpeg
-- [`convert-pdf-page-11-to-png-comic-sans.cs`](./convert-pdf-page-11-to-png-comic-sans.cs) -- Convert pdf page 11 to png comic sans
-- [`convert-pdf-page-15-to-png-300-dpi.cs`](./convert-pdf-page-15-to-png-300-dpi.cs) -- Convert pdf page 15 to png 300 dpi
-- [`convert-pdf-page-17-to-png-with-times-new-roman-fallback.cs`](./convert-pdf-page-17-to-png-with-times-new-roman-fallback.cs) -- Convert pdf page 17 to png with times new roman fallback
-- [`convert-pdf-page-21-to-png-250-dpi.cs`](./convert-pdf-page-21-to-png-250-dpi.cs) -- Convert pdf page 21 to png 250 dpi
-- [`convert-pdf-page-23-to-png.cs`](./convert-pdf-page-23-to-png.cs) -- Convert pdf page 23 to png
-- [`convert-pdf-page-25-to-png-180-dpi.cs`](./convert-pdf-page-25-to-png-180-dpi.cs) -- Convert pdf page 25 to png 180 dpi
-- [`convert-pdf-page-27-to-png.cs`](./convert-pdf-page-27-to-png.cs) -- Convert pdf page 27 to png
-- [`convert-pdf-page-29-to-png-250-dpi.cs`](./convert-pdf-page-29-to-png-250-dpi.cs) -- Convert pdf page 29 to png 250 dpi
-- [`convert-pdf-page-to-gif-200-dpi.cs`](./convert-pdf-page-to-gif-200-dpi.cs) -- Convert pdf page to gif 200 dpi
-- [`convert-pdf-page-to-jpeg.cs`](./convert-pdf-page-to-jpeg.cs) -- Convert pdf page to jpeg
-- [`convert-pdf-pages-4-6-to-gif.cs`](./convert-pdf-pages-4-6-to-gif.cs) -- Convert pdf pages 4 6 to gif
-- [`convert-pdf-pages-to-bmp__v2.cs`](./convert-pdf-pages-to-bmp__v2.cs) -- Convert pdf pages to bmp  v2
-- [`convert-pdf-pages-to-bmp__v3.cs`](./convert-pdf-pages-to-bmp__v3.cs) -- Convert pdf pages to bmp  v3
-- [`convert-pdf-pages-to-emf.cs`](./convert-pdf-pages-to-emf.cs) -- Convert pdf pages to emf
-- [`convert-pdf-pages-to-emf__v2.cs`](./convert-pdf-pages-to-emf__v2.cs) -- Convert pdf pages to emf  v2
-- [`convert-pdf-pages-to-gif.cs`](./convert-pdf-pages-to-gif.cs) -- Convert pdf pages to gif
-- [`convert-pdf-pages-to-gif__v2.cs`](./convert-pdf-pages-to-gif__v2.cs) -- Convert pdf pages to gif  v2
-- [`convert-pdf-pages-to-gif__v3.cs`](./convert-pdf-pages-to-gif__v3.cs) -- Convert pdf pages to gif  v3
-- [`convert-pdf-pages-to-gif__v4.cs`](./convert-pdf-pages-to-gif__v4.cs) -- Convert pdf pages to gif  v4
-- [`convert-pdf-pages-to-gif__v5.cs`](./convert-pdf-pages-to-gif__v5.cs) -- Convert pdf pages to gif  v5
-- [`convert-pdf-pages-to-high-resolution-jpeg.cs`](./convert-pdf-pages-to-high-resolution-jpeg.cs) -- Convert pdf pages to high resolution jpeg
-- [`convert-pdf-pages-to-jpeg-150-dpi__v2.cs`](./convert-pdf-pages-to-jpeg-150-dpi__v2.cs) -- Convert pdf pages to jpeg 150 dpi  v2
-- [`convert-pdf-pages-to-jpeg-250-dpi.cs`](./convert-pdf-pages-to-jpeg-250-dpi.cs) -- Convert pdf pages to jpeg 250 dpi
-- [`convert-pdf-pages-to-jpeg-250-dpi__v2.cs`](./convert-pdf-pages-to-jpeg-250-dpi__v2.cs) -- Convert pdf pages to jpeg 250 dpi  v2
-- [`convert-pdf-pages-to-jpeg.cs`](./convert-pdf-pages-to-jpeg.cs) -- Convert pdf pages to jpeg
-- [`convert-pdf-pages-to-png-250-dpi.cs`](./convert-pdf-pages-to-png-250-dpi.cs) -- Convert pdf pages to png 250 dpi
-- [`convert-pdf-pages-to-png-400-dpi.cs`](./convert-pdf-pages-to-png-400-dpi.cs) -- Convert pdf pages to png 400 dpi
-- [`convert-pdf-pages-to-png-original-dimensions.cs`](./convert-pdf-pages-to-png-original-dimensions.cs) -- Convert pdf pages to png original dimensions
-- [`convert-pdf-pages-to-png.cs`](./convert-pdf-pages-to-png.cs) -- Convert pdf pages to png
-- [`convert-pdf-pages-to-png__v2.cs`](./convert-pdf-pages-to-png__v2.cs) -- Convert pdf pages to png  v2
-- [`convert-pdf-pages-to-png__v3.cs`](./convert-pdf-pages-to-png__v3.cs) -- Convert pdf pages to png  v3
-- [`convert-pdf-pages-to-png__v4.cs`](./convert-pdf-pages-to-png__v4.cs) -- Convert pdf pages to png  v4
-- [`convert-pdf-pages-to-separate-html-files.cs`](./convert-pdf-pages-to-separate-html-files.cs) -- Convert pdf pages to separate html files
-- [`convert-pdf-pages-to-svg.cs`](./convert-pdf-pages-to-svg.cs) -- Convert pdf pages to svg
-- [`convert-pdf-pages-to-tiff-150-dpi.cs`](./convert-pdf-pages-to-tiff-150-dpi.cs) -- Convert pdf pages to tiff 150 dpi
-- [`convert-pdf-pages-to-tiff-preserving-size.cs`](./convert-pdf-pages-to-tiff-preserving-size.cs) -- Convert pdf pages to tiff preserving size
-- [`convert-pdf-pages-to-tiff__v2.cs`](./convert-pdf-pages-to-tiff__v2.cs) -- Convert pdf pages to tiff  v2
-- [`convert-pdf-to-bmp-images.cs`](./convert-pdf-to-bmp-images.cs) -- Convert pdf to bmp images
-- [`convert-pdf-to-bmp-preserve-size.cs`](./convert-pdf-to-bmp-preserve-size.cs) -- Convert pdf to bmp preserve size
-- [`convert-pdf-to-body-only-html.cs`](./convert-pdf-to-body-only-html.cs) -- Convert pdf to body only html
-- [`convert-pdf-to-csv-excelsaveoptions.cs`](./convert-pdf-to-csv-excelsaveoptions.cs) -- Convert pdf to csv excelsaveoptions
-- [`convert-pdf-to-csv-excelsaveoptions__v2.cs`](./convert-pdf-to-csv-excelsaveoptions__v2.cs) -- Convert pdf to csv excelsaveoptions  v2
-- [`convert-pdf-to-csv.cs`](./convert-pdf-to-csv.cs) -- Convert pdf to csv
-- [`convert-pdf-to-csv__v2.cs`](./convert-pdf-to-csv__v2.cs) -- Convert pdf to csv  v2
-- [`convert-pdf-to-csv__v3.cs`](./convert-pdf-to-csv__v3.cs) -- Convert pdf to csv  v3
-- [`convert-pdf-to-csv__v4.cs`](./convert-pdf-to-csv__v4.cs) -- Convert pdf to csv  v4
-- [`convert-pdf-to-csv__v5.cs`](./convert-pdf-to-csv__v5.cs) -- Convert pdf to csv  v5
-- [`convert-pdf-to-doc-default.cs`](./convert-pdf-to-doc-default.cs) -- Convert pdf to doc default
-- [`convert-pdf-to-doc-image-extraction.cs`](./convert-pdf-to-doc-image-extraction.cs) -- Convert pdf to doc image extraction
-- [`convert-pdf-to-doc-plain-text.cs`](./convert-pdf-to-doc-plain-text.cs) -- Convert pdf to doc plain text
-- [`convert-pdf-to-doc.cs`](./convert-pdf-to-doc.cs) -- Convert pdf to doc
-- [`convert-pdf-to-docx-add-table-of-figures.cs`](./convert-pdf-to-docx-add-table-of-figures.cs) -- Convert pdf to docx add table of figures
-- [`convert-pdf-to-docx-and-pdfa.cs`](./convert-pdf-to-docx-and-pdfa.cs) -- Convert pdf to docx and pdfa
-- [`convert-pdf-to-docx-and-zip.cs`](./convert-pdf-to-docx-and-zip.cs) -- Convert pdf to docx and zip
-- [`convert-pdf-to-docx-auto-detection.cs`](./convert-pdf-to-docx-auto-detection.cs) -- Convert pdf to docx auto detection
-- [`convert-pdf-to-docx-enhanced-flow.cs`](./convert-pdf-to-docx-enhanced-flow.cs) -- Convert pdf to docx enhanced flow
-- [`convert-pdf-to-docx-enhanced-flow__v2.cs`](./convert-pdf-to-docx-enhanced-flow__v2.cs) -- Convert pdf to docx enhanced flow  v2
-- [`convert-pdf-to-docx-enhanced-flow__v3.cs`](./convert-pdf-to-docx-enhanced-flow__v3.cs) -- Convert pdf to docx enhanced flow  v3
-- [`convert-pdf-to-docx-enhanced-flow__v4.cs`](./convert-pdf-to-docx-enhanced-flow__v4.cs) -- Convert pdf to docx enhanced flow  v4
-- [`convert-pdf-to-docx-enhanced-flow__v5.cs`](./convert-pdf-to-docx-enhanced-flow__v5.cs) -- Convert pdf to docx enhanced flow  v5
-- [`convert-pdf-to-docx-enhanced-flow__v6.cs`](./convert-pdf-to-docx-enhanced-flow__v6.cs) -- Convert pdf to docx enhanced flow  v6
-- [`convert-pdf-to-docx-enhanced-flow__v7.cs`](./convert-pdf-to-docx-enhanced-flow__v7.cs) -- Convert pdf to docx enhanced flow  v7
-- [`convert-pdf-to-docx-extract-images.cs`](./convert-pdf-to-docx-extract-images.cs) -- Convert pdf to docx extract images
-- [`convert-pdf-to-docx-flow-bullets.cs`](./convert-pdf-to-docx-flow-bullets.cs) -- Convert pdf to docx flow bullets
-- [`convert-pdf-to-docx-flow-recognition.cs`](./convert-pdf-to-docx-flow-recognition.cs) -- Convert pdf to docx flow recognition
-- [`convert-pdf-to-docx-flow-recognition__v2.cs`](./convert-pdf-to-docx-flow-recognition__v2.cs) -- Convert pdf to docx flow recognition  v2
-- [`convert-pdf-to-docx-flow.cs`](./convert-pdf-to-docx-flow.cs) -- Convert pdf to docx flow
-- [`convert-pdf-to-docx-horizontal-proximity.cs`](./convert-pdf-to-docx-horizontal-proximity.cs) -- Convert pdf to docx horizontal proximity
-- [`convert-pdf-to-docx-layout.cs`](./convert-pdf-to-docx-layout.cs) -- Convert pdf to docx layout
-- [`convert-pdf-to-docx-textbox-recognition.cs`](./convert-pdf-to-docx-textbox-recognition.cs) -- Convert pdf to docx textbox recognition
-- [`convert-pdf-to-docx-textbox-recognition__v2.cs`](./convert-pdf-to-docx-textbox-recognition__v2.cs) -- Convert pdf to docx textbox recognition  v2
-- [`convert-pdf-to-docx-textbox.cs`](./convert-pdf-to-docx-textbox.cs) -- Convert pdf to docx textbox
-- [`convert-pdf-to-docx-using-docsaveoptions.cs`](./convert-pdf-to-docx-using-docsaveoptions.cs) -- Convert pdf to docx using docsaveoptions
-- [`convert-pdf-to-docx-with-bullet-recognition.cs`](./convert-pdf-to-docx-with-bullet-recognition.cs) -- Convert pdf to docx with bullet recognition
-- [`convert-pdf-to-docx-with-embedded-fonts.cs`](./convert-pdf-to-docx-with-embedded-fonts.cs) -- Convert pdf to docx with embedded fonts
-- [`convert-pdf-to-docx-with-flow-recognition.cs`](./convert-pdf-to-docx-with-flow-recognition.cs) -- Convert pdf to docx with flow recognition
-- [`convert-pdf-to-docx-with-footnotes.cs`](./convert-pdf-to-docx-with-footnotes.cs) -- Convert pdf to docx with footnotes
-- [`convert-pdf-to-docx-with-horizontal-proximity.cs`](./convert-pdf-to-docx-with-horizontal-proximity.cs) -- Convert pdf to docx with horizontal proximity
-- [`convert-pdf-to-docx-with-hyphenation.cs`](./convert-pdf-to-docx-with-hyphenation.cs) -- Convert pdf to docx with hyphenation
-- [`convert-pdf-to-docx-with-metadata.cs`](./convert-pdf-to-docx-with-metadata.cs) -- Convert pdf to docx with metadata
-- [`convert-pdf-to-docx-with-stats.cs`](./convert-pdf-to-docx-with-stats.cs) -- Convert pdf to docx with stats
-- [`convert-pdf-to-docx-with-textbox-recognition.cs`](./convert-pdf-to-docx-with-textbox-recognition.cs) -- Convert pdf to docx with textbox recognition
-- [`convert-pdf-to-docx-with-textbox-recognition__v2.cs`](./convert-pdf-to-docx-with-textbox-recognition__v2.cs) -- Convert pdf to docx with textbox recognition  v2
-- [`convert-pdf-to-docx-with-textbox-recognition__v3.cs`](./convert-pdf-to-docx-with-textbox-recognition__v3.cs) -- Convert pdf to docx with textbox recognition  v3
-- [`convert-pdf-to-docx.cs`](./convert-pdf-to-docx.cs) -- Convert pdf to docx
-- [`convert-pdf-to-embedded-html.cs`](./convert-pdf-to-embedded-html.cs) -- Convert pdf to embedded html
-- [`convert-pdf-to-emf-images.cs`](./convert-pdf-to-emf-images.cs) -- Convert pdf to emf images
-- [`convert-pdf-to-emf-preserve-dimensions.cs`](./convert-pdf-to-emf-preserve-dimensions.cs) -- Convert pdf to emf preserve dimensions
-- [`convert-pdf-to-epub-auto-recognition.cs`](./convert-pdf-to-epub-auto-recognition.cs) -- Convert pdf to epub auto recognition
-- [`convert-pdf-to-epub-with-cover.cs`](./convert-pdf-to-epub-with-cover.cs) -- Convert pdf to epub with cover
-- [`convert-pdf-to-epub.cs`](./convert-pdf-to-epub.cs) -- Convert pdf to epub
-- [`convert-pdf-to-epub__v2.cs`](./convert-pdf-to-epub__v2.cs) -- Convert pdf to epub  v2
-- [`convert-pdf-to-excel-blank-first-column.cs`](./convert-pdf-to-excel-blank-first-column.cs) -- Convert pdf to excel blank first column
-- [`convert-pdf-to-excel-minimized-worksheets.cs`](./convert-pdf-to-excel-minimized-worksheets.cs) -- Convert pdf to excel minimized worksheets
-- [`convert-pdf-to-excel-xlsx.cs`](./convert-pdf-to-excel-xlsx.cs) -- Convert pdf to excel xlsx
-- [`convert-pdf-to-gif-images.cs`](./convert-pdf-to-gif-images.cs) -- Convert pdf to gif images
-- [`convert-pdf-to-html-and-minify.cs`](./convert-pdf-to-html-and-minify.cs) -- Convert pdf to html and minify
-- [`convert-pdf-to-html-and-pptx-with-embedded-fonts.cs`](./convert-pdf-to-html-and-pptx-with-embedded-fonts.cs) -- Convert pdf to html and pptx with embedded fonts
-- [`convert-pdf-to-html-body-markup.cs`](./convert-pdf-to-html-body-markup.cs) -- Convert pdf to html body markup
-- [`convert-pdf-to-html-body-only.cs`](./convert-pdf-to-html-body-only.cs) -- Convert pdf to html body only
-- [`convert-pdf-to-html-body-only__v2.cs`](./convert-pdf-to-html-body-only__v2.cs) -- Convert pdf to html body only  v2
-- [`convert-pdf-to-html-body.cs`](./convert-pdf-to-html-body.cs) -- Convert pdf to html body
-- [`convert-pdf-to-html-compressed-svg.cs`](./convert-pdf-to-html-compressed-svg.cs) -- Convert pdf to html compressed svg
-- [`convert-pdf-to-html-docx-with-embedded-fonts.cs`](./convert-pdf-to-html-docx-with-embedded-fonts.cs) -- Convert pdf to html docx with embedded fonts
-- [`convert-pdf-to-html-embedded-png.cs`](./convert-pdf-to-html-embedded-png.cs) -- Convert pdf to html embedded png
-- [`convert-pdf-to-html-embedded-resources.cs`](./convert-pdf-to-html-embedded-resources.cs) -- Convert pdf to html embedded resources
-- [`convert-pdf-to-html-embedded-resources__v2.cs`](./convert-pdf-to-html-embedded-resources__v2.cs) -- Convert pdf to html embedded resources  v2
-- [`convert-pdf-to-html-marked-content-layers.cs`](./convert-pdf-to-html-marked-content-layers.cs) -- Convert pdf to html marked content layers
-- [`convert-pdf-to-html-pages-with-index.cs`](./convert-pdf-to-html-pages-with-index.cs) -- Convert pdf to html pages with index
-- [`convert-pdf-to-html-png-background.cs`](./convert-pdf-to-html-png-background.cs) -- Convert pdf to html png background
-- [`convert-pdf-to-html-png-background__v2.cs`](./convert-pdf-to-html-png-background__v2.cs) -- Convert pdf to html png background  v2
-- [`convert-pdf-to-html-png-background__v3.cs`](./convert-pdf-to-html-png-background__v3.cs) -- Convert pdf to html png background  v3
-- [`convert-pdf-to-html-png-page-background.cs`](./convert-pdf-to-html-png-page-background.cs) -- Convert pdf to html png page background
-- [`convert-pdf-to-html-png-page-background__v2.cs`](./convert-pdf-to-html-png-page-background__v2.cs) -- Convert pdf to html png page background  v2
-- [`convert-pdf-to-html-save-svg-folder.cs`](./convert-pdf-to-html-save-svg-folder.cs) -- Convert pdf to html save svg folder
-- [`convert-pdf-to-html-save-svg-folder__v2.cs`](./convert-pdf-to-html-save-svg-folder__v2.cs) -- Convert pdf to html save svg folder  v2
-- [`convert-pdf-to-html-sitemap.cs`](./convert-pdf-to-html-sitemap.cs) -- Convert pdf to html sitemap
-- [`convert-pdf-to-html-transparent-shadowed-text.cs`](./convert-pdf-to-html-transparent-shadowed-text.cs) -- Convert pdf to html transparent shadowed text
-- [`convert-pdf-to-html-transparent-shadowed-texts.cs`](./convert-pdf-to-html-transparent-shadowed-texts.cs) -- Convert pdf to html transparent shadowed texts
-- [`convert-pdf-to-html-transparent-shadowed-texts__v2.cs`](./convert-pdf-to-html-transparent-shadowed-texts__v2.cs) -- Convert pdf to html transparent shadowed texts  v2
-- [`convert-pdf-to-html-transparent-text.cs`](./convert-pdf-to-html-transparent-text.cs) -- Convert pdf to html transparent text
-- [`convert-pdf-to-html-transparent-text__v2.cs`](./convert-pdf-to-html-transparent-text__v2.cs) -- Convert pdf to html transparent text  v2
-- [`convert-pdf-to-html-transparent-text__v3.cs`](./convert-pdf-to-html-transparent-text__v3.cs) -- Convert pdf to html transparent text  v3
-- [`convert-pdf-to-html-transparent-text__v4.cs`](./convert-pdf-to-html-transparent-text__v4.cs) -- Convert pdf to html transparent text  v4
-- [`convert-pdf-to-html-transparent-text__v5.cs`](./convert-pdf-to-html-transparent-text__v5.cs) -- Convert pdf to html transparent text  v5
-- [`convert-pdf-to-html-transparent-texts.cs`](./convert-pdf-to-html-transparent-texts.cs) -- Convert pdf to html transparent texts
-- [`convert-pdf-to-html-transparent-texts__v2.cs`](./convert-pdf-to-html-transparent-texts__v2.cs) -- Convert pdf to html transparent texts  v2
-- [`convert-pdf-to-html-with-custom-css.cs`](./convert-pdf-to-html-with-custom-css.cs) -- Convert pdf to html with custom css
-- [`convert-pdf-to-html-with-embedded-custom-fonts.cs`](./convert-pdf-to-html-with-embedded-custom-fonts.cs) -- Convert pdf to html with embedded custom fonts
-- [`convert-pdf-to-html-with-layers.cs`](./convert-pdf-to-html-with-layers.cs) -- Convert pdf to html with layers
-- [`convert-pdf-to-html-with-layers__v2.cs`](./convert-pdf-to-html-with-layers__v2.cs) -- Convert pdf to html with layers  v2
-- [`convert-pdf-to-html-with-layers__v3.cs`](./convert-pdf-to-html-with-layers__v3.cs) -- Convert pdf to html with layers  v3
-- [`convert-pdf-to-html-with-svg-compression.cs`](./convert-pdf-to-html-with-svg-compression.cs) -- Convert pdf to html with svg compression
-- [`convert-pdf-to-html-with-svg-compression__v2.cs`](./convert-pdf-to-html-with-svg-compression__v2.cs) -- Convert pdf to html with svg compression  v2
-- [`convert-pdf-to-html-with-svg-compression__v3.cs`](./convert-pdf-to-html-with-svg-compression__v3.cs) -- Convert pdf to html with svg compression  v3
-- [`convert-pdf-to-html-with-svg-compression__v4.cs`](./convert-pdf-to-html-with-svg-compression__v4.cs) -- Convert pdf to html with svg compression  v4
-- [`convert-pdf-to-html-with-svg-images.cs`](./convert-pdf-to-html-with-svg-images.cs) -- Convert pdf to html with svg images
-- [`convert-pdf-to-html-with-svg-output.cs`](./convert-pdf-to-html-with-svg-output.cs) -- Convert pdf to html with svg output
-- [`convert-pdf-to-html-zip.cs`](./convert-pdf-to-html-zip.cs) -- Convert pdf to html zip
-- [`convert-pdf-to-jpeg-preserve-size.cs`](./convert-pdf-to-jpeg-preserve-size.cs) -- Convert pdf to jpeg preserve size
-- [`convert-pdf-to-jpeg.cs`](./convert-pdf-to-jpeg.cs) -- Convert pdf to jpeg
-- [`convert-pdf-to-latex-with-custom-macros.cs`](./convert-pdf-to-latex-with-custom-macros.cs) -- Convert pdf to latex with custom macros
-- [`convert-pdf-to-latex-with-image-extraction.cs`](./convert-pdf-to-latex-with-image-extraction.cs) -- Convert pdf to latex with image extraction
-- [`convert-pdf-to-latex.cs`](./convert-pdf-to-latex.cs) -- Convert pdf to latex
-- [`convert-pdf-to-latex__v2.cs`](./convert-pdf-to-latex__v2.cs) -- Convert pdf to latex  v2
-- [`convert-pdf-to-macro-enabled-excel.cs`](./convert-pdf-to-macro-enabled-excel.cs) -- Convert pdf to macro enabled excel
-- [`convert-pdf-to-markdown-default-options.cs`](./convert-pdf-to-markdown-default-options.cs) -- Convert pdf to markdown default options
-- [`convert-pdf-to-markdown-no-html-image-tags.cs`](./convert-pdf-to-markdown-no-html-image-tags.cs) -- Convert pdf to markdown no html image tags
-- [`convert-pdf-to-markdown-with-images.cs`](./convert-pdf-to-markdown-with-images.cs) -- Convert pdf to markdown with images
-- [`convert-pdf-to-markdown-with-images__v2.cs`](./convert-pdf-to-markdown-with-images__v2.cs) -- Convert pdf to markdown with images  v2
-- [`convert-pdf-to-markdown.cs`](./convert-pdf-to-markdown.cs) -- Convert pdf to markdown
-- [`convert-pdf-to-minimized-excel.cs`](./convert-pdf-to-minimized-excel.cs) -- Convert pdf to minimized excel
-- [`convert-pdf-to-mobixml-with-metadata.cs`](./convert-pdf-to-mobixml-with-metadata.cs) -- Convert pdf to mobixml with metadata
-- [`convert-pdf-to-mobixml.cs`](./convert-pdf-to-mobixml.cs) -- Convert pdf to mobixml
-- [`convert-pdf-to-mobixml__v2.cs`](./convert-pdf-to-mobixml__v2.cs) -- Convert pdf to mobixml  v2
-- [`convert-pdf-to-mobixml__v3.cs`](./convert-pdf-to-mobixml__v3.cs) -- Convert pdf to mobixml  v3
-- [`convert-pdf-to-multi-page-html-png-backgrounds.cs`](./convert-pdf-to-multi-page-html-png-backgrounds.cs) -- Convert pdf to multi page html png backgrounds
-- [`convert-pdf-to-multi-page-html-with-svg-assets.cs`](./convert-pdf-to-multi-page-html-with-svg-assets.cs) -- Convert pdf to multi page html with svg assets
-- [`convert-pdf-to-multi-page-html.cs`](./convert-pdf-to-multi-page-html.cs) -- Convert pdf to multi page html
-- [`convert-pdf-to-multi-page-html__v2.cs`](./convert-pdf-to-multi-page-html__v2.cs) -- Convert pdf to multi page html  v2
-- [`convert-pdf-to-multi-page-html__v3.cs`](./convert-pdf-to-multi-page-html__v3.cs) -- Convert pdf to multi page html  v3
-- [`convert-pdf-to-multi-page-tiff-300-dpi__v2.cs`](./convert-pdf-to-multi-page-tiff-300-dpi__v2.cs) -- Convert pdf to multi page tiff 300 dpi  v2
-- [`convert-pdf-to-multi-page-tiff.cs`](./convert-pdf-to-multi-page-tiff.cs) -- Convert pdf to multi page tiff
-- [`convert-pdf-to-multi-page-tiff__v2.cs`](./convert-pdf-to-multi-page-tiff__v2.cs) -- Convert pdf to multi page tiff  v2
-- [`convert-pdf-to-multi-page-tiff__v5.cs`](./convert-pdf-to-multi-page-tiff__v5.cs) -- Convert pdf to multi page tiff  v5
-- [`convert-pdf-to-ods-blank-column.cs`](./convert-pdf-to-ods-blank-column.cs) -- Convert pdf to ods blank column
-- [`convert-pdf-to-ods-minimize-worksheets.cs`](./convert-pdf-to-ods-minimize-worksheets.cs) -- Convert pdf to ods minimize worksheets
-- [`convert-pdf-to-ods-minimize-worksheets__v2.cs`](./convert-pdf-to-ods-minimize-worksheets__v2.cs) -- Convert pdf to ods minimize worksheets  v2
-- [`convert-pdf-to-ods-minimized-worksheets.cs`](./convert-pdf-to-ods-minimized-worksheets.cs) -- Convert pdf to ods minimized worksheets
-- [`convert-pdf-to-ods-minimized-worksheets__v2.cs`](./convert-pdf-to-ods-minimized-worksheets__v2.cs) -- Convert pdf to ods minimized worksheets  v2
-- [`convert-pdf-to-ods-minimized-worksheets__v3.cs`](./convert-pdf-to-ods-minimized-worksheets__v3.cs) -- Convert pdf to ods minimized worksheets  v3
-- [`convert-pdf-to-ods-with-blank-column.cs`](./convert-pdf-to-ods-with-blank-column.cs) -- Convert pdf to ods with blank column
-- [`convert-pdf-to-ods-with-blank-column__v2.cs`](./convert-pdf-to-ods-with-blank-column__v2.cs) -- Convert pdf to ods with blank column  v2
-- [`convert-pdf-to-ods-with-blank-column__v3.cs`](./convert-pdf-to-ods-with-blank-column__v3.cs) -- Convert pdf to ods with blank column  v3
-- [`convert-pdf-to-ods-with-blank-column__v4.cs`](./convert-pdf-to-ods-with-blank-column__v4.cs) -- Convert pdf to ods with blank column  v4
-- [`convert-pdf-to-ods-with-blank-first-column.cs`](./convert-pdf-to-ods-with-blank-first-column.cs) -- Convert pdf to ods with blank first column
-- [`convert-pdf-to-ods-with-blank-first-column__v2.cs`](./convert-pdf-to-ods-with-blank-first-column__v2.cs) -- Convert pdf to ods with blank first column  v2
-- [`convert-pdf-to-ods-with-minimized-worksheets.cs`](./convert-pdf-to-ods-with-minimized-worksheets.cs) -- Convert pdf to ods with minimized worksheets
-- [`convert-pdf-to-ods-with-minimized-worksheets__v2.cs`](./convert-pdf-to-ods-with-minimized-worksheets__v2.cs) -- Convert pdf to ods with minimized worksheets  v2
-- [`convert-pdf-to-ods.cs`](./convert-pdf-to-ods.cs) -- Convert pdf to ods
-- [`convert-pdf-to-ods__v2.cs`](./convert-pdf-to-ods__v2.cs) -- Convert pdf to ods  v2
-- [`convert-pdf-to-ods__v3.cs`](./convert-pdf-to-ods__v3.cs) -- Convert pdf to ods  v3
-- [`convert-pdf-to-ods__v4.cs`](./convert-pdf-to-ods__v4.cs) -- Convert pdf to ods  v4
-- [`convert-pdf-to-ods__v5.cs`](./convert-pdf-to-ods__v5.cs) -- Convert pdf to ods  v5
-- [`convert-pdf-to-ods__v6.cs`](./convert-pdf-to-ods__v6.cs) -- Convert pdf to ods  v6
-- [`convert-pdf-to-ods__v7.cs`](./convert-pdf-to-ods__v7.cs) -- Convert pdf to ods  v7
-- [`convert-pdf-to-pdf-e-1.cs`](./convert-pdf-to-pdf-e-1.cs) -- Convert pdf to pdf e 1
-- [`convert-pdf-to-pdf-e1-and-validate.cs`](./convert-pdf-to-pdf-e1-and-validate.cs) -- Convert pdf to pdf e1 and validate
-- [`convert-pdf-to-pdf-e1-validation-report.cs`](./convert-pdf-to-pdf-e1-validation-report.cs) -- Convert pdf to pdf e1 validation report
-- [`convert-pdf-to-pdf-e1.cs`](./convert-pdf-to-pdf-e1.cs) -- Convert pdf to pdf e1
-- [`convert-pdf-to-pdf-e1__v2.cs`](./convert-pdf-to-pdf-e1__v2.cs) -- Convert pdf to pdf e1  v2
-- [`convert-pdf-to-pdf-ua1-auto-tagging.cs`](./convert-pdf-to-pdf-ua1-auto-tagging.cs) -- Convert pdf to pdf ua1 auto tagging
-- [`convert-pdf-to-pdfa-1b-auto-tagging.cs`](./convert-pdf-to-pdfa-1b-auto-tagging.cs) -- Convert pdf to pdfa 1b auto tagging
-- [`convert-pdf-to-pdfa-1b-skip-errors.cs`](./convert-pdf-to-pdfa-1b-skip-errors.cs) -- Convert pdf to pdfa 1b skip errors
-- [`convert-pdf-to-pdfa-1b-with-font-substitution.cs`](./convert-pdf-to-pdfa-1b-with-font-substitution.cs) -- Convert pdf to pdfa 1b with font substitution
-- [`convert-pdf-to-pdfa-1b-with-font-substitution__v2.cs`](./convert-pdf-to-pdfa-1b-with-font-substitution__v2.cs) -- Convert pdf to pdfa 1b with font substitution  v2
-- [`convert-pdf-to-pdfa-1b__v3.cs`](./convert-pdf-to-pdfa-1b__v3.cs) -- Convert pdf to pdfa 1b  v3
-- [`convert-pdf-to-pdfa-1b__v4.cs`](./convert-pdf-to-pdfa-1b__v4.cs) -- Convert pdf to pdfa 1b  v4
-- [`convert-pdf-to-pdfa-3b-skip-errors.cs`](./convert-pdf-to-pdfa-3b-skip-errors.cs) -- Convert pdf to pdfa 3b skip errors
-- [`convert-pdf-to-pdfa-3b-throw-errors.cs`](./convert-pdf-to-pdfa-3b-throw-errors.cs) -- Convert pdf to pdfa 3b throw errors
-- [`convert-pdf-to-pdfa-3b-with-auto-tagging.cs`](./convert-pdf-to-pdfa-3b-with-auto-tagging.cs) -- Convert pdf to pdfa 3b with auto tagging
-- [`convert-pdf-to-pdfa-3b-with-font-substitution.cs`](./convert-pdf-to-pdfa-3b-with-font-substitution.cs) -- Convert pdf to pdfa 3b with font substitution
-- [`convert-pdf-to-pdfa-3b-with-font-substitution__v2.cs`](./convert-pdf-to-pdfa-3b-with-font-substitution__v2.cs) -- Convert pdf to pdfa 3b with font substitution  v2
-- [`convert-pdf-to-pdfa-and-save-stream.cs`](./convert-pdf-to-pdfa-and-save-stream.cs) -- Convert pdf to pdfa and save stream
-- [`convert-pdf-to-pdfa.cs`](./convert-pdf-to-pdfa.cs) -- Convert pdf to pdfa
-- [`convert-pdf-to-pdfa3b-with-font-substitution.cs`](./convert-pdf-to-pdfa3b-with-font-substitution.cs) -- Convert pdf to pdfa3b with font substitution
-- [`convert-pdf-to-pdfa4-with-auto-tagging.cs`](./convert-pdf-to-pdfa4-with-auto-tagging.cs) -- Convert pdf to pdfa4 with auto tagging
-- [`convert-pdf-to-pdfa4-with-auto-tagging__v2.cs`](./convert-pdf-to-pdfa4-with-auto-tagging__v2.cs) -- Convert pdf to pdfa4 with auto tagging  v2
-- [`convert-pdf-to-pdfa4-with-auto-tagging__v3.cs`](./convert-pdf-to-pdfa4-with-auto-tagging__v3.cs) -- Convert pdf to pdfa4 with auto tagging  v3
-- [`convert-pdf-to-pdfa4-with-converterroraction.cs`](./convert-pdf-to-pdfa4-with-converterroraction.cs) -- Convert pdf to pdfa4 with converterroraction
-- [`convert-pdf-to-pdfa4-with-error-skipping.cs`](./convert-pdf-to-pdfa4-with-error-skipping.cs) -- Convert pdf to pdfa4 with error skipping
-- [`convert-pdf-to-pdfa4-with-simple-font-substitution.cs`](./convert-pdf-to-pdfa4-with-simple-font-substitution.cs) -- Convert pdf to pdfa4 with simple font substitution
-- [`convert-pdf-to-pdfe1-compliance.cs`](./convert-pdf-to-pdfe1-compliance.cs) -- Convert pdf to pdfe1 compliance
-- [`convert-pdf-to-pdfx-1a-2003.cs`](./convert-pdf-to-pdfx-1a-2003.cs) -- Convert pdf to pdfx 1a 2003
-- [`convert-pdf-to-pdfx-1a-with-icc-profile.cs`](./convert-pdf-to-pdfx-1a-with-icc-profile.cs) -- Convert pdf to pdfx 1a with icc profile
-- [`convert-pdf-to-pdfx-3.cs`](./convert-pdf-to-pdfx-3.cs) -- Convert pdf to pdfx 3
-- [`convert-pdf-to-pdfx1a-2001.cs`](./convert-pdf-to-pdfx1a-2001.cs) -- Convert pdf to pdfx1a 2001
-- [`convert-pdf-to-pdfx1a-2001__v2.cs`](./convert-pdf-to-pdfx1a-2001__v2.cs) -- Convert pdf to pdfx1a 2001  v2
-- [`convert-pdf-to-pdfx1a-no-icc.cs`](./convert-pdf-to-pdfx1a-no-icc.cs) -- Convert pdf to pdfx1a no icc
-- [`convert-pdf-to-pdfx3-2003.cs`](./convert-pdf-to-pdfx3-2003.cs) -- Convert pdf to pdfx3 2003
-- [`convert-pdf-to-pdfx3-2003__v2.cs`](./convert-pdf-to-pdfx3-2003__v2.cs) -- Convert pdf to pdfx3 2003  v2
-- [`convert-pdf-to-pdfx3-and-save.cs`](./convert-pdf-to-pdfx3-and-save.cs) -- Convert pdf to pdfx3 and save
-- [`convert-pdf-to-pdfx3-with-icc-profile.cs`](./convert-pdf-to-pdfx3-with-icc-profile.cs) -- Convert pdf to pdfx3 with icc profile
-- [`convert-pdf-to-pdfx3__v2.cs`](./convert-pdf-to-pdfx3__v2.cs) -- Convert pdf to pdfx3  v2
-- [`convert-pdf-to-pdfx3__v3.cs`](./convert-pdf-to-pdfx3__v3.cs) -- Convert pdf to pdfx3  v3
-- [`convert-pdf-to-pdfx3__v4.cs`](./convert-pdf-to-pdfx3__v4.cs) -- Convert pdf to pdfx3  v4
-- [`convert-pdf-to-pdfx3__v5.cs`](./convert-pdf-to-pdfx3__v5.cs) -- Convert pdf to pdfx3  v5
-- [`convert-pdf-to-pdfx4-no-icc.cs`](./convert-pdf-to-pdfx4-no-icc.cs) -- Convert pdf to pdfx4 no icc
-- [`convert-pdf-to-pdfx4-with-icc-profile.cs`](./convert-pdf-to-pdfx4-with-icc-profile.cs) -- Convert pdf to pdfx4 with icc profile
-- [`convert-pdf-to-pdfx4-with-icc-profile__v2.cs`](./convert-pdf-to-pdfx4-with-icc-profile__v2.cs) -- Convert pdf to pdfx4 with icc profile  v2
-- [`convert-pdf-to-pdfx4-with-icc-profile__v3.cs`](./convert-pdf-to-pdfx4-with-icc-profile__v3.cs) -- Convert pdf to pdfx4 with icc profile  v3
-- [`convert-pdf-to-pdfx4.cs`](./convert-pdf-to-pdfx4.cs) -- Convert pdf to pdfx4
-- [`convert-pdf-to-pdfx4__v2.cs`](./convert-pdf-to-pdfx4__v2.cs) -- Convert pdf to pdfx4  v2
-- [`convert-pdf-to-pdfx4__v3.cs`](./convert-pdf-to-pdfx4__v3.cs) -- Convert pdf to pdfx4  v3
-- [`convert-pdf-to-png-transparent-background.cs`](./convert-pdf-to-png-transparent-background.cs) -- Convert pdf to png transparent background
-- [`convert-pdf-to-png-transparent-background__v2.cs`](./convert-pdf-to-png-transparent-background__v2.cs) -- Convert pdf to png transparent background  v2
-- [`convert-pdf-to-pptx-add-custom-properties.cs`](./convert-pdf-to-pptx-add-custom-properties.cs) -- Convert pdf to pptx add custom properties
-- [`convert-pdf-to-pptx-and-compress.cs`](./convert-pdf-to-pptx-and-compress.cs) -- Convert pdf to pptx and compress
-- [`convert-pdf-to-pptx-and-pdfa.cs`](./convert-pdf-to-pptx-and-pdfa.cs) -- Convert pdf to pptx and pdfa
-- [`convert-pdf-to-pptx-extract-images.cs`](./convert-pdf-to-pptx-extract-images.cs) -- Convert pdf to pptx extract images
-- [`convert-pdf-to-pptx-slides-as-images-progress.cs`](./convert-pdf-to-pptx-slides-as-images-progress.cs) -- Convert pdf to pptx slides as images progress
-- [`convert-pdf-to-pptx-slides-as-images-progress__v2.cs`](./convert-pdf-to-pptx-slides-as-images-progress__v2.cs) -- Convert pdf to pptx slides as images progress  v2
-- [`convert-pdf-to-pptx-slides-as-images-progress__v3.cs`](./convert-pdf-to-pptx-slides-as-images-progress__v3.cs) -- Convert pdf to pptx slides as images progress  v3
-- [`convert-pdf-to-pptx-slides-as-images-progress__v4.cs`](./convert-pdf-to-pptx-slides-as-images-progress__v4.cs) -- Convert pdf to pptx slides as images progress  v4
-- [`convert-pdf-to-pptx-slides-as-images.cs`](./convert-pdf-to-pptx-slides-as-images.cs) -- Convert pdf to pptx slides as images
-- [`convert-pdf-to-pptx-slides-as-images__v2.cs`](./convert-pdf-to-pptx-slides-as-images__v2.cs) -- Convert pdf to pptx slides as images  v2
-- [`convert-pdf-to-pptx-slides-as-images__v3.cs`](./convert-pdf-to-pptx-slides-as-images__v3.cs) -- Convert pdf to pptx slides as images  v3
-- [`convert-pdf-to-pptx-slides-as-images__v4.cs`](./convert-pdf-to-pptx-slides-as-images__v4.cs) -- Convert pdf to pptx slides as images  v4
-- [`convert-pdf-to-pptx-slides-as-images__v5.cs`](./convert-pdf-to-pptx-slides-as-images__v5.cs) -- Convert pdf to pptx slides as images  v5
-- [`convert-pdf-to-pptx-slides-as-images__v6.cs`](./convert-pdf-to-pptx-slides-as-images__v6.cs) -- Convert pdf to pptx slides as images  v6
-- [`convert-pdf-to-pptx-slides-as-images__v7.cs`](./convert-pdf-to-pptx-slides-as-images__v7.cs) -- Convert pdf to pptx slides as images  v7
-- [`convert-pdf-to-pptx-slidesasimages-high-dpi.cs`](./convert-pdf-to-pptx-slidesasimages-high-dpi.cs) -- Convert pdf to pptx slidesasimages high dpi
-- [`convert-pdf-to-pptx-with-annotation-notes.cs`](./convert-pdf-to-pptx-with-annotation-notes.cs) -- Convert pdf to pptx with annotation notes
-- [`convert-pdf-to-pptx-with-custom-progress-handler.cs`](./convert-pdf-to-pptx-with-custom-progress-handler.cs) -- Convert pdf to pptx with custom progress handler
-- [`convert-pdf-to-pptx-with-logo.cs`](./convert-pdf-to-pptx-with-logo.cs) -- Convert pdf to pptx with logo
-- [`convert-pdf-to-pptx-with-progress.cs`](./convert-pdf-to-pptx-with-progress.cs) -- Convert pdf to pptx with progress
-- [`convert-pdf-to-pptx-with-progress__v2.cs`](./convert-pdf-to-pptx-with-progress__v2.cs) -- Convert pdf to pptx with progress  v2
-- [`convert-pdf-to-pptx-with-slides-as-images.cs`](./convert-pdf-to-pptx-with-slides-as-images.cs) -- Convert pdf to pptx with slides as images
-- [`convert-pdf-to-pptx-with-slides-as-images__v2.cs`](./convert-pdf-to-pptx-with-slides-as-images__v2.cs) -- Convert pdf to pptx with slides as images  v2
-- [`convert-pdf-to-pptx.cs`](./convert-pdf-to-pptx.cs) -- Convert pdf to pptx
-- [`convert-pdf-to-pptx__v10.cs`](./convert-pdf-to-pptx__v10.cs) -- Convert pdf to pptx  v10
-- [`convert-pdf-to-pptx__v11.cs`](./convert-pdf-to-pptx__v11.cs) -- Convert pdf to pptx  v11
-- [`convert-pdf-to-pptx__v12.cs`](./convert-pdf-to-pptx__v12.cs) -- Convert pdf to pptx  v12
-- [`convert-pdf-to-pptx__v2.cs`](./convert-pdf-to-pptx__v2.cs) -- Convert pdf to pptx  v2
-- [`convert-pdf-to-pptx__v3.cs`](./convert-pdf-to-pptx__v3.cs) -- Convert pdf to pptx  v3
-- [`convert-pdf-to-pptx__v4.cs`](./convert-pdf-to-pptx__v4.cs) -- Convert pdf to pptx  v4
-- [`convert-pdf-to-pptx__v5.cs`](./convert-pdf-to-pptx__v5.cs) -- Convert pdf to pptx  v5
-- [`convert-pdf-to-pptx__v6.cs`](./convert-pdf-to-pptx__v6.cs) -- Convert pdf to pptx  v6
-- [`convert-pdf-to-pptx__v7.cs`](./convert-pdf-to-pptx__v7.cs) -- Convert pdf to pptx  v7
-- [`convert-pdf-to-pptx__v8.cs`](./convert-pdf-to-pptx__v8.cs) -- Convert pdf to pptx  v8
-- [`convert-pdf-to-pptx__v9.cs`](./convert-pdf-to-pptx__v9.cs) -- Convert pdf to pptx  v9
-- [`convert-pdf-to-separate-html-pages.cs`](./convert-pdf-to-separate-html-pages.cs) -- Convert pdf to separate html pages
-- [`convert-pdf-to-single-page-html.cs`](./convert-pdf-to-single-page-html.cs) -- Convert pdf to single page html
-- [`convert-pdf-to-split-html-pages.cs`](./convert-pdf-to-split-html-pages.cs) -- Convert pdf to split html pages
-- [`convert-pdf-to-split-html-with-svg.cs`](./convert-pdf-to-split-html-with-svg.cs) -- Convert pdf to split html with svg
-- [`convert-pdf-to-svg-custom-output.cs`](./convert-pdf-to-svg-custom-output.cs) -- Convert pdf to svg custom output
-- [`convert-pdf-to-svg-preserve-dimensions.cs`](./convert-pdf-to-svg-preserve-dimensions.cs) -- Convert pdf to svg preserve dimensions
-- [`convert-pdf-to-svg__v2.cs`](./convert-pdf-to-svg__v2.cs) -- Convert pdf to svg  v2
-- [`convert-pdf-to-text.cs`](./convert-pdf-to-text.cs) -- Convert pdf to text
-- [`convert-pdf-to-xlsm-blank-column.cs`](./convert-pdf-to-xlsm-blank-column.cs) -- Convert pdf to xlsm blank column
-- [`convert-pdf-to-xlsm-with-blank-column.cs`](./convert-pdf-to-xlsm-with-blank-column.cs) -- Convert pdf to xlsm with blank column
-- [`convert-pdf-to-xlsm-with-blank-column__v2.cs`](./convert-pdf-to-xlsm-with-blank-column__v2.cs) -- Convert pdf to xlsm with blank column  v2
-- [`convert-pdf-to-xlsm-with-blank-column__v3.cs`](./convert-pdf-to-xlsm-with-blank-column__v3.cs) -- Convert pdf to xlsm with blank column  v3
-- [`convert-pdf-to-xlsm-with-blank-column__v4.cs`](./convert-pdf-to-xlsm-with-blank-column__v4.cs) -- Convert pdf to xlsm with blank column  v4
-- [`convert-pdf-to-xlsm-with-blank-column__v5.cs`](./convert-pdf-to-xlsm-with-blank-column__v5.cs) -- Convert pdf to xlsm with blank column  v5
-- [`convert-pdf-to-xlsm-with-blank-first-column.cs`](./convert-pdf-to-xlsm-with-blank-first-column.cs) -- Convert pdf to xlsm with blank first column
-- [`convert-pdf-to-xlsm.cs`](./convert-pdf-to-xlsm.cs) -- Convert pdf to xlsm
-- [`convert-pdf-to-xlsm__v2.cs`](./convert-pdf-to-xlsm__v2.cs) -- Convert pdf to xlsm  v2
-- [`convert-pdf-to-xlsm__v3.cs`](./convert-pdf-to-xlsm__v3.cs) -- Convert pdf to xlsm  v3
-- [`convert-pdf-to-xlsm__v4.cs`](./convert-pdf-to-xlsm__v4.cs) -- Convert pdf to xlsm  v4
-- [`convert-pdf-to-xlsm__v5.cs`](./convert-pdf-to-xlsm__v5.cs) -- Convert pdf to xlsm  v5
-- [`convert-pdf-to-xlsm__v6.cs`](./convert-pdf-to-xlsm__v6.cs) -- Convert pdf to xlsm  v6
-- [`convert-pdf-to-xlsx-blank-column.cs`](./convert-pdf-to-xlsx-blank-column.cs) -- Convert pdf to xlsx blank column
-- [`convert-pdf-to-xlsx-minimize-worksheets.cs`](./convert-pdf-to-xlsx-minimize-worksheets.cs) -- Convert pdf to xlsx minimize worksheets
-- [`convert-pdf-to-xlsx-minimized-worksheets.cs`](./convert-pdf-to-xlsx-minimized-worksheets.cs) -- Convert pdf to xlsx minimized worksheets
-- [`convert-pdf-to-xlsx-minimized-worksheets__v2.cs`](./convert-pdf-to-xlsx-minimized-worksheets__v2.cs) -- Convert pdf to xlsx minimized worksheets  v2
-- [`convert-pdf-to-xlsx-minimized-worksheets__v3.cs`](./convert-pdf-to-xlsx-minimized-worksheets__v3.cs) -- Convert pdf to xlsx minimized worksheets  v3
-- [`convert-pdf-to-xlsx-minimized-worksheets__v4.cs`](./convert-pdf-to-xlsx-minimized-worksheets__v4.cs) -- Convert pdf to xlsx minimized worksheets  v4
-- [`convert-pdf-to-xlsx-with-blank-column.cs`](./convert-pdf-to-xlsx-with-blank-column.cs) -- Convert pdf to xlsx with blank column
-- [`convert-pdf-to-xlsx-with-blank-column__v2.cs`](./convert-pdf-to-xlsx-with-blank-column__v2.cs) -- Convert pdf to xlsx with blank column  v2
-- [`convert-pdf-to-xlsx-with-blank-first-column.cs`](./convert-pdf-to-xlsx-with-blank-first-column.cs) -- Convert pdf to xlsx with blank first column
-- [`convert-pdf-to-xlsx-with-blank-first-column__v2.cs`](./convert-pdf-to-xlsx-with-blank-first-column__v2.cs) -- Convert pdf to xlsx with blank first column  v2
-- [`convert-pdf-to-xlsx-with-blank-first-column__v3.cs`](./convert-pdf-to-xlsx-with-blank-first-column__v3.cs) -- Convert pdf to xlsx with blank first column  v3
-- [`convert-pdf-to-xlsx.cs`](./convert-pdf-to-xlsx.cs) -- Convert pdf to xlsx
-- [`convert-pdf-to-xlsx__v2.cs`](./convert-pdf-to-xlsx__v2.cs) -- Convert pdf to xlsx  v2
-- [`convert-pdf-to-xlsx__v3.cs`](./convert-pdf-to-xlsx__v3.cs) -- Convert pdf to xlsx  v3
-- [`convert-pdf-to-xlsx__v4.cs`](./convert-pdf-to-xlsx__v4.cs) -- Convert pdf to xlsx  v4
-- [`convert-pdf-to-xlsx__v5.cs`](./convert-pdf-to-xlsx__v5.cs) -- Convert pdf to xlsx  v5
-- [`convert-pdf-to-xlsx__v6.cs`](./convert-pdf-to-xlsx__v6.cs) -- Convert pdf to xlsx  v6
-- [`convert-pdf-to-xlsx__v7.cs`](./convert-pdf-to-xlsx__v7.cs) -- Convert pdf to xlsx  v7
-- [`convert-pdf-to-xml-spreadsheet-2003.cs`](./convert-pdf-to-xml-spreadsheet-2003.cs) -- Convert pdf to xml spreadsheet 2003
-- [`convert-pdf-to-xml-spreadsheet-2003__v2.cs`](./convert-pdf-to-xml-spreadsheet-2003__v2.cs) -- Convert pdf to xml spreadsheet 2003  v2
-- [`convert-pdf-to-xml-spreadsheet-2003__v3.cs`](./convert-pdf-to-xml-spreadsheet-2003__v3.cs) -- Convert pdf to xml spreadsheet 2003  v3
-- [`convert-pdf-to-xml-spreadsheet-2003__v4.cs`](./convert-pdf-to-xml-spreadsheet-2003__v4.cs) -- Convert pdf to xml spreadsheet 2003  v4
-- [`convert-pdf-to-xml-spreadsheet-2003__v5.cs`](./convert-pdf-to-xml-spreadsheet-2003__v5.cs) -- Convert pdf to xml spreadsheet 2003  v5
-- [`convert-pdf-to-xml-spreadsheet-2003__v6.cs`](./convert-pdf-to-xml-spreadsheet-2003__v6.cs) -- Convert pdf to xml spreadsheet 2003  v6
-- [`convert-pdf-to-xml-spreadsheet-2003__v7.cs`](./convert-pdf-to-xml-spreadsheet-2003__v7.cs) -- Convert pdf to xml spreadsheet 2003  v7
-- [`convert-pdf-to-xml-spreadsheet-blank-column.cs`](./convert-pdf-to-xml-spreadsheet-blank-column.cs) -- Convert pdf to xml spreadsheet blank column
-- [`convert-pdf-to-xml-spreadsheet-blank-column__v2.cs`](./convert-pdf-to-xml-spreadsheet-blank-column__v2.cs) -- Convert pdf to xml spreadsheet blank column  v2
-- [`convert-pdf-to-xml-spreadsheet-blank-column__v3.cs`](./convert-pdf-to-xml-spreadsheet-blank-column__v3.cs) -- Convert pdf to xml spreadsheet blank column  v3
-- [`convert-pdf-to-xml-spreadsheet-blank-column__v4.cs`](./convert-pdf-to-xml-spreadsheet-blank-column__v4.cs) -- Convert pdf to xml spreadsheet blank column  v4
-- [`convert-pdf-to-xml-spreadsheet-blank-column__v5.cs`](./convert-pdf-to-xml-spreadsheet-blank-column__v5.cs) -- Convert pdf to xml spreadsheet blank column  v5
-- [`convert-pdf-to-xml-spreadsheet-blank.cs`](./convert-pdf-to-xml-spreadsheet-blank.cs) -- Convert pdf to xml spreadsheet blank
-- [`convert-pdf-to-xml-spreadsheet-blank__v2.cs`](./convert-pdf-to-xml-spreadsheet-blank__v2.cs) -- Convert pdf to xml spreadsheet blank  v2
-- [`convert-pdf-to-xps-custom-page-size.cs`](./convert-pdf-to-xps-custom-page-size.cs) -- Convert pdf to xps custom page size
-- [`convert-pdf-to-xps-with-transparent-texts.cs`](./convert-pdf-to-xps-with-transparent-texts.cs) -- Convert pdf to xps with transparent texts
-- [`convert-pdf-to-xps.cs`](./convert-pdf-to-xps.cs) -- Convert pdf to xps
-- [`convert-pdf-to-xps__v2.cs`](./convert-pdf-to-xps__v2.cs) -- Convert pdf to xps  v2
-- [`convert-pdfa3a-to-regular-pdf.cs`](./convert-pdfa3a-to-regular-pdf.cs) -- Convert pdfa3a to regular pdf
-- [`convert-pdfa3b-to-regular-pdf.cs`](./convert-pdfa3b-to-regular-pdf.cs) -- Convert pdfa3b to regular pdf
-- [`convert-pdfs-to-docx-textbox.cs`](./convert-pdfs-to-docx-textbox.cs) -- Convert pdfs to docx textbox
-- [`convert-pdfs-to-pdf-e1-and-validate.cs`](./convert-pdfs-to-pdf-e1-and-validate.cs) -- Convert pdfs to pdf e1 and validate
-- [`convert-pdfs-to-pdf-e1.cs`](./convert-pdfs-to-pdf-e1.cs) -- Convert pdfs to pdf e1
-- [`convert-pdfs-to-pdfx3-with-icc-profile.cs`](./convert-pdfs-to-pdfx3-with-icc-profile.cs) -- Convert pdfs to pdfx3 with icc profile
-- [`convert-pdfs-to-pdfx4-with-icc-profile.cs`](./convert-pdfs-to-pdfx4-with-icc-profile.cs) -- Convert pdfs to pdfx4 with icc profile
-- [`convert-pdfs-to-pdfx4-with-icc-profile__v2.cs`](./convert-pdfs-to-pdfx4-with-icc-profile__v2.cs) -- Convert pdfs to pdfx4 with icc profile  v2
-- [`convert-pdfs-to-pdfx4-with-icc-profile__v3.cs`](./convert-pdfs-to-pdfx4-with-icc-profile__v3.cs) -- Convert pdfs to pdfx4 with icc profile  v3
-- [`convert-pdfs-to-pdfx4.cs`](./convert-pdfs-to-pdfx4.cs) -- Convert pdfs to pdfx4
-- [`convert-pdfs-to-pdfx4__v2.cs`](./convert-pdfs-to-pdfx4__v2.cs) -- Convert pdfs to pdfx4  v2
-- [`convert-png-to-pdf-matching-page-size.cs`](./convert-png-to-pdf-matching-page-size.cs) -- Convert png to pdf matching page size
-- [`convert-png-to-pdf-zero-margins.cs`](./convert-png-to-pdf-zero-margins.cs) -- Convert png to pdf zero margins
-- [`convert-postscript-to-pdf.cs`](./convert-postscript-to-pdf.cs) -- Convert postscript to pdf
-- [`convert-postscript-to-pdf__v2.cs`](./convert-postscript-to-pdf__v2.cs) -- Convert postscript to pdf  v2
-- [`convert-ps-to-pdf-with-custom-font-folders.cs`](./convert-ps-to-pdf-with-custom-font-folders.cs) -- Convert ps to pdf with custom font folders
-- [`convert-rtf-to-pdf.cs`](./convert-rtf-to-pdf.cs) -- Convert rtf to pdf
-- [`convert-second-half-pdf-to-jpeg.cs`](./convert-second-half-pdf-to-jpeg.cs) -- Convert second half pdf to jpeg
-- [`convert-selected-pdf-pages-to-png.cs`](./convert-selected-pdf-pages-to-png.cs) -- Convert selected pdf pages to png
-- [`convert-seventh-pdf-page-to-png.cs`](./convert-seventh-pdf-page-to-png.cs) -- Convert seventh pdf page to png
-- [`convert-svg-to-pdf-adjust-page-size.cs`](./convert-svg-to-pdf-adjust-page-size.cs) -- Convert svg to pdf adjust page size
-- [`convert-text-file-to-pdf.cs`](./convert-text-file-to-pdf.cs) -- Convert text file to pdf
-- [`convert-text-to-pdf-monospace.cs`](./convert-text-to-pdf-monospace.cs) -- Convert text to pdf monospace
-- [`convert-text-to-pdf-monospace__v2.cs`](./convert-text-to-pdf-monospace__v2.cs) -- Convert text to pdf monospace  v2
-- [`convert-text-to-pdf.cs`](./convert-text-to-pdf.cs) -- Convert text to pdf
-- [`convert-third-pdf-page-to-png.cs`](./convert-third-pdf-page-to-png.cs) -- Convert third pdf page to png
-- [`convert-tiff-to-pdf-using-memorystream.cs`](./convert-tiff-to-pdf-using-memorystream.cs) -- Convert tiff to pdf using memorystream
-- [`convert-tiff-to-pdf.cs`](./convert-tiff-to-pdf.cs) -- Convert tiff to pdf
-- [`convert-xml-cdata-html-to-pdf.cs`](./convert-xml-cdata-html-to-pdf.cs) -- Convert xml cdata html to pdf
-- [`convert-xml-graphics-to-pdf.cs`](./convert-xml-graphics-to-pdf.cs) -- Convert xml graphics to pdf
-- [`convert-xps-to-pdf.cs`](./convert-xps-to-pdf.cs) -- Convert xps to pdf
-- [`convert-xsl-fo-to-pdf.cs`](./convert-xsl-fo-to-pdf.cs) -- Convert xsl fo to pdf
-- [`convert-xslfo-to-pdf.cs`](./convert-xslfo-to-pdf.cs) -- Convert xslfo to pdf
-- [`create-centered-table-pdf.cs`](./create-centered-table-pdf.cs) -- Create centered table pdf
-- [`create-gif-thumbnails-from-pdf.cs`](./create-gif-thumbnails-from-pdf.cs) -- Create gif thumbnails from pdf
-- [`create-graph-with-circle-from-xml.cs`](./create-graph-with-circle-from-xml.cs) -- Create graph with circle from xml
-- [`create-jpeg-thumbnails-of-pdf-pages.cs`](./create-jpeg-thumbnails-of-pdf-pages.cs) -- Create jpeg thumbnails of pdf pages
-- [`create-landscape-pdf-xml-binding.cs`](./create-landscape-pdf-xml-binding.cs) -- Create landscape pdf xml binding
-- [`create-multi-page-pdf-with-header-image.cs`](./create-multi-page-pdf-with-header-image.cs) -- Create multi page pdf with header image
-- [`create-multi-page-table-from-xml.cs`](./create-multi-page-table-from-xml.cs) -- Create multi page table from xml
-- [`create-multi-page-tiff-from-pdf.cs`](./create-multi-page-tiff-from-pdf.cs) -- Create multi page tiff from pdf
-- [`create-pdf-custom-height-add-image.cs`](./create-pdf-custom-height-add-image.cs) -- Create pdf custom height add image
-- [`create-pdf-custom-width-add-image.cs`](./create-pdf-custom-width-add-image.cs) -- Create pdf custom width add image
-- [`create-pdf-fixed-width-image.cs`](./create-pdf-fixed-width-image.cs) -- Create pdf fixed width image
-- [`create-pdf-graph-from-xml.cs`](./create-pdf-graph-from-xml.cs) -- Create pdf graph from xml
-- [`create-pdf-with-custom-page-size-and-image.cs`](./create-pdf-with-custom-page-size-and-image.cs) -- Create pdf with custom page size and image
-- [`create-pdf-with-custom-page-size.cs`](./create-pdf-with-custom-page-size.cs) -- Create pdf with custom page size
-- [`create-pdf-with-fixed-height-image.cs`](./create-pdf-with-fixed-height-image.cs) -- Create pdf with fixed height image
-- [`create-pdf-with-fixed-size-image-banner.cs`](./create-pdf-with-fixed-size-image-banner.cs) -- Create pdf with fixed size image banner
-- [`create-pdf-with-fixed-width-image.cs`](./create-pdf-with-fixed-width-image.cs) -- Create pdf with fixed width image
-- [`create-pdf-with-header-footer-images.cs`](./create-pdf-with-header-footer-images.cs) -- Create pdf with header footer images
-- [`create-png-thumbnails-from-pdf.cs`](./create-png-thumbnails-from-pdf.cs) -- Create png thumbnails from pdf
-- [`create-single-page-tiff-from-pdf.cs`](./create-single-page-tiff-from-pdf.cs) -- Create single page tiff from pdf
-- [`embed-facturx-xml-convert-pdfa-3b.cs`](./embed-facturx-xml-convert-pdfa-3b.cs) -- Embed facturx xml convert pdfa 3b
-- [`embed-facturx-xml-convert-pdfa-3b__v2.cs`](./embed-facturx-xml-convert-pdfa-3b__v2.cs) -- Embed facturx xml convert pdfa 3b  v2
-- [`embed-facturx-xml-convert-pdfa-3b__v3.cs`](./embed-facturx-xml-convert-pdfa-3b__v3.cs) -- Embed facturx xml convert pdfa 3b  v3
-- [`embed-facturx-xml-convert-pdfa-3b__v4.cs`](./embed-facturx-xml-convert-pdfa-3b__v4.cs) -- Embed facturx xml convert pdfa 3b  v4
-- [`embed-facturx-xml-convert-pdfa3b.cs`](./embed-facturx-xml-convert-pdfa3b.cs) -- Embed facturx xml convert pdfa3b
-- [`embed-facturx-xml-convert-pdfa3b__v2.cs`](./embed-facturx-xml-convert-pdfa3b__v2.cs) -- Embed facturx xml convert pdfa3b  v2
-- [`embed-facturx-xml-convert-pdfa3b__v3.cs`](./embed-facturx-xml-convert-pdfa3b__v3.cs) -- Embed facturx xml convert pdfa3b  v3
-- [`embed-facturx-xml-convert-to-pdfa-3b.cs`](./embed-facturx-xml-convert-to-pdfa-3b.cs) -- Embed facturx xml convert to pdfa 3b
-- [`embed-zugferd-xml-convert-pdf-a-3b.cs`](./embed-zugferd-xml-convert-pdf-a-3b.cs) -- Embed zugferd xml convert pdf a 3b
-- [`embed-zugferd-xml-convert-pdf-a-3b__v2.cs`](./embed-zugferd-xml-convert-pdf-a-3b__v2.cs) -- Embed zugferd xml convert pdf a 3b  v2
-- [`embed-zugferd-xml-convert-pdf-a-3b__v3.cs`](./embed-zugferd-xml-convert-pdf-a-3b__v3.cs) -- Embed zugferd xml convert pdf a 3b  v3
-- [`embed-zugferd-xml-convert-pdf-a-3b__v4.cs`](./embed-zugferd-xml-convert-pdf-a-3b__v4.cs) -- Embed zugferd xml convert pdf a 3b  v4
-- [`embed-zugferd-xml-convert-pdf-a-3b__v5.cs`](./embed-zugferd-xml-convert-pdf-a-3b__v5.cs) -- Embed zugferd xml convert pdf a 3b  v5
-- [`embed-zugferd-xml-convert-pdf-a-3b__v6.cs`](./embed-zugferd-xml-convert-pdf-a-3b__v6.cs) -- Embed zugferd xml convert pdf a 3b  v6
-- [`embed-zugferd-xml-convert-pdf-a3b.cs`](./embed-zugferd-xml-convert-pdf-a3b.cs) -- Embed zugferd xml convert pdf a3b
-- [`embed-zugferd-xml-convert-pdf-a3b__v2.cs`](./embed-zugferd-xml-convert-pdf-a3b__v2.cs) -- Embed zugferd xml convert pdf a3b  v2
-- [`embed-zugferd-xml-convert-pdfa-3b.cs`](./embed-zugferd-xml-convert-pdfa-3b.cs) -- Embed zugferd xml convert pdfa 3b
-- [`embed-zugferd-xml-convert-pdfa-3b__v2.cs`](./embed-zugferd-xml-convert-pdfa-3b__v2.cs) -- Embed zugferd xml convert pdfa 3b  v2
-- [`embed-zugferd-xml-convert-pdfa-3b__v3.cs`](./embed-zugferd-xml-convert-pdfa-3b__v3.cs) -- Embed zugferd xml convert pdfa 3b  v3
-- [`embed-zugferd-xml-convert-pdfa-3b__v4.cs`](./embed-zugferd-xml-convert-pdfa-3b__v4.cs) -- Embed zugferd xml convert pdfa 3b  v4
-- [`embed-zugferd-xml-convert-pdfa-3b__v5.cs`](./embed-zugferd-xml-convert-pdfa-3b__v5.cs) -- Embed zugferd xml convert pdfa 3b  v5
-- [`embed-zugferd-xml-pdf-a-3b.cs`](./embed-zugferd-xml-pdf-a-3b.cs) -- Embed zugferd xml pdf a 3b
-- [`enable-auto-tagging-pdfa-conversion.cs`](./enable-auto-tagging-pdfa-conversion.cs) -- Enable auto tagging pdfa conversion
-- [`export-even-pdf-pages-to-gif.cs`](./export-even-pdf-pages-to-gif.cs) -- Export even pdf pages to gif
-- [`export-pdf-tables-to-csv-using-excelsaveoptions.cs`](./export-pdf-tables-to-csv-using-excelsaveoptions.cs) -- Export pdf tables to csv using excelsaveoptions
-- [`export-pdf-tables-to-csv.cs`](./export-pdf-tables-to-csv.cs) -- Export pdf tables to csv
-- [`export-pdf-tables-to-xlsx.cs`](./export-pdf-tables-to-xlsx.cs) -- Export pdf tables to xlsx
-- [`export-pdf-tables-to-xlsx__v2.cs`](./export-pdf-tables-to-xlsx__v2.cs) -- Export pdf tables to xlsx  v2
-- [`export-tables-page-3-to-excel.cs`](./export-tables-page-3-to-excel.cs) -- Export tables page 3 to excel
-- [`extract-pdf-page-region-to-png.cs`](./extract-pdf-page-region-to-png.cs) -- Extract pdf page region to png
-- [`extract-pdf-text-to-utf8-preserve-line-breaks.cs`](./extract-pdf-text-to-utf8-preserve-line-breaks.cs) -- Extract pdf text to utf8 preserve line breaks
-- [`extract-visible-text-from-pdf.cs`](./extract-visible-text-from-pdf.cs) -- Extract visible text from pdf
-- [`generate-jpeg-thumbnails-for-pdf-pages.cs`](./generate-jpeg-thumbnails-for-pdf-pages.cs) -- Generate jpeg thumbnails for pdf pages
-- [`generate-pdf-from-xml-using-xslt.cs`](./generate-pdf-from-xml-using-xslt.cs) -- Generate pdf from xml using xslt
-- [`generate-pdf-from-xslt-transformed-xml.cs`](./generate-pdf-from-xslt-transformed-xml.cs) -- Generate pdf from xslt transformed xml
-- [`generate-png-thumbnails-for-pdf-pages__v3.cs`](./generate-png-thumbnails-for-pdf-pages__v3.cs) -- Generate png thumbnails for pdf pages  v3
-- [`html-to-pdf-default-font-embedding.cs`](./html-to-pdf-default-font-embedding.cs) -- Html to pdf default font embedding
-- [`html-to-pdf-no-font-embedding.cs`](./html-to-pdf-no-font-embedding.cs) -- Html to pdf no font embedding
-- [`html-to-single-page-pdf-no-font-embedding.cs`](./html-to-single-page-pdf-no-font-embedding.cs) -- Html to single page pdf no font embedding
-- [`insert-graph-element-into-pdf.cs`](./insert-graph-element-into-pdf.cs) -- Insert graph element into pdf
-- [`insert-image-into-pdf-from-xml.cs`](./insert-image-into-pdf-from-xml.cs) -- Insert image into pdf from xml
-- [`insert-multiple-html-fragments-into-pdf.cs`](./insert-multiple-html-fragments-into-pdf.cs) -- Insert multiple html fragments into pdf
-- [`load-xml-add-center-aligned-table-save-pdf.cs`](./load-xml-add-center-aligned-table-save-pdf.cs) -- Load xml add center aligned table save pdf
-- [`load-xml-template-add-image-to-pdf.cs`](./load-xml-template-add-image-to-pdf.cs) -- Load xml template add image to pdf
-- [`load-xml-to-pdf-with-custom-page-settings.cs`](./load-xml-to-pdf-with-custom-page-settings.cs) -- Load xml to pdf with custom page settings
-- [`load-xsl-fo-convert-to-pdf-ignore-errors.cs`](./load-xsl-fo-convert-to-pdf-ignore-errors.cs) -- Load xsl fo convert to pdf ignore errors
-- [`modify-graph-xml-and-bind-to-pdf.cs`](./modify-graph-xml-and-bind-to-pdf.cs) -- Modify graph xml and bind to pdf
-- [`modify-pdf-page-size-via-xml.cs`](./modify-pdf-page-size-via-xml.cs) -- Modify pdf page size via xml
-- [`modify-table-alignment-xml-pdf-binding.cs`](./modify-table-alignment-xml-pdf-binding.cs) -- Modify table alignment xml pdf binding
-- [`modify-table-alignment-xml-pdf.cs`](./modify-table-alignment-xml-pdf.cs) -- Modify table alignment xml pdf
-- [`modify-xml-pageinfo-bind-to-pdf.cs`](./modify-xml-pageinfo-bind-to-pdf.cs) -- Modify xml pageinfo bind to pdf
-- [`pdf-to-html-body-only-svg-compression.cs`](./pdf-to-html-body-only-svg-compression.cs) -- Pdf to html body only svg compression
-- [`pdf-to-html-merge-and-convert-back.cs`](./pdf-to-html-merge-and-convert-back.cs) -- Pdf to html merge and convert back
-- [`pdf-to-html-pages-with-svg-compression.cs`](./pdf-to-html-pages-with-svg-compression.cs) -- Pdf to html pages with svg compression
-- [`pdf-to-html-per-page-image-folders.cs`](./pdf-to-html-per-page-image-folders.cs) -- Pdf to html per page image folders
-- [`pdf-to-html-with-svg-compression.cs`](./pdf-to-html-with-svg-compression.cs) -- Pdf to html with svg compression
-- [`pdf-to-html-with-toc.cs`](./pdf-to-html-with-toc.cs) -- Pdf to html with toc
-- [`pdf-to-markdown-with-heading-mapping.cs`](./pdf-to-markdown-with-heading-mapping.cs) -- Pdf to markdown with heading mapping
-- [`pdf-to-png-bradley-contrast.cs`](./pdf-to-png-bradley-contrast.cs) -- Pdf to png bradley contrast
-- [`pdf-to-pptx-export-slide-titles-csv.cs`](./pdf-to-pptx-export-slide-titles-csv.cs) -- Pdf to pptx export slide titles csv
-- [`pdf-to-responsive-html.cs`](./pdf-to-responsive-html.cs) -- Pdf to responsive html
-- [`remove-pdfa-compliance-save-regular-pdf.cs`](./remove-pdfa-compliance-save-regular-pdf.cs) -- Remove pdfa compliance save regular pdf
-- [`remove-pdfa4-compliance.cs`](./remove-pdfa4-compliance.cs) -- Remove pdfa4 compliance
-- [`render-12th-pdf-page-to-png.cs`](./render-12th-pdf-page-to-png.cs) -- Render 12th pdf page to png
-- [`render-16th-pdf-page-to-png-helvetica-120dpi.cs`](./render-16th-pdf-page-to-png-helvetica-120dpi.cs) -- Render 16th pdf page to png helvetica 120dpi
-- [`render-20th-pdf-page-to-png-with-font-fallback.cs`](./render-20th-pdf-page-to-png-with-font-fallback.cs) -- Render 20th pdf page to png with font fallback
-- [`render-30th-pdf-page-to-png-150-dpi.cs`](./render-30th-pdf-page-to-png-150-dpi.cs) -- Render 30th pdf page to png 150 dpi
-- [`render-first-pdf-page-to-png-300-dpi.cs`](./render-first-pdf-page-to-png-300-dpi.cs) -- Render first pdf page to png 300 dpi
-- [`render-fourth-pdf-page-to-png.cs`](./render-fourth-pdf-page-to-png.cs) -- Render fourth pdf page to png
-- [`render-last-pdf-page-to-jpeg.cs`](./render-last-pdf-page-to-jpeg.cs) -- Render last pdf page to jpeg
-- [`render-pdf-page-10-to-png-with-font-fallback.cs`](./render-pdf-page-10-to-png-with-font-fallback.cs) -- Render pdf page 10 to png with font fallback
-- [`render-pdf-page-14-to-png-300-dpi.cs`](./render-pdf-page-14-to-png-300-dpi.cs) -- Render pdf page 14 to png 300 dpi
-- [`render-pdf-page-18-to-png-300-dpi.cs`](./render-pdf-page-18-to-png-300-dpi.cs) -- Render pdf page 18 to png 300 dpi
-- [`render-pdf-page-22-to-png-georgia-200dpi.cs`](./render-pdf-page-22-to-png-georgia-200dpi.cs) -- Render pdf page 22 to png georgia 200dpi
-- [`render-pdf-page-24-to-png-tahoma-300dpi.cs`](./render-pdf-page-24-to-png-tahoma-300dpi.cs) -- Render pdf page 24 to png tahoma 300dpi
-- [`render-pdf-page-28-to-png-300-dpi.cs`](./render-pdf-page-28-to-png-300-dpi.cs) -- Render pdf page 28 to png 300 dpi
-- [`render-pdf-page-8-to-png-georgia.cs`](./render-pdf-page-8-to-png-georgia.cs) -- Render pdf page 8 to png georgia
-- [`render-pdf-page-9-to-png-300-dpi.cs`](./render-pdf-page-9-to-png-300-dpi.cs) -- Render pdf page 9 to png 300 dpi
-- [`render-pdf-page-to-png-with-font-fallback.cs`](./render-pdf-page-to-png-with-font-fallback.cs) -- Render pdf page to png with font fallback
-- [`render-pdf-page-to-png-with-font-fallback__v2.cs`](./render-pdf-page-to-png-with-font-fallback__v2.cs) -- Render pdf page to png with font fallback  v2
-- [`render-pdf-pages-to-jpeg.cs`](./render-pdf-pages-to-jpeg.cs) -- Render pdf pages to jpeg
-- [`render-second-pdf-page-as-gif.cs`](./render-second-pdf-page-as-gif.cs) -- Render second pdf page as gif
-- [`render-second-pdf-page-to-png.cs`](./render-second-pdf-page-to-png.cs) -- Render second pdf page to png
-- [`replace-missing-fonts-pdfa-conversion.cs`](./replace-missing-fonts-pdfa-conversion.cs) -- Replace missing fonts pdfa conversion
-- [`replace-text-segment-in-pdf-from-xml-template.cs`](./replace-text-segment-in-pdf-from-xml-template.cs) -- Replace text segment in pdf from xml template
-- [`set-custom-page-margins-xml.cs`](./set-custom-page-margins-xml.cs) -- Set custom page margins xml
-- [`set-custom-page-margins.cs`](./set-custom-page-margins.cs) -- Set custom page margins
-- [`set-custom-page-size-via-pageinfo-xml.cs`](./set-custom-page-size-via-pageinfo-xml.cs) -- Set custom page size via pageinfo xml
-- [`set-multiple-textsegments-dynamically-before-xml-binding.cs`](./set-multiple-textsegments-dynamically-before-xml-binding.cs) -- Set multiple textsegments dynamically before xml binding
-- [`set-pdf-pages-landscape-xml.cs`](./set-pdf-pages-landscape-xml.cs) -- Set pdf pages landscape xml
-- [`update-author-metadata-to-pdf-2-0.cs`](./update-author-metadata-to-pdf-2-0.cs) -- Update author metadata to pdf 2 0
-- [`update-textsegment-xml-and-bind.cs`](./update-textsegment-xml-and-bind.cs) -- Update textsegment xml and bind
-- [`update-title-to-xmp-pdf-2-0.cs`](./update-title-to-xmp-pdf-2-0.cs) -- Update title to xmp pdf 2 0
-- [`validate-and-convert-pdf-to-pdfa-1b.cs`](./validate-and-convert-pdf-to-pdfa-1b.cs) -- Validate and convert pdf to pdfa 1b
-- [`validate-and-convert-pdf-to-pdfa-1b__v2.cs`](./validate-and-convert-pdf-to-pdfa-1b__v2.cs) -- Validate and convert pdf to pdfa 1b  v2
-- [`validate-and-convert-pdf-to-pdfa-1b__v3.cs`](./validate-and-convert-pdf-to-pdfa-1b__v3.cs) -- Validate and convert pdf to pdfa 1b  v3
-- [`validate-and-convert-pdf-to-pdfa-1b__v4.cs`](./validate-and-convert-pdf-to-pdfa-1b__v4.cs) -- Validate and convert pdf to pdfa 1b  v4
-- [`validate-and-convert-pdf-to-pdfa-1b__v5.cs`](./validate-and-convert-pdf-to-pdfa-1b__v5.cs) -- Validate and convert pdf to pdfa 1b  v5
-- [`validate-and-convert-pdf-to-pdfa-3b-with-auto-tagging.cs`](./validate-and-convert-pdf-to-pdfa-3b-with-auto-tagging.cs) -- Validate and convert pdf to pdfa 3b with auto tagging
-- [`validate-and-convert-pdf-to-pdfa-3b.cs`](./validate-and-convert-pdf-to-pdfa-3b.cs) -- Validate and convert pdf to pdfa 3b
-- [`validate-and-convert-pdf-to-pdfa4.cs`](./validate-and-convert-pdf-to-pdfa4.cs) -- Validate and convert pdf to pdfa4
-- [`validate-and-convert-pdf-to-pdfa4__v2.cs`](./validate-and-convert-pdf-to-pdfa4__v2.cs) -- Validate and convert pdf to pdfa4  v2
-- [`validate-and-convert-to-pdfa4.cs`](./validate-and-convert-to-pdfa4.cs) -- Validate and convert to pdfa4
-- [`validate-auto-tag-convert-pdfa4.cs`](./validate-auto-tag-convert-pdfa4.cs) -- Validate auto tag convert pdfa4
-- [`validate-pdf-convert-pdfa3b-embed-xml.cs`](./validate-pdf-convert-pdfa3b-embed-xml.cs) -- Validate pdf convert pdfa3b embed xml
-- [`validate-pdf-convert-to-pdfa-3b.cs`](./validate-pdf-convert-to-pdfa-3b.cs) -- Validate pdf convert to pdfa 3b
-- [`xml-to-pdf-xsl-fo-conversion.cs`](./xml-to-pdf-xsl-fo-conversion.cs) -- Xml to pdf xsl fo conversion
-- [`xml-xsl-fo-to-pdf.cs`](./xml-xsl-fo-to-pdf.cs) -- Xml xsl fo to pdf
+- [`Compress-SVG-images-during-conversion-HTML-PDF.cs`](./Compress-SVG-images-during-conversion-HTML-PDF.cs) -- Compress SVG images during conversion HTML PDF
+- [`Compress-SVG-images-during-conversion-PDF-HTML.cs`](./Compress-SVG-images-during-conversion-PDF-HTML.cs) -- Compress SVG images during conversion PDF HTML
+- [`Convert-HTML-to-PDF-HTML-PDF.cs`](./Convert-HTML-to-PDF-HTML-PDF.cs) -- Convert HTML to PDF HTML PDF
+- [`Convert-HTML-to-PDF-and-compress-SVG-images-HTML-PDF.cs`](./Convert-HTML-to-PDF-and-compress-SVG-images-HTML-PDF.cs) -- Convert HTML to PDF and compress SVG images HTML PDF
+- [`Convert-HTML-to-PDF-and-generate-only-body-content-files-HTML-HTML.cs`](./Convert-HTML-to-PDF-and-generate-only-body-content-files-HTML-HTML.cs) -- Convert HTML to PDF and generate only body content files HTML HTML
+- [`Convert-HTML-to-PDF-and-render-PDF-layers-separately-HTML-PDF.cs`](./Convert-HTML-to-PDF-and-render-PDF-layers-separately-HTML-PDF.cs) -- Convert HTML to PDF and render PDF layers separately HTML PDF
+- [`Convert-HTML-to-PDF-and-render-transparent-text-HTML-PDF.cs`](./Convert-HTML-to-PDF-and-render-transparent-text-HTML-PDF.cs) -- Convert HTML to PDF and render transparent text HTML PDF
+- [`Convert-HTML-to-PDF-and-save-images-as-PNG-background-HTML-PDF.cs`](./Convert-HTML-to-PDF-and-save-images-as-PNG-background-HTML-PDF.cs) -- Convert HTML to PDF and save images as PNG background HTML PDF
+- [`Convert-HTML-to-PDF-and-specify-folder-for-SVG-files-HTML-PDF.cs`](./Convert-HTML-to-PDF-and-specify-folder-for-SVG-files-HTML-PDF.cs) -- Convert HTML to PDF and specify folder for SVG files HTML PDF
+- [`Convert-HTML-to-PDF-and-split-output-into-multiple-HTML-pages-HTML-HTML.cs`](./Convert-HTML-to-PDF-and-split-output-into-multiple-HTML-pages-HTML-HTML.cs) -- Convert HTML to PDF and split output into multiple HTML pages HTML HTML
+- [`Convert-HTML-to-PDF-preserving-logical-structure-HTML-PDF.cs`](./Convert-HTML-to-PDF-preserving-logical-structure-HTML-PDF.cs) -- Convert HTML to PDF preserving logical structure HTML PDF
+- [`Convert-HTML-to-PDF-using-default-options-HTML-PDF.cs`](./Convert-HTML-to-PDF-using-default-options-HTML-PDF.cs) -- Convert HTML to PDF using default options HTML PDF
+- [`Convert-HTML-to-PDF-with-HTML-markup-generation-mode-set-to-BodyOnly-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-HTML-markup-generation-mode-set-to-BodyOnly-HTML-PDF.cs) -- Convert HTML to PDF with HTML markup generation mode set to BodyOnly HTML PDF
+- [`Convert-HTML-to-PDF-with-PNG-background-for-images-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-PNG-background-for-images-HTML-PDF.cs) -- Convert HTML to PDF with PNG background for images HTML PDF
+- [`Convert-HTML-to-PDF-with-SVG-image-compression-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-SVG-image-compression-HTML-PDF.cs) -- Convert HTML to PDF with SVG image compression HTML PDF
+- [`Convert-HTML-to-PDF-with-custom-HtmlSaveOptions-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-custom-HtmlSaveOptions-HTML-PDF.cs) -- Convert HTML to PDF with custom HtmlSaveOptions HTML PDF
+- [`Convert-HTML-to-PDF-with-custom-external-resource-authentication-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-custom-external-resource-authentication-HTML-PDF.cs) -- Convert HTML to PDF with custom external resource authentication HTML PDF
+- [`Convert-HTML-to-PDF-with-custom-page-size-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-custom-page-size-HTML-PDF.cs) -- Convert HTML to PDF with custom page size HTML PDF
+- [`Convert-HTML-to-PDF-with-custom-resource-loader-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-custom-resource-loader-HTML-PDF.cs) -- Convert HTML to PDF with custom resource loader HTML PDF
+- [`Convert-HTML-to-PDF-with-embedded-fonts-disabled-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-embedded-fonts-disabled-HTML-PDF.cs) -- Convert HTML to PDF with embedded fonts disabled HTML PDF
+- [`Convert-HTML-to-PDF-with-external-resources-credentials-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-external-resources-credentials-HTML-PDF.cs) -- Convert HTML to PDF with external resources credentials HTML PDF
+- [`Convert-HTML-to-PDF-with-media-type-set-to-Print-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-media-type-set-to-Print-HTML-PDF.cs) -- Convert HTML to PDF with media type set to Print HTML PDF
+- [`Convert-HTML-to-PDF-with-single-page-rendering-HTML-PDF.cs`](./Convert-HTML-to-PDF-with-single-page-rendering-HTML-PDF.cs) -- Convert HTML to PDF with single page rendering HTML PDF
+- [`Convert-PDF-A-document-to-PDF-from-CGM-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-CGM-to-PDF.cs) -- Convert PDF A document to PDF from CGM to PDF
+- [`Convert-PDF-A-document-to-PDF-from-EPUB-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-EPUB-to-PDF.cs) -- Convert PDF A document to PDF from EPUB to PDF
+- [`Convert-PDF-A-document-to-PDF-from-HTML-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-HTML-to-PDF.cs) -- Convert PDF A document to PDF from HTML to PDF
+- [`Convert-PDF-A-document-to-PDF-from-MD-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-MD-to-PDF.cs) -- Convert PDF A document to PDF from MD to PDF
+- [`Convert-PDF-A-document-to-PDF-from-MHT-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-MHT-to-PDF.cs) -- Convert PDF A document to PDF from MHT to PDF
+- [`Convert-PDF-A-document-to-PDF-from-OFD-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-OFD-to-PDF.cs) -- Convert PDF A document to PDF from OFD to PDF
+- [`Convert-PDF-A-document-to-PDF-from-PCL-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-PCL-to-PDF.cs) -- Convert PDF A document to PDF from PCL to PDF
+- [`Convert-PDF-A-document-to-PDF-from-PDF-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-PDF-to-PDF.cs) -- Convert PDF A document to PDF from PDF to PDF
+- [`Convert-PDF-A-document-to-PDF-from-PS-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-PS-to-PDF.cs) -- Convert PDF A document to PDF from PS to PDF
+- [`Convert-PDF-A-document-to-PDF-from-SVG-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-SVG-to-PDF.cs) -- Convert PDF A document to PDF from SVG to PDF
+- [`Convert-PDF-A-document-to-PDF-from-TeX-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-TeX-to-PDF.cs) -- Convert PDF A document to PDF from TeX to PDF
+- [`Convert-PDF-A-document-to-PDF-from-XML-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-XML-to-PDF.cs) -- Convert PDF A document to PDF from XML to PDF
+- [`Convert-PDF-A-document-to-PDF-from-XPS-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-XPS-to-PDF.cs) -- Convert PDF A document to PDF from XPS to PDF
+- [`Convert-PDF-A-document-to-PDF-from-XSLFO-to-PDF.cs`](./Convert-PDF-A-document-to-PDF-from-XSLFO-to-PDF.cs) -- Convert PDF A document to PDF from XSLFO to PDF
+- [`Convert-PDF-A-to-PDF-format-from-CGM-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-CGM-to-PDF.cs) -- Convert PDF A to PDF format from CGM to PDF
+- [`Convert-PDF-A-to-PDF-format-from-EPUB-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-EPUB-to-PDF.cs) -- Convert PDF A to PDF format from EPUB to PDF
+- [`Convert-PDF-A-to-PDF-format-from-HTML-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-HTML-to-PDF.cs) -- Convert PDF A to PDF format from HTML to PDF
+- [`Convert-PDF-A-to-PDF-format-from-MD-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-MD-to-PDF.cs) -- Convert PDF A to PDF format from MD to PDF
+- [`Convert-PDF-A-to-PDF-format-from-MHT-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-MHT-to-PDF.cs) -- Convert PDF A to PDF format from MHT to PDF
+- [`Convert-PDF-A-to-PDF-format-from-OFD-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-OFD-to-PDF.cs) -- Convert PDF A to PDF format from OFD to PDF
+- [`Convert-PDF-A-to-PDF-format-from-PCL-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-PCL-to-PDF.cs) -- Convert PDF A to PDF format from PCL to PDF
+- [`Convert-PDF-A-to-PDF-format-from-PDF-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-PDF-to-PDF.cs) -- Convert PDF A to PDF format from PDF to PDF
+- [`Convert-PDF-A-to-PDF-format-from-PS-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-PS-to-PDF.cs) -- Convert PDF A to PDF format from PS to PDF
+- [`Convert-PDF-A-to-PDF-format-from-SVG-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-SVG-to-PDF.cs) -- Convert PDF A to PDF format from SVG to PDF
+- [`Convert-PDF-A-to-PDF-format-from-TeX-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-TeX-to-PDF.cs) -- Convert PDF A to PDF format from TeX to PDF
+- [`Convert-PDF-A-to-PDF-format-from-XML-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-XML-to-PDF.cs) -- Convert PDF A to PDF format from XML to PDF
+- [`Convert-PDF-A-to-PDF-format-from-XPS-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-XPS-to-PDF.cs) -- Convert PDF A to PDF format from XPS to PDF
+- [`Convert-PDF-A-to-PDF-format-from-XSLFO-to-PDF.cs`](./Convert-PDF-A-to-PDF-format-from-XSLFO-to-PDF.cs) -- Convert PDF A to PDF format from XSLFO to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-CGM-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-CGM-to-PDF.cs) -- Convert PDF file to PDF E 1 from CGM to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-EPUB-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-EPUB-to-PDF.cs) -- Convert PDF file to PDF E 1 from EPUB to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-HTML-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-HTML-to-PDF.cs) -- Convert PDF file to PDF E 1 from HTML to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-MD-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-MD-to-PDF.cs) -- Convert PDF file to PDF E 1 from MD to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-MHT-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-MHT-to-PDF.cs) -- Convert PDF file to PDF E 1 from MHT to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-OFD-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-OFD-to-PDF.cs) -- Convert PDF file to PDF E 1 from OFD to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-PCL-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-PCL-to-PDF.cs) -- Convert PDF file to PDF E 1 from PCL to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-PDF-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-PDF-to-PDF.cs) -- Convert PDF file to PDF E 1 from PDF to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-PS-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-PS-to-PDF.cs) -- Convert PDF file to PDF E 1 from PS to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-SVG-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-SVG-to-PDF.cs) -- Convert PDF file to PDF E 1 from SVG to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-TeX-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-TeX-to-PDF.cs) -- Convert PDF file to PDF E 1 from TeX to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-XML-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-XML-to-PDF.cs) -- Convert PDF file to PDF E 1 from XML to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-XPS-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-XPS-to-PDF.cs) -- Convert PDF file to PDF E 1 from XPS to PDF
+- [`Convert-PDF-file-to-PDF-E-1-from-XSLFO-to-PDF.cs`](./Convert-PDF-file-to-PDF-E-1-from-XSLFO-to-PDF.cs) -- Convert PDF file to PDF E 1 from XSLFO to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-CGM-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-CGM-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from CGM to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-EPUB-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-EPUB-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from EPUB to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-HTML-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-HTML-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from HTML to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-MD-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-MD-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from MD to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-MHT-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-MHT-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from MHT to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-OFD-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-OFD-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from OFD to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-PCL-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-PCL-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from PCL to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-PDF-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-PDF-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from PDF to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-PS-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-PS-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from PS to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-SVG-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-SVG-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from SVG to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-TeX-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-TeX-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from TeX to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-XML-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-XML-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from XML to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-XPS-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-XPS-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from XPS to PDF
+- [`Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-XSLFO-to-PDF.cs`](./Convert-PDF-file-to-PDF-X-4-with-external-ICC-profile-from-XSLFO-to-PDF.cs) -- Convert PDF file to PDF X 4 with external ICC profile from XSLFO to PDF
+- [`Convert-PDF-to-CSV-PDF-CSV.cs`](./Convert-PDF-to-CSV-PDF-CSV.cs) -- Convert PDF to CSV PDF CSV
+- [`Convert-PDF-to-DOC-Microsoft-Word-97-2003-file-PDF-DOC.cs`](./Convert-PDF-to-DOC-Microsoft-Word-97-2003-file-PDF-DOC.cs) -- Convert PDF to DOC Microsoft Word 97 2003 file PDF DOC
+- [`Convert-PDF-to-DOC-PDF-DOC.cs`](./Convert-PDF-to-DOC-PDF-DOC.cs) -- Convert PDF to DOC PDF DOC
+- [`Convert-PDF-to-DOC-explicit-output-DOC.cs`](./Convert-PDF-to-DOC-explicit-output-DOC.cs) -- Convert PDF to DOC explicit output DOC
+- [`Convert-PDF-to-DOC-with-Flow-recognition-mode-PDF-DOC.cs`](./Convert-PDF-to-DOC-with-Flow-recognition-mode-PDF-DOC.cs) -- Convert PDF to DOC with Flow recognition mode PDF DOC
+- [`Convert-PDF-to-DOCX-Microsoft-Word-2007-2024-file-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-Microsoft-Word-2007-2024-file-PDF-DOCX.cs) -- Convert PDF to DOCX Microsoft Word 2007 2024 file PDF DOCX
+- [`Convert-PDF-to-DOCX-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-PDF-DOCX.cs) -- Convert PDF to DOCX PDF DOCX
+- [`Convert-PDF-to-DOCX-explicit-output-DOCX.cs`](./Convert-PDF-to-DOCX-explicit-output-DOCX.cs) -- Convert PDF to DOCX explicit output DOCX
+- [`Convert-PDF-to-DOCX-in-Enhanced-Mode-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-in-Enhanced-Mode-PDF-DOCX.cs) -- Convert PDF to DOCX in Enhanced Mode PDF DOCX
+- [`Convert-PDF-to-DOCX-in-Enhanced-Mode-output-DOCX.cs`](./Convert-PDF-to-DOCX-in-Enhanced-Mode-output-DOCX.cs) -- Convert PDF to DOCX in Enhanced Mode output DOCX
+- [`Convert-PDF-to-DOCX-in-Enhanced-Mode-with-Flow-recognition-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-in-Enhanced-Mode-with-Flow-recognition-PDF-DOCX.cs) -- Convert PDF to DOCX in Enhanced Mode with Flow recognition PDF DOCX
+- [`Convert-PDF-to-DOCX-preserving-original-layout-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-preserving-original-layout-PDF-DOCX.cs) -- Convert PDF to DOCX preserving original layout PDF DOCX
+- [`Convert-PDF-to-DOCX-using-enhanced-mode-and-custom-options-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-using-enhanced-mode-and-custom-options-PDF-DOCX.cs) -- Convert PDF to DOCX using enhanced mode and custom options PDF DOCX
+- [`Convert-PDF-to-DOCX-with-Flow-recognition-mode-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-with-Flow-recognition-mode-PDF-DOCX.cs) -- Convert PDF to DOCX with Flow recognition mode PDF DOCX
+- [`Convert-PDF-to-DOCX-with-bullet-recognition-enabled-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-with-bullet-recognition-enabled-PDF-DOCX.cs) -- Convert PDF to DOCX with bullet recognition enabled PDF DOCX
+- [`Convert-PDF-to-DOCX-with-editable-text-boxes-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-with-editable-text-boxes-PDF-DOCX.cs) -- Convert PDF to DOCX with editable text boxes PDF DOCX
+- [`Convert-PDF-to-DOCX-with-fast-textbox-mode-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-with-fast-textbox-mode-PDF-DOCX.cs) -- Convert PDF to DOCX with fast textbox mode PDF DOCX
+- [`Convert-PDF-to-DOCX-with-relative-horizontal-proximity-set-PDF-DOCX.cs`](./Convert-PDF-to-DOCX-with-relative-horizontal-proximity-set-PDF-DOCX.cs) -- Convert PDF to DOCX with relative horizontal proximity set PDF DOCX
+- [`Convert-PDF-to-Excel-PDF-CSV.cs`](./Convert-PDF-to-Excel-PDF-CSV.cs) -- Convert PDF to Excel PDF CSV
+- [`Convert-PDF-to-Excel-PDF-ODS.cs`](./Convert-PDF-to-Excel-PDF-ODS.cs) -- Convert PDF to Excel PDF ODS
+- [`Convert-PDF-to-Excel-PDF-XLS.cs`](./Convert-PDF-to-Excel-PDF-XLS.cs) -- Convert PDF to Excel PDF XLS
+- [`Convert-PDF-to-Excel-PDF-XLSM.cs`](./Convert-PDF-to-Excel-PDF-XLSM.cs) -- Convert PDF to Excel PDF XLSM
+- [`Convert-PDF-to-Excel-PDF-XLSX.cs`](./Convert-PDF-to-Excel-PDF-XLSX.cs) -- Convert PDF to Excel PDF XLSX
+- [`Convert-PDF-to-Excel-with-InsertBlankColumnAtFirst-option-disabled-PDF-XLS.cs`](./Convert-PDF-to-Excel-with-InsertBlankColumnAtFirst-option-disabled-PDF-XLS.cs) -- Convert PDF to Excel with InsertBlankColumnAtFirst option disabled PDF XLS
+- [`Convert-PDF-to-Excel-with-MinimizeTheNumberOfWorksheets-option-enabled-PDF-XLSX.cs`](./Convert-PDF-to-Excel-with-MinimizeTheNumberOfWorksheets-option-enabled-PDF-XLSX.cs) -- Convert PDF to Excel with MinimizeTheNumberOfWorksheets option enabled PDF XLSX
+- [`Convert-PDF-to-HTML-PDF-HTML.cs`](./Convert-PDF-to-HTML-PDF-HTML.cs) -- Convert PDF to HTML PDF HTML
+- [`Convert-PDF-to-HTML-and-compress-SVG-images-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-compress-SVG-images-PDF-HTML.cs) -- Convert PDF to HTML and compress SVG images PDF HTML
+- [`Convert-PDF-to-HTML-and-create-subsequent-files-with-body-only-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-create-subsequent-files-with-body-only-PDF-HTML.cs) -- Convert PDF to HTML and create subsequent files with body only PDF HTML
+- [`Convert-PDF-to-HTML-and-generate-only-body-content-files-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-generate-only-body-content-files-PDF-HTML.cs) -- Convert PDF to HTML and generate only body content files PDF HTML
+- [`Convert-PDF-to-HTML-and-render-PDF-layers-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-render-PDF-layers-PDF-HTML.cs) -- Convert PDF to HTML and render PDF layers PDF HTML
+- [`Convert-PDF-to-HTML-and-render-document-layers-separately-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-render-document-layers-separately-PDF-HTML.cs) -- Convert PDF to HTML and render document layers separately PDF HTML
+- [`Convert-PDF-to-HTML-and-render-transparent-text-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-render-transparent-text-PDF-HTML.cs) -- Convert PDF to HTML and render transparent text PDF HTML
+- [`Convert-PDF-to-HTML-and-save-images-as-PNG-background-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-save-images-as-PNG-background-PDF-HTML.cs) -- Convert PDF to HTML and save images as PNG background PDF HTML
+- [`Convert-PDF-to-HTML-and-specify-folder-for-SVG-files-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-specify-folder-for-SVG-files-PDF-HTML.cs) -- Convert PDF to HTML and specify folder for SVG files PDF HTML
+- [`Convert-PDF-to-HTML-and-specify-images-folder-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-specify-images-folder-PDF-HTML.cs) -- Convert PDF to HTML and specify images folder PDF HTML
+- [`Convert-PDF-to-HTML-and-split-into-multiple-pages-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-split-into-multiple-pages-PDF-HTML.cs) -- Convert PDF to HTML and split into multiple pages PDF HTML
+- [`Convert-PDF-to-HTML-and-split-output-into-multiple-HTML-pages-PDF-HTML.cs`](./Convert-PDF-to-HTML-and-split-output-into-multiple-HTML-pages-PDF-HTML.cs) -- Convert PDF to HTML and split output into multiple HTML pages PDF HTML
+- [`Convert-PDF-to-HTML-preserving-logical-structure-PDF-HTML.cs`](./Convert-PDF-to-HTML-preserving-logical-structure-PDF-HTML.cs) -- Convert PDF to HTML preserving logical structure PDF HTML
+- [`Convert-PDF-to-HTML-using-default-options-PDF-HTML.cs`](./Convert-PDF-to-HTML-using-default-options-PDF-HTML.cs) -- Convert PDF to HTML using default options PDF HTML
+- [`Convert-PDF-to-HTML-with-HTML-markup-generation-mode-set-to-BodyOnly-PDF-HTML.cs`](./Convert-PDF-to-HTML-with-HTML-markup-generation-mode-set-to-BodyOnly-PDF-HTML.cs) -- Convert PDF to HTML with HTML markup generation mode set to BodyOnly PDF HTML
+- [`Convert-PDF-to-HTML-with-HtmlSaveOptions-custom-settings-PDF-HTML.cs`](./Convert-PDF-to-HTML-with-HtmlSaveOptions-custom-settings-PDF-HTML.cs) -- Convert PDF to HTML with HtmlSaveOptions custom settings PDF HTML
+- [`Convert-PDF-to-HTML-with-PNG-background-for-images-PDF-HTML.cs`](./Convert-PDF-to-HTML-with-PNG-background-for-images-PDF-HTML.cs) -- Convert PDF to HTML with PNG background for images PDF HTML
+- [`Convert-PDF-to-HTML-with-custom-HtmlSaveOptions-PDF-HTML.cs`](./Convert-PDF-to-HTML-with-custom-HtmlSaveOptions-PDF-HTML.cs) -- Convert PDF to HTML with custom HtmlSaveOptions PDF HTML
+- [`Convert-PDF-to-HTML-with-custom-SVG-folder-PDF-HTML.cs`](./Convert-PDF-to-HTML-with-custom-SVG-folder-PDF-HTML.cs) -- Convert PDF to HTML with custom SVG folder PDF HTML
+- [`Convert-PDF-to-HTML-with-custom-images-folder-PDF-HTML.cs`](./Convert-PDF-to-HTML-with-custom-images-folder-PDF-HTML.cs) -- Convert PDF to HTML with custom images folder PDF HTML
+- [`Convert-PDF-to-HTML-with-custom-resource-loader-PDF-HTML.cs`](./Convert-PDF-to-HTML-with-custom-resource-loader-PDF-HTML.cs) -- Convert PDF to HTML with custom resource loader PDF HTML
+- [`Convert-PDF-to-HTML-with-external-resources-credentials-PDF-HTML.cs`](./Convert-PDF-to-HTML-with-external-resources-credentials-PDF-HTML.cs) -- Convert PDF to HTML with external resources credentials PDF HTML
+- [`Convert-PDF-to-HTML-with-media-type-set-to-Print-PDF-HTML.cs`](./Convert-PDF-to-HTML-with-media-type-set-to-Print-PDF-HTML.cs) -- Convert PDF to HTML with media type set to Print PDF HTML
+- [`Convert-PDF-to-HTML-with-single-page-rendering-option-PDF-HTML.cs`](./Convert-PDF-to-HTML-with-single-page-rendering-option-PDF-HTML.cs) -- Convert PDF to HTML with single page rendering option PDF HTML
+- [`Convert-PDF-to-Microsoft-Word-Documents-DOC-explicit-output-intent.cs`](./Convert-PDF-to-Microsoft-Word-Documents-DOC-explicit-output-intent.cs) -- Convert PDF to Microsoft Word Documents DOC explicit output intent
+- [`Convert-PDF-to-Microsoft-Word-Documents-DOCX-explicit-output-intent.cs`](./Convert-PDF-to-Microsoft-Word-Documents-DOCX-explicit-output-intent.cs) -- Convert PDF to Microsoft Word Documents DOCX explicit output intent
+- [`Convert-PDF-to-Microsoft-Word-Documents-in-.NET-using-DOC-output-PDF-DOC.cs`](./Convert-PDF-to-Microsoft-Word-Documents-in-.NET-using-DOC-output-PDF-DOC.cs) -- Convert PDF to Microsoft Word Documents in .NET using DOC output PDF DOC
+- [`Convert-PDF-to-Microsoft-Word-Documents-in-.NET-using-DOCX-output-PDF-DOCX.cs`](./Convert-PDF-to-Microsoft-Word-Documents-in-.NET-using-DOCX-output-PDF-DOCX.cs) -- Convert PDF to Microsoft Word Documents in .NET using DOCX output PDF DOCX
+- [`Convert-PDF-to-Microsoft-Word-Documents-using-DOC-output-PDF-DOC.cs`](./Convert-PDF-to-Microsoft-Word-Documents-using-DOC-output-PDF-DOC.cs) -- Convert PDF to Microsoft Word Documents using DOC output PDF DOC
+- [`Convert-PDF-to-Microsoft-Word-Documents-using-DOCX-output-PDF-DOCX.cs`](./Convert-PDF-to-Microsoft-Word-Documents-using-DOCX-output-PDF-DOCX.cs) -- Convert PDF to Microsoft Word Documents using DOCX output PDF DOCX
+- [`Convert-PDF-to-ODS-PDF-ODS.cs`](./Convert-PDF-to-ODS-PDF-ODS.cs) -- Convert PDF to ODS PDF ODS
+- [`Convert-PDF-to-PDF-E-1-from-CGM-to-PDF.cs`](./Convert-PDF-to-PDF-E-1-from-CGM-to-PDF.cs) -- Convert PDF to PDF E 1 from CGM to PDF
+- [`Convert-PDF-to-PDF-E-1-from-PDF-to-PDF.cs`](./Convert-PDF-to-PDF-E-1-from-PDF-to-PDF.cs) -- Convert PDF to PDF E 1 from PDF to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-CGM-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-CGM-to-PDF.cs) -- Convert PDF to PDF E engineering document format from CGM to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-EPUB-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-EPUB-to-PDF.cs) -- Convert PDF to PDF E engineering document format from EPUB to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-HTML-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-HTML-to-PDF.cs) -- Convert PDF to PDF E engineering document format from HTML to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-MD-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-MD-to-PDF.cs) -- Convert PDF to PDF E engineering document format from MD to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-OFD-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-OFD-to-PDF.cs) -- Convert PDF to PDF E engineering document format from OFD to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-PCL-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-PCL-to-PDF.cs) -- Convert PDF to PDF E engineering document format from PCL to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-PDF-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-PDF-to-PDF.cs) -- Convert PDF to PDF E engineering document format from PDF to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-PS-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-PS-to-PDF.cs) -- Convert PDF to PDF E engineering document format from PS to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-TeX-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-TeX-to-PDF.cs) -- Convert PDF to PDF E engineering document format from TeX to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-XML-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-XML-to-PDF.cs) -- Convert PDF to PDF E engineering document format from XML to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-XPS-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-XPS-to-PDF.cs) -- Convert PDF to PDF E engineering document format from XPS to PDF
+- [`Convert-PDF-to-PDF-E-engineering-document-format-from-XSLFO-to-PDF.cs`](./Convert-PDF-to-PDF-E-engineering-document-format-from-XSLFO-to-PDF.cs) -- Convert PDF to PDF E engineering document format from XSLFO to PDF
+- [`Convert-PDF-to-PDF-X-4-from-CGM-to-PDF.cs`](./Convert-PDF-to-PDF-X-4-from-CGM-to-PDF.cs) -- Convert PDF to PDF X 4 from CGM to PDF
+- [`Convert-PDF-to-PDF-X-4-from-PDF-to-PDF.cs`](./Convert-PDF-to-PDF-X-4-from-PDF-to-PDF.cs) -- Convert PDF to PDF X 4 from PDF to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-CGM-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-CGM-to-PDF.cs) -- Convert PDF to PDF X exchange format from CGM to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-EPUB-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-EPUB-to-PDF.cs) -- Convert PDF to PDF X exchange format from EPUB to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-HTML-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-HTML-to-PDF.cs) -- Convert PDF to PDF X exchange format from HTML to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-MD-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-MD-to-PDF.cs) -- Convert PDF to PDF X exchange format from MD to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-MHT-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-MHT-to-PDF.cs) -- Convert PDF to PDF X exchange format from MHT to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-OFD-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-OFD-to-PDF.cs) -- Convert PDF to PDF X exchange format from OFD to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-PCL-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-PCL-to-PDF.cs) -- Convert PDF to PDF X exchange format from PCL to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-PDF-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-PDF-to-PDF.cs) -- Convert PDF to PDF X exchange format from PDF to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-PS-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-PS-to-PDF.cs) -- Convert PDF to PDF X exchange format from PS to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-SVG-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-SVG-to-PDF.cs) -- Convert PDF to PDF X exchange format from SVG to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-TeX-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-TeX-to-PDF.cs) -- Convert PDF to PDF X exchange format from TeX to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-XML-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-XML-to-PDF.cs) -- Convert PDF to PDF X exchange format from XML to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-XPS-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-XPS-to-PDF.cs) -- Convert PDF to PDF X exchange format from XPS to PDF
+- [`Convert-PDF-to-PDF-X-exchange-format-from-XSLFO-to-PDF.cs`](./Convert-PDF-to-PDF-X-exchange-format-from-XSLFO-to-PDF.cs) -- Convert PDF to PDF X exchange format from XSLFO to PDF
+- [`Convert-PDF-to-PPTX-PDF-PPTX.cs`](./Convert-PDF-to-PPTX-PDF-PPTX.cs) -- Convert PDF to PPTX PDF PPTX
+- [`Convert-PDF-to-PPTX-with-Slides-as-Images-PDF-PPTX.cs`](./Convert-PDF-to-PPTX-with-Slides-as-Images-PDF-PPTX.cs) -- Convert PDF to PPTX with Slides as Images PDF PPTX
+- [`Convert-PDF-to-PowerPoint-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-PDF-PPTX.cs) -- Convert PDF to PowerPoint PDF PPTX
+- [`Convert-PDF-to-PowerPoint-preserving-original-layout-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-preserving-original-layout-PDF-PPTX.cs) -- Convert PDF to PowerPoint preserving original layout PDF PPTX
+- [`Convert-PDF-to-PowerPoint-using-default-options-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-using-default-options-PDF-PPTX.cs) -- Convert PDF to PowerPoint using default options PDF PPTX
+- [`Convert-PDF-to-PowerPoint-using-enhanced-mode-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-using-enhanced-mode-PDF-PPTX.cs) -- Convert PDF to PowerPoint using enhanced mode PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-OCR-on-scanned-pages-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-OCR-on-scanned-pages-PDF-PPTX.cs) -- Convert PDF to PowerPoint with OCR on scanned pages PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-chart-conversion-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-chart-conversion-PDF-PPTX.cs) -- Convert PDF to PowerPoint with chart conversion PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-custom-metadata-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-custom-metadata-PDF-PPTX.cs) -- Convert PDF to PowerPoint with custom metadata PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-custom-slide-size-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-custom-slide-size-PDF-PPTX.cs) -- Convert PDF to PowerPoint with custom slide size PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-custom-theme-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-custom-theme-PDF-PPTX.cs) -- Convert PDF to PowerPoint with custom theme PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-embedded-fonts-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-embedded-fonts-PDF-PPTX.cs) -- Convert PDF to PowerPoint with embedded fonts PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-fast-rendering-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-fast-rendering-PDF-PPTX.cs) -- Convert PDF to PowerPoint with fast rendering PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-hidden-slide-handling-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-hidden-slide-handling-PDF-PPTX.cs) -- Convert PDF to PowerPoint with hidden slide handling PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-hyperlink-conversion-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-hyperlink-conversion-PDF-PPTX.cs) -- Convert PDF to PowerPoint with hyperlink conversion PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-image-only-slides-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-image-only-slides-PDF-PPTX.cs) -- Convert PDF to PowerPoint with image only slides PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-master-slide-preservation-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-master-slide-preservation-PDF-PPTX.cs) -- Convert PDF to PowerPoint with master slide preservation PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-notes-page-generation-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-notes-page-generation-PDF-PPTX.cs) -- Convert PDF to PowerPoint with notes page generation PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-selectable-text-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-selectable-text-PDF-PPTX.cs) -- Convert PDF to PowerPoint with selectable text PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-slide-numbering-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-slide-numbering-PDF-PPTX.cs) -- Convert PDF to PowerPoint with slide numbering PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-slide-transitions-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-slide-transitions-PDF-PPTX.cs) -- Convert PDF to PowerPoint with slide transitions PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-table-conversion-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-table-conversion-PDF-PPTX.cs) -- Convert PDF to PowerPoint with table conversion PDF PPTX
+- [`Convert-PDF-to-PowerPoint-with-vector-graphics-preservation-PDF-PPTX.cs`](./Convert-PDF-to-PowerPoint-with-vector-graphics-preservation-PDF-PPTX.cs) -- Convert PDF to PowerPoint with vector graphics preservation PDF PPTX
+- [`Convert-PDF-to-Single-Excel-Worksheet-PDF-XLS.cs`](./Convert-PDF-to-Single-Excel-Worksheet-PDF-XLS.cs) -- Convert PDF to Single Excel Worksheet PDF XLS
+- [`Convert-PDF-to-Single-Excel-Worksheet-PDF-XLSX.cs`](./Convert-PDF-to-Single-Excel-Worksheet-PDF-XLSX.cs) -- Convert PDF to Single Excel Worksheet PDF XLSX
+- [`Convert-PDF-to-XLS-having-Single-Worksheet-PDF-XLS.cs`](./Convert-PDF-to-XLS-having-Single-Worksheet-PDF-XLS.cs) -- Convert PDF to XLS having Single Worksheet PDF XLS
+- [`Convert-PDF-to-XLS-with-Control-Column-PDF-XLS.cs`](./Convert-PDF-to-XLS-with-Control-Column-PDF-XLS.cs) -- Convert PDF to XLS with Control Column PDF XLS
+- [`Convert-PDF-to-XLSM-PDF-XLSM.cs`](./Convert-PDF-to-XLSM-PDF-XLSM.cs) -- Convert PDF to XLSM PDF XLSM
+- [`Convert-PDF-to-XLSX-PDF-XLSX.cs`](./Convert-PDF-to-XLSX-PDF-XLSX.cs) -- Convert PDF to XLSX PDF XLSX
+- [`Convert-PDF-to-XLSX-having-Single-Worksheet-PDF-XLSX.cs`](./Convert-PDF-to-XLSX-having-Single-Worksheet-PDF-XLSX.cs) -- Convert PDF to XLSX having Single Worksheet PDF XLSX
+- [`Convert-PDF-to-XML-Spreadsheet-2003-format-PDF-XML.cs`](./Convert-PDF-to-XML-Spreadsheet-2003-format-PDF-XML.cs) -- Convert PDF to XML Spreadsheet 2003 format PDF XML
+- [`Convert-PDF-to-other-spreadsheet-formats-PDF-CSV.cs`](./Convert-PDF-to-other-spreadsheet-formats-PDF-CSV.cs) -- Convert PDF to other spreadsheet formats PDF CSV
+- [`Create-Subsequent-Files-with-Body-Contents-Only-PDF-HTML.cs`](./Create-Subsequent-Files-with-Body-Contents-Only-PDF-HTML.cs) -- Create Subsequent Files with Body Contents Only PDF HTML
+- [`Create-an-instance-of-Document-class-input-only.cs`](./Create-an-instance-of-Document-class-input-only.cs) -- Create an instance of Document class input only
+- [`Create-an-instance-of-Document-object-with-the-source-PDF-document-input-only.cs`](./Create-an-instance-of-Document-object-with-the-source-PDF-document-input-only.cs) -- Create an instance of Document object with the source PDF document input only
+- [`Create-an-instance-of-ExcelSaveOptions-input-only.cs`](./Create-an-instance-of-ExcelSaveOptions-input-only.cs) -- Create an instance of ExcelSaveOptions input only
+- [`Create-an-instance-of-ExcelSaveOptions-with-Format-CSV-input-only.cs`](./Create-an-instance-of-ExcelSaveOptions-with-Format-CSV-input-only.cs) -- Create an instance of ExcelSaveOptions with Format CSV input only
+- [`Create-an-instance-of-ExcelSaveOptions-with-Format-ODS-input-only.cs`](./Create-an-instance-of-ExcelSaveOptions-with-Format-ODS-input-only.cs) -- Create an instance of ExcelSaveOptions with Format ODS input only
+- [`Create-an-instance-of-ExcelSaveOptions-with-Format-XLSM-input-only.cs`](./Create-an-instance-of-ExcelSaveOptions-with-Format-XLSM-input-only.cs) -- Create an instance of ExcelSaveOptions with Format XLSM input only
+- [`Create-an-instance-of-ExcelSaveOptions-with-Format-XMLSpreadsheet2003-input-only.cs`](./Create-an-instance-of-ExcelSaveOptions-with-Format-XMLSpreadsheet2003-input-only.cs) -- Create an instance of ExcelSaveOptions with Format XMLSpreadsheet2003 input only
+- [`Create-an-instance-of-PptxSaveOptions-class-input-only.cs`](./Create-an-instance-of-PptxSaveOptions-class-input-only.cs) -- Create an instance of PptxSaveOptions class input only
+- [`Load-PDF-document-by-creating-an-instance-of-Document-object-input-only.cs`](./Load-PDF-document-by-creating-an-instance-of-Document-object-input-only.cs) -- Load PDF document by creating an instance of Document object input only
+- [`PDF-to-DOC-and-DOCX-Conversion-generate-DOC-file-PDF-DOC.cs`](./PDF-to-DOC-and-DOCX-Conversion-generate-DOC-file-PDF-DOC.cs) -- PDF to DOC and DOCX Conversion generate DOC file PDF DOC
+- [`PDF-to-DOC-and-DOCX-Conversion-generate-DOCX-file-PDF-DOCX.cs`](./PDF-to-DOC-and-DOCX-Conversion-generate-DOCX-file-PDF-DOCX.cs) -- PDF to DOC and DOCX Conversion generate DOCX file PDF DOCX
+- [`Render-PDF-document-layers-HTML-PDF.cs`](./Render-PDF-document-layers-HTML-PDF.cs) -- Render PDF document layers HTML PDF
+- [`Render-PDF-document-layers-PDF-HTML.cs`](./Render-PDF-document-layers-PDF-HTML.cs) -- Render PDF document layers PDF HTML
+- [`Render-Transparent-Text-HTML-PDF.cs`](./Render-Transparent-Text-HTML-PDF.cs) -- Render Transparent Text HTML PDF
+- [`Render-Transparent-Text-PDF-HTML.cs`](./Render-Transparent-Text-PDF-HTML.cs) -- Render Transparent Text PDF HTML
+- [`Save-PDF-as-CSV-format-PDF-CSV.cs`](./Save-PDF-as-CSV-format-PDF-CSV.cs) -- Save PDF as CSV format PDF CSV
+- [`Save-PDF-as-DOC-format-PDF-DOC.cs`](./Save-PDF-as-DOC-format-PDF-DOC.cs) -- Save PDF as DOC format PDF DOC
+- [`Save-PDF-as-DOCX-format-PDF-DOCX.cs`](./Save-PDF-as-DOCX-format-PDF-DOCX.cs) -- Save PDF as DOCX format PDF DOCX
+- [`Save-PDF-as-HTML-format-PDF-HTML.cs`](./Save-PDF-as-HTML-format-PDF-HTML.cs) -- Save PDF as HTML format PDF HTML
+- [`Save-PDF-as-ODS-format-PDF-ODS.cs`](./Save-PDF-as-ODS-format-PDF-ODS.cs) -- Save PDF as ODS format PDF ODS
+- [`Save-PDF-as-PPTX-format-PDF-PPTX.cs`](./Save-PDF-as-PPTX-format-PDF-PPTX.cs) -- Save PDF as PPTX format PDF PPTX
+- [`Save-PDF-as-PPTX-with-Slides-as-Images-format-PDF-PPTX.cs`](./Save-PDF-as-PPTX-with-Slides-as-Images-format-PDF-PPTX.cs) -- Save PDF as PPTX with Slides as Images format PDF PPTX
+- [`Save-PDF-as-XLS-format-PDF-XLS.cs`](./Save-PDF-as-XLS-format-PDF-XLS.cs) -- Save PDF as XLS format PDF XLS
+- [`Save-PDF-as-XLSM-format-PDF-XLSM.cs`](./Save-PDF-as-XLSM-format-PDF-XLSM.cs) -- Save PDF as XLSM format PDF XLSM
+- [`Save-PDF-as-XLSX-format-PDF-XLSX.cs`](./Save-PDF-as-XLSX-format-PDF-XLSX.cs) -- Save PDF as XLSX format PDF XLSX
+- [`Specify-Folder-for-Storing-SVG-Files-PDF-HTML.cs`](./Specify-Folder-for-Storing-SVG-Files-PDF-HTML.cs) -- Specify Folder for Storing SVG Files PDF HTML
+- [`Specify-Images-Folder-for-conversion-PDF-HTML.cs`](./Specify-Images-Folder-for-conversion-PDF-HTML.cs) -- Specify Images Folder for conversion PDF HTML
+- [`Split-output-to-Multi-page-HTML-HTML-HTML.cs`](./Split-output-to-Multi-page-HTML-HTML-HTML.cs) -- Split output to Multi page HTML HTML HTML
+- [`Split-output-to-Multi-page-HTML-PDF-HTML.cs`](./Split-output-to-Multi-page-HTML-PDF-HTML.cs) -- Split output to Multi page HTML PDF HTML
+- [`Track-progress-of-PDF-to-PPTX-conversion-PDF-PPTX.cs`](./Track-progress-of-PDF-to-PPTX-conversion-PDF-PPTX.cs) -- Track progress of PDF to PPTX conversion PDF PPTX
+- [`Use-the-DocSaveOptions-class-to-convert-PDF-to-DOC-PDF-DOC.cs`](./Use-the-DocSaveOptions-class-to-convert-PDF-to-DOC-PDF-DOC.cs) -- Use the DocSaveOptions class to convert PDF to DOC PDF DOC
+- [`Use-the-DocSaveOptions-class-to-convert-PDF-to-DOCX-PDF-DOCX.cs`](./Use-the-DocSaveOptions-class-to-convert-PDF-to-DOCX-PDF-DOCX.cs) -- Use the DocSaveOptions class to convert PDF to DOCX PDF DOCX
 
 ## See Also
 

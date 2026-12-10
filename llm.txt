@@ -1,8 +1,8 @@
 # Aspose.PDF for .NET Examples
 > Build-validated, compiler-verified C# examples for Aspose.PDF for .NET
 
-- Examples: 7,847
-- Categories: 87
+- Examples: 940
+- Categories: 10
 - Pass Rate: 100.0%
 - NuGet Version: 26.11.0
 - Framework: net10.0
@@ -24,7 +24,7 @@
 ## How to Use
 
 ```csharp
-// 1. Pick a category folder matching what you want to do, e.g. working-with-text/
+// 1. Pick a category matching what you want to do, e.g. working-with-text/README.md
 // 2. Open any .cs file -- each is a complete, build-tested example
 // 3. Drop into a fresh `dotnet new console` project, install Aspose.PDF
 //    (NuGet version above), compile and run.
@@ -32,93 +32,16 @@
 
 ## Categories
 
-- [accessibility](./accessibility/): 110 build-verified examples; instructions in [AGENTS.md](./accessibility/AGENTS.md)
-- [accessibility-and-tagged-pdfs](./accessibility-and-tagged-pdfs/): 43 build-verified examples; instructions in [AGENTS.md](./accessibility-and-tagged-pdfs/AGENTS.md)
-- [actions](./actions/): 5 build-verified examples; instructions in [AGENTS.md](./actions/AGENTS.md)
-- [annotations](./annotations/): 164 build-verified examples; instructions in [AGENTS.md](./annotations/AGENTS.md)
-- [artifacts](./artifacts/): 19 build-verified examples; instructions in [AGENTS.md](./artifacts/AGENTS.md)
-- [attachments](./attachments/): 48 build-verified examples; instructions in [AGENTS.md](./attachments/AGENTS.md)
-- [backgrounds](./backgrounds/): 30 build-verified examples; instructions in [AGENTS.md](./backgrounds/AGENTS.md)
-- [basic-operations](./basic-operations/): 56 build-verified examples; instructions in [AGENTS.md](./basic-operations/AGENTS.md)
-- [bookmarks](./bookmarks/): 35 build-verified examples; instructions in [AGENTS.md](./bookmarks/AGENTS.md)
-- [compare-pdf](./compare-pdf/): 29 build-verified examples; instructions in [AGENTS.md](./compare-pdf/AGENTS.md)
-- [comparison](./comparison/): 32 build-verified examples; instructions in [AGENTS.md](./comparison/AGENTS.md)
-- [conversion](./conversion/): 593 build-verified examples; instructions in [AGENTS.md](./conversion/AGENTS.md)
-- [decryption](./decryption/): 6 build-verified examples; instructions in [AGENTS.md](./decryption/AGENTS.md)
-- [document](./document/): 117 build-verified examples; instructions in [AGENTS.md](./document/AGENTS.md)
-- [documents](./documents/): 30 build-verified examples; instructions in [AGENTS.md](./documents/AGENTS.md)
-- [encryption](./encryption/): 32 build-verified examples; instructions in [AGENTS.md](./encryption/AGENTS.md)
-- [extraction](./extraction/): 356 build-verified examples; instructions in [AGENTS.md](./extraction/AGENTS.md)
-- [facades-acroforms](./facades-acroforms/): 39 build-verified examples; instructions in [AGENTS.md](./facades-acroforms/AGENTS.md)
-- [facades-annotations](./facades-annotations/): 206 build-verified examples; instructions in [AGENTS.md](./facades-annotations/AGENTS.md)
-- [facades-attachments](./facades-attachments/): 24 build-verified examples; instructions in [AGENTS.md](./facades-attachments/AGENTS.md)
-- [facades-bookmarks](./facades-bookmarks/): 177 build-verified examples; instructions in [AGENTS.md](./facades-bookmarks/AGENTS.md)
-- [facades-conversion](./facades-conversion/): 139 build-verified examples; instructions in [AGENTS.md](./facades-conversion/AGENTS.md)
-- [facades-convert-documents](./facades-convert-documents/): 40 build-verified examples; instructions in [AGENTS.md](./facades-convert-documents/AGENTS.md)
-- [facades-decryption](./facades-decryption/): 2 build-verified examples; instructions in [AGENTS.md](./facades-decryption/AGENTS.md)
-- [facades-documents](./facades-documents/): 156 build-verified examples; instructions in [AGENTS.md](./facades-documents/AGENTS.md)
-- [facades-edit-document](./facades-edit-document/): 207 build-verified examples; instructions in [AGENTS.md](./facades-edit-document/AGENTS.md)
-- [facades-encryption](./facades-encryption/): 44 build-verified examples; instructions in [AGENTS.md](./facades-encryption/AGENTS.md)
-- [facades-extract-images-and-text](./facades-extract-images-and-text/): 84 build-verified examples; instructions in [AGENTS.md](./facades-extract-images-and-text/AGENTS.md)
-- [facades-extraction](./facades-extraction/): 123 build-verified examples; instructions in [AGENTS.md](./facades-extraction/AGENTS.md)
-- [facades-fill-forms](./facades-fill-forms/): 35 build-verified examples; instructions in [AGENTS.md](./facades-fill-forms/AGENTS.md)
-- [facades-forms](./facades-forms/): 339 build-verified examples; instructions in [AGENTS.md](./facades-forms/AGENTS.md)
-- [facades-headers-and-footers](./facades-headers-and-footers/): 34 build-verified examples; instructions in [AGENTS.md](./facades-headers-and-footers/AGENTS.md)
-- [facades-images](./facades-images/): 37 build-verified examples; instructions in [AGENTS.md](./facades-images/AGENTS.md)
-- [facades-javascript](./facades-javascript/): 10 build-verified examples; instructions in [AGENTS.md](./facades-javascript/AGENTS.md)
-- [facades-layouts](./facades-layouts/): 45 build-verified examples; instructions in [AGENTS.md](./facades-layouts/AGENTS.md)
-- [facades-merging](./facades-merging/): 55 build-verified examples; instructions in [AGENTS.md](./facades-merging/AGENTS.md)
-- [facades-metadata](./facades-metadata/): 163 build-verified examples; instructions in [AGENTS.md](./facades-metadata/AGENTS.md)
-- [facades-pages](./facades-pages/): 452 build-verified examples; instructions in [AGENTS.md](./facades-pages/AGENTS.md)
-- [facades-protection](./facades-protection/): 61 build-verified examples; instructions in [AGENTS.md](./facades-protection/AGENTS.md)
-- [facades-secure-documents](./facades-secure-documents/): 38 build-verified examples; instructions in [AGENTS.md](./facades-secure-documents/AGENTS.md)
-- [facades-sign-documents](./facades-sign-documents/): 35 build-verified examples; instructions in [AGENTS.md](./facades-sign-documents/AGENTS.md)
-- [facades-signatures](./facades-signatures/): 90 build-verified examples; instructions in [AGENTS.md](./facades-signatures/AGENTS.md)
-- [facades-splitting](./facades-splitting/): 34 build-verified examples; instructions in [AGENTS.md](./facades-splitting/AGENTS.md)
-- [facades-stamps](./facades-stamps/): 239 build-verified examples; instructions in [AGENTS.md](./facades-stamps/AGENTS.md)
-- [facades-text](./facades-text/): 57 build-verified examples; instructions in [AGENTS.md](./facades-text/AGENTS.md)
-- [facades-texts-and-images](./facades-texts-and-images/): 29 build-verified examples; instructions in [AGENTS.md](./facades-texts-and-images/AGENTS.md)
-- [facades-watermarks](./facades-watermarks/): 6 build-verified examples; instructions in [AGENTS.md](./facades-watermarks/AGENTS.md)
-- [facades-xmp-metadata](./facades-xmp-metadata/): 43 build-verified examples; instructions in [AGENTS.md](./facades-xmp-metadata/AGENTS.md)
-- [files](./files/): 133 build-verified examples; instructions in [AGENTS.md](./files/AGENTS.md)
-- [fonts](./fonts/): 25 build-verified examples; instructions in [AGENTS.md](./fonts/AGENTS.md)
-- [forms](./forms/): 202 build-verified examples; instructions in [AGENTS.md](./forms/AGENTS.md)
-- [graphs](./graphs/): 122 build-verified examples; instructions in [AGENTS.md](./graphs/AGENTS.md)
-- [graphs-zugferd-operators](./graphs-zugferd-operators/): 86 build-verified examples; instructions in [AGENTS.md](./graphs-zugferd-operators/AGENTS.md)
-- [headers-and-footers](./headers-and-footers/): 43 build-verified examples; instructions in [AGENTS.md](./headers-and-footers/AGENTS.md)
-- [headings](./headings/): 39 build-verified examples; instructions in [AGENTS.md](./headings/AGENTS.md)
-- [images](./images/): 144 build-verified examples; instructions in [AGENTS.md](./images/AGENTS.md)
-- [javascript](./javascript/): 44 build-verified examples; instructions in [AGENTS.md](./javascript/AGENTS.md)
-- [layers](./layers/): 16 build-verified examples; instructions in [AGENTS.md](./layers/AGENTS.md)
-- [links](./links/): 79 build-verified examples; instructions in [AGENTS.md](./links/AGENTS.md)
-- [merging](./merging/): 13 build-verified examples; instructions in [AGENTS.md](./merging/AGENTS.md)
-- [metadata](./metadata/): 88 build-verified examples; instructions in [AGENTS.md](./metadata/AGENTS.md)
-- [operators](./operators/): 24 build-verified examples; instructions in [AGENTS.md](./operators/AGENTS.md)
-- [optimization](./optimization/): 20 build-verified examples; instructions in [AGENTS.md](./optimization/AGENTS.md)
-- [pages](./pages/): 393 build-verified examples; instructions in [AGENTS.md](./pages/AGENTS.md)
-- [parse-pdf](./parse-pdf/): 62 build-verified examples; instructions in [AGENTS.md](./parse-pdf/AGENTS.md)
-- [portfolios](./portfolios/): 30 build-verified examples; instructions in [AGENTS.md](./portfolios/AGENTS.md)
-- [privacy](./privacy/): 39 build-verified examples; instructions in [AGENTS.md](./privacy/AGENTS.md)
-- [protection](./protection/): 3 build-verified examples; instructions in [AGENTS.md](./protection/AGENTS.md)
-- [securing-and-signing-pdf](./securing-and-signing-pdf/): 87 build-verified examples; instructions in [AGENTS.md](./securing-and-signing-pdf/AGENTS.md)
-- [signatures](./signatures/): 15 build-verified examples; instructions in [AGENTS.md](./signatures/AGENTS.md)
-- [splitting](./splitting/): 11 build-verified examples; instructions in [AGENTS.md](./splitting/AGENTS.md)
-- [stamping](./stamping/): 48 build-verified examples; instructions in [AGENTS.md](./stamping/AGENTS.md)
-- [stamps](./stamps/): 182 build-verified examples; instructions in [AGENTS.md](./stamps/AGENTS.md)
-- [tables](./tables/): 121 build-verified examples; instructions in [AGENTS.md](./tables/AGENTS.md)
-- [text](./text/): 118 build-verified examples; instructions in [AGENTS.md](./text/AGENTS.md)
-- [uncategorized](./uncategorized/): 1 build-verified examples; instructions in [AGENTS.md](./uncategorized/AGENTS.md)
-- [vector-graphics](./vector-graphics/): 35 build-verified examples; instructions in [AGENTS.md](./vector-graphics/AGENTS.md)
-- [watermarks](./watermarks/): 23 build-verified examples; instructions in [AGENTS.md](./watermarks/AGENTS.md)
-- [working-with-annotations](./working-with-annotations/): 161 build-verified examples; instructions in [AGENTS.md](./working-with-annotations/AGENTS.md)
-- [working-with-attachments](./working-with-attachments/): 49 build-verified examples; instructions in [AGENTS.md](./working-with-attachments/AGENTS.md)
-- [working-with-forms](./working-with-forms/): 235 build-verified examples; instructions in [AGENTS.md](./working-with-forms/AGENTS.md)
-- [working-with-graphs](./working-with-graphs/): 87 build-verified examples; instructions in [AGENTS.md](./working-with-graphs/AGENTS.md)
-- [working-with-images](./working-with-images/): 69 build-verified examples; instructions in [AGENTS.md](./working-with-images/AGENTS.md)
-- [working-with-tables](./working-with-tables/): 99 build-verified examples; instructions in [AGENTS.md](./working-with-tables/AGENTS.md)
-- [working-with-text](./working-with-text/): 76 build-verified examples; instructions in [AGENTS.md](./working-with-text/AGENTS.md)
-- [working-with-xml](./working-with-xml/): 76 build-verified examples; instructions in [AGENTS.md](./working-with-xml/AGENTS.md)
-- [zugferd](./zugferd/): 1 build-verified examples; instructions in [AGENTS.md](./zugferd/AGENTS.md)
+- [Accessibility and Tagged PDFs](./Accessibility and Tagged PDFs/README.md): 70 build-verified examples; instructions in [AGENTS.md](./Accessibility and Tagged PDFs/AGENTS.md)
+- [Basic Operations](./Basic Operations/README.md): 78 build-verified examples; instructions in [AGENTS.md](./Basic Operations/AGENTS.md)
+- [Compare PDF](./Compare PDF/README.md): 30 build-verified examples; instructions in [AGENTS.md](./Compare PDF/AGENTS.md)
+- [Conversion](./Conversion/README.md): 230 build-verified examples; instructions in [AGENTS.md](./Conversion/AGENTS.md)
+- [Document](./Document/README.md): 72 build-verified examples; instructions in [AGENTS.md](./Document/AGENTS.md)
+- [Facades - AcroForms](./Facades - AcroForms/README.md): 35 build-verified examples; instructions in [AGENTS.md](./Facades - AcroForms/AGENTS.md)
+- [Working With Text](./Working With Text/README.md): 62 build-verified examples; instructions in [AGENTS.md](./Working With Text/AGENTS.md)
+- [Working with Annotations](./Working with Annotations/README.md): 252 build-verified examples; instructions in [AGENTS.md](./Working with Annotations/AGENTS.md)
+- [Working with Attachments](./Working with Attachments/README.md): 95 build-verified examples; instructions in [AGENTS.md](./Working with Attachments/AGENTS.md)
+- [Working with XML](./Working with XML/README.md): 16 build-verified examples; instructions in [AGENTS.md](./Working with XML/AGENTS.md)
 
 ## See Also
 

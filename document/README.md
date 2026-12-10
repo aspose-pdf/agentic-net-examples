@@ -1,130 +1,85 @@
 # Document
 
-> **Document** in PDF using C# / .NET -- **117** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Document** in PDF using C# / .NET -- **72** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
-- Category: `document`
-- Examples: 117
+- Category: `Document`
+- Examples: 72
 - NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 
-- [`add-accessibility-tags-to-pdf.cs`](./add-accessibility-tags-to-pdf.cs) -- Add accessibility tags to pdf
-- [`add-background-color-to-pdf-page.cs`](./add-background-color-to-pdf-page.cs) -- Add background color to pdf page
-- [`add-background-template-to-pdf-pages.cs`](./add-background-template-to-pdf-pages.cs) -- Add background template to pdf pages
-- [`add-captions-below-images-in-pdf.cs`](./add-captions-below-images-in-pdf.cs) -- Add captions below images in pdf
-- [`add-checked-checkbox-form-field.cs`](./add-checked-checkbox-form-field.cs) -- Add checked checkbox form field
-- [`add-company-logo-header-to-pdf-pages.cs`](./add-company-logo-header-to-pdf-pages.cs) -- Add company logo header to pdf pages
-- [`add-custom-document-info-and-xmp-metadata.cs`](./add-custom-document-info-and-xmp-metadata.cs) -- Add custom document info and xmp metadata
-- [`add-diagonal-text-stamp-to-pdf.cs`](./add-diagonal-text-stamp-to-pdf.cs) -- Add diagonal text stamp to pdf
-- [`add-digital-signature-to-pdf.cs`](./add-digital-signature-to-pdf.cs) -- Add digital signature to pdf
-- [`add-dynamic-heading-to-pdf.cs`](./add-dynamic-heading-to-pdf.cs) -- Add dynamic heading to pdf
-- [`add-hierarchical-numbered-headings.cs`](./add-hierarchical-numbered-headings.cs) -- Add hierarchical numbered headings
-- [`add-hyperlink-annotation-to-pdf.cs`](./add-hyperlink-annotation-to-pdf.cs) -- Add hyperlink annotation to pdf
-- [`add-indented-paragraph-with-line-spacing.cs`](./add-indented-paragraph-with-line-spacing.cs) -- Add indented paragraph with line spacing
-- [`add-javascript-open-action-to-pdf.cs`](./add-javascript-open-action-to-pdf.cs) -- Add javascript open action to pdf
-- [`add-javascript-sum-calculation-to-pdf-form.cs`](./add-javascript-sum-calculation-to-pdf-form.cs) -- Add javascript sum calculation to pdf form
-- [`add-javascript-sum-numeric-pdf-form-fields.cs`](./add-javascript-sum-numeric-pdf-form-fields.cs) -- Add javascript sum numeric pdf form fields
-- [`add-level-1-heading-to-pdf.cs`](./add-level-1-heading-to-pdf.cs) -- Add level 1 heading to pdf
-- [`add-line-annotation-with-custom-color-thickness.cs`](./add-line-annotation-with-custom-color-thickness.cs) -- Add line annotation with custom color thickness
-- [`add-line-separator-annotation-to-pdf-page.cs`](./add-line-separator-annotation-to-pdf-page.cs) -- Add line separator annotation to pdf page
-- [`add-link-annotation-open-pdf-attachment.cs`](./add-link-annotation-open-pdf-attachment.cs) -- Add link annotation open pdf attachment
-- [`add-multi-level-toc-to-pdf.cs`](./add-multi-level-toc-to-pdf.cs) -- Add multi level toc to pdf
-- [`add-new-bookmark-to-pdf-outline.cs`](./add-new-bookmark-to-pdf-outline.cs) -- Add new bookmark to pdf outline
-- [`add-page-count-footer-to-pdf.cs`](./add-page-count-footer-to-pdf.cs) -- Add page count footer to pdf
-- [`add-page-numbers-to-pdf-footer.cs`](./add-page-numbers-to-pdf-footer.cs) -- Add page numbers to pdf footer
-- [`add-page-with-text-to-pdf.cs`](./add-page-with-text-to-pdf.cs) -- Add page with text to pdf
-- [`add-popup-note-annotation.cs`](./add-popup-note-annotation.cs) -- Add popup note annotation
-- [`add-signature-field-to-pdf.cs`](./add-signature-field-to-pdf.cs) -- Add signature field to pdf
-- [`add-signature-image-stamp-to-last-page.cs`](./add-signature-image-stamp-to-last-page.cs) -- Add signature image stamp to last page
-- [`add-styled-table-alternating-row-colors.cs`](./add-styled-table-alternating-row-colors.cs) -- Add styled table alternating row colors
-- [`add-watermark-layer-merge-layers.cs`](./add-watermark-layer-merge-layers.cs) -- Add watermark layer merge layers
-- [`apply-password-protection-to-pdf.cs`](./apply-password-protection-to-pdf.cs) -- Apply password protection to pdf
-- [`apply-semi-transparent-image-watermark.cs`](./apply-semi-transparent-image-watermark.cs) -- Apply semi transparent image watermark
-- [`attach-portfolio-pdf-set-description-metadata.cs`](./attach-portfolio-pdf-set-description-metadata.cs) -- Attach portfolio pdf set description metadata
-- [`batch-sanitize-pdfs.cs`](./batch-sanitize-pdfs.cs) -- Batch sanitize pdfs
-- [`check-hidden-annotations-in-pdf.cs`](./check-hidden-annotations-in-pdf.cs) -- Check hidden annotations in pdf
-- [`check-pdf-incremental-updates.cs`](./check-pdf-incremental-updates.cs) -- Check pdf incremental updates
-- [`combine-multiple-html-to-pdf.cs`](./combine-multiple-html-to-pdf.cs) -- Combine multiple html to pdf
-- [`compress-pdf-images-and-export-jpeg-quality-80.cs`](./compress-pdf-images-and-export-jpeg-quality-80.cs) -- Compress pdf images and export jpeg quality 80
-- [`convert-pdf-pages-to-high-resolution-tiff.cs`](./convert-pdf-pages-to-high-resolution-tiff.cs) -- Convert pdf pages to high resolution tiff
-- [`convert-pdf-pages-to-jpeg-no-compression.cs`](./convert-pdf-pages-to-jpeg-no-compression.cs) -- Convert pdf pages to jpeg no compression
-- [`convert-pdf-pages-to-png-images.cs`](./convert-pdf-pages-to-png-images.cs) -- Convert pdf pages to png images
-- [`convert-pdf-pages-to-png-images__v2.cs`](./convert-pdf-pages-to-png-images__v2.cs) -- Convert pdf pages to png images  v2
-- [`convert-pdf-pages-to-rasterized-images-html.cs`](./convert-pdf-pages-to-rasterized-images-html.cs) -- Convert pdf pages to rasterized images html
-- [`create-5x7-inch-postcard-pdf.cs`](./create-5x7-inch-postcard-pdf.cs) -- Create 5x7 inch postcard pdf
-- [`create-clickable-table-of-contents.cs`](./create-clickable-table-of-contents.cs) -- Create clickable table of contents
-- [`create-multi-page-table-pdf.cs`](./create-multi-page-table-pdf.cs) -- Create multi page table pdf
-- [`create-pdf-clickable-index.cs`](./create-pdf-clickable-index.cs) -- Create pdf clickable index
-- [`create-pdf-custom-title-page.cs`](./create-pdf-custom-title-page.cs) -- Create pdf custom title page
-- [`create-pdf-header-with-current-date.cs`](./create-pdf-header-with-current-date.cs) -- Create pdf header with current date
-- [`create-pdf-multiple-sections-different-page-sizes.cs`](./create-pdf-multiple-sections-different-page-sizes.cs) -- Create pdf multiple sections different page sizes
-- [`create-pdf-numbered-headings-sanitize.cs`](./create-pdf-numbered-headings-sanitize.cs) -- Create pdf numbered headings sanitize
-- [`create-pdf-portfolio.cs`](./create-pdf-portfolio.cs) -- Create pdf portfolio
-- [`create-pdf-radio-button-group.cs`](./create-pdf-radio-button-group.cs) -- Create pdf radio button group
-- [`create-pdf-table-with-rich-text.cs`](./create-pdf-table-with-rich-text.cs) -- Create pdf table with rich text
-- [`create-pdf-toc-with-dot-leaders.cs`](./create-pdf-toc-with-dot-leaders.cs) -- Create pdf toc with dot leaders
-- [`create-pdf-with-background-template.cs`](./create-pdf-with-background-template.cs) -- Create pdf with background template
-- [`create-pdf-with-clickable-email-link.cs`](./create-pdf-with-clickable-email-link.cs) -- Create pdf with clickable email link
-- [`create-pdf-with-date-picker.cs`](./create-pdf-with-date-picker.cs) -- Create pdf with date picker
-- [`create-pdf-with-dropdown-list.cs`](./create-pdf-with-dropdown-list.cs) -- Create pdf with dropdown list
-- [`create-pdf-with-embedded-truetype-font.cs`](./create-pdf-with-embedded-truetype-font.cs) -- Create pdf with embedded truetype font
-- [`create-pdf-with-merged-header-table.cs`](./create-pdf-with-merged-header-table.cs) -- Create pdf with merged header table
-- [`create-readonly-text-field-with-default-value.cs`](./create-readonly-text-field-with-default-value.cs) -- Create readonly text field with default value
-- [`create-rotated-landscape-pdf-page.cs`](./create-rotated-landscape-pdf-page.cs) -- Create rotated landscape pdf page
-- [`create-searchable-pdf-from-scanned-images.cs`](./create-searchable-pdf-from-scanned-images.cs) -- Create searchable pdf from scanned images
-- [`create-zugferd-compliant-pdf-invoice.cs`](./create-zugferd-compliant-pdf-invoice.cs) -- Create zugferd compliant pdf invoice
-- [`customize-crash-report-filename-message.cs`](./customize-crash-report-filename-message.cs) -- Customize crash report filename message
-- [`customize-toc-formatting.cs`](./customize-toc-formatting.cs) -- Customize toc formatting
-- [`digitally-sign-pdf-with-timestamp.cs`](./digitally-sign-pdf-with-timestamp.cs) -- Digitally sign pdf with timestamp
-- [`embed-zugferd-xml-into-pdf.cs`](./embed-zugferd-xml-into-pdf.cs) -- Embed zugferd xml into pdf
-- [`encrypt-pdf-aes256-restrict-permissions.cs`](./encrypt-pdf-aes256-restrict-permissions.cs) -- Encrypt pdf aes256 restrict permissions
-- [`extract-embedded-files-from-pdf-portfolio.cs`](./extract-embedded-files-from-pdf-portfolio.cs) -- Extract embedded files from pdf portfolio
-- [`extract-hyperlinks-from-pdf.cs`](./extract-hyperlinks-from-pdf.cs) -- Extract hyperlinks from pdf
-- [`extract-images-from-pdf-to-png.cs`](./extract-images-from-pdf-to-png.cs) -- Extract images from pdf to png
-- [`extract-pdf-outline-hierarchy.cs`](./extract-pdf-outline-hierarchy.cs) -- Extract pdf outline hierarchy
-- [`extract-text-from-pdf-pages.cs`](./extract-text-from-pdf-pages.cs) -- Extract text from pdf pages
-- [`extract-text-from-pdf-to-utf8-file.cs`](./extract-text-from-pdf-to-utf8-file.cs) -- Extract text from pdf to utf8 file
-- [`extract-xmp-metadata-from-pdf.cs`](./extract-xmp-metadata-from-pdf.cs) -- Extract xmp metadata from pdf
-- [`flatten-pdf-form-fields.cs`](./flatten-pdf-form-fields.cs) -- Flatten pdf form fields
-- [`generate-crash-report-pdf.cs`](./generate-crash-report-pdf.cs) -- Generate crash report pdf
-- [`generate-crash-report-with-custom-output-directory.cs`](./generate-crash-report-with-custom-output-directory.cs) -- Generate crash report with custom output directory
-- [`generate-dynamic-pdf-table.cs`](./generate-dynamic-pdf-table.cs) -- Generate dynamic pdf table
-- [`generate-pdf-crash-report.cs`](./generate-pdf-crash-report.cs) -- Generate pdf crash report
-- [`generate-pdf-crash-report__v2.cs`](./generate-pdf-crash-report__v2.cs) -- Generate pdf crash report  v2
-- [`insert-automatic-page-numbers-into-pdf.cs`](./insert-automatic-page-numbers-into-pdf.cs) -- Insert automatic page numbers into pdf
-- [`insert-blank-cover-page-into-pdf.cs`](./insert-blank-cover-page-into-pdf.cs) -- Insert blank cover page into pdf
-- [`insert-image-into-pdf-absolute-coordinates.cs`](./insert-image-into-pdf-absolute-coordinates.cs) -- Insert image into pdf absolute coordinates
-- [`insert-pdf-page-into-another.cs`](./insert-pdf-page-into-another.cs) -- Insert pdf page into another
-- [`interrupt-resume-large-pdf-save.cs`](./interrupt-resume-large-pdf-save.cs) -- Interrupt resume large pdf save
-- [`load-pdf-into-document.cs`](./load-pdf-into-document.cs) -- Load pdf into document
-- [`log-pdf-sanitization-start-end-times.cs`](./log-pdf-sanitization-start-end-times.cs) -- Log pdf sanitization start end times
-- [`magazine-pdf-creator.cs`](./magazine-pdf-creator.cs) -- Magazine pdf creator
-- [`merge-pdfs-with-bookmarks.cs`](./merge-pdfs-with-bookmarks.cs) -- Merge pdfs with bookmarks
-- [`pdf-processing-with-crash-report.cs`](./pdf-processing-with-crash-report.cs) -- Pdf processing with crash report
-- [`print-pdf-using-default-handler.cs`](./print-pdf-using-default-handler.cs) -- Print pdf using default handler
-- [`remove-all-annotations-from-pdf.cs`](./remove-all-annotations-from-pdf.cs) -- Remove all annotations from pdf
-- [`remove-all-annotations-from-pdf__v2.cs`](./remove-all-annotations-from-pdf__v2.cs) -- Remove all annotations from pdf  v2
-- [`remove-annotations-and-attachments.cs`](./remove-annotations-and-attachments.cs) -- Remove annotations and attachments
-- [`remove-javascript-from-pdf.cs`](./remove-javascript-from-pdf.cs) -- Remove javascript from pdf
-- [`remove-metadata-javascript-embedded-files-pdf.cs`](./remove-metadata-javascript-embedded-files-pdf.cs) -- Remove metadata javascript embedded files pdf
-- [`remove-page-from-pdf.cs`](./remove-page-from-pdf.cs) -- Remove page from pdf
-- [`replace-image-in-pdf-page.cs`](./replace-image-in-pdf-page.cs) -- Replace image in pdf page
-- [`replace-pdf-page-with-html.cs`](./replace-pdf-page-with-html.cs) -- Replace pdf page with html
-- [`replace-word-in-pdf.cs`](./replace-word-in-pdf.cs) -- Replace word in pdf
-- [`roman-numeral-headings-pdf.cs`](./roman-numeral-headings-pdf.cs) -- Roman numeral headings pdf
-- [`sanitize-pdf-add-heading.cs`](./sanitize-pdf-add-heading.cs) -- Sanitize pdf add heading
-- [`sanitize-pdf-remove-embedded-scripts.cs`](./sanitize-pdf-remove-embedded-scripts.cs) -- Sanitize pdf remove embedded scripts
-- [`sanitize-pdf-remove-hidden-data-keep-metadata.cs`](./sanitize-pdf-remove-hidden-data-keep-metadata.cs) -- Sanitize pdf remove hidden data keep metadata
-- [`sanitize-pdf-remove-hidden-data.cs`](./sanitize-pdf-remove-hidden-data.cs) -- Sanitize pdf remove hidden data
-- [`sanitize-pdf-remove-metadata-private-info.cs`](./sanitize-pdf-remove-metadata-private-info.cs) -- Sanitize pdf remove metadata private info
-- [`sanitize-pdfs-remove-metadata.cs`](./sanitize-pdfs-remove-metadata.cs) -- Sanitize pdfs remove metadata
-- [`set-pdf-document-metadata.cs`](./set-pdf-document-metadata.cs) -- Set pdf document metadata
-- [`set-pdf-expiration-date.cs`](./set-pdf-expiration-date.cs) -- Set pdf expiration date
-- [`set-pdf-page-rotation-90-degrees.cs`](./set-pdf-page-rotation-90-degrees.cs) -- Set pdf page rotation 90 degrees
-- [`structured-toc-with-headings.cs`](./structured-toc-with-headings.cs) -- Structured toc with headings
-- [`update-pdf-author-title-metadata.cs`](./update-pdf-author-title-metadata.cs) -- Update pdf author title metadata
-- [`validate-pdf-a1a-compliance-report.cs`](./validate-pdf-a1a-compliance-report.cs) -- Validate pdf a1a compliance report
-- [`validate-pdf-a1b-compliance.cs`](./validate-pdf-a1b-compliance.cs) -- Validate pdf a1b compliance
+- [`add-a-custom-text-watermark-to-an-existing-PDF-document-input-format-PDF.cs`](./add-a-custom-text-watermark-to-an-existing-PDF-document-input-format-PDF.cs) -- Add a custom text watermark to an existing PDF document input format PDF
+- [`add-a-heading-with-specific-level-to-a-PDF-page-and-generate-a-table-of-contents-output-format-PDF.cs`](./add-a-heading-with-specific-level-to-a-PDF-page-and-generate-a-table-of-contents-output-format-PDF.cs) -- Add a heading with specific level to a PDF page and generate a table of contents output format PDF
+- [`add-content-to-a-PDF-layer-input-format-PDF.cs`](./add-content-to-a-PDF-layer-input-format-PDF.cs) -- Add content to a PDF layer input format PDF
+- [`add-headings-to-a-PDF-input-format-PDF.cs`](./add-headings-to-a-PDF-input-format-PDF.cs) -- Add headings to a PDF input format PDF
+- [`add-images-to-a-PDF-document-input-format-PDF.cs`](./add-images-to-a-PDF-document-input-format-PDF.cs) -- Add images to a PDF document input format PDF
+- [`add-pages-from-one-PDF-to-another-input-format-PDF.cs`](./add-pages-from-one-PDF-to-another-input-format-PDF.cs) -- Add pages from one PDF to another input format PDF
+- [`add-pages-to-a-PDF-document-input-format-PDF.cs`](./add-pages-to-a-PDF-document-input-format-PDF.cs) -- Add pages to a PDF document input format PDF
+- [`add-text-to-a-PDF-document-input-format-PDF.cs`](./add-text-to-a-PDF-document-input-format-PDF.cs) -- Add text to a PDF document input format PDF
+- [`add-text-to-a-PDF-layer-input-format-PDF.cs`](./add-text-to-a-PDF-layer-input-format-PDF.cs) -- Add text to a PDF layer input format PDF
+- [`add-watermarks-headers-footers-and-customize-page-margins-input-format-PDF.cs`](./add-watermarks-headers-footers-and-customize-page-margins-input-format-PDF.cs) -- Add watermarks headers footers and customize page margins input format PDF
+- [`add-watermarks-to-a-PDF-input-format-PDF.cs`](./add-watermarks-to-a-PDF-input-format-PDF.cs) -- Add watermarks to a PDF input format PDF
+- [`apply-encryption-using-doc.Encrypt-userPassword-ownerPassword-Permissions.All-EncryptionAlgor.cs`](./apply-encryption-using-doc.Encrypt-userPassword-ownerPassword-Permissions.All-EncryptionAlgor.cs) -- Apply encryption using doc.Encrypt userPassword ownerPassword Permissions.All EncryptionAlgor
+- [`apply-page-layouts-to-a-PDF-input-format-PDF.cs`](./apply-page-layouts-to-a-PDF-input-format-PDF.cs) -- Apply page layouts to a PDF input format PDF
+- [`apply-text-styles-in-a-PDF-input-format-PDF.cs`](./apply-text-styles-in-a-PDF-input-format-PDF.cs) -- Apply text styles in a PDF input format PDF
+- [`capture-exceptions-during-PDF-processing-input-format-PDF.cs`](./capture-exceptions-during-PDF-processing-input-format-PDF.cs) -- Capture exceptions during PDF processing input format PDF
+- [`clean-the-PDF-document-using-PdfCleaner-input-format-PDF.cs`](./clean-the-PDF-document-using-PdfCleaner-input-format-PDF.cs) -- Clean the PDF document using PdfCleaner input format PDF
+- [`clear-hidden-data-from-a-PDF-input-format-PDF.cs`](./clear-hidden-data-from-a-PDF-input-format-PDF.cs) -- Clear hidden data from a PDF input format PDF
+- [`close-a-PDF-document-input-format-PDF.cs`](./close-a-PDF-document-input-format-PDF.cs) -- Close a PDF document input format PDF
+- [`combine-PDF-documents-input-format-PDF.cs`](./combine-PDF-documents-input-format-PDF.cs) -- Combine PDF documents input format PDF
+- [`compress-a-PDF-document-input-format-PDF.cs`](./compress-a-PDF-document-input-format-PDF.cs) -- Compress a PDF document input format PDF
+- [`compress-images-and-remove-unused-objects-to-reduce-PDF-file-size-input-format-PDF.cs`](./compress-images-and-remove-unused-objects-to-reduce-PDF-file-size-input-format-PDF.cs) -- Compress images and remove unused objects to reduce PDF file size input format PDF
+- [`compress-images-remove-unused-objects-and-apply-other-optimizations-input-format-PDF.cs`](./compress-images-remove-unused-objects-and-apply-other-optimizations-input-format-PDF.cs) -- Compress images remove unused objects and apply other optimizations input format PDF
+- [`configure-document-security-input-format-PDF.cs`](./configure-document-security-input-format-PDF.cs) -- Configure document security input format PDF
+- [`control-layer-visibility-input-format-PDF.cs`](./control-layer-visibility-input-format-PDF.cs) -- Control layer visibility input format PDF
+- [`create-a-blank-PDF-document-output-format-PDF.cs`](./create-a-blank-PDF-document-output-format-PDF.cs) -- Create a blank PDF document output format PDF
+- [`create-a-new-PDF-layer-input-format-PDF.cs`](./create-a-new-PDF-layer-input-format-PDF.cs) -- Create a new PDF layer input format PDF
+- [`create-diagnostic-PDF-content-input-format-PDF.cs`](./create-diagnostic-PDF-content-input-format-PDF.cs) -- Create diagnostic PDF content input format PDF
+- [`delete-PDF-metadata-input-format-PDF.cs`](./delete-PDF-metadata-input-format-PDF.cs) -- Delete PDF metadata input format PDF
+- [`delete-page-2-from-a-PDF-document-input-format-PDF.cs`](./delete-page-2-from-a-PDF-document-input-format-PDF.cs) -- Delete page 2 from a PDF document input format PDF
+- [`delete-pages-from-a-PDF-input-format-PDF.cs`](./delete-pages-from-a-PDF-input-format-PDF.cs) -- Delete pages from a PDF input format PDF
+- [`edit-document-information-input-format-PDF.cs`](./edit-document-information-input-format-PDF.cs) -- Edit document information input format PDF
+- [`edit-document-properties-input-format-PDF.cs`](./edit-document-properties-input-format-PDF.cs) -- Edit document properties input format PDF
+- [`eliminate-hidden-content-in-a-PDF-input-format-PDF.cs`](./eliminate-hidden-content-in-a-PDF-input-format-PDF.cs) -- Eliminate hidden content in a PDF input format PDF
+- [`eliminate-redundant-objects-in-a-PDF-input-format-PDF.cs`](./eliminate-redundant-objects-in-a-PDF-input-format-PDF.cs) -- Eliminate redundant objects in a PDF input format PDF
+- [`encrypt-a-PDF-document-with-user-and-owner-passwords-and-set-permissions-input-format-PDF.cs`](./encrypt-a-PDF-document-with-user-and-owner-passwords-and-set-permissions-input-format-PDF.cs) -- Encrypt a PDF document with user and owner passwords and set permissions input format PDF
+- [`export-PDF-layers-input-format-PDF.cs`](./export-PDF-layers-input-format-PDF.cs) -- Export PDF layers input format PDF
+- [`export-layers-from-a-PDF-input-format-PDF.cs`](./export-layers-from-a-PDF-input-format-PDF.cs) -- Export layers from a PDF input format PDF
+- [`extract-pages-from-a-PDF-document-input-format-PDF.cs`](./extract-pages-from-a-PDF-document-input-format-PDF.cs) -- Extract pages from a PDF document input format PDF
+- [`extract-specific-pages-from-a-PDF-input-format-PDF.cs`](./extract-specific-pages-from-a-PDF-input-format-PDF.cs) -- Extract specific pages from a PDF input format PDF
+- [`format-a-PDF-document-input-format-PDF.cs`](./format-a-PDF-document-input-format-PDF.cs) -- Format a PDF document input format PDF
+- [`generate-a-table-of-contents-for-a-PDF-output-format-PDF.cs`](./generate-a-table-of-contents-for-a-PDF-output-format-PDF.cs) -- Generate a table of contents for a PDF output format PDF
+- [`insert-watermarks-into-a-PDF-input-format-PDF.cs`](./insert-watermarks-into-a-PDF-input-format-PDF.cs) -- Insert watermarks into a PDF input format PDF
+- [`manage-PDF-documents-input-format-PDF.cs`](./manage-PDF-documents-input-format-PDF.cs) -- Manage PDF documents input format PDF
+- [`manipulate-a-PDF-document-input-format-PDF.cs`](./manipulate-a-PDF-document-input-format-PDF.cs) -- Manipulate a PDF document input format PDF
+- [`merge-multiple-PDF-documents-input-format-PDF.cs`](./merge-multiple-PDF-documents-input-format-PDF.cs) -- Merge multiple PDF documents input format PDF
+- [`merge-two-PDF-documents-into-a-single-PDF-file-input-format-PDF-output-format-PDF.cs`](./merge-two-PDF-documents-into-a-single-PDF-file-input-format-PDF-output-format-PDF.cs) -- Merge two PDF documents into a single PDF file input format PDF output format PDF
+- [`modify-document-structure-input-format-PDF.cs`](./modify-document-structure-input-format-PDF.cs) -- Modify document structure input format PDF
+- [`open-a-PDF-document-input-format-PDF.cs`](./open-a-PDF-document-input-format-PDF.cs) -- Open a PDF document input format PDF
+- [`optimize-a-PDF-document-input-format-PDF.cs`](./optimize-a-PDF-document-input-format-PDF.cs) -- Optimize a PDF document input format PDF
+- [`optimize-images-within-a-PDF-input-format-PDF.cs`](./optimize-images-within-a-PDF-input-format-PDF.cs) -- Optimize images within a PDF input format PDF
+- [`optimize-the-PDF-and-save-as-optimized.pdf-output-format-PDF.cs`](./optimize-the-PDF-and-save-as-optimized.pdf-output-format-PDF.cs) -- Optimize the PDF and save as optimized.pdf output format PDF
+- [`reduce-PDF-file-size-input-format-PDF.cs`](./reduce-PDF-file-size-input-format-PDF.cs) -- Reduce PDF file size input format PDF
+- [`remove-all-metadata-and-hidden-layers-and-save-sanitized-PDF-input-format-PDF-output-format-PDF.cs`](./remove-all-metadata-and-hidden-layers-and-save-sanitized-PDF-input-format-PDF-output-format-PDF.cs) -- Remove all metadata and hidden layers and save sanitized PDF input format PDF output format PDF
+- [`remove-hidden-content-from-a-PDF-input-format-PDF.cs`](./remove-hidden-content-from-a-PDF-input-format-PDF.cs) -- Remove hidden content from a PDF input format PDF
+- [`remove-metadata-from-a-PDF-input-format-PDF.cs`](./remove-metadata-from-a-PDF-input-format-PDF.cs) -- Remove metadata from a PDF input format PDF
+- [`remove-redundant-objects-from-a-PDF-input-format-PDF.cs`](./remove-redundant-objects-from-a-PDF-input-format-PDF.cs) -- Remove redundant objects from a PDF input format PDF
+- [`rotate-pages-in-a-PDF-input-format-PDF.cs`](./rotate-pages-in-a-PDF-input-format-PDF.cs) -- Rotate pages in a PDF input format PDF
+- [`sanitize-a-PDF-document-input-format-PDF.cs`](./sanitize-a-PDF-document-input-format-PDF.cs) -- Sanitize a PDF document input format PDF
+- [`save-PDF-with-layers-as-layers.pdf-output-format-PDF.cs`](./save-PDF-with-layers-as-layers.pdf-output-format-PDF.cs) -- Save PDF with layers as layers.pdf output format PDF
+- [`save-a-PDF-document-output-format-PDF.cs`](./save-a-PDF-document-output-format-PDF.cs) -- Save a PDF document output format PDF
+- [`save-the-PDF-document-output-format-PDF.cs`](./save-the-PDF-document-output-format-PDF.cs) -- Save the PDF document output format PDF
+- [`save-the-document-to-a-file-stream-or-memory-buffer-in-various-formats-input-format-PDF-output.cs`](./save-the-document-to-a-file-stream-or-memory-buffer-in-various-formats-input-format-PDF-output.cs) -- Save the document to a file stream or memory buffer in various formats input format PDF output
+- [`save-the-document-using-doc.Save-output.pdf-output-format-PDF.cs`](./save-the-document-using-doc.Save-output.pdf-output-format-PDF.cs) -- Save the document using doc.Save output.pdf output format PDF
+- [`save-the-merged-PDF-document-output-format-PDF.cs`](./save-the-merged-PDF-document-output-format-PDF.cs) -- Save the merged PDF document output format PDF
+- [`set-font-properties-in-a-PDF-input-format-PDF.cs`](./set-font-properties-in-a-PDF-input-format-PDF.cs) -- Set font properties in a PDF input format PDF
+- [`set-heading-levels-in-a-PDF-input-format-PDF.cs`](./set-heading-levels-in-a-PDF-input-format-PDF.cs) -- Set heading levels in a PDF input format PDF
+- [`set-layer-visibility-to-hidden-input-format-PDF.cs`](./set-layer-visibility-to-hidden-input-format-PDF.cs) -- Set layer visibility to hidden input format PDF
+- [`split-a-PDF-document-input-format-PDF.cs`](./split-a-PDF-document-input-format-PDF.cs) -- Split a PDF document input format PDF
+- [`split-a-PDF-document-into-parts-input-format-PDF.cs`](./split-a-PDF-document-into-parts-input-format-PDF.cs) -- Split a PDF document into parts input format PDF
+- [`work-with-PDF-layers-input-format-PDF.cs`](./work-with-PDF-layers-input-format-PDF.cs) -- Work with PDF layers input format PDF
+- [`work-with-colors-in-a-PDF-input-format-PDF.cs`](./work-with-colors-in-a-PDF-input-format-PDF.cs) -- Work with colors in a PDF input format PDF
+- [`work-with-headings-in-a-PDF-input-format-PDF.cs`](./work-with-headings-in-a-PDF-input-format-PDF.cs) -- Work with headings in a PDF input format PDF
 
 ## See Also
 

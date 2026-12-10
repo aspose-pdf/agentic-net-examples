@@ -1,0 +1,167 @@
+{
+  "category": "Working with XML",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-10T06:41:55Z",
+  "examples": {
+    "Apply-XSLT-transformation-to-convert-an-XML-file-into-a-PDF-document-taking-XML-as-input-and-produc": {
+      "title": "Apply Xslt Transformation To Convert An Xml File Into A Pdf Document Taking Xml As Input And Produc",
+      "filename": "Apply-XSLT-transformation-to-convert-an-XML-file-into-a-PDF-document-taking-XML-as-input-and-produc.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Bind-XML-data-to-a-PDF-template-and-generate-a-PDF-document-accepting-XML-input-and-producing-PDF-o": {
+      "title": "Bind Xml Data To A Pdf Template And Generate A Pdf Document Accepting Xml Input And Producing Pdf O",
+      "filename": "Bind-XML-data-to-a-PDF-template-and-generate-a-PDF-document-accepting-XML-input-and-producing-PDF-o.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-PDF-document-from-an-XML-source-converting-XML-input-into-a-PDF-output-file": {
+      "title": "Create A Pdf Document From An Xml Source Converting Xml Input Into A Pdf Output File",
+      "filename": "Create-a-PDF-document-from-an-XML-source-converting-XML-input-into-a-PDF-output-file.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-PDF-file-from-XML-data-using-the-defined-PDF-XML-schema-producing-PDF-output": {
+      "title": "Create A Pdf File From Xml Data Using The Defined Pdf Xml Schema Producing Pdf Output",
+      "filename": "Create-a-PDF-file-from-XML-data-using-the-defined-PDF-XML-schema-producing-PDF-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-PDF-file-from-XSL-FO-markup-by-processing-XSL-FO-input-and-producing-PDF-output": {
+      "title": "Create A Pdf File From Xsl Fo Markup By Processing Xsl Fo Input And Producing Pdf Output",
+      "filename": "Create-a-PDF-file-from-XSL-FO-markup-by-processing-XSL-FO-input-and-producing-PDF-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Create-a-page-definition-by-providing-an-XML-configuration-that-specifies-page-dimensions-margins": {
+      "title": "Create A Page Definition By Providing An Xml Configuration That Specifies Page Dimensions Margins",
+      "filename": "Create-a-page-definition-by-providing-an-XML-configuration-that-specifies-page-dimensions-margins.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Generate-a-PDF-document-from-an-XML-source-applying-an-XSLT-stylesheet-using-XML-as-input-and-produ": {
+      "title": "Generate A Pdf Document From An Xml Source Applying An Xslt Stylesheet Using Xml As Input And Produ",
+      "filename": "Generate-a-PDF-document-from-an-XML-source-applying-an-XSLT-stylesheet-using-XML-as-input-and-produ.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-a-Table-element-into-an-existing-XML-document-adhering-to-the-XML-schema": {
+      "title": "Insert A Table Element Into An Existing Xml Document Adhering To The Xml Schema",
+      "filename": "Insert-a-Table-element-into-an-existing-XML-document-adhering-to-the-XML-schema.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-an-HtmlFragment-element-into-the-target-XML-file-adhering-to-correct-XML-formatting-conventi": {
+      "title": "Insert An Htmlfragment Element Into The Target Xml File Adhering To Correct Xml Formatting Conventi",
+      "filename": "Insert-an-HtmlFragment-element-into-the-target-XML-file-adhering-to-correct-XML-formatting-conventi.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Insert-graphic-elements-onto-a-page-by-supplying-an-XML-definition-that-specifies-their-properties": {
+      "title": "Insert Graphic Elements Onto A Page By Supplying An Xml Definition That Specifies Their Properties",
+      "filename": "Insert-graphic-elements-onto-a-page-by-supplying-an-XML-definition-that-specifies-their-properties.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Modify-XML-nodes-at-runtime-by-programmatically-updating-content-while-maintaining-a-valid-XML-struc": {
+      "title": "Modify Xml Nodes At Runtime By Programmatically Updating Content While Maintaining A Valid Xml Struc",
+      "filename": "Modify-XML-nodes-at-runtime-by-programmatically-updating-content-while-maintaining-a-valid-XML-struc.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Read-an-XML-file-from-the-given-location-and-parse-its-contents-according-to-the-XML-schema": {
+      "title": "Read An Xml File From The Given Location And Parse Its Contents According To The Xml Schema",
+      "filename": "Read-an-XML-file-from-the-given-location-and-parse-its-contents-according-to-the-XML-schema.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Specify-the-image-directory-when-converting-XML-to-PDF-using-XML-as-input-and-PDF-as-output": {
+      "title": "Specify The Image Directory When Converting Xml To Pdf Using Xml As Input And Pdf As Output",
+      "filename": "Specify-the-image-directory-when-converting-XML-to-PDF-using-XML-as-input-and-PDF-as-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Transform-XML-data-using-XSLT-to-generate-a-PDF-document-as-the-final-output": {
+      "title": "Transform Xml Data Using Xslt To Generate A Pdf Document As The Final Output",
+      "filename": "Transform-XML-data-using-XSLT-to-generate-a-PDF-document-as-the-final-output.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Transform-XSL-FO-markup-and-parameters-into-a-PDF-file-producing-PDF-output-from-XSL-FO-input": {
+      "title": "Transform Xsl Fo Markup And Parameters Into A Pdf File Producing Pdf Output From Xsl Fo Input",
+      "filename": "Transform-XSL-FO-markup-and-parameters-into-a-PDF-file-producing-PDF-output-from-XSL-FO-input.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    },
+    "Transform-the-XML-file-to-PDF-by-applying-an-XSL-stylesheet-that-generates-an-HTML-layout-before-ren": {
+      "title": "Transform The Xml File To Pdf By Applying An Xsl Stylesheet That Generates An Html Layout Before Ren",
+      "filename": "Transform-the-XML-file-to-PDF-by-applying-an-XSL-stylesheet-that-generates-an-HTML-layout-before-ren.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-10T06:41:55Z",
+      "status": "verified"
+    }
+  }
+}
