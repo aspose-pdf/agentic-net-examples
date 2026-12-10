@@ -1,3 +1,10 @@
+// Replace Specific Images on a PDF Page with JPEGs
+//
+// Demonstrates loading a PDF, locating images on a specific page, and replacing selected images by
+// index with external JPEG files before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

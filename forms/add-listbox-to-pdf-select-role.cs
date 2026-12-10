@@ -1,3 +1,10 @@
+// Add ListBox Form Field to PDF and Preselect a Role
+//
+// Demonstrates how to create a PDF, add a ListBox form field with role options, set the default
+// selected item, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

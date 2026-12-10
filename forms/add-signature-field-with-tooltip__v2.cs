@@ -1,3 +1,10 @@
+// Add Signature Field with Tooltip to PDF
+//
+// Demonstrates how to create a PDF, add a signature form field named 'Approval', set a tooltip via
+// the AlternateName property, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

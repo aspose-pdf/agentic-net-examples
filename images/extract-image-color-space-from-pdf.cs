@@ -1,3 +1,11 @@
+// Extract Image Color Space from PDF
+//
+// Loads a PDF, uses ImagePlacementAbsorber to locate images, obtains each image's color space (via
+// reflection for version compatibility), and writes the page number, position and color space to a
+// text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

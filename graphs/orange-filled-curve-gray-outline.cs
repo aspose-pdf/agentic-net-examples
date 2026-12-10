@@ -1,3 +1,10 @@
+// Create PDF with Orange Filled Curve and Gray Outline
+//
+// Demonstrates how to add a 400×250 graph with a border to a PDF, draw a Bezier curve filled with
+// orange and outlined in gray, and save the result as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

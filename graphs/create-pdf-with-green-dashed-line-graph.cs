@@ -1,3 +1,10 @@
+// Create PDF with Green Dashed Line Graph
+//
+// Demonstrates how to generate a PDF, add a 300×300 graph, draw a green line with a 3‑3 dash
+// pattern, and save it as GreenDashLine.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Set PDF Viewer Preferences via JavaScript (Hide Toolbar & Menu Bar)
+//
+// Demonstrates how to assign a JavaScript OpenAction to a PDF using Aspose.Pdf so that the toolbar
+// and menu bar are hidden when the document opens.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

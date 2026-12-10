@@ -1,3 +1,10 @@
+// Add Page Numbers to PDF Using Aspose.Pdf
+//
+// Demonstrates loading a PDF, iterating through its pages, adding a page number as a TextFragment
+// with Arial 16pt font, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create Transparent Red Ellipse in PDF
+//
+// Demonstrates adding a Graph to a PDF page and drawing an ellipse with a 50% transparent red fill
+// using Color.FromArgb.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

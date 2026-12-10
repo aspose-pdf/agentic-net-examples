@@ -1,3 +1,10 @@
+// Resize PDF Page Width and Add Image Overlay
+//
+// Demonstrates how to change the width of a specific PDF page and overlay an image on that page
+// using Aspose.Pdf, then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Teal Dashed Line to PDF Graph
+//
+// The example creates a PDF document, adds a 400×250 graph, draws a teal line with a dash pattern
+// and a dash phase of 21, and saves the file as TealDashPhase21Line.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

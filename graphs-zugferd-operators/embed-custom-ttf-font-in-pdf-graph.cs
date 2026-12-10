@@ -1,3 +1,10 @@
+// Embed Custom TrueType Font in PDF Graph
+//
+// Demonstrates registering a custom TrueType font and embedding it in a PDF that contains a graph,
+// ensuring titles and legends render correctly on all devices.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export PDF Annotations to XFDF
+//
+// Shows how to load a PDF with Aspose.Pdf and save only its annotations to an XFDF (FDF) file for
+// external processing or archiving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

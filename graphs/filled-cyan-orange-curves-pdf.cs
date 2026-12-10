@@ -1,3 +1,10 @@
+// Create PDF with Filled Cyan and Orange Curves
+//
+// Demonstrates how to generate a PDF, add a 400×300 graph, draw two closed Line shapes filled with
+// cyan and orange colors, and save the document as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Set XFA Fields in PDF
+//
+// Loads a PDF document, assigns values to XFA form fields using the indexer syntax, and saves the
+// updated file as xfa_set.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

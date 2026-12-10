@@ -1,3 +1,10 @@
+// Add Radio Button Field to PDF Form
+//
+// Demonstrates creating a PDF, adding a radio‑button group named 'Priority' with High, Medium, and
+// Low options, setting the default selection, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

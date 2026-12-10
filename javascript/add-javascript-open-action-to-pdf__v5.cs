@@ -1,3 +1,10 @@
+// Add JavaScript Open Action to PDF
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, assign a JavaScript action that sets viewer
+// preferences (zoom and full‑screen mode) to run on document open, and save the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

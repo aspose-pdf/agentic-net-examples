@@ -1,3 +1,10 @@
+// Extract Image Dimensions from PDF and Save to CSV
+//
+// Opens a PDF, iterates over each page's images, reads their width, height and resolution,
+// estimates a size value, and writes the data to a CSV report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

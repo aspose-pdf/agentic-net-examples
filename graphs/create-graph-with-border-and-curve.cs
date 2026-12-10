@@ -1,3 +1,10 @@
+// Create Graph with Border and Curve in PDF
+//
+// Demonstrates how to generate a PDF, add a 500×200 graph with a solid black border and a blue
+// Bézier curve, and save it as GraphBorderCurve.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Remove InitScript JavaScript from PDF
+//
+// Loads a PDF using Aspose.Pdf, removes the JavaScript entry with key "InitScript", and saves the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

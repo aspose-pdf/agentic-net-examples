@@ -1,3 +1,10 @@
+// Add a Teal Filled Curve without Border to a 250×350 Graph
+//
+// Demonstrates how to create a 250×350 graph in a PDF, insert a teal‑filled Bezier curve without a
+// stroke, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Remove Images from PDF and Detect Remaining Text
+//
+// The example loads a PDF, removes all embedded images from each page, then checks whether any
+// textual content remains and writes the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

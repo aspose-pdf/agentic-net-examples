@@ -1,3 +1,11 @@
+// Extract Image Metadata from PDF using ImagePlacementAbsorber
+//
+// The example opens a PDF, uses ImagePlacementAbsorber to collect all image placements, extracts
+// each image's name, size in points, DPI, and calculates pixel dimensions, then writes a detailed
+// JSON report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

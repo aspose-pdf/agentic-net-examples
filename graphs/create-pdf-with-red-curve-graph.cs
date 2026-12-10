@@ -1,3 +1,10 @@
+// Create PDF with Red Curve Graph
+//
+// Demonstrates how to generate a PDF, add a 250×400 graph, draw a red Bezier curve on it, and save
+// the document as RedCurve.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

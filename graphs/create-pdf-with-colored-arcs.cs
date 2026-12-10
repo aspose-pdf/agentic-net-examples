@@ -1,3 +1,10 @@
+// Create PDF with Colored Arcs
+//
+// Demonstrates how to create a Graph, add multiple Arc shapes with different start angles and
+// colors, and save the result as a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

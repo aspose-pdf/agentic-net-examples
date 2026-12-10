@@ -1,3 +1,10 @@
+// Render PDF Pages to High-Resolution PNG with Anti-Aliasing
+//
+// Shows how to load a PDF using Aspose.Pdf, set a high DPI resolution, and export each page as a
+// PNG image, taking advantage of the renderer's built-in anti-aliasing for smoother graphics.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

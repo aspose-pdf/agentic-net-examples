@@ -1,3 +1,10 @@
+// Set Custom Tab Leader Style for PDF Table of Contents
+//
+// Demonstrates how to insert a TOC page, configure a custom tab‑leader (dash) for TOC entries, and
+// save the updated PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

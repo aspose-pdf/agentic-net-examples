@@ -1,3 +1,10 @@
+// Unset Checkbox and Add Tooltip to PDF Form
+//
+// Loads a PDF, accesses a checkbox form field, clears its checked state, sets a tooltip via the
+// AlternateName property, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

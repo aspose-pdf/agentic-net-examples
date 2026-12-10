@@ -1,3 +1,10 @@
+// Fill AcroForm Fields in PDF with Sample Data
+//
+// Demonstrates loading a PDF that contains AcroForm fields, populating each field with example
+// values based on its type, and saving the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

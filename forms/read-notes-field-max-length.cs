@@ -1,3 +1,10 @@
+// Read TextBox Field Max Length and Save to File
+//
+// Loads a PDF, locates a TextBox form field named "notes", retrieves its maximum character limit,
+// writes that limit to a text file, and saves the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

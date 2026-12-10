@@ -1,3 +1,10 @@
+// Extract Image Alt Text from PDF Page 5
+//
+// Loads a PDF, accesses the fifth page, retrieves the alternative text of the first image (using
+// reflection to support multiple Aspose.Pdf versions), and saves the result as a JSON document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

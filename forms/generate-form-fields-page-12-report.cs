@@ -1,3 +1,10 @@
+// Generate Report of PDF Form Fields on Page 12
+//
+// Loads a PDF, enumerates all form fields, extracts those located on page 12, writes their names
+// and types to a text report, and saves the unchanged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Adjust PDF Margins and Add Numbered Heading
+//
+// Demonstrates how to set custom left, right, top, and bottom margins for all pages of a PDF, then
+// add a bold numbered heading on the first page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

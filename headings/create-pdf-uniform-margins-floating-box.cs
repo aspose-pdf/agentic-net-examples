@@ -1,3 +1,10 @@
+// Create PDF with Uniform Margins and Heading in Floating Box
+//
+// Demonstrates creating a PDF, applying the same margins to all pages, adding a heading inside an
+// absolute‑positioned floating box, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

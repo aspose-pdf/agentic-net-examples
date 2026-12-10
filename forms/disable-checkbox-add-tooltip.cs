@@ -1,3 +1,10 @@
+// Disable Checkbox Field and Add Tooltip in PDF
+//
+// Demonstrates loading a PDF, locating a checkbox form field, unchecking it, setting a tooltip via
+// the AlternateName property, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

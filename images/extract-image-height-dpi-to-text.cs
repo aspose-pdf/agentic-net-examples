@@ -1,3 +1,10 @@
+// Extract Image Height and DPI from PDF and Write to Text
+//
+// The example opens a PDF with Aspose.Pdf, iterates over each page's images, reads each image's
+// height and vertical resolution (DPI), multiplies them, and saves the results to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

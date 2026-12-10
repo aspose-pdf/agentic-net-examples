@@ -1,3 +1,10 @@
+// Remove JavaScript from PDF
+//
+// Loads a PDF, enumerates any embedded JavaScript actions via Document.JavaScript.Keys, removes
+// each script, and saves the cleaned PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

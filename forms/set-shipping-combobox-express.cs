@@ -1,3 +1,10 @@
+// Set Shipping ComboBox to Express in PDF Form
+//
+// Loads a PDF form, finds the 'Shipping' ComboBox field, sets its selected value to 'Express' and
+// adds a tooltip via the AlternateName property, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

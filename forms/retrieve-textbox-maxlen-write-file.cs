@@ -1,3 +1,10 @@
+// Retrieve TextBox Max Length and Write to File
+//
+// Shows how to load a PDF with Aspose.Pdf, get the MaxLen property of a TextBox form field named
+// "securityQuestion", save that limit to a text file, and then save the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

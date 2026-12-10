@@ -1,3 +1,10 @@
+// Add TextBoxField with Tooltip to PDF
+//
+// Creates a new PDF document, adds a TextBoxField named 'ProjectID' with a tooltip and default
+// value, and saves it as ProjectIDForm.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

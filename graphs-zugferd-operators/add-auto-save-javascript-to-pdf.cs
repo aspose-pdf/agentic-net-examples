@@ -1,3 +1,10 @@
+// Add Auto‑Save JavaScript to PDF
+//
+// Shows how to embed a document‑level JavaScript action that automatically saves the PDF at defined
+// intervals using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

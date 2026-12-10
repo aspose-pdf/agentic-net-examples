@@ -1,3 +1,10 @@
+// Add Page-Level JavaScript Alert to PDF
+//
+// Shows how to embed a page‑level JavaScript action that displays an alert when the user navigates
+// to a specific page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

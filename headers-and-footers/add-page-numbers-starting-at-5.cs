@@ -1,3 +1,10 @@
+// Add Page Numbers Starting at 5 to PDF
+//
+// Demonstrates how to load a PDF, create a PageNumberStamp with a custom starting number, apply it
+// to every page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

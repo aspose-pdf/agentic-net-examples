@@ -1,3 +1,10 @@
+// Create PDF with Dashed Magenta Rectangle
+//
+// Demonstrates how to generate a PDF, add a Graph, and draw a rectangle with a magenta fill and a
+// black dashed border using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

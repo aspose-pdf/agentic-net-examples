@@ -1,3 +1,10 @@
+// Add Custom Menu Item to PDF via JavaScript
+//
+// Demonstrates loading a PDF with Aspose.Pdf, injecting a JavaScript OpenAction that registers a
+// custom Tools menu item, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

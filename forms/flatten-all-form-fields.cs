@@ -1,3 +1,10 @@
+// Flatten All Form Fields in a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, flattening each form field so it becomes part of the
+// page content, and saving the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

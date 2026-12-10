@@ -1,3 +1,10 @@
+// Clear Typewriter Form Text on Page 23
+//
+// Demonstrates loading a PDF, locating page 23, extracting all text fragments with
+// TextFragmentAbsorber, clearing their content, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

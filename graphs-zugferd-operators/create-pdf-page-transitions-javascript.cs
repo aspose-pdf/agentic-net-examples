@@ -1,3 +1,10 @@
+// Create PDF with Page Transition Effects via JavaScript
+//
+// Shows how to add different page transition styles and durations to each PDF page by attaching a
+// JavaScript action that calls this.setPageTransition.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations; // JavascriptAction lives here

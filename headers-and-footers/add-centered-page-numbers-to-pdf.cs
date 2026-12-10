@@ -1,3 +1,10 @@
+// Add Centered Page Numbers to PDF
+//
+// Demonstrates loading a PDF, creating a PageNumberStamp with centered horizontal alignment,
+// applying it to every page, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

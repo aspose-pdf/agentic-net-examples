@@ -1,3 +1,10 @@
+// Create Empty PDF with AcroForm
+//
+// Shows how to create a new PDF document, add a page to ensure it is not completely empty, keep the
+// automatically instantiated empty AcroForm, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

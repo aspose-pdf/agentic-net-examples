@@ -1,3 +1,10 @@
+// Replace PDF Image with TIFF using Aspose.Pdf
+//
+// Loads a PDF, locates the fifth image on page three, replaces it with a TIFF file, and saves the
+// modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

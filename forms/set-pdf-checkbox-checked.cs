@@ -1,3 +1,10 @@
+// Set PDF Checkbox Field to Checked
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating a checkbox form field by name, marking it as
+// checked, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

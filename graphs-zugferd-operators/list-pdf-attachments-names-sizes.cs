@@ -1,3 +1,10 @@
+// List PDF Attachments and Their Sizes
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, enumerate its embedded files, and output each
+// attachment's name and byte size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

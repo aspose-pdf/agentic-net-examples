@@ -1,3 +1,10 @@
+// Flatten First PDF Layer Using Aspose.Pdf
+//
+// Loads a PDF, accesses its optional content groups (layers) via reflection, flattens the first
+// layer with true, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

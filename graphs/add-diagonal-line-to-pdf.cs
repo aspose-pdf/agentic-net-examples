@@ -1,3 +1,10 @@
+// Add a Diagonal Line to a PDF Page
+//
+// Shows how to open an existing PDF, draw a line from (50,50) to (350,350) using
+// Aspose.Pdf.Drawing.Graph and Line, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

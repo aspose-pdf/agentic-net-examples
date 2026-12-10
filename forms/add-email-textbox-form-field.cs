@@ -1,3 +1,10 @@
+// Add Email TextBox Form Field to PDF
+//
+// Shows how to create a new PDF, insert a TextBox form field named 'Email' with a tooltip, and save
+// the document as EmailForm.pdf using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

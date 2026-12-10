@@ -1,3 +1,10 @@
+// Lock First Layer of First PDF Page Using Aspose.Pdf
+//
+// Demonstrates loading a PDF with Aspose.Pdf, accessing the first page's first layer, locking it
+// via reflection, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

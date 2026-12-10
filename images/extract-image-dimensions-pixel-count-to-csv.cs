@@ -1,3 +1,10 @@
+// Extract Image Dimensions and Pixel Count from PDF to CSV
+//
+// The example opens a PDF, iterates over each page's image resources, calculates the pixel count
+// from width and height, and writes the results to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

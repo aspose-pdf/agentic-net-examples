@@ -1,3 +1,11 @@
+// Save PDF as a Single Layer Using MemoryStream
+//
+// The example loads a PDF (creating a minimal placeholder if missing), saves the entire document to
+// a memory stream, and writes that stream to a file named Layer_0.pdf, illustrating a fallback
+// approach when layer handling is not available.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

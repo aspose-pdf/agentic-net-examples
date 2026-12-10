@@ -1,3 +1,10 @@
+// Set ListBox Selected Item in PDF Form
+//
+// The example loads a PDF document, retrieves the ListBox form field named 'Categories', sets its
+// selected item to the fourth entry, and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

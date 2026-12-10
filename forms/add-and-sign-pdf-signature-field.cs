@@ -1,3 +1,11 @@
+// Add and Sign a Signature Field in PDF
+//
+// The example creates a PDF document, adds a signature field named 'Contract', sets a tooltip,
+// configures signing parameters using a self‑signed certificate, signs the field, and saves the
+// signed PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

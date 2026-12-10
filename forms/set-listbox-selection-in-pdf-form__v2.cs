@@ -1,3 +1,10 @@
+// Set ListBox Selection in PDF Form
+//
+// Loads a PDF form, locates the ListBox field named "Rating", selects the fifth item, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

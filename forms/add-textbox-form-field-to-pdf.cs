@@ -1,3 +1,10 @@
+// Add TextBox Form Field to PDF
+//
+// Demonstrates how to create a new PDF document, place a TextBox form field with a tooltip on a
+// page, and save the file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

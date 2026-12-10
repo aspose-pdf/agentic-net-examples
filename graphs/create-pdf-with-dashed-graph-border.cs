@@ -1,3 +1,10 @@
+// Create PDF with Dashed Graph Border
+//
+// Shows how to generate a PDF, add a 450 × 300 graph, apply a dash array of 5 5 to its border, and
+// save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

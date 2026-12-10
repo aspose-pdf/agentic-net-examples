@@ -1,3 +1,10 @@
+// Create PDF with Grouped Checkboxes and Set Default Selection
+//
+// Demonstrates how to generate a new PDF, add three checkbox form fields (OptionX, OptionY,
+// OptionZ), set OptionY as checked by default, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

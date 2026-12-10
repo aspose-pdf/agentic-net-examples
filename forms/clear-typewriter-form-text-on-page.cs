@@ -1,3 +1,10 @@
+// Clear Typewriter Form Text on Specific PDF Page
+//
+// Shows how to clear the values of TextBox (typewriter) form fields and erase visible text
+// fragments on page three of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

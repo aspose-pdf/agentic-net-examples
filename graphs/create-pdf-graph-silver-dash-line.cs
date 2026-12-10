@@ -1,3 +1,10 @@
+// Create PDF with Graph and Silver Dashed Line
+//
+// The example generates a PDF document, adds a 300×350 graph containing axes, three colored bars,
+// and a silver dashed line with a 22‑11 dash pattern, then saves it as SilverDashLine2211.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

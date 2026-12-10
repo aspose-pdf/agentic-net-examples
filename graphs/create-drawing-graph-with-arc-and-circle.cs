@@ -1,3 +1,10 @@
+// Create Drawing Graph with Arc and Circle
+//
+// Shows how to create a drawing graph, add an Arc and a Circle shape, and save the PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

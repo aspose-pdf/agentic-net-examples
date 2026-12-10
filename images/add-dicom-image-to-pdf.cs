@@ -1,3 +1,11 @@
+// Add DICOM Image to PDF with Alt Text
+//
+// Demonstrates loading an existing PDF, adding a new page, embedding a DICOM image using
+// Aspose.Pdf.Image with FileType Dicom, setting alternative text for the image, and saving the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

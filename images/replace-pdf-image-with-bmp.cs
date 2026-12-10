@@ -1,3 +1,10 @@
+// Replace PDF Image with BMP using Aspose.Pdf
+//
+// Demonstrates loading a PDF, locating the third image on the second page, replacing it with a BMP
+// file, and saving the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

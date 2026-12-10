@@ -1,3 +1,10 @@
+// Create PDF with Vertical Gradient Rectangle
+//
+// Demonstrates how to add a Graph to a PDF page, draw a rectangle with a vertical
+// white‑to‑light‑gray axial gradient fill, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

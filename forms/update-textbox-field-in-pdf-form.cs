@@ -1,3 +1,10 @@
+// Update TextBox Field in PDF Form
+//
+// Demonstrates loading a PDF form, locating a TextBoxField named 'Name', setting its value to
+// 'Bob', and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

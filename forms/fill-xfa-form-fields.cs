@@ -1,3 +1,10 @@
+// Fill XFA Form Fields in PDF with Sample Values
+//
+// Demonstrates how to enumerate XFA form fields in a PDF, assign sample data to each field, and
+// save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

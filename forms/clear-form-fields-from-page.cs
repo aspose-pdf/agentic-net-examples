@@ -1,3 +1,10 @@
+// Clear All Form Fields from a Specific PDF Page
+//
+// Demonstrates loading a PDF, checking for at least four pages, clearing all form fields on page
+// four, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

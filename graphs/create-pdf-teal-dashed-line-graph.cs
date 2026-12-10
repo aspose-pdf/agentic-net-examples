@@ -1,3 +1,10 @@
+// Create PDF with Teal Dashed Line in Graph
+//
+// Shows how to generate a PDF, add a 250 × 300 graph, draw a teal line with a dash phase of 26
+// inside the graph, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

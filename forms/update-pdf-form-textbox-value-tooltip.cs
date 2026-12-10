@@ -1,3 +1,10 @@
+// Update PDF Form TextBox Value and Tooltip
+//
+// The example loads an existing PDF, accesses the TextBox form field named 'Amount', sets its value
+// to '1000' and adds a tooltip via the AlternateName property, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

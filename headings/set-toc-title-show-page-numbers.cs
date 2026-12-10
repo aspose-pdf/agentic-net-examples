@@ -1,3 +1,10 @@
+// Set Table of Contents Title and Show Page Numbers in PDF
+//
+// Loads a PDF with Aspose.Pdf, uses reflection to access the TocInfo object, sets its Title to
+// "Index" and enables page numbers, then saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

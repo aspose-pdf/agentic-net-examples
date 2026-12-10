@@ -1,3 +1,10 @@
+// Add Positioned Orange Rectangle to PDF
+//
+// Demonstrates how to create a PDF, place a Graph at specific coordinates, and draw a solid orange
+// rectangle inside it.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

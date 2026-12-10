@@ -1,3 +1,10 @@
+// Draw Pie Chart with Low‑Level PDF Operators
+//
+// Shows how to generate a simple pie chart in a PDF by using Aspose.Pdf low‑level graphics
+// operators to draw colored slices based on sales percentages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Operators;

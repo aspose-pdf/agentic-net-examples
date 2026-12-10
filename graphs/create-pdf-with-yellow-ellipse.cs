@@ -1,3 +1,10 @@
+// Create PDF with Yellow Ellipse and Alert Text
+//
+// Shows how to use Aspose.Pdf to add a Graph, draw a yellow-filled ellipse, place centered "Alert"
+// text inside it, and save the result as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

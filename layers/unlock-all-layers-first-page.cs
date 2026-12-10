@@ -1,3 +1,10 @@
+// Unlock All Layers on First PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate over the layers on the first page, unlock any
+// locked layers, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace

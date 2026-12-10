@@ -1,3 +1,11 @@
+// Remove Typewriter Form Text from PDF Page Using TextFragmentAbsorber
+//
+// The example loads a PDF, captures all text fragments on the second page with
+// TextFragmentAbsorber, clears their text to erase typewriter form entries, and saves the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

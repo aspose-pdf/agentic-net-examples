@@ -1,3 +1,10 @@
+// Add Image with Fixed Width to PDF Page
+//
+// Demonstrates loading a PDF, inserting a JPEG image onto page 2, setting its width to 180 points,
+// and saving the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

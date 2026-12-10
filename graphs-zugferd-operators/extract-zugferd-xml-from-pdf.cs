@@ -1,3 +1,10 @@
+// Extract ZUGFeRD XML from PDF
+//
+// Shows how to locate the embedded ZUGFeRD XML attachment inside a PDF using Aspose.Pdf and save it
+// to a local file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Replace PDF Images with a New Image Stream
+//
+// Loads a PDF, iterates through each page and image, replaces every image with a new JPEG stream at
+// quality 80, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

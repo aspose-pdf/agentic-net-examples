@@ -1,3 +1,10 @@
+// Set Alternative Text for All Images in a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through each page and its images, assigning
+// identical alternative text to every image, and saving the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

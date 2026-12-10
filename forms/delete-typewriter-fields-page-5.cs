@@ -1,3 +1,10 @@
+// Delete Typewriter TextBox Fields on Page 5
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating TextBox (typewriter) form fields on a
+// specific page, removing them, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Create PDF with Coral Dashed Line in Graph
+//
+// The example creates a PDF document, adds a 350×300 graph, draws a coral‑colored line with a dash
+// pattern of 24 on / 8 off, and saves the file as CoralDashLine248.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

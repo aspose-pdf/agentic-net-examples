@@ -1,3 +1,10 @@
+// Set Font, Size, and Color for a PDF TextBox Field
+//
+// Loads a PDF, locates a TextBox form field, applies Georgia 12‑pt purple font using
+// DefaultAppearance, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

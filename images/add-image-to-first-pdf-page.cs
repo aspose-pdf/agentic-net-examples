@@ -1,3 +1,10 @@
+// Add Image to First PDF Page
+//
+// Loads a PDF, inserts an image onto page 1 at a specified rectangle, and saves the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

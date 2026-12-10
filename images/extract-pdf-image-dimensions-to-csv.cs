@@ -1,3 +1,10 @@
+// Extract PDF Image Dimensions and Apply Scaling Factor
+//
+// Loads a PDF, iterates over each embedded image, calculates scaled dimensions using a factor, and
+// writes the original and new sizes to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

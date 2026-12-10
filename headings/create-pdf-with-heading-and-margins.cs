@@ -1,3 +1,10 @@
+// Create PDF with Heading and Custom Margins
+//
+// Shows how to create a PDF document, set page margins, add a centered bold heading using a
+// TextFragment, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

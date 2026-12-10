@@ -1,3 +1,10 @@
+// Set Document Open JavaScript in PDF
+//
+// Loads a PDF file, assigns a new document‑level JavaScript action (the InitScript) using
+// Aspose.PDF, and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

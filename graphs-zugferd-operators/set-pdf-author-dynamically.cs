@@ -1,3 +1,10 @@
+// Set PDF Author to Current System User
+//
+// Demonstrates loading a PDF with Aspose.Pdf, retrieving the current OS user name, setting the
+// Author metadata property, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

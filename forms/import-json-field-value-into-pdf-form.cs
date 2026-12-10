@@ -1,3 +1,10 @@
+// Import JSON Field Value into PDF Form Field
+//
+// Loads a PDF, reads a field value from a JSON MemoryStream, and sets the value of a specified
+// AcroForm text box field before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

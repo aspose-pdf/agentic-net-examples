@@ -1,3 +1,10 @@
+// Add Radio Button Field to PDF
+//
+// Shows how to create a PDF, add a radio button group named 'Payment' with options Cash, Card, and
+// Online, set the default selection, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

@@ -1,3 +1,10 @@
+// Extract Image Information from PDF using ImagePlacementAbsorber
+//
+// Loads a PDF, uses ImagePlacementAbsorber to collect all image placements, and extracts each
+// image's name, size, DPI, and page number into a JSON report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

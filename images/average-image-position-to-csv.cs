@@ -1,3 +1,10 @@
+// Calculate Average Image Position in PDF and Export to CSV
+//
+// The example loads a PDF, uses ImagePlacementAbsorber to collect all image locations, computes the
+// average X and Y coordinates of the image centers, and writes the result to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

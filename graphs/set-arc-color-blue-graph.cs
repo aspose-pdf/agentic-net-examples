@@ -1,3 +1,10 @@
+// Set Arc Color to Blue and Add to Graph in PDF
+//
+// Demonstrates how to create an Arc shape, set its stroke color to blue via GraphInfo, add it to a
+// Graph, and save the PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

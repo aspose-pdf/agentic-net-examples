@@ -1,3 +1,10 @@
+// Remove JavaScript Script from PDF by Key
+//
+// Demonstrates loading a PDF with Aspose.Pdf, checking for a JavaScript entry by its key, removing
+// it if present, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

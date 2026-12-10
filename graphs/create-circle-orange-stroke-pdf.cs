@@ -1,3 +1,10 @@
+// Create Circle with Orange Stroke in PDF
+//
+// Shows how to add a Graph to a PDF page, draw a Circle shape, set its stroke color to orange, and
+// save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

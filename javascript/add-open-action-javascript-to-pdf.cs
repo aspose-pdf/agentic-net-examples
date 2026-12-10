@@ -1,3 +1,10 @@
+// Add Open Action JavaScript to PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, adding a document‑level JavaScript action that alerts
+// the current page number, and saving the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

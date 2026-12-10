@@ -1,3 +1,10 @@
+// Customize TOC Line Dash Style in PDF
+//
+// Shows how to insert a Table of Contents page, configure its line dash style using
+// TocInfo.LineDash, and add headings that appear in the TOC before saving the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Hide TOC Page Numbers in PDF
+//
+// Shows how to hide page numbers in a PDF's Table of Contents by setting TocInfo.IsShowPageNumbers
+// to false and then saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

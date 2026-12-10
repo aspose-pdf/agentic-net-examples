@@ -1,3 +1,10 @@
+// Set Max Length of PDF TextBox Field
+//
+// Shows how to retrieve a TextBox form field from a PDF, set its maximum character length to 10
+// using the MaxLen property, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

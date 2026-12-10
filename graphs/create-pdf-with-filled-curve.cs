@@ -1,3 +1,10 @@
+// Create PDF with a Filled Blue Curve
+//
+// Demonstrates how to generate a PDF, add a 300×300 graph, define a cubic Bezier curve, fill it
+// with blue color, and save the document as FilledCurve.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

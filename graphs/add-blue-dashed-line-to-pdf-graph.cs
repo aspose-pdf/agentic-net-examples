@@ -1,3 +1,10 @@
+// Add Blue Dashed Line to PDF Graph
+//
+// The example creates a PDF document, adds a 300×250 graph, draws a blue line with a dash pattern
+// of 5 on / 25 off, and saves the file as BlueDashLine525.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

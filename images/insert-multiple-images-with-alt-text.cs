@@ -1,3 +1,10 @@
+// Insert Multiple Images with Alt Text into PDF
+//
+// Demonstrates adding two images in separate paragraphs to a PDF and assigning distinct alternative
+// text for accessibility using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

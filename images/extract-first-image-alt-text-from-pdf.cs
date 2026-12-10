@@ -1,3 +1,10 @@
+// Extract First Image Alt Text from PDF
+//
+// Loads a PDF, finds the first image on any page, retrieves its alternative (alt) text, and writes
+// that text to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

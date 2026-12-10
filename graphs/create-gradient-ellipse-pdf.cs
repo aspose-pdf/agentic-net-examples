@@ -1,3 +1,10 @@
+// Create Red-to-Yellow Gradient Ellipse in PDF
+//
+// Demonstrates how to draw an ellipse with a red‑to‑yellow axial gradient fill using Aspose.Pdf's
+// Graph API and save it as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

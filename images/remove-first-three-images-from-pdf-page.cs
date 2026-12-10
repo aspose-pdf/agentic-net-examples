@@ -1,3 +1,10 @@
+// Remove First Three Images from a PDF Page
+//
+// Demonstrates loading a PDF with Aspose.Pdf, deleting the first three images on the first page,
+// and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

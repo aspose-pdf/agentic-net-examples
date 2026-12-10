@@ -1,3 +1,10 @@
+// Add Document-Level JavaScript to PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, attaching a document‑level JavaScript action that
+// calculates a checksum, and saving the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

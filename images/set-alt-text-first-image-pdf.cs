@@ -1,3 +1,10 @@
+// Set Alternative Text for the First Image in a PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, locate the first image on any page, assign alternative
+// (alt) text to it, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

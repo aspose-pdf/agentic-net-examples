@@ -1,3 +1,10 @@
+// Add Header Image and Footer Text to PDF Pages
+//
+// Demonstrates loading a PDF, inserting a centered header image and a centered footer text on each
+// page, then saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

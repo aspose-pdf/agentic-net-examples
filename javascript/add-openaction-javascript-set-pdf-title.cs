@@ -1,3 +1,10 @@
+// Add OpenAction JavaScript to Set PDF Title
+//
+// Shows how to load a PDF with Aspose.Pdf, attach a JavaScript action that changes the document
+// title via the OpenAction, and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

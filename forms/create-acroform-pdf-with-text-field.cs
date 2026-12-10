@@ -1,3 +1,10 @@
+// Create AcroForm PDF with a Text Field and Max Length
+//
+// Demonstrates how to generate a PDF containing an AcroForm, add a TextBoxField named
+// "CustomerName" with a maximum length of 20 characters, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

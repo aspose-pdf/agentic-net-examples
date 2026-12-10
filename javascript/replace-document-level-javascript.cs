@@ -1,3 +1,9 @@
+// Replace Document-Level JavaScript in a PDF
+//
+// Loads a PDF, sets a new document‑level JavaScript action, and saves the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Silver Dashed Line and Chart Graph to PDF
+//
+// Demonstrates creating a PDF, inserting a 250 × 250 graph with a simple bar shape, and drawing a
+// silver dashed line (dash pattern 8 2) inside the graph, then saving as SilverDashLine82.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

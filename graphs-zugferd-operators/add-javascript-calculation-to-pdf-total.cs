@@ -1,3 +1,10 @@
+// Add JavaScript Calculation to PDF Form Total Field
+//
+// Demonstrates how to attach a JavaScript calculate action to a PDF form using Aspose.Pdf, summing
+// line‑item fields and displaying the total in a textbox field.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

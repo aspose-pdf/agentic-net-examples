@@ -1,3 +1,10 @@
+// Add Headings with Different Numbering Styles to PDF
+//
+// Demonstrates how to add a new page, set its margins, and insert three headings each using a
+// distinct NumberingStyle, then save the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

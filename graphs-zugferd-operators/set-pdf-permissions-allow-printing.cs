@@ -1,3 +1,10 @@
+// Set PDF Permissions for Printing Only
+//
+// Demonstrates how to encrypt a PDF with Aspose.Pdf, allowing only printing while disabling content
+// copying and annotation modifications.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF with Yellow Filled Rectangle and Black Border
+//
+// Demonstrates how to generate a PDF, add a full‑page Graph, and draw a rectangle shape with a
+// yellow fill and black border.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

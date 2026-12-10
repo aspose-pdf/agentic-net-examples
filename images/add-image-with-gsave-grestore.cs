@@ -1,3 +1,10 @@
+// Add Image with GSave and GRestore
+//
+// Shows how to push the graphics state using GSave, insert an image, then restore the state with
+// GRestore and save the PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

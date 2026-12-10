@@ -1,3 +1,10 @@
+// Add Yellow Filled Curve with Black Outline to PDF
+//
+// Demonstrates creating a PDF, adding a 400×300 graph, drawing a Bezier curve filled with yellow
+// and outlined in black, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

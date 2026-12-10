@@ -1,3 +1,10 @@
+// Add Magenta Filled Curve without Border to PDF
+//
+// Demonstrates how to create a PDF, add a 300×250 graph, and draw a magenta‑filled Bézier curve
+// with no border using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Populate PDF AcroForm from JSON and Modify a Field
+//
+// The example loads a PDF containing an AcroForm, fills its fields using name/value pairs from a
+// JSON file, updates a specific field, and saves the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

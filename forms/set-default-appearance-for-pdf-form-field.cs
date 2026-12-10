@@ -1,3 +1,10 @@
+// Set Default Appearance for PDF Form Field
+//
+// Loads a PDF, retrieves the TextBox form field named 'addressLine2', applies a Tahoma font (size
+// 8) with brown color via DefaultAppearance, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

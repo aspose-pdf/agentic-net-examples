@@ -1,3 +1,10 @@
+// Add Scaled Image to PDF Page 14
+//
+// Shows how to load a PDF with Aspose.Pdf, create an ImageStamp scaled to 50% on both axes, place
+// it on page 14, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Header with Text and Image and Page Numbers to PDF
+//
+// Demonstrates loading a PDF, inserting a header that contains both text and an image, adding
+// automatic page numbers with custom font, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

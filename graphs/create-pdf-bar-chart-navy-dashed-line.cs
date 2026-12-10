@@ -1,3 +1,10 @@
+// Create PDF with Bar Chart and Navy Dashed Line
+//
+// The example demonstrates how to generate a PDF, add a 300×300 bar chart using the Graph class,
+// and draw a navy colored dashed line with a 12‑4 dash pattern.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

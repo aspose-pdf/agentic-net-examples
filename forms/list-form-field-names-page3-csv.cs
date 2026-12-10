@@ -1,3 +1,10 @@
+// List Form Field Names on Page 3 to CSV
+//
+// Loads a PDF, extracts the names of form fields that reside on page three, and writes those names
+// to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

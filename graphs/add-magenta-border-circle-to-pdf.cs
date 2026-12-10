@@ -1,3 +1,10 @@
+// Add a Magenta Border Circle to PDF
+//
+// Shows how to load an existing PDF, create a Graph, add a Circle shape with a magenta stroke and
+// transparent fill, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

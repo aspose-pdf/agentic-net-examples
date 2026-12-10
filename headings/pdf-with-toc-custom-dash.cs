@@ -1,3 +1,10 @@
+// Create PDF with Table of Contents and Custom Dash Leaders
+//
+// Demonstrates how to insert a Table of Contents page, configure three heading levels with custom
+// dash separators, and add headings that automatically appear in the TOC using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

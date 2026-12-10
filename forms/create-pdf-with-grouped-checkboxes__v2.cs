@@ -1,3 +1,10 @@
+// Create PDF with Grouped Checkboxes and Labels
+//
+// Demonstrates how to generate a PDF, add multiple checkbox form fields, set their checked state,
+// and add text labels using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

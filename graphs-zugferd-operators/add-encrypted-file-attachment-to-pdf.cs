@@ -1,3 +1,10 @@
+// Encrypt PDF and Add Encrypted Attachment
+//
+// Shows how to embed a file into a PDF and encrypt the whole document (including the attachment)
+// with user and owner passwords using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

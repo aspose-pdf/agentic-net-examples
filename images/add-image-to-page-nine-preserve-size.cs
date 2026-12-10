@@ -1,3 +1,11 @@
+// Add Image to Page Nine While Preserving Original Dimensions
+//
+// Demonstrates loading a PDF, ensuring it has at least nine pages, retrieving the original pixel
+// size of an image, creating a matching rectangle, and inserting the image onto page nine before
+// saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

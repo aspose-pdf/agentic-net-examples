@@ -1,3 +1,10 @@
+// Embed DICOM Image with Alt Text into PDF
+//
+// Demonstrates how to create a PDF, embed a DICOM image, set alternative text for accessibility,
+// and save the document to a specified folder using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

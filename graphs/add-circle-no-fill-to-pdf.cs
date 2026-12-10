@@ -1,3 +1,10 @@
+// Add Circle Shape with No Fill to PDF
+//
+// Demonstrates how to create a PDF, add a Graph container, draw a circle with a dark green border
+// and transparent fill, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

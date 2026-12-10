@@ -1,3 +1,10 @@
+// Export AcroForm Data from PDF to JSON
+//
+// Shows how to read AcroForm fields from a PDF with Aspose.Pdf and write the collected values to a
+// formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

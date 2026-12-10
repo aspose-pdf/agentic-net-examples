@@ -1,3 +1,10 @@
+// Create Line Graph with Distinct Stroke Styles in PDF
+//
+// Shows how to generate a PDF line chart with three data series, each rendered with a different
+// stroke style (solid, dashed, dotted) using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

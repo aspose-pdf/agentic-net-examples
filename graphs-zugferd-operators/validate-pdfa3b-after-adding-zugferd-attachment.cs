@@ -1,3 +1,10 @@
+// Add ZUGFeRD XML Attachment and Validate PDF/A‑3U Compliance
+//
+// Demonstrates embedding a ZUGFeRD XML file into a PDF, converting the document to PDF/A‑3U, and
+// checking the resulting file for PDF/A compliance using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

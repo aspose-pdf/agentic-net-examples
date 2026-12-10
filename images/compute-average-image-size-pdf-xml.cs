@@ -1,3 +1,10 @@
+// Compute Average Image Size in PDF and Export to XML
+//
+// Opens a PDF, extracts all ImagePlacement objects, calculates the average image width and height,
+// and saves the averages to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

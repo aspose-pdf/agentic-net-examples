@@ -1,3 +1,9 @@
+// Set Graph Border to Navy and Save PDF
+//
+// Creates a PDF document, adds a graph with a navy-colored border on all sides, and saves the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Create PDF with Bordered Green Rectangle
+//
+// Demonstrates how to use Aspose.Pdf's Graph object to draw a rectangle with a green fill and black
+// border, add it to a page, and save the document as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

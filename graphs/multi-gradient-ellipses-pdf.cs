@@ -1,3 +1,10 @@
+// Create PDF with Multiple Gradient-Filled Ellipses
+//
+// Demonstrates how to add a Graph to a PDF page and draw three ellipses with axial gradient fills
+// at different positions, then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

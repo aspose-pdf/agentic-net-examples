@@ -1,3 +1,10 @@
+// Add a Checked Checkbox Form Field to a PDF
+//
+// Demonstrates how to create a new PDF document, add a checkbox form field named 'Subscribe', set
+// it to checked, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

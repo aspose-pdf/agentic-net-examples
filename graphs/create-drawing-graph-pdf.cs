@@ -1,3 +1,10 @@
+// Create Drawing Graph in PDF
+//
+// Demonstrates how to create a Graph with shapes and text, add it to a PDF page using Aspose.Pdf,
+// and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

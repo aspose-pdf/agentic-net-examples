@@ -1,3 +1,10 @@
+// Export AcroForm Data to XFDF
+//
+// Shows how to load a PDF containing an AcroForm and export its form field values to an XFDF file
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

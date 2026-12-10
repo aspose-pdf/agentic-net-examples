@@ -1,3 +1,10 @@
+// Insert Gray Line into PDF
+//
+// Demonstrates loading a PDF, creating a Graph, adding a gray line shape to a page, and saving the
+// modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

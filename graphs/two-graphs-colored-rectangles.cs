@@ -1,3 +1,10 @@
+// Create PDF with Two Graphs and Colored Rectangles Using Z-Order
+//
+// Demonstrates adding multiple Graph objects to a PDF page, drawing rectangles with different fill
+// colors, and controlling their rendering order with ZIndex.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

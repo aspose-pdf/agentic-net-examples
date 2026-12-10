@@ -1,3 +1,10 @@
+// Add Green Dashed Line to PDF Graph
+//
+// Creates a PDF document, adds a 400 × 250 graph, draws a green dashed line with a dash phase of 1,
+// and saves the file as GreenDashedLine.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

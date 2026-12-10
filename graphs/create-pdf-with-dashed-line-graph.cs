@@ -1,3 +1,10 @@
+// Create PDF with Dashed Line Graph
+//
+// Shows how to generate a PDF, add a 350×400 Graph, draw a line with dash pattern 3 2 inside it,
+// and save the document as DashedLine.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

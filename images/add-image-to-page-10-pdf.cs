@@ -1,3 +1,10 @@
+// Add Image to Page 10 of a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp sized to half the page,
+// placing it on page 10, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

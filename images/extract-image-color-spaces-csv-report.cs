@@ -1,3 +1,10 @@
+// Extract Image Color Spaces from PDF and Export CSV Report
+//
+// Loads a PDF, iterates each page to collect all placed images, determines each image's
+// colour‑space, and writes the results to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

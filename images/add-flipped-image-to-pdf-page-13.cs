@@ -1,3 +1,10 @@
+// Add Horizontally Flipped Image to PDF Page 13
+//
+// Shows how to load a PDF, create an ImageStamp, flip it horizontally using ZoomX, place it on page
+// 13, and save the modified document with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

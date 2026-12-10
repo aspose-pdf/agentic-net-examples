@@ -1,3 +1,10 @@
+// Remove Bates Numbering Artifacts from PDF Pages
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through each page, identifying artifacts
+// whose CustomSubtype is "BatesN", removing them, and saving the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

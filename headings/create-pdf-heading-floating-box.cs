@@ -1,3 +1,10 @@
+// Create PDF with Heading and Margin-Aligned Floating Box
+//
+// Demonstrates how to generate a PDF, set uniform page margins, add an automatically numbered
+// heading, and place a floating text box (TextStamp) that aligns with those margins.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

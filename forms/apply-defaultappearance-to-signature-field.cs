@@ -1,3 +1,10 @@
+// Apply DefaultAppearance to a PDF Signature Field
+//
+// Loads a PDF, locates a signature form field, sets its appearance to Courier New, size 11, gray
+// using DefaultAppearance, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

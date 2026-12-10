@@ -1,3 +1,10 @@
+// Extract Image Dimensions and Compute Diagonal from PDF
+//
+// Opens a PDF with Aspose.Pdf, iterates through each page's images, calculates the diagonal length
+// using the image width and height, and exports the data to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

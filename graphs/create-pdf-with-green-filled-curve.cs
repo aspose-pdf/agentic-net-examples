@@ -1,3 +1,10 @@
+// Create PDF with Green Filled Curve Graph
+//
+// Demonstrates how to generate a PDF, add a 250×250 graph, draw a Bezier curve and fill it with
+// solid green using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

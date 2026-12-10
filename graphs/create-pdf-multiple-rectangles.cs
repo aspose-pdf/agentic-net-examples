@@ -1,3 +1,10 @@
+// Create PDF with Multiple Overlapping Rectangles
+//
+// Demonstrates how to use Aspose.Pdf's Graph object to draw several solid‑color rectangles with
+// distinct Z‑order and save the result as a PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

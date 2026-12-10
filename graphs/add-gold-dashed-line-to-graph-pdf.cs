@@ -1,3 +1,10 @@
+// Add Gold Dashed Line to a 300×300 Graph in PDF
+//
+// Demonstrates how to create a PDF, insert a 300 × 300 graph, draw a gold dashed line inside it,
+// and save the document using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

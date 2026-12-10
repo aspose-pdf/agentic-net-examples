@@ -1,3 +1,10 @@
+// Remove JavaScript from PDF Document
+//
+// Demonstrates how to strip document‑level and annotation‑level JavaScript actions from a PDF using
+// Aspose.Pdf to improve security.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

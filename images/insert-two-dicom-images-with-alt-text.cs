@@ -1,3 +1,10 @@
+// Insert Two DICOM Images with Alt Text into PDF
+//
+// Demonstrates how to add two DICOM images as separate paragraphs on a single PDF page, assign
+// distinct alternative text for accessibility, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

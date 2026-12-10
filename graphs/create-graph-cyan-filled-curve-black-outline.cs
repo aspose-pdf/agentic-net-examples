@@ -1,3 +1,10 @@
+// Create a 400×300 Graph with Cyan Filled Curve and Black Outline
+//
+// Demonstrates adding a 400×300 Graph to a PDF, drawing a Bezier curve filled with cyan and
+// outlined in black, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

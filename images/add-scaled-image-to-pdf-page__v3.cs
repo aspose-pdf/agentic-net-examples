@@ -1,3 +1,10 @@
+// Add Scaled Image to PDF Page
+//
+// Loads a PDF, inserts a PNG image onto the first page with 50% scaling, and saves the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

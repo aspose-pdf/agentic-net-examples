@@ -1,3 +1,10 @@
+// Apply Stencil Mask to All Images in a PDF
+//
+// Loads a PDF, gathers every image placement with ImagePlacementAbsorber, applies a monochrome
+// stencil mask to each image, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

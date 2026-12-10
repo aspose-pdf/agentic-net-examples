@@ -1,3 +1,10 @@
+// Create PDF with a Red Rectangle Using Graph
+//
+// Demonstrates how to generate a PDF document, add a Graph as a drawing surface, and place a solid
+// red rectangle inside it using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

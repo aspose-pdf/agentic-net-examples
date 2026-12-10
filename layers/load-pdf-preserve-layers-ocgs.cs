@@ -1,3 +1,11 @@
+// Load PDF and Preserve Layers (OCGs)
+//
+// Demonstrates loading a PDF document with Aspose.Pdf and saving it while preserving existing
+// optional content groups (layers). The example shows the default behavior of Document.Save for OCG
+// retention.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF with Blue Ellipse and Text
+//
+// Demonstrates how to generate a PDF, add a Graph canvas, draw a blue ellipse and place a 'Hello
+// World' text fragment inside it using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

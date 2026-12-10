@@ -1,3 +1,11 @@
+// Export PDF Image Height and Resolution Product to CSV
+//
+// The example opens a PDF using Aspose.Pdf, iterates over each image on every page, retrieves the
+// image height, multiplies it by a vertical resolution (default 72 DPI), and writes the calculated
+// values to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

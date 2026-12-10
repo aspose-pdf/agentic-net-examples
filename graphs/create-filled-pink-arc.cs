@@ -1,3 +1,10 @@
+// Create a Filled Pink Arc in PDF
+//
+// Shows how to draw a full-circle arc, apply a pink fill color, and save the resulting PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

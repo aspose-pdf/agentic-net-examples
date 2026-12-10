@@ -1,3 +1,10 @@
+// Change AcroForm Field Font to Helvetica
+//
+// Shows how to set the default appearance of a TextBoxField in an AcroForm to Helvetica (size 12,
+// black) and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

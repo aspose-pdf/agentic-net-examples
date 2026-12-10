@@ -1,3 +1,10 @@
+// Add ListBox Form Field to PDF and Preselect an Option
+//
+// Creates a new PDF, adds a ListBox form field named 'Departments' with three options, selects the
+// third option, and saves the document as DepartmentList.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

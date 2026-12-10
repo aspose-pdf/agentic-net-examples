@@ -1,3 +1,10 @@
+// Print PDF Page Range to Network Printer with Duplex and A4
+//
+// Loads a PDF using Aspose.Pdf, converts a specified page range to PNG images, and sends them to a
+// network printer with duplex mode and A4 paper size configured.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.Drawing;

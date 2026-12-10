@@ -1,3 +1,10 @@
+// Add ComboBox Form Field to PDF
+//
+// Demonstrates how to create a PDF, insert a ComboBox form field named 'Department' with options,
+// pre‑select an item, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

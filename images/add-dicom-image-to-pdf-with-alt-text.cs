@@ -1,3 +1,11 @@
+// Add DICOM Image to PDF with Alt Text and Generate Markdown
+//
+// This example loads an existing PDF, adds a new page, embeds a DICOM image onto that page, sets
+// alternative text for accessibility, saves the modified PDF, and creates a markdown summary of the
+// operation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

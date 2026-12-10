@@ -1,3 +1,10 @@
+// Add Image to PDF Page Using Low-Level Operators
+//
+// Loads a PDF, adds an image to page 16 using low‑level graphics operators (GSave,
+// ConcatenateMatrix, Do, GRestore), and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

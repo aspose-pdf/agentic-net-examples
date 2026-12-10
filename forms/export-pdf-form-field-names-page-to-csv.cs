@@ -1,3 +1,9 @@
+// Export PDF Form Field Names from a Specific Page to CSV
+//
+// Loads a PDF, selects form fields that belong to page 22, and writes their names to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Add Text Footer to PDF Pages
+//
+// Loads a PDF, iterates over each page, creates a styled TextFragment positioned as a centered
+// footer, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

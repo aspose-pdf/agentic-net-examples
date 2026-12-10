@@ -1,3 +1,10 @@
+// Add HTML Header to All PDF Pages
+//
+// Demonstrates loading an existing PDF, creating an HtmlFragment with a styled paragraph, inserting
+// it as a header on every page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

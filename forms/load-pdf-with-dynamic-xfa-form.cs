@@ -1,3 +1,10 @@
+// Load PDF with Dynamic XFA Form and Save Unchanged
+//
+// Demonstrates loading a PDF that contains a dynamic XFA form using Aspose.Pdf and saving it
+// without any modifications.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Images from PDF with Original Format
+//
+// Demonstrates how to iterate through PDF pages, retrieve embedded XImage objects, and save each
+// image in its original format and resolution using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

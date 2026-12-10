@@ -1,3 +1,10 @@
+// Encrypt PDF with AES‑256 and Passwords
+//
+// Demonstrates how to apply AES‑256 encryption to a PDF using Aspose.Pdf, specifying separate user
+// and owner passwords and setting basic permissions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

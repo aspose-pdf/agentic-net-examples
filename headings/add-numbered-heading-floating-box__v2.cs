@@ -1,3 +1,10 @@
+// Add Numbered Heading Inside a Floating Box to PDF
+//
+// Shows how to create a PDF, place a floating box at an absolute position, add a heading with
+// Arabic numbering style, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

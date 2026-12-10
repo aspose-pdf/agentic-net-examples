@@ -1,3 +1,10 @@
+// Import XFDF Data into PDF AcroForm
+//
+// Shows how to load a PDF, parse an XFDF file, map its field values to the PDF's AcroForm fields,
+// and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Clear Text in Form Fields on a Specific PDF Page
+//
+// Demonstrates loading a PDF with Aspose.Pdf, using TextFragmentAbsorber to capture all text
+// fragments on page 8, clearing their text, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

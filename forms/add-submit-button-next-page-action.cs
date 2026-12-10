@@ -1,3 +1,10 @@
+// Add Submit Button with Next Page Action to PDF
+//
+// Loads an existing PDF, creates a button form field named "Submit" on page 22, sets its visual
+// appearance, and assigns a GoToAction that navigates to the next page when the button is clicked.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

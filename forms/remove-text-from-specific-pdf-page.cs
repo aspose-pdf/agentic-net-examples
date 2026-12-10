@@ -1,3 +1,10 @@
+// Remove Text from a Specific PDF Page Using TextFragmentAbsorber
+//
+// Demonstrates loading a PDF, targeting page 19, extracting all text fragments with
+// TextFragmentAbsorber, removing them from the page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

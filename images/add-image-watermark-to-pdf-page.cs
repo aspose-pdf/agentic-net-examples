@@ -1,3 +1,10 @@
+// Add Image Watermark to PDF Page
+//
+// Shows how to load a PDF, create an Image paragraph from a JPEG stream, add it to the first page,
+// and save the watermarked document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

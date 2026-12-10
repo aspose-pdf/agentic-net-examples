@@ -1,3 +1,10 @@
+// Extract Image Alt Text from PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, access page 6, retrieve the alternative text of the
+// first image on that page, and write it to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

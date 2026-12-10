@@ -1,3 +1,10 @@
+// Generate PNG Thumbnails for PDF Pages
+//
+// Loads a PDF document, creates a PNG device with a defined resolution, and renders each page to an
+// individual PNG thumbnail saved in a designated folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

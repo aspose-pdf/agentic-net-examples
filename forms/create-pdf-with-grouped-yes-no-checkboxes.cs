@@ -1,3 +1,10 @@
+// Create PDF with Grouped Yes/No Checkboxes
+//
+// Shows how to generate a PDF, add two checkbox fields (Yes and No) that share a logical group, set
+// the Yes checkbox as checked, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

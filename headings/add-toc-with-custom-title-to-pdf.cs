@@ -1,3 +1,10 @@
+// Add Table of Contents with Custom Title to PDF
+//
+// Loads an existing PDF, inserts a new first page, configures a TocInfo object with a custom title
+// and formatting, and saves the document with an automatically generated table of contents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

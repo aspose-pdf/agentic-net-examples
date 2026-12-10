@@ -1,3 +1,10 @@
+// Set PDF Language Property for Accessibility
+//
+// Demonstrates how to set the primary language of a PDF document using Aspose.Pdf's tagged content
+// API, improving screen‑reader accessibility, and then save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

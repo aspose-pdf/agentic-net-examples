@@ -1,3 +1,10 @@
+// Extract Image Dimensions from PDF to CSV
+//
+// Loads a PDF, uses ImagePlacementAbsorber to collect all image placements, extracts each image's
+// width and height, and writes the dimensions to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

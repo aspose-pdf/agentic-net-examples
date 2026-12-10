@@ -1,3 +1,11 @@
+// Merge First Page Layers and Flatten PDF
+//
+// Loads a PDF, merges all optional‑content groups on the first page into a single layer named
+// "MergedLayer", then removes all layer operators from every page to flatten the document, and
+// finally saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

@@ -1,3 +1,10 @@
+// Calculate Image Areas in PDF Pages
+//
+// Loads a PDF, iterates through each page's image resources, computes the width × height area for
+// every image, and writes the results to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

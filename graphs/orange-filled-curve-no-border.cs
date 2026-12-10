@@ -1,3 +1,10 @@
+// Create PDF with Orange Filled Curve and No Border
+//
+// Demonstrates how to generate a PDF, add a 250 × 250 graph, and draw an orange filled curve
+// without a border using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using Aspose.Pdf;

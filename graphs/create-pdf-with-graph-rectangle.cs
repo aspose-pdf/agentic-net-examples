@@ -1,3 +1,10 @@
+// Create PDF with Graph and Rectangle
+//
+// Demonstrates how to create a PDF document, add a page, insert a 400x300 Graph, draw a rectangle
+// inside it, and save the file as output.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

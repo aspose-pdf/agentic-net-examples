@@ -1,3 +1,10 @@
+// Add Auto-Close JavaScript to PDF
+//
+// Demonstrates embedding JavaScript in a PDF with Aspose.Pdf to automatically close the document
+// after a specified timeout.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Replace Image and Add Image Watermark to PDF
+//
+// Demonstrates how to replace a specific image in a PDF page and apply an image watermark with a
+// fixed width using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

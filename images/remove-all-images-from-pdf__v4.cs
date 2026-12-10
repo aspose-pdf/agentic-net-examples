@@ -1,3 +1,10 @@
+// Remove All Images from a PDF using ImagePlacementAbsorber
+//
+// The example loads a PDF, uses ImagePlacementAbsorber to gather all image placements, deletes each
+// image from its page resources, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

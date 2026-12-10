@@ -1,3 +1,10 @@
+// Embed Vector Graphic into PDF Page
+//
+// Shows how to create a Graph object with line shapes and embed it directly into a PDF page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

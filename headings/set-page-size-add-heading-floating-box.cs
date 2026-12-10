@@ -1,3 +1,10 @@
+// Set Page Size, Add Heading, and Insert Floating Box
+//
+// Demonstrates how to change a PDF page to A4 size, add a styled heading, place a floating
+// side‑note box, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

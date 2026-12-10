@@ -1,3 +1,10 @@
+// Set Form Field Default Appearance (Font, Size, Color)
+//
+// Loads a PDF, accesses a text box form field named "accountNumber", and sets its DefaultAppearance
+// to use the Symbol font, size 10, and magenta color before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color

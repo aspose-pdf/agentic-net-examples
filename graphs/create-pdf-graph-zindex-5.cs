@@ -1,3 +1,10 @@
+// Create PDF with Graph ZIndex Set to 5
+//
+// Demonstrates creating a PDF, adding a Graph with ZIndex=5 to bring it to the front, drawing
+// overlapping rectangle and ellipse shapes, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

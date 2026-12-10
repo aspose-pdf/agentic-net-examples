@@ -1,3 +1,10 @@
+// Duplicate PDF Document JavaScript OpenAction
+//
+// Loads a PDF, extracts the document‑level JavaScript OpenAction, creates a copy of the script,
+// attaches it as a page‑level OnOpen action, and saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

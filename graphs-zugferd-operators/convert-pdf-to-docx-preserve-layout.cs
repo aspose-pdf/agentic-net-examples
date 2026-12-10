@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Layout Preservation
+//
+// Shows how to load a PDF using Aspose.Pdf and save it as a DOCX file while preserving the original
+// layout, fonts, and tables by using the EnhancedFlow recognition mode.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create JavaScript Link Annotation to Toggle PDF Form Field Visibility
+//
+// Loads a PDF, adds a link annotation on the first page, and assigns a JavaScript action that
+// toggles the visibility of a form field named "myField". The modified PDF is then saved.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

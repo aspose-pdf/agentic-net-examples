@@ -1,3 +1,10 @@
+// Set Font and Appearance for a PDF Form Field
+//
+// Loads a PDF, locates the Comic Sans MS font (fallback to Arial), sets the DefaultAppearance of
+// the TextBoxField named "nameField" to 10‑point black, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

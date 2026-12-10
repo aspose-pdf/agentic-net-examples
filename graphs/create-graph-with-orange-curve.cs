@@ -1,3 +1,10 @@
+// Create Graph with Orange Curve and Border in PDF
+//
+// Shows how to add a 250×300 Graph to a PDF page, draw an orange Bezier curve with a colored line
+// and optional border, and save the document as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

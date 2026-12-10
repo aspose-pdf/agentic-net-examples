@@ -1,3 +1,11 @@
+// Create PDF Page with Flate‑Compressed Image using ConcatenateMatrix
+//
+// The example creates a new PDF document, embeds a PNG image using Flate compression, positions it
+// with a transformation matrix via ConcatenateMatrix, draws it with the Do operator, and saves the
+// result as FlateImagePage.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

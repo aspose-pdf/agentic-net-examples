@@ -1,3 +1,10 @@
+// Delete Specific Images from PDF Page 4
+//
+// Loads a PDF, removes images at the given indices (1 and 3) from page 4, and saves the cleaned
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Fill XFA PDF Form Using JSON Data
+//
+// Demonstrates loading an XFA‑based PDF, reading field values from a JSON file, populating the XFA
+// form fields, and saving the result as a new PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

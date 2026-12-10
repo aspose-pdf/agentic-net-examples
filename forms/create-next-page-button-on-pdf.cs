@@ -1,3 +1,10 @@
+// Create Next Page Button on PDF
+//
+// Shows how to load a PDF, add a ButtonField on a specific page, assign a GoToAction to navigate to
+// the next page, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Count Embedded Images in a PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page's image resources, count all
+// embedded images, and write the total count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

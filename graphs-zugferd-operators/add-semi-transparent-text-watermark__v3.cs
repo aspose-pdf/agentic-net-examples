@@ -1,3 +1,10 @@
+// Add Semi-Transparent Watermark Behind PDF Content
+//
+// Demonstrates how to place a semi‑transparent text watermark behind the existing content on every
+// page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

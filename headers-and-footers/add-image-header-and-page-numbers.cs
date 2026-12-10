@@ -1,3 +1,10 @@
+// Add Image Header and Custom Page Numbers to PDF
+//
+// Demonstrates loading a PDF, inserting an image as a header on each page, adding page numbers that
+// start at 10, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

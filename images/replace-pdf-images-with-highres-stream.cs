@@ -1,3 +1,10 @@
+// Replace PDF Images with Higher‑Resolution Stream
+//
+// Demonstrates loading a PDF, collecting all image placements using ImagePlacementAbsorber,
+// replacing each image with a higher‑resolution image stream, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace

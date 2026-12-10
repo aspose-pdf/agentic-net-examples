@@ -1,3 +1,10 @@
+// Replace Image Alt Text on PDF Page Four
+//
+// Demonstrates how to set a new alternative text for all images on the fourth page of a PDF using
+// Aspose.Pdf and then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

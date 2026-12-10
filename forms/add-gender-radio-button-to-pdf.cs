@@ -1,3 +1,10 @@
+// Add Gender Radio Button Field to PDF
+//
+// Demonstrates how to create a new PDF document, add a radio button group for gender selection with
+// "Male" and "Female" options, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

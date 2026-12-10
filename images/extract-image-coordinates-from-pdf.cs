@@ -1,3 +1,10 @@
+// Extract Image Coordinates from PDF using ImagePlacementAbsorber
+//
+// Loads a PDF, uses ImagePlacementAbsorber to locate each image on the pages, extracts the
+// lower‑left X and Y coordinates of the image rectangle, and writes the results to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.Collections;
 using System.Collections.Generic;

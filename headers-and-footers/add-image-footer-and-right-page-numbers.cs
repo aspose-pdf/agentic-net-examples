@@ -1,3 +1,10 @@
+// Add Image Footer and Right-Aligned Page Numbers to PDF
+//
+// The example loads an existing PDF, adds a centered image as a footer on each page, inserts a
+// right‑aligned page number stamp near the bottom, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

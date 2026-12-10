@@ -1,3 +1,10 @@
+// Convert XFA Form to AcroForm
+//
+// Shows how to load a PDF containing an XFA form, change it to a standard AcroForm by setting
+// Form.Type and ignoring the needs‑rendering warning, and then save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Import PDF Form Fields from JSON
+//
+// Loads a JSON file with form field names and values, applies those values to the corresponding
+// fields in an existing PDF (including password fields), and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

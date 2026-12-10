@@ -1,3 +1,10 @@
+// Apply Stencil Mask to All Images in a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through each page and image, applying a
+// grayscale stencil mask to every image, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

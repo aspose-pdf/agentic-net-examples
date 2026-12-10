@@ -1,3 +1,10 @@
+// Export PDF JavaScript Keys to JSON
+//
+// Loads a PDF, extracts all JavaScript entry names from the document, and writes them to a
+// formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

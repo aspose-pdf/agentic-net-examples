@@ -1,3 +1,11 @@
+// Add JavaScript to Toggle PDF Form Section Visibility
+//
+// Demonstrates creating a combo box and optional text fields in a PDF, setting their initial hidden
+// state, and embedding JavaScript that shows or hides the fields based on the user's selection
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract XFA Form Field Names from PDF
+//
+// Demonstrates loading a PDF with an XFA form, retrieving all XFA field names, writing them to a
+// text file, and saving the unchanged PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Print PDF to Default Printer Silently
+//
+// Shows how to load a PDF with Aspose.Pdf and send it to the default printer using the OS "print"
+// verb, avoiding any print dialog.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Diagnostics;

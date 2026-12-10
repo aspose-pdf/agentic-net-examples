@@ -1,3 +1,10 @@
+// Add Footer with Text and Image to PDF
+//
+// Demonstrates loading a PDF, creating a footer that combines left‑aligned text and a right‑aligned
+// image using a table, applying the footer to all pages, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

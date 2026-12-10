@@ -1,3 +1,10 @@
+// Create PDF Table of Contents with Clickable Links and Bookmarks
+//
+// Loads an existing PDF, identifies heading fragments by font size, and generates a TOC page that
+// includes clickable link annotations and outline bookmarks pointing to each heading.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

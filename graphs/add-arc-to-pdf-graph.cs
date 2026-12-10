@@ -1,3 +1,10 @@
+// Create an Arc Shape in a PDF
+//
+// Shows how to generate a PDF, add a Graph, draw an Arc with specified center, radius, start and
+// sweep angles, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

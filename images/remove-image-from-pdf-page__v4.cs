@@ -1,3 +1,10 @@
+// Remove Image from PDF Page by Index
+//
+// Demonstrates loading a PDF with Aspose.Pdf, checking page and image counts, deleting a specific
+// image (index 3) on page 9, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

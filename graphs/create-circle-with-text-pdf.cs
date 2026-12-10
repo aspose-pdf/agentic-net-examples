@@ -1,3 +1,10 @@
+// Create a PDF with a Circle Shape and Centered Text
+//
+// Shows how to generate a PDF, add a Graph, draw a Circle shape with centered text, and save the
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

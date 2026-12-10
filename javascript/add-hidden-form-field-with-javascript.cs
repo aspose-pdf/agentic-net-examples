@@ -1,3 +1,10 @@
+// Add Hidden Form Field and Open‑Document JavaScript to PDF
+//
+// Demonstrates loading a PDF, creating a hidden text box form field, attaching a document‑level
+// JavaScript action that sets the field value on open, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

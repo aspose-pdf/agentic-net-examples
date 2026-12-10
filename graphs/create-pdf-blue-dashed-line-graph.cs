@@ -1,3 +1,10 @@
+// Create PDF with Blue Dashed Line in Graph
+//
+// Shows how to generate a PDF, add a 400 × 250 graph, draw a blue dashed line with dash phase 2
+// inside the graph, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

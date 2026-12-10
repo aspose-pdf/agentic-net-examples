@@ -1,3 +1,11 @@
+// Add Numbered Headings and Floating Box to PDF
+//
+// The example creates a PDF document, adds a level‑1 auto‑numbered heading directly on the page,
+// then places a level‑2 heading with lower‑roman numbering inside a floating box, and saves the
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

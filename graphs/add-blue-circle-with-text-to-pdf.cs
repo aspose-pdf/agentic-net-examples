@@ -1,3 +1,10 @@
+// Create a PDF with a Blue Circle and Text
+//
+// The example creates a PDF document, draws a blue-filled circle using the Graph and Circle
+// classes, places a white "Hello World" text inside the circle, and saves the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

@@ -1,3 +1,10 @@
+// Generate Image Size Report from PDF
+//
+// Loads a PDF, iterates through each page and its images, reads the image width and height,
+// calculates the pixel count, and writes a JSON report with the details.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

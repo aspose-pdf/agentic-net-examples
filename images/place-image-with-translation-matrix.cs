@@ -1,3 +1,10 @@
+// Place Image on PDF Page with Translation Matrix
+//
+// Demonstrates loading a PDF, adding an image as an XObject, applying a translation matrix using
+// ConcatenateMatrix, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

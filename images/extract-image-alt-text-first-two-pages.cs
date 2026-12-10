@@ -1,3 +1,10 @@
+// Extract Image Alt Text from First Two PDF Pages
+//
+// The example opens a PDF, iterates over images on pages 1 and 2, retrieves each image's
+// alternative text, and outputs the collected texts as a JSON array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

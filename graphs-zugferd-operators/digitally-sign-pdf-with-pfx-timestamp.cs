@@ -1,3 +1,10 @@
+// Digitally Sign PDF with PFX Certificate and Timestamp
+//
+// Demonstrates how to load a PDF, add a visible signature field, configure a PKCS#7 signature using
+// a PFX certificate, apply a timestamp server, and save the signed document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

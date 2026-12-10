@@ -1,3 +1,10 @@
+// Create PDF with Graph and Black Dashed Line
+//
+// Demonstrates how to create a PDF, add a 450×350 graph, draw a black line with dash phase 0, and
+// save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

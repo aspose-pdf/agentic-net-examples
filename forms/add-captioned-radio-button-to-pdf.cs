@@ -1,3 +1,10 @@
+// Add Captioned Radio Button to PDF Form
+//
+// Demonstrates creating a PDF, adding a radio button option with a visible caption using its widget
+// annotation, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

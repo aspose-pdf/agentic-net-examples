@@ -1,3 +1,10 @@
+// Batch Generate ZUGFeRD PDF Invoices from CSV
+//
+// Shows how to read invoice data from a CSV file, create PDF/A‑3B invoices with Aspose.Pdf, embed
+// the corresponding ZUGFeRD XML, and save each PDF in a batch process.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

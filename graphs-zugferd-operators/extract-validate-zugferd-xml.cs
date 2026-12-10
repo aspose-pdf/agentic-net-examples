@@ -1,3 +1,10 @@
+// Extract and Validate ZUGFeRD XML from PDF
+//
+// Demonstrates how to locate the ZUGFeRD XML attachment inside a PDF using Aspose.Pdf, extract it
+// to a stream, and validate the XML against the official ZUGFeRD XSD schema.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

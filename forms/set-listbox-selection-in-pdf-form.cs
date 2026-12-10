@@ -1,3 +1,10 @@
+// Set ListBox Selection in PDF Form
+//
+// Shows how to load a PDF, locate a ListBox form field, set its selected item, and save the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

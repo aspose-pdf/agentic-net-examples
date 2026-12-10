@@ -1,3 +1,10 @@
+// Convert PDF with ZUGFeRD attachment to PDF/A-3u
+//
+// Shows how to load a PDF containing a ZUGFeRD XML attachment, convert it to PDF/A‑3u while
+// preserving the embedded XML, and save the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

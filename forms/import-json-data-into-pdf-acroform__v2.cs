@@ -1,3 +1,10 @@
+// Import JSON Data into PDF AcroForm Fields
+//
+// Shows how to read a JSON file, map its key‑value pairs to AcroForm fields in a PDF using
+// Aspose.Pdf, and save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

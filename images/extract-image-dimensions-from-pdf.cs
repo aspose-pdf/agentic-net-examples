@@ -1,3 +1,10 @@
+// Extract Image Dimensions from PDF
+//
+// Loads a PDF, iterates through each page's image resources, captures the width and height of each
+// XImage, and saves the collected data to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

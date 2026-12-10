@@ -1,3 +1,10 @@
+// Extract Image Metadata from PDF and Save to XML
+//
+// Loads a PDF, enumerates all images on each page, retrieves their pixel dimensions and DPI
+// resolution (using ImageInfo or ImagePlacement), and writes the collected data to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

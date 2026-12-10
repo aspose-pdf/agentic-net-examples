@@ -1,3 +1,10 @@
+// Merge First Page Layers into a Custom OCG
+//
+// Loads a PDF, collects all optional content groups (layers) on the first page, merges them into a
+// new custom OCG with a specified ID, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Layers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

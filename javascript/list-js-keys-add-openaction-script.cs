@@ -1,3 +1,10 @@
+// List JavaScript Keys and Add OpenAction Script to PDF
+//
+// Shows how to load a PDF, enumerate its existing JavaScript entries, add a new OpenAction
+// JavaScript that alerts each key, and save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Javascript), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

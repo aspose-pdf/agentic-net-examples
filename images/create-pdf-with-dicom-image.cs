@@ -1,3 +1,10 @@
+// Create PDF with DICOM Image and Alt Text
+//
+// Shows how to generate a PDF, add a page, insert a DICOM image from a stream, assign alternative
+// text for accessibility, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

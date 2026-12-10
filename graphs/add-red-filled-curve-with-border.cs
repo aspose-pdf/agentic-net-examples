@@ -1,3 +1,10 @@
+// Add Red Filled Curve with Border to PDF
+//
+// Demonstrates how to create a PDF, insert a 500×400 graph, apply a black border, and draw a red
+// filled Bezier curve inside the graph.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

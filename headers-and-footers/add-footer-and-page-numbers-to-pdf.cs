@@ -1,3 +1,10 @@
+// Add Footer and Page Numbers to PDF
+//
+// Loads an existing PDF, adds a centered footer text and a right‑aligned page number on each page
+// with a 15‑point bottom margin, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headers and footers), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

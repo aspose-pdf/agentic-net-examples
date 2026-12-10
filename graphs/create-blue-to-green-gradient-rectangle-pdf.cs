@@ -1,3 +1,10 @@
+// Create a Blue-to-Green Gradient Rectangle in PDF
+//
+// Demonstrates how to generate a PDF document containing a Graph with a rectangle filled using a
+// blue‑to‑green axial gradient with Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

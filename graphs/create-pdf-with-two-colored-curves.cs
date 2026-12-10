@@ -1,3 +1,10 @@
+// Create PDF with Two Colored Curves
+//
+// Shows how to generate a PDF, insert a 200 × 200 graph, and draw two line curves in different
+// colors using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;

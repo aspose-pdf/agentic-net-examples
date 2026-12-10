@@ -1,3 +1,10 @@
+// Create PDF Invoice with Embedded ZUGFeRD XML (PDF/A‑3)
+//
+// The example shows how to generate a minimal ZUGFeRD XML document from an order, embed it into a
+// PDF as an attached file, convert the PDF to PDF/A‑3U compliance, and save the final invoice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Graphs ZUGFeRD operators), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

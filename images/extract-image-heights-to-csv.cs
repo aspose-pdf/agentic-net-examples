@@ -1,3 +1,10 @@
+// Extract Image Heights from PDF to CSV
+//
+// Loads a PDF, iterates through each page's image resources, retrieves the height of each XImage,
+// and writes the page number, image index, and height to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Images), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

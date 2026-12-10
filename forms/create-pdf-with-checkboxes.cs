@@ -1,3 +1,10 @@
+// Create PDF with Checkboxes and Set Default Selections
+//
+// Demonstrates how to generate a PDF, add three checkbox form fields, set the checked state for
+// specific boxes, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Forms), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;

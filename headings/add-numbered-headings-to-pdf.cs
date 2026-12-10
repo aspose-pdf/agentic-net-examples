@@ -1,3 +1,10 @@
+// Add Numbered Headings to a PDF Document
+//
+// Demonstrates how to create a PDF, set its page size, add Heading objects with different
+// NumberingStyle values, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Headings), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text; // for NumberingStyle enum
