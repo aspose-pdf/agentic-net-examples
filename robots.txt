@@ -25,4 +25,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://github.com/aspose-pdf/agentic-net-examples.git/blob/main/sitemap.xml
+Sitemap: https://github.com/aspose-pdf/agentic-net-examples/blob/main/sitemap.xml

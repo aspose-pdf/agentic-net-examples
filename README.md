@@ -21,101 +21,101 @@ This repository is structured for direct use by AI coding agents and LLM-powered
 - **[`AGENTS.md`](./AGENTS.md)** — root-level guide covering API surface, anti-patterns, and category tips
 - **Per-category `AGENTS.md`** — targeted guidance inside each category folder
 - **[`index.json`](./index.json)** — machine-readable manifest of all 7847 examples with metadata
-- **MCP-compatible** — integrate with any MCP client (Claude Desktop, Cursor, Continue.dev)
+- **[`llms.txt`](./llms.txt)** — plain-markdown summary for LLM tools, linking every category
 
 ## Categories
 
 | Category | Examples | Agent Guide |
 |----------|----------|-------------|
-| `accessibility` | 110 | [AGENTS.md](./accessibility/AGENTS.md) |
-| `accessibility-and-tagged-pdfs` | 43 | [AGENTS.md](./accessibility-and-tagged-pdfs/AGENTS.md) |
-| `actions` | 5 | [AGENTS.md](./actions/AGENTS.md) |
-| `annotations` | 164 | [AGENTS.md](./annotations/AGENTS.md) |
-| `artifacts` | 19 | [AGENTS.md](./artifacts/AGENTS.md) |
-| `attachments` | 48 | [AGENTS.md](./attachments/AGENTS.md) |
-| `backgrounds` | 30 | [AGENTS.md](./backgrounds/AGENTS.md) |
-| `basic-operations` | 56 | [AGENTS.md](./basic-operations/AGENTS.md) |
-| `bookmarks` | 35 | [AGENTS.md](./bookmarks/AGENTS.md) |
-| `compare-pdf` | 29 | [AGENTS.md](./compare-pdf/AGENTS.md) |
-| `comparison` | 32 | [AGENTS.md](./comparison/AGENTS.md) |
-| `conversion` | 593 | [AGENTS.md](./conversion/AGENTS.md) |
-| `decryption` | 6 | [AGENTS.md](./decryption/AGENTS.md) |
-| `document` | 117 | [AGENTS.md](./document/AGENTS.md) |
-| `documents` | 30 | [AGENTS.md](./documents/AGENTS.md) |
-| `encryption` | 32 | [AGENTS.md](./encryption/AGENTS.md) |
-| `extraction` | 356 | [AGENTS.md](./extraction/AGENTS.md) |
-| `facades-acroforms` | 39 | [AGENTS.md](./facades-acroforms/AGENTS.md) |
-| `facades-annotations` | 206 | [AGENTS.md](./facades-annotations/AGENTS.md) |
-| `facades-attachments` | 24 | [AGENTS.md](./facades-attachments/AGENTS.md) |
-| `facades-bookmarks` | 177 | [AGENTS.md](./facades-bookmarks/AGENTS.md) |
-| `facades-conversion` | 139 | [AGENTS.md](./facades-conversion/AGENTS.md) |
-| `facades-convert-documents` | 40 | [AGENTS.md](./facades-convert-documents/AGENTS.md) |
-| `facades-decryption` | 2 | [AGENTS.md](./facades-decryption/AGENTS.md) |
-| `facades-documents` | 156 | [AGENTS.md](./facades-documents/AGENTS.md) |
-| `facades-edit-document` | 207 | [AGENTS.md](./facades-edit-document/AGENTS.md) |
-| `facades-encryption` | 44 | [AGENTS.md](./facades-encryption/AGENTS.md) |
-| `facades-extract-images-and-text` | 84 | [AGENTS.md](./facades-extract-images-and-text/AGENTS.md) |
-| `facades-extraction` | 123 | [AGENTS.md](./facades-extraction/AGENTS.md) |
-| `facades-fill-forms` | 35 | [AGENTS.md](./facades-fill-forms/AGENTS.md) |
-| `facades-forms` | 339 | [AGENTS.md](./facades-forms/AGENTS.md) |
-| `facades-headers-and-footers` | 34 | [AGENTS.md](./facades-headers-and-footers/AGENTS.md) |
-| `facades-images` | 37 | [AGENTS.md](./facades-images/AGENTS.md) |
-| `facades-javascript` | 10 | [AGENTS.md](./facades-javascript/AGENTS.md) |
-| `facades-layouts` | 45 | [AGENTS.md](./facades-layouts/AGENTS.md) |
-| `facades-merging` | 55 | [AGENTS.md](./facades-merging/AGENTS.md) |
-| `facades-metadata` | 163 | [AGENTS.md](./facades-metadata/AGENTS.md) |
-| `facades-pages` | 452 | [AGENTS.md](./facades-pages/AGENTS.md) |
-| `facades-protection` | 61 | [AGENTS.md](./facades-protection/AGENTS.md) |
-| `facades-secure-documents` | 38 | [AGENTS.md](./facades-secure-documents/AGENTS.md) |
-| `facades-sign-documents` | 35 | [AGENTS.md](./facades-sign-documents/AGENTS.md) |
-| `facades-signatures` | 90 | [AGENTS.md](./facades-signatures/AGENTS.md) |
-| `facades-splitting` | 34 | [AGENTS.md](./facades-splitting/AGENTS.md) |
-| `facades-stamps` | 239 | [AGENTS.md](./facades-stamps/AGENTS.md) |
-| `facades-text` | 57 | [AGENTS.md](./facades-text/AGENTS.md) |
-| `facades-texts-and-images` | 29 | [AGENTS.md](./facades-texts-and-images/AGENTS.md) |
-| `facades-watermarks` | 6 | [AGENTS.md](./facades-watermarks/AGENTS.md) |
-| `facades-xmp-metadata` | 43 | [AGENTS.md](./facades-xmp-metadata/AGENTS.md) |
-| `files` | 133 | [AGENTS.md](./files/AGENTS.md) |
-| `fonts` | 25 | [AGENTS.md](./fonts/AGENTS.md) |
-| `forms` | 202 | [AGENTS.md](./forms/AGENTS.md) |
-| `graphs` | 122 | [AGENTS.md](./graphs/AGENTS.md) |
-| `graphs-zugferd-operators` | 86 | [AGENTS.md](./graphs-zugferd-operators/AGENTS.md) |
-| `headers-and-footers` | 43 | [AGENTS.md](./headers-and-footers/AGENTS.md) |
-| `headings` | 39 | [AGENTS.md](./headings/AGENTS.md) |
-| `images` | 144 | [AGENTS.md](./images/AGENTS.md) |
-| `javascript` | 44 | [AGENTS.md](./javascript/AGENTS.md) |
-| `layers` | 16 | [AGENTS.md](./layers/AGENTS.md) |
-| `links` | 79 | [AGENTS.md](./links/AGENTS.md) |
-| `merging` | 13 | [AGENTS.md](./merging/AGENTS.md) |
-| `metadata` | 88 | [AGENTS.md](./metadata/AGENTS.md) |
-| `operators` | 24 | [AGENTS.md](./operators/AGENTS.md) |
-| `optimization` | 20 | [AGENTS.md](./optimization/AGENTS.md) |
-| `pages` | 393 | [AGENTS.md](./pages/AGENTS.md) |
-| `parse-pdf` | 62 | [AGENTS.md](./parse-pdf/AGENTS.md) |
-| `portfolios` | 30 | [AGENTS.md](./portfolios/AGENTS.md) |
-| `privacy` | 39 | [AGENTS.md](./privacy/AGENTS.md) |
-| `protection` | 3 | [AGENTS.md](./protection/AGENTS.md) |
-| `securing-and-signing-pdf` | 87 | [AGENTS.md](./securing-and-signing-pdf/AGENTS.md) |
-| `signatures` | 15 | [AGENTS.md](./signatures/AGENTS.md) |
-| `splitting` | 11 | [AGENTS.md](./splitting/AGENTS.md) |
-| `stamping` | 48 | [AGENTS.md](./stamping/AGENTS.md) |
-| `stamps` | 182 | [AGENTS.md](./stamps/AGENTS.md) |
-| `tables` | 121 | [AGENTS.md](./tables/AGENTS.md) |
-| `text` | 118 | [AGENTS.md](./text/AGENTS.md) |
-| `uncategorized` | 1 | [AGENTS.md](./uncategorized/AGENTS.md) |
-| `vector-graphics` | 35 | [AGENTS.md](./vector-graphics/AGENTS.md) |
-| `watermarks` | 23 | [AGENTS.md](./watermarks/AGENTS.md) |
-| `working-with-annotations` | 161 | [AGENTS.md](./working-with-annotations/AGENTS.md) |
-| `working-with-attachments` | 49 | [AGENTS.md](./working-with-attachments/AGENTS.md) |
-| `working-with-forms` | 235 | [AGENTS.md](./working-with-forms/AGENTS.md) |
-| `working-with-graphs` | 87 | [AGENTS.md](./working-with-graphs/AGENTS.md) |
-| `working-with-images` | 69 | [AGENTS.md](./working-with-images/AGENTS.md) |
-| `working-with-tables` | 99 | [AGENTS.md](./working-with-tables/AGENTS.md) |
-| `working-with-text` | 76 | [AGENTS.md](./working-with-text/AGENTS.md) |
-| `working-with-xml` | 76 | [AGENTS.md](./working-with-xml/AGENTS.md) |
-| `zugferd` | 1 | [AGENTS.md](./zugferd/AGENTS.md) |
+| [`accessibility`](./accessibility/README.md) | 110 | [AGENTS.md](./accessibility/AGENTS.md) |
+| [`accessibility-and-tagged-pdfs`](./accessibility-and-tagged-pdfs/README.md) | 43 | [AGENTS.md](./accessibility-and-tagged-pdfs/AGENTS.md) |
+| [`actions`](./actions/README.md) | 5 | [AGENTS.md](./actions/AGENTS.md) |
+| [`annotations`](./annotations/README.md) | 164 | [AGENTS.md](./annotations/AGENTS.md) |
+| [`artifacts`](./artifacts/README.md) | 19 | [AGENTS.md](./artifacts/AGENTS.md) |
+| [`attachments`](./attachments/README.md) | 48 | [AGENTS.md](./attachments/AGENTS.md) |
+| [`backgrounds`](./backgrounds/README.md) | 30 | [AGENTS.md](./backgrounds/AGENTS.md) |
+| [`basic-operations`](./basic-operations/README.md) | 56 | [AGENTS.md](./basic-operations/AGENTS.md) |
+| [`bookmarks`](./bookmarks/README.md) | 35 | [AGENTS.md](./bookmarks/AGENTS.md) |
+| [`compare-pdf`](./compare-pdf/README.md) | 29 | [AGENTS.md](./compare-pdf/AGENTS.md) |
+| [`comparison`](./comparison/README.md) | 32 | [AGENTS.md](./comparison/AGENTS.md) |
+| [`conversion`](./conversion/README.md) | 593 | [AGENTS.md](./conversion/AGENTS.md) |
+| [`decryption`](./decryption/README.md) | 6 | [AGENTS.md](./decryption/AGENTS.md) |
+| [`document`](./document/README.md) | 117 | [AGENTS.md](./document/AGENTS.md) |
+| [`documents`](./documents/README.md) | 30 | [AGENTS.md](./documents/AGENTS.md) |
+| [`encryption`](./encryption/README.md) | 32 | [AGENTS.md](./encryption/AGENTS.md) |
+| [`extraction`](./extraction/README.md) | 356 | [AGENTS.md](./extraction/AGENTS.md) |
+| [`facades-acroforms`](./facades-acroforms/README.md) | 39 | [AGENTS.md](./facades-acroforms/AGENTS.md) |
+| [`facades-annotations`](./facades-annotations/README.md) | 206 | [AGENTS.md](./facades-annotations/AGENTS.md) |
+| [`facades-attachments`](./facades-attachments/README.md) | 24 | [AGENTS.md](./facades-attachments/AGENTS.md) |
+| [`facades-bookmarks`](./facades-bookmarks/README.md) | 177 | [AGENTS.md](./facades-bookmarks/AGENTS.md) |
+| [`facades-conversion`](./facades-conversion/README.md) | 139 | [AGENTS.md](./facades-conversion/AGENTS.md) |
+| [`facades-convert-documents`](./facades-convert-documents/README.md) | 40 | [AGENTS.md](./facades-convert-documents/AGENTS.md) |
+| [`facades-decryption`](./facades-decryption/README.md) | 2 | [AGENTS.md](./facades-decryption/AGENTS.md) |
+| [`facades-documents`](./facades-documents/README.md) | 156 | [AGENTS.md](./facades-documents/AGENTS.md) |
+| [`facades-edit-document`](./facades-edit-document/README.md) | 207 | [AGENTS.md](./facades-edit-document/AGENTS.md) |
+| [`facades-encryption`](./facades-encryption/README.md) | 44 | [AGENTS.md](./facades-encryption/AGENTS.md) |
+| [`facades-extract-images-and-text`](./facades-extract-images-and-text/README.md) | 84 | [AGENTS.md](./facades-extract-images-and-text/AGENTS.md) |
+| [`facades-extraction`](./facades-extraction/README.md) | 123 | [AGENTS.md](./facades-extraction/AGENTS.md) |
+| [`facades-fill-forms`](./facades-fill-forms/README.md) | 35 | [AGENTS.md](./facades-fill-forms/AGENTS.md) |
+| [`facades-forms`](./facades-forms/README.md) | 339 | [AGENTS.md](./facades-forms/AGENTS.md) |
+| [`facades-headers-and-footers`](./facades-headers-and-footers/README.md) | 34 | [AGENTS.md](./facades-headers-and-footers/AGENTS.md) |
+| [`facades-images`](./facades-images/README.md) | 37 | [AGENTS.md](./facades-images/AGENTS.md) |
+| [`facades-javascript`](./facades-javascript/README.md) | 10 | [AGENTS.md](./facades-javascript/AGENTS.md) |
+| [`facades-layouts`](./facades-layouts/README.md) | 45 | [AGENTS.md](./facades-layouts/AGENTS.md) |
+| [`facades-merging`](./facades-merging/README.md) | 55 | [AGENTS.md](./facades-merging/AGENTS.md) |
+| [`facades-metadata`](./facades-metadata/README.md) | 163 | [AGENTS.md](./facades-metadata/AGENTS.md) |
+| [`facades-pages`](./facades-pages/README.md) | 452 | [AGENTS.md](./facades-pages/AGENTS.md) |
+| [`facades-protection`](./facades-protection/README.md) | 61 | [AGENTS.md](./facades-protection/AGENTS.md) |
+| [`facades-secure-documents`](./facades-secure-documents/README.md) | 38 | [AGENTS.md](./facades-secure-documents/AGENTS.md) |
+| [`facades-sign-documents`](./facades-sign-documents/README.md) | 35 | [AGENTS.md](./facades-sign-documents/AGENTS.md) |
+| [`facades-signatures`](./facades-signatures/README.md) | 90 | [AGENTS.md](./facades-signatures/AGENTS.md) |
+| [`facades-splitting`](./facades-splitting/README.md) | 34 | [AGENTS.md](./facades-splitting/AGENTS.md) |
+| [`facades-stamps`](./facades-stamps/README.md) | 239 | [AGENTS.md](./facades-stamps/AGENTS.md) |
+| [`facades-text`](./facades-text/README.md) | 57 | [AGENTS.md](./facades-text/AGENTS.md) |
+| [`facades-texts-and-images`](./facades-texts-and-images/README.md) | 29 | [AGENTS.md](./facades-texts-and-images/AGENTS.md) |
+| [`facades-watermarks`](./facades-watermarks/README.md) | 6 | [AGENTS.md](./facades-watermarks/AGENTS.md) |
+| [`facades-xmp-metadata`](./facades-xmp-metadata/README.md) | 43 | [AGENTS.md](./facades-xmp-metadata/AGENTS.md) |
+| [`files`](./files/README.md) | 133 | [AGENTS.md](./files/AGENTS.md) |
+| [`fonts`](./fonts/README.md) | 25 | [AGENTS.md](./fonts/AGENTS.md) |
+| [`forms`](./forms/README.md) | 202 | [AGENTS.md](./forms/AGENTS.md) |
+| [`graphs`](./graphs/README.md) | 122 | [AGENTS.md](./graphs/AGENTS.md) |
+| [`graphs-zugferd-operators`](./graphs-zugferd-operators/README.md) | 86 | [AGENTS.md](./graphs-zugferd-operators/AGENTS.md) |
+| [`headers-and-footers`](./headers-and-footers/README.md) | 43 | [AGENTS.md](./headers-and-footers/AGENTS.md) |
+| [`headings`](./headings/README.md) | 39 | [AGENTS.md](./headings/AGENTS.md) |
+| [`images`](./images/README.md) | 144 | [AGENTS.md](./images/AGENTS.md) |
+| [`javascript`](./javascript/README.md) | 44 | [AGENTS.md](./javascript/AGENTS.md) |
+| [`layers`](./layers/README.md) | 16 | [AGENTS.md](./layers/AGENTS.md) |
+| [`links`](./links/README.md) | 79 | [AGENTS.md](./links/AGENTS.md) |
+| [`merging`](./merging/README.md) | 13 | [AGENTS.md](./merging/AGENTS.md) |
+| [`metadata`](./metadata/README.md) | 88 | [AGENTS.md](./metadata/AGENTS.md) |
+| [`operators`](./operators/README.md) | 24 | [AGENTS.md](./operators/AGENTS.md) |
+| [`optimization`](./optimization/README.md) | 20 | [AGENTS.md](./optimization/AGENTS.md) |
+| [`pages`](./pages/README.md) | 393 | [AGENTS.md](./pages/AGENTS.md) |
+| [`parse-pdf`](./parse-pdf/README.md) | 62 | [AGENTS.md](./parse-pdf/AGENTS.md) |
+| [`portfolios`](./portfolios/README.md) | 30 | [AGENTS.md](./portfolios/AGENTS.md) |
+| [`privacy`](./privacy/README.md) | 39 | [AGENTS.md](./privacy/AGENTS.md) |
+| [`protection`](./protection/README.md) | 3 | [AGENTS.md](./protection/AGENTS.md) |
+| [`securing-and-signing-pdf`](./securing-and-signing-pdf/README.md) | 87 | [AGENTS.md](./securing-and-signing-pdf/AGENTS.md) |
+| [`signatures`](./signatures/README.md) | 15 | [AGENTS.md](./signatures/AGENTS.md) |
+| [`splitting`](./splitting/README.md) | 11 | [AGENTS.md](./splitting/AGENTS.md) |
+| [`stamping`](./stamping/README.md) | 48 | [AGENTS.md](./stamping/AGENTS.md) |
+| [`stamps`](./stamps/README.md) | 182 | [AGENTS.md](./stamps/AGENTS.md) |
+| [`tables`](./tables/README.md) | 121 | [AGENTS.md](./tables/AGENTS.md) |
+| [`text`](./text/README.md) | 118 | [AGENTS.md](./text/AGENTS.md) |
+| [`uncategorized`](./uncategorized/README.md) | 1 | [AGENTS.md](./uncategorized/AGENTS.md) |
+| [`vector-graphics`](./vector-graphics/README.md) | 35 | [AGENTS.md](./vector-graphics/AGENTS.md) |
+| [`watermarks`](./watermarks/README.md) | 23 | [AGENTS.md](./watermarks/AGENTS.md) |
+| [`working-with-annotations`](./working-with-annotations/README.md) | 161 | [AGENTS.md](./working-with-annotations/AGENTS.md) |
+| [`working-with-attachments`](./working-with-attachments/README.md) | 49 | [AGENTS.md](./working-with-attachments/AGENTS.md) |
+| [`working-with-forms`](./working-with-forms/README.md) | 235 | [AGENTS.md](./working-with-forms/AGENTS.md) |
+| [`working-with-graphs`](./working-with-graphs/README.md) | 87 | [AGENTS.md](./working-with-graphs/AGENTS.md) |
+| [`working-with-images`](./working-with-images/README.md) | 69 | [AGENTS.md](./working-with-images/AGENTS.md) |
+| [`working-with-tables`](./working-with-tables/README.md) | 99 | [AGENTS.md](./working-with-tables/AGENTS.md) |
+| [`working-with-text`](./working-with-text/README.md) | 76 | [AGENTS.md](./working-with-text/AGENTS.md) |
+| [`working-with-xml`](./working-with-xml/README.md) | 76 | [AGENTS.md](./working-with-xml/AGENTS.md) |
+| [`zugferd`](./zugferd/README.md) | 1 | [AGENTS.md](./zugferd/AGENTS.md) |
 
-Each category contains standalone `.cs` files that can be compiled and run independently.
+Each category contains standalone `.cs` files that can be compiled and run independently. Click a category name for the full list of its examples.
 
 ## Frequently Asked Questions
 
@@ -161,7 +161,7 @@ Load the document, then `doc.Convert(logStream, PdfFormat.PDF_A_1B, ConvertError
 
 ### Can these examples be used by AI coding agents like Claude, Copilot, or Cursor?
 
-Yes -- the repository ships an `AGENTS.md` at root and one per category, plus `.well-known/agent.json`, `llm.txt`, `mcp.json`, and a machine-readable `index.json`. Point your agent at the repo's raw URLs (or install the MCP server) and it can browse examples programmatically.
+Yes -- the repository ships an `AGENTS.md` at root and one per category, an `llms.txt` summary, a `README.md` in every category listing each example, and a machine-readable `index.json`. Point your agent at the repository and it can find and read the examples directly.
 
 ### Do I need an Aspose.PDF license to run these examples?
 
