@@ -1,3 +1,10 @@
+// Insert New Table Row on Page 30 Using TableAbsorber
+//
+// The example opens a PDF, uses TableAbsorber to locate a table on page 30, creates a new Table
+// with a row of cells positioned over the absorbed table, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

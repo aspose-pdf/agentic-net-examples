@@ -1,3 +1,10 @@
+// Rotate Text Stamp for Slanted Watermark
+//
+// Demonstrates how to create a text stamp, set its appearance, rotate it 30 degrees, and apply it
+// as a slanted watermark to every page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

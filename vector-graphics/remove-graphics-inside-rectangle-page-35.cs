@@ -1,3 +1,10 @@
+// Remove Graphics Inside a Rectangle from a Specific PDF Page
+//
+// Demonstrates how to absorb graphic elements on page 35 of a PDF, select those fully within a
+// 0‑300 user‑space rectangle, delete them, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

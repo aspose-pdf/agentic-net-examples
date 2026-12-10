@@ -1,3 +1,10 @@
+// Add a Three-Column Table with Borders to a PDF
+//
+// Demonstrates loading an existing PDF, creating a three‑column table with equal widths and solid
+// cell borders, inserting it into the first page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

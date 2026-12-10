@@ -1,3 +1,10 @@
+// Create PDF Portfolio with Multiple File Types
+//
+// Demonstrates how to build a PDF portfolio, embed different file types (Word, Excel, image) with
+// distinct descriptions, and save the collection as a single PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

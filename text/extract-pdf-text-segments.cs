@@ -1,3 +1,10 @@
+// Extract PDF Text Segments with Positions
+//
+// Loads a PDF, extracts each text segment's content and its coordinates using Aspose.Pdf's
+// TextFragmentAbsorber, and writes the segment information to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

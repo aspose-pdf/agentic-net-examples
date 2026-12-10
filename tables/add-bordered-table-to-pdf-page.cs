@@ -1,3 +1,11 @@
+// Add Bordered Table to PDF Page
+//
+// Opens an existing PDF, creates a table with a default cell border, adds header and data rows,
+// ensures the document has at least four pages, replaces the content of page four with the table,
+// and saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

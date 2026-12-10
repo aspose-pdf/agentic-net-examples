@@ -1,3 +1,10 @@
+// Add Table with Fixed Column Widths to PDF
+//
+// Demonstrates loading an existing PDF, creating a table with three 100‑unit columns and a 1‑point
+// border on each cell, adding it to a page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

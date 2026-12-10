@@ -1,3 +1,10 @@
+// Validate PDF Signature and Extract SAN from Signing Certificate
+//
+// Loads a signed PDF, verifies its digital signature, extracts the signer's X.509 certificate, and
+// displays the Subject Alternative Name (SAN) extension.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

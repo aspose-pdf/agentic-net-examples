@@ -1,3 +1,10 @@
+// Replace 'Confidential' Text on Page 7 of a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, limiting a text search to the bounds of page 7,
+// replacing occurrences of the word "Confidential" with "Public", and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Table with Column Widths and Padding to PDF
+//
+// Shows how to load an existing PDF, create a table with specific column widths and cell padding,
+// add it to a page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

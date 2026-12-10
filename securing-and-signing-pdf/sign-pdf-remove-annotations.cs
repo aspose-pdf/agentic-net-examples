@@ -1,3 +1,10 @@
+// Sign PDF and Remove All Annotations While Preserving the Signature
+//
+// Demonstrates how to add a digital signature to a PDF using Aspose.Pdf and then delete every page
+// annotation without affecting the signature field, finally saving the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

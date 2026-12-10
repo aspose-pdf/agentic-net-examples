@@ -1,3 +1,10 @@
+// Add Image Stamp with Multilingual Alternative Text
+//
+// Demonstrates how to place an image stamp on each page of a PDF and set Unicode alternative text
+// for multilingual accessibility using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

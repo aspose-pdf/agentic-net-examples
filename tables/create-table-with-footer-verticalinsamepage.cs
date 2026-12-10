@@ -1,3 +1,11 @@
+// Create Table with Footer and Keep Rows on Same Page in PDF
+//
+// Demonstrates loading a PDF, adding a table with a header, data rows, and a spanning footer, and
+// using the VerticalInSamePage broken behavior to keep rows together on the same page before saving
+// the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

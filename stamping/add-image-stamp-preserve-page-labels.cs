@@ -1,3 +1,10 @@
+// Add Image Stamp to PDF While Preserving Page Labels
+//
+// Demonstrates how to overlay an image stamp on every page of a PDF using Aspose.Pdf, keeping
+// existing page labels intact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

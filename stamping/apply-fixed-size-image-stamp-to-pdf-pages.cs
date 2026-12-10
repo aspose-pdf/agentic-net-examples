@@ -1,3 +1,10 @@
+// Apply Fixed-Size Image Stamp to PDF Pages
+//
+// Demonstrates adding an image stamp with a constant width and height to every page of a PDF,
+// ignoring page size variations, using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

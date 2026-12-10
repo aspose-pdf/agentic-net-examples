@@ -1,3 +1,10 @@
+// Set PDF Privileges to Disable Extraction and Form Filling
+//
+// Demonstrates how to apply document privileges to a signed PDF, disabling content extraction and
+// form filling while allowing printing, using AES‑256 encryption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

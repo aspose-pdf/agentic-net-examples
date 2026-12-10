@@ -1,3 +1,10 @@
+// Replace Table Cells on a Specific PDF Page Using TableAbsorber
+//
+// The example opens a PDF, uses TableAbsorber to extract the first table on page 20, replaces each
+// cell's content with custom TextFragments, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

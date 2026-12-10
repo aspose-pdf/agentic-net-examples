@@ -1,3 +1,10 @@
+// Delete All Text from PDF Pages
+//
+// The example loads a PDF, iterates through each page's content operators, removes every ShowText
+// operator, and saves the resulting PDF without any visible text.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

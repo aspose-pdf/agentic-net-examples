@@ -1,3 +1,10 @@
+// Decrypt PDF and Re‑sign All Signature Fields with Different Certificates
+//
+// The example opens an encrypted PDF, extracts every signature field, and re‑signs each field using
+// a different PFX certificate before saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

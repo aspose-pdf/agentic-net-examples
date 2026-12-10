@@ -1,3 +1,11 @@
+// Add Table with Fixed Column Widths to PDF
+//
+// Loads an existing PDF, creates a table with three 200‑unit columns, sets ColumnAdjustment to
+// AutoFitToContent, adds header and data rows, inserts the table on the first page, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

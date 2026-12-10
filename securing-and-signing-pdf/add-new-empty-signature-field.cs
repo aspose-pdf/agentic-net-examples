@@ -1,3 +1,10 @@
+// Extract Signature Fields and Add a New Empty Signature Field
+//
+// The example opens a PDF, enumerates all existing signature fields, creates a new empty signature
+// field on a specified page for future signing, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

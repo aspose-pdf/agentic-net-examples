@@ -1,3 +1,10 @@
+// Stamp a PDF Page with Its Own Content and Export as Image
+//
+// Demonstrates loading a PDF, creating a PdfPageStamp that uses page 3's own content with a custom
+// height, applying the stamp, saving the PDF, and then rendering the same page to a PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

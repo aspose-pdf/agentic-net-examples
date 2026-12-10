@@ -1,3 +1,11 @@
+// Add and Move a PdfPageStamp on Page 7
+//
+// The example creates a one‑page PDF to use as a stamp, adds a PdfPageStamp to page 7 of an
+// existing document with a specific height, then demonstrates how to reposition the stamp by
+// removing the original annotation and adding a new one at different coordinates.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

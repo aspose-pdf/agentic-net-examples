@@ -1,3 +1,11 @@
+// Shift Vector Graphics on a PDF Page
+//
+// Shows how to load a PDF, extract all vector graphics from page 41 using GraphicsAbsorber, move
+// them 30 points to the right by adjusting their transformation matrix, and save the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

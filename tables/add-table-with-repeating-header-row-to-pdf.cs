@@ -1,3 +1,10 @@
+// Add Table with Repeating Header Row to PDF
+//
+// Demonstrates how to load an existing PDF, create a tagged table with a header row that repeats on
+// each page, populate it with data, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

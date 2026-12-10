@@ -1,3 +1,10 @@
+// Create PDF Portfolio and Extract Embedded PDFs
+//
+// Demonstrates how to build a PDF portfolio by embedding multiple files with Aspose.Pdf and then
+// extract only the embedded PDF files from the portfolio.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

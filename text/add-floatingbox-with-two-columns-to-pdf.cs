@@ -1,3 +1,10 @@
+// Create a Centered FloatingBox with a Two-Column Table in PDF
+//
+// Loads an existing PDF, adds a centered FloatingBox containing a two‑column table, and saves the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

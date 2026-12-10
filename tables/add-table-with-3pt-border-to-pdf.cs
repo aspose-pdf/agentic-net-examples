@@ -1,3 +1,10 @@
+// Add Table with 3pt Border to PDF
+//
+// Demonstrates loading an existing PDF, inserting a table with a uniform 3‑point border, and saving
+// the modified document using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Toggle Paragraph Visibility with ButtonField
+//
+// Loads an existing PDF, adds a TextBoxField as a paragraph, and creates a ButtonField with
+// JavaScript actions that hide the paragraph on mouse press and show it on release, then saves the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color used in DefaultAppearance

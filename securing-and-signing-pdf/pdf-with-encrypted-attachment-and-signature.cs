@@ -1,3 +1,10 @@
+// Create PDF with Encrypted Attachment and Digital Signature
+//
+// The example encrypts a file using AES‑256, embeds the encrypted data as an attachment in a PDF,
+// adds a visible signature field, and digitally signs the document with a PKCS#7 certificate.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

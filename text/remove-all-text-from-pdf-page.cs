@@ -1,3 +1,10 @@
+// Remove All Text from a Specific PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate over a page's content operators, delete every
+// TextShowOperator to clear all text, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

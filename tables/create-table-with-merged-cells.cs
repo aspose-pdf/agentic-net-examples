@@ -1,3 +1,10 @@
+// Create Table with Merged Cells in PDF
+//
+// Demonstrates loading an existing PDF, adding a three‑column table, merging the cells of the third
+// row across all columns using Cell.ColSpan, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

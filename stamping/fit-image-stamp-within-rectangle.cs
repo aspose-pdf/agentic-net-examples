@@ -1,3 +1,10 @@
+// Fit Image Stamp Within a Rectangle in PDF
+//
+// Demonstrates how to size and position an ImageStamp so that it exactly fits a defined rectangle
+// on a PDF page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

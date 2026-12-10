@@ -1,3 +1,10 @@
+// Modify First Table Cell Text in PDF
+//
+// The example opens a PDF, extracts tables from the first page using TableAbsorber, updates the
+// text fragments of the first cell in the first table, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

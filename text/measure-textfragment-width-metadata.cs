@@ -1,3 +1,10 @@
+// Measure TextFragment Width and Save to Metadata
+//
+// Loads a PDF, extracts the first TextFragment, measures its text width using
+// TextState.MeasureString, and writes the result to a simple metadata file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

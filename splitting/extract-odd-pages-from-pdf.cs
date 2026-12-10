@@ -1,3 +1,10 @@
+// Extract Odd Pages from PDF
+//
+// Shows how to iterate through a PDF, select only odd‑numbered pages, and save them into a new PDF
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

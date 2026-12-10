@@ -1,3 +1,10 @@
+// Highlight Phone Numbers in PDF
+//
+// Loads a PDF, searches for US‑style phone numbers using a regular expression, highlights each
+// match with a teal annotation, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

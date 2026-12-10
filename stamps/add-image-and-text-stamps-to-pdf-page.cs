@@ -1,3 +1,10 @@
+// Add Image and Text Stamps to a PDF Page
+//
+// Demonstrates loading a PDF, creating an ImageStamp and a TextStamp, positioning them on page 7,
+// and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

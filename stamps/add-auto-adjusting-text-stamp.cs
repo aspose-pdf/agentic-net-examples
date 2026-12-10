@@ -1,3 +1,10 @@
+// Add Auto‑Adjusting Text Stamp to PDF Page
+//
+// Shows how to load a PDF, create a TextStamp with AutoAdjustFontSizeToFitStampRectangle enabled
+// and a base font size of 20, place it on the first page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Specific Pages from PDF
+//
+// Demonstrates how to load a PDF, extract pages 10 through 15, and save them as a new PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

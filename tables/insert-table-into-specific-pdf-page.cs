@@ -1,3 +1,10 @@
+// Insert Table into Specific PDF Page
+//
+// Demonstrates opening a PDF, creating a table with column widths and borders, and replacing the
+// content of page 10 with the table before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

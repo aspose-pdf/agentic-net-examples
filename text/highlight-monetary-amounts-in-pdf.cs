@@ -1,3 +1,10 @@
+// Highlight Monetary Amounts in PDF Using Regex
+//
+// Loads a PDF, searches for monetary values with a regular expression, changes their text color to
+// orange, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

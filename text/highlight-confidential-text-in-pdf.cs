@@ -1,3 +1,10 @@
+// Highlight "Confidential" Text in PDF
+//
+// Loads a PDF, searches for the phrase "Confidential", applies a magenta foreground color to each
+// occurrence, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

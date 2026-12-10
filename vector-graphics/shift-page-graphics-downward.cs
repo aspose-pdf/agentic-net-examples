@@ -1,3 +1,10 @@
+// Shift Page Graphics Downward Using GraphicsAbsorber
+//
+// Loads a PDF, absorbs all vector graphic elements on page 26, translates each graphic 10 units
+// down using a transformation matrix (via reflection), and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

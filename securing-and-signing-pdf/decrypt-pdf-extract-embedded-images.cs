@@ -1,3 +1,11 @@
+// Decrypt PDF and Extract Embedded Images
+//
+// The example opens an encrypted PDF with a user password, decrypts it, iterates through each page,
+// and saves all embedded images to disk, determining the correct file extension from the image
+// header.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

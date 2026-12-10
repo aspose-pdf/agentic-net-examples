@@ -1,3 +1,10 @@
+// Certify PDF with No-Modification Digital Signature
+//
+// Demonstrates how to apply a certification‑level digital signature to a PDF using Aspose.Pdf,
+// making further modifications disallowed.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

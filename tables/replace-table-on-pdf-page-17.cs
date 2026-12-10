@@ -1,3 +1,10 @@
+// Replace Table on a Specific PDF Page
+//
+// Demonstrates how to open a PDF, locate and remove existing tables on page 17, create a new table
+// with defined column widths, and insert it into the page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

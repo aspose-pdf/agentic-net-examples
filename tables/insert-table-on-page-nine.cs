@@ -1,3 +1,10 @@
+// Insert Table with Column Widths on PDF Page 9
+//
+// Demonstrates how to open a PDF, create a table with specific column widths, and replace the
+// content of page 9 with that table using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

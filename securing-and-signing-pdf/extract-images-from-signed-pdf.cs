@@ -1,3 +1,10 @@
+// Extract Images from Signed PDF to PNG
+//
+// Shows how to open a signed PDF with Aspose.Pdf, iterate over each page's image resources, and
+// save every embedded image as a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

@@ -1,3 +1,10 @@
+// Add Simple Table to PDF
+//
+// Demonstrates loading an existing PDF, creating a table with one row and three cells containing
+// the texts A, B, and C, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

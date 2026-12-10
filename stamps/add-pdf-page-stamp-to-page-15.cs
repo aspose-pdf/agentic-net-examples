@@ -1,3 +1,10 @@
+// Add PDF Page Stamp to Page 15
+//
+// Demonstrates loading a target PDF and a stamp PDF, creating a PdfPageStamp from the stamp
+// document, setting its height, and applying it to page 15 of the target PDF before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

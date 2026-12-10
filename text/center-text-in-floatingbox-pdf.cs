@@ -1,3 +1,10 @@
+// Center Text Inside a FloatingBox in a PDF
+//
+// Demonstrates loading a PDF, creating a FloatingBox that spans the page, adding a centered
+// TextFragment, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

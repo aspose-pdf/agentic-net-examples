@@ -1,3 +1,10 @@
+// Replace Text Within a Rectangle on a PDF Page
+//
+// Demonstrates loading a PDF, searching for the word "Draft" inside a specific rectangle on page 4,
+// replacing it with "Final", and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

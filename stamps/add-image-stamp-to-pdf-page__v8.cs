@@ -1,3 +1,10 @@
+// Add Image Stamp to PDF Page with Opacity and Rotation
+//
+// Demonstrates loading a PDF, creating an ImageStamp with 40% opacity and a 60° rotation, placing
+// it on the second page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add and Move a Page Stamp in a PDF
+//
+// Demonstrates how to load a PDF, add a StampAnnotation to page 8, save the document, then reload
+// it, locate the stamp by its name, move it by adjusting its rectangle, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

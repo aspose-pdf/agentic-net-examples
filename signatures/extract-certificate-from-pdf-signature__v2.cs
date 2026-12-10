@@ -1,3 +1,10 @@
+// Extract Certificate from PDF Signature Field
+//
+// Loads a PDF, locates the first signature form field, extracts the embedded X.509 certificate, and
+// saves it as a .cer file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

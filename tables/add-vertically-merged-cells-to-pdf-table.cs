@@ -1,3 +1,10 @@
+// Add Vertically Merged Cells to a PDF Table
+//
+// Demonstrates loading an existing PDF, creating a table, merging a cell across two rows using
+// RowSpan, inserting the table into the first page, and saving the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Sign PDF with ECDSA (SHA‑256) using Aspose.Pdf
+//
+// Creates a self‑signed ECDSA certificate, adds a signature field to page 1 of a PDF, signs it with
+// a PKCS#7 wrapper using SHA‑256, and saves the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

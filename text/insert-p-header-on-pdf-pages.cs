@@ -1,3 +1,10 @@
+// Insert $P Header on Each PDF Page
+//
+// Loads a PDF, adds a TextFragment containing the replaceable symbol $P as a header on every page,
+// and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

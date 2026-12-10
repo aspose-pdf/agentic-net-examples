@@ -1,3 +1,10 @@
+// Modify Last Cell Text in Table on Page 9
+//
+// Demonstrates how to open a PDF, use TableAbsorber to locate a table on a specific page, change
+// the text of the last cell, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Rotate Specific Text Paragraph in PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, find a TextFragment containing a given string, rotate
+// that text by 15 degrees, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

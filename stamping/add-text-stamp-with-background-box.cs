@@ -1,3 +1,10 @@
+// Add Text Stamp with Background Box to PDF Pages
+//
+// Shows how to place a centered, semi‑transparent text stamp with a colored background box on every
+// page of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

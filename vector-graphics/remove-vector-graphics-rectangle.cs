@@ -1,3 +1,10 @@
+// Remove Vector Graphics Within a Rectangle on a PDF Page
+//
+// Shows how to load a PDF, absorb vector graphics on page 31, delete the graphics that intersect a
+// defined rectangle, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

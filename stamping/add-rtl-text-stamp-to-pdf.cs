@@ -1,3 +1,10 @@
+// Add Right-to-Left Text Stamp to PDF
+//
+// Shows how to place a right‑to‑left language stamp (Arabic or Hebrew) on each page of a PDF using
+// Aspose.Pdf with a Unicode font.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

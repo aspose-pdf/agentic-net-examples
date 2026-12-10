@@ -1,3 +1,10 @@
+// Add Image Stamp from Memory Stream to PDF
+//
+// Demonstrates how to load an image into a MemoryStream and apply it as an ImageStamp to every page
+// of a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

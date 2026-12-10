@@ -1,3 +1,10 @@
+// Create Page Stamp from PDF Page and Apply to Document
+//
+// Demonstrates how to extract a page from a source PDF, create a PdfPageStamp from it, and apply
+// that stamp to each page of a target PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

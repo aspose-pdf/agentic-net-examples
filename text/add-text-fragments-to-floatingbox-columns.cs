@@ -1,3 +1,10 @@
+// Add Text Fragments to a FloatingBox with Columns
+//
+// The example loads an existing PDF, creates a FloatingBox with two columns and custom column
+// spacing, adds multiple TextFragment objects to it, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Replace Table on Second PDF Page with Styled Borders
+//
+// Demonstrates opening a PDF, creating a table with a default cell border, removing an existing
+// table on page two, inserting the new table, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

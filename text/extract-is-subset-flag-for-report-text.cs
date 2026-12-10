@@ -1,3 +1,10 @@
+// Extract Font Subset Flag for Report Text in PDF
+//
+// Loads a PDF, extracts all text fragments, filters those containing the word "Report", and writes
+// each fragment's page number together with the font's IsSubset property to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

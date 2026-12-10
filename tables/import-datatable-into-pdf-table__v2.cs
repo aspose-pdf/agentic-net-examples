@@ -1,3 +1,10 @@
+// Import DataTable into PDF Table Starting at Row 2
+//
+// Demonstrates loading an existing PDF, creating a DataTable, and importing it into a PDF table
+// with column headers starting at row 2, column 1, then saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

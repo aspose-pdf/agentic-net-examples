@@ -1,3 +1,10 @@
+// Add Table with New Page Rows to PDF
+//
+// Shows how to load an existing PDF, create a table, set every third row to start on a new page,
+// and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

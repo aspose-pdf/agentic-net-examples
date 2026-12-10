@@ -1,3 +1,10 @@
+// Sign PDF with RSA 4096‑bit Private Key
+//
+// Demonstrates how to digitally sign a PDF using an RSA 4096‑bit certificate (PKCS#12) with
+// Aspose.Pdf, creating a visible signature field and saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Sanitize PDF by Flattening Layers
+//
+// Demonstrates loading a PDF with Aspose.Pdf, configuring HiddenDataSanitizationOptions to flatten
+// optional content layers, sanitizing the document, and saving the sanitized PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

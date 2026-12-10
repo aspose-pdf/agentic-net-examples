@@ -1,3 +1,10 @@
+// Extract First Five Pages from PDF
+//
+// Demonstrates creating a new PDF document, copying up to the first five pages from an existing
+// PDF, and saving the resulting subset.
+//
+// Aspose.PDF for .NET 26.11.0 example (Splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

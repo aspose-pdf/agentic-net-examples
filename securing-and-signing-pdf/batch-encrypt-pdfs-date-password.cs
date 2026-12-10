@@ -1,3 +1,10 @@
+// Batch Encrypt PDFs with Date‑Based Passwords
+//
+// Demonstrates iterating over PDF files in a folder, generating a password from the file name and
+// current date, and encrypting each PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

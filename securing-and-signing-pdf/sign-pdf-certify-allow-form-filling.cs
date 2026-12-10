@@ -1,3 +1,11 @@
+// Sign and Certify PDF Allowing Form Filling Only
+//
+// Loads a PDF, adds a visible signature field, signs it with a PKCS#12 certificate, and applies
+// certification‑style restrictions that permit only form filling while blocking other content
+// changes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

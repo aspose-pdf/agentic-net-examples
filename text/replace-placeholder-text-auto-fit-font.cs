@@ -1,3 +1,11 @@
+// Replace Placeholder Text with Auto‑Fit Font in PDF
+//
+// Loads a PDF, finds all occurrences of the word "Placeholder", replaces them with a new string
+// while preserving the original rectangle and automatically reducing the font size to fit, then
+// saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Signature Images from PDF Form Fields
+//
+// Loads a PDF, finds signature form fields, extracts their visual appearance as images, and saves
+// each as a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

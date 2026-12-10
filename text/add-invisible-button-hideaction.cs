@@ -1,3 +1,10 @@
+// Add Invisible Button with HideAction to PDF
+//
+// Demonstrates loading a PDF, placing an invisible ButtonField over a text block, assigning a
+// HideAction to the OnEnter event, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

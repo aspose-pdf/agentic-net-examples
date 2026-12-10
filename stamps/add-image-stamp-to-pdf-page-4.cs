@@ -1,3 +1,10 @@
+// Add Image Stamp to PDF Page 4
+//
+// Demonstrates loading a PDF, creating an ImageStamp with alternative text, quality, and opacity
+// settings, applying it to page 4, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

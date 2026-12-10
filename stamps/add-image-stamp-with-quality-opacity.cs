@@ -1,3 +1,10 @@
+// Add Image Stamp with Quality and Opacity to PDF Page
+//
+// Demonstrates loading a PDF, creating an ImageStamp with specific quality and opacity settings,
+// applying it to page 5, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

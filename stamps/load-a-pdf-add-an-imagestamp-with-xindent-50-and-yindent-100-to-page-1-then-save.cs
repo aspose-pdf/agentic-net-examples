@@ -1,3 +1,7 @@
+// Load A Pdf Add An Imagestamp With Xindent 50 And Yindent 100 To Page 1 Then Save
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

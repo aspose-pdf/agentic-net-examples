@@ -1,3 +1,10 @@
+// Sign PDF and Flatten Form Fields
+//
+// Demonstrates how to apply a PKCS#7 digital signature to a PDF, add a signature field, and then
+// flatten the document so all form fields become non‑editable.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

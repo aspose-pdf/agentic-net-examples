@@ -1,3 +1,10 @@
+// Add FloatingBox with Badge Image to PDF Page 4
+//
+// The example loads an existing PDF, creates a 150 × 150 FloatingBox on page 4, sets a badge.png
+// image as its background, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

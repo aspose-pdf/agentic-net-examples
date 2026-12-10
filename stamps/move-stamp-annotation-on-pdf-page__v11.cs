@@ -1,3 +1,10 @@
+// Move Stamp Annotation on PDF Page
+//
+// Demonstrates loading a PDF, locating a stamp annotation by its Name on a specific page, moving it
+// to new coordinates by updating its rectangle, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

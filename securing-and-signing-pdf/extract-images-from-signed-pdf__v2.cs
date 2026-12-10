@@ -1,3 +1,10 @@
+// Extract Images from Signed PDF into Page‑Specific Folders
+//
+// Loads a signed PDF, iterates through each page, extracts all embedded images, and saves them into
+// separate folders named for each page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Table with Custom Cell Padding to PDF
+//
+// Shows how to load an existing PDF, create a table, set its default cell padding to 6 points, add
+// rows, insert the table into the first page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Rotate Specific Text Fragments in a PDF
+//
+// Shows how to load a PDF, find text fragments containing the word "Date" with
+// TextFragmentAbsorber, rotate those fragments by 30 degrees, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

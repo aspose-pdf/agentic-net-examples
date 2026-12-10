@@ -1,3 +1,10 @@
+// Apply Radial Gradient Shading to Text in PDF
+//
+// Loads a PDF, creates a TextFragment, applies a radial gradient shading as the text's foreground
+// color, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

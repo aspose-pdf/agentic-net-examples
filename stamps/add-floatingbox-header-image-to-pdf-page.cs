@@ -1,3 +1,10 @@
+// Add Header Image as FloatingBox to PDF Page
+//
+// The example opens an existing PDF, creates a FloatingBox with a background image (header.png),
+// positions it at (10,10) on page 4, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

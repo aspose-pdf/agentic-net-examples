@@ -1,3 +1,10 @@
+// Remove First Table from Third Page of PDF
+//
+// Demonstrates how to open a PDF, locate tables on the third page using TableAbsorber, delete the
+// first discovered table, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

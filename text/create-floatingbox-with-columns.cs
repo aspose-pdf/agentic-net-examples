@@ -1,3 +1,10 @@
+// Create a FloatingBox with Columns in a PDF
+//
+// Loads an existing PDF, adds a FloatingBox configured with two columns and custom spacing, inserts
+// a long paragraph that flows across the columns, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

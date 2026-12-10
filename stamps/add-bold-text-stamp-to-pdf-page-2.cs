@@ -1,3 +1,10 @@
+// Add Bold Text Stamp to PDF Page 2
+//
+// Loads a PDF, creates a TextStamp with 24‑point bold font, centers it on the second page, and
+// saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

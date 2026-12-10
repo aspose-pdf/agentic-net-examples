@@ -1,3 +1,10 @@
+// Add Background Image Stamp to PDF Page
+//
+// Shows how to place an image stamp behind the existing content of a PDF page by setting the
+// Background property to true and aligning it to cover the page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Sign PDF with PKCS#7 Certificate using Aspose.Pdf
+//
+// Loads a PDF, adds a visible signature field, configures a PKCS#7 signature with a certificate
+// (placeholder for a hardware token), and saves the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

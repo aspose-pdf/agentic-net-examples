@@ -1,3 +1,10 @@
+// Sign PDF with ECC P‑256 Certificate
+//
+// Demonstrates how to apply a PKCS#7 digital signature to a PDF using an ECC P‑256 certificate with
+// Aspose.Pdf, writing the signed document back to a stream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

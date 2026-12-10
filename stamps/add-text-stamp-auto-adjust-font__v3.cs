@@ -1,3 +1,10 @@
+// Add Text Stamp with Auto-Adjust Font Size to PDF Page
+//
+// Demonstrates loading a PDF, creating a TextStamp with automatic font size adjustment, setting the
+// font to Times New Roman, applying it to the first page, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Unsigned Content Information from PDF
+//
+// Loads a PDF, collects all page numbers and form field names as a proxy for unsigned content, and
+// saves the details to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

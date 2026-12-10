@@ -1,3 +1,10 @@
+// Add Centered Text Stamp to PDF Page 5
+//
+// Demonstrates loading a PDF, creating a TextStamp with centered alignment, Tahoma font size 20,
+// adding it to page 5, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

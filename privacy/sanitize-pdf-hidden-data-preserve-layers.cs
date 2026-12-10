@@ -1,3 +1,10 @@
+// Sanitize PDF Hidden Data While Preserving Layers
+//
+// Loads a PDF, creates a HiddenDataSanitizationOptions object with all features enabled, disables
+// layer flattening, sanitizes the document to remove hidden data, and saves the cleaned PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

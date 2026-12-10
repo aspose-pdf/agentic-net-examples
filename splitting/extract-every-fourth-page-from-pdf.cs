@@ -1,3 +1,10 @@
+// Extract Every Fourth Page from a PDF
+//
+// Shows how to iterate through a PDF, select every fourth page, copy those pages into a new
+// document, and save the resulting file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

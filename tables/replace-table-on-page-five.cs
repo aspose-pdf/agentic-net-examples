@@ -1,3 +1,10 @@
+// Replace Table on Page 5 of a PDF with Database Data
+//
+// The example opens an existing PDF, clears any content on page 5, builds a table from a simulated
+// database array, inserts the table onto that page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

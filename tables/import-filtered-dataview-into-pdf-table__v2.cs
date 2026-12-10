@@ -1,3 +1,10 @@
+// Import Filtered DataView into PDF Table with Headers
+//
+// Shows how to load a PDF, create a filtered DataView from a DataTable, and import it into a PDF
+// table including column headers using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

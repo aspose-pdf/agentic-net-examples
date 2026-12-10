@@ -1,3 +1,10 @@
+// Add Table with AutoFit and Merged Cells to PDF
+//
+// Demonstrates loading an existing PDF, inserting a table whose columns auto‑fit the content,
+// merging cells across columns using ColSpan, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

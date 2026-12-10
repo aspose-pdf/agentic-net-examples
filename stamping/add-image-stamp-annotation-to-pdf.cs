@@ -1,3 +1,10 @@
+// Add Image Stamp to PDF While Preserving Annotations
+//
+// Demonstrates loading a PDF, creating an ImageStamp with transparency, applying it to every page,
+// and saving the document while keeping existing annotations intact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Shift Vector Graphics on Page 17
+//
+// Loads a PDF, extracts all vector graphics (Graph objects) from page 17, moves each graphic 20
+// units to the right, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

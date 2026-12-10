@@ -1,3 +1,10 @@
+// Validate PDF Signature Using a Custom Trusted Root CA
+//
+// Demonstrates how to load a PDF, locate signature fields, extract the signing certificate, and
+// validate the certificate chain against a supplied trusted root CA using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

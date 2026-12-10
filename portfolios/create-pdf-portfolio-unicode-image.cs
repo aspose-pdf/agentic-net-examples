@@ -1,3 +1,10 @@
+// Create PDF Portfolio with Unicode Image
+//
+// Shows how to create a PDF portfolio, embed an image file whose name contains non‑ASCII
+// characters, and save the PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

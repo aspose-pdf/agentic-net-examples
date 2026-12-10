@@ -1,3 +1,10 @@
+// Configure Note Line Style and Add Footnote to PDF
+//
+// Loads a PDF, sets a custom blue line width for the page's note line style using GraphInfo, adds a
+// simple footnote via a TextFragment, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

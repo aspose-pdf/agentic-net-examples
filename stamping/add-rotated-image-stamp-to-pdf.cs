@@ -1,3 +1,10 @@
+// Rotate Image Stamp 45° and Add to PDF
+//
+// Shows how to rotate an image stamp by 45 degrees and place it centered on a PDF page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

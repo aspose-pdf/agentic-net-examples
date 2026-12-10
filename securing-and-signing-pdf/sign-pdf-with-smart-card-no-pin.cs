@@ -1,3 +1,10 @@
+// Sign PDF with Smart Card Certificate (No PIN Prompt)
+//
+// Shows how to locate a smart‑card certificate in the CurrentUser store, create a visible signature
+// field, and sign a PDF using Aspose.Pdf without prompting the user for a PIN.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

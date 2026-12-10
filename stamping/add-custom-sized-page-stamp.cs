@@ -1,3 +1,10 @@
+// Add Image Stamp with Custom Size to Specific PDF Page
+//
+// Demonstrates how to place an image stamp with custom width and height on a chosen page of a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

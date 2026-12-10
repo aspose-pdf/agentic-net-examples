@@ -1,3 +1,10 @@
+// Embed Custom TrueType Font and Add Text to PDF
+//
+// Shows how to register a TrueType font from a file, embed it into a PDF, and apply it to a
+// TextFragment using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

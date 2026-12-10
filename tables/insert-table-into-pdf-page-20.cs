@@ -1,3 +1,10 @@
+// Insert Table into Page 20 of a PDF
+//
+// Demonstrates how to open a PDF, create a table with column widths, add rows and cells, replace
+// the content of page 20 with the table, and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

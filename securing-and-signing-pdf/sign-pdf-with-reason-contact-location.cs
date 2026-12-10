@@ -1,3 +1,10 @@
+// Sign PDF with Reason, Contact Info, and Location
+//
+// Demonstrates how to add a visible signature field to a PDF and sign it using a PKCS#7 certificate
+// while populating the Reason, ContactInfo, and Location properties.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

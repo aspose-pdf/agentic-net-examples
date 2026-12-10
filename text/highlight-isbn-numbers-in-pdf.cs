@@ -1,3 +1,10 @@
+// Highlight ISBN Numbers in PDF
+//
+// Loads a PDF, searches for ISBN‑10/13 patterns using a regex TextFragmentAbsorber, draws square
+// annotations around each match, and saves the highlighted PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

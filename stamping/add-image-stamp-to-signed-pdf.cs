@@ -1,3 +1,10 @@
+// Add Image Stamp to Signed PDF Without Invalidating Signature
+//
+// Demonstrates how to place an image stamp on an existing digitally signed PDF using Aspose.Pdf
+// while preserving the signature by performing an incremental update.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Create Two-Column Floating Box in PDF
+//
+// The example loads an existing PDF, creates an absolute-positioned floating box on the first page,
+// configures it with two columns, adds text fragments that flow across the columns, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

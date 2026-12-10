@@ -1,3 +1,10 @@
+// Add New Cell to a PDF Table on Page 18
+//
+// The example opens a PDF, uses TableAbsorber to locate a table on page 18, creates a new table
+// positioned over the original, adds a cell with text, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Watermark and Encrypt PDF
+//
+// Demonstrates adding a centered semi‑transparent watermark to every page using TextStamp and then
+// securing the PDF with user/owner passwords, specific permissions, and AES‑256 encryption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

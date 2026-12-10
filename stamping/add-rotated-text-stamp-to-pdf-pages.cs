@@ -1,3 +1,10 @@
+// Add 90° Rotated Image Stamp to PDF Pages
+//
+// Demonstrates loading a PDF, creating an ImageStamp, rotating it 90 degrees, centering it on each
+// page, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

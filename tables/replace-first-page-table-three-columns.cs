@@ -1,3 +1,11 @@
+// Replace First Page Table with a Three-Column Table
+//
+// The example opens an existing PDF, clears the content of the first page, creates a three‑column
+// table with specified column widths, adds header and data rows, inserts the table into the page,
+// and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

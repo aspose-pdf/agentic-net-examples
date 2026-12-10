@@ -1,3 +1,10 @@
+// Add Text Stamp to Specific PDF Page
+//
+// Shows how to load a PDF, create a TextStamp with Verdana italic font in crimson color, place it
+// on page 2, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert Page Number Footer into PDF
+//
+// Demonstrates how to load a PDF, create a footer with replaceable page‑number symbols, apply it to
+// all pages, update pagination, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

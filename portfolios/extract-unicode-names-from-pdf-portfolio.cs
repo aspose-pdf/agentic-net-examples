@@ -1,3 +1,10 @@
+// Extract Unicode Names of Embedded Files from PDF Portfolio
+//
+// Loads a PDF portfolio, enumerates its embedded files and writes each file's UnicodeName (or
+// fallback Name) to a UTF‑8 text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

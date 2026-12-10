@@ -1,3 +1,10 @@
+// Add Image Stamp to PDF Form While Preserving Fields
+//
+// Shows how to load a PDF containing form fields, place an image stamp on each page, and save the
+// document so the form fields remain interactive.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

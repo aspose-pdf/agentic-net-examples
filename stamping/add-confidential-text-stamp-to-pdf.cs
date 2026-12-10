@@ -1,3 +1,10 @@
+// Add Semi-Transparent Confidential Text Stamp to PDF
+//
+// Demonstrates how to load a PDF, create a TextStamp with 0.6 opacity, and apply it to every page
+// before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

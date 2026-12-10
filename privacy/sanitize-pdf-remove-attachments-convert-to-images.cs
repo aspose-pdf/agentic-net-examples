@@ -1,3 +1,10 @@
+// Sanitize PDF by Removing Attachments and Converting Pages to Images
+//
+// Loads a PDF, removes any embedded attachments, converts each page to a 300 DPI image, and saves
+// the sanitized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Replace Table on Page 7 with Custom Column Widths
+//
+// Demonstrates how to locate a table on a specific PDF page using TableAbsorber, create a new table
+// with explicit column widths, and replace the original table in‑place.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Signature Field Names and Page Numbers from PDF
+//
+// The example loads a PDF, checks for form fields, and lists each signature field's name together
+// with the page number on which it appears.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

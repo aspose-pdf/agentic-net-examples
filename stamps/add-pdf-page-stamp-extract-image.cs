@@ -1,3 +1,10 @@
+// Add PDF Page Stamp and Extract Stamp Image
+//
+// Shows how to apply a page from another PDF as a stamp to the first page of a document and then
+// extract the image used in that stamp page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

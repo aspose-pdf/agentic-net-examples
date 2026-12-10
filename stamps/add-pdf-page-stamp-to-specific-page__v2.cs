@@ -1,3 +1,10 @@
+// Add PDF Page Stamp from External PDF to Specific Page
+//
+// Demonstrates loading a PDF, creating a PdfPageStamp from another PDF, setting its height and
+// background, applying it to page 13, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Table with Repeating Columns and Broken Layout to PDF
+//
+// Loads an existing PDF, creates a five‑column table with the first three columns set to repeat on
+// each page fragment, enables vertical breaks within the same page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

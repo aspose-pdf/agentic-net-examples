@@ -1,3 +1,10 @@
+// Reveal Hidden Text with HideAction on Button Exit
+//
+// Loads a PDF, finds a button form field, and assigns a HideAction to its OnExit event to show a
+// hidden text field when the button loses focus, then saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

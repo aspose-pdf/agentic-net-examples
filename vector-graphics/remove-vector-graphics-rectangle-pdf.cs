@@ -1,3 +1,11 @@
+// Remove Vector Graphics Inside a Specified Rectangle
+//
+// Demonstrates loading a PDF, using GraphicsAbsorber to collect vector graphic elements on page 16,
+// filtering those fully contained in a given rectangle, removing them, and saving the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

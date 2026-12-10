@@ -1,3 +1,11 @@
+// Add Filtered DataTable as Table with Repeating Columns to PDF
+//
+// Loads an existing PDF, creates a DataTable, filters it to the first five rows, and imports the
+// data into an Aspose.Pdf Table with two repeating columns. The table is added to the first page
+// and the PDF is saved.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

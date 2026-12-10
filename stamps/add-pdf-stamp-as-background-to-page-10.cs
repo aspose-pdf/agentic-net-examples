@@ -1,3 +1,10 @@
+// Add PDF Stamp as Background to Page 10
+//
+// Loads a main PDF and an external PDF, creates a PdfPageStamp from the external document, sets it
+// as a background, and applies it to page 10 of the main PDF before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

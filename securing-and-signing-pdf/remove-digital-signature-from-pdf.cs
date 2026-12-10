@@ -1,3 +1,10 @@
+// Remove Digital Signature Fields from PDF
+//
+// Shows how to programmatically delete signature fields from a PDF using Aspose.Pdf when the
+// document's permissions allow it.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

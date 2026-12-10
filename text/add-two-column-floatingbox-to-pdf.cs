@@ -1,3 +1,10 @@
+// Add a Two-Column FloatingBox to a PDF
+//
+// The example loads an existing PDF, creates a FloatingBox containing a two‑column table with
+// custom column widths, adds text to each cell, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

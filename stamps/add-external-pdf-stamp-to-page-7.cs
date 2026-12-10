@@ -1,3 +1,10 @@
+// Add External PDF Stamp to Page 7
+//
+// Demonstrates loading a PDF, creating a PdfPageStamp from another PDF, setting it as a foreground
+// stamp, and applying it to page 7 of the target document before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

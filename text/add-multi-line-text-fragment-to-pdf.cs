@@ -1,3 +1,10 @@
+// Add Multi-Line Text Fragment to PDF
+//
+// Loads an existing PDF, creates a TextFragment with newline characters to form a multi-line
+// paragraph, adds it to the first page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

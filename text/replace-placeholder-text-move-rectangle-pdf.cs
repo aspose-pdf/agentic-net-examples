@@ -1,3 +1,10 @@
+// Replace Placeholder Text and Move to New Rectangle in PDF
+//
+// The example loads a PDF, finds all occurrences of a placeholder string, replaces the text, and
+// repositions the new text within a specified rectangle before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

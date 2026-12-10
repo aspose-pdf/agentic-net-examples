@@ -1,3 +1,10 @@
+// Sign PDF with Windows Certificate Store using Aspose.Pdf
+//
+// Demonstrates loading a certificate from the current user's store by thumbprint, creating an
+// invisible signature field, and applying a PKCS#7 signature to a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

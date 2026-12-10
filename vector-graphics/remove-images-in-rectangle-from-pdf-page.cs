@@ -1,3 +1,10 @@
+// Remove Images Inside a Rectangle from a PDF Page
+//
+// The example loads a PDF, scans page 3 for image objects that are completely inside a defined
+// rectangle (50,50,150,150), removes those images, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

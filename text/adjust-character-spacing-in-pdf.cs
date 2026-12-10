@@ -1,3 +1,10 @@
+// Adjust Character Spacing of a TextFragment in a PDF
+//
+// Loads an existing PDF, creates a TextFragment, sets its character spacing to two points, adds it
+// to the first page with TextBuilder, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

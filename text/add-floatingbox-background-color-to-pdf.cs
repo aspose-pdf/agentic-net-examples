@@ -1,3 +1,10 @@
+// Add FloatingBox with Background Color to PDF
+//
+// Loads an existing PDF, creates a FloatingBox with a light gray background and black border, adds
+// it to the first page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

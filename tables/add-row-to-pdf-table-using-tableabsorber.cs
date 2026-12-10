@@ -1,3 +1,10 @@
+// Add Row to PDF Table on Page 33 Using TableAbsorber
+//
+// Demonstrates how to open a PDF, use TableAbsorber to extract an existing table on page 33, add a
+// new row, and save the modified document. If no table exists, it creates a new one.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

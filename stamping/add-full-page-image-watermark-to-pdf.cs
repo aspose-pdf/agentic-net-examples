@@ -1,3 +1,10 @@
+// Add Full-Page Text Watermark to PDF
+//
+// Demonstrates how to apply a semi‑transparent, diagonal text stamp that covers the entire page as
+// a watermark using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Table with Repeating Columns to PDF
+//
+// Loads an existing PDF, creates a table whose first two columns repeat on each page, inserts the
+// table into the first page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

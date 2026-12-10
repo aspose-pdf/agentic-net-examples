@@ -1,3 +1,10 @@
+// Add Italic Magenta Text Stamp to PDF Page
+//
+// Demonstrates loading a PDF, creating a TextStamp with italic style, 14‑point size and magenta
+// color, adding it to the first page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Add Image Stamp to PDF While Preserving JavaScript Actions
+//
+// The example loads an existing PDF, creates an ImageStamp from a PNG file, places it at the
+// bottom‑right of each page, and saves the document while keeping any embedded JavaScript actions
+// intact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

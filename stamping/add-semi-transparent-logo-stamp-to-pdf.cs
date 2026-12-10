@@ -1,3 +1,11 @@
+// Add Semi-Transparent Logo Stamp to First PDF Page
+//
+// Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp from a PNG logo, setting its
+// opacity for semi-transparency, positioning it on the first page, and saving the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Insert Table on Page 18 of PDF
+//
+// Shows how to open a PDF, remove any existing tables, create a new table with specific column
+// widths and borders, add a row of cells, place the table on page 18, and save the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

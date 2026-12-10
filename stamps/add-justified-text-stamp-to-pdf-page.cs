@@ -1,3 +1,10 @@
+// Add Justified Text Stamp to PDF Page
+//
+// Demonstrates loading a PDF, creating a TextStamp with justified alignment and auto‑adjust font
+// size, applying it to page 5, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

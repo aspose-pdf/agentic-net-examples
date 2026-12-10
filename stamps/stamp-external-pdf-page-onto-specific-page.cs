@@ -1,3 +1,10 @@
+// Stamp External PDF Page onto Specific Page with Height Scaling
+//
+// Demonstrates loading a PDF, using a page from another PDF as a stamp, scaling it to a desired
+// height, and applying it to page 12 of the target document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Sign PDF with Timestamp from a TSA
+//
+// Demonstrates how to add a digital signature to a PDF and apply a trusted timestamp from a
+// Time‑Stamp Authority using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

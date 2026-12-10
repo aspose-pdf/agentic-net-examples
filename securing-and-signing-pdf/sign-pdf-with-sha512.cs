@@ -1,3 +1,10 @@
+// Sign PDF with SHA‑512 Digest Using Aspose.Pdf
+//
+// Demonstrates how to create a digital signature on a PDF document using a PKCS#7 certificate and
+// configure the SHA‑512 digest algorithm via timestamp settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

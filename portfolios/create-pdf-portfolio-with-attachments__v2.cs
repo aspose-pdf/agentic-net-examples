@@ -1,3 +1,10 @@
+// Create PDF Portfolio with File Attachments
+//
+// Demonstrates how to build a PDF portfolio using Aspose.Pdf, attach multiple files with
+// descriptions, and save the result as a single PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

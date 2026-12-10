@@ -1,3 +1,10 @@
+// Sign PDF with PKCS#7 Using Base64‑Encoded Certificate
+//
+// Demonstrates loading a PDF, creating a digital signature field on page 1, and signing it with a
+// PKCS#7 signature built from a Base64‑encoded X509Certificate2.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

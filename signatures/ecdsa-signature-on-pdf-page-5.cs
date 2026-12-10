@@ -1,3 +1,10 @@
+// ECDSA Signature on PDF Page 5
+//
+// Demonstrates loading a PDF, creating an ECDSA PKCS#7 signature, placing a visible signature field
+// on page 5, signing it, and saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

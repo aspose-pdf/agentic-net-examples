@@ -1,3 +1,10 @@
+// Rotate Text Fragments on Page 5 of a PDF
+//
+// Shows how to load a PDF, access page 5, rotate every TextFragment by 90 degrees using
+// TextState.Rotation, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

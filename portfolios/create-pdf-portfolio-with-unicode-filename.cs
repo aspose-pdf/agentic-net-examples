@@ -1,3 +1,10 @@
+// Create PDF Portfolio with Unicode File Name and Extract Files
+//
+// Demonstrates how to embed a file whose name contains Unicode characters (emoji) into a PDF
+// portfolio, save it, and then extract the embedded files back to the file system.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

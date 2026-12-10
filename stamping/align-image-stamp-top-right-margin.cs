@@ -1,3 +1,10 @@
+// Align Image Stamp to Top‑Right Corner with Margins
+//
+// Demonstrates how to place an image stamp in the top‑right corner of each PDF page using
+// Aspose.Pdf, with configurable right and top margins.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

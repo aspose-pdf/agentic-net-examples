@@ -1,3 +1,10 @@
+// Apply Axial Gradient Shading to Text in PDF
+//
+// Shows how to load a PDF, create a TextFragment, apply an axial gradient shading as the text
+// color, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

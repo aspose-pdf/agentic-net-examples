@@ -1,3 +1,11 @@
+// Replace or Add Table on PDF Page 21
+//
+// Shows how to open a PDF with Aspose.Pdf, create a table with column widths and a row of cells,
+// locate an existing table on page 21, replace it (or add if missing), and save the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

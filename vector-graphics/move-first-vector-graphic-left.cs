@@ -1,3 +1,11 @@
+// Move First Vector Graphic Left on PDF Page
+//
+// Demonstrates loading a PDF, using GraphicsAbsorber to capture vector graphics from page 6,
+// shifting the first graphic 15 units to the left by adjusting its transformation matrix, and
+// saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

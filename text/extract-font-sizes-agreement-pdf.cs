@@ -1,3 +1,10 @@
+// Extract Font Sizes of "Agreement" Text Fragments from PDF
+//
+// Loads a PDF, searches for all occurrences of the word "Agreement", retrieves the font size of
+// each matching text fragment, and writes the sizes to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

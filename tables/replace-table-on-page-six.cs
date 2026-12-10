@@ -1,3 +1,10 @@
+// Replace Table on Page 6 Using TableAbsorber
+//
+// Demonstrates how to locate a table on a specific PDF page with TableAbsorber, create a new Table,
+// and replace the original table while preserving its position.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

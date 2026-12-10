@@ -1,3 +1,10 @@
+// Add Table Row on New Page in PDF
+//
+// Loads an existing PDF, creates a table, forces the last row to start on a new page using the
+// IsInNewPage property, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

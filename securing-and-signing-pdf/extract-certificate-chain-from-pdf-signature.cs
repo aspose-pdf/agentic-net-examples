@@ -1,3 +1,10 @@
+// Extract Certificate Chain from PDF Signature and Save as DER Files
+//
+// Loads a signed PDF, locates the first signature field, extracts the signing certificate, builds
+// its X509 chain, and writes each certificate in the chain to separate DER files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Column Spacing for a FloatingBox in a PDF
+//
+// Loads an existing PDF, creates a FloatingBox with absolute positioning, configures column spacing
+// via ColumnInfo, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

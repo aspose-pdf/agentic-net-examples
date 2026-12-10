@@ -1,3 +1,10 @@
+// Extract Signature Appearance Images from a PDF
+//
+// Loads a signed PDF, locates all signature fields, extracts the visual appearance image of each
+// signature, determines its file type, and saves the images to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

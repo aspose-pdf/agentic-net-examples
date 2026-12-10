@@ -1,3 +1,10 @@
+// Add Text Stamp to Page 3 of a PDF
+//
+// Demonstrates loading a PDF, creating a blue Times New Roman text stamp, and applying it to the
+// third page before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Justified Stroke Text Stamp to Page 3
+//
+// Loads a PDF, creates a TextStamp with justified alignment, stroke rendering mode and orange
+// stroke color, adds it to the third page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

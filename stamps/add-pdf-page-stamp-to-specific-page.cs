@@ -1,3 +1,10 @@
+// Add PDF Page Stamp to Specific Page
+//
+// Loads a PDF, creates a PdfPageStamp from the first page of another PDF, sets its height, and
+// applies the stamp to page 4 of the target document before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

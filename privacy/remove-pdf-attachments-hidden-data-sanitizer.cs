@@ -1,3 +1,10 @@
+// Remove PDF Attachments Using Hidden Data Sanitizer
+//
+// Demonstrates loading a PDF, configuring HiddenDataSanitizationOptions to strip embedded
+// attachments, applying the sanitizer, and saving the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

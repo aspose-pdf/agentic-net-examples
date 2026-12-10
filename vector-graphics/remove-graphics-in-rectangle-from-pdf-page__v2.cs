@@ -1,3 +1,10 @@
+// Remove Vector Graphics Inside a Rectangle on a PDF Page
+//
+// Loads a PDF, iterates over vector shapes on page 42, and deletes any shapes that are completely
+// contained within the rectangle (10,10,110,110) before saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

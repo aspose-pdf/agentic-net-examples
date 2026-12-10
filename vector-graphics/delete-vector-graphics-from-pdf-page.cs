@@ -1,3 +1,10 @@
+// Delete Vector Graphics from a PDF Page
+//
+// Demonstrates how to use GraphicsAbsorber to collect vector graphic elements from a specific page
+// and remove them with Page.DeleteGraphics, then save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

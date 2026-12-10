@@ -1,3 +1,10 @@
+// Add Fill Text Stamp to PDF Page 2
+//
+// Demonstrates loading a PDF, creating a TextStamp with fill rendering mode, setting font size and
+// color, and applying it to the second page before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

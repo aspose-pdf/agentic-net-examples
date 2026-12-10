@@ -1,3 +1,10 @@
+// Extract Digest Algorithm from PDF Digital Signatures
+//
+// Shows how to load a signed PDF with Aspose.Pdf, locate signature fields, and retrieve the digest
+// hash algorithm used for timestamping.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

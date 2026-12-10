@@ -1,3 +1,10 @@
+// Add Background Image Stamp and Extract It from a PDF
+//
+// Demonstrates how to place an image stamp behind page content on a specific PDF page, save the
+// document, then reload it to locate the stamp annotation and extract the original stamp image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

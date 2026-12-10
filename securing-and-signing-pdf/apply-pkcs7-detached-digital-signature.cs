@@ -1,3 +1,10 @@
+// Apply Detached PKCS#7 Signature to PDF
+//
+// Demonstrates loading a PDF from a stream, adding an invisible signature field, and applying a
+// PKCS#7 detached digital signature using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

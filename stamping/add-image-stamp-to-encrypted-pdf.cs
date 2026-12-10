@@ -1,3 +1,10 @@
+// Add Image Stamp to Encrypted PDF
+//
+// Demonstrates opening an encrypted PDF with a user password, decrypting it, applying an image
+// stamp to each page, and saving the stamped document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

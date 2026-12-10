@@ -1,3 +1,10 @@
+// Create PKCS#7 Detached Signature on Specific PDF Pages
+//
+// Demonstrates loading a PDF, adding invisible signature fields on pages 2 and 4, applying a PKCS#7
+// detached digital signature, and saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

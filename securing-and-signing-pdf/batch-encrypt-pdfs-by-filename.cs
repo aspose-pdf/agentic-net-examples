@@ -1,3 +1,10 @@
+// Batch Encrypt PDFs with Passwords Derived from File Names
+//
+// Shows how to loop through a folder of PDFs, generate a password from each file name, encrypt each
+// document using AES‑256, and save the encrypted files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Sign PDF and Lock Signature Field
+//
+// Demonstrates how to add a digital signature to a PDF using Aspose.Pdf, lock the signature field
+// to prevent further edits, and save the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Move Graphics on PDF Page to X = 300
+//
+// Loads a PDF, finds transformation matrix operators on page 24, changes the X translation to 300
+// while keeping Y unchanged, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

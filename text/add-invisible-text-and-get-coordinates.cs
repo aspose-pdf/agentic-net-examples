@@ -1,3 +1,10 @@
+// Add Invisible Text to a PDF and Retrieve Its Coordinates
+//
+// Demonstrates how to insert an invisible TextFragment into a PDF, save the document, then search
+// for that hidden text and write its page number and bounding‑box coordinates to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

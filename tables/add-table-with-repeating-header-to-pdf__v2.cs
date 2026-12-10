@@ -1,3 +1,10 @@
+// Add Table with Repeating Header Row to PDF
+//
+// The example loads an existing PDF, creates a three‑column table, adds a bold HTML header row that
+// repeats on each page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

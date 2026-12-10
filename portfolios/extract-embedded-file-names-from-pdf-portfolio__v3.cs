@@ -1,3 +1,10 @@
+// Extract Embedded File Names from PDF Portfolio
+//
+// Demonstrates how to read attachment filenames from a PDF Portfolio using Aspose.Pdf and write
+// them to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

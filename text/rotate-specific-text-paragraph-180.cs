@@ -1,3 +1,10 @@
+// Rotate Specific Text Paragraph in PDF by 180 Degrees
+//
+// Loads a PDF, finds the text paragraph containing "Terms and Conditions", sets its rotation to 180
+// degrees, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Centered FloatingBox to PDF Page
+//
+// Demonstrates loading a PDF, creating a FloatingBox with centered vertical and horizontal
+// alignment, adding text to it, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Centered Bottom Text Stamp to PDF Page
+//
+// Demonstrates loading a PDF, creating a TextStamp with Arial font, centering it horizontally and
+// placing it at the bottom of page 3, then saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

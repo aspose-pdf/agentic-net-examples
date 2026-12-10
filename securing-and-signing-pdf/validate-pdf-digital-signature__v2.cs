@@ -1,3 +1,10 @@
+// Validate PDF Digital Signature and Retrieve Certificate Details
+//
+// Opens a PDF, enumerates signature fields, checks for a signature object, extracts the signing
+// X.509 certificate and prints its properties.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

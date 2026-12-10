@@ -1,3 +1,10 @@
+// Add Footer Image to Page 4 Using FloatingBox
+//
+// Demonstrates loading a PDF, creating a FloatingBox with a background image, positioning it
+// absolutely on page 4, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

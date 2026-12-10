@@ -1,3 +1,10 @@
+// Force Paragraphs to Start in New Columns Using FloatingBox
+//
+// Loads a PDF, wraps each TextFragment in a FloatingBox with IsFirstParagraphInColumn set to true,
+// and saves the document so every paragraph begins in a new column.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

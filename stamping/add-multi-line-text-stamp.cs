@@ -1,3 +1,10 @@
+// Add Multi-Line Disclaimer Text Stamp with Custom Line Spacing
+//
+// Shows how to place a multi-line disclaimer as a text stamp on every page of a PDF and adjust its
+// line spacing using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

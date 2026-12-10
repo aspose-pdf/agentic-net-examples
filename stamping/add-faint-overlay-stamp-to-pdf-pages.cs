@@ -1,3 +1,10 @@
+// Add Faint Image Overlay to PDF Pages
+//
+// Demonstrates how to apply an image stamp with 40% opacity as a faint overlay on every page of a
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

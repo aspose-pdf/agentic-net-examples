@@ -1,3 +1,11 @@
+// Encrypt PDF with User and Owner Passwords then Remove User Password
+//
+// The example demonstrates encrypting a PDF with both user and owner passwords using Aspose.Pdf,
+// then re‑encrypting it with an empty user password to remove the user password while preserving
+// encryption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

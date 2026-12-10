@@ -1,3 +1,10 @@
+// Add Table with AutoFit and Repeating Header to PDF
+//
+// Loads an existing PDF, creates a table whose columns automatically adjust to the content, sets
+// the first row to repeat on each page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

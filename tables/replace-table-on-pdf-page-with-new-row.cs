@@ -1,3 +1,10 @@
+// Replace Table on PDF Page with a New Row
+//
+// Shows how to use Aspose.Pdf's TableAbsorber to locate a table on page 23, replace it with a newly
+// created table containing a row of two cells, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

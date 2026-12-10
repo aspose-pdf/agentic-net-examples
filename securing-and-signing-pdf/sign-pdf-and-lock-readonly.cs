@@ -1,3 +1,10 @@
+// Sign PDF and Lock It for Read‑Only Access
+//
+// The example encrypts a PDF to disable editing permissions, then adds a digital signature,
+// producing a signed PDF that is read‑only.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

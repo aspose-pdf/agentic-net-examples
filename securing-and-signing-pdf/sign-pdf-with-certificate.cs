@@ -1,3 +1,11 @@
+// Sign PDF with PKCS7 using Aspose.Pdf
+//
+// Shows how to load a certificate (as a placeholder for Azure Key Vault), create a visible
+// signature field, configure PKCS#7 signature details, and apply a digital signature to a PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

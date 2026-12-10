@@ -1,3 +1,10 @@
+// Remove Hidden Text from PDF using TextFragmentAbsorber
+//
+// Loads a PDF, uses TextFragmentAbsorber to locate text fragments with zero or negative font size
+// (hidden text), clears their content, and saves the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

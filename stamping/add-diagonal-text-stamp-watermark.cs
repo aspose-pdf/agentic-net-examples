@@ -1,3 +1,10 @@
+// Add Diagonal Text Stamp Watermark to PDF
+//
+// Demonstrates loading a PDF, creating a semi‑transparent TextStamp rotated 45°, configuring its
+// appearance, and applying it to every page as a diagonal watermark.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Text File to PDF Portfolio with Description
+//
+// Demonstrates how to create a PDF portfolio, embed a text file into it, set a custom description
+// for the embedded file, and save the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

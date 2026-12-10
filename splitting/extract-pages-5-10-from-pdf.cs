@@ -1,3 +1,10 @@
+// Extract Pages 5‑10 from a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, copying a specific page range (pages 5 to 10) into a
+// new document, and saving the result as a separate PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

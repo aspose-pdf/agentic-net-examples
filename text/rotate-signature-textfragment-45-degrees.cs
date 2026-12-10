@@ -1,3 +1,10 @@
+// Rotate Signature TextFragment in PDF
+//
+// Loads a PDF, finds all text fragments containing the word "Signature", rotates each fragment 45
+// degrees using TextFragmentState.Rotation, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Sanitize PDF by Removing JavaScript and Flattening Layers
+//
+// Shows how to load a PDF, configure hidden‑data sanitization to strip JavaScript/actions and
+// flatten optional‑content layers, and then save the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Endnote to PDF with Aspose.Pdf
+//
+// Demonstrates loading a PDF, creating a TextFragment with an attached endnote, and saving the
+// modified document using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

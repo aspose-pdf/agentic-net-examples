@@ -1,3 +1,10 @@
+// Add Image Seal to PDF Page Using FloatingBox
+//
+// Loads a PDF, creates a FloatingBox with a background image (seal.png), positions it 30 points
+// from the left and top on page 4, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

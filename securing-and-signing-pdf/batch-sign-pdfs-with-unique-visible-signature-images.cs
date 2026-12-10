@@ -1,3 +1,10 @@
+// Batch Sign PDFs with Unique Visible Signature Images
+//
+// The example loads multiple PDF files, adds a digital signature field on the last page, signs it
+// with a PFX certificate, and overlays a unique visible signature image for each document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

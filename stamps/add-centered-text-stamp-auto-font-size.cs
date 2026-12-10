@@ -1,3 +1,10 @@
+// Add Centered Text Stamp with Auto Font Size to PDF Page
+//
+// Demonstrates loading a PDF, creating a TextStamp with centered alignment and automatic font‑size
+// adjustment, applying it to the first page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

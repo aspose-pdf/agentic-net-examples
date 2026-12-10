@@ -1,3 +1,10 @@
+// Extract First and Last Pages from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, extract the first and last pages into separate Document
+// objects, and save each page as an individual PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

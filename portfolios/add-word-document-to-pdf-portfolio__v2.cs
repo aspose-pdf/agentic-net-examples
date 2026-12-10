@@ -1,3 +1,10 @@
+// Add Word Document to PDF Portfolio with Description
+//
+// Shows how to create a new PDF Portfolio, attach a Word file as a portfolio entry, set its
+// description, and save the portfolio.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Sanitize PDF to Remove Hidden Data
+//
+// Loads a PDF, applies the HiddenDataSanitizer with all sanitization options enabled to strip
+// hidden data, and saves the sanitized PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add TextStamp with Stroke Rendering to PDF Page
+//
+// Loads a PDF, creates a TextStamp with a Courier New font, purple color and stroke‑like
+// appearance, places it on the third page, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

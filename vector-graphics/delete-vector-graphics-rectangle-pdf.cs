@@ -1,3 +1,11 @@
+// Delete Vector Graphics Within a Rectangle on a PDF Page
+//
+// The example loads a PDF, uses GraphicsAbsorber to collect vector graphics on page 43, selects
+// those whose bounds lie completely inside a 25‑125 rectangle, removes them with DeleteGraphics,
+// and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

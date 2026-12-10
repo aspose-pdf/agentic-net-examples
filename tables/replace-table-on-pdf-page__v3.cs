@@ -1,3 +1,10 @@
+// Replace Table on a Specific PDF Page
+//
+// Opens an existing PDF, creates a table with defined column widths, removes any existing tables on
+// page 23, inserts the new table, and saves the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Floating Box Annotation to PDF
+//
+// Demonstrates loading a PDF, creating a SquareAnnotation that acts as a floating box with custom
+// size, color, and border, adding it to a page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
