@@ -1,3 +1,10 @@
+// Add Right‑Bottom Watermark Artifact to PDF
+//
+// Loads a PDF, creates a WatermarkArtifact with right‑horizontal and bottom‑vertical alignment,
+// adds it to the first page, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

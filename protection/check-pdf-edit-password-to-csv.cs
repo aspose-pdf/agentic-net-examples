@@ -1,3 +1,10 @@
+// Check if PDF Has Edit Password and Export Result to CSV
+//
+// Attempts to open a PDF without a password; if an InvalidPasswordException is thrown the document
+// is protected for editing, and the boolean result is written to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Decrypt PDF and Change Passwords
+//
+// Demonstrates opening an encrypted PDF with the owner password, decrypting it, then re‑encrypting
+// with new user and owner passwords and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Decryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set PDF Permissions to Allow Only Document Assembly
+//
+// The example loads a PDF, encrypts it with an owner password and a permission that forbids all
+// actions except document assembly (page insert/delete/rotate), then saves the protected file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

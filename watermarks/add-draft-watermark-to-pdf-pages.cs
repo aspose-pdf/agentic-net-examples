@@ -1,3 +1,10 @@
+// Add Draft Watermark to All PDF Pages
+//
+// Loads a PDF, adds a semi‑transparent "DRAFT" watermark to each page using WatermarkArtifact, and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

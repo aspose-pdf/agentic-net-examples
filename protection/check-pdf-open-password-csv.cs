@@ -1,3 +1,10 @@
+// Check PDF for Open Password and Export Result to CSV
+//
+// Demonstrates how to determine whether a PDF is protected with an open (user) password using
+// Aspose.Pdf and write the boolean result to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Protection), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

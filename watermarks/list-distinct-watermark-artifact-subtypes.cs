@@ -1,3 +1,10 @@
+// List Distinct Watermark Artifact Subtypes in a PDF
+//
+// Loads a PDF, scans each page for artifacts of subtype "Watermark", collects the distinct
+// watermark subtypes, and outputs them as a JSON array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

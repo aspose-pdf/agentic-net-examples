@@ -1,3 +1,10 @@
+// Add WatermarkArtifact and Toggle Background Flag
+//
+// Demonstrates loading a PDF, adding a WatermarkArtifact to each page, toggling its IsBackground
+// property after insertion, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

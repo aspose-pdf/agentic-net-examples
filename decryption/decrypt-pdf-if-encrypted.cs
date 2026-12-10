@@ -1,3 +1,10 @@
+// Decrypt PDF if Encrypted and Save
+//
+// Loads a PDF file, checks whether it is encrypted, decrypts it when needed, and saves the
+// resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Decryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

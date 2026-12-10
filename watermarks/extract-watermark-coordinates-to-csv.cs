@@ -1,3 +1,10 @@
+// Extract Watermark Coordinates from PDF to CSV
+//
+// Loads a PDF, iterates through each page's annotations, extracts the bounding rectangle of any
+// WatermarkAnnotation, and writes the coordinates to a CSV report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

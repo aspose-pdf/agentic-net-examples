@@ -1,3 +1,10 @@
+// Add Logo and Formatted Text to First PDF Page
+//
+// The example loads an existing PDF, places a logo image on the first page, and adds three lines of
+// text where the third line uses a custom font and color. It then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Watermarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

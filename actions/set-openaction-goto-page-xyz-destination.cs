@@ -1,3 +1,10 @@
+// Set OpenAction to GoTo Page 10 with XYZ Destination
+//
+// Loads a PDF, creates an explicit XYZ destination on page 10, wraps it in a GoToAction, assigns it
+// to the document's OpenAction, and saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Actions), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
