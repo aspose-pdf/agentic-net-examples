@@ -1,21 +1,50 @@
 # Pages
 
-> **Pages** in PDF using C# / .NET -- **97** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Pages** in PDF using C# / .NET -- **393** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 - Category: `pages`
-- Examples: 97
-- NuGet: `Aspose.PDF 26.10.0` -- target `net10.0`
+- Examples: 393
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 
+- [`add-an-empty-page-at-the-end-copy-its-cropbox-from-page-38-then-delete-source-page-38-and-save-both-pdfs.cs`](./add-an-empty-page-at-the-end-copy-its-cropbox-from-page-38-then-delete-source-page-38-and-save-both-pdfs.cs) -- Add an empty page at the end copy its cropbox from page 38 then delete source page 38 and save both pdfs
+- [`add-an-empty-page-at-the-end-then-move-it-to-destination-pdf-then-assign-its-cropbox-from-page-42-and-save-both-pdfs.cs`](./add-an-empty-page-at-the-end-then-move-it-to-destination-pdf-then-assign-its-cropbox-from-page-42-and-save-both-pdfs.cs) -- Add an empty page at the end then move it to destination pdf then assign its cropbox from page 42 and save both pdfs
 - [`add-bates-numbering-to-pdf-pages.cs`](./add-bates-numbering-to-pdf-pages.cs) -- Add bates numbering to pdf pages
 - [`add-bates-numbering-to-pdf-pages__v2.cs`](./add-bates-numbering-to-pdf-pages__v2.cs) -- Add bates numbering to pdf pages  v2
 - [`add-bates-numbering-with-custom-prefix-suffix.cs`](./add-bates-numbering-with-custom-prefix-suffix.cs) -- Add bates numbering with custom prefix suffix
 - [`add-bates-numbering-with-prefix.cs`](./add-bates-numbering-with-prefix.cs) -- Add bates numbering with prefix
+- [`add-blank-page-and-retrieve-size.cs`](./add-blank-page-and-retrieve-size.cs) -- Add blank page and retrieve size
+- [`add-blank-page-custom-size-rotation.cs`](./add-blank-page-custom-size-rotation.cs) -- Add blank page custom size rotation
+- [`add-blank-page-custom-size-rotation__v2.cs`](./add-blank-page-custom-size-rotation__v2.cs) -- Add blank page custom size rotation  v2
+- [`add-blank-page-custom-size.cs`](./add-blank-page-custom-size.cs) -- Add blank page custom size
+- [`add-blank-page-delete-first-page.cs`](./add-blank-page-delete-first-page.cs) -- Add blank page delete first page
+- [`add-blank-page-move-to-index.cs`](./add-blank-page-move-to-index.cs) -- Add blank page move to index
+- [`add-blank-page-resize-600x600.cs`](./add-blank-page-resize-600x600.cs) -- Add blank page resize 600x600
+- [`add-blank-page-rotate-delete-pdf-page.cs`](./add-blank-page-rotate-delete-pdf-page.cs) -- Add blank page rotate delete pdf page
+- [`add-blank-page-rotate-delete-pdf.cs`](./add-blank-page-rotate-delete-pdf.cs) -- Add blank page rotate delete pdf
+- [`add-blank-page-to-pdf__v3.cs`](./add-blank-page-to-pdf__v3.cs) -- Add blank page to pdf  v3
+- [`add-blank-page-to-pdf__v4.cs`](./add-blank-page-to-pdf__v4.cs) -- Add blank page to pdf  v4
+- [`add-blank-pages-and-get-sizes.cs`](./add-blank-pages-and-get-sizes.cs) -- Add blank pages and get sizes
+- [`add-blank-pages-rotate-pdf.cs`](./add-blank-pages-rotate-pdf.cs) -- Add blank pages rotate pdf
+- [`add-blank-pages-rotate-third.cs`](./add-blank-pages-rotate-third.cs) -- Add blank pages rotate third
+- [`add-blank-pages-to-pdf.cs`](./add-blank-pages-to-pdf.cs) -- Add blank pages to pdf
+- [`add-blank-pages-update-layout.cs`](./add-blank-pages-update-layout.cs) -- Add blank pages update layout
+- [`add-blank-rotated-page-to-pdf.cs`](./add-blank-rotated-page-to-pdf.cs) -- Add blank rotated page to pdf
 - [`add-bold-uppercase-header-to-pdf-pages.cs`](./add-bold-uppercase-header-to-pdf-pages.cs) -- Add bold uppercase header to pdf pages
 - [`add-chapter-page-numbers-to-pdf.cs`](./add-chapter-page-numbers-to-pdf.cs) -- Add chapter page numbers to pdf
 - [`add-curved-text-watermark-to-pdf-pages.cs`](./add-curved-text-watermark-to-pdf-pages.cs) -- Add curved text watermark to pdf pages
 - [`add-custom-page-numbers-to-pdf.cs`](./add-custom-page-numbers-to-pdf.cs) -- Add custom page numbers to pdf
+- [`add-custom-sized-blank-page-to-pdf.cs`](./add-custom-sized-blank-page-to-pdf.cs) -- Add custom sized blank page to pdf
+- [`add-custom-sized-page-to-pdf.cs`](./add-custom-sized-page-to-pdf.cs) -- Add custom sized page to pdf
+- [`add-custom-sized-rotated-blank-page.cs`](./add-custom-sized-rotated-blank-page.cs) -- Add custom sized rotated blank page
+- [`add-empty-page-and-reorder-pdf-pages.cs`](./add-empty-page-and-reorder-pdf-pages.cs) -- Add empty page and reorder pdf pages
+- [`add-empty-page-bleedbox-delete-source-page.cs`](./add-empty-page-bleedbox-delete-source-page.cs) -- Add empty page bleedbox delete source page
+- [`add-empty-page-bleedbox-remove-source.cs`](./add-empty-page-bleedbox-remove-source.cs) -- Add empty page bleedbox remove source
+- [`add-empty-page-copy-trimbox-delete-source.cs`](./add-empty-page-copy-trimbox-delete-source.cs) -- Add empty page copy trimbox delete source
+- [`add-empty-page-from-page-29-and-delete.cs`](./add-empty-page-from-page-29-and-delete.cs) -- Add empty page from page 29 and delete
+- [`add-empty-page-using-cropbox-and-delete-source-page.cs`](./add-empty-page-using-cropbox-and-delete-source-page.cs) -- Add empty page using cropbox and delete source page
+- [`add-empty-page-with-trimbox-and-delete-original.cs`](./add-empty-page-with-trimbox-and-delete-original.cs) -- Add empty page with trimbox and delete original
 - [`add-generation-date-footer-to-pdf-pages.cs`](./add-generation-date-footer-to-pdf-pages.cs) -- Add generation date footer to pdf pages
 - [`add-header-logo-image-to-pdf-pages.cs`](./add-header-logo-image-to-pdf-pages.cs) -- Add header logo image to pdf pages
 - [`add-header-to-first-pdf-page.cs`](./add-header-to-first-pdf-page.cs) -- Add header to first pdf page
@@ -25,41 +54,188 @@
 - [`add-image-watermark-with-opacity-to-pdf-pages.cs`](./add-image-watermark-with-opacity-to-pdf-pages.cs) -- Add image watermark with opacity to pdf pages
 - [`add-lightgray-background-to-pdf-pages.cs`](./add-lightgray-background-to-pdf-pages.cs) -- Add lightgray background to pdf pages
 - [`add-multiple-empty-pages-to-pdf.cs`](./add-multiple-empty-pages-to-pdf.cs) -- Add multiple empty pages to pdf
+- [`add-new-page-with-custom-text-to-pdf.cs`](./add-new-page-with-custom-text-to-pdf.cs) -- Add new page with custom text to pdf
 - [`add-page-numbers-to-even-pdf-pages.cs`](./add-page-numbers-to-even-pdf-pages.cs) -- Add page numbers to even pdf pages
 - [`add-page-numbers-to-odd-pdf-pages.cs`](./add-page-numbers-to-odd-pdf-pages.cs) -- Add page numbers to odd pdf pages
 - [`add-page-numbers-to-pdf.cs`](./add-page-numbers-to-pdf.cs) -- Add page numbers to pdf
 - [`add-page-numbers-with-custom-embedded-font.cs`](./add-page-numbers-with-custom-embedded-font.cs) -- Add page numbers with custom embedded font
+- [`add-pages-rotate-second-page.cs`](./add-pages-rotate-second-page.cs) -- Add pages rotate second page
+- [`add-pages-set-first-page-size.cs`](./add-pages-set-first-page-size.cs) -- Add pages set first page size
 - [`add-repeating-image-watermark-to-pdf-pages.cs`](./add-repeating-image-watermark-to-pdf-pages.cs) -- Add repeating image watermark to pdf pages
 - [`add-roman-numeral-page-numbers.cs`](./add-roman-numeral-page-numbers.cs) -- Add roman numeral page numbers
+- [`add-rotate-blank-page-get-size.cs`](./add-rotate-blank-page-get-size.cs) -- Add rotate blank page get size
+- [`add-rotate-blank-page.cs`](./add-rotate-blank-page.cs) -- Add rotate blank page
 - [`add-rotated-image-watermark-to-pdf-pages.cs`](./add-rotated-image-watermark-to-pdf-pages.cs) -- Add rotated image watermark to pdf pages
+- [`add-rotated-square-page.cs`](./add-rotated-square-page.cs) -- Add rotated square page
 - [`add-semi-transparent-text-watermark.cs`](./add-semi-transparent-text-watermark.cs) -- Add semi transparent text watermark
+- [`add-square-blank-page-to-pdf.cs`](./add-square-blank-page-to-pdf.cs) -- Add square blank page to pdf
 - [`add-superscript-page-numbers-to-pdf.cs`](./add-superscript-page-numbers-to-pdf.cs) -- Add superscript page numbers to pdf
+- [`add-three-blank-pages-to-pdf.cs`](./add-three-blank-pages-to-pdf.cs) -- Add three blank pages to pdf
+- [`add-two-blank-pages-to-pdf.cs`](./add-two-blank-pages-to-pdf.cs) -- Add two blank pages to pdf
+- [`add-two-blank-pages-with-custom-size.cs`](./add-two-blank-pages-with-custom-size.cs) -- Add two blank pages with custom size
 - [`add-year-text-watermark-to-pdf.cs`](./add-year-text-watermark-to-pdf.cs) -- Add year text watermark to pdf
 - [`adjust-pdf-bleedbox-for-printer-specs.cs`](./adjust-pdf-bleedbox-for-printer-specs.cs) -- Adjust pdf bleedbox for printer specs
+- [`append-an-empty-page-copy-its-artbox-bleedbox-cropbox-mediabox-and-trimbox-from-page-15-and-save-the-pdf.cs`](./append-an-empty-page-copy-its-artbox-bleedbox-cropbox-mediabox-and-trimbox-from-page-15-and-save-the-pdf.cs) -- Append an empty page copy its artbox bleedbox cropbox mediabox and trimbox from page 15 and save the pdf
 - [`append-empty-a4-page-to-pdf.cs`](./append-empty-a4-page-to-pdf.cs) -- Append empty a4 page to pdf
+- [`append-empty-page-copy-artbox.cs`](./append-empty-page-copy-artbox.cs) -- Append empty page copy artbox
+- [`append-empty-page-copy-bleedbox-move-to-destination.cs`](./append-empty-page-copy-bleedbox-move-to-destination.cs) -- Append empty page copy bleedbox move to destination
+- [`append-empty-page-copy-bleedbox.cs`](./append-empty-page-copy-bleedbox.cs) -- Append empty page copy bleedbox
+- [`append-empty-page-copy-boxes.cs`](./append-empty-page-copy-boxes.cs) -- Append empty page copy boxes
+- [`append-empty-page-copy-cropbox.cs`](./append-empty-page-copy-cropbox.cs) -- Append empty page copy cropbox
+- [`append-empty-page-copy-trimbox.cs`](./append-empty-page-copy-trimbox.cs) -- Append empty page copy trimbox
+- [`append-empty-page-to-pdf.cs`](./append-empty-page-to-pdf.cs) -- Append empty page to pdf
+- [`append-empty-page-to-pdf__v2.cs`](./append-empty-page-to-pdf__v2.cs) -- Append empty page to pdf  v2
 - [`append-page-to-pdf.cs`](./append-page-to-pdf.cs) -- Append page to pdf
 - [`batch-add-bates-numbering-to-pdf-pages.cs`](./batch-add-bates-numbering-to-pdf-pages.cs) -- Batch add bates numbering to pdf pages
 - [`batch-resize-pdf-pages-fixed-width.cs`](./batch-resize-pdf-pages-fixed-width.cs) -- Batch resize pdf pages fixed width
+- [`compute-media-box-area-per-pdf-page.cs`](./compute-media-box-area-per-pdf-page.cs) -- Compute media box area per pdf page
 - [`convert-odd-pages-landscape-to-portrait.cs`](./convert-odd-pages-landscape-to-portrait.cs) -- Convert odd pages landscape to portrait
 - [`convert-pdf-pages-portrait-to-landscape.cs`](./convert-pdf-pages-portrait-to-landscape.cs) -- Convert pdf pages portrait to landscape
 - [`convert-pdf-pages-to-portrait.cs`](./convert-pdf-pages-to-portrait.cs) -- Convert pdf pages to portrait
+- [`copy-artbox-and-extract-page.cs`](./copy-artbox-and-extract-page.cs) -- Copy artbox and extract page
+- [`copy-artbox-move-page-to-destination-pdf.cs`](./copy-artbox-move-page-to-destination-pdf.cs) -- Copy artbox move page to destination pdf
+- [`copy-mediabox-from-page-12-to-new-page.cs`](./copy-mediabox-from-page-12-to-new-page.cs) -- Copy mediabox from page 12 to new page
 - [`copy-mediabox-page-8-to-12.cs`](./copy-mediabox-page-8-to-12.cs) -- Copy mediabox page 8 to 12
+- [`copy-page-box-definitions.cs`](./copy-page-box-definitions.cs) -- Copy page box definitions
+- [`copy-page-box-settings-to-new-pdf-page.cs`](./copy-page-box-settings-to-new-pdf-page.cs) -- Copy page box settings to new pdf page
+- [`count-bw-pages-in-pdf.cs`](./count-bw-pages-in-pdf.cs) -- Count bw pages in pdf
+- [`count-pdf-pages-by-colortype-csv.cs`](./count-pdf-pages-by-colortype-csv.cs) -- Count pdf pages by colortype csv
+- [`create-new-pdf-empty-page.cs`](./create-new-pdf-empty-page.cs) -- Create new pdf empty page
 - [`crop-pdf-page-media-box.cs`](./crop-pdf-page-media-box.cs) -- Crop pdf page media box
 - [`crop-pdf-pages-remove-margins.cs`](./crop-pdf-pages-remove-margins.cs) -- Crop pdf pages remove margins
 - [`crop-pdf-pages-to-4-3-aspect-ratio.cs`](./crop-pdf-pages-to-4-3-aspect-ratio.cs) -- Crop pdf pages to 4 3 aspect ratio
+- [`delete-add-rotate-page-9.cs`](./delete-add-rotate-page-9.cs) -- Delete add rotate page 9
+- [`delete-add-rotate-pdf-page.cs`](./delete-add-rotate-pdf-page.cs) -- Delete add rotate pdf page
+- [`delete-consecutive-pages-from-pdf.cs`](./delete-consecutive-pages-from-pdf.cs) -- Delete consecutive pages from pdf
 - [`delete-first-page-from-pdf.cs`](./delete-first-page-from-pdf.cs) -- Delete first page from pdf
+- [`delete-first-page-from-pdf__v2.cs`](./delete-first-page-from-pdf__v2.cs) -- Delete first page from pdf  v2
+- [`delete-first-page-resize-pdf.cs`](./delete-first-page-resize-pdf.cs) -- Delete first page resize pdf
+- [`delete-first-three-pages-from-pdf.cs`](./delete-first-three-pages-from-pdf.cs) -- Delete first three pages from pdf
+- [`delete-last-page-from-pdf.cs`](./delete-last-page-from-pdf.cs) -- Delete last page from pdf
 - [`delete-last-page-from-pdfs.cs`](./delete-last-page-from-pdfs.cs) -- Delete last page from pdfs
 - [`delete-last-three-pages-from-pdf.cs`](./delete-last-three-pages-from-pdf.cs) -- Delete last three pages from pdf
+- [`delete-multiple-pages-from-pdf.cs`](./delete-multiple-pages-from-pdf.cs) -- Delete multiple pages from pdf
+- [`delete-non-consecutive-pages-from-pdf.cs`](./delete-non-consecutive-pages-from-pdf.cs) -- Delete non consecutive pages from pdf
+- [`delete-page-13-add-blank-page.cs`](./delete-page-13-add-blank-page.cs) -- Delete page 13 add blank page
+- [`delete-page-13-get-new-page-size.cs`](./delete-page-13-get-new-page-size.cs) -- Delete page 13 get new page size
+- [`delete-page-5-resize-page-6.cs`](./delete-page-5-resize-page-6.cs) -- Delete page 5 resize page 6
+- [`delete-page-6-get-new-page-6-dimensions.cs`](./delete-page-6-get-new-page-6-dimensions.cs) -- Delete page 6 get new page 6 dimensions
+- [`delete-page-8-resize-page-9.cs`](./delete-page-8-resize-page-9.cs) -- Delete page 8 resize page 9
+- [`delete-page-add-blank-page-pdf.cs`](./delete-page-add-blank-page-pdf.cs) -- Delete page add blank page pdf
+- [`delete-page-add-blank-page.cs`](./delete-page-add-blank-page.cs) -- Delete page add blank page
+- [`delete-page-add-custom-size-page.cs`](./delete-page-add-custom-size-page.cs) -- Delete page add custom size page
+- [`delete-page-add-custom-sized-page.cs`](./delete-page-add-custom-sized-page.cs) -- Delete page add custom sized page
+- [`delete-page-add-custom-sized-page__v2.cs`](./delete-page-add-custom-sized-page__v2.cs) -- Delete page add custom sized page  v2
+- [`delete-page-from-pdf__v2.cs`](./delete-page-from-pdf__v2.cs) -- Delete page from pdf  v2
+- [`delete-page-resize-another-pdf.cs`](./delete-page-resize-another-pdf.cs) -- Delete page resize another pdf
+- [`delete-page-resize-another-pdf__v2.cs`](./delete-page-resize-another-pdf__v2.cs) -- Delete page resize another pdf  v2
+- [`delete-pages-6-8-from-pdf.cs`](./delete-pages-6-8-from-pdf.cs) -- Delete pages 6 8 from pdf
+- [`delete-pages-8-10-from-pdf.cs`](./delete-pages-8-10-from-pdf.cs) -- Delete pages 8 10 from pdf
+- [`delete-pages-add-blank-pages.cs`](./delete-pages-add-blank-pages.cs) -- Delete pages add blank pages
+- [`delete-pages-add-blank-pages__v2.cs`](./delete-pages-add-blank-pages__v2.cs) -- Delete pages add blank pages  v2
+- [`delete-pages-add-blank-pages__v3.cs`](./delete-pages-add-blank-pages__v3.cs) -- Delete pages add blank pages  v3
 - [`delete-pdf-pages-from-config.cs`](./delete-pdf-pages-from-config.cs) -- Delete pdf pages from config
+- [`delete-second-page-rotate-first.cs`](./delete-second-page-rotate-first.cs) -- Delete second page rotate first
 - [`delete-specified-pdf-pages.cs`](./delete-specified-pdf-pages.cs) -- Delete specified pdf pages
+- [`delete-third-page-resize-pdf.cs`](./delete-third-page-resize-pdf.cs) -- Delete third page resize pdf
+- [`determine-page-colour-space-summary.cs`](./determine-page-colour-space-summary.cs) -- Determine page colour space summary
 - [`duplicate-third-page-in-pdf.cs`](./duplicate-third-page-in-pdf.cs) -- Duplicate third page in pdf
+- [`export-page-color-types-to-csv.cs`](./export-page-color-types-to-csv.cs) -- Export page color types to csv
+- [`export-pdf-artbox-dimensions-to-json.cs`](./export-pdf-artbox-dimensions-to-json.cs) -- Export pdf artbox dimensions to json
+- [`export-pdf-bleedbox-to-csv.cs`](./export-pdf-bleedbox-to-csv.cs) -- Export pdf bleedbox to csv
+- [`export-pdf-page-boxes-to-csv__v4.cs`](./export-pdf-page-boxes-to-csv__v4.cs) -- Export pdf page boxes to csv  v4
+- [`export-pdf-page-color-types-to-csv.cs`](./export-pdf-page-color-types-to-csv.cs) -- Export pdf page color types to csv
 - [`export-pdf-page-dimensions-to-csv.cs`](./export-pdf-page-dimensions-to-csv.cs) -- Export pdf page dimensions to csv
+- [`export-pdf-page-rectangles-to-csv.cs`](./export-pdf-page-rectangles-to-csv.cs) -- Export pdf page rectangles to csv
 - [`extend-bleedbox-beyond-cropbox.cs`](./extend-bleedbox-beyond-cropbox.cs) -- Extend bleedbox beyond cropbox
+- [`extract-bleedbox-dimensions.cs`](./extract-bleedbox-dimensions.cs) -- Extract bleedbox dimensions
+- [`extract-page-3-from-pdf.cs`](./extract-page-3-from-pdf.cs) -- Extract page 3 from pdf
+- [`extract-page-5-add-page-break.cs`](./extract-page-5-add-page-break.cs) -- Extract page 5 add page break
+- [`extract-page-artbox-to-xml.cs`](./extract-page-artbox-to-xml.cs) -- Extract page artbox to xml
+- [`extract-page-count-after-processing-paragraphs.cs`](./extract-page-count-after-processing-paragraphs.cs) -- Extract page count after processing paragraphs
+- [`extract-page-mediabox-to-csv.cs`](./extract-page-mediabox-to-csv.cs) -- Extract page mediabox to csv
+- [`extract-page5-dimensions.cs`](./extract-page5-dimensions.cs) -- Extract page5 dimensions
+- [`extract-pages-2-4-to-new-pdf.cs`](./extract-pages-2-4-to-new-pdf.cs) -- Extract pages 2 4 to new pdf
+- [`extract-pages-2-5-insert-page-break.cs`](./extract-pages-2-5-insert-page-break.cs) -- Extract pages 2 5 insert page break
+- [`extract-pdf-page-cropbox-to-xml.cs`](./extract-pdf-page-cropbox-to-xml.cs) -- Extract pdf page cropbox to xml
+- [`extract-pdf-page-dimensions.cs`](./extract-pdf-page-dimensions.cs) -- Extract pdf page dimensions
+- [`extract-pdf-page-dimensions__v2.cs`](./extract-pdf-page-dimensions__v2.cs) -- Extract pdf page dimensions  v2
 - [`extract-resize-reinsert-pdf-pages.cs`](./extract-resize-reinsert-pdf-pages.cs) -- Extract resize reinsert pdf pages
+- [`extract-trimbox-coordinates.cs`](./extract-trimbox-coordinates.cs) -- Extract trimbox coordinates
+- [`extract-trimbox-values-from-pdf.cs`](./extract-trimbox-values-from-pdf.cs) -- Extract trimbox values from pdf
+- [`find-pages-with-different-trimbox-mediabox.cs`](./find-pages-with-different-trimbox-mediabox.cs) -- Find pages with different trimbox mediabox
+- [`generate-cropbox-report-for-pdf-pages.cs`](./generate-cropbox-report-for-pdf-pages.cs) -- Generate cropbox report for pdf pages
+- [`generate-pdf-pages-dimension-report.cs`](./generate-pdf-pages-dimension-report.cs) -- Generate pdf pages dimension report
+- [`generate-pdf-pages-report.cs`](./generate-pdf-pages-report.cs) -- Generate pdf pages report
+- [`get-and-rotate-page3-dimensions.cs`](./get-and-rotate-page3-dimensions.cs) -- Get and rotate page3 dimensions
+- [`get-dimensions-of-pdf-pages-9-10.cs`](./get-dimensions-of-pdf-pages-9-10.cs) -- Get dimensions of pdf pages 9 10
+- [`get-first-five-page-sizes.cs`](./get-first-five-page-sizes.cs) -- Get first five page sizes
+- [`get-first-page-dimensions.cs`](./get-first-page-dimensions.cs) -- Get first page dimensions
+- [`get-first-three-page-sizes.cs`](./get-first-three-page-sizes.cs) -- Get first three page sizes
+- [`get-last-page-size-from-pdf.cs`](./get-last-page-size-from-pdf.cs) -- Get last page size from pdf
+- [`get-last-three-page-dimensions.cs`](./get-last-three-page-dimensions.cs) -- Get last three page dimensions
+- [`get-page-10-dimensions.cs`](./get-page-10-dimensions.cs) -- Get page 10 dimensions
+- [`get-page-11-dimensions.cs`](./get-page-11-dimensions.cs) -- Get page 11 dimensions
+- [`get-page-2-dimensions-export-csv.cs`](./get-page-2-dimensions-export-csv.cs) -- Get page 2 dimensions export csv
+- [`get-page6-dimensions-to-json.cs`](./get-page6-dimensions-to-json.cs) -- Get page6 dimensions to json
+- [`get-pdf-page-count-after-processing-paragraphs.cs`](./get-pdf-page-count-after-processing-paragraphs.cs) -- Get pdf page count after processing paragraphs
+- [`get-pdf-page-count-save-to-text__v2.cs`](./get-pdf-page-count-save-to-text__v2.cs) -- Get pdf page count save to text  v2
+- [`get-pdf-page-dimensions.cs`](./get-pdf-page-dimensions.cs) -- Get pdf page dimensions
+- [`get-pdf-page-dimensions__v2.cs`](./get-pdf-page-dimensions__v2.cs) -- Get pdf page dimensions  v2
+- [`get-specific-page-sizes.cs`](./get-specific-page-sizes.cs) -- Get specific page sizes
+- [`identify-grayscale-pages-pdf.cs`](./identify-grayscale-pages-pdf.cs) -- Identify grayscale pages pdf
+- [`insert-blank-page-after-page-four.cs`](./insert-blank-page-after-page-four.cs) -- Insert blank page after page four
+- [`insert-blank-page-at-beginning.cs`](./insert-blank-page-at-beginning.cs) -- Insert blank page at beginning
+- [`insert-blank-page-at-end-of-pdf.cs`](./insert-blank-page-at-end-of-pdf.cs) -- Insert blank page at end of pdf
 - [`insert-blank-page-at-index-three.cs`](./insert-blank-page-at-index-three.cs) -- Insert blank page at index three
+- [`insert-blank-page-at-specific-position.cs`](./insert-blank-page-at-specific-position.cs) -- Insert blank page at specific position
+- [`insert-blank-page-copy-artbox-bleedbox.cs`](./insert-blank-page-copy-artbox-bleedbox.cs) -- Insert blank page copy artbox bleedbox
+- [`insert-blank-page-copy-mediabox.cs`](./insert-blank-page-copy-mediabox.cs) -- Insert blank page copy mediabox
+- [`insert-blank-page-replace-original-artbox.cs`](./insert-blank-page-replace-original-artbox.cs) -- Insert blank page replace original artbox
 - [`insert-blank-pages-after-each-page.cs`](./insert-blank-pages-after-each-page.cs) -- Insert blank pages after each page
 - [`insert-custom-page-numbers-pdf.cs`](./insert-custom-page-numbers-pdf.cs) -- Insert custom page numbers pdf
 - [`insert-custom-sized-page-at-beginning.cs`](./insert-custom-sized-page-at-beginning.cs) -- Insert custom sized page at beginning
+- [`insert-delete-pdf-pages.cs`](./insert-delete-pdf-pages.cs) -- Insert delete pdf pages
+- [`insert-delete-pdf-pages__v2.cs`](./insert-delete-pdf-pages__v2.cs) -- Insert delete pdf pages  v2
+- [`insert-empty-page-at-index.cs`](./insert-empty-page-at-index.cs) -- Insert empty page at index
+- [`insert-empty-page-at-index__v2.cs`](./insert-empty-page-at-index__v2.cs) -- Insert empty page at index  v2
+- [`insert-empty-page-at-specific-position.cs`](./insert-empty-page-at-specific-position.cs) -- Insert empty page at specific position
+- [`insert-empty-page-at-specific-position__v2.cs`](./insert-empty-page-at-specific-position__v2.cs) -- Insert empty page at specific position  v2
+- [`insert-empty-page-bleedbox-delete-original.cs`](./insert-empty-page-bleedbox-delete-original.cs) -- Insert empty page bleedbox delete original
+- [`insert-empty-page-copy-artbox-bleedbox.cs`](./insert-empty-page-copy-artbox-bleedbox.cs) -- Insert empty page copy artbox bleedbox
+- [`insert-empty-page-copy-artbox-bleedbox__v2.cs`](./insert-empty-page-copy-artbox-bleedbox__v2.cs) -- Insert empty page copy artbox bleedbox  v2
+- [`insert-empty-page-copy-artbox-delete-source.cs`](./insert-empty-page-copy-artbox-delete-source.cs) -- Insert empty page copy artbox delete source
+- [`insert-empty-page-copy-artbox-delete-source__v2.cs`](./insert-empty-page-copy-artbox-delete-source__v2.cs) -- Insert empty page copy artbox delete source  v2
+- [`insert-empty-page-copy-artbox-transfer.cs`](./insert-empty-page-copy-artbox-transfer.cs) -- Insert empty page copy artbox transfer
+- [`insert-empty-page-copy-artbox.cs`](./insert-empty-page-copy-artbox.cs) -- Insert empty page copy artbox
+- [`insert-empty-page-copy-bleedbox-transfer.cs`](./insert-empty-page-copy-bleedbox-transfer.cs) -- Insert empty page copy bleedbox transfer
+- [`insert-empty-page-copy-bleedbox.cs`](./insert-empty-page-copy-bleedbox.cs) -- Insert empty page copy bleedbox
+- [`insert-empty-page-copy-boxes.cs`](./insert-empty-page-copy-boxes.cs) -- Insert empty page copy boxes
+- [`insert-empty-page-copy-boxes__v2.cs`](./insert-empty-page-copy-boxes__v2.cs) -- Insert empty page copy boxes  v2
+- [`insert-empty-page-copy-cropbox-delete-original.cs`](./insert-empty-page-copy-cropbox-delete-original.cs) -- Insert empty page copy cropbox delete original
+- [`insert-empty-page-copy-cropbox-delete-source.cs`](./insert-empty-page-copy-cropbox-delete-source.cs) -- Insert empty page copy cropbox delete source
+- [`insert-empty-page-copy-cropbox-mediabox.cs`](./insert-empty-page-copy-cropbox-mediabox.cs) -- Insert empty page copy cropbox mediabox
+- [`insert-empty-page-copy-cropbox-move.cs`](./insert-empty-page-copy-cropbox-move.cs) -- Insert empty page copy cropbox move
+- [`insert-empty-page-copy-cropbox.cs`](./insert-empty-page-copy-cropbox.cs) -- Insert empty page copy cropbox
+- [`insert-empty-page-copy-mediabox-delete-source-page.cs`](./insert-empty-page-copy-mediabox-delete-source-page.cs) -- Insert empty page copy mediabox delete source page
+- [`insert-empty-page-copy-mediabox-delete-source.cs`](./insert-empty-page-copy-mediabox-delete-source.cs) -- Insert empty page copy mediabox delete source
+- [`insert-empty-page-copy-page-boxes.cs`](./insert-empty-page-copy-page-boxes.cs) -- Insert empty page copy page boxes
+- [`insert-empty-page-copy-trimbox-artbox.cs`](./insert-empty-page-copy-trimbox-artbox.cs) -- Insert empty page copy trimbox artbox
+- [`insert-empty-page-copy-trimbox-artbox__v2.cs`](./insert-empty-page-copy-trimbox-artbox__v2.cs) -- Insert empty page copy trimbox artbox  v2
+- [`insert-empty-page-copy-trimbox-artbox__v3.cs`](./insert-empty-page-copy-trimbox-artbox__v3.cs) -- Insert empty page copy trimbox artbox  v3
+- [`insert-empty-page-copy-trimbox-move.cs`](./insert-empty-page-copy-trimbox-move.cs) -- Insert empty page copy trimbox move
+- [`insert-empty-page-copy-trimbox.cs`](./insert-empty-page-copy-trimbox.cs) -- Insert empty page copy trimbox
+- [`insert-empty-page-delete-pdf-page.cs`](./insert-empty-page-delete-pdf-page.cs) -- Insert empty page delete pdf page
+- [`insert-empty-page-extract-delete-page-36.cs`](./insert-empty-page-extract-delete-page-36.cs) -- Insert empty page extract delete page 36
+- [`insert-empty-page-from-page5.cs`](./insert-empty-page-from-page5.cs) -- Insert empty page from page5
+- [`insert-empty-page-move-between-pdfs.cs`](./insert-empty-page-move-between-pdfs.cs) -- Insert empty page move between pdfs
+- [`insert-empty-page-move-set-artbox.cs`](./insert-empty-page-move-set-artbox.cs) -- Insert empty page move set artbox
+- [`insert-empty-page-move-to-another-pdf.cs`](./insert-empty-page-move-to-another-pdf.cs) -- Insert empty page move to another pdf
+- [`insert-empty-page-move-to-another-pdf__v2.cs`](./insert-empty-page-move-to-another-pdf__v2.cs) -- Insert empty page move to another pdf  v2
+- [`insert-empty-page-move-to-destination-pdf.cs`](./insert-empty-page-move-to-destination-pdf.cs) -- Insert empty page move to destination pdf
+- [`insert-empty-page-move-to-destination-pdf__v2.cs`](./insert-empty-page-move-to-destination-pdf__v2.cs) -- Insert empty page move to destination pdf  v2
+- [`insert-empty-page-move-to-destination-pdf__v3.cs`](./insert-empty-page-move-to-destination-pdf__v3.cs) -- Insert empty page move to destination pdf  v3
+- [`insert-empty-page-move-with-bleedbox.cs`](./insert-empty-page-move-with-bleedbox.cs) -- Insert empty page move with bleedbox
 - [`insert-empty-page-with-custom-size.cs`](./insert-empty-page-with-custom-size.cs) -- Insert empty page with custom size
 - [`insert-page-from-another-pdf.cs`](./insert-page-from-another-pdf.cs) -- Insert page from another pdf
 - [`insert-page-matching-page2-size.cs`](./insert-page-matching-page2-size.cs) -- Insert page matching page2 size
@@ -68,41 +244,161 @@
 - [`insert-page-numbers-leading-zeros.cs`](./insert-page-numbers-leading-zeros.cs) -- Insert page numbers leading zeros
 - [`insert-ten-empty-pages-at-pdf-midpoint.cs`](./insert-ten-empty-pages-at-pdf-midpoint.cs) -- Insert ten empty pages at pdf midpoint
 - [`insert-transparent-separator-page.cs`](./insert-transparent-separator-page.cs) -- Insert transparent separator page
+- [`load-a-pdf-rotate-the-last-page-by-90-degrees-and-save-as-rotatedlast.pdf.cs`](./load-a-pdf-rotate-the-last-page-by-90-degrees-and-save-as-rotatedlast.pdf.cs) -- Load a pdf rotate the last page by 90 degrees and save as rotatedlast.pdf
+- [`move-and-delete-specific-pages-from-pdf.cs`](./move-and-delete-specific-pages-from-pdf.cs) -- Move and delete specific pages from pdf
+- [`move-and-delete-specific-pdf-pages.cs`](./move-and-delete-specific-pdf-pages.cs) -- Move and delete specific pdf pages
+- [`move-and-delete-specific-pdf-pages__v2.cs`](./move-and-delete-specific-pdf-pages__v2.cs) -- Move and delete specific pdf pages  v2
+- [`move-and-reorder-pdf-page.cs`](./move-and-reorder-pdf-page.cs) -- Move and reorder pdf page
+- [`move-empty-page-between-pdfs.cs`](./move-empty-page-between-pdfs.cs) -- Move empty page between pdfs
 - [`move-even-pages-to-end.cs`](./move-even-pages-to-end.cs) -- Move even pages to end
+- [`move-page-11-to-destination-pdf-then-assign-its-mediabox-from-page-35-and-save-both-pdfs.cs`](./move-page-11-to-destination-pdf-then-assign-its-mediabox-from-page-35-and-save-both-pdfs.cs) -- Move page 11 to destination pdf then assign its mediabox from page 35 and save both pdfs
+- [`move-page-12-to-position-4.cs`](./move-page-12-to-position-4.cs) -- Move page 12 to position 4
+- [`move-page-6-between-pdfs.cs`](./move-page-6-between-pdfs.cs) -- Move page 6 between pdfs
 - [`move-page-9-to-first-position.cs`](./move-page-9-to-first-position.cs) -- Move page 9 to first position
+- [`move-page-between-pdfs-and-reorder.cs`](./move-page-between-pdfs-and-reorder.cs) -- Move page between pdfs and reorder
+- [`move-page-between-pdfs.cs`](./move-page-between-pdfs.cs) -- Move page between pdfs
+- [`move-page-between-pdfs__v2.cs`](./move-page-between-pdfs__v2.cs) -- Move page between pdfs  v2
+- [`move-page-between-pdfs__v3.cs`](./move-page-between-pdfs__v3.cs) -- Move page between pdfs  v3
+- [`move-page-between-pdfs__v4.cs`](./move-page-between-pdfs__v4.cs) -- Move page between pdfs  v4
+- [`move-page-copy-artbox-between-pdfs.cs`](./move-page-copy-artbox-between-pdfs.cs) -- Move page copy artbox between pdfs
+- [`move-page-copy-mediabox-between-pdfs.cs`](./move-page-copy-mediabox-between-pdfs.cs) -- Move page copy mediabox between pdfs
+- [`move-page-to-another-pdf.cs`](./move-page-to-another-pdf.cs) -- Move page to another pdf
+- [`move-page-transfer-mediabox.cs`](./move-page-transfer-mediabox.cs) -- Move page transfer mediabox
+- [`move-page-transfer-mediabox__v2.cs`](./move-page-transfer-mediabox__v2.cs) -- Move page transfer mediabox  v2
+- [`move-page-transfer-mediabox__v3.cs`](./move-page-transfer-mediabox__v3.cs) -- Move page transfer mediabox  v3
+- [`move-pages-between-pdfs-delete-from-source.cs`](./move-pages-between-pdfs-delete-from-source.cs) -- Move pages between pdfs delete from source
+- [`move-pages-between-pdfs.cs`](./move-pages-between-pdfs.cs) -- Move pages between pdfs
+- [`move-pages-between-pdfs__v2.cs`](./move-pages-between-pdfs__v2.cs) -- Move pages between pdfs  v2
+- [`move-pages-copy-artbox.cs`](./move-pages-copy-artbox.cs) -- Move pages copy artbox
+- [`move-pages-from-source-to-destination.cs`](./move-pages-from-source-to-destination.cs) -- Move pages from source to destination
+- [`move-pages-preserve-artbox.cs`](./move-pages-preserve-artbox.cs) -- Move pages preserve artbox
+- [`move-pages-preserve-cropbox.cs`](./move-pages-preserve-cropbox.cs) -- Move pages preserve cropbox
+- [`move-pdf-page-and-delete-from-source.cs`](./move-pdf-page-and-delete-from-source.cs) -- Move pdf page and delete from source
+- [`move-pdf-page-and-delete-from-source__v2.cs`](./move-pdf-page-and-delete-from-source__v2.cs) -- Move pdf page and delete from source  v2
+- [`move-pdf-page-copy-cropbox.cs`](./move-pdf-page-copy-cropbox.cs) -- Move pdf page copy cropbox
+- [`move-pdf-page-copy-mediabox.cs`](./move-pdf-page-copy-mediabox.cs) -- Move pdf page copy mediabox
+- [`move-pdf-page-copy-mediabox__v2.cs`](./move-pdf-page-copy-mediabox__v2.cs) -- Move pdf page copy mediabox  v2
 - [`move-pdf-page-to-another-document.cs`](./move-pdf-page-to-another-document.cs) -- Move pdf page to another document
+- [`move-pdf-page-to-another-document__v2.cs`](./move-pdf-page-to-another-document__v2.cs) -- Move pdf page to another document  v2
+- [`move-pdf-page-to-first-position.cs`](./move-pdf-page-to-first-position.cs) -- Move pdf page to first position
+- [`move-pdf-pages-preserve-artbox.cs`](./move-pdf-pages-preserve-artbox.cs) -- Move pdf pages preserve artbox
 - [`move-pdf-pages-to-end.cs`](./move-pdf-pages-to-end.cs) -- Move pdf pages to end
+- [`move-selected-pages-between-pdfs.cs`](./move-selected-pages-between-pdfs.cs) -- Move selected pages between pdfs
+- [`move-selected-pages-between-pdfs__v2.cs`](./move-selected-pages-between-pdfs__v2.cs) -- Move selected pages between pdfs  v2
+- [`move-selected-pages-copy-bleedbox.cs`](./move-selected-pages-copy-bleedbox.cs) -- Move selected pages copy bleedbox
+- [`move-selected-pages-preserve-artbox.cs`](./move-selected-pages-preserve-artbox.cs) -- Move selected pages preserve artbox
+- [`move-selected-pages-preserve-artbox__v2.cs`](./move-selected-pages-preserve-artbox__v2.cs) -- Move selected pages preserve artbox  v2
+- [`move-selected-pages-preserve-artbox__v3.cs`](./move-selected-pages-preserve-artbox__v3.cs) -- Move selected pages preserve artbox  v3
+- [`move-selected-pages-preserve-artbox__v4.cs`](./move-selected-pages-preserve-artbox__v4.cs) -- Move selected pages preserve artbox  v4
 - [`read-pdf-page-count.cs`](./read-pdf-page-count.cs) -- Read pdf page count
 - [`read-pdf-page-dimensions.cs`](./read-pdf-page-dimensions.cs) -- Read pdf page dimensions
 - [`read-pdf-page-dimensions__v2.cs`](./read-pdf-page-dimensions__v2.cs) -- Read pdf page dimensions  v2
 - [`remove-bates-numbering-add-new-sequence.cs`](./remove-bates-numbering-add-new-sequence.cs) -- Remove bates numbering add new sequence
 - [`remove-bates-numbering-from-selected-pdf-pages.cs`](./remove-bates-numbering-from-selected-pdf-pages.cs) -- Remove bates numbering from selected pdf pages
+- [`remove-even-pages-up-to-page-10.cs`](./remove-even-pages-up-to-page-10.cs) -- Remove even pages up to page 10
+- [`reorder-page-9-to-index-3-within-the-same-pdf-and-save-the-modified-document.cs`](./reorder-page-9-to-index-3-within-the-same-pdf-and-save-the-modified-document.cs) -- Reorder page 9 to index 3 within the same pdf and save the modified document
+- [`reorder-pdf-page-5-to-first.cs`](./reorder-pdf-page-5-to-first.cs) -- Reorder pdf page 5 to first
+- [`reorder-pdf-page-within-document.cs`](./reorder-pdf-page-within-document.cs) -- Reorder pdf page within document
 - [`reorder-pdf-pages-by-orientation.cs`](./reorder-pdf-pages-by-orientation.cs) -- Reorder pdf pages by orientation
 - [`reorder-pdf-pages-custom-sequence.cs`](./reorder-pdf-pages-custom-sequence.cs) -- Reorder pdf pages custom sequence
 - [`reorder-pdf-pages-descending.cs`](./reorder-pdf-pages-descending.cs) -- Reorder pdf pages descending
 - [`replace-pdf-headers-footers.cs`](./replace-pdf-headers-footers.cs) -- Replace pdf headers footers
 - [`reset-page-rotation.cs`](./reset-page-rotation.cs) -- Reset page rotation
+- [`resize-first-pdf-page-to-a4.cs`](./resize-first-pdf-page-to-a4.cs) -- Resize first pdf page to a4
+- [`resize-page-11-to-custom-size.cs`](./resize-page-11-to-custom-size.cs) -- Resize page 11 to custom size
+- [`resize-page-12-to-300x400.cs`](./resize-page-12-to-300x400.cs) -- Resize page 12 to 300x400
+- [`resize-page-5-to-400x600-points.cs`](./resize-page-5-to-400x600-points.cs) -- Resize page 5 to 400x600 points
+- [`resize-page-5-to-720x1280.cs`](./resize-page-5-to-720x1280.cs) -- Resize page 5 to 720x1280
+- [`resize-page-8-to-custom-dimensions.cs`](./resize-page-8-to-custom-dimensions.cs) -- Resize page 8 to custom dimensions
+- [`resize-page-delete-pdf-page.cs`](./resize-page-delete-pdf-page.cs) -- Resize page delete pdf page
+- [`resize-page-nine-to-large-portrait.cs`](./resize-page-nine-to-large-portrait.cs) -- Resize page nine to large portrait
+- [`resize-page-two-pdf.cs`](./resize-page-two-pdf.cs) -- Resize page two pdf
+- [`resize-pdf-page-16-to-a4.cs`](./resize-pdf-page-16-to-a4.cs) -- Resize pdf page 16 to a4
+- [`resize-pdf-page-to-a4.cs`](./resize-pdf-page-to-a4.cs) -- Resize pdf page to a4
 - [`resize-pdf-page-to-letter-size.cs`](./resize-pdf-page-to-letter-size.cs) -- Resize pdf page to letter size
+- [`resize-pdf-page-to-letter-size__v2.cs`](./resize-pdf-page-to-letter-size__v2.cs) -- Resize pdf page to letter size  v2
 - [`resize-pdf-pages-to-a5.cs`](./resize-pdf-pages-to-a5.cs) -- Resize pdf pages to a5
 - [`resize-pdf-pages-to-printable-area.cs`](./resize-pdf-pages-to-printable-area.cs) -- Resize pdf pages to printable area
 - [`resize-pdf-pages-to-template-size.cs`](./resize-pdf-pages-to-template-size.cs) -- Resize pdf pages to template size
 - [`resize-pdf-pages-to-template-size__v2.cs`](./resize-pdf-pages-to-template-size__v2.cs) -- Resize pdf pages to template size  v2
 - [`resize-pdf-pages-uniform-size.cs`](./resize-pdf-pages-uniform-size.cs) -- Resize pdf pages uniform size
+- [`resize-rotate-page-10.cs`](./resize-rotate-page-10.cs) -- Resize rotate page 10
+- [`resize-rotate-page-11-pdf.cs`](./resize-rotate-page-11-pdf.cs) -- Resize rotate page 11 pdf
+- [`resize-rotate-page-12.cs`](./resize-rotate-page-12.cs) -- Resize rotate page 12
+- [`resize-rotate-page-14.cs`](./resize-rotate-page-14.cs) -- Resize rotate page 14
+- [`resize-rotate-page-7-pdf.cs`](./resize-rotate-page-7-pdf.cs) -- Resize rotate page 7 pdf
+- [`resize-rotate-page-8-pdf.cs`](./resize-rotate-page-8-pdf.cs) -- Resize rotate page 8 pdf
+- [`resize-rotate-page-six.cs`](./resize-rotate-page-six.cs) -- Resize rotate page six
+- [`resize-rotate-pdf-page-12.cs`](./resize-rotate-pdf-page-12.cs) -- Resize rotate pdf page 12
+- [`resize-rotate-pdf-page.cs`](./resize-rotate-pdf-page.cs) -- Resize rotate pdf page
+- [`resize-second-pdf-page-to-a4.cs`](./resize-second-pdf-page-to-a4.cs) -- Resize second pdf page to a4
 - [`resize-wide-pdf-pages-to-a4.cs`](./resize-wide-pdf-pages-to-a4.cs) -- Resize wide pdf pages to a4
+- [`retrieve-even-page-dimensions-from-pdf.cs`](./retrieve-even-page-dimensions-from-pdf.cs) -- Retrieve even page dimensions from pdf
+- [`retrieve-page-14-dimensions.cs`](./retrieve-page-14-dimensions.cs) -- Retrieve page 14 dimensions
+- [`retrieve-page-15-dimensions.cs`](./retrieve-page-15-dimensions.cs) -- Retrieve page 15 dimensions
+- [`retrieve-page-rectangle-to-file.cs`](./retrieve-page-rectangle-to-file.cs) -- Retrieve page rectangle to file
+- [`retrieve-rotate-page9-dimensions.cs`](./retrieve-rotate-page9-dimensions.cs) -- Retrieve rotate page9 dimensions
 - [`retrieve-trimbox-after-cropping-pdf-page.cs`](./retrieve-trimbox-after-cropping-pdf-page.cs) -- Retrieve trimbox after cropping pdf page
 - [`rotate-all-pdf-pages-180-degrees__v2.cs`](./rotate-all-pdf-pages-180-degrees__v2.cs) -- Rotate all pdf pages 180 degrees  v2
+- [`rotate-all-pdf-pages-90-degrees.cs`](./rotate-all-pdf-pages-90-degrees.cs) -- Rotate all pdf pages 90 degrees
+- [`rotate-and-crop-pdf-pages.cs`](./rotate-and-crop-pdf-pages.cs) -- Rotate and crop pdf pages
+- [`rotate-and-delete-pdf-pages.cs`](./rotate-and-delete-pdf-pages.cs) -- Rotate and delete pdf pages
+- [`rotate-even-pages-pdf-90-degrees.cs`](./rotate-even-pages-pdf-90-degrees.cs) -- Rotate even pages pdf 90 degrees
+- [`rotate-even-pages-set-artbox.cs`](./rotate-even-pages-set-artbox.cs) -- Rotate even pages set artbox
 - [`rotate-every-third-pdf-page-90-degrees.cs`](./rotate-every-third-pdf-page-90-degrees.cs) -- Rotate every third pdf page 90 degrees
+- [`rotate-first-page-get-new-size.cs`](./rotate-first-page-get-new-size.cs) -- Rotate first page get new size
+- [`rotate-first-page-pdf-90-degrees.cs`](./rotate-first-page-pdf-90-degrees.cs) -- Rotate first page pdf 90 degrees
+- [`rotate-first-page-set-bleedbox.cs`](./rotate-first-page-set-bleedbox.cs) -- Rotate first page set bleedbox
 - [`rotate-fourth-page-90-degrees-clockwise.cs`](./rotate-fourth-page-90-degrees-clockwise.cs) -- Rotate fourth page 90 degrees clockwise
+- [`rotate-fourth-page-add-sized-blank-page.cs`](./rotate-fourth-page-add-sized-blank-page.cs) -- Rotate fourth page add sized blank page
+- [`rotate-landscape-pages-set-cropbox.cs`](./rotate-landscape-pages-set-cropbox.cs) -- Rotate landscape pages set cropbox
+- [`rotate-last-pdf-page-90-degrees.cs`](./rotate-last-pdf-page-90-degrees.cs) -- Rotate last pdf page 90 degrees
+- [`rotate-odd-pages-pdf-90-degrees.cs`](./rotate-odd-pages-pdf-90-degrees.cs) -- Rotate odd pages pdf 90 degrees
+- [`rotate-page-10-retrieve-dimensions.cs`](./rotate-page-10-retrieve-dimensions.cs) -- Rotate page 10 retrieve dimensions
+- [`rotate-page-12-add-blank-page.cs`](./rotate-page-12-add-blank-page.cs) -- Rotate page 12 add blank page
+- [`rotate-page-12-pdf-90-degrees.cs`](./rotate-page-12-pdf-90-degrees.cs) -- Rotate page 12 pdf 90 degrees
+- [`rotate-page-3-add-blank-page.cs`](./rotate-page-3-add-blank-page.cs) -- Rotate page 3 add blank page
+- [`rotate-page-6-get-dimensions.cs`](./rotate-page-6-get-dimensions.cs) -- Rotate page 6 get dimensions
+- [`rotate-page-7-get-dimensions.cs`](./rotate-page-7-get-dimensions.cs) -- Rotate page 7 get dimensions
+- [`rotate-pages-2-and-6.cs`](./rotate-pages-2-and-6.cs) -- Rotate pages 2 and 6
+- [`rotate-pdf-page-11-get-dimensions.cs`](./rotate-pdf-page-11-get-dimensions.cs) -- Rotate pdf page 11 get dimensions
+- [`rotate-pdf-page-90-degrees.cs`](./rotate-pdf-page-90-degrees.cs) -- Rotate pdf page 90 degrees
+- [`rotate-pdf-page-90-degrees__v2.cs`](./rotate-pdf-page-90-degrees__v2.cs) -- Rotate pdf page 90 degrees  v2
 - [`rotate-pdf-pages-by-parity.cs`](./rotate-pdf-pages-by-parity.cs) -- Rotate pdf pages by parity
 - [`rotate-pdf-pages-reverse-order.cs`](./rotate-pdf-pages-reverse-order.cs) -- Rotate pdf pages reverse order
 - [`rotate-pdf-pages-using-config.cs`](./rotate-pdf-pages-using-config.cs) -- Rotate pdf pages using config
+- [`rotate-resize-ninth-pdf-page.cs`](./rotate-resize-ninth-pdf-page.cs) -- Rotate resize ninth pdf page
+- [`rotate-resize-page-2.cs`](./rotate-resize-page-2.cs) -- Rotate resize page 2
+- [`rotate-resize-page-5.cs`](./rotate-resize-page-5.cs) -- Rotate resize page 5
+- [`rotate-resize-page-8.cs`](./rotate-resize-page-8.cs) -- Rotate resize page 8
+- [`rotate-resize-pdf-page.cs`](./rotate-resize-pdf-page.cs) -- Rotate resize pdf page
+- [`rotate-specific-pdf-pages__v5.cs`](./rotate-specific-pdf-pages__v5.cs) -- Rotate specific pdf pages  v5
 - [`set-alternating-page-background-colors.cs`](./set-alternating-page-background-colors.cs) -- Set alternating page background colors
+- [`set-artbox-for-all-pdf-pages.cs`](./set-artbox-for-all-pdf-pages.cs) -- Set artbox for all pdf pages
+- [`set-bleedbox-to-cropbox.cs`](./set-bleedbox-to-cropbox.cs) -- Set bleedbox to cropbox
+- [`set-cropbox-for-all-pdf-pages.cs`](./set-cropbox-for-all-pdf-pages.cs) -- Set cropbox for all pdf pages
+- [`set-cropbox-on-first-pdf-page.cs`](./set-cropbox-on-first-pdf-page.cs) -- Set cropbox on first pdf page
+- [`set-cropbox-on-last-pdf-page.cs`](./set-cropbox-on-last-pdf-page.cs) -- Set cropbox on last pdf page
 - [`set-custom-size-first-pdf-page.cs`](./set-custom-size-first-pdf-page.cs) -- Set custom size first pdf page
+- [`set-custom-size-page-five.cs`](./set-custom-size-page-five.cs) -- Set custom size page five
+- [`set-first-page-mediabox.cs`](./set-first-page-mediabox.cs) -- Set first page mediabox
+- [`set-last-page-mediabox.cs`](./set-last-page-mediabox.cs) -- Set last page mediabox
+- [`set-mediabox-size-for-all-pdf-pages.cs`](./set-mediabox-size-for-all-pdf-pages.cs) -- Set mediabox size for all pdf pages
 - [`set-page-background-color-hsl.cs`](./set-page-background-color-hsl.cs) -- Set page background color hsl
 - [`set-pdf-page-background-cmyk.cs`](./set-pdf-page-background-cmyk.cs) -- Set pdf page background cmyk
 - [`set-pdf-page-background-color-from-theme.cs`](./set-pdf-page-background-color-from-theme.cs) -- Set pdf page background color from theme
 - [`set-pdf-page-background-color.cs`](./set-pdf-page-background-color.cs) -- Set pdf page background color
+- [`set-pdf-page-boxes-to-rectangle.cs`](./set-pdf-page-boxes-to-rectangle.cs) -- Set pdf page boxes to rectangle
 - [`set-transparent-background-for-pdf-pages.cs`](./set-transparent-background-for-pdf-pages.cs) -- Set transparent background for pdf pages
+- [`set-trimbox-for-all-pdf-pages.cs`](./set-trimbox-for-all-pdf-pages.cs) -- Set trimbox for all pdf pages
+- [`swap-last-page-dimensions-set-trimbox.cs`](./swap-last-page-dimensions-set-trimbox.cs) -- Swap last page dimensions set trimbox
+- [`swap-last-page-dimensions.cs`](./swap-last-page-dimensions.cs) -- Swap last page dimensions
+- [`swap-page-dimensions-mediabox.cs`](./swap-page-dimensions-mediabox.cs) -- Swap page dimensions mediabox
+- [`swap-page-dimensions-pdf.cs`](./swap-page-dimensions-pdf.cs) -- Swap page dimensions pdf
+- [`swap-pdf-page-dimensions-set-cropbox.cs`](./swap-pdf-page-dimensions-set-cropbox.cs) -- Swap pdf page dimensions set cropbox
+- [`transfer-blank-page-with-trimbox.cs`](./transfer-blank-page-with-trimbox.cs) -- Transfer blank page with trimbox
+- [`transfer-page-with-mediabox-to-another-pdf.cs`](./transfer-page-with-mediabox-to-another-pdf.cs) -- Transfer page with mediabox to another pdf
+- [`trim-last-two-pages-from-pdf.cs`](./trim-last-two-pages-from-pdf.cs) -- Trim last two pages from pdf
 - [`trim-white-margins-pixel-tolerance.cs`](./trim-white-margins-pixel-tolerance.cs) -- Trim white margins pixel tolerance
 - [`trim-white-space-from-pdf-pages.cs`](./trim-white-space-from-pdf-pages.cs) -- Trim white space from pdf pages
 

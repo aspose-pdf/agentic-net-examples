@@ -1,0 +1,142 @@
+# Facades extraction
+
+> **Facades extraction** in PDF using C# / .NET -- **123** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `facades-extraction`
+- Examples: 123
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`count-pdf-annotations.cs`](./count-pdf-annotations.cs) -- Count pdf annotations
+- [`detect-images-in-pdf-to-json.cs`](./detect-images-in-pdf-to-json.cs) -- Detect images in pdf to json
+- [`detect-pdf-images-and-write-presence.cs`](./detect-pdf-images-and-write-presence.cs) -- Detect pdf images and write presence
+- [`detect-pdf-images-and-write-result.cs`](./detect-pdf-images-and-write-result.cs) -- Detect pdf images and write result
+- [`detect-text-and-images-in-pdf-to-csv.cs`](./detect-text-and-images-in-pdf-to-csv.cs) -- Detect text and images in pdf to csv
+- [`export-pdf-form-data-to-fdf__v3.cs`](./export-pdf-form-data-to-fdf__v3.cs) -- Export pdf form data to fdf  v3
+- [`export-pdf-form-data-to-fdf__v4.cs`](./export-pdf-form-data-to-fdf__v4.cs) -- Export pdf form data to fdf  v4
+- [`export-pdf-form-data-to-fdf__v5.cs`](./export-pdf-form-data-to-fdf__v5.cs) -- Export pdf form data to fdf  v5
+- [`export-pdf-form-data-to-fdf__v6.cs`](./export-pdf-form-data-to-fdf__v6.cs) -- Export pdf form data to fdf  v6
+- [`export-pdf-form-data-to-fdf__v7.cs`](./export-pdf-form-data-to-fdf__v7.cs) -- Export pdf form data to fdf  v7
+- [`export-pdf-form-data-to-fdf__v8.cs`](./export-pdf-form-data-to-fdf__v8.cs) -- Export pdf form data to fdf  v8
+- [`export-pdf-form-data-to-xfdf.cs`](./export-pdf-form-data-to-xfdf.cs) -- Export pdf form data to xfdf
+- [`export-pdf-form-data-to-xfdf__v2.cs`](./export-pdf-form-data-to-xfdf__v2.cs) -- Export pdf form data to xfdf  v2
+- [`export-pdf-form-data-to-xfdf__v3.cs`](./export-pdf-form-data-to-xfdf__v3.cs) -- Export pdf form data to xfdf  v3
+- [`export-pdf-form-data-to-xfdf__v4.cs`](./export-pdf-form-data-to-xfdf__v4.cs) -- Export pdf form data to xfdf  v4
+- [`export-pdf-form-data-to-xfdf__v5.cs`](./export-pdf-form-data-to-xfdf__v5.cs) -- Export pdf form data to xfdf  v5
+- [`export-pdf-form-data-to-xfdf__v6.cs`](./export-pdf-form-data-to-xfdf__v6.cs) -- Export pdf form data to xfdf  v6
+- [`export-pdf-form-data-to-xfdf__v7.cs`](./export-pdf-form-data-to-xfdf__v7.cs) -- Export pdf form data to xfdf  v7
+- [`export-pdf-form-data-to-xml__v10.cs`](./export-pdf-form-data-to-xml__v10.cs) -- Export pdf form data to xml  v10
+- [`export-pdf-form-data-to-xml__v11.cs`](./export-pdf-form-data-to-xml__v11.cs) -- Export pdf form data to xml  v11
+- [`export-pdf-form-data-to-xml__v12.cs`](./export-pdf-form-data-to-xml__v12.cs) -- Export pdf form data to xml  v12
+- [`export-pdf-form-data-to-xml__v13.cs`](./export-pdf-form-data-to-xml__v13.cs) -- Export pdf form data to xml  v13
+- [`export-pdf-form-data-to-xml__v8.cs`](./export-pdf-form-data-to-xml__v8.cs) -- Export pdf form data to xml  v8
+- [`export-pdf-form-data-to-xml__v9.cs`](./export-pdf-form-data-to-xml__v9.cs) -- Export pdf form data to xml  v9
+- [`export-pdf-form-fields-to-fdf__v7.cs`](./export-pdf-form-fields-to-fdf__v7.cs) -- Export pdf form fields to fdf  v7
+- [`export-pdf-form-fields-to-xfdf__v10.cs`](./export-pdf-form-fields-to-xfdf__v10.cs) -- Export pdf form fields to xfdf  v10
+- [`export-pdf-form-fields-to-xml__v11.cs`](./export-pdf-form-fields-to-xml__v11.cs) -- Export pdf form fields to xml  v11
+- [`export-pdf-form-to-fdf__v2.cs`](./export-pdf-form-to-fdf__v2.cs) -- Export pdf form to fdf  v2
+- [`extract-all-annotation-types.cs`](./extract-all-annotation-types.cs) -- Extract all annotation types
+- [`extract-annotation-text-from-pdf-pages.cs`](./extract-annotation-text-from-pdf-pages.cs) -- Extract annotation text from pdf pages
+- [`extract-embedded-attachments-from-pdf__v4.cs`](./extract-embedded-attachments-from-pdf__v4.cs) -- Extract embedded attachments from pdf  v4
+- [`extract-embedded-attachments-from-pdf__v5.cs`](./extract-embedded-attachments-from-pdf__v5.cs) -- Extract embedded attachments from pdf  v5
+- [`extract-embedded-attachments-from-pdf__v6.cs`](./extract-embedded-attachments-from-pdf__v6.cs) -- Extract embedded attachments from pdf  v6
+- [`extract-embedded-attachments-pdf.cs`](./extract-embedded-attachments-pdf.cs) -- Extract embedded attachments pdf
+- [`extract-first-image-from-pdf__v2.cs`](./extract-first-image-from-pdf__v2.cs) -- Extract first image from pdf  v2
+- [`extract-first-three-pages.cs`](./extract-first-three-pages.cs) -- Extract first three pages
+- [`extract-freetext-and-text-annotations.cs`](./extract-freetext-and-text-annotations.cs) -- Extract freetext and text annotations
+- [`extract-freetext-and-text-annotations__v2.cs`](./extract-freetext-and-text-annotations__v2.cs) -- Extract freetext and text annotations  v2
+- [`extract-freetext-and-text-annotations__v3.cs`](./extract-freetext-and-text-annotations__v3.cs) -- Extract freetext and text annotations  v3
+- [`extract-freetext-annotations-from-pages.cs`](./extract-freetext-annotations-from-pages.cs) -- Extract freetext annotations from pages
+- [`extract-freetext-annotations-last-five-pages.cs`](./extract-freetext-annotations-last-five-pages.cs) -- Extract freetext annotations last five pages
+- [`extract-freetext-annotations.cs`](./extract-freetext-annotations.cs) -- Extract freetext annotations
+- [`extract-full-document-text-to-txt.cs`](./extract-full-document-text-to-txt.cs) -- Extract full document text to txt
+- [`extract-full-text-from-pdf__v2.cs`](./extract-full-text-from-pdf__v2.cs) -- Extract full text from pdf  v2
+- [`extract-images-and-create-catalog.cs`](./extract-images-and-create-catalog.cs) -- Extract images and create catalog
+- [`extract-images-from-page-8-png.cs`](./extract-images-from-page-8-png.cs) -- Extract images from page 8 png
+- [`extract-images-from-pdf-and-create-image-list.cs`](./extract-images-from-pdf-and-create-image-list.cs) -- Extract images from pdf and create image list
+- [`extract-images-from-pdf-as-jpg.cs`](./extract-images-from-pdf-as-jpg.cs) -- Extract images from pdf as jpg
+- [`extract-images-from-pdf-by-page.cs`](./extract-images-from-pdf-by-page.cs) -- Extract images from pdf by page
+- [`extract-images-from-pdf-create-manifest.cs`](./extract-images-from-pdf-create-manifest.cs) -- Extract images from pdf create manifest
+- [`extract-images-from-pdf-pages-1-5.cs`](./extract-images-from-pdf-pages-1-5.cs) -- Extract images from pdf pages 1 5
+- [`extract-images-from-pdf-pages-actuallyused.cs`](./extract-images-from-pdf-pages-actuallyused.cs) -- Extract images from pdf pages actuallyused
+- [`extract-images-from-pdf-pages-png.cs`](./extract-images-from-pdf-pages-png.cs) -- Extract images from pdf pages png
+- [`extract-images-from-pdf-pages-png__v2.cs`](./extract-images-from-pdf-pages-png__v2.cs) -- Extract images from pdf pages png  v2
+- [`extract-images-from-pdf-pages__v2.cs`](./extract-images-from-pdf-pages__v2.cs) -- Extract images from pdf pages  v2
+- [`extract-images-from-pdf-pages__v3.cs`](./extract-images-from-pdf-pages__v3.cs) -- Extract images from pdf pages  v3
+- [`extract-images-from-pdf-pages__v4.cs`](./extract-images-from-pdf-pages__v4.cs) -- Extract images from pdf pages  v4
+- [`extract-images-from-pdf-to-png__v3.cs`](./extract-images-from-pdf-to-png__v3.cs) -- Extract images from pdf to png  v3
+- [`extract-images-from-pdf-to-png__v4.cs`](./extract-images-from-pdf-to-png__v4.cs) -- Extract images from pdf to png  v4
+- [`extract-images-from-pdf-using-pdfextractor__v2.cs`](./extract-images-from-pdf-using-pdfextractor__v2.cs) -- Extract images from pdf using pdfextractor  v2
+- [`extract-images-from-pdf-with-page-prefix.cs`](./extract-images-from-pdf-with-page-prefix.cs) -- Extract images from pdf with page prefix
+- [`extract-images-from-pdf__v10.cs`](./extract-images-from-pdf__v10.cs) -- Extract images from pdf  v10
+- [`extract-images-from-pdf__v11.cs`](./extract-images-from-pdf__v11.cs) -- Extract images from pdf  v11
+- [`extract-images-from-pdf__v12.cs`](./extract-images-from-pdf__v12.cs) -- Extract images from pdf  v12
+- [`extract-images-from-pdf__v13.cs`](./extract-images-from-pdf__v13.cs) -- Extract images from pdf  v13
+- [`extract-images-from-pdf__v14.cs`](./extract-images-from-pdf__v14.cs) -- Extract images from pdf  v14
+- [`extract-images-from-pdf__v15.cs`](./extract-images-from-pdf__v15.cs) -- Extract images from pdf  v15
+- [`extract-images-from-specific-pdf-pages.cs`](./extract-images-from-specific-pdf-pages.cs) -- Extract images from specific pdf pages
+- [`extract-images-last-two-pages-definedinresources.cs`](./extract-images-last-two-pages-definedinresources.cs) -- Extract images last two pages definedinresources
+- [`extract-images-pdf-png.cs`](./extract-images-pdf-png.cs) -- Extract images pdf png
+- [`extract-images-to-png-using-pdfextractor.cs`](./extract-images-to-png-using-pdfextractor.cs) -- Extract images to png using pdfextractor
+- [`extract-page-range-from-pdf-using-streams.cs`](./extract-page-range-from-pdf-using-streams.cs) -- Extract page range from pdf using streams
+- [`extract-page-range-from-pdf-using-streams__v2.cs`](./extract-page-range-from-pdf-using-streams__v2.cs) -- Extract page range from pdf using streams  v2
+- [`extract-page-range-from-pdf.cs`](./extract-page-range-from-pdf.cs) -- Extract page range from pdf
+- [`extract-page-range-from-pdf__v2.cs`](./extract-page-range-from-pdf__v2.cs) -- Extract page range from pdf  v2
+- [`extract-page-range-from-pdf__v3.cs`](./extract-page-range-from-pdf__v3.cs) -- Extract page range from pdf  v3
+- [`extract-page-range-from-pdf__v4.cs`](./extract-page-range-from-pdf__v4.cs) -- Extract page range from pdf  v4
+- [`extract-page-range-from-pdf__v5.cs`](./extract-page-range-from-pdf__v5.cs) -- Extract page range from pdf  v5
+- [`extract-page-range-pdf.cs`](./extract-page-range-pdf.cs) -- Extract page range pdf
+- [`extract-page-range-pdf__v2.cs`](./extract-page-range-pdf__v2.cs) -- Extract page range pdf  v2
+- [`extract-pages-3-7-to-stream.cs`](./extract-pages-3-7-to-stream.cs) -- Extract pages 3 7 to stream
+- [`extract-pages-7-14-pdf.cs`](./extract-pages-7-14-pdf.cs) -- Extract pages 7 14 pdf
+- [`extract-pdf-annotations-to-text.cs`](./extract-pdf-annotations-to-text.cs) -- Extract pdf annotations to text
+- [`extract-pdf-annotations.cs`](./extract-pdf-annotations.cs) -- Extract pdf annotations
+- [`extract-pdf-attachments-and-list-names.cs`](./extract-pdf-attachments-and-list-names.cs) -- Extract pdf attachments and list names
+- [`extract-pdf-attachments-and-write-metadata.cs`](./extract-pdf-attachments-and-write-metadata.cs) -- Extract pdf attachments and write metadata
+- [`extract-pdf-attachments-csv-report.cs`](./extract-pdf-attachments-csv-report.cs) -- Extract pdf attachments csv report
+- [`extract-pdf-attachments-into-subfolders.cs`](./extract-pdf-attachments-into-subfolders.cs) -- Extract pdf attachments into subfolders
+- [`extract-pdf-attachments-list-names.cs`](./extract-pdf-attachments-list-names.cs) -- Extract pdf attachments list names
+- [`extract-pdf-attachments-report__v2.cs`](./extract-pdf-attachments-report__v2.cs) -- Extract pdf attachments report  v2
+- [`extract-pdf-attachments-with-prefix.cs`](./extract-pdf-attachments-with-prefix.cs) -- Extract pdf attachments with prefix
+- [`extract-pdf-attachments.cs`](./extract-pdf-attachments.cs) -- Extract pdf attachments
+- [`extract-pdf-pages-text-to-separate-files.cs`](./extract-pdf-pages-text-to-separate-files.cs) -- Extract pdf pages text to separate files
+- [`extract-pdf-pages-using-pdffileeditor.cs`](./extract-pdf-pages-using-pdffileeditor.cs) -- Extract pdf pages using pdffileeditor
+- [`extract-pdf-text-per-page-and-combine.cs`](./extract-pdf-text-per-page-and-combine.cs) -- Extract pdf text per page and combine
+- [`extract-pdf-text-to-file.cs`](./extract-pdf-text-to-file.cs) -- Extract pdf text to file
+- [`extract-per-page-text-pdf.cs`](./extract-per-page-text-pdf.cs) -- Extract per page text pdf
+- [`extract-single-image-from-pdf-page.cs`](./extract-single-image-from-pdf-page.cs) -- Extract single image from pdf page
+- [`extract-specific-pages-from-pdf-stream.cs`](./extract-specific-pages-from-pdf-stream.cs) -- Extract specific pages from pdf stream
+- [`extract-specific-pages-from-pdf-using-streams.cs`](./extract-specific-pages-from-pdf-using-streams.cs) -- Extract specific pages from pdf using streams
+- [`extract-specific-pages-from-pdf.cs`](./extract-specific-pages-from-pdf.cs) -- Extract specific pages from pdf
+- [`extract-specific-pages-from-pdf__v2.cs`](./extract-specific-pages-from-pdf__v2.cs) -- Extract specific pages from pdf  v2
+- [`extract-specific-pages-from-pdf__v3.cs`](./extract-specific-pages-from-pdf__v3.cs) -- Extract specific pages from pdf  v3
+- [`extract-specific-pages-from-pdf__v4.cs`](./extract-specific-pages-from-pdf__v4.cs) -- Extract specific pages from pdf  v4
+- [`extract-specific-pages-pdf.cs`](./extract-specific-pages-pdf.cs) -- Extract specific pages pdf
+- [`extract-specific-pages-pdf__v2.cs`](./extract-specific-pages-pdf__v2.cs) -- Extract specific pages pdf  v2
+- [`extract-specific-pages-pdf__v3.cs`](./extract-specific-pages-pdf__v3.cs) -- Extract specific pages pdf  v3
+- [`extract-specific-pages-pdffileeditor.cs`](./extract-specific-pages-pdffileeditor.cs) -- Extract specific pages pdffileeditor
+- [`extract-specific-pages-pdffileeditor__v2.cs`](./extract-specific-pages-pdffileeditor__v2.cs) -- Extract specific pages pdffileeditor  v2
+- [`extract-specific-pages-pdffileeditor__v3.cs`](./extract-specific-pages-pdffileeditor__v3.cs) -- Extract specific pages pdffileeditor  v3
+- [`extract-specific-pages-pdffileeditor__v4.cs`](./extract-specific-pages-pdffileeditor__v4.cs) -- Extract specific pages pdffileeditor  v4
+- [`extract-specific-pages-pdffileeditor__v5.cs`](./extract-specific-pages-pdffileeditor__v5.cs) -- Extract specific pages pdffileeditor  v5
+- [`extract-specific-pages-pdffileeditor__v6.cs`](./extract-specific-pages-pdffileeditor__v6.cs) -- Extract specific pages pdffileeditor  v6
+- [`extract-specific-pages-pdffileeditor__v7.cs`](./extract-specific-pages-pdffileeditor__v7.cs) -- Extract specific pages pdffileeditor  v7
+- [`extract-specific-pages-pdffileeditor__v8.cs`](./extract-specific-pages-pdffileeditor__v8.cs) -- Extract specific pages pdffileeditor  v8
+- [`extract-text-and-images-from-pdf__v2.cs`](./extract-text-and-images-from-pdf__v2.cs) -- Extract text and images from pdf  v2
+- [`extract-text-annotations-from-pdf-pages.cs`](./extract-text-annotations-from-pdf-pages.cs) -- Extract text annotations from pdf pages
+- [`extract-text-annotations.cs`](./extract-text-annotations.cs) -- Extract text annotations
+- [`extract-text-from-pdf-to-txt__v6.cs`](./extract-text-from-pdf-to-txt__v6.cs) -- Extract text from pdf to txt  v6
+- [`extract-text-per-page-to-files.cs`](./extract-text-per-page-to-files.cs) -- Extract text per page to files
+- [`extract-text-per-pdf-page.cs`](./extract-text-per-pdf-page.cs) -- Extract text per pdf page
+- [`instantiate-aspose.pdf.facades.form-bind-formh.pdf-and-call-exportxml-to-create-formh_form.xml.cs`](./instantiate-aspose.pdf.facades.form-bind-formh.pdf-and-call-exportxml-to-create-formh_form.xml.cs) -- Instantiate aspose.pdf.facades.form bind formh.pdf and call exportxml to create formh form.xml
+- [`load-a-pdf-detect-whether-it-contains-text-using-pdfextractor-and-write-the-result-to-a-text-file.cs`](./load-a-pdf-detect-whether-it-contains-text-using-pdfextractor-and-write-the-result-to-a-text-file.cs) -- Load a pdf detect whether it contains text using pdfextractor and write the result to a text file
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.

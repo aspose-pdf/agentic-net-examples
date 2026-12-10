@@ -1,10 +1,10 @@
 # Facades documents
 
-> **Facades documents** in PDF using C# / .NET -- **101** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades documents** in PDF using C# / .NET -- **156** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 - Category: `facades-documents`
-- Examples: 101
-- NuGet: `Aspose.PDF 26.10.0` -- target `net10.0`
+- Examples: 156
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 
@@ -51,6 +51,7 @@
 - [`create-pdf-booklet.cs`](./create-pdf-booklet.cs) -- Create pdf booklet
 - [`create-verify-pdf-booklet-page-sizes.cs`](./create-verify-pdf-booklet-page-sizes.cs) -- Create verify pdf booklet page sizes
 - [`delete-and-resize-pdf-pages.cs`](./delete-and-resize-pdf-pages.cs) -- Delete and resize pdf pages
+- [`delete-last-five-pages-from-pdf.cs`](./delete-last-five-pages-from-pdf.cs) -- Delete last five pages from pdf
 - [`delete-pages-and-create-booklet.cs`](./delete-pages-and-create-booklet.cs) -- Delete pages and create booklet
 - [`delete-pages-concatenate-pdfs.cs`](./delete-pages-concatenate-pdfs.cs) -- Delete pages concatenate pdfs
 - [`delete-pages-create-2up-pdf.cs`](./delete-pages-create-2up-pdf.cs) -- Delete pages create 2up pdf
@@ -60,15 +61,50 @@
 - [`delete-pdf-pages-cli.cs`](./delete-pdf-pages-cli.cs) -- Delete pdf pages cli
 - [`delete-pdf-pages-get-size.cs`](./delete-pdf-pages-get-size.cs) -- Delete pdf pages get size
 - [`delete-specific-pages-from-pdf.cs`](./delete-specific-pages-from-pdf.cs) -- Delete specific pages from pdf
+- [`delete-specific-pages-from-pdf__v2.cs`](./delete-specific-pages-from-pdf__v2.cs) -- Delete specific pages from pdf  v2
+- [`delete-specific-pages-from-pdf__v3.cs`](./delete-specific-pages-from-pdf__v3.cs) -- Delete specific pages from pdf  v3
+- [`delete-specific-pages-from-pdf__v4.cs`](./delete-specific-pages-from-pdf__v4.cs) -- Delete specific pages from pdf  v4
+- [`delete-specific-pages-from-pdf__v5.cs`](./delete-specific-pages-from-pdf__v5.cs) -- Delete specific pages from pdf  v5
 - [`delete-specific-pages-from-pdfs.cs`](./delete-specific-pages-from-pdfs.cs) -- Delete specific pages from pdfs
 - [`delete-specific-pages-pdf-error-handling.cs`](./delete-specific-pages-pdf-error-handling.cs) -- Delete specific pages pdf error handling
+- [`export-pdf-viewer-preferences-to-csv.cs`](./export-pdf-viewer-preferences-to-csv.cs) -- Export pdf viewer preferences to csv
+- [`export-pdf-viewer-preferences-to-csv__v2.cs`](./export-pdf-viewer-preferences-to-csv__v2.cs) -- Export pdf viewer preferences to csv  v2
+- [`export-pdf-viewer-preferences-to-json.cs`](./export-pdf-viewer-preferences-to-json.cs) -- Export pdf viewer preferences to json
+- [`export-pdf-viewer-preferences-to-markdown.cs`](./export-pdf-viewer-preferences-to-markdown.cs) -- Export pdf viewer preferences to markdown
+- [`export-pdf-viewer-preferences-to-xml__v2.cs`](./export-pdf-viewer-preferences-to-xml__v2.cs) -- Export pdf viewer preferences to xml  v2
+- [`export-pdf-viewer-preferences-to-xml__v3.cs`](./export-pdf-viewer-preferences-to-xml__v3.cs) -- Export pdf viewer preferences to xml  v3
+- [`extract-displaydoctitle-flag.cs`](./extract-displaydoctitle-flag.cs) -- Extract displaydoctitle flag
 - [`extract-front-pages-splitfromfirst-streams.cs`](./extract-front-pages-splitfromfirst-streams.cs) -- Extract front pages splitfromfirst streams
 - [`extract-front-part-pdf-splitfromfirst.cs`](./extract-front-part-pdf-splitfromfirst.cs) -- Extract front part pdf splitfromfirst
+- [`extract-hide-menubar-viewer-preference.cs`](./extract-hide-menubar-viewer-preference.cs) -- Extract hide menubar viewer preference
+- [`extract-pdf-viewer-preferences-to-yaml.cs`](./extract-pdf-viewer-preferences-to-yaml.cs) -- Extract pdf viewer preferences to yaml
+- [`extract-pdf-viewer-preferences-to-yaml__v2.cs`](./extract-pdf-viewer-preferences-to-yaml__v2.cs) -- Extract pdf viewer preferences to yaml  v2
+- [`extract-pdf-viewer-preferences.cs`](./extract-pdf-viewer-preferences.cs) -- Extract pdf viewer preferences
+- [`extract-pdf-viewer-preferences__v2.cs`](./extract-pdf-viewer-preferences__v2.cs) -- Extract pdf viewer preferences  v2
+- [`extract-pdf-viewer-preferences__v3.cs`](./extract-pdf-viewer-preferences__v3.cs) -- Extract pdf viewer preferences  v3
+- [`extract-pdf-viewer-preferences__v4.cs`](./extract-pdf-viewer-preferences__v4.cs) -- Extract pdf viewer preferences  v4
+- [`extract-pdf-viewer-preferences__v5.cs`](./extract-pdf-viewer-preferences__v5.cs) -- Extract pdf viewer preferences  v5
+- [`extract-pdf-viewer-preferences__v6.cs`](./extract-pdf-viewer-preferences__v6.cs) -- Extract pdf viewer preferences  v6
+- [`generate-viewer-preferences-report.cs`](./generate-viewer-preferences-report.cs) -- Generate viewer preferences report
+- [`generate-viewer-preferences-report__v2.cs`](./generate-viewer-preferences-report__v2.cs) -- Generate viewer preferences report  v2
+- [`hide-pdf-menu-bar.cs`](./hide-pdf-menu-bar.cs) -- Hide pdf menu bar
+- [`hide-pdf-scrollbars.cs`](./hide-pdf-scrollbars.cs) -- Hide pdf scrollbars
+- [`hide-pdf-scrollbars__v2.cs`](./hide-pdf-scrollbars__v2.cs) -- Hide pdf scrollbars  v2
+- [`hide-pdf-toolbar-using-viewer-preference.cs`](./hide-pdf-toolbar-using-viewer-preference.cs) -- Hide pdf toolbar using viewer preference
+- [`hide-pdf-toolbar.cs`](./hide-pdf-toolbar.cs) -- Hide pdf toolbar
+- [`hide-pdf-toolbar__v2.cs`](./hide-pdf-toolbar__v2.cs) -- Hide pdf toolbar  v2
+- [`hide-toolbar-center-window-pdf.cs`](./hide-toolbar-center-window-pdf.cs) -- Hide toolbar center window pdf
+- [`hide-toolbar-menubar-pdf.cs`](./hide-toolbar-menubar-pdf.cs) -- Hide toolbar menubar pdf
+- [`hide-toolbar-scrollbars-in-pdf.cs`](./hide-toolbar-scrollbars-in-pdf.cs) -- Hide toolbar scrollbars in pdf
+- [`insert-cover-page-into-pdf.cs`](./insert-cover-page-into-pdf.cs) -- Insert cover page into pdf
+- [`insert-page-from-one-pdf-into-another.cs`](./insert-page-from-one-pdf-into-another.cs) -- Insert page from one pdf into another
 - [`insert-page-range-into-pdf.cs`](./insert-page-range-into-pdf.cs) -- Insert page range into pdf
 - [`insert-page-range-into-pdf__v2.cs`](./insert-page-range-into-pdf__v2.cs) -- Insert page range into pdf  v2
+- [`insert-pages-at-specific-position.cs`](./insert-pages-at-specific-position.cs) -- Insert pages at specific position
 - [`insert-pages-into-middle-of-pdf.cs`](./insert-pages-into-middle-of-pdf.cs) -- Insert pages into middle of pdf
 - [`insert-pages-into-pdf-and-save.cs`](./insert-pages-into-pdf-and-save.cs) -- Insert pages into pdf and save
 - [`insert-pages-into-pdf-in-memory.cs`](./insert-pages-into-pdf-in-memory.cs) -- Insert pages into pdf in memory
+- [`insert-pdf-page-at-specific-position.cs`](./insert-pdf-page-at-specific-position.cs) -- Insert pdf page at specific position
 - [`insert-pdf-pages-at-beginning.cs`](./insert-pdf-pages-at-beginning.cs) -- Insert pdf pages at beginning
 - [`insert-selected-pages-into-pdf.cs`](./insert-selected-pages-into-pdf.cs) -- Insert selected pages into pdf
 - [`insert-specific-pages-into-pdf.cs`](./insert-specific-pages-into-pdf.cs) -- Insert specific pages into pdf
@@ -81,6 +117,19 @@
 - [`nup-to-booklet-pdf.cs`](./nup-to-booklet-pdf.cs) -- Nup to booklet pdf
 - [`parallel-pdf-page-deletion.cs`](./parallel-pdf-page-deletion.cs) -- Parallel pdf page deletion
 - [`pdffileeditor-delete-invalid-page-test.cs`](./pdffileeditor-delete-invalid-page-test.cs) -- Pdffileeditor delete invalid page test
+- [`read-centerwindow-preference-to-csv.cs`](./read-centerwindow-preference-to-csv.cs) -- Read centerwindow preference to csv
+- [`read-centerwindow-viewer-preference.cs`](./read-centerwindow-viewer-preference.cs) -- Read centerwindow viewer preference
+- [`read-displaydoctitle-summary.cs`](./read-displaydoctitle-summary.cs) -- Read displaydoctitle summary
+- [`read-fitwindow-flag-to-text.cs`](./read-fitwindow-flag-to-text.cs) -- Read fitwindow flag to text
+- [`read-hide-menu-bar-to-ini.cs`](./read-hide-menu-bar-to-ini.cs) -- Read hide menu bar to ini
+- [`read-hide-toolbar-from-pdf.cs`](./read-hide-toolbar-from-pdf.cs) -- Read hide toolbar from pdf
+- [`read-hide-toolbar-to-csv.cs`](./read-hide-toolbar-to-csv.cs) -- Read hide toolbar to csv
+- [`read-pdf-fitwindow-xml-report.cs`](./read-pdf-fitwindow-xml-report.cs) -- Read pdf fitwindow xml report
+- [`read-pdf-viewer-preferences-hide-menubar-fitwindow.cs`](./read-pdf-viewer-preferences-hide-menubar-fitwindow.cs) -- Read pdf viewer preferences hide menubar fitwindow
+- [`read-pdf-viewer-preferences-html.cs`](./read-pdf-viewer-preferences-html.cs) -- Read pdf viewer preferences html
+- [`read-pdf-viewer-preferences-to-csv.cs`](./read-pdf-viewer-preferences-to-csv.cs) -- Read pdf viewer preferences to csv
+- [`read-pdf-viewer-preferences-to-json.cs`](./read-pdf-viewer-preferences-to-json.cs) -- Read pdf viewer preferences to json
+- [`read-pdf-viewer-preferences-to-json__v2.cs`](./read-pdf-viewer-preferences-to-json__v2.cs) -- Read pdf viewer preferences to json  v2
 - [`remove-first-and-last-pages-from-pdf.cs`](./remove-first-and-last-pages-from-pdf.cs) -- Remove first and last pages from pdf
 - [`remove-pages-from-multiple-pdfs-in-parallel.cs`](./remove-pages-from-multiple-pdfs-in-parallel.cs) -- Remove pages from multiple pdfs in parallel
 - [`resize-and-concatenate-pdfs.cs`](./resize-and-concatenate-pdfs.cs) -- Resize and concatenate pdfs
@@ -90,6 +139,11 @@
 - [`resize-pdf-to-letter-size.cs`](./resize-pdf-to-letter-size.cs) -- Resize pdf to letter size
 - [`resize-pdfs-create-booklet.cs`](./resize-pdfs-create-booklet.cs) -- Resize pdfs create booklet
 - [`rotate-pdf-page-save-to-memorystream.cs`](./rotate-pdf-page-save-to-memorystream.cs) -- Rotate pdf page save to memorystream
+- [`set-pdf-viewer-pagemode-usenone.cs`](./set-pdf-viewer-pagemode-usenone.cs) -- Set pdf viewer pagemode usenone
+- [`set-pdf-viewer-preference-centerwindow.cs`](./set-pdf-viewer-preference-centerwindow.cs) -- Set pdf viewer preference centerwindow
+- [`set-pdf-viewer-preferences-center-window.cs`](./set-pdf-viewer-preferences-center-window.cs) -- Set pdf viewer preferences center window
+- [`set-pdf-viewer-preferences.cs`](./set-pdf-viewer-preferences.cs) -- Set pdf viewer preferences
+- [`set-pdf-viewer-preferences__v2.cs`](./set-pdf-viewer-preferences__v2.cs) -- Set pdf viewer preferences  v2
 - [`split-pdf-from-first-page-to-end-page.cs`](./split-pdf-from-first-page-to-end-page.cs) -- Split pdf from first page to end page
 - [`split-pdf-from-first-to-end-page.cs`](./split-pdf-from-first-to-end-page.cs) -- Split pdf from first to end page
 - [`split-pdf-from-page-to-end.cs`](./split-pdf-from-page-to-end.cs) -- Split pdf from page to end
@@ -106,6 +160,7 @@
 - [`split-pdf-into-page-streams.cs`](./split-pdf-into-page-streams.cs) -- Split pdf into page streams
 - [`split-pdf-into-single-page-pdfs.cs`](./split-pdf-into-single-page-pdfs.cs) -- Split pdf into single page pdfs
 - [`test-pdffileeditor-concatenate-empty-streams.cs`](./test-pdffileeditor-concatenate-empty-streams.cs) -- Test pdffileeditor concatenate empty streams
+- [`using-pdfcontenteditor-read-a-pdf-use-getviewerpreference-to-get-viewerpreference-and-write-each-property-to-se-51dd6487.cs`](./using-pdfcontenteditor-read-a-pdf-use-getviewerpreference-to-get-viewerpreference-and-write-each-property-to-se-51dd6487.cs) -- Using pdfcontenteditor read a pdf use getviewerpreference to get viewerpreference and write each property to se 51dd6487
 - [`validate-makebooklet-null-pagesize.cs`](./validate-makebooklet-null-pagesize.cs) -- Validate makebooklet null pagesize
 - [`validate-pdf-concatenation-page-order.cs`](./validate-pdf-concatenation-page-order.cs) -- Validate pdf concatenation page order
 - [`validate-pdf-page-deletion.cs`](./validate-pdf-page-deletion.cs) -- Validate pdf page deletion

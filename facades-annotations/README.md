@@ -1,14 +1,34 @@
 # Facades annotations
 
-> **Facades annotations** in PDF using C# / .NET -- **104** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades annotations** in PDF using C# / .NET -- **206** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 - Category: `facades-annotations`
-- Examples: 104
-- NuGet: `Aspose.PDF 26.10.0` -- target `net10.0`
+- Examples: 206
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 
+- [`add-attachment-and-comment-annotation.cs`](./add-attachment-and-comment-annotation.cs) -- Add attachment and comment annotation
+- [`add-comment-and-highlight-annotations.cs`](./add-comment-and-highlight-annotations.cs) -- Add comment and highlight annotations
+- [`add-comment-annotation-to-pdf.cs`](./add-comment-annotation-to-pdf.cs) -- Add comment annotation to pdf
+- [`add-free-text-annotation-export-xfdf.cs`](./add-free-text-annotation-export-xfdf.cs) -- Add free text annotation export xfdf
+- [`add-free-text-annotation-to-pdf-page.cs`](./add-free-text-annotation-to-pdf-page.cs) -- Add free text annotation to pdf page
+- [`add-free-text-annotation-with-pdfcontenteditor.cs`](./add-free-text-annotation-with-pdfcontenteditor.cs) -- Add free text annotation with pdfcontenteditor
+- [`add-highlight-annotation-to-pdf__v3.cs`](./add-highlight-annotation-to-pdf__v3.cs) -- Add highlight annotation to pdf  v3
+- [`add-line-annotation-export-xfdf.cs`](./add-line-annotation-export-xfdf.cs) -- Add line annotation export xfdf
+- [`add-line-annotation-to-pdf.cs`](./add-line-annotation-to-pdf.cs) -- Add line annotation to pdf
+- [`add-orange-text-annotation.cs`](./add-orange-text-annotation.cs) -- Add orange text annotation
+- [`add-red-dashed-line-annotation.cs`](./add-red-dashed-line-annotation.cs) -- Add red dashed line annotation
+- [`add-red-text-annotation-to-pdf-page.cs`](./add-red-text-annotation-to-pdf-page.cs) -- Add red text annotation to pdf page
+- [`add-text-annotation-to-pdf-page__v5.cs`](./add-text-annotation-to-pdf-page__v5.cs) -- Add text annotation to pdf page  v5
+- [`add-text-annotation-to-pdf-page__v6.cs`](./add-text-annotation-to-pdf-page__v6.cs) -- Add text annotation to pdf page  v6
+- [`add-text-annotation-to-pdf-page__v7.cs`](./add-text-annotation-to-pdf-page__v7.cs) -- Add text annotation to pdf page  v7
+- [`add-text-annotation-to-pdf-page__v8.cs`](./add-text-annotation-to-pdf-page__v8.cs) -- Add text annotation to pdf page  v8
+- [`add-text-annotation-to-pdf-page__v9.cs`](./add-text-annotation-to-pdf-page__v9.cs) -- Add text annotation to pdf page  v9
+- [`add-text-annotation-update-moddate.cs`](./add-text-annotation-update-moddate.cs) -- Add text annotation update moddate
 - [`add-text-annotation-with-custom-flags.cs`](./add-text-annotation-with-custom-flags.cs) -- Add text annotation with custom flags
+- [`add-text-annotation-with-opacity.cs`](./add-text-annotation-with-opacity.cs) -- Add text annotation with opacity
+- [`add-text-annotation-with-pdfcontenteditor.cs`](./add-text-annotation-with-pdfcontenteditor.cs) -- Add text annotation with pdfcontenteditor
 - [`annotation-removal-report.cs`](./annotation-removal-report.cs) -- Annotation removal report
 - [`async-pdf-annotation-operations.cs`](./async-pdf-annotation-operations.cs) -- Async pdf annotation operations
 - [`backup-pdf-and-flatten-form-fields.cs`](./backup-pdf-and-flatten-form-fields.cs) -- Backup pdf and flatten form fields
@@ -22,6 +42,10 @@
 - [`batch-remove-old-annotations.cs`](./batch-remove-old-annotations.cs) -- Batch remove old annotations
 - [`batch-update-annotation-author.cs`](./batch-update-annotation-author.cs) -- Batch update annotation author
 - [`benchmark-delete-annotations.cs`](./benchmark-delete-annotations.cs) -- Benchmark delete annotations
+- [`change-annotation-color-pdf-page.cs`](./change-annotation-color-pdf-page.cs) -- Change annotation color pdf page
+- [`change-line-annotation-color-to-red.cs`](./change-line-annotation-color-to-red.cs) -- Change line annotation color to red
+- [`change-line-annotation-style-to-dashed.cs`](./change-line-annotation-style-to-dashed.cs) -- Change line annotation style to dashed
+- [`change-text-annotation-color-to-green.cs`](./change-text-annotation-color-to-green.cs) -- Change text annotation color to green
 - [`check-duplicate-annotation-names.cs`](./check-duplicate-annotation-names.cs) -- Check duplicate annotation names
 - [`clone-annotation-change-color.cs`](./clone-annotation-change-color.cs) -- Clone annotation change color
 - [`clone-modify-pdf-annotation.cs`](./clone-modify-pdf-annotation.cs) -- Clone modify pdf annotation
@@ -29,12 +53,22 @@
 - [`conditional-pdf-flattening.cs`](./conditional-pdf-flattening.cs) -- Conditional pdf flattening
 - [`copy-annotations-to-multiple-pdfs.cs`](./copy-annotations-to-multiple-pdfs.cs) -- Copy annotations to multiple pdfs
 - [`delete-all-annotations-from-pdf.cs`](./delete-all-annotations-from-pdf.cs) -- Delete all annotations from pdf
+- [`delete-all-text-annotations-from-pdf.cs`](./delete-all-text-annotations-from-pdf.cs) -- Delete all text annotations from pdf
+- [`delete-annotation-export-remaining-xfdf.cs`](./delete-annotation-export-remaining-xfdf.cs) -- Delete annotation export remaining xfdf
+- [`delete-annotation-export-xfdf.cs`](./delete-annotation-export-xfdf.cs) -- Delete annotation export xfdf
+- [`delete-annotation-export-xfdf__v2.cs`](./delete-annotation-export-xfdf__v2.cs) -- Delete annotation export xfdf  v2
+- [`delete-annotations-and-flatten-pdf-forms.cs`](./delete-annotations-and-flatten-pdf-forms.cs) -- Delete annotations and flatten pdf forms
 - [`delete-annotations-by-author.cs`](./delete-annotations-by-author.cs) -- Delete annotations by author
+- [`delete-annotations-export-empty-xfdf.cs`](./delete-annotations-export-empty-xfdf.cs) -- Delete annotations export empty xfdf
 - [`delete-annotations-export-xfdf.cs`](./delete-annotations-export-xfdf.cs) -- Delete annotations export xfdf
 - [`delete-annotations-from-pdf-using-config.cs`](./delete-annotations-from-pdf-using-config.cs) -- Delete annotations from pdf using config
 - [`delete-annotations-from-pdf.cs`](./delete-annotations-from-pdf.cs) -- Delete annotations from pdf
 - [`delete-annotations-with-backup.cs`](./delete-annotations-with-backup.cs) -- Delete annotations with backup
 - [`delete-flatten-pdf-annotations.cs`](./delete-flatten-pdf-annotations.cs) -- Delete flatten pdf annotations
+- [`delete-highlight-annotations-pdf.cs`](./delete-highlight-annotations-pdf.cs) -- Delete highlight annotations pdf
+- [`delete-line-annotations-from-pdf.cs`](./delete-line-annotations-from-pdf.cs) -- Delete line annotations from pdf
+- [`delete-named-annotation-from-pdf.cs`](./delete-named-annotation-from-pdf.cs) -- Delete named annotation from pdf
+- [`delete-named-annotation-pdf.cs`](./delete-named-annotation-pdf.cs) -- Delete named annotation pdf
 - [`delete-pdf-annotation-by-name.cs`](./delete-pdf-annotation-by-name.cs) -- Delete pdf annotation by name
 - [`delete-pdf-annotation-by-name__v2.cs`](./delete-pdf-annotation-by-name__v2.cs) -- Delete pdf annotation by name  v2
 - [`delete-pdf-annotation-with-error-handling.cs`](./delete-pdf-annotation-with-error-handling.cs) -- Delete pdf annotation with error handling
@@ -43,11 +77,16 @@
 - [`delete-pdf-annotations-in-folder.cs`](./delete-pdf-annotations-in-folder.cs) -- Delete pdf annotations in folder
 - [`delete-pdf-annotations-in-parallel.cs`](./delete-pdf-annotations-in-parallel.cs) -- Delete pdf annotations in parallel
 - [`delete-text-annotations-from-pdf.cs`](./delete-text-annotations-from-pdf.cs) -- Delete text annotations from pdf
+- [`delete-text-markup-annotations.cs`](./delete-text-markup-annotations.cs) -- Delete text markup annotations
 - [`export-annotations-to-xfdf-stream.cs`](./export-annotations-to-xfdf-stream.cs) -- Export annotations to xfdf stream
 - [`export-annotations-xfdf-no-annotations.cs`](./export-annotations-xfdf-no-annotations.cs) -- Export annotations xfdf no annotations
+- [`export-highlight-annotations-page-to-xfdf.cs`](./export-highlight-annotations-page-to-xfdf.cs) -- Export highlight annotations page to xfdf
 - [`export-highlight-annotations-to-xfdf.cs`](./export-highlight-annotations-to-xfdf.cs) -- Export highlight annotations to xfdf
+- [`export-highlight-underline-annotations-xfdf.cs`](./export-highlight-underline-annotations-xfdf.cs) -- Export highlight underline annotations xfdf
 - [`export-import-flatten-pdf-annotations-logging.cs`](./export-import-flatten-pdf-annotations-logging.cs) -- Export import flatten pdf annotations logging
 - [`export-import-pdf-annotations-xfdf__v2.cs`](./export-import-pdf-annotations-xfdf__v2.cs) -- Export import pdf annotations xfdf  v2
+- [`export-link-annotations-to-xfdf.cs`](./export-link-annotations-to-xfdf.cs) -- Export link annotations to xfdf
+- [`export-link-popup-annotations-to-xfdf.cs`](./export-link-popup-annotations-to-xfdf.cs) -- Export link popup annotations to xfdf
 - [`export-pdf-annotations-pretty-xfdf.cs`](./export-pdf-annotations-pretty-xfdf.cs) -- Export pdf annotations pretty xfdf
 - [`export-pdf-annotations-to-compressed-xfdf.cs`](./export-pdf-annotations-to-compressed-xfdf.cs) -- Export pdf annotations to compressed xfdf
 - [`export-pdf-annotations-to-json__v2.cs`](./export-pdf-annotations-to-json__v2.cs) -- Export pdf annotations to json  v2
@@ -56,26 +95,61 @@
 - [`export-pdf-annotations-to-xfdf-with-diagnostic-logging.cs`](./export-pdf-annotations-to-xfdf-with-diagnostic-logging.cs) -- Export pdf annotations to xfdf with diagnostic logging
 - [`export-pdf-annotations-to-xfdf__v4.cs`](./export-pdf-annotations-to-xfdf__v4.cs) -- Export pdf annotations to xfdf  v4
 - [`export-pdf-annotations-to-xfdf__v5.cs`](./export-pdf-annotations-to-xfdf__v5.cs) -- Export pdf annotations to xfdf  v5
+- [`export-pdf-annotations-to-xfdf__v6.cs`](./export-pdf-annotations-to-xfdf__v6.cs) -- Export pdf annotations to xfdf  v6
+- [`export-pdf-annotations-to-xfdf__v7.cs`](./export-pdf-annotations-to-xfdf__v7.cs) -- Export pdf annotations to xfdf  v7
+- [`export-popup-annotations-page-to-xfdf.cs`](./export-popup-annotations-page-to-xfdf.cs) -- Export popup annotations page to xfdf
+- [`export-specific-annotation-types-to-xfdf.cs`](./export-specific-annotation-types-to-xfdf.cs) -- Export specific annotation types to xfdf
+- [`export-specific-annotations-to-xfdf.cs`](./export-specific-annotations-to-xfdf.cs) -- Export specific annotations to xfdf
+- [`export-stamp-annotations-page-to-xfdf.cs`](./export-stamp-annotations-page-to-xfdf.cs) -- Export stamp annotations page to xfdf
+- [`export-widget-annotations-to-xfdf.cs`](./export-widget-annotations-to-xfdf.cs) -- Export widget annotations to xfdf
 - [`extract-annotation-rectangles-to-pdf.cs`](./extract-annotation-rectangles-to-pdf.cs) -- Extract annotation rectangles to pdf
 - [`extract-pdf-annotation-comments-summary.cs`](./extract-pdf-annotation-comments-summary.cs) -- Extract pdf annotation comments summary
 - [`extract-pdf-annotation-details.cs`](./extract-pdf-annotation-details.cs) -- Extract pdf annotation details
+- [`extract-pdf-annotations-to-json.cs`](./extract-pdf-annotations-to-json.cs) -- Extract pdf annotations to json
 - [`flatten-annotations-first-five-pages.cs`](./flatten-annotations-first-five-pages.cs) -- Flatten annotations first five pages
 - [`flatten-annotations-network-share.cs`](./flatten-annotations-network-share.cs) -- Flatten annotations network share
+- [`flatten-pdf-annotations-custom-settings.cs`](./flatten-pdf-annotations-custom-settings.cs) -- Flatten pdf annotations custom settings
+- [`flatten-pdf-annotations-custom-settings__v2.cs`](./flatten-pdf-annotations-custom-settings__v2.cs) -- Flatten pdf annotations custom settings  v2
 - [`flatten-pdf-annotations-from-stream.cs`](./flatten-pdf-annotations-from-stream.cs) -- Flatten pdf annotations from stream
+- [`flatten-pdf-annotations-hide-buttons.cs`](./flatten-pdf-annotations-hide-buttons.cs) -- Flatten pdf annotations hide buttons
 - [`flatten-pdf-annotations-log-size-reduction.cs`](./flatten-pdf-annotations-log-size-reduction.cs) -- Flatten pdf annotations log size reduction
+- [`flatten-pdf-annotations-modify-text-annotation.cs`](./flatten-pdf-annotations-modify-text-annotation.cs) -- Flatten pdf annotations modify text annotation
+- [`flatten-pdf-annotations-no-events.cs`](./flatten-pdf-annotations-no-events.cs) -- Flatten pdf annotations no events
 - [`flatten-pdf-annotations-verify-removal.cs`](./flatten-pdf-annotations-verify-removal.cs) -- Flatten pdf annotations verify removal
 - [`flatten-pdf-annotations-verify.cs`](./flatten-pdf-annotations-verify.cs) -- Flatten pdf annotations verify
+- [`flatten-pdf-annotations-with-custom-settings.cs`](./flatten-pdf-annotations-with-custom-settings.cs) -- Flatten pdf annotations with custom settings
+- [`flatten-pdf-annotations-with-custom-settings__v2.cs`](./flatten-pdf-annotations-with-custom-settings__v2.cs) -- Flatten pdf annotations with custom settings  v2
 - [`flatten-pdf-annotations.cs`](./flatten-pdf-annotations.cs) -- Flatten pdf annotations
 - [`flatten-pdf-annotations__v2.cs`](./flatten-pdf-annotations__v2.cs) -- Flatten pdf annotations  v2
+- [`flatten-pdf-annotations__v4.cs`](./flatten-pdf-annotations__v4.cs) -- Flatten pdf annotations  v4
+- [`flatten-pdf-annotations__v5.cs`](./flatten-pdf-annotations__v5.cs) -- Flatten pdf annotations  v5
+- [`flatten-pdf-annotations__v6.cs`](./flatten-pdf-annotations__v6.cs) -- Flatten pdf annotations  v6
+- [`flatten-pdf-annotations__v7.cs`](./flatten-pdf-annotations__v7.cs) -- Flatten pdf annotations  v7
+- [`flatten-pdf-annotations__v8.cs`](./flatten-pdf-annotations__v8.cs) -- Flatten pdf annotations  v8
+- [`flatten-pdf-annotations__v9.cs`](./flatten-pdf-annotations__v9.cs) -- Flatten pdf annotations  v9
 - [`flatten-pdf-tag-flattened-date.cs`](./flatten-pdf-tag-flattened-date.cs) -- Flatten pdf tag flattened date
 - [`flatten-pdfs-save-to-custom-output-directory.cs`](./flatten-pdfs-save-to-custom-output-directory.cs) -- Flatten pdfs save to custom output directory
 - [`generate-annotation-summary-report.cs`](./generate-annotation-summary-report.cs) -- Generate annotation summary report
 - [`get-annotation-counts-from-pdf.cs`](./get-annotation-counts-from-pdf.cs) -- Get annotation counts from pdf
 - [`get-annotation-names-by-author.cs`](./get-annotation-names-by-author.cs) -- Get annotation names by author
+- [`import-annotations-export-page3-xfdf.cs`](./import-annotations-export-page3-xfdf.cs) -- Import annotations export page3 xfdf
 - [`import-annotations-from-xfdf-stream.cs`](./import-annotations-from-xfdf-stream.cs) -- Import annotations from xfdf stream
 - [`import-annotations-without-overwrite.cs`](./import-annotations-without-overwrite.cs) -- Import annotations without overwrite
+- [`import-export-pdf-annotations-xfdf.cs`](./import-export-pdf-annotations-xfdf.cs) -- Import export pdf annotations xfdf
+- [`import-export-pdf-annotations-xfdf__v2.cs`](./import-export-pdf-annotations-xfdf__v2.cs) -- Import export pdf annotations xfdf  v2
+- [`import-export-pdf-annotations.cs`](./import-export-pdf-annotations.cs) -- Import export pdf annotations
+- [`import-fdf-annotations-delete-first.cs`](./import-fdf-annotations-delete-first.cs) -- Import fdf annotations delete first
+- [`import-fdf-delete-annotation-save-pdf.cs`](./import-fdf-delete-annotation-save-pdf.cs) -- Import fdf delete annotation save pdf
+- [`import-fdf-into-pdf.cs`](./import-fdf-into-pdf.cs) -- Import fdf into pdf
+- [`import-multiple-annotations-into-brochure.cs`](./import-multiple-annotations-into-brochure.cs) -- Import multiple annotations into brochure
+- [`import-xfdf-annotations-flatten-pdf.cs`](./import-xfdf-annotations-flatten-pdf.cs) -- Import xfdf annotations flatten pdf
 - [`import-xfdf-annotations-into-multiple-pdfs__v2.cs`](./import-xfdf-annotations-into-multiple-pdfs__v2.cs) -- Import xfdf annotations into multiple pdfs  v2
 - [`import-xfdf-annotations-into-pdf__v3.cs`](./import-xfdf-annotations-into-pdf__v3.cs) -- Import xfdf annotations into pdf  v3
+- [`import-xfdf-annotations-into-pdf__v5.cs`](./import-xfdf-annotations-into-pdf__v5.cs) -- Import xfdf annotations into pdf  v5
+- [`import-xfdf-annotations-into-pdf__v6.cs`](./import-xfdf-annotations-into-pdf__v6.cs) -- Import xfdf annotations into pdf  v6
+- [`import-xfdf-annotations-into-pdf__v7.cs`](./import-xfdf-annotations-into-pdf__v7.cs) -- Import xfdf annotations into pdf  v7
+- [`import-xfdf-annotations-into-pdf__v8.cs`](./import-xfdf-annotations-into-pdf__v8.cs) -- Import xfdf annotations into pdf  v8
+- [`import-xfdf-annotations-into-pdf__v9.cs`](./import-xfdf-annotations-into-pdf__v9.cs) -- Import xfdf annotations into pdf  v9
 - [`import-xfdf-annotations-to-specific-pages.cs`](./import-xfdf-annotations-to-specific-pages.cs) -- Import xfdf annotations to specific pages
 - [`import-xfdf-into-pdf-cleanup.cs`](./import-xfdf-into-pdf-cleanup.cs) -- Import xfdf into pdf cleanup
 - [`list-pdf-annotation-names.cs`](./list-pdf-annotation-names.cs) -- List pdf annotation names
@@ -88,29 +162,57 @@
 - [`measure-annotation-flattening-performance.cs`](./measure-annotation-flattening-performance.cs) -- Measure annotation flattening performance
 - [`merge-annotation-layers-from-multiple-pdfs.cs`](./merge-annotation-layers-from-multiple-pdfs.cs) -- Merge annotation layers from multiple pdfs
 - [`merge-multiple-xfdf-files.cs`](./merge-multiple-xfdf-files.cs) -- Merge multiple xfdf files
+- [`merge-xfdf-annotations-into-pdf.cs`](./merge-xfdf-annotations-into-pdf.cs) -- Merge xfdf annotations into pdf
 - [`modify-annotation-author-on-pdf-page.cs`](./modify-annotation-author-on-pdf-page.cs) -- Modify annotation author on pdf page
+- [`modify-flatten-pdf-annotation-disable-form-events.cs`](./modify-flatten-pdf-annotation-disable-form-events.cs) -- Modify flatten pdf annotation disable form events
+- [`modify-pdf-annotation-author-title.cs`](./modify-pdf-annotation-author-title.cs) -- Modify pdf annotation author title
 - [`monitor-folder-flatten-pdf-annotations.cs`](./monitor-folder-flatten-pdf-annotations.cs) -- Monitor folder flatten pdf annotations
 - [`pdf-annotation-editor-wrapper.cs`](./pdf-annotation-editor-wrapper.cs) -- Pdf annotation editor wrapper
 - [`pdf-annotation-helper.cs`](./pdf-annotation-helper.cs) -- Pdf annotation helper
 - [`pdf-annotation-utility-delete-flatten-export.cs`](./pdf-annotation-utility-delete-flatten-export.cs) -- Pdf annotation utility delete flatten export
 - [`pdfannotationeditor-health-check.cs`](./pdfannotationeditor-health-check.cs) -- Pdfannotationeditor health check
+- [`recolor-free-text-annotations-to-gray.cs`](./recolor-free-text-annotations-to-gray.cs) -- Recolor free text annotations to gray
+- [`redact-area-on-pdf-page.cs`](./redact-area-on-pdf-page.cs) -- Redact area on pdf page
+- [`redact-area-pdf-page.cs`](./redact-area-pdf-page.cs) -- Redact area pdf page
+- [`redact-pages-with-colored-rectangles.cs`](./redact-pages-with-colored-rectangles.cs) -- Redact pages with colored rectangles
 - [`remove-all-annotations-from-pdf__v3.cs`](./remove-all-annotations-from-pdf__v3.cs) -- Remove all annotations from pdf  v3
 - [`remove-all-annotations-from-pdf__v4.cs`](./remove-all-annotations-from-pdf__v4.cs) -- Remove all annotations from pdf  v4
+- [`remove-all-annotations-from-pdf__v5.cs`](./remove-all-annotations-from-pdf__v5.cs) -- Remove all annotations from pdf  v5
+- [`remove-all-annotations-from-pdf__v6.cs`](./remove-all-annotations-from-pdf__v6.cs) -- Remove all annotations from pdf  v6
+- [`remove-all-annotations-from-pdf__v7.cs`](./remove-all-annotations-from-pdf__v7.cs) -- Remove all annotations from pdf  v7
 - [`remove-all-annotations-from-pdfs.cs`](./remove-all-annotations-from-pdfs.cs) -- Remove all annotations from pdfs
+- [`remove-annotations-add-text-annotation.cs`](./remove-annotations-add-text-annotation.cs) -- Remove annotations add text annotation
+- [`remove-free-text-annotations.cs`](./remove-free-text-annotations.cs) -- Remove free text annotations
 - [`remove-link-annotations-from-pdf.cs`](./remove-link-annotations-from-pdf.cs) -- Remove link annotations from pdf
+- [`remove-named-annotation-from-pdf.cs`](./remove-named-annotation-from-pdf.cs) -- Remove named annotation from pdf
 - [`remove-pdf-annotations.cs`](./remove-pdf-annotations.cs) -- Remove pdf annotations
+- [`remove-stamp-annotations-from-pdf.cs`](./remove-stamp-annotations-from-pdf.cs) -- Remove stamp annotations from pdf
+- [`remove-stamp-annotations.cs`](./remove-stamp-annotations.cs) -- Remove stamp annotations
+- [`remove-underline-annotations.cs`](./remove-underline-annotations.cs) -- Remove underline annotations
 - [`rename-pdf-annotation-names.cs`](./rename-pdf-annotation-names.cs) -- Rename pdf annotation names
 - [`report-pdf-annotations-by-author.cs`](./report-pdf-annotations-by-author.cs) -- Report pdf annotations by author
 - [`retrieve-annotation-count-per-pdf-page.cs`](./retrieve-annotation-count-per-pdf-page.cs) -- Retrieve annotation count per pdf page
 - [`retry-annotation-modification-exponential-backoff.cs`](./retry-annotation-modification-exponential-backoff.cs) -- Retry annotation modification exponential backoff
 - [`retry-delete-pdf-annotations.cs`](./retry-delete-pdf-annotations.cs) -- Retry delete pdf annotations
+- [`set-annotation-open-flag-pdf.cs`](./set-annotation-open-flag-pdf.cs) -- Set annotation open flag pdf
 - [`set-annotation-open-flag.cs`](./set-annotation-open-flag.cs) -- Set annotation open flag
+- [`set-dashed-border-line-annotation.cs`](./set-dashed-border-line-annotation.cs) -- Set dashed border line annotation
+- [`set-free-text-annotation-color-to-blue.cs`](./set-free-text-annotation-color-to-blue.cs) -- Set free text annotation color to blue
+- [`set-free-text-annotation-opacity.cs`](./set-free-text-annotation-opacity.cs) -- Set free text annotation opacity
+- [`set-line-annotation-opacity.cs`](./set-line-annotation-opacity.cs) -- Set line annotation opacity
+- [`set-line-annotation-thickness.cs`](./set-line-annotation-thickness.cs) -- Set line annotation thickness
+- [`set-opacity-text-annotations-pdf.cs`](./set-opacity-text-annotations-pdf.cs) -- Set opacity text annotations pdf
 - [`set-readonly-flag-on-pdf-text-annotation.cs`](./set-readonly-flag-on-pdf-text-annotation.cs) -- Set readonly flag on pdf text annotation
+- [`set-round-line-caps-on-line-annotation.cs`](./set-round-line-caps-on-line-annotation.cs) -- Set round line caps on line annotation
 - [`skip-readonly-annotations-when-flattening-pdf.cs`](./skip-readonly-annotations-when-flattening-pdf.cs) -- Skip readonly annotations when flattening pdf
 - [`test-export-annotations-unbound-editor.cs`](./test-export-annotations-unbound-editor.cs) -- Test export annotations unbound editor
+- [`update-annotation-author-pdf.cs`](./update-annotation-author-pdf.cs) -- Update annotation author pdf
+- [`update-annotation-author-title.cs`](./update-annotation-author-title.cs) -- Update annotation author title
 - [`update-annotation-modified-date.cs`](./update-annotation-modified-date.cs) -- Update annotation modified date
+- [`update-annotation-modified-date__v2.cs`](./update-annotation-modified-date__v2.cs) -- Update annotation modified date  v2
 - [`update-annotation-subject-color.cs`](./update-annotation-subject-color.cs) -- Update annotation subject color
 - [`update-annotation-subject.cs`](./update-annotation-subject.cs) -- Update annotation subject
+- [`update-pdf-annotation-subject.cs`](./update-pdf-annotation-subject.cs) -- Update pdf annotation subject
 - [`validate-pdf-integrity-after-annotation.cs`](./validate-pdf-integrity-after-annotation.cs) -- Validate pdf integrity after annotation
 
 ## See Also

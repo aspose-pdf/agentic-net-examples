@@ -1,0 +1,183 @@
+# Annotations
+
+> **Annotations** in PDF using C# / .NET -- **164** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `annotations`
+- Examples: 164
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`add-3d-annotation-to-pdf-page.cs`](./add-3d-annotation-to-pdf-page.cs) -- Add 3d annotation to pdf page
+- [`add-3d-annotation-with-custom-lighting.cs`](./add-3d-annotation-with-custom-lighting.cs) -- Add 3d annotation with custom lighting
+- [`add-3d-u3d-annotation-to-pdf.cs`](./add-3d-u3d-annotation-to-pdf.cs) -- Add 3d u3d annotation to pdf
+- [`add-blue-text-watermark-to-pdf-page-15.cs`](./add-blue-text-watermark-to-pdf-page-15.cs) -- Add blue text watermark to pdf page 15
+- [`add-blue-underline-annotation.cs`](./add-blue-underline-annotation.cs) -- Add blue underline annotation
+- [`add-caret-annotation-to-pdf.cs`](./add-caret-annotation-to-pdf.cs) -- Add caret annotation to pdf
+- [`add-caret-annotations-to-multiple-pdf-pages.cs`](./add-caret-annotations-to-multiple-pdf-pages.cs) -- Add caret annotations to multiple pdf pages
+- [`add-centered-freetext-annotation.cs`](./add-centered-freetext-annotation.cs) -- Add centered freetext annotation
+- [`add-centered-freetext-annotation__v2.cs`](./add-centered-freetext-annotation__v2.cs) -- Add centered freetext annotation  v2
+- [`add-circle-annotation-to-pdf.cs`](./add-circle-annotation-to-pdf.cs) -- Add circle annotation to pdf
+- [`add-circle-annotation-with-popup-note.cs`](./add-circle-annotation-with-popup-note.cs) -- Add circle annotation with popup note
+- [`add-circle-annotation-with-popup.cs`](./add-circle-annotation-with-popup.cs) -- Add circle annotation with popup
+- [`add-comment-text-annotation-to-pdf.cs`](./add-comment-text-annotation-to-pdf.cs) -- Add comment text annotation to pdf
+- [`add-custom-annotation-to-pdf-page-7.cs`](./add-custom-annotation-to-pdf-page-7.cs) -- Add custom annotation to pdf page 7
+- [`add-dashed-border-to-link-annotation.cs`](./add-dashed-border-to-link-annotation.cs) -- Add dashed border to link annotation
+- [`add-delete-link-annotation.cs`](./add-delete-link-annotation.cs) -- Add delete link annotation
+- [`add-diagonal-line-annotation.cs`](./add-diagonal-line-annotation.cs) -- Add diagonal line annotation
+- [`add-embedded-media-summary-annotation.cs`](./add-embedded-media-summary-annotation.cs) -- Add embedded media summary annotation
+- [`add-figure-and-rich-media-annotation.cs`](./add-figure-and-rich-media-annotation.cs) -- Add figure and rich media annotation
+- [`add-figure-annotation-export-xfdf.cs`](./add-figure-annotation-export-xfdf.cs) -- Add figure annotation export xfdf
+- [`add-figure-annotation-to-pdf-page-3.cs`](./add-figure-annotation-to-pdf-page-3.cs) -- Add figure annotation to pdf page 3
+- [`add-freetext-annotation-at-text-position.cs`](./add-freetext-annotation-at-text-position.cs) -- Add freetext annotation at text position
+- [`add-freetext-annotation-default-appearance.cs`](./add-freetext-annotation-default-appearance.cs) -- Add freetext annotation default appearance
+- [`add-freetext-callout-annotation-xfdf.cs`](./add-freetext-callout-annotation-xfdf.cs) -- Add freetext callout annotation xfdf
+- [`add-goto-link-annotation-dashed-border.cs`](./add-goto-link-annotation-dashed-border.cs) -- Add goto link annotation dashed border
+- [`add-goto-link-annotation-to-pdf.cs`](./add-goto-link-annotation-to-pdf.cs) -- Add goto link annotation to pdf
+- [`add-goto-link-annotation-xyz-destination.cs`](./add-goto-link-annotation-xyz-destination.cs) -- Add goto link annotation xyz destination
+- [`add-hidden-caret-annotation-to-pdf-page-4.cs`](./add-hidden-caret-annotation-to-pdf-page-4.cs) -- Add hidden caret annotation to pdf page 4
+- [`add-highlight-annotation-export-xfdf.cs`](./add-highlight-annotation-export-xfdf.cs) -- Add highlight annotation export xfdf
+- [`add-highlight-annotation-export-xfdf__v2.cs`](./add-highlight-annotation-export-xfdf__v2.cs) -- Add highlight annotation export xfdf  v2
+- [`add-highlight-annotation-to-pdf.cs`](./add-highlight-annotation-to-pdf.cs) -- Add highlight annotation to pdf
+- [`add-highlight-annotation-to-pdf__v2.cs`](./add-highlight-annotation-to-pdf__v2.cs) -- Add highlight annotation to pdf  v2
+- [`add-https-link-annotation-to-pdf.cs`](./add-https-link-annotation-to-pdf.cs) -- Add https link annotation to pdf
+- [`add-image-watermark-to-page-24.cs`](./add-image-watermark-to-page-24.cs) -- Add image watermark to page 24
+- [`add-ink-annotation-multiple-strokes.cs`](./add-ink-annotation-multiple-strokes.cs) -- Add ink annotation multiple strokes
+- [`add-invisible-freetext-annotation.cs`](./add-invisible-freetext-annotation.cs) -- Add invisible freetext annotation
+- [`add-invisible-freetext-annotation__v2.cs`](./add-invisible-freetext-annotation__v2.cs) -- Add invisible freetext annotation  v2
+- [`add-line-annotation-with-arrow.cs`](./add-line-annotation-with-arrow.cs) -- Add line annotation with arrow
+- [`add-line-annotation-with-popup-note.cs`](./add-line-annotation-with-popup-note.cs) -- Add line annotation with popup note
+- [`add-line-annotation-with-popup.cs`](./add-line-annotation-with-popup.cs) -- Add line annotation with popup
+- [`add-line-annotation-with-popup__v2.cs`](./add-line-annotation-with-popup__v2.cs) -- Add line annotation with popup  v2
+- [`add-link-and-text-annotations.cs`](./add-link-and-text-annotations.cs) -- Add link and text annotations
+- [`add-link-annotation-export-xfdf.cs`](./add-link-annotation-export-xfdf.cs) -- Add link annotation export xfdf
+- [`add-link-annotation-export-xfdf__v2.cs`](./add-link-annotation-export-xfdf__v2.cs) -- Add link annotation export xfdf  v2
+- [`add-linked-popup-annotation-to-text-annotation.cs`](./add-linked-popup-annotation-to-text-annotation.cs) -- Add linked popup annotation to text annotation
+- [`add-magenta-underline-annotation-to-confidential.cs`](./add-magenta-underline-annotation-to-confidential.cs) -- Add magenta underline annotation to confidential
+- [`add-mailto-link-annotation.cs`](./add-mailto-link-annotation.cs) -- Add mailto link annotation
+- [`add-multimedia-annotation-export-xfdf.cs`](./add-multimedia-annotation-export-xfdf.cs) -- Add multimedia annotation export xfdf
+- [`add-multiple-text-annotations-to-pdf.cs`](./add-multiple-text-annotations-to-pdf.cs) -- Add multiple text annotations to pdf
+- [`add-named-destination-and-link-annotation.cs`](./add-named-destination-and-link-annotation.cs) -- Add named destination and link annotation
+- [`add-open-text-annotation-to-pdf.cs`](./add-open-text-annotation-to-pdf.cs) -- Add open text annotation to pdf
+- [`add-page-navigation-buttons-to-pdf.cs`](./add-page-navigation-buttons-to-pdf.cs) -- Add page navigation buttons to pdf
+- [`add-pink-squiggly-annotation-page-15.cs`](./add-pink-squiggly-annotation-page-15.cs) -- Add pink squiggly annotation page 15
+- [`add-polygon-annotation-to-pdf.cs`](./add-polygon-annotation-to-pdf.cs) -- Add polygon annotation to pdf
+- [`add-polygon-annotation-to-pdf__v2.cs`](./add-polygon-annotation-to-pdf__v2.cs) -- Add polygon annotation to pdf  v2
+- [`add-polyline-annotation-to-pdf.cs`](./add-polyline-annotation-to-pdf.cs) -- Add polyline annotation to pdf
+- [`add-polyline-annotation-to-pdf__v2.cs`](./add-polyline-annotation-to-pdf__v2.cs) -- Add polyline annotation to pdf  v2
+- [`add-polyline-annotation-to-pdf__v3.cs`](./add-polyline-annotation-to-pdf__v3.cs) -- Add polyline annotation to pdf  v3
+- [`add-popup-annotation-to-line-annotation.cs`](./add-popup-annotation-to-line-annotation.cs) -- Add popup annotation to line annotation
+- [`add-popup-note-to-square-annotation.cs`](./add-popup-note-to-square-annotation.cs) -- Add popup note to square annotation
+- [`add-redaction-annotation-gray-fill.cs`](./add-redaction-annotation-gray-fill.cs) -- Add redaction annotation gray fill
+- [`add-redaction-annotation-red-border-page-11.cs`](./add-redaction-annotation-red-border-page-11.cs) -- Add redaction annotation red border page 11
+- [`add-remote-link-annotation-to-pdf.cs`](./add-remote-link-annotation-to-pdf.cs) -- Add remote link annotation to pdf
+- [`add-remote-link-annotation.cs`](./add-remote-link-annotation.cs) -- Add remote link annotation
+- [`add-retrieve-delete-sticky-note-annotation.cs`](./add-retrieve-delete-sticky-note-annotation.cs) -- Add retrieve delete sticky note annotation
+- [`add-rich-media-and-sticky-note-annotations.cs`](./add-rich-media-and-sticky-note-annotations.cs) -- Add rich media and sticky note annotations
+- [`add-rich-media-annotation-export-xfdf.cs`](./add-rich-media-annotation-export-xfdf.cs) -- Add rich media annotation export xfdf
+- [`add-rich-media-annotation-to-pdf.cs`](./add-rich-media-annotation-to-pdf.cs) -- Add rich media annotation to pdf
+- [`add-rich-media-annotation-with-custom-flash-variables.cs`](./add-rich-media-annotation-with-custom-flash-variables.cs) -- Add rich media annotation with custom flash variables
+- [`add-rich-media-annotation-with-custom-player.cs`](./add-rich-media-annotation-with-custom-player.cs) -- Add rich media annotation with custom player
+- [`add-rich-media-annotation-with-poster.cs`](./add-rich-media-annotation-with-poster.cs) -- Add rich media annotation with poster
+- [`add-sound-annotation-with-popup.cs`](./add-sound-annotation-with-popup.cs) -- Add sound annotation with popup
+- [`add-sound-annotation-with-popup__v2.cs`](./add-sound-annotation-with-popup__v2.cs) -- Add sound annotation with popup  v2
+- [`add-square-annotation-to-pdf-page-12.cs`](./add-square-annotation-to-pdf-page-12.cs) -- Add square annotation to pdf page 12
+- [`add-squiggly-annotation-opacity.cs`](./add-squiggly-annotation-opacity.cs) -- Add squiggly annotation opacity
+- [`add-star-polygon-annotation-to-pdf.cs`](./add-star-polygon-annotation-to-pdf.cs) -- Add star polygon annotation to pdf
+- [`add-sticky-annotation-export-xfdf.cs`](./add-sticky-annotation-export-xfdf.cs) -- Add sticky annotation export xfdf
+- [`add-sticky-note-and-export-xfdf.cs`](./add-sticky-note-and-export-xfdf.cs) -- Add sticky note and export xfdf
+- [`add-sticky-note-annotation-to-pdf__v2.cs`](./add-sticky-note-annotation-to-pdf__v2.cs) -- Add sticky note annotation to pdf  v2
+- [`add-sticky-note-annotation.cs`](./add-sticky-note-annotation.cs) -- Add sticky note annotation
+- [`add-strikeout-annotation-to-confidential-words.cs`](./add-strikeout-annotation-to-confidential-words.cs) -- Add strikeout annotation to confidential words
+- [`add-strikeout-annotation-to-found-text.cs`](./add-strikeout-annotation-to-found-text.cs) -- Add strikeout annotation to found text
+- [`add-strikeout-annotation-to-pdf.cs`](./add-strikeout-annotation-to-pdf.cs) -- Add strikeout annotation to pdf
+- [`add-strikeout-annotation-to-specific-word.cs`](./add-strikeout-annotation-to-specific-word.cs) -- Add strikeout annotation to specific word
+- [`add-strikeout-annotations-to-phrase-occurrences.cs`](./add-strikeout-annotations-to-phrase-occurrences.cs) -- Add strikeout annotations to phrase occurrences
+- [`add-styled-square-annotation.cs`](./add-styled-square-annotation.cs) -- Add styled square annotation
+- [`add-summary-annotation-count-to-page-6.cs`](./add-summary-annotation-count-to-page-6.cs) -- Add summary annotation count to page 6
+- [`add-swf-screen-annotation-to-pdf.cs`](./add-swf-screen-annotation-to-pdf.cs) -- Add swf screen annotation to pdf
+- [`add-text-and-highlight-annotations-to-pdf-page.cs`](./add-text-and-highlight-annotations-to-pdf-page.cs) -- Add text and highlight annotations to pdf page
+- [`add-text-annotation-custom-border-page-5.cs`](./add-text-annotation-custom-border-page-5.cs) -- Add text annotation custom border page 5
+- [`add-text-annotation-export-xfdf.cs`](./add-text-annotation-export-xfdf.cs) -- Add text annotation export xfdf
+- [`add-text-annotation-key-icon.cs`](./add-text-annotation-key-icon.cs) -- Add text annotation key icon
+- [`add-text-annotation-to-pdf-page-3__v2.cs`](./add-text-annotation-to-pdf-page-3__v2.cs) -- Add text annotation to pdf page 3  v2
+- [`add-text-annotation-to-pdf-page__v3.cs`](./add-text-annotation-to-pdf-page__v3.cs) -- Add text annotation to pdf page  v3
+- [`add-text-annotation-to-pdf-page__v4.cs`](./add-text-annotation-to-pdf-page__v4.cs) -- Add text annotation to pdf page  v4
+- [`add-text-annotation-with-custom-icon-and-border.cs`](./add-text-annotation-with-custom-icon-and-border.cs) -- Add text annotation with custom icon and border
+- [`add-text-highlight-figure-annotation-delete-highlight.cs`](./add-text-highlight-figure-annotation-delete-highlight.cs) -- Add text highlight figure annotation delete highlight
+- [`add-text-highlight-sticky-annotations-xfdf.cs`](./add-text-highlight-sticky-annotations-xfdf.cs) -- Add text highlight sticky annotations xfdf
+- [`add-thick-teal-line-annotation-page-16.cs`](./add-thick-teal-line-annotation-page-16.cs) -- Add thick teal line annotation page 16
+- [`add-video-rich-media-annotation.cs`](./add-video-rich-media-annotation.cs) -- Add video rich media annotation
+- [`add-watermark-annotation-to-pdf-page.cs`](./add-watermark-annotation-to-pdf-page.cs) -- Add watermark annotation to pdf page
+- [`add-watermark-annotations-varying-opacity.cs`](./add-watermark-annotations-varying-opacity.cs) -- Add watermark annotations varying opacity
+- [`apply-redaction-annotation-overlay-text.cs`](./apply-redaction-annotation-overlay-text.cs) -- Apply redaction annotation overlay text
+- [`apply-redaction-annotation-with-overlay-text.cs`](./apply-redaction-annotation-with-overlay-text.cs) -- Apply redaction annotation with overlay text
+- [`change-highlight-color-on-pdf-page.cs`](./change-highlight-color-on-pdf-page.cs) -- Change highlight color on pdf page
+- [`change-line-annotation-starting-style.cs`](./change-line-annotation-starting-style.cs) -- Change line annotation starting style
+- [`create-freetext-annotation-callout.cs`](./create-freetext-annotation-callout.cs) -- Create freetext annotation callout
+- [`create-freetext-annotation-with-custom-appearance.cs`](./create-freetext-annotation-with-custom-appearance.cs) -- Create freetext annotation with custom appearance
+- [`create-freetext-callout-annotation.cs`](./create-freetext-callout-annotation.cs) -- Create freetext callout annotation
+- [`create-freetext-callout-annotation__v2.cs`](./create-freetext-callout-annotation__v2.cs) -- Create freetext callout annotation  v2
+- [`create-freetext-callout-annotation__v3.cs`](./create-freetext-callout-annotation__v3.cs) -- Create freetext callout annotation  v3
+- [`create-freetext-callout-annotation__v4.cs`](./create-freetext-callout-annotation__v4.cs) -- Create freetext callout annotation  v4
+- [`create-ink-annotation-multiple-strokes.cs`](./create-ink-annotation-multiple-strokes.cs) -- Create ink annotation multiple strokes
+- [`create-invisible-freetext-annotation.cs`](./create-invisible-freetext-annotation.cs) -- Create invisible freetext annotation
+- [`create-summary-freetext-annotation.cs`](./create-summary-freetext-annotation.cs) -- Create summary freetext annotation
+- [`delete-all-annotations-from-page-4.cs`](./delete-all-annotations-from-page-4.cs) -- Delete all annotations from page 4
+- [`delete-annotation-by-index-on-pdf-page.cs`](./delete-annotation-by-index-on-pdf-page.cs) -- Delete annotation by index on pdf page
+- [`delete-annotation-by-index.cs`](./delete-annotation-by-index.cs) -- Delete annotation by index
+- [`duplicate-annotation-page-3-to-page-6.cs`](./duplicate-annotation-page-3-to-page-6.cs) -- Duplicate annotation page 3 to page 6
+- [`enumerate-annotations-on-pdf-page.cs`](./enumerate-annotations-on-pdf-page.cs) -- Enumerate annotations on pdf page
+- [`export-dashed-link-annotations-to-csv.cs`](./export-dashed-link-annotations-to-csv.cs) -- Export dashed link annotations to csv
+- [`export-redaction-fill-colors-csv.cs`](./export-redaction-fill-colors-csv.cs) -- Export redaction fill colors csv
+- [`export-text-annotations-to-xfdf.cs`](./export-text-annotations-to-xfdf.cs) -- Export text annotations to xfdf
+- [`extract-annotation-mime-types-add-freetext.cs`](./extract-annotation-mime-types-add-freetext.cs) -- Extract annotation mime types add freetext
+- [`extract-caret-annotation-flags-to-csv.cs`](./extract-caret-annotation-flags-to-csv.cs) -- Extract caret annotation flags to csv
+- [`extract-caret-annotation-rectangles.cs`](./extract-caret-annotation-rectangles.cs) -- Extract caret annotation rectangles
+- [`extract-embedded-media-from-richmedia-annotations.cs`](./extract-embedded-media-from-richmedia-annotations.cs) -- Extract embedded media from richmedia annotations
+- [`extract-screen-annotation-references.cs`](./extract-screen-annotation-references.cs) -- Extract screen annotation references
+- [`extract-sound-annotation-titles-to-csv.cs`](./extract-sound-annotation-titles-to-csv.cs) -- Extract sound annotation titles to csv
+- [`extract-text-from-link-annotations-page-10.cs`](./extract-text-from-link-annotations-page-10.cs) -- Extract text from link annotations page 10
+- [`extract-text-from-link-annotations.cs`](./extract-text-from-link-annotations.cs) -- Extract text from link annotations
+- [`extract-uris-from-pdf-link-annotations.cs`](./extract-uris-from-pdf-link-annotations.cs) -- Extract uris from pdf link annotations
+- [`fade-circle-annotations-page-17.cs`](./fade-circle-annotations-page-17.cs) -- Fade circle annotations page 17
+- [`flatten-all-annotations-in-pdf.cs`](./flatten-all-annotations-in-pdf.cs) -- Flatten all annotations in pdf
+- [`flatten-pdf-annotations__v3.cs`](./flatten-pdf-annotations__v3.cs) -- Flatten pdf annotations  v3
+- [`highlight-signature-word-in-pdf.cs`](./highlight-signature-word-in-pdf.cs) -- Highlight signature word in pdf
+- [`highlight-text-on-pdf-page.cs`](./highlight-text-on-pdf-page.cs) -- Highlight text on pdf page
+- [`import-annotations-from-xfdf.cs`](./import-annotations-from-xfdf.cs) -- Import annotations from xfdf
+- [`import-freetext-annotation-from-xfdf.cs`](./import-freetext-annotation-from-xfdf.cs) -- Import freetext annotation from xfdf
+- [`import-freetext-callout-annotations-from-xfdf.cs`](./import-freetext-callout-annotations-from-xfdf.cs) -- Import freetext callout annotations from xfdf
+- [`import-xfdf-annotations-add-text-annotation.cs`](./import-xfdf-annotations-add-text-annotation.cs) -- Import xfdf annotations add text annotation
+- [`import-xfdf-annotations-into-pdf__v4.cs`](./import-xfdf-annotations-into-pdf__v4.cs) -- Import xfdf annotations into pdf  v4
+- [`import-xfdf-freetext-annotation.cs`](./import-xfdf-freetext-annotation.cs) -- Import xfdf freetext annotation
+- [`increase-ink-annotation-border-width.cs`](./increase-ink-annotation-border-width.cs) -- Increase ink annotation border width
+- [`link-popup-to-highlight-annotation.cs`](./link-popup-to-highlight-annotation.cs) -- Link popup to highlight annotation
+- [`redact-entire-page-8.cs`](./redact-entire-page-8.cs) -- Redact entire page 8
+- [`redact-multiple-pdf-pages-annotations.cs`](./redact-multiple-pdf-pages-annotations.cs) -- Redact multiple pdf pages annotations
+- [`redact-pdf-area-light-blue.cs`](./redact-pdf-area-light-blue.cs) -- Redact pdf area light blue
+- [`redact-pdf-with-redaction-annotation.cs`](./redact-pdf-with-redaction-annotation.cs) -- Redact pdf with redaction annotation
+- [`remove-annotations-add-freetext.cs`](./remove-annotations-add-freetext.cs) -- Remove annotations add freetext
+- [`remove-caret-annotation-from-pdf.cs`](./remove-caret-annotation-from-pdf.cs) -- Remove caret annotation from pdf
+- [`remove-link-annotations-from-page.cs`](./remove-link-annotations-from-page.cs) -- Remove link annotations from page
+- [`remove-richmedia-annotations-from-pdf-page.cs`](./remove-richmedia-annotations-from-pdf-page.cs) -- Remove richmedia annotations from pdf page
+- [`remove-square-annotations-from-pdf-page.cs`](./remove-square-annotations-from-pdf-page.cs) -- Remove square annotations from pdf page
+- [`remove-watermark-annotations-from-page.cs`](./remove-watermark-annotations-from-page.cs) -- Remove watermark annotations from page
+- [`reuse-image-across-multiple-pdf-pages.cs`](./reuse-image-across-multiple-pdf-pages.cs) -- Reuse image across multiple pdf pages
+- [`reuse-single-image-across-multiple-pdf-pages.cs`](./reuse-single-image-across-multiple-pdf-pages.cs) -- Reuse single image across multiple pdf pages
+- [`set-link-annotation-border-width.cs`](./set-link-annotation-border-width.cs) -- Set link annotation border width
+- [`set-link-annotation-color-blue-page-7.cs`](./set-link-annotation-color-blue-page-7.cs) -- Set link annotation color blue page 7
+- [`set-link-annotation-color-to-green.cs`](./set-link-annotation-color-to-green.cs) -- Set link annotation color to green
+- [`set-strikeout-annotation-color-red.cs`](./set-strikeout-annotation-color-red.cs) -- Set strikeout annotation color red
+- [`summarize-annotation-titles-page-3.cs`](./summarize-annotation-titles-page-3.cs) -- Summarize annotation titles page 3
+- [`summary-textannotation-from-page-5-annotations.cs`](./summary-textannotation-from-page-5-annotations.cs) -- Summary textannotation from page 5 annotations
+- [`update-caret-annotation-titles.cs`](./update-caret-annotation-titles.cs) -- Update caret annotation titles
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.

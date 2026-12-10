@@ -1,17 +1,22 @@
 # Facades stamps
 
-> **Facades stamps** in PDF using C# / .NET -- **50** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades stamps** in PDF using C# / .NET -- **239** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 - Category: `facades-stamps`
-- Examples: 50
-- NuGet: `Aspose.PDF 26.10.0` -- target `net10.0`
+- Examples: 239
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 
+- [`add-background-text-stamp-to-pdf.cs`](./add-background-text-stamp-to-pdf.cs) -- Add background text stamp to pdf
 - [`add-background-watermark-to-specific-pdf-pages.cs`](./add-background-watermark-to-specific-pdf-pages.cs) -- Add background watermark to specific pdf pages
+- [`add-bmp-image-stamp-to-pdf-page.cs`](./add-bmp-image-stamp-to-pdf-page.cs) -- Add bmp image stamp to pdf page
+- [`add-bmp-image-stamp-to-specific-pdf-page.cs`](./add-bmp-image-stamp-to-specific-pdf-page.cs) -- Add bmp image stamp to specific pdf page
+- [`add-bmp-image-stamp-to-specific-pdf-page__v2.cs`](./add-bmp-image-stamp-to-specific-pdf-page__v2.cs) -- Add bmp image stamp to specific pdf page  v2
 - [`add-confidential-text-and-logo-stamp.cs`](./add-confidential-text-and-logo-stamp.cs) -- Add confidential text and logo stamp
 - [`add-creation-date-stamp.cs`](./add-creation-date-stamp.cs) -- Add creation date stamp
 - [`add-custom-border-stamp-to-pdf.cs`](./add-custom-border-stamp-to-pdf.cs) -- Add custom border stamp to pdf
+- [`add-custom-sized-stamp-to-pdf-page.cs`](./add-custom-sized-stamp-to-pdf-page.cs) -- Add custom sized stamp to pdf page
 - [`add-dynamic-text-stamp-to-pdf.cs`](./add-dynamic-text-stamp-to-pdf.cs) -- Add dynamic text stamp to pdf
 - [`add-file-name-header-stamp-to-pdf.cs`](./add-file-name-header-stamp-to-pdf.cs) -- Add file name header stamp to pdf
 - [`add-footer-date-stamp-to-last-pdf-page.cs`](./add-footer-date-stamp-to-last-pdf-page.cs) -- Add footer date stamp to last pdf page
@@ -19,45 +24,229 @@
 - [`add-footer-with-page-count.cs`](./add-footer-with-page-count.cs) -- Add footer with page count
 - [`add-header-barcode-stamp.cs`](./add-header-barcode-stamp.cs) -- Add header barcode stamp
 - [`add-header-stamp-to-pdf-pages.cs`](./add-header-stamp-to-pdf-pages.cs) -- Add header stamp to pdf pages
+- [`add-image-and-text-stamps-with-layers.cs`](./add-image-and-text-stamps-with-layers.cs) -- Add image and text stamps with layers
+- [`add-image-stamp-and-page-numbers.cs`](./add-image-stamp-and-page-numbers.cs) -- Add image stamp and page numbers
+- [`add-image-stamp-quality-100.cs`](./add-image-stamp-quality-100.cs) -- Add image stamp quality 100
+- [`add-image-stamp-quality-80-to-pdf.cs`](./add-image-stamp-quality-80-to-pdf.cs) -- Add image stamp quality 80 to pdf
+- [`add-image-stamp-to-all-pdf-pages.cs`](./add-image-stamp-to-all-pdf-pages.cs) -- Add image stamp to all pdf pages
+- [`add-image-stamp-to-even-pages.cs`](./add-image-stamp-to-even-pages.cs) -- Add image stamp to even pages
+- [`add-image-stamp-to-middle-page.cs`](./add-image-stamp-to-middle-page.cs) -- Add image stamp to middle page
+- [`add-image-stamp-to-page-18-at-90-percent.cs`](./add-image-stamp-to-page-18-at-90-percent.cs) -- Add image stamp to page 18 at 90 percent
+- [`add-image-stamp-to-pdf-page-25.cs`](./add-image-stamp-to-pdf-page-25.cs) -- Add image stamp to pdf page 25
+- [`add-image-stamp-to-pdf-page-center.cs`](./add-image-stamp-to-pdf-page-center.cs) -- Add image stamp to pdf page center
+- [`add-image-stamp-to-pdf-pages.cs`](./add-image-stamp-to-pdf-pages.cs) -- Add image stamp to pdf pages
+- [`add-image-stamp-to-pdf-pages__v2.cs`](./add-image-stamp-to-pdf-pages__v2.cs) -- Add image stamp to pdf pages  v2
+- [`add-image-stamp-to-pdf.cs`](./add-image-stamp-to-pdf.cs) -- Add image stamp to pdf
 - [`add-image-stamp-to-pdfs-preserve-filenames.cs`](./add-image-stamp-to-pdfs-preserve-filenames.cs) -- Add image stamp to pdfs preserve filenames
+- [`add-image-stamp-to-specific-pdf-page.cs`](./add-image-stamp-to-specific-pdf-page.cs) -- Add image stamp to specific pdf page
+- [`add-image-stamp-to-specific-pdf-page__v2.cs`](./add-image-stamp-to-specific-pdf-page__v2.cs) -- Add image stamp to specific pdf page  v2
+- [`add-image-stamp-to-specific-pdf-page__v3.cs`](./add-image-stamp-to-specific-pdf-page__v3.cs) -- Add image stamp to specific pdf page  v3
+- [`add-image-stamp-to-specific-pdf-pages.cs`](./add-image-stamp-to-specific-pdf-pages.cs) -- Add image stamp to specific pdf pages
+- [`add-image-stamp-to-specific-pdf-pages__v2.cs`](./add-image-stamp-to-specific-pdf-pages__v2.cs) -- Add image stamp to specific pdf pages  v2
+- [`add-image-stamp-to-specific-pdf-pages__v3.cs`](./add-image-stamp-to-specific-pdf-pages__v3.cs) -- Add image stamp to specific pdf pages  v3
+- [`add-image-stamp-to-specific-pdf-pages__v4.cs`](./add-image-stamp-to-specific-pdf-pages__v4.cs) -- Add image stamp to specific pdf pages  v4
+- [`add-image-stamp-top-right-page-6.cs`](./add-image-stamp-top-right-page-6.cs) -- Add image stamp top right page 6
+- [`add-image-stamp-with-quality-to-pdf-page.cs`](./add-image-stamp-with-quality-to-pdf-page.cs) -- Add image stamp with quality to pdf page
+- [`add-jpeg-image-stamp-to-specific-page.cs`](./add-jpeg-image-stamp-to-specific-page.cs) -- Add jpeg image stamp to specific page
+- [`add-jpeg-image-stamp-to-specific-pdf-page.cs`](./add-jpeg-image-stamp-to-specific-pdf-page.cs) -- Add jpeg image stamp to specific pdf page
+- [`add-jpeg-image-stamp-to-specific-pdf-page__v2.cs`](./add-jpeg-image-stamp-to-specific-pdf-page__v2.cs) -- Add jpeg image stamp to specific pdf page  v2
+- [`add-jpeg-image-stamp-to-specific-pdf-page__v3.cs`](./add-jpeg-image-stamp-to-specific-pdf-page__v3.cs) -- Add jpeg image stamp to specific pdf page  v3
+- [`add-jpeg-stamp-to-specific-pdf-page.cs`](./add-jpeg-stamp-to-specific-pdf-page.cs) -- Add jpeg stamp to specific pdf page
 - [`add-lower-roman-page-numbers-odd-pages.cs`](./add-lower-roman-page-numbers-odd-pages.cs) -- Add lower roman page numbers odd pages
 - [`add-multi-line-colored-header-stamp.cs`](./add-multi-line-colored-header-stamp.cs) -- Add multi line colored header stamp
 - [`add-multi-line-text-watermark-facade.cs`](./add-multi-line-text-watermark-facade.cs) -- Add multi line text watermark facade
 - [`add-multi-line-text-watermark-with-line-spacing.cs`](./add-multi-line-text-watermark-with-line-spacing.cs) -- Add multi line text watermark with line spacing
 - [`add-multi-line-text-watermark.cs`](./add-multi-line-text-watermark.cs) -- Add multi line text watermark
 - [`add-multi-line-watermark-custom-font.cs`](./add-multi-line-watermark-custom-font.cs) -- Add multi line watermark custom font
+- [`add-page-number-background-stamp.cs`](./add-page-number-background-stamp.cs) -- Add page number background stamp
+- [`add-page-number-background-stamp__v2.cs`](./add-page-number-background-stamp__v2.cs) -- Add page number background stamp  v2
 - [`add-page-number-stamp-leading-zeros.cs`](./add-page-number-stamp-leading-zeros.cs) -- Add page number stamp leading zeros
 - [`add-page-number-stamp-to-pdf.cs`](./add-page-number-stamp-to-pdf.cs) -- Add page number stamp to pdf
+- [`add-page-numbers-starting-at-100.cs`](./add-page-numbers-starting-at-100.cs) -- Add page numbers starting at 100
+- [`add-page-numbers-starting-at-3.cs`](./add-page-numbers-starting-at-3.cs) -- Add page numbers starting at 3
+- [`add-page-numbers-starting-at-zero.cs`](./add-page-numbers-starting-at-zero.cs) -- Add page numbers starting at zero
+- [`add-page-numbers-starting-from-5.cs`](./add-page-numbers-starting-from-5.cs) -- Add page numbers starting from 5
+- [`add-page-numbers-to-all-pdf-pages.cs`](./add-page-numbers-to-all-pdf-pages.cs) -- Add page numbers to all pdf pages
+- [`add-page-numbers-to-pdf__v2.cs`](./add-page-numbers-to-pdf__v2.cs) -- Add page numbers to pdf  v2
+- [`add-page-numbers-with-origin.cs`](./add-page-numbers-with-origin.cs) -- Add page numbers with origin
+- [`add-png-image-stamp-to-specific-pdf-page.cs`](./add-png-image-stamp-to-specific-pdf-page.cs) -- Add png image stamp to specific pdf page
+- [`add-png-stamp-rotate-page-60.cs`](./add-png-stamp-rotate-page-60.cs) -- Add png stamp rotate page 60
+- [`add-png-stamp-to-pdf-page.cs`](./add-png-stamp-to-pdf-page.cs) -- Add png stamp to pdf page
 - [`add-qr-code-stamp-from-pdf-metadata.cs`](./add-qr-code-stamp-from-pdf-metadata.cs) -- Add qr code stamp from pdf metadata
 - [`add-repeating-background-watermark-image.cs`](./add-repeating-background-watermark-image.cs) -- Add repeating background watermark image
 - [`add-right-aligned-logo-stamp-to-pdf.cs`](./add-right-aligned-logo-stamp-to-pdf.cs) -- Add right aligned logo stamp to pdf
+- [`add-roman-numeral-page-numbers-start-10.cs`](./add-roman-numeral-page-numbers-start-10.cs) -- Add roman numeral page numbers start 10
+- [`add-roman-numeral-page-numbers-start-5.cs`](./add-roman-numeral-page-numbers-start-5.cs) -- Add roman numeral page numbers start 5
+- [`add-roman-numeral-page-numbers__v2.cs`](./add-roman-numeral-page-numbers__v2.cs) -- Add roman numeral page numbers  v2
+- [`add-roman-numeral-page-numbers__v3.cs`](./add-roman-numeral-page-numbers__v3.cs) -- Add roman numeral page numbers  v3
+- [`add-roman-numeral-page-numbers__v4.cs`](./add-roman-numeral-page-numbers__v4.cs) -- Add roman numeral page numbers  v4
+- [`add-roman-uppercase-page-numbers.cs`](./add-roman-uppercase-page-numbers.cs) -- Add roman uppercase page numbers
+- [`add-roman-uppercase-page-numbers__v2.cs`](./add-roman-uppercase-page-numbers__v2.cs) -- Add roman uppercase page numbers  v2
+- [`add-rotated-bmp-stamp-to-pdf-page-background.cs`](./add-rotated-bmp-stamp-to-pdf-page-background.cs) -- Add rotated bmp stamp to pdf page background
+- [`add-rotated-bmp-stamp-to-pdf-page.cs`](./add-rotated-bmp-stamp-to-pdf-page.cs) -- Add rotated bmp stamp to pdf page
+- [`add-rotated-image-stamp-to-all-pdf-pages.cs`](./add-rotated-image-stamp-to-all-pdf-pages.cs) -- Add rotated image stamp to all pdf pages
+- [`add-rotated-image-stamp-to-pdf-page.cs`](./add-rotated-image-stamp-to-pdf-page.cs) -- Add rotated image stamp to pdf page
+- [`add-rotated-image-stamp-to-specific-pdf-pages.cs`](./add-rotated-image-stamp-to-specific-pdf-pages.cs) -- Add rotated image stamp to specific pdf pages
+- [`add-rotated-image-stamps-to-pdf-page.cs`](./add-rotated-image-stamps-to-pdf-page.cs) -- Add rotated image stamps to pdf page
+- [`add-rotated-jpeg-stamp-to-pdf-page.cs`](./add-rotated-jpeg-stamp-to-pdf-page.cs) -- Add rotated jpeg stamp to pdf page
+- [`add-rotated-page-number-stamps.cs`](./add-rotated-page-number-stamps.cs) -- Add rotated page number stamps
+- [`add-rotated-png-stamp-to-specific-pdf-page.cs`](./add-rotated-png-stamp-to-specific-pdf-page.cs) -- Add rotated png stamp to specific pdf page
+- [`add-rotated-text-stamp-to-all-pdf-pages.cs`](./add-rotated-text-stamp-to-all-pdf-pages.cs) -- Add rotated text stamp to all pdf pages
+- [`add-rotated-text-stamp-to-pdf.cs`](./add-rotated-text-stamp-to-pdf.cs) -- Add rotated text stamp to pdf
+- [`add-rotated-text-stamp-to-specific-pdf-pages.cs`](./add-rotated-text-stamp-to-specific-pdf-pages.cs) -- Add rotated text stamp to specific pdf pages
 - [`add-semi-transparent-background-stamp.cs`](./add-semi-transparent-background-stamp.cs) -- Add semi transparent background stamp
+- [`add-stamp-to-pdf-page-at-coordinates.cs`](./add-stamp-to-pdf-page-at-coordinates.cs) -- Add stamp to pdf page at coordinates
+- [`add-stamp-to-specific-pdf-page.cs`](./add-stamp-to-specific-pdf-page.cs) -- Add stamp to specific pdf page
+- [`add-text-and-image-stamps-to-all-pdf-pages.cs`](./add-text-and-image-stamps-to-all-pdf-pages.cs) -- Add text and image stamps to all pdf pages
+- [`add-text-stamp-and-page-numbers.cs`](./add-text-stamp-and-page-numbers.cs) -- Add text stamp and page numbers
+- [`add-text-stamp-odd-pages-background.cs`](./add-text-stamp-odd-pages-background.cs) -- Add text stamp odd pages background
+- [`add-text-stamp-to-all-pdf-pages.cs`](./add-text-stamp-to-all-pdf-pages.cs) -- Add text stamp to all pdf pages
+- [`add-text-stamp-to-specific-pdf-page.cs`](./add-text-stamp-to-specific-pdf-page.cs) -- Add text stamp to specific pdf page
+- [`add-text-stamp-to-specific-pdf-pages.cs`](./add-text-stamp-to-specific-pdf-pages.cs) -- Add text stamp to specific pdf pages
+- [`add-text-stamp-to-specific-pdf-pages__v2.cs`](./add-text-stamp-to-specific-pdf-pages__v2.cs) -- Add text stamp to specific pdf pages  v2
+- [`add-text-stamp-to-specific-pdf-pages__v3.cs`](./add-text-stamp-to-specific-pdf-pages__v3.cs) -- Add text stamp to specific pdf pages  v3
+- [`add-text-stamp-to-specific-pdf-pages__v4.cs`](./add-text-stamp-to-specific-pdf-pages__v4.cs) -- Add text stamp to specific pdf pages  v4
+- [`add-text-stamp-with-background.cs`](./add-text-stamp-with-background.cs) -- Add text stamp with background
 - [`add-transparent-confidential-text-stamp.cs`](./add-transparent-confidential-text-stamp.cs) -- Add transparent confidential text stamp
+- [`apply-100x100-stamp-to-page-30.cs`](./apply-100x100-stamp-to-page-30.cs) -- Apply 100x100 stamp to page 30
+- [`apply-background-foreground-stamps.cs`](./apply-background-foreground-stamps.cs) -- Apply background foreground stamps
+- [`apply-background-image-stamp-to-page.cs`](./apply-background-image-stamp-to-page.cs) -- Apply background image stamp to page
+- [`apply-background-stamp-rotation-page-8.cs`](./apply-background-stamp-rotation-page-8.cs) -- Apply background stamp rotation page 8
+- [`apply-background-stamp-to-all-pdf-pages.cs`](./apply-background-stamp-to-all-pdf-pages.cs) -- Apply background stamp to all pdf pages
+- [`apply-background-stamp-to-page-38.cs`](./apply-background-stamp-to-page-38.cs) -- Apply background stamp to page 38
 - [`apply-custom-line-height-stamp.cs`](./apply-custom-line-height-stamp.cs) -- Apply custom line height stamp
 - [`apply-external-pdf-template-stamp.cs`](./apply-external-pdf-template-stamp.cs) -- Apply external pdf template stamp
+- [`apply-foreground-stamp-to-page.cs`](./apply-foreground-stamp-to-page.cs) -- Apply foreground stamp to page
+- [`apply-full-page-stamp-to-specific-pdf-page.cs`](./apply-full-page-stamp-to-specific-pdf-page.cs) -- Apply full page stamp to specific pdf page
+- [`apply-half-size-stamp-to-page.cs`](./apply-half-size-stamp-to-page.cs) -- Apply half size stamp to page
+- [`apply-half-width-text-stamp-page-19.cs`](./apply-half-width-text-stamp-page-19.cs) -- Apply half width text stamp page 19
+- [`apply-image-stamp-background-to-pdf-page.cs`](./apply-image-stamp-background-to-pdf-page.cs) -- Apply image stamp background to pdf page
+- [`apply-image-stamp-background-to-pdf-pages.cs`](./apply-image-stamp-background-to-pdf-pages.cs) -- Apply image stamp background to pdf pages
+- [`apply-image-stamp-first-page.cs`](./apply-image-stamp-first-page.cs) -- Apply image stamp first page
+- [`apply-image-stamp-foreground-to-pdf.cs`](./apply-image-stamp-foreground-to-pdf.cs) -- Apply image stamp foreground to pdf
 - [`apply-image-stamp-to-all-pdf-pages__v2.cs`](./apply-image-stamp-to-all-pdf-pages__v2.cs) -- Apply image stamp to all pdf pages  v2
+- [`apply-image-stamp-to-even-pages.cs`](./apply-image-stamp-to-even-pages.cs) -- Apply image stamp to even pages
+- [`apply-image-stamp-to-first-page.cs`](./apply-image-stamp-to-first-page.cs) -- Apply image stamp to first page
+- [`apply-image-stamp-to-last-page.cs`](./apply-image-stamp-to-last-page.cs) -- Apply image stamp to last page
+- [`apply-image-stamp-to-middle-page.cs`](./apply-image-stamp-to-middle-page.cs) -- Apply image stamp to middle page
+- [`apply-image-stamp-to-pdf-page.cs`](./apply-image-stamp-to-pdf-page.cs) -- Apply image stamp to pdf page
+- [`apply-image-stamp-to-specific-pdf-page.cs`](./apply-image-stamp-to-specific-pdf-page.cs) -- Apply image stamp to specific pdf page
+- [`apply-image-stamp-to-specific-pdf-page__v2.cs`](./apply-image-stamp-to-specific-pdf-page__v2.cs) -- Apply image stamp to specific pdf page  v2
+- [`apply-image-stamp-to-specific-pdf-pages.cs`](./apply-image-stamp-to-specific-pdf-pages.cs) -- Apply image stamp to specific pdf pages
+- [`apply-image-stamp-to-specific-pdf-pages__v2.cs`](./apply-image-stamp-to-specific-pdf-pages__v2.cs) -- Apply image stamp to specific pdf pages  v2
+- [`apply-image-stamp-to-specific-pdf-pages__v3.cs`](./apply-image-stamp-to-specific-pdf-pages__v3.cs) -- Apply image stamp to specific pdf pages  v3
+- [`apply-image-stamp-to-specific-pdf-pages__v4.cs`](./apply-image-stamp-to-specific-pdf-pages__v4.cs) -- Apply image stamp to specific pdf pages  v4
+- [`apply-page-background-stamp.cs`](./apply-page-background-stamp.cs) -- Apply page background stamp
+- [`apply-page-stamp-to-selected-pdf-pages.cs`](./apply-page-stamp-to-selected-pdf-pages.cs) -- Apply page stamp to selected pdf pages
+- [`apply-pdf-page-stamp-200x200-page-35.cs`](./apply-pdf-page-stamp-200x200-page-35.cs) -- Apply pdf page stamp 200x200 page 35
 - [`apply-pdf-page-stamp-as-background.cs`](./apply-pdf-page-stamp-as-background.cs) -- Apply pdf page stamp as background
+- [`apply-pdf-page-stamp-to-all-pages.cs`](./apply-pdf-page-stamp-to-all-pages.cs) -- Apply pdf page stamp to all pages
+- [`apply-pdf-page-stamp-to-selected-pages.cs`](./apply-pdf-page-stamp-to-selected-pages.cs) -- Apply pdf page stamp to selected pages
+- [`apply-pdf-page-stamp-to-selected-pages__v2.cs`](./apply-pdf-page-stamp-to-selected-pages__v2.cs) -- Apply pdf page stamp to selected pages  v2
+- [`apply-quarter-height-stamp-to-page-20.cs`](./apply-quarter-height-stamp-to-page-20.cs) -- Apply quarter height stamp to page 20
+- [`apply-rotated-background-stamp-to-page.cs`](./apply-rotated-background-stamp-to-page.cs) -- Apply rotated background stamp to page
+- [`apply-rotated-bmp-stamp-to-pdf-page.cs`](./apply-rotated-bmp-stamp-to-pdf-page.cs) -- Apply rotated bmp stamp to pdf page
+- [`apply-rotated-foreground-stamp-to-page.cs`](./apply-rotated-foreground-stamp-to-page.cs) -- Apply rotated foreground stamp to page
+- [`apply-rotated-image-stamp-to-pdf-page.cs`](./apply-rotated-image-stamp-to-pdf-page.cs) -- Apply rotated image stamp to pdf page
+- [`apply-rotated-image-stamp-to-pdf-page__v2.cs`](./apply-rotated-image-stamp-to-pdf-page__v2.cs) -- Apply rotated image stamp to pdf page  v2
+- [`apply-rotated-image-stamp-to-pdf-page__v3.cs`](./apply-rotated-image-stamp-to-pdf-page__v3.cs) -- Apply rotated image stamp to pdf page  v3
 - [`apply-rotated-image-stamp-to-pdf-pages.cs`](./apply-rotated-image-stamp-to-pdf-pages.cs) -- Apply rotated image stamp to pdf pages
+- [`apply-rotated-jpeg-image-stamp-to-pdf-page.cs`](./apply-rotated-jpeg-image-stamp-to-pdf-page.cs) -- Apply rotated jpeg image stamp to pdf page
+- [`apply-rotated-stamp-to-pdf-page.cs`](./apply-rotated-stamp-to-pdf-page.cs) -- Apply rotated stamp to pdf page
+- [`apply-rotated-stamp-to-specific-pdf-page.cs`](./apply-rotated-stamp-to-specific-pdf-page.cs) -- Apply rotated stamp to specific pdf page
 - [`apply-rotated-text-stamp-odd-pages.cs`](./apply-rotated-text-stamp-odd-pages.cs) -- Apply rotated text stamp odd pages
 - [`apply-rotating-stamps-to-pdf-pages.cs`](./apply-rotating-stamps-to-pdf-pages.cs) -- Apply rotating stamps to pdf pages
+- [`apply-scaled-pdf-stamp-to-page.cs`](./apply-scaled-pdf-stamp-to-page.cs) -- Apply scaled pdf stamp to page
 - [`apply-semi-transparent-png-background-stamp.cs`](./apply-semi-transparent-png-background-stamp.cs) -- Apply semi transparent png background stamp
+- [`apply-sized-image-stamp-to-pdf-page.cs`](./apply-sized-image-stamp-to-pdf-page.cs) -- Apply sized image stamp to pdf page
+- [`apply-sized-stamp-to-pdf-page.cs`](./apply-sized-stamp-to-pdf-page.cs) -- Apply sized stamp to pdf page
+- [`apply-stamp-mid-height-page-12.cs`](./apply-stamp-mid-height-page-12.cs) -- Apply stamp mid height page 12
 - [`apply-stamp-to-even-pdf-pages.cs`](./apply-stamp-to-even-pdf-pages.cs) -- Apply stamp to even pdf pages
+- [`apply-stamp-to-specific-pdf-page.cs`](./apply-stamp-to-specific-pdf-page.cs) -- Apply stamp to specific pdf page
+- [`apply-stamp-to-specific-pdf-pages.cs`](./apply-stamp-to-specific-pdf-pages.cs) -- Apply stamp to specific pdf pages
+- [`apply-stamp-to-specific-pdf-pages__v2.cs`](./apply-stamp-to-specific-pdf-pages__v2.cs) -- Apply stamp to specific pdf pages  v2
+- [`apply-text-and-image-stamps-to-pdf.cs`](./apply-text-and-image-stamps-to-pdf.cs) -- Apply text and image stamps to pdf
+- [`apply-text-stamp-to-all-pdf-pages.cs`](./apply-text-stamp-to-all-pdf-pages.cs) -- Apply text stamp to all pdf pages
 - [`apply-text-stamp-to-specific-pdf-pages.cs`](./apply-text-stamp-to-specific-pdf-pages.cs) -- Apply text stamp to specific pdf pages
+- [`apply-text-stamp-to-specific-pdf-pages__v2.cs`](./apply-text-stamp-to-specific-pdf-pages__v2.cs) -- Apply text stamp to specific pdf pages  v2
 - [`apply-translucent-text-watermark.cs`](./apply-translucent-text-watermark.cs) -- Apply translucent text watermark
 - [`batch-add-multi-line-watermark-to-pdfs.cs`](./batch-add-multi-line-watermark-to-pdfs.cs) -- Batch add multi line watermark to pdfs
 - [`batch-add-rotated-image-stamp-to-first-page.cs`](./batch-add-rotated-image-stamp-to-first-page.cs) -- Batch add rotated image stamp to first page
 - [`batch-apply-rotated-pdf-stamp.cs`](./batch-apply-rotated-pdf-stamp.cs) -- Batch apply rotated pdf stamp
+- [`bind-pdf-page-as-stamp-to-all-pages.cs`](./bind-pdf-page-as-stamp-to-all-pages.cs) -- Bind pdf page as stamp to all pages
+- [`bind-pdf-to-pdfcontenteditor-get-stamps-on-page-12-extract-stampinfo.image-save-image-file.cs`](./bind-pdf-to-pdfcontenteditor-get-stamps-on-page-12-extract-stampinfo.image-save-image-file.cs) -- Bind pdf to pdfcontenteditor get stamps on page 12 extract stampinfo.image save image file
+- [`center-stamp-on-page-14.cs`](./center-stamp-on-page-14.cs) -- Center stamp on page 14
+- [`center-stamp-on-pdf-page.cs`](./center-stamp-on-pdf-page.cs) -- Center stamp on pdf page
+- [`center-stamp-on-pdf-page__v2.cs`](./center-stamp-on-pdf-page__v2.cs) -- Center stamp on pdf page  v2
 - [`combine-image-text-pdf-stamp.cs`](./combine-image-text-pdf-stamp.cs) -- Combine image text pdf stamp
 - [`combine-multiple-pdfs-into-multi-page-stamp.cs`](./combine-multiple-pdfs-into-multi-page-stamp.cs) -- Combine multiple pdfs into multi page stamp
 - [`custom-font-stamp-branding.cs`](./custom-font-stamp-branding.cs) -- Custom font stamp branding
+- [`enlarge-image-stamp-on-page.cs`](./enlarge-image-stamp-on-page.cs) -- Enlarge image stamp on page
+- [`extract-stamp-image-from-pdf-page-9.cs`](./extract-stamp-image-from-pdf-page-9.cs) -- Extract stamp image from pdf page 9
+- [`extract-stamp-image-from-pdf-page.cs`](./extract-stamp-image-from-pdf-page.cs) -- Extract stamp image from pdf page
+- [`extract-stamp-image-from-pdf-page__v2.cs`](./extract-stamp-image-from-pdf-page__v2.cs) -- Extract stamp image from pdf page  v2
+- [`extract-stamp-image-from-pdf-page__v3.cs`](./extract-stamp-image-from-pdf-page__v3.cs) -- Extract stamp image from pdf page  v3
+- [`extract-stamp-image-from-pdf-page__v4.cs`](./extract-stamp-image-from-pdf-page__v4.cs) -- Extract stamp image from pdf page  v4
+- [`extract-stamp-image-from-pdf-page__v5.cs`](./extract-stamp-image-from-pdf-page__v5.cs) -- Extract stamp image from pdf page  v5
+- [`extract-stamp-image-from-pdf-page__v6.cs`](./extract-stamp-image-from-pdf-page__v6.cs) -- Extract stamp image from pdf page  v6
+- [`extract-stamp-image-from-pdf-page__v7.cs`](./extract-stamp-image-from-pdf-page__v7.cs) -- Extract stamp image from pdf page  v7
+- [`extract-stamp-image-from-pdf.cs`](./extract-stamp-image-from-pdf.cs) -- Extract stamp image from pdf
+- [`extract-stamp-images-from-pdf-page.cs`](./extract-stamp-images-from-pdf-page.cs) -- Extract stamp images from pdf page
+- [`extract-stamp-images-from-pdf-page__v2.cs`](./extract-stamp-images-from-pdf-page__v2.cs) -- Extract stamp images from pdf page  v2
+- [`extract-stamp-images-from-pdf-page__v3.cs`](./extract-stamp-images-from-pdf-page__v3.cs) -- Extract stamp images from pdf page  v3
+- [`extract-stamp-images-from-pdf-page__v4.cs`](./extract-stamp-images-from-pdf-page__v4.cs) -- Extract stamp images from pdf page  v4
+- [`extract-stamp-images-from-pdf-page__v5.cs`](./extract-stamp-images-from-pdf-page__v5.cs) -- Extract stamp images from pdf page  v5
 - [`merge-cover-page-background.cs`](./merge-cover-page-background.cs) -- Merge cover page background
 - [`multi-line-watermark-addnewlinetext.cs`](./multi-line-watermark-addnewlinetext.cs) -- Multi line watermark addnewlinetext
 - [`overlay-image-stamp-on-pdf-pages.cs`](./overlay-image-stamp-on-pdf-pages.cs) -- Overlay image stamp on pdf pages
 - [`overlay-legal-disclaimer-with-pdffilestamp.cs`](./overlay-legal-disclaimer-with-pdffilestamp.cs) -- Overlay legal disclaimer with pdffilestamp
 - [`qr-code-and-text-stamp-for-pdf.cs`](./qr-code-and-text-stamp-for-pdf.cs) -- Qr code and text stamp for pdf
+- [`rotate-background-image-stamp-page-15.cs`](./rotate-background-image-stamp-page-15.cs) -- Rotate background image stamp page 15
+- [`rotate-background-stamp-page-36.cs`](./rotate-background-stamp-page-36.cs) -- Rotate background stamp page 36
+- [`rotate-image-stamp-on-page.cs`](./rotate-image-stamp-on-page.cs) -- Rotate image stamp on page
+- [`rotate-image-stamp-on-pdf-page.cs`](./rotate-image-stamp-on-pdf-page.cs) -- Rotate image stamp on pdf page
+- [`rotate-image-stamp-on-pdf-page__v2.cs`](./rotate-image-stamp-on-pdf-page__v2.cs) -- Rotate image stamp on pdf page  v2
+- [`rotate-image-stamp-on-pdf-page__v3.cs`](./rotate-image-stamp-on-pdf-page__v3.cs) -- Rotate image stamp on pdf page  v3
+- [`rotate-image-stamp-on-pdf-page__v4.cs`](./rotate-image-stamp-on-pdf-page__v4.cs) -- Rotate image stamp on pdf page  v4
+- [`rotate-image-stamp-on-pdf-page__v5.cs`](./rotate-image-stamp-on-pdf-page__v5.cs) -- Rotate image stamp on pdf page  v5
+- [`rotate-image-stamp-on-specific-pdf-page.cs`](./rotate-image-stamp-on-specific-pdf-page.cs) -- Rotate image stamp on specific pdf page
+- [`rotate-page-number-stamp-selected-pages.cs`](./rotate-page-number-stamp-selected-pages.cs) -- Rotate page number stamp selected pages
+- [`rotate-page4-stamp-apply-all-pages.cs`](./rotate-page4-stamp-apply-all-pages.cs) -- Rotate page4 stamp apply all pages
+- [`rotate-pdf-stamp-on-page.cs`](./rotate-pdf-stamp-on-page.cs) -- Rotate pdf stamp on page
+- [`rotate-pdf-stamp-on-page__v2.cs`](./rotate-pdf-stamp-on-page__v2.cs) -- Rotate pdf stamp on page  v2
+- [`rotate-pdf-stamp-to-all-pages.cs`](./rotate-pdf-stamp-to-all-pages.cs) -- Rotate pdf stamp to all pages
+- [`rotate-position-pdf-stamp-page-35.cs`](./rotate-position-pdf-stamp-page-35.cs) -- Rotate position pdf stamp page 35
+- [`rotate-resize-pdf-stamp-page.cs`](./rotate-resize-pdf-stamp-page.cs) -- Rotate resize pdf stamp page
+- [`rotate-selected-pdf-pages.cs`](./rotate-selected-pdf-pages.cs) -- Rotate selected pdf pages
+- [`rotate-stamp-on-pdf-page.cs`](./rotate-stamp-on-pdf-page.cs) -- Rotate stamp on pdf page
 - [`rotate-text-stamp-45-degrees.cs`](./rotate-text-stamp-45-degrees.cs) -- Rotate text stamp 45 degrees
+- [`rotate-text-stamp-on-page.cs`](./rotate-text-stamp-on-page.cs) -- Rotate text stamp on page
+- [`rotate-text-stamp-on-page__v2.cs`](./rotate-text-stamp-on-page__v2.cs) -- Rotate text stamp on page  v2
+- [`rotate-text-stamp-on-pdf-page.cs`](./rotate-text-stamp-on-pdf-page.cs) -- Rotate text stamp on pdf page
+- [`rotate-text-stamp-on-pdf-page__v2.cs`](./rotate-text-stamp-on-pdf-page__v2.cs) -- Rotate text stamp on pdf page  v2
 - [`rotate-text-stamp-on-pdf-pages.cs`](./rotate-text-stamp-on-pdf-pages.cs) -- Rotate text stamp on pdf pages
+- [`set-stamp-origin-on-page-32.cs`](./set-stamp-origin-on-page-32.cs) -- Set stamp origin on page 32
+- [`set-stamp-origin-on-specific-page.cs`](./set-stamp-origin-on-specific-page.cs) -- Set stamp origin on specific page
+- [`shrink-image-stamp-on-pdf-page.cs`](./shrink-image-stamp-on-pdf-page.cs) -- Shrink image stamp on pdf page
+- [`stamp-bmp-image-on-pdf-page-rotate.cs`](./stamp-bmp-image-on-pdf-page-rotate.cs) -- Stamp bmp image on pdf page rotate
+- [`stamp-bmp-image-on-specific-pdf-page.cs`](./stamp-bmp-image-on-specific-pdf-page.cs) -- Stamp bmp image on specific pdf page
+- [`stamp-gif-on-pdf-page.cs`](./stamp-gif-on-pdf-page.cs) -- Stamp gif on pdf page
+- [`stamp-image-on-odd-pages.cs`](./stamp-image-on-odd-pages.cs) -- Stamp image on odd pages
+- [`stamp-image-on-page-5-at-origin.cs`](./stamp-image-on-page-5-at-origin.cs) -- Stamp image on page 5 at origin
+- [`stamp-jpeg-image-on-pdf-page-27.cs`](./stamp-jpeg-image-on-pdf-page-27.cs) -- Stamp jpeg image on pdf page 27
+- [`stamp-pdf-10-percent-page-17.cs`](./stamp-pdf-10-percent-page-17.cs) -- Stamp pdf 10 percent page 17
+- [`stamp-pdf-center-page-using-pdffilestamp.cs`](./stamp-pdf-center-page-using-pdffilestamp.cs) -- Stamp pdf center page using pdffilestamp
+- [`stamp-pdf-page-at-custom-origin.cs`](./stamp-pdf-page-at-custom-origin.cs) -- Stamp pdf page at custom origin
+- [`stamp-pdf-page-center-bottom.cs`](./stamp-pdf-page-center-bottom.cs) -- Stamp pdf page center bottom
+- [`stamp-pdf-specific-page-origin.cs`](./stamp-pdf-specific-page-origin.cs) -- Stamp pdf specific page origin
 - [`stamp-pdf-with-dynamic-barcode.cs`](./stamp-pdf-with-dynamic-barcode.cs) -- Stamp pdf with dynamic barcode
+- [`stamp-pdf-with-origin-on-specific-pages.cs`](./stamp-pdf-with-origin-on-specific-pages.cs) -- Stamp pdf with origin on specific pages
+- [`stamp-pdf-with-page-origin.cs`](./stamp-pdf-with-page-origin.cs) -- Stamp pdf with page origin
+- [`stamp-png-image-onto-specific-pdf-page.cs`](./stamp-png-image-onto-specific-pdf-page.cs) -- Stamp png image onto specific pdf page
+- [`stamp-specific-pages-pdf.cs`](./stamp-specific-pages-pdf.cs) -- Stamp specific pages pdf
+- [`stamp-text-on-specific-pdf-page.cs`](./stamp-text-on-specific-pdf-page.cs) -- Stamp text on specific pdf page
+- [`stamp-tiff-image-on-specific-pdf-page.cs`](./stamp-tiff-image-on-specific-pdf-page.cs) -- Stamp tiff image on specific pdf page
+- [`using-pdffilestamp-load-a-pdf-bind-a-png-image-rotate-the-stamp-45-degrees-on-page-3-and-save.cs`](./using-pdffilestamp-load-a-pdf-bind-a-png-image-rotate-the-stamp-45-degrees-on-page-3-and-save.cs) -- Using pdffilestamp load a pdf bind a png image rotate the stamp 45 degrees on page 3 and save
 
 ## See Also
 
