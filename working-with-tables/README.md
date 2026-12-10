@@ -1,10 +1,10 @@
 # Working with tables
 
-> **Working with tables** in PDF using C# / .NET -- **99** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Working with tables** in PDF using C# / .NET -- **99** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 - Category: `working-with-tables`
 - Examples: 99
-- NuGet: `Aspose.PDF 26.10.0` -- target `net10.0`
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 

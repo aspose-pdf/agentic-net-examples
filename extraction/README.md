@@ -1,0 +1,375 @@
+# Extraction
+
+> **Extraction** in PDF using C# / .NET -- **356** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `extraction`
+- Examples: 356
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`adjust-font-size-page-text.cs`](./adjust-font-size-page-text.cs) -- Adjust font size page text
+- [`combine-pdf-tables-into-csv.cs`](./combine-pdf-tables-into-csv.cs) -- Combine pdf tables into csv
+- [`convert-pdf-pages-to-high-resolution-png__v2.cs`](./convert-pdf-pages-to-high-resolution-png__v2.cs) -- Convert pdf pages to high resolution png  v2
+- [`count-detected-tables-in-pdf.cs`](./count-detected-tables-in-pdf.cs) -- Count detected tables in pdf
+- [`count-extracted-images-from-pdf.cs`](./count-extracted-images-from-pdf.cs) -- Count extracted images from pdf
+- [`count-fonts-in-pdf.cs`](./count-fonts-in-pdf.cs) -- Count fonts in pdf
+- [`count-graphic-elements-on-pdf-page.cs`](./count-graphic-elements-on-pdf-page.cs) -- Count graphic elements on pdf page
+- [`count-pdf-form-fields-and-submit-actions.cs`](./count-pdf-form-fields-and-submit-actions.cs) -- Count pdf form fields and submit actions
+- [`count-pdf-operator-occurrences.cs`](./count-pdf-operator-occurrences.cs) -- Count pdf operator occurrences
+- [`count-pdf-operators-per-page.cs`](./count-pdf-operators-per-page.cs) -- Count pdf operators per page
+- [`count-pdf-page-graphic-elements-csv.cs`](./count-pdf-page-graphic-elements-csv.cs) -- Count pdf page graphic elements csv
+- [`count-table-rows-in-pdf.cs`](./count-table-rows-in-pdf.cs) -- Count table rows in pdf
+- [`count-tables-in-pdf__v2.cs`](./count-tables-in-pdf__v2.cs) -- Count tables in pdf  v2
+- [`count-tables-in-tagged-pdf.cs`](./count-tables-in-tagged-pdf.cs) -- Count tables in tagged pdf
+- [`count-tables-per-pdf-page.cs`](./count-tables-per-pdf-page.cs) -- Count tables per pdf page
+- [`count-tables-per-pdf-page__v2.cs`](./count-tables-per-pdf-page__v2.cs) -- Count tables per pdf page  v2
+- [`count-textfragment-on-page-two.cs`](./count-textfragment-on-page-two.cs) -- Count textfragment on page two
+- [`count-total-cells-in-pdf-tables.cs`](./count-total-cells-in-pdf-tables.cs) -- Count total cells in pdf tables
+- [`delete-images-extract-text-pdf.cs`](./delete-images-extract-text-pdf.cs) -- Delete images extract text pdf
+- [`detect-tables-in-pdf.cs`](./detect-tables-in-pdf.cs) -- Detect tables in pdf
+- [`export-empty-pdf-form-fields-to-text.cs`](./export-empty-pdf-form-fields-to-text.cs) -- Export empty pdf form fields to text
+- [`export-first-table-to-csv.cs`](./export-first-table-to-csv.cs) -- Export first table to csv
+- [`export-graphic-state-matrices.cs`](./export-graphic-state-matrices.cs) -- Export graphic state matrices
+- [`export-installed-font-names-to-csv.cs`](./export-installed-font-names-to-csv.cs) -- Export installed font names to csv
+- [`export-last-pdf-table-to-csv.cs`](./export-last-pdf-table-to-csv.cs) -- Export last pdf table to csv
+- [`export-pdf-form-field-to-json.cs`](./export-pdf-form-field-to-json.cs) -- Export pdf form field to json
+- [`export-pdf-form-field-to-json__v2.cs`](./export-pdf-form-field-to-json__v2.cs) -- Export pdf form field to json  v2
+- [`export-pdf-form-fields-to-compact-json.cs`](./export-pdf-form-fields-to-compact-json.cs) -- Export pdf form fields to compact json
+- [`export-pdf-form-fields-to-csv__v3.cs`](./export-pdf-form-fields-to-csv__v3.cs) -- Export pdf form fields to csv  v3
+- [`export-pdf-form-fields-to-fdf__v2.cs`](./export-pdf-form-fields-to-fdf__v2.cs) -- Export pdf form fields to fdf  v2
+- [`export-pdf-form-fields-to-fdf__v3.cs`](./export-pdf-form-fields-to-fdf__v3.cs) -- Export pdf form fields to fdf  v3
+- [`export-pdf-form-fields-to-fdf__v4.cs`](./export-pdf-form-fields-to-fdf__v4.cs) -- Export pdf form fields to fdf  v4
+- [`export-pdf-form-fields-to-fdf__v5.cs`](./export-pdf-form-fields-to-fdf__v5.cs) -- Export pdf form fields to fdf  v5
+- [`export-pdf-form-fields-to-fdf__v6.cs`](./export-pdf-form-fields-to-fdf__v6.cs) -- Export pdf form fields to fdf  v6
+- [`export-pdf-form-fields-to-indented-json.cs`](./export-pdf-form-fields-to-indented-json.cs) -- Export pdf form fields to indented json
+- [`export-pdf-form-fields-to-json-fdf.cs`](./export-pdf-form-fields-to-json-fdf.cs) -- Export pdf form fields to json fdf
+- [`export-pdf-form-fields-to-json__v10.cs`](./export-pdf-form-fields-to-json__v10.cs) -- Export pdf form fields to json  v10
+- [`export-pdf-form-fields-to-json__v11.cs`](./export-pdf-form-fields-to-json__v11.cs) -- Export pdf form fields to json  v11
+- [`export-pdf-form-fields-to-json__v12.cs`](./export-pdf-form-fields-to-json__v12.cs) -- Export pdf form fields to json  v12
+- [`export-pdf-form-fields-to-json__v13.cs`](./export-pdf-form-fields-to-json__v13.cs) -- Export pdf form fields to json  v13
+- [`export-pdf-form-fields-to-json__v14.cs`](./export-pdf-form-fields-to-json__v14.cs) -- Export pdf form fields to json  v14
+- [`export-pdf-form-fields-to-json__v15.cs`](./export-pdf-form-fields-to-json__v15.cs) -- Export pdf form fields to json  v15
+- [`export-pdf-form-fields-to-json__v16.cs`](./export-pdf-form-fields-to-json__v16.cs) -- Export pdf form fields to json  v16
+- [`export-pdf-form-fields-to-json__v17.cs`](./export-pdf-form-fields-to-json__v17.cs) -- Export pdf form fields to json  v17
+- [`export-pdf-form-fields-to-json__v18.cs`](./export-pdf-form-fields-to-json__v18.cs) -- Export pdf form fields to json  v18
+- [`export-pdf-form-fields-to-json__v19.cs`](./export-pdf-form-fields-to-json__v19.cs) -- Export pdf form fields to json  v19
+- [`export-pdf-form-fields-to-json__v20.cs`](./export-pdf-form-fields-to-json__v20.cs) -- Export pdf form fields to json  v20
+- [`export-pdf-form-fields-to-json__v21.cs`](./export-pdf-form-fields-to-json__v21.cs) -- Export pdf form fields to json  v21
+- [`export-pdf-form-fields-to-json__v22.cs`](./export-pdf-form-fields-to-json__v22.cs) -- Export pdf form fields to json  v22
+- [`export-pdf-form-fields-to-json__v23.cs`](./export-pdf-form-fields-to-json__v23.cs) -- Export pdf form fields to json  v23
+- [`export-pdf-form-fields-to-json__v24.cs`](./export-pdf-form-fields-to-json__v24.cs) -- Export pdf form fields to json  v24
+- [`export-pdf-form-fields-to-json__v25.cs`](./export-pdf-form-fields-to-json__v25.cs) -- Export pdf form fields to json  v25
+- [`export-pdf-form-fields-to-json__v26.cs`](./export-pdf-form-fields-to-json__v26.cs) -- Export pdf form fields to json  v26
+- [`export-pdf-form-fields-to-json__v7.cs`](./export-pdf-form-fields-to-json__v7.cs) -- Export pdf form fields to json  v7
+- [`export-pdf-form-fields-to-json__v8.cs`](./export-pdf-form-fields-to-json__v8.cs) -- Export pdf form fields to json  v8
+- [`export-pdf-form-fields-to-json__v9.cs`](./export-pdf-form-fields-to-json__v9.cs) -- Export pdf form fields to json  v9
+- [`export-pdf-form-fields-to-xfdf__v2.cs`](./export-pdf-form-fields-to-xfdf__v2.cs) -- Export pdf form fields to xfdf  v2
+- [`export-pdf-form-fields-to-xfdf__v3.cs`](./export-pdf-form-fields-to-xfdf__v3.cs) -- Export pdf form fields to xfdf  v3
+- [`export-pdf-form-fields-to-xfdf__v4.cs`](./export-pdf-form-fields-to-xfdf__v4.cs) -- Export pdf form fields to xfdf  v4
+- [`export-pdf-form-fields-to-xfdf__v5.cs`](./export-pdf-form-fields-to-xfdf__v5.cs) -- Export pdf form fields to xfdf  v5
+- [`export-pdf-form-fields-to-xfdf__v6.cs`](./export-pdf-form-fields-to-xfdf__v6.cs) -- Export pdf form fields to xfdf  v6
+- [`export-pdf-form-fields-to-xfdf__v7.cs`](./export-pdf-form-fields-to-xfdf__v7.cs) -- Export pdf form fields to xfdf  v7
+- [`export-pdf-form-fields-to-xfdf__v8.cs`](./export-pdf-form-fields-to-xfdf__v8.cs) -- Export pdf form fields to xfdf  v8
+- [`export-pdf-form-fields-to-xfdf__v9.cs`](./export-pdf-form-fields-to-xfdf__v9.cs) -- Export pdf form fields to xfdf  v9
+- [`export-pdf-form-fields-to-xml__v10.cs`](./export-pdf-form-fields-to-xml__v10.cs) -- Export pdf form fields to xml  v10
+- [`export-pdf-form-fields-to-xml__v2.cs`](./export-pdf-form-fields-to-xml__v2.cs) -- Export pdf form fields to xml  v2
+- [`export-pdf-form-fields-to-xml__v3.cs`](./export-pdf-form-fields-to-xml__v3.cs) -- Export pdf form fields to xml  v3
+- [`export-pdf-form-fields-to-xml__v4.cs`](./export-pdf-form-fields-to-xml__v4.cs) -- Export pdf form fields to xml  v4
+- [`export-pdf-form-fields-to-xml__v5.cs`](./export-pdf-form-fields-to-xml__v5.cs) -- Export pdf form fields to xml  v5
+- [`export-pdf-form-fields-to-xml__v6.cs`](./export-pdf-form-fields-to-xml__v6.cs) -- Export pdf form fields to xml  v6
+- [`export-pdf-form-fields-to-xml__v7.cs`](./export-pdf-form-fields-to-xml__v7.cs) -- Export pdf form fields to xml  v7
+- [`export-pdf-form-fields-to-xml__v8.cs`](./export-pdf-form-fields-to-xml__v8.cs) -- Export pdf form fields to xml  v8
+- [`export-pdf-form-fields-to-xml__v9.cs`](./export-pdf-form-fields-to-xml__v9.cs) -- Export pdf form fields to xml  v9
+- [`export-pdf-form-password-values-to-json.cs`](./export-pdf-form-password-values-to-json.cs) -- Export pdf form password values to json
+- [`export-pdf-numeric-fields-to-csv.cs`](./export-pdf-numeric-fields-to-csv.cs) -- Export pdf numeric fields to csv
+- [`export-pdf-page-dimensions-table-count-csv.cs`](./export-pdf-page-dimensions-table-count-csv.cs) -- Export pdf page dimensions table count csv
+- [`export-pdf-widget-annotation-to-json.cs`](./export-pdf-widget-annotation-to-json.cs) -- Export pdf widget annotation to json
+- [`export-specific-pdf-form-field-to-indented-json.cs`](./export-specific-pdf-form-field-to-indented-json.cs) -- Export specific pdf form field to indented json
+- [`export-submitformaction-urls.cs`](./export-submitformaction-urls.cs) -- Export submitformaction urls
+- [`export-table-headers-to-text.cs`](./export-table-headers-to-text.cs) -- Export table headers to text
+- [`export-tables-from-square-annotated-pages.cs`](./export-tables-from-square-annotated-pages.cs) -- Export tables from square annotated pages
+- [`export-tables-in-annotation-regions.cs`](./export-tables-in-annotation-regions.cs) -- Export tables in annotation regions
+- [`export-tables-to-csv-cell-count.cs`](./export-tables-to-csv-cell-count.cs) -- Export tables to csv cell count
+- [`export-tagged-pdf-tables-to-csv.cs`](./export-tagged-pdf-tables-to-csv.cs) -- Export tagged pdf tables to csv
+- [`export-third-table-to-csv.cs`](./export-third-table-to-csv.cs) -- Export third table to csv
+- [`export-widget-annotation-to-json.cs`](./export-widget-annotation-to-json.cs) -- Export widget annotation to json
+- [`export-widgetannotation-to-json.cs`](./export-widgetannotation-to-json.cs) -- Export widgetannotation to json
+- [`extract-acroform-field-to-json.cs`](./extract-acroform-field-to-json.cs) -- Extract acroform field to json
+- [`extract-acroform-field-to-json__v2.cs`](./extract-acroform-field-to-json__v2.cs) -- Extract acroform field to json  v2
+- [`extract-acroform-field-to-json__v3.cs`](./extract-acroform-field-to-json__v3.cs) -- Extract acroform field to json  v3
+- [`extract-acroform-field-to-json__v4.cs`](./extract-acroform-field-to-json__v4.cs) -- Extract acroform field to json  v4
+- [`extract-acroform-field-to-json__v5.cs`](./extract-acroform-field-to-json__v5.cs) -- Extract acroform field to json  v5
+- [`extract-acroform-field-to-json__v6.cs`](./extract-acroform-field-to-json__v6.cs) -- Extract acroform field to json  v6
+- [`extract-acroform-field-to-json__v7.cs`](./extract-acroform-field-to-json__v7.cs) -- Extract acroform field to json  v7
+- [`extract-bottom-half-form-fields-to-txt.cs`](./extract-bottom-half-form-fields-to-txt.cs) -- Extract bottom half form fields to txt
+- [`extract-cells-from-second-table.cs`](./extract-cells-from-second-table.cs) -- Extract cells from second table
+- [`extract-checkbox-value-to-json.cs`](./extract-checkbox-value-to-json.cs) -- Extract checkbox value to json
+- [`extract-clean-text-from-pdf-page.cs`](./extract-clean-text-from-pdf-page.cs) -- Extract clean text from pdf page
+- [`extract-column-text-specific-pages.cs`](./extract-column-text-specific-pages.cs) -- Extract column text specific pages
+- [`extract-curve-to-vector-graphics-to-svg.cs`](./extract-curve-to-vector-graphics-to-svg.cs) -- Extract curve to vector graphics to svg
+- [`extract-customername-field-to-json.cs`](./extract-customername-field-to-json.cs) -- Extract customername field to json
+- [`extract-embedded-fonts-by-name.cs`](./extract-embedded-fonts-by-name.cs) -- Extract embedded fonts by name
+- [`extract-every-subpath-to-svg.cs`](./extract-every-subpath-to-svg.cs) -- Extract every subpath to svg
+- [`extract-fine-column-text-page-28.cs`](./extract-fine-column-text-page-28.cs) -- Extract fine column text page 28
+- [`extract-fine-column-text-page-5.cs`](./extract-fine-column-text-page-5.cs) -- Extract fine column text page 5
+- [`extract-first-image-from-pdf.cs`](./extract-first-image-from-pdf.cs) -- Extract first image from pdf
+- [`extract-first-image-per-pdf-page.cs`](./extract-first-image-per-pdf-page.cs) -- Extract first image per pdf page
+- [`extract-first-page-text-to-txt.cs`](./extract-first-page-text-to-txt.cs) -- Extract first page text to txt
+- [`extract-first-row-of-pdf-tables-to-csv.cs`](./extract-first-row-of-pdf-tables-to-csv.cs) -- Extract first row of pdf tables to csv
+- [`extract-first-row-pdf-tables-to-csv.cs`](./extract-first-row-pdf-tables-to-csv.cs) -- Extract first row pdf tables to csv
+- [`extract-first-table-cells.cs`](./extract-first-table-cells.cs) -- Extract first table cells
+- [`extract-footer-text-from-pdf.cs`](./extract-footer-text-from-pdf.cs) -- Extract footer text from pdf
+- [`extract-form-fields-and-first-stamp-text.cs`](./extract-form-fields-and-first-stamp-text.cs) -- Extract form fields and first stamp text
+- [`extract-form-fields-and-first-stamp-text__v2.cs`](./extract-form-fields-and-first-stamp-text__v2.cs) -- Extract form fields and first stamp text  v2
+- [`extract-form-fields-and-first-stamp-text__v3.cs`](./extract-form-fields-and-first-stamp-text__v3.cs) -- Extract form fields and first stamp text  v3
+- [`extract-form-fields-and-first-stamp-text__v4.cs`](./extract-form-fields-and-first-stamp-text__v4.cs) -- Extract form fields and first stamp text  v4
+- [`extract-form-fields-in-rectangle.cs`](./extract-form-fields-in-rectangle.cs) -- Extract form fields in rectangle
+- [`extract-formatted-text-from-pdf-page.cs`](./extract-formatted-text-from-pdf-page.cs) -- Extract formatted text from pdf page
+- [`extract-formatted-text-page-pure-mode.cs`](./extract-formatted-text-page-pure-mode.cs) -- Extract formatted text page pure mode
+- [`extract-fourth-image-from-pdf-page.cs`](./extract-fourth-image-from-pdf-page.cs) -- Extract fourth image from pdf page
+- [`extract-full-text-from-pdf.cs`](./extract-full-text-from-pdf.cs) -- Extract full text from pdf
+- [`extract-graphic-element-info-from-pdf-page.cs`](./extract-graphic-element-info-from-pdf-page.cs) -- Extract graphic element info from pdf page
+- [`extract-graphic-positions-page-12.cs`](./extract-graphic-positions-page-12.cs) -- Extract graphic positions page 12
+- [`extract-graphic-rectangles-to-csv.cs`](./extract-graphic-rectangles-to-csv.cs) -- Extract graphic rectangles to csv
+- [`extract-graphics-to-xml-manifest.cs`](./extract-graphics-to-xml-manifest.cs) -- Extract graphics to xml manifest
+- [`extract-header-text-from-pdf.cs`](./extract-header-text-from-pdf.cs) -- Extract header text from pdf
+- [`extract-header-text-from-pdf__v2.cs`](./extract-header-text-from-pdf__v2.cs) -- Extract header text from pdf  v2
+- [`extract-high-resolution-text-page-30.cs`](./extract-high-resolution-text-page-30.cs) -- Extract high resolution text page 30
+- [`extract-highlighted-text-from-page.cs`](./extract-highlighted-text-from-page.cs) -- Extract highlighted text from page
+- [`extract-highlighted-text-from-pdf-annotations.cs`](./extract-highlighted-text-from-pdf-annotations.cs) -- Extract highlighted text from pdf annotations
+- [`extract-highlighted-text-from-pdf-annotations__v2.cs`](./extract-highlighted-text-from-pdf-annotations__v2.cs) -- Extract highlighted text from pdf annotations  v2
+- [`extract-highlighted-text-from-pdf-annotations__v3.cs`](./extract-highlighted-text-from-pdf-annotations__v3.cs) -- Extract highlighted text from pdf annotations  v3
+- [`extract-highlighted-text-from-pdf-page.cs`](./extract-highlighted-text-from-pdf-page.cs) -- Extract highlighted text from pdf page
+- [`extract-highlighted-text-from-pdf-page__v2.cs`](./extract-highlighted-text-from-pdf-page__v2.cs) -- Extract highlighted text from pdf page  v2
+- [`extract-highlighted-text-from-pdf-page__v3.cs`](./extract-highlighted-text-from-pdf-page__v3.cs) -- Extract highlighted text from pdf page  v3
+- [`extract-highlighted-text-from-pdf-page__v4.cs`](./extract-highlighted-text-from-pdf-page__v4.cs) -- Extract highlighted text from pdf page  v4
+- [`extract-highlighted-text-from-pdf-page__v5.cs`](./extract-highlighted-text-from-pdf-page__v5.cs) -- Extract highlighted text from pdf page  v5
+- [`extract-highlighted-text-from-pdf-page__v6.cs`](./extract-highlighted-text-from-pdf-page__v6.cs) -- Extract highlighted text from pdf page  v6
+- [`extract-highlighted-text-from-pdf-pages.cs`](./extract-highlighted-text-from-pdf-pages.cs) -- Extract highlighted text from pdf pages
+- [`extract-highlighted-text-from-pdf-pages__v2.cs`](./extract-highlighted-text-from-pdf-pages__v2.cs) -- Extract highlighted text from pdf pages  v2
+- [`extract-highlighted-text-from-pdf-pages__v3.cs`](./extract-highlighted-text-from-pdf-pages__v3.cs) -- Extract highlighted text from pdf pages  v3
+- [`extract-highlighted-text-from-pdf.cs`](./extract-highlighted-text-from-pdf.cs) -- Extract highlighted text from pdf
+- [`extract-highlighted-text-from-pdf__v2.cs`](./extract-highlighted-text-from-pdf__v2.cs) -- Extract highlighted text from pdf  v2
+- [`extract-image-info-to-csv.cs`](./extract-image-info-to-csv.cs) -- Extract image info to csv
+- [`extract-image-resolution-and-position.cs`](./extract-image-resolution-and-position.cs) -- Extract image resolution and position
+- [`extract-image-resolutions-from-pdf-page.cs`](./extract-image-resolutions-from-pdf-page.cs) -- Extract image resolutions from pdf page
+- [`extract-images-from-page-14.cs`](./extract-images-from-page-14.cs) -- Extract images from page 14
+- [`extract-images-from-pdf-page-8.cs`](./extract-images-from-pdf-page-8.cs) -- Extract images from pdf page 8
+- [`extract-images-from-pdf-page.cs`](./extract-images-from-pdf-page.cs) -- Extract images from pdf page
+- [`extract-images-from-pdf-page__v2.cs`](./extract-images-from-pdf-page__v2.cs) -- Extract images from pdf page  v2
+- [`extract-images-from-pdf-page__v3.cs`](./extract-images-from-pdf-page__v3.cs) -- Extract images from pdf page  v3
+- [`extract-images-from-pdf-page__v4.cs`](./extract-images-from-pdf-page__v4.cs) -- Extract images from pdf page  v4
+- [`extract-images-from-pdf-report.cs`](./extract-images-from-pdf-report.cs) -- Extract images from pdf report
+- [`extract-images-from-pdf-with-page-numbers.cs`](./extract-images-from-pdf-with-page-numbers.cs) -- Extract images from pdf with page numbers
+- [`extract-images-from-pdf__v4.cs`](./extract-images-from-pdf__v4.cs) -- Extract images from pdf  v4
+- [`extract-images-from-pdf__v5.cs`](./extract-images-from-pdf__v5.cs) -- Extract images from pdf  v5
+- [`extract-images-from-pdf__v6.cs`](./extract-images-from-pdf__v6.cs) -- Extract images from pdf  v6
+- [`extract-images-from-pdf__v7.cs`](./extract-images-from-pdf__v7.cs) -- Extract images from pdf  v7
+- [`extract-images-from-pdf__v8.cs`](./extract-images-from-pdf__v8.cs) -- Extract images from pdf  v8
+- [`extract-images-from-pdf__v9.cs`](./extract-images-from-pdf__v9.cs) -- Extract images from pdf  v9
+- [`extract-images-page-4-manifest.cs`](./extract-images-page-4-manifest.cs) -- Extract images page 4 manifest
+- [`extract-jpeg-images-page-3-manifest.cs`](./extract-jpeg-images-page-3-manifest.cs) -- Extract jpeg images page 3 manifest
+- [`extract-large-vector-graphics-to-svg.cs`](./extract-large-vector-graphics-to-svg.cs) -- Extract large vector graphics to svg
+- [`extract-line-coordinates-from-pdf.cs`](./extract-line-coordinates-from-pdf.cs) -- Extract line coordinates from pdf
+- [`extract-logo-text-from-rectangle.cs`](./extract-logo-text-from-rectangle.cs) -- Extract logo text from rectangle
+- [`extract-multi-column-text-pages-scale-factor.cs`](./extract-multi-column-text-pages-scale-factor.cs) -- Extract multi column text pages scale factor
+- [`extract-multi-column-text-pdf-scale-factor.cs`](./extract-multi-column-text-pdf-scale-factor.cs) -- Extract multi column text pdf scale factor
+- [`extract-ordered-pdf-text-by-y-coordinate.cs`](./extract-ordered-pdf-text-by-y-coordinate.cs) -- Extract ordered pdf text by y coordinate
+- [`extract-page-10-text-to-file.cs`](./extract-page-10-text-to-file.cs) -- Extract page 10 text to file
+- [`extract-pages-25-26-text-to-txt.cs`](./extract-pages-25-26-text-to-txt.cs) -- Extract pages 25 26 text to txt
+- [`extract-paragraph-text-from-page.cs`](./extract-paragraph-text-from-page.cs) -- Extract paragraph text from page
+- [`extract-paragraph-text-from-pdf.cs`](./extract-paragraph-text-from-pdf.cs) -- Extract paragraph text from pdf
+- [`extract-paragraphs-first-three-pdf-pages.cs`](./extract-paragraphs-first-three-pdf-pages.cs) -- Extract paragraphs first three pdf pages
+- [`extract-paragraphs-from-pdf-page.cs`](./extract-paragraphs-from-pdf-page.cs) -- Extract paragraphs from pdf page
+- [`extract-paragraphs-from-pdf-page__v2.cs`](./extract-paragraphs-from-pdf-page__v2.cs) -- Extract paragraphs from pdf page  v2
+- [`extract-paragraphs-from-pdf-page__v3.cs`](./extract-paragraphs-from-pdf-page__v3.cs) -- Extract paragraphs from pdf page  v3
+- [`extract-paragraphs-from-pdf-pages.cs`](./extract-paragraphs-from-pdf-pages.cs) -- Extract paragraphs from pdf pages
+- [`extract-paragraphs-from-pdf-pages__v2.cs`](./extract-paragraphs-from-pdf-pages__v2.cs) -- Extract paragraphs from pdf pages  v2
+- [`extract-pdf-font-names-to-csv.cs`](./extract-pdf-font-names-to-csv.cs) -- Extract pdf font names to csv
+- [`extract-pdf-fonts-to-xml.cs`](./extract-pdf-fonts-to-xml.cs) -- Extract pdf fonts to xml
+- [`extract-pdf-footer-text.cs`](./extract-pdf-footer-text.cs) -- Extract pdf footer text
+- [`extract-pdf-form-fields-and-first-stamp-text.cs`](./extract-pdf-form-fields-and-first-stamp-text.cs) -- Extract pdf form fields and first stamp text
+- [`extract-pdf-form-fields-and-first-stamp-text__v2.cs`](./extract-pdf-form-fields-and-first-stamp-text__v2.cs) -- Extract pdf form fields and first stamp text  v2
+- [`extract-pdf-form-fields-and-first-stamp-text__v3.cs`](./extract-pdf-form-fields-and-first-stamp-text__v3.cs) -- Extract pdf form fields and first stamp text  v3
+- [`extract-pdf-form-fields-and-first-stamp.cs`](./extract-pdf-form-fields-and-first-stamp.cs) -- Extract pdf form fields and first stamp
+- [`extract-pdf-form-fields-to-json.cs`](./extract-pdf-form-fields-to-json.cs) -- Extract pdf form fields to json
+- [`extract-pdf-header-text.cs`](./extract-pdf-header-text.cs) -- Extract pdf header text
+- [`extract-pdf-header-text__v2.cs`](./extract-pdf-header-text__v2.cs) -- Extract pdf header text  v2
+- [`extract-pdf-images-save-gif.cs`](./extract-pdf-images-save-gif.cs) -- Extract pdf images save gif
+- [`extract-pdf-images-to-zip.cs`](./extract-pdf-images-to-zip.cs) -- Extract pdf images to zip
+- [`extract-pdf-page-dimensions-to-csv.cs`](./extract-pdf-page-dimensions-to-csv.cs) -- Extract pdf page dimensions to csv
+- [`extract-pdf-page-dimensions-to-json.cs`](./extract-pdf-page-dimensions-to-json.cs) -- Extract pdf page dimensions to json
+- [`extract-pdf-page-to-combined-svg.cs`](./extract-pdf-page-to-combined-svg.cs) -- Extract pdf page to combined svg
+- [`extract-pdf-page-to-single-svg.cs`](./extract-pdf-page-to-single-svg.cs) -- Extract pdf page to single svg
+- [`extract-pdf-table-summary-to-csv.cs`](./extract-pdf-table-summary-to-csv.cs) -- Extract pdf table summary to csv
+- [`extract-pdf-table-summary-to-csv__v2.cs`](./extract-pdf-table-summary-to-csv__v2.cs) -- Extract pdf table summary to csv  v2
+- [`extract-pdf-tables-summary-csv.cs`](./extract-pdf-tables-summary-csv.cs) -- Extract pdf tables summary csv
+- [`extract-pdf-tables-to-csv-report.cs`](./extract-pdf-tables-to-csv-report.cs) -- Extract pdf tables to csv report
+- [`extract-pdf-tables-to-csv__v3.cs`](./extract-pdf-tables-to-csv__v3.cs) -- Extract pdf tables to csv  v3
+- [`extract-pdf-tables-to-csv__v4.cs`](./extract-pdf-tables-to-csv__v4.cs) -- Extract pdf tables to csv  v4
+- [`extract-pdf-tables-to-csv__v5.cs`](./extract-pdf-tables-to-csv__v5.cs) -- Extract pdf tables to csv  v5
+- [`extract-pdf-tables-to-csv__v6.cs`](./extract-pdf-tables-to-csv__v6.cs) -- Extract pdf tables to csv  v6
+- [`extract-pdf-tables-to-json.cs`](./extract-pdf-tables-to-json.cs) -- Extract pdf tables to json
+- [`extract-pdf-tables-to-json__v2.cs`](./extract-pdf-tables-to-json__v2.cs) -- Extract pdf tables to json  v2
+- [`extract-pdf-tables-to-png.cs`](./extract-pdf-tables-to-png.cs) -- Extract pdf tables to png
+- [`extract-pdf-text-by-horizontal-position.cs`](./extract-pdf-text-by-horizontal-position.cs) -- Extract pdf text by horizontal position
+- [`extract-pdf-text-byte-length.cs`](./extract-pdf-text-byte-length.cs) -- Extract pdf text byte length
+- [`extract-pdf-text-reduce-font-size.cs`](./extract-pdf-text-reduce-font-size.cs) -- Extract pdf text reduce font size
+- [`extract-pdf-text-to-markdown.cs`](./extract-pdf-text-to-markdown.cs) -- Extract pdf text to markdown
+- [`extract-pdf-text-with-scale-factor.cs`](./extract-pdf-text-with-scale-factor.cs) -- Extract pdf text with scale factor
+- [`extract-plain-text-from-pdf__v2.cs`](./extract-plain-text-from-pdf__v2.cs) -- Extract plain text from pdf  v2
+- [`extract-pure-text-from-pdf-page.cs`](./extract-pure-text-from-pdf-page.cs) -- Extract pure text from pdf page
+- [`extract-pure-text-from-pdf-page__v2.cs`](./extract-pure-text-from-pdf-page__v2.cs) -- Extract pure text from pdf page  v2
+- [`extract-pure-text-from-pdf.cs`](./extract-pure-text-from-pdf.cs) -- Extract pure text from pdf
+- [`extract-pure-text-from-pdf__v2.cs`](./extract-pure-text-from-pdf__v2.cs) -- Extract pure text from pdf  v2
+- [`extract-raw-text-from-pdf-page.cs`](./extract-raw-text-from-pdf-page.cs) -- Extract raw text from pdf page
+- [`extract-raw-text-from-pdf-page__v2.cs`](./extract-raw-text-from-pdf-page__v2.cs) -- Extract raw text from pdf page  v2
+- [`extract-raw-text-from-pdf-page__v3.cs`](./extract-raw-text-from-pdf-page__v3.cs) -- Extract raw text from pdf page  v3
+- [`extract-raw-text-from-pdf-page__v4.cs`](./extract-raw-text-from-pdf-page__v4.cs) -- Extract raw text from pdf page  v4
+- [`extract-raw-text-from-pdf-page__v5.cs`](./extract-raw-text-from-pdf-page__v5.cs) -- Extract raw text from pdf page  v5
+- [`extract-raw-text-from-pdf-page__v6.cs`](./extract-raw-text-from-pdf-page__v6.cs) -- Extract raw text from pdf page  v6
+- [`extract-raw-text-from-pdf-to-txt.cs`](./extract-raw-text-from-pdf-to-txt.cs) -- Extract raw text from pdf to txt
+- [`extract-raw-text-from-pdf.cs`](./extract-raw-text-from-pdf.cs) -- Extract raw text from pdf
+- [`extract-raw-text-from-pdf__v2.cs`](./extract-raw-text-from-pdf__v2.cs) -- Extract raw text from pdf  v2
+- [`extract-row-cell-counts-from-first-pdf-table.cs`](./extract-row-cell-counts-from-first-pdf-table.cs) -- Extract row cell counts from first pdf table
+- [`extract-scaled-multi-column-text-page-31.cs`](./extract-scaled-multi-column-text-page-31.cs) -- Extract scaled multi column text page 31
+- [`extract-scaled-text-from-page-23.cs`](./extract-scaled-text-from-page-23.cs) -- Extract scaled text from page 23
+- [`extract-scaled-text-from-pdf-page.cs`](./extract-scaled-text-from-pdf-page.cs) -- Extract scaled text from pdf page
+- [`extract-scaled-text-from-pdf-page__v2.cs`](./extract-scaled-text-from-pdf-page__v2.cs) -- Extract scaled text from pdf page  v2
+- [`extract-second-image-from-pdf-page.cs`](./extract-second-image-from-pdf-page.cs) -- Extract second image from pdf page
+- [`extract-selected-dropdown-value-to-csv.cs`](./extract-selected-dropdown-value-to-csv.cs) -- Extract selected dropdown value to csv
+- [`extract-sort-pdf-font-names.cs`](./extract-sort-pdf-font-names.cs) -- Extract sort pdf font names
+- [`extract-sort-pdf-tables-to-csv.cs`](./extract-sort-pdf-tables-to-csv.cs) -- Extract sort pdf tables to csv
+- [`extract-sort-text-page-three.cs`](./extract-sort-text-page-three.cs) -- Extract sort text page three
+- [`extract-sort-text-page-three__v2.cs`](./extract-sort-text-page-three__v2.cs) -- Extract sort text page three  v2
+- [`extract-stamp-annotation-text-to-json.cs`](./extract-stamp-annotation-text-to-json.cs) -- Extract stamp annotation text to json
+- [`extract-stamp-annotation-text-to-json__v2.cs`](./extract-stamp-annotation-text-to-json__v2.cs) -- Extract stamp annotation text to json  v2
+- [`extract-stamp-annotation-text-to-json__v3.cs`](./extract-stamp-annotation-text-to-json__v3.cs) -- Extract stamp annotation text to json  v3
+- [`extract-stamp-annotation-text-to-json__v4.cs`](./extract-stamp-annotation-text-to-json__v4.cs) -- Extract stamp annotation text to json  v4
+- [`extract-stamp-annotation-text-to-json__v5.cs`](./extract-stamp-annotation-text-to-json__v5.cs) -- Extract stamp annotation text to json  v5
+- [`extract-stamp-annotation-text-to-json__v6.cs`](./extract-stamp-annotation-text-to-json__v6.cs) -- Extract stamp annotation text to json  v6
+- [`extract-stamp-annotation-text-to-json__v7.cs`](./extract-stamp-annotation-text-to-json__v7.cs) -- Extract stamp annotation text to json  v7
+- [`extract-stamp-annotation-text.cs`](./extract-stamp-annotation-text.cs) -- Extract stamp annotation text
+- [`extract-stamp-annotation-text__v10.cs`](./extract-stamp-annotation-text__v10.cs) -- Extract stamp annotation text  v10
+- [`extract-stamp-annotation-text__v11.cs`](./extract-stamp-annotation-text__v11.cs) -- Extract stamp annotation text  v11
+- [`extract-stamp-annotation-text__v2.cs`](./extract-stamp-annotation-text__v2.cs) -- Extract stamp annotation text  v2
+- [`extract-stamp-annotation-text__v3.cs`](./extract-stamp-annotation-text__v3.cs) -- Extract stamp annotation text  v3
+- [`extract-stamp-annotation-text__v4.cs`](./extract-stamp-annotation-text__v4.cs) -- Extract stamp annotation text  v4
+- [`extract-stamp-annotation-text__v5.cs`](./extract-stamp-annotation-text__v5.cs) -- Extract stamp annotation text  v5
+- [`extract-stamp-annotation-text__v6.cs`](./extract-stamp-annotation-text__v6.cs) -- Extract stamp annotation text  v6
+- [`extract-stamp-annotation-text__v7.cs`](./extract-stamp-annotation-text__v7.cs) -- Extract stamp annotation text  v7
+- [`extract-stamp-annotation-text__v8.cs`](./extract-stamp-annotation-text__v8.cs) -- Extract stamp annotation text  v8
+- [`extract-stamp-annotation-text__v9.cs`](./extract-stamp-annotation-text__v9.cs) -- Extract stamp annotation text  v9
+- [`extract-stamp-annotations-to-json.cs`](./extract-stamp-annotations-to-json.cs) -- Extract stamp annotations to json
+- [`extract-stamp-annotations-to-json__v2.cs`](./extract-stamp-annotations-to-json__v2.cs) -- Extract stamp annotations to json  v2
+- [`extract-stamp-annotations-to-json__v3.cs`](./extract-stamp-annotations-to-json__v3.cs) -- Extract stamp annotations to json  v3
+- [`extract-stamp-annotations-to-json__v4.cs`](./extract-stamp-annotations-to-json__v4.cs) -- Extract stamp annotations to json  v4
+- [`extract-stamp-annotations-to-json__v5.cs`](./extract-stamp-annotations-to-json__v5.cs) -- Extract stamp annotations to json  v5
+- [`extract-stamp-annotations-to-json__v6.cs`](./extract-stamp-annotations-to-json__v6.cs) -- Extract stamp annotations to json  v6
+- [`extract-submit-button-urls-from-pdf-form.cs`](./extract-submit-button-urls-from-pdf-form.cs) -- Extract submit button urls from pdf form
+- [`extract-subpaths-to-separate-svg-files.cs`](./extract-subpaths-to-separate-svg-files.cs) -- Extract subpaths to separate svg files
+- [`extract-superscript-subscript-from-pdf-page.cs`](./extract-superscript-subscript-from-pdf-page.cs) -- Extract superscript subscript from pdf page
+- [`extract-superscript-subscript-from-pdf__v3.cs`](./extract-superscript-subscript-from-pdf__v3.cs) -- Extract superscript subscript from pdf  v3
+- [`extract-superscript-subscript-from-pdf__v4.cs`](./extract-superscript-subscript-from-pdf__v4.cs) -- Extract superscript subscript from pdf  v4
+- [`extract-superscript-subscript-from-pdf__v5.cs`](./extract-superscript-subscript-from-pdf__v5.cs) -- Extract superscript subscript from pdf  v5
+- [`extract-superscript-subscript-text.cs`](./extract-superscript-subscript-text.cs) -- Extract superscript subscript text
+- [`extract-superscript-subscript-to-jpeg-manifest.cs`](./extract-superscript-subscript-to-jpeg-manifest.cs) -- Extract superscript subscript to jpeg manifest
+- [`extract-table-borders-odd-pages.cs`](./extract-table-borders-odd-pages.cs) -- Extract table borders odd pages
+- [`extract-table-cell-text-from-pdf.cs`](./extract-table-cell-text-from-pdf.cs) -- Extract table cell text from pdf
+- [`extract-table-cell-text-to-txt-files.cs`](./extract-table-cell-text-to-txt-files.cs) -- Extract table cell text to txt files
+- [`extract-table-coordinates-to-csv.cs`](./extract-table-coordinates-to-csv.cs) -- Extract table coordinates to csv
+- [`extract-table-data-to-csv.cs`](./extract-table-data-to-csv.cs) -- Extract table data to csv
+- [`extract-table-dimensions-from-tagged-pdf.cs`](./extract-table-dimensions-from-tagged-pdf.cs) -- Extract table dimensions from tagged pdf
+- [`extract-table-dimensions-to-csv.cs`](./extract-table-dimensions-to-csv.cs) -- Extract table dimensions to csv
+- [`extract-table-rectangles-to-csv.cs`](./extract-table-rectangles-to-csv.cs) -- Extract table rectangles to csv
+- [`extract-table-row-column-counts.cs`](./extract-table-row-column-counts.cs) -- Extract table row column counts
+- [`extract-table-rows-to-csv.cs`](./extract-table-rows-to-csv.cs) -- Extract table rows to csv
+- [`extract-tables-from-pdf-log.cs`](./extract-tables-from-pdf-log.cs) -- Extract tables from pdf log
+- [`extract-tables-from-pdf-to-csv.cs`](./extract-tables-from-pdf-to-csv.cs) -- Extract tables from pdf to csv
+- [`extract-tables-from-pdf__v2.cs`](./extract-tables-from-pdf__v2.cs) -- Extract tables from pdf  v2
+- [`extract-tables-intersecting-square-annotation.cs`](./extract-tables-intersecting-square-annotation.cs) -- Extract tables intersecting square annotation
+- [`extract-tables-pdf-pages-5-7-csv.cs`](./extract-tables-pdf-pages-5-7-csv.cs) -- Extract tables pdf pages 5 7 csv
+- [`extract-tables-pdf-to-csv.cs`](./extract-tables-pdf-to-csv.cs) -- Extract tables pdf to csv
+- [`extract-tables-to-csv.cs`](./extract-tables-to-csv.cs) -- Extract tables to csv
+- [`extract-tables-to-csv__v2.cs`](./extract-tables-to-csv__v2.cs) -- Extract tables to csv  v2
+- [`extract-tables-to-csv__v3.cs`](./extract-tables-to-csv__v3.cs) -- Extract tables to csv  v3
+- [`extract-tables-to-plain-text-report.cs`](./extract-tables-to-plain-text-report.cs) -- Extract tables to plain text report
+- [`extract-text-and-first-image-from-pdf-page.cs`](./extract-text-and-first-image-from-pdf-page.cs) -- Extract text and first image from pdf page
+- [`extract-text-and-images-from-page.cs`](./extract-text-and-images-from-page.cs) -- Extract text and images from page
+- [`extract-text-and-images-from-pdf-page.cs`](./extract-text-and-images-from-pdf-page.cs) -- Extract text and images from pdf page
+- [`extract-text-fine-column.cs`](./extract-text-fine-column.cs) -- Extract text fine column
+- [`extract-text-first-page-pure-mode.cs`](./extract-text-first-page-pure-mode.cs) -- Extract text first page pure mode
+- [`extract-text-first-three-pdf-pages.cs`](./extract-text-first-three-pdf-pages.cs) -- Extract text first three pdf pages
+- [`extract-text-from-first-page.cs`](./extract-text-from-first-page.cs) -- Extract text from first page
+- [`extract-text-from-page-with-scaling.cs`](./extract-text-from-page-with-scaling.cs) -- Extract text from page with scaling
+- [`extract-text-from-pdf-page-margin.cs`](./extract-text-from-pdf-page-margin.cs) -- Extract text from pdf page margin
+- [`extract-text-from-pdf-page.cs`](./extract-text-from-pdf-page.cs) -- Extract text from pdf page
+- [`extract-text-from-pdf-page__v2.cs`](./extract-text-from-pdf-page__v2.cs) -- Extract text from pdf page  v2
+- [`extract-text-from-pdf-page__v3.cs`](./extract-text-from-pdf-page__v3.cs) -- Extract text from pdf page  v3
+- [`extract-text-from-pdf-page__v4.cs`](./extract-text-from-pdf-page__v4.cs) -- Extract text from pdf page  v4
+- [`extract-text-from-pdf-page__v5.cs`](./extract-text-from-pdf-page__v5.cs) -- Extract text from pdf page  v5
+- [`extract-text-from-pdf-page__v6.cs`](./extract-text-from-pdf-page__v6.cs) -- Extract text from pdf page  v6
+- [`extract-text-from-pdf-pages__v2.cs`](./extract-text-from-pdf-pages__v2.cs) -- Extract text from pdf pages  v2
+- [`extract-text-from-pdf-pages__v3.cs`](./extract-text-from-pdf-pages__v3.cs) -- Extract text from pdf pages  v3
+- [`extract-text-from-pdf-pages__v4.cs`](./extract-text-from-pdf-pages__v4.cs) -- Extract text from pdf pages  v4
+- [`extract-text-from-pdf-region.cs`](./extract-text-from-pdf-region.cs) -- Extract text from pdf region
+- [`extract-text-from-pdf-region__v2.cs`](./extract-text-from-pdf-region__v2.cs) -- Extract text from pdf region  v2
+- [`extract-text-from-pdf-to-txt__v2.cs`](./extract-text-from-pdf-to-txt__v2.cs) -- Extract text from pdf to txt  v2
+- [`extract-text-from-pdf-to-txt__v3.cs`](./extract-text-from-pdf-to-txt__v3.cs) -- Extract text from pdf to txt  v3
+- [`extract-text-from-pdf-to-txt__v4.cs`](./extract-text-from-pdf-to-txt__v4.cs) -- Extract text from pdf to txt  v4
+- [`extract-text-from-pdf-to-txt__v5.cs`](./extract-text-from-pdf-to-txt__v5.cs) -- Extract text from pdf to txt  v5
+- [`extract-text-from-pdf__v3.cs`](./extract-text-from-pdf__v3.cs) -- Extract text from pdf  v3
+- [`extract-text-from-selected-pdf-pages.cs`](./extract-text-from-selected-pdf-pages.cs) -- Extract text from selected pdf pages
+- [`extract-text-from-specific-pdf-pages.cs`](./extract-text-from-specific-pdf-pages.cs) -- Extract text from specific pdf pages
+- [`extract-text-from-specific-pdf-pages__v10.cs`](./extract-text-from-specific-pdf-pages__v10.cs) -- Extract text from specific pdf pages  v10
+- [`extract-text-from-specific-pdf-pages__v2.cs`](./extract-text-from-specific-pdf-pages__v2.cs) -- Extract text from specific pdf pages  v2
+- [`extract-text-from-specific-pdf-pages__v3.cs`](./extract-text-from-specific-pdf-pages__v3.cs) -- Extract text from specific pdf pages  v3
+- [`extract-text-from-specific-pdf-pages__v4.cs`](./extract-text-from-specific-pdf-pages__v4.cs) -- Extract text from specific pdf pages  v4
+- [`extract-text-from-specific-pdf-pages__v5.cs`](./extract-text-from-specific-pdf-pages__v5.cs) -- Extract text from specific pdf pages  v5
+- [`extract-text-from-specific-pdf-pages__v6.cs`](./extract-text-from-specific-pdf-pages__v6.cs) -- Extract text from specific pdf pages  v6
+- [`extract-text-from-specific-pdf-pages__v7.cs`](./extract-text-from-specific-pdf-pages__v7.cs) -- Extract text from specific pdf pages  v7
+- [`extract-text-from-specific-pdf-pages__v8.cs`](./extract-text-from-specific-pdf-pages__v8.cs) -- Extract text from specific pdf pages  v8
+- [`extract-text-from-specific-pdf-pages__v9.cs`](./extract-text-from-specific-pdf-pages__v9.cs) -- Extract text from specific pdf pages  v9
+- [`extract-text-page-11-scale-factor-0-5.cs`](./extract-text-page-11-scale-factor-0-5.cs) -- Extract text page 11 scale factor 0 5
+- [`extract-text-page-20-scale-factor-0-1.cs`](./extract-text-page-20-scale-factor-0-1.cs) -- Extract text page 20 scale factor 0 1
+- [`extract-text-reduce-fontsize-page-8.cs`](./extract-text-reduce-fontsize-page-8.cs) -- Extract text reduce fontsize page 8
+- [`extract-text-with-column-scaling.cs`](./extract-text-with-column-scaling.cs) -- Extract text with column scaling
+- [`extract-textbox-value-to-txt.cs`](./extract-textbox-value-to-txt.cs) -- Extract textbox value to txt
+- [`extract-third-image-from-pdf-page.cs`](./extract-third-image-from-pdf-page.cs) -- Extract third image from pdf page
+- [`extract-top-left-quarter-field-names-to-csv.cs`](./extract-top-left-quarter-field-names-to-csv.cs) -- Extract top left quarter field names to csv
+- [`extract-unique-font-names.cs`](./extract-unique-font-names.cs) -- Extract unique font names
+- [`extract-vector-graphics-from-pdf.cs`](./extract-vector-graphics-from-pdf.cs) -- Extract vector graphics from pdf
+- [`extract-vector-graphics-page10-to-svg.cs`](./extract-vector-graphics-page10-to-svg.cs) -- Extract vector graphics page10 to svg
+- [`extract-vector-graphics-to-combined-svg.cs`](./extract-vector-graphics-to-combined-svg.cs) -- Extract vector graphics to combined svg
+- [`extract-vector-graphics-to-svg__v4.cs`](./extract-vector-graphics-to-svg__v4.cs) -- Extract vector graphics to svg  v4
+- [`extract-vector-operators-from-pdf-page.cs`](./extract-vector-operators-from-pdf-page.cs) -- Extract vector operators from pdf page
+- [`extract-wide-column-text-page-22.cs`](./extract-wide-column-text-page-22.cs) -- Extract wide column text page 22
+- [`extract-wide-column-text-page-9.cs`](./extract-wide-column-text-page-9.cs) -- Extract wide column text page 9
+- [`extract-wide-rectangles-to-svg.cs`](./extract-wide-rectangles-to-svg.cs) -- Extract wide rectangles to svg
+- [`extract-xformplacement-to-svg.cs`](./extract-xformplacement-to-svg.cs) -- Extract xformplacement to svg
+- [`find-duplicate-font-names.cs`](./find-duplicate-font-names.cs) -- Find duplicate font names
+- [`list-all-fonts-in-pdf-save-to-text.cs`](./list-all-fonts-in-pdf-save-to-text.cs) -- List all fonts in pdf save to text
+- [`list-pdf-form-field-names__v3.cs`](./list-pdf-form-field-names__v3.cs) -- List pdf form field names  v3
+- [`list-pdf-page-dimensions.cs`](./list-pdf-page-dimensions.cs) -- List pdf page dimensions
+- [`list-table-identifiers-page-numbers.cs`](./list-table-identifiers-page-numbers.cs) -- List table identifiers page numbers
+- [`pdf-extraction-report-generator.cs`](./pdf-extraction-report-generator.cs) -- Pdf extraction report generator
+- [`pdf-image-count-manifest.cs`](./pdf-image-count-manifest.cs) -- Pdf image count manifest
+- [`reduce-font-size-on-pdf-page.cs`](./reduce-font-size-on-pdf-page.cs) -- Reduce font size on pdf page
+- [`reduce-font-size-page-13-extract-text.cs`](./reduce-font-size-page-13-extract-text.cs) -- Reduce font size page 13 extract text
+- [`reduce-font-size-page-15-extract-text.cs`](./reduce-font-size-page-15-extract-text.cs) -- Reduce font size page 15 extract text
+- [`reduce-font-size-page-text-extraction.cs`](./reduce-font-size-page-text-extraction.cs) -- Reduce font size page text extraction
+- [`render-pdf-pages-to-png.cs`](./render-pdf-pages-to-png.cs) -- Render pdf pages to png
+- [`save-pages-with-tables-to-text-file.cs`](./save-pages-with-tables-to-text-file.cs) -- Save pages with tables to text file
+- [`save-pdf-table-border-images-as-bmp.cs`](./save-pdf-table-border-images-as-bmp.cs) -- Save pdf table border images as bmp
+- [`save-table-borders-even-pages-png.cs`](./save-table-borders-even-pages-png.cs) -- Save table borders even pages png
+- [`write-font-names-to-text-file.cs`](./write-font-names-to-text-file.cs) -- Write font names to text file
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.

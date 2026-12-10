@@ -3,7 +3,7 @@ name: aspose-pdf-examples
 description: AI-friendly C# code examples for Aspose.PDF for .NET
 language: csharp
 framework: net10.0
-package: Aspose.PDF 26.10.0
+package: Aspose.PDF 26.11.0
 ---
 
 # Aspose.PDF for .NET Examples
@@ -21,77 +21,169 @@ When working in this repository:
 
 ## Repository Overview
 
-This repository contains **2656** working code examples demonstrating Aspose.PDF for .NET capabilities.
+This repository contains **7847** working code examples demonstrating Aspose.PDF for .NET capabilities.
 
-**Statistics** (as of 2026-11-20):
-- Total Examples: 2656
-- Categories: 35
+**Statistics** (as of 2026-12-09):
+- Total Examples: 7847
+- Categories: 87
 
 ## Category Details
+
+### accessibility
+- Examples: 110
+- Guide: [AGENTS.md](./accessibility/AGENTS.md)
 
 ### accessibility-and-tagged-pdfs
 - Examples: 43
 - Guide: [AGENTS.md](./accessibility-and-tagged-pdfs/AGENTS.md)
 
+### actions
+- Examples: 5
+- Guide: [AGENTS.md](./actions/AGENTS.md)
+
+### annotations
+- Examples: 164
+- Guide: [AGENTS.md](./annotations/AGENTS.md)
+
+### artifacts
+- Examples: 19
+- Guide: [AGENTS.md](./artifacts/AGENTS.md)
+
+### attachments
+- Examples: 48
+- Guide: [AGENTS.md](./attachments/AGENTS.md)
+
+### backgrounds
+- Examples: 30
+- Guide: [AGENTS.md](./backgrounds/AGENTS.md)
+
 ### basic-operations
 - Examples: 56
 - Guide: [AGENTS.md](./basic-operations/AGENTS.md)
+
+### bookmarks
+- Examples: 35
+- Guide: [AGENTS.md](./bookmarks/AGENTS.md)
 
 ### compare-pdf
 - Examples: 29
 - Guide: [AGENTS.md](./compare-pdf/AGENTS.md)
 
+### comparison
+- Examples: 32
+- Guide: [AGENTS.md](./comparison/AGENTS.md)
+
 ### conversion
-- Examples: 99
+- Examples: 593
 - Guide: [AGENTS.md](./conversion/AGENTS.md)
+
+### decryption
+- Examples: 6
+- Guide: [AGENTS.md](./decryption/AGENTS.md)
 
 ### document
 - Examples: 117
 - Guide: [AGENTS.md](./document/AGENTS.md)
+
+### documents
+- Examples: 30
+- Guide: [AGENTS.md](./documents/AGENTS.md)
+
+### encryption
+- Examples: 32
+- Guide: [AGENTS.md](./encryption/AGENTS.md)
+
+### extraction
+- Examples: 356
+- Guide: [AGENTS.md](./extraction/AGENTS.md)
 
 ### facades-acroforms
 - Examples: 39
 - Guide: [AGENTS.md](./facades-acroforms/AGENTS.md)
 
 ### facades-annotations
-- Examples: 104
+- Examples: 206
 - Guide: [AGENTS.md](./facades-annotations/AGENTS.md)
 
+### facades-attachments
+- Examples: 24
+- Guide: [AGENTS.md](./facades-attachments/AGENTS.md)
+
 ### facades-bookmarks
-- Examples: 35
+- Examples: 177
 - Guide: [AGENTS.md](./facades-bookmarks/AGENTS.md)
+
+### facades-conversion
+- Examples: 139
+- Guide: [AGENTS.md](./facades-conversion/AGENTS.md)
 
 ### facades-convert-documents
 - Examples: 40
 - Guide: [AGENTS.md](./facades-convert-documents/AGENTS.md)
 
+### facades-decryption
+- Examples: 2
+- Guide: [AGENTS.md](./facades-decryption/AGENTS.md)
+
 ### facades-documents
-- Examples: 101
+- Examples: 156
 - Guide: [AGENTS.md](./facades-documents/AGENTS.md)
 
 ### facades-edit-document
 - Examples: 207
 - Guide: [AGENTS.md](./facades-edit-document/AGENTS.md)
 
+### facades-encryption
+- Examples: 44
+- Guide: [AGENTS.md](./facades-encryption/AGENTS.md)
+
 ### facades-extract-images-and-text
 - Examples: 84
 - Guide: [AGENTS.md](./facades-extract-images-and-text/AGENTS.md)
+
+### facades-extraction
+- Examples: 123
+- Guide: [AGENTS.md](./facades-extraction/AGENTS.md)
 
 ### facades-fill-forms
 - Examples: 35
 - Guide: [AGENTS.md](./facades-fill-forms/AGENTS.md)
 
 ### facades-forms
-- Examples: 86
+- Examples: 339
 - Guide: [AGENTS.md](./facades-forms/AGENTS.md)
 
+### facades-headers-and-footers
+- Examples: 34
+- Guide: [AGENTS.md](./facades-headers-and-footers/AGENTS.md)
+
+### facades-images
+- Examples: 37
+- Guide: [AGENTS.md](./facades-images/AGENTS.md)
+
+### facades-javascript
+- Examples: 10
+- Guide: [AGENTS.md](./facades-javascript/AGENTS.md)
+
+### facades-layouts
+- Examples: 45
+- Guide: [AGENTS.md](./facades-layouts/AGENTS.md)
+
+### facades-merging
+- Examples: 55
+- Guide: [AGENTS.md](./facades-merging/AGENTS.md)
+
 ### facades-metadata
-- Examples: 39
+- Examples: 163
 - Guide: [AGENTS.md](./facades-metadata/AGENTS.md)
 
 ### facades-pages
-- Examples: 114
+- Examples: 452
 - Guide: [AGENTS.md](./facades-pages/AGENTS.md)
+
+### facades-protection
+- Examples: 61
+- Guide: [AGENTS.md](./facades-protection/AGENTS.md)
 
 ### facades-secure-documents
 - Examples: 38
@@ -101,41 +193,153 @@ This repository contains **2656** working code examples demonstrating Aspose.PDF
 - Examples: 35
 - Guide: [AGENTS.md](./facades-sign-documents/AGENTS.md)
 
+### facades-signatures
+- Examples: 90
+- Guide: [AGENTS.md](./facades-signatures/AGENTS.md)
+
+### facades-splitting
+- Examples: 34
+- Guide: [AGENTS.md](./facades-splitting/AGENTS.md)
+
 ### facades-stamps
-- Examples: 50
+- Examples: 239
 - Guide: [AGENTS.md](./facades-stamps/AGENTS.md)
+
+### facades-text
+- Examples: 57
+- Guide: [AGENTS.md](./facades-text/AGENTS.md)
 
 ### facades-texts-and-images
 - Examples: 29
 - Guide: [AGENTS.md](./facades-texts-and-images/AGENTS.md)
 
+### facades-watermarks
+- Examples: 6
+- Guide: [AGENTS.md](./facades-watermarks/AGENTS.md)
+
 ### facades-xmp-metadata
 - Examples: 43
 - Guide: [AGENTS.md](./facades-xmp-metadata/AGENTS.md)
+
+### files
+- Examples: 133
+- Guide: [AGENTS.md](./files/AGENTS.md)
+
+### fonts
+- Examples: 25
+- Guide: [AGENTS.md](./fonts/AGENTS.md)
+
+### forms
+- Examples: 202
+- Guide: [AGENTS.md](./forms/AGENTS.md)
+
+### graphs
+- Examples: 122
+- Guide: [AGENTS.md](./graphs/AGENTS.md)
 
 ### graphs-zugferd-operators
 - Examples: 86
 - Guide: [AGENTS.md](./graphs-zugferd-operators/AGENTS.md)
 
+### headers-and-footers
+- Examples: 43
+- Guide: [AGENTS.md](./headers-and-footers/AGENTS.md)
+
+### headings
+- Examples: 39
+- Guide: [AGENTS.md](./headings/AGENTS.md)
+
+### images
+- Examples: 144
+- Guide: [AGENTS.md](./images/AGENTS.md)
+
+### javascript
+- Examples: 44
+- Guide: [AGENTS.md](./javascript/AGENTS.md)
+
+### layers
+- Examples: 16
+- Guide: [AGENTS.md](./layers/AGENTS.md)
+
+### links
+- Examples: 79
+- Guide: [AGENTS.md](./links/AGENTS.md)
+
+### merging
+- Examples: 13
+- Guide: [AGENTS.md](./merging/AGENTS.md)
+
+### metadata
+- Examples: 88
+- Guide: [AGENTS.md](./metadata/AGENTS.md)
+
+### operators
+- Examples: 24
+- Guide: [AGENTS.md](./operators/AGENTS.md)
+
+### optimization
+- Examples: 20
+- Guide: [AGENTS.md](./optimization/AGENTS.md)
+
 ### pages
-- Examples: 97
+- Examples: 393
 - Guide: [AGENTS.md](./pages/AGENTS.md)
 
 ### parse-pdf
 - Examples: 62
 - Guide: [AGENTS.md](./parse-pdf/AGENTS.md)
 
+### portfolios
+- Examples: 30
+- Guide: [AGENTS.md](./portfolios/AGENTS.md)
+
+### privacy
+- Examples: 39
+- Guide: [AGENTS.md](./privacy/AGENTS.md)
+
+### protection
+- Examples: 3
+- Guide: [AGENTS.md](./protection/AGENTS.md)
+
 ### securing-and-signing-pdf
 - Examples: 87
 - Guide: [AGENTS.md](./securing-and-signing-pdf/AGENTS.md)
+
+### signatures
+- Examples: 15
+- Guide: [AGENTS.md](./signatures/AGENTS.md)
+
+### splitting
+- Examples: 11
+- Guide: [AGENTS.md](./splitting/AGENTS.md)
 
 ### stamping
 - Examples: 48
 - Guide: [AGENTS.md](./stamping/AGENTS.md)
 
+### stamps
+- Examples: 182
+- Guide: [AGENTS.md](./stamps/AGENTS.md)
+
+### tables
+- Examples: 121
+- Guide: [AGENTS.md](./tables/AGENTS.md)
+
+### text
+- Examples: 118
+- Guide: [AGENTS.md](./text/AGENTS.md)
+
 ### uncategorized
 - Examples: 1
 - Guide: [AGENTS.md](./uncategorized/AGENTS.md)
+
+### vector-graphics
+- Examples: 35
+- Guide: [AGENTS.md](./vector-graphics/AGENTS.md)
+
+### watermarks
+- Examples: 23
+- Guide: [AGENTS.md](./watermarks/AGENTS.md)
 
 ### working-with-annotations
 - Examples: 161
@@ -168,6 +372,10 @@ This repository contains **2656** working code examples demonstrating Aspose.PDF
 ### working-with-xml
 - Examples: 76
 - Guide: [AGENTS.md](./working-with-xml/AGENTS.md)
+
+### zugferd
+- Examples: 1
+- Guide: [AGENTS.md](./zugferd/AGENTS.md)
 
 ## Contribution Workflow
 
@@ -484,7 +692,7 @@ Cross-cutting rules and API-specific gotchas.
 dotnet new console -n ExampleProject --framework net10.0
 
 # Add Aspose.PDF NuGet package
-dotnet add package Aspose.PDF --version 26.10.0
+dotnet add package Aspose.PDF --version 26.11.0
 
 # Build
 dotnet build --configuration Release --verbosity minimal
@@ -501,14 +709,14 @@ dotnet run
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Aspose.PDF" Version="26.10.0" />
+    <PackageReference Include="Aspose.PDF" Version="26.11.0" />
   </ItemGroup>
 </Project>
 ```
 
 ### Environment
 - .NET SDK: 10.0 or higher
-- NuGet: Aspose.PDF 26.10.0
+- NuGet: Aspose.PDF 26.11.0
 - All examples are standalone Console Applications
 - Each `.cs` file can be compiled and run independently
 
@@ -547,7 +755,7 @@ dotnet run
 
 ### Prerequisites
 - .NET SDK (10.0 or higher)
-- Aspose.PDF for .NET (26.10.0 or higher)
+- Aspose.PDF for .NET (26.11.0 or higher)
 - NuGet package restore enabled
 
 ### Running an Example
@@ -560,9 +768,9 @@ dotnet run
    ```
 
 <!-- AUTOGENERATED:START -->
-Updated: 2026-11-20 | Run: `20261120_214118_2f0aae` | Examples: 2656 | Categories: 35
+Updated: 2026-12-09 | Run: `20261209_213954_46f33a` | Examples: 7847 | Categories: 87
 <!-- AUTOGENERATED:END -->
 
 ---
 
-*Maintained by an [agentic example generation workflow](https://metrics.aspose.com/agents/sections/examples) | For AI-friendly guidance, see [AGENTS.md](./AGENTS.md) | Last updated: 2026-11-20*
+*Maintained by an [agentic example generation workflow](https://metrics.aspose.com/agents/sections/examples) | For AI-friendly guidance, see [AGENTS.md](./AGENTS.md) | Last updated: 2026-12-09*

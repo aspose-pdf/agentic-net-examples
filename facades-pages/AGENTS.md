@@ -8,7 +8,7 @@ parent: ../agents.md
 
 # AGENTS - facades-pages
 
-> **Facades pages** in PDF using C# / .NET -- **114** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades pages** in PDF using C# / .NET -- **452** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 ## Persona
 
@@ -23,18 +23,19 @@ See the root [agents.md](../agents.md) for repository-wide conventions and bound
 
 ## Required Namespaces
 
-- `using Aspose.Pdf;` (97/114 files) ← category-specific
-- `using Aspose.Pdf.Facades;` (79/114 files) ← category-specific
-- `using Aspose.Pdf.Text;` (10/114 files)
-- `using Aspose.Pdf.Annotations;` (3/114 files)
-- `using Aspose.Pdf.Devices;` (2/114 files)
-- `using System;` (114/114 files)
-- `using System.IO;` (112/114 files)
-- `using System.Linq;` (17/114 files)
-- `using System.Collections.Generic;` (7/114 files)
-- `using System.Drawing;` (1/114 files)
-- `using System.Text;` (1/114 files)
-- `using System.Text.Json;` (1/114 files)
+- `using Aspose.Pdf.Facades;` (321/452 files) ← category-specific
+- `using Aspose.Pdf;` (273/452 files) ← category-specific
+- `using Aspose.Pdf.Text;` (11/452 files)
+- `using Aspose.Pdf.Annotations;` (3/452 files)
+- `using Aspose.Pdf.Devices;` (2/452 files)
+- `using System;` (452/452 files)
+- `using System.IO;` (450/452 files)
+- `using System.Linq;` (29/452 files)
+- `using System.Text.Json;` (16/452 files)
+- `using System.Collections.Generic;` (12/452 files)
+- `using System.Drawing;` (10/452 files)
+- `using System.Globalization;` (2/452 files)
+- `using System.Text;` (2/452 files)
 
 ## Common Code Pattern
 
@@ -56,35 +57,35 @@ tool.Save("output.pdf");
 | [add-20-percent-margins-to-pdf-pages](./add-20-percent-margins-to-pdf-pages.cs) | Add 20% Margin to PDF Pages | `Document`, `PdfPageEditor`, `BindPdf` | Shows how to create uniform 20% whitespace margins around every page of a PDF by scaling the page... |
 | [add-5-percent-margins-and-print-pdf](./add-5-percent-margins-and-print-pdf.cs) | Resize PDF Pages by 5% to Add White Margin | `Document`, `PageInfo`, `Save` | Shows how to increase each PDF page size by 5 % using Aspose.Pdf, creating extra white space arou... |
 | [add-fade-transition-to-pdf-page](./add-fade-transition-to-pdf-page.cs) | Apply Fade Transition to PDF Page | `Document`, `PdfPageEditor`, `BindPdf` | Shows how to set a fade transition and a two‑second duration for a specific page in a PDF using A... |
+| [add-page-break-to-pdf](./add-page-break-to-pdf.cs) | Add Page Break to PDF Using PdfFileEditor | `PdfFileEditor`, `AddPageBreak`, `PageBreak` | Shows how to insert a page break after a specific page in a PDF by using PdfFileEditor.AddPageBre... |
+| [add-page-break-to-pdf__v2](./add-page-break-to-pdf__v2.cs) | Add Page Break to PDF Using PdfFileEditor | `Document`, `PdfFileEditor`, `AddPageBreak` | Shows how to insert a page break into an existing PDF by using PdfFileEditor.AddPageBreak with so... |
+| [adjust-page-rotation-and-margins](./adjust-page-rotation-and-margins.cs) | Adjust Page Rotation and Margins Using PdfPageEditor | `Document`, `PdfPageEditor`, `BindPdf` | Demonstrates how to set a specific PDF page's rotation to 0° and apply 5‑point margins using Aspo... |
 | [adjust-page-zoom-based-on-word-count](./adjust-page-zoom-based-on-word-count.cs) | Adjust Page Zoom Based on Word Count | `Document`, `PdfPageEditor`, `TextFragmentAbsorber` | Demonstrates how to extract text from each PDF page, compute a zoom factor from the word count, a... |
 | [align-page-three-vertically-top](./align-page-three-vertically-top.cs) | Align Page 3 Content to Top Using PdfContentEditor | `PdfContentEditor`, `BindPdf`, `AlignPageContent` | Demonstrates loading a PDF with PdfContentEditor, aligning the content of page 3 to the top using... |
 | [align-page-two-left](./align-page-two-left.cs) | Left‑justify Text on Second PDF Page | `Document`, `Page`, `TextFragment` | Demonstrates how to add a left‑aligned text fragment to the second page of a PDF using Aspose.Pdf... |
+| [apply-20-percent-margins-to-page-9](./apply-20-percent-margins-to-page-9.cs) | Apply 20% Margins to a Specific PDF Page | `Document`, `Page`, `PageInfo` | Shows how to load a PDF with Aspose.Pdf, compute 20% of a page's width and height, set those valu... |
+| [apply-blinds-transition-to-pdf-page](./apply-blinds-transition-to-pdf-page.cs) | Apply Blinds Transition to a PDF Page | `PdfPageEditor`, `BindPdf`, `ProcessPages` | Demonstrates how to use Aspose.Pdf.Facades.PdfPageEditor to set a page transition (Blinds effect)... |
 | [apply-custom-page-transitions](./apply-custom-page-transitions.cs) | Apply Custom Page Transitions Based on Index | `Document`, `PdfPageEditor`, `ApplyChanges` | Shows how to assign different transition effects to each PDF page using Aspose.Pdf.Facades.PdfPag... |
 | [apply-different-zoom-levels-to-pdf-pages](./apply-different-zoom-levels-to-pdf-pages.cs) | Apply Per-Page Zoom Levels to PDF Using PdfPageEditor | `Document`, `PdfPageEditor`, `Save` | Shows how to set a different zoom factor for each page of a PDF by iterating through pages with P... |
 | [apply-dissolve-transition-to-pdf-page](./apply-dissolve-transition-to-pdf-page.cs) | Apply Dissolve Transition to a PDF Page | `PdfPageEditor`, `BindPdf`, `ProcessPages` | Demonstrates how to set a Dissolve page transition with a three‑second duration on page 5 of a PD... |
 | [apply-fade-transition-to-all-pdf-pages](./apply-fade-transition-to-all-pdf-pages.cs) | Set Fade Transition for All PDF Pages | `Document`, `PdfPageEditor`, `BindPdf` | Demonstrates how to apply a Fade page transition to every page of a PDF using Aspose.Pdf's PdfPag... |
+| [apply-fade-transition-to-pdf-page](./apply-fade-transition-to-pdf-page.cs) | Apply Fade Transition to PDF Page Using PdfPageEditor | `Document`, `PdfPageEditor`, `ProcessPages` | Demonstrates loading a PDF, setting a fade transition on the first page with PdfPageEditor, and s... |
 | [apply-horizontal-alignment-to-pdf-pages](./apply-horizontal-alignment-to-pdf-pages.cs) | Apply Left Horizontal Alignment to All PDF Pages | `Document`, `PdfPageEditor`, `BindPdf` | Shows how to left‑justify the content of every page in a PDF using Aspose.Pdf's PdfPageEditor and... |
 | [apply-page-adjustments-from-json](./apply-page-adjustments-from-json.cs) | Apply Page Settings from JSON to PDF | `Document`, `Page`, `PageInfo` | Loads a JSON configuration that defines rotation, margins, and background color per page, then ap... |
+| [apply-page-transition-to-specific-pdf-pages](./apply-page-transition-to-specific-pdf-pages.cs) | Apply Page Transition to Specific PDF Pages | `Document`, `PdfPageEditor`, `ProcessPages` | Demonstrates loading a PDF, applying a fade transition to pages 2 and 3 using PdfPageEditor, and ... |
+| [apply-page-transition-to-specific-pdf-pages__v2](./apply-page-transition-to-specific-pdf-pages__v2.cs) | Apply Page Transition to Specific PDF Pages | `Document`, `PdfPageEditor`, `ProcessPages` | Shows how to use Aspose.Pdf.Facades.PdfPageEditor to set a transition type and duration on select... |
 | [apply-page-transitions-by-index](./apply-page-transitions-by-index.cs) | Apply Page Transitions Based on Index Modulo Three | `Document`, `PdfPageEditor`, `BindPdf` | Shows how to assign different page transition effects to each PDF page using PdfPageEditor, selec... |
 | [apply-rotation-size-zoom-to-pdf-pages](./apply-rotation-size-zoom-to-pdf-pages.cs) | Apply Rotation, Resize, and Zoom to PDF Pages | `Document`, `Page`, `PdfPageEditor` | Shows how to rotate pages, change their dimensions, and zoom the page content of a PDF using Aspo... |
 | [apply-transition-to-odd-pages](./apply-transition-to-odd-pages.cs) | Apply Transition to Odd Pages in PDF | `PdfPageEditor`, `BindPdf`, `ProcessPages` | Shows how to add a page transition effect only to odd‑numbered pages of a PDF using Aspose.Pdf.Fa... |
+| [apply-transition-to-pdf-pages](./apply-transition-to-pdf-pages.cs) | Apply Transition Effect to Specific PDF Pages | `PdfPageEditor`, `BindPdf`, `ProcessPages` | Shows how to load a PDF, set a fade transition on pages 4‑6 using PdfPageEditor, and save the mod... |
 | [apply-vertical-alignment-to-selected-pdf-pages](./apply-vertical-alignment-to-selected-pdf-pages.cs) | Apply Vertical Alignment to Selected PDF Pages | `PdfPageEditor`, `BindPdf`, `VerticalAlignmentType` | Shows how to set the vertical alignment of specific pages in a PDF to top using Aspose.Pdf's PdfP... |
 | [apply-zoom-to-non-consecutive-pdf-pages](./apply-zoom-to-non-consecutive-pdf-pages.cs) | Apply Zoom to Selected PDF Pages | `PdfPageEditor`, `BindPdf`, `ProcessPages` | Shows how to specify non‑consecutive pages with the ProcessPages array and apply a common zoom fa... |
-| [assign-page-transitions-by-content](./assign-page-transitions-by-content.cs) | Set Page Transitions Based on Content Type | `Document`, `PdfPageEditor`, `Page` | The example loads a PDF, detects whether each page contains only images, only text, or a mix, and... |
-| [audit-pdf-page-dimensions-rotation](./audit-pdf-page-dimensions-rotation.cs) | Log PDF Page Dimensions and Rotation Before and After Editin... | `Document`, `Page`, `PageInfo` | Demonstrates how to record each page's width, height, and rotation before and after adding a text... |
-| [batch-adjust-pdf-page-size](./batch-adjust-pdf-page-size.cs) | Batch Set Individual Page Sizes for PDFs | `Document`, `PageInfo`, `Page` | Demonstrates how to process a folder of PDF files and assign a specific page size to each page of... |
-| [batch-convert-pdfs-to-a4](./batch-convert-pdfs-to-a4.cs) | Batch Convert PDFs to A4 Page Size | `PdfPageEditor`, `BindPdf`, `PageSize` | Shows how to iterate over PDF files in a directory and resize each document to A4 dimensions usin... |
-| [batch-rotate-first-page-pdfs](./batch-rotate-first-page-pdfs.cs) | Rotate First Page of PDFs in a Folder | `Document`, `Rotation`, `Page` | Demonstrates how to batch‑process PDF files in a directory, rotating the first page of each docum... |
-| [batch-set-fade-transition-pdf-slideshow](./batch-set-fade-transition-pdf-slideshow.cs) | Set Fade Transition for All PDF Pages | `Document`, `PdfPageEditor`, `ProcessPages` | Demonstrates how to apply a 2‑second Fade transition to every page of a PDF using Aspose.Pdf's Pd... |
-| [center-page-content-horizontally](./center-page-content-horizontally.cs) | Center Text on Second PDF Page | `Document`, `Page`, `TextFragment` | Shows how to load a PDF, access the second page, and add a text fragment that is horizontally cen... |
-| [center-page-content-set-display-duration](./center-page-content-set-display-duration.cs) | Center Page Content and Set Display Duration on PDF Page | `Document`, `PdfPageEditor`, `BindPdf` | Demonstrates how to center the content of a specific PDF page and set its display duration to fou... |
-| [chain-page-rotation-size-zoom-modifications](./chain-page-rotation-size-zoom-modifications.cs) | Chain Page Rotation, Resize, and Zoom before Saving PDF | `Document`, `Page`, `PageInfo` | Shows how to rotate pages, change their size, and apply a viewer zoom using Aspose.Pdf Document a... |
-| [change-pdf-page-size-and-undo](./change-pdf-page-size-and-undo.cs) | Change PDF Page Size and Revert to Original | `Document`, `Page`, `PageInfo` | Demonstrates how to capture a PDF page's original dimensions, apply a custom page size, and then ... |
-| [change-pdf-page-size-to-a3](./change-pdf-page-size-to-a3.cs) | Resize PDF Pages to A3 Size | `Document`, `Page`, `PageInfo` | Shows how to load a PDF with Aspose.Pdf, set each page's width and height to A3 dimensions, and s... |
-| ... | | | *and 84 more files* |
+| [apply-zoom-to-page-3-pdfpageeditor](./apply-zoom-to-page-3-pdfpageeditor.cs) | Apply Zoom to Page 3 Using PdfPageEditor | `PdfPageEditor`, `BindPdf`, `ProcessPages` | Shows how to load a PDF with PdfPageEditor, select page 3, set a zoom factor of 1.3, and save the... |
+| [apply-zoom-to-specific-pdf-page](./apply-zoom-to-specific-pdf-page.cs) | Apply Zoom to Specific PDF Page Using PdfPageEditor | `PdfPageEditor`, `BindPdf`, `ProcessPages` | Shows how to load a PDF with PdfPageEditor, select page 9, apply a 0.9 zoom factor, and save the ... |
+| ... | | | *and 422 more files* |
 
 ## Category Statistics
-- Total examples: 114
+- Total examples: 452
 
 ## Category-Specific Tips
 
@@ -117,5 +118,5 @@ tool.Save("output.pdf");
 - Review code examples in this folder for facades-pages patterns
 
 <!-- AUTOGENERATED:START -->
-Updated: 2026-11-11 | Run: `20261111_025854_ab1c98`
+Updated: 2026-11-30 | Run: `20261130_031508_b27954`
 <!-- AUTOGENERATED:END -->

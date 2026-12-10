@@ -1,0 +1,3374 @@
+{
+  "category": "images",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-04T14:33:47Z",
+  "examples": {
+    "insert-image-into-pdf-page": {
+      "title": "Insert Image into PDF Page Using AddImage",
+      "filename": "insert-image-into-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, defining a placement rectangle, adding an image to a specific page via Page.AddImage, and saving the modified document.",
+      "tags": [
+        "image",
+        "pdf",
+        "aspose-pdf",
+        "addimage",
+        "rectangle"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Page.AddImage",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72436"
+    },
+    "add-scaled-image-to-pdf-page__v2": {
+      "title": "Add Scaled Image to PDF Page Preserving Aspect Ratio",
+      "filename": "add-scaled-image-to-pdf-page__v2.cs",
+      "description": "Demonstrates loading a PDF, calculating scaled dimensions to keep an image's aspect ratio, centering the image on the page, and saving the modified document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image",
+        "scaling",
+        "aspect-ratio",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Page.AddImage"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72438"
+    },
+    "crop-image-and-add-to-pdf": {
+      "title": "Crop Image and Add to PDF",
+      "filename": "crop-image-and-add-to-pdf.cs",
+      "description": "Shows how to load a PDF, crop a region from an image using System.Drawing, embed the cropped image into a PDF page, and save the updated document.",
+      "tags": [
+        "pdf",
+        "image-cropping",
+        "aspose-pdf",
+        "csharp",
+        "memory-stream"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72439"
+    },
+    "add-image-to-pdf-using-low-level-graphics-operators": {
+      "title": "Add Image to PDF Using Low-Level Graphics Operators",
+      "filename": "add-image-to-pdf-using-low-level-graphics-operators.cs",
+      "description": "Demonstrates loading a PDF, inserting an image with low‑level PDF graphics operators (GSave, ConcatenateMatrix, Do, GRestore), and saving the result using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image",
+        "graphics-operators",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Page.Contents.Add"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72440"
+    },
+    "place-image-with-translation-matrix": {
+      "title": "Place Image on PDF Page with Translation Matrix",
+      "filename": "place-image-with-translation-matrix.cs",
+      "description": "Demonstrates loading a PDF, adding an image as an XObject, applying a translation matrix using ConcatenateMatrix, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "image",
+        "translation",
+        "matrix",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Operators.GRestore"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72441"
+    },
+    "place-rotated-image-on-pdf": {
+      "title": "Place Rotated Image on PDF Page",
+      "filename": "place-rotated-image-on-pdf.cs",
+      "description": "Loads a PDF, adds an image stamp rotated by a specified angle, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "rotation",
+        "stamp",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72442"
+    },
+    "add-scaled-image-to-pdf-page__v3": {
+      "title": "Add Scaled Image to PDF Page",
+      "filename": "add-scaled-image-to-pdf-page__v3.cs",
+      "description": "Loads a PDF, inserts a PNG image onto the first page with 50% scaling, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "scaling",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.MarginInfo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72443"
+    },
+    "replace-pdf-images-with-new-image": {
+      "title": "Replace PDF Images with a New Image Stream",
+      "filename": "replace-pdf-images-with-new-image.cs",
+      "description": "Loads a PDF, iterates through each page and image, replaces every image with a new JPEG stream at quality 80, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose",
+        "stream",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72444"
+    },
+    "compress-pdf-images-quality-60": {
+      "title": "Compress PDF Images to Quality 60",
+      "filename": "compress-pdf-images-quality-60.cs",
+      "description": "Loads a PDF, configures image compression to 60% quality using Aspose.Pdf optimization options, removes unused objects, and saves the compressed document.",
+      "tags": [
+        "pdf",
+        "image-compression",
+        "optimization",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.OptimizationOptions.All",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72445"
+    },
+    "recompress-pdf-images-quality-90": {
+      "title": "Recompress PDF Images to JPEG Quality 90",
+      "filename": "recompress-pdf-images-quality-90.cs",
+      "description": "Loads a PDF, recompresses all embedded images to JPEG with quality 90 using Aspose.Pdf optimization options, and saves the optimized document.",
+      "tags": [
+        "pdf",
+        "image",
+        "compression",
+        "optimization",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Optimization.OptimizationOptions",
+        "Aspose.Pdf.Optimization.OptimizationOptions.All",
+        "Aspose.Pdf.Document.OptimizeResources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72446"
+    },
+    "add-stencil-mask-to-pdf-image": {
+      "title": "Add Stencil Mask to PDF Image",
+      "filename": "add-stencil-mask-to-pdf-image.cs",
+      "description": "Demonstrates loading a PDF, locating the first image on the first page, applying a stencil mask with AddStencilMask, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "stencil-mask",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.AddStencilMask",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72447"
+    },
+    "apply-stencil-mask-to-all-images": {
+      "title": "Apply Stencil Mask to All Images in a PDF",
+      "filename": "apply-stencil-mask-to-all-images.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, iterating through each page and image, applying a grayscale stencil mask to every image, and saving the modified document.",
+      "tags": [
+        "stencil-mask",
+        "image",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.AddStencilMask",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72448"
+    },
+    "extract-image-color-space-from-pdf": {
+      "title": "Extract Image Color Space from PDF",
+      "filename": "extract-image-color-space-from-pdf.cs",
+      "description": "Loads a PDF, uses ImagePlacementAbsorber to locate images, obtains each image's color space (via reflection for version compatibility), and writes the page number, position and color space to a text file.",
+      "tags": [
+        "pdf",
+        "image",
+        "color-space",
+        "aspnet",
+        "reflection"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72449"
+    },
+    "extract-image-color-spaces-csv-report": {
+      "title": "Extract Image Color Spaces from PDF and Export CSV Report",
+      "filename": "extract-image-color-spaces-csv-report.cs",
+      "description": "Loads a PDF, iterates each page to collect all placed images, determines each image's colour‑space, and writes the results to a CSV file.",
+      "tags": [
+        "pdf",
+        "images",
+        "color-space",
+        "csv",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.ImagePlacementAbsorber",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Text.ImagePlacementAbsorber.Visit"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72450"
+    },
+    "generate-image-color-space-report": {
+      "title": "Generate JSON Report of Image Color Spaces in PDF",
+      "filename": "generate-image-color-space-report.cs",
+      "description": "Loads a PDF, iterates through each page's images, extracts each image's color space (or marks it as Unknown), and writes a pretty‑printed JSON report containing page number, image index, and color space.",
+      "tags": [
+        "pdf",
+        "images",
+        "colorspace",
+        "json",
+        "report"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources.Images",
+        "Aspose.Pdf.ImageInfo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72451"
+    },
+    "delete-image-from-pdf-page": {
+      "title": "Delete Image from PDF Page",
+      "filename": "delete-image-from-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, remove a specific image from page three using the Resources.Images collection, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "delete",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.XImageCollection.Delete"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72452"
+    },
+    "delete-first-image-from-each-pdf-page": {
+      "title": "Delete First Image from Each PDF Page",
+      "filename": "delete-first-image-from-each-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, iterate through its pages, delete the first image on each page using Resources.Images.Delete, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "delete",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images",
+        "Aspose.Pdf.Page.Resources.Images.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72453"
+    },
+    "delete-images-from-page-five": {
+      "title": "Delete All Images from a Specific PDF Page",
+      "filename": "delete-images-from-page-five.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, access page 5, remove every image from its resources, and save the modified document.",
+      "tags": [
+        "pdf",
+        "images",
+        "delete",
+        "page5",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images",
+        "Aspose.Pdf.Page.Resources.Images.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72454"
+    },
+    "remove-all-images-from-pdf__v3": {
+      "title": "Remove All Images from a PDF Document",
+      "filename": "remove-all-images-from-pdf__v3.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, iterate through each page's image resources, delete every image, and save the modified document.",
+      "tags": [
+        "pdf",
+        "images",
+        "delete",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images",
+        "Aspose.Pdf.Page.Resources.Images.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72455"
+    },
+    "add-image-to-first-pdf-page": {
+      "title": "Add Image to First PDF Page",
+      "filename": "add-image-to-first-pdf-page.cs",
+      "description": "Loads a PDF, inserts an image onto page 1 at a specified rectangle, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "add-image",
+        "rectangle",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Page.AddImage",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72459"
+    },
+    "add-scaled-image-to-pdf-page-3": {
+      "title": "Add Scaled Image to PDF Page 3",
+      "filename": "add-scaled-image-to-pdf-page-3.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, scale an image, place it on the third page using AddImage, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "add-image",
+        "scaling",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Page.AddImage",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72460"
+    },
+    "extract-image-placements-to-csv": {
+      "title": "Extract Image Placements from PDF to CSV",
+      "filename": "extract-image-placements-to-csv.cs",
+      "description": "Loads a PDF, uses ImagePlacementAbsorber to collect each image's location, and writes the page number and rectangle coordinates to a CSV file.",
+      "tags": [
+        "pdf",
+        "image",
+        "placement",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Page"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72461"
+    },
+    "replace-pdf-images-with-highres-stream": {
+      "title": "Replace PDF Images with Higher‑Resolution Stream",
+      "filename": "replace-pdf-images-with-highres-stream.cs",
+      "description": "Demonstrates loading a PDF, collecting all image placements using ImagePlacementAbsorber, replacing each image with a higher‑resolution image stream, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "imageplacementabsorber",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.ImagePlacement.Replace",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72462"
+    },
+    "apply-stencil-mask-to-pdf-images": {
+      "title": "Apply Stencil Mask to All Images in a PDF",
+      "filename": "apply-stencil-mask-to-pdf-images.cs",
+      "description": "Loads a PDF, gathers every image placement with ImagePlacementAbsorber, applies a monochrome stencil mask to each image, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "mask",
+        "stencil",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImagePlacementAbsorber",
+        "Aspose.Pdf.Drawing.ImagePlacement",
+        "Aspose.Pdf.Drawing.XImage",
+        "Aspose.Pdf.Drawing.XImage.AddStencilMask"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72463"
+    },
+    "remove-all-images-from-pdf__v4": {
+      "title": "Remove All Images from a PDF using ImagePlacementAbsorber",
+      "filename": "remove-all-images-from-pdf__v4.cs",
+      "description": "The example loads a PDF, uses ImagePlacementAbsorber to gather all image placements, deletes each image from its page resources, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "removal",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72464"
+    },
+    "add-image-to-page-nine-preserve-size": {
+      "title": "Add Image to Page Nine While Preserving Original Dimensions",
+      "filename": "add-image-to-page-nine-preserve-size.cs",
+      "description": "Demonstrates loading a PDF, ensuring it has at least nine pages, retrieving the original pixel size of an image, creating a matching rectangle, and inserting the image onto page nine before saving the document.",
+      "tags": [
+        "pdf",
+        "image",
+        "add-image",
+        "page",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Page.AddImage",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72468"
+    },
+    "add-image-to-page-10-pdf": {
+      "title": "Add Image to Page 10 of a PDF",
+      "filename": "add-image-to-page-10-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp sized to half the page, placing it on page 10, and saving the result.",
+      "tags": [
+        "pdf",
+        "image",
+        "stamp",
+        "page10",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72469"
+    },
+    "add-scaled-image-to-page-11": {
+      "title": "Add Scaled Image to Page 11 of PDF",
+      "filename": "add-scaled-image-to-page-11.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, scaling an image to 75 % of its original height while preserving aspect ratio, placing it on page 11 using a rectangle, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "scaling",
+        "rectangle",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Page.AddImage",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72470"
+    },
+    "add-rotated-image-to-pdf-page": {
+      "title": "Add Rotated Image to PDF Page",
+      "filename": "add-rotated-image-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF, placing an image on page 12, rotating it 45 degrees with an ImageStamp, and saving the result using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image",
+        "rotate",
+        "stamp",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72471"
+    },
+    "add-flipped-image-to-pdf-page-13": {
+      "title": "Add Horizontally Flipped Image to PDF Page 13",
+      "filename": "add-flipped-image-to-pdf-page-13.cs",
+      "description": "Shows how to load a PDF, create an ImageStamp, flip it horizontally using ZoomX, place it on page 13, and save the modified document with Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image",
+        "horizontal-flip",
+        "stamp",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72472"
+    },
+    "add-scaled-image-to-pdf-page-14": {
+      "title": "Add Scaled Image to PDF Page 14",
+      "filename": "add-scaled-image-to-pdf-page-14.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, create an ImageStamp scaled to 50% on both axes, place it on page 14, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "scaling",
+        "stamp",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.ImageStamp",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72473"
+    },
+    "add-image-to-pdf-page-low-level-operators": {
+      "title": "Add Image to PDF Page Using Low‑Level Operators",
+      "filename": "add-image-to-pdf-page-low-level-operators.cs",
+      "description": "Demonstrates loading a PDF, ensuring page 15 exists, adding an image to the page's resources, and drawing it with low‑level graphics operators (GSave, ConcatenateMatrix, Do, GRestore). The modified document is then saved.",
+      "tags": [
+        "image",
+        "pdf",
+        "low-level",
+        "operators",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Matrix",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Operators.GRestore"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72474"
+    },
+    "add-image-to-pdf-page-low-level-operators__v2": {
+      "title": "Add Image to PDF Page Using Low-Level Operators",
+      "filename": "add-image-to-pdf-page-low-level-operators__v2.cs",
+      "description": "Loads a PDF, adds an image to page 16 using low‑level graphics operators (GSave, ConcatenateMatrix, Do, GRestore), and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "low-level",
+        "operators",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72475"
+    },
+    "extract-image-dimensions-from-pdf": {
+      "title": "Extract Image Dimensions from PDF",
+      "filename": "extract-image-dimensions-from-pdf.cs",
+      "description": "Loads a PDF, iterates through each page's image resources, captures the width and height of each XImage, and saves the collected data to a JSON file.",
+      "tags": [
+        "pdf",
+        "images",
+        "metadata",
+        "json",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72476"
+    },
+    "extract-image-placements-to-csv__v2": {
+      "title": "Extract Image Placement Coordinates from PDF to CSV",
+      "filename": "extract-image-placements-to-csv__v2.cs",
+      "description": "Opens a PDF, uses ImagePlacementAbsorber to gather each image's rectangle coordinates, and writes the page number and rectangle values to a CSV file.",
+      "tags": [
+        "pdf",
+        "image",
+        "extraction",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.Pages.Accept",
+        "Aspose.Pdf.ImagePlacementInfo",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72477"
+    },
+    "extract-image-dpi-to-xml-report": {
+      "title": "Extract Image DPI from PDF and Generate XML Report",
+      "filename": "extract-image-dpi-to-xml-report.cs",
+      "description": "The example opens a PDF, extracts the X and Y DPI values of each image using ImagePlacementAbsorber, and writes the data to an XML report.",
+      "tags": [
+        "pdf",
+        "image",
+        "dpi",
+        "xml",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.ImagePlacement.Resolution"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72478"
+    },
+    "calculate-pdf-image-areas": {
+      "title": "Calculate Image Areas in PDF Pages",
+      "filename": "calculate-pdf-image-areas.cs",
+      "description": "Loads a PDF, iterates through each page's image resources, computes the width × height area for every image, and writes the results to a text file.",
+      "tags": [
+        "pdf",
+        "images",
+        "aspose-pdf",
+        "image-area",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images",
+        "Aspose.Pdf.XImage"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72479"
+    },
+    "extract-image-placement-from-pdf": {
+      "title": "Extract Image Placement Information from PDF",
+      "filename": "extract-image-placement-from-pdf.cs",
+      "description": "Opens a PDF, uses ImagePlacementAbsorber to collect each image's name and its placement rectangle, and writes the mapping to a JSON file.",
+      "tags": [
+        "pdf",
+        "image",
+        "placement",
+        "json",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72480"
+    },
+    "extract-pdf-image-dimensions-to-csv": {
+      "title": "Extract PDF Image Dimensions and Apply Scaling Factor",
+      "filename": "extract-pdf-image-dimensions-to-csv.cs",
+      "description": "Loads a PDF, iterates over each embedded image, calculates scaled dimensions using a factor, and writes the original and new sizes to a CSV file.",
+      "tags": [
+        "pdf",
+        "image",
+        "scaling",
+        "csv",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72481"
+    },
+    "add-image-with-gsave-grestore": {
+      "title": "Add Image with GSave and GRestore",
+      "filename": "add-image-with-gsave-grestore.cs",
+      "description": "Shows how to push the graphics state using GSave, insert an image, then restore the state with GRestore and save the PDF.",
+      "tags": [
+        "image",
+        "graphics-state",
+        "gsave",
+        "grestore",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72482"
+    },
+    "compute-average-horizontal-dpi-pdf": {
+      "title": "Compute Average Horizontal DPI of Images in a PDF",
+      "filename": "compute-average-horizontal-dpi-pdf.cs",
+      "description": "Loads a PDF, extracts all ImagePlacement objects, calculates the average horizontal DPI of the embedded images, and writes a summary report to a text file.",
+      "tags": [
+        "pdf",
+        "image",
+        "dpi",
+        "aspose",
+        "summary"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.ImagePlacementAbsorber",
+        "Aspose.Pdf.Drawing.ImagePlacement",
+        "Aspose.Pdf.Drawing.Resolution"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72483"
+    },
+    "export-pdf-image-metrics-to-csv": {
+      "title": "Export PDF Image Height and Resolution Product to CSV",
+      "filename": "export-pdf-image-metrics-to-csv.cs",
+      "description": "The example opens a PDF using Aspose.Pdf, iterates over each image on every page, retrieves the image height, multiplies it by a vertical resolution (default 72 DPI), and writes the calculated values to a CSV file.",
+      "tags": [
+        "pdf",
+        "image",
+        "csv",
+        "aspose.pdf",
+        "metrics"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.XImageCollection"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72484"
+    },
+    "extract-image-placement-coordinates": {
+      "title": "Extract Image Placement Coordinates from PDF",
+      "filename": "extract-image-placement-coordinates.cs",
+      "description": "Opens a PDF, uses Aspose.Pdf's ImagePlacementAbsorber to retrieve the lower‑left X (LLX) and Y (LLY) coordinates of each image on every page, and saves the results as a JSON array.",
+      "tags": [
+        "pdf",
+        "image",
+        "coordinates",
+        "json",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Page.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72485"
+    },
+    "extract-image-dpi-from-pdf-to-xml": {
+      "title": "Extract Image DPI from PDF and Save to XML",
+      "filename": "extract-image-dpi-from-pdf-to-xml.cs",
+      "description": "The example opens a PDF, iterates through each page's images, calculates each image's resolution (DPI) from its pixel size and displayed size, and writes the DPI values to an XML file.",
+      "tags": [
+        "pdf",
+        "image",
+        "dpi",
+        "xml",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72486"
+    },
+    "scale-pdf-pages-using-graphics-state": {
+      "title": "Scale PDF Pages Using Graphics State Operators",
+      "filename": "scale-pdf-pages-using-graphics-state.cs",
+      "description": "Demonstrates how to load a PDF, apply a graphics state save, scale the page content with a ConcatenateMatrix operator, restore the state, and record the scaling factors for each page.",
+      "tags": [
+        "pdf",
+        "scaling",
+        "graphics-state",
+        "Aspose.Pdf",
+        "image"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.GRestore"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72487"
+    },
+    "extract-image-aspect-ratios-to-csv": {
+      "title": "Extract Image Dimensions and Aspect Ratios from PDF to CSV",
+      "filename": "extract-image-aspect-ratios-to-csv.cs",
+      "description": "Opens a PDF, iterates over each page's images, reads their width and height, computes the aspect ratio, and writes the results to a CSV file.",
+      "tags": [
+        "pdf",
+        "images",
+        "aspect-ratio",
+        "csv",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72488"
+    },
+    "extract-images-from-pdf__v17": {
+      "title": "Extract Images from PDF Pages",
+      "filename": "extract-images-from-pdf__v17.cs",
+      "description": "Loads a PDF, iterates through each page's image resources, retrieves the raw bytes of each XImage, and saves them as separate image files.",
+      "tags": [
+        "pdf",
+        "image-extraction",
+        "aspose-pdf",
+        "csharp",
+        "file-io"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.XImage.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72489"
+    },
+    "calculate-total-image-coverage-area": {
+      "title": "Calculate Total Image Coverage Area in PDF",
+      "filename": "calculate-total-image-coverage-area.cs",
+      "description": "Loads a PDF, extracts all image placement rectangles using ImagePlacementAbsorber, computes the sum of their areas, and writes the total coverage to a text file.",
+      "tags": [
+        "pdf",
+        "image",
+        "area",
+        "aspose",
+        "imageplacement"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72490"
+    },
+    "generate-image-size-report-from-pdf": {
+      "title": "Generate Image Size Report from PDF",
+      "filename": "generate-image-size-report-from-pdf.cs",
+      "description": "Loads a PDF, iterates through each page and its images, reads the image width and height, calculates the pixel count, and writes a JSON report with the details.",
+      "tags": [
+        "pdf",
+        "images",
+        "report",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.Resources"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72491"
+    },
+    "calculate-rotated-image-dimensions-in-pdf": {
+      "title": "Calculate Rotated Image Dimensions in PDF and Export to CSV",
+      "filename": "calculate-rotated-image-dimensions-in-pdf.cs",
+      "description": "The program opens a PDF, iterates through each image on every page, computes the bounding box dimensions after applying a rotation angle, and writes the original and rotated sizes to a CSV file.",
+      "tags": [
+        "pdf",
+        "image",
+        "rotation",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72492"
+    },
+    "group-pdf-images-by-vertical-resolution": {
+      "title": "Group PDF Images by Vertical Resolution and Export to XML",
+      "filename": "group-pdf-images-by-vertical-resolution.cs",
+      "description": "The example opens a PDF, extracts all image resources, groups them by their vertical DPI (Resolution.Y) and writes the count per resolution into an XML file.",
+      "tags": [
+        "pdf",
+        "images",
+        "resolution",
+        "xml",
+        "grouping"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.ImageInfo",
+        "Aspose.Pdf.ImageInfo.Resolution"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72493"
+    },
+    "extract-image-diagonals-from-pdf": {
+      "title": "Extract Image Dimensions and Compute Diagonal from PDF",
+      "filename": "extract-image-diagonals-from-pdf.cs",
+      "description": "Opens a PDF with Aspose.Pdf, iterates through each page's images, calculates the diagonal length using the image width and height, and exports the data to a CSV file.",
+      "tags": [
+        "pdf",
+        "image",
+        "dimensions",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.ImageCollection"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72494"
+    },
+    "extract-image-metadata-from-pdf": {
+      "title": "Extract Image Metadata from PDF using ImagePlacementAbsorber",
+      "filename": "extract-image-metadata-from-pdf.cs",
+      "description": "The example opens a PDF, uses ImagePlacementAbsorber to collect all image placements, extracts each image's name, size in points, DPI, and calculates pixel dimensions, then writes a detailed JSON report.",
+      "tags": [
+        "pdf",
+        "image",
+        "metadata",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.PageCollection.Accept",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72495"
+    },
+    "apply-scaling-transform-to-pdf-pages": {
+      "title": "Apply Scaling Transform to PDF Pages and Export Matrix to CSV",
+      "filename": "apply-scaling-transform-to-pdf-pages.cs",
+      "description": "The example loads a PDF, saves the graphics state, applies a scaling matrix to each page using ConcatenateMatrix, restores the state, and records the matrix parameters to a CSV file.",
+      "tags": [
+        "pdf",
+        "scaling",
+        "graphics-state",
+        "csv",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Matrix"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72496"
+    },
+    "extract-image-dimensions-pixel-count-to-csv": {
+      "title": "Extract Image Dimensions and Pixel Count from PDF to CSV",
+      "filename": "extract-image-dimensions-pixel-count-to-csv.cs",
+      "description": "The example opens a PDF, iterates over each page's image resources, calculates the pixel count from width and height, and writes the results to a CSV file.",
+      "tags": [
+        "pdf",
+        "images",
+        "csv",
+        "aspose-pdf",
+        "pixel-count"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72497"
+    },
+    "extract-image-coordinates-from-pdf": {
+      "title": "Extract Image Coordinates from PDF using ImagePlacementAbsorber",
+      "filename": "extract-image-coordinates-from-pdf.cs",
+      "description": "Loads a PDF, uses ImagePlacementAbsorber to locate each image on the pages, extracts the lower‑left X and Y coordinates of the image rectangle, and writes the results to a JSON file.",
+      "tags": [
+        "pdf",
+        "image",
+        "coordinates",
+        "json",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.ImagePlacementAbsorber",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.Pages.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72498"
+    },
+    "compute-average-image-size-pdf-xml": {
+      "title": "Compute Average Image Size in PDF and Export to XML",
+      "filename": "compute-average-image-size-pdf-xml.cs",
+      "description": "Opens a PDF, extracts all ImagePlacement objects, calculates the average image width and height, and saves the averages to an XML file.",
+      "tags": [
+        "pdf",
+        "image",
+        "average",
+        "xml",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.Page.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72499"
+    },
+    "extract-image-dimensions-to-csv": {
+      "title": "Extract Image Dimensions from PDF and Save to CSV",
+      "filename": "extract-image-dimensions-to-csv.cs",
+      "description": "Opens a PDF, iterates over each page's images, reads their width, height and resolution, estimates a size value, and writes the data to a CSV report.",
+      "tags": [
+        "pdf",
+        "images",
+        "metadata",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72500"
+    },
+    "extract-image-placements-bounding-box": {
+      "title": "Extract Image Placement Rectangles and Compute Bounding Box from PDF",
+      "filename": "extract-image-placements-bounding-box.cs",
+      "description": "Loads a PDF, uses ImagePlacementAbsorber to collect all image placement rectangles, calculates the overall bounding box, and outputs the data as JSON.",
+      "tags": [
+        "pdf",
+        "image",
+        "placement",
+        "bounding-box",
+        "json"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacementAbsorber.ImagePlacements",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72501"
+    },
+    "extract-image-heights-to-csv": {
+      "title": "Extract Image Heights from PDF to CSV",
+      "filename": "extract-image-heights-to-csv.cs",
+      "description": "Loads a PDF, iterates through each page's image resources, retrieves the height of each XImage, and writes the page number, image index, and height to a CSV file.",
+      "tags": [
+        "pdf",
+        "image",
+        "height",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72503"
+    },
+    "extract-image-dpi-pdf-xml-report": {
+      "title": "Extract Image DPI from PDF and Generate XML Report",
+      "filename": "extract-image-dpi-pdf-xml-report.cs",
+      "description": "The example opens a PDF, extracts the DPI of each embedded image using Aspose.Pdf, calculates the median DPI, and writes the results to an XML report.",
+      "tags": [
+        "pdf",
+        "image",
+        "dpi",
+        "xml",
+        "report"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.ImageInfo",
+        "Aspose.Pdf.Resources"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72504"
+    },
+    "extract-half-widths-of-images-from-pdf": {
+      "title": "Extract Half Widths of Images from PDF",
+      "filename": "extract-half-widths-of-images-from-pdf.cs",
+      "description": "Opens a PDF, iterates over each page's images, reads each image's width, computes half of that width, and writes the values to a JSON file.",
+      "tags": [
+        "pdf",
+        "images",
+        "width",
+        "json",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72505"
+    },
+    "extract-image-dimensions-to-csv__v2": {
+      "title": "Extract Image Dimensions from PDF to CSV",
+      "filename": "extract-image-dimensions-to-csv__v2.cs",
+      "description": "Loads a PDF, uses ImagePlacementAbsorber to collect all image placements, extracts each image's width and height, and writes the dimensions to a CSV file.",
+      "tags": [
+        "pdf",
+        "image",
+        "dimensions",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacementInfo",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72506"
+    },
+    "apply-scaling-transform-to-pdf-and-export-matrix": {
+      "title": "Scale PDF Content with GSave/GRestore and Export Matrix to XML",
+      "filename": "apply-scaling-transform-to-pdf-and-export-matrix.cs",
+      "description": "Demonstrates saving the graphics state, applying a scaling matrix to a PDF page using ConcatenateMatrix, restoring the state, and writing the matrix entries to an XML file.",
+      "tags": [
+        "scaling",
+        "graphics-state",
+        "matrix",
+        "pdf",
+        "xml"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Matrix"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72507"
+    },
+    "count-embedded-images-in-pdf": {
+      "title": "Count Embedded Images in a PDF",
+      "filename": "count-embedded-images-in-pdf.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, iterate through each page's image resources, count all embedded images, and write the total count to a text file.",
+      "tags": [
+        "pdf",
+        "images",
+        "count",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72508"
+    },
+    "average-image-position-to-csv": {
+      "title": "Calculate Average Image Position in PDF and Export to CSV",
+      "filename": "average-image-position-to-csv.cs",
+      "description": "The example loads a PDF, uses ImagePlacementAbsorber to collect all image locations, computes the average X and Y coordinates of the image centers, and writes the result to a CSV file.",
+      "tags": [
+        "pdf",
+        "image",
+        "coordinates",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.ImagePlacementInfo",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72509"
+    },
+    "rotate-pdf-content-graphics-state": {
+      "title": "Rotate PDF Content Using Graphics State and Record Matrix",
+      "filename": "rotate-pdf-content-graphics-state.cs",
+      "description": "Demonstrates how to push the graphics state, apply a rotation matrix with ConcatenateMatrix, restore the state, and save the modified PDF while recording the matrix to a JSON file.",
+      "tags": [
+        "pdf",
+        "rotation",
+        "graphics-state",
+        "matrix",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Operators.ConcatenateMatrix"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72510"
+    },
+    "extract-image-height-dpi-to-text": {
+      "title": "Extract Image Height and DPI from PDF and Write to Text",
+      "filename": "extract-image-height-dpi-to-text.cs",
+      "description": "The example opens a PDF with Aspose.Pdf, iterates over each page's images, reads each image's height and vertical resolution (DPI), multiplies them, and saves the results to a text file.",
+      "tags": [
+        "pdf",
+        "images",
+        "resolution",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72511"
+    },
+    "extract-image-info-from-pdf": {
+      "title": "Extract Image Information from PDF using ImagePlacementAbsorber",
+      "filename": "extract-image-info-from-pdf.cs",
+      "description": "Loads a PDF, uses ImagePlacementAbsorber to collect all image placements, and extracts each image's name, size, DPI, and page number into a JSON report.",
+      "tags": [
+        "pdf",
+        "image",
+        "extraction",
+        "metadata",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacement",
+        "Aspose.Pdf.Resolution"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72512"
+    },
+    "extract-image-metadata-from-pdf__v2": {
+      "title": "Extract Image Metadata from PDF and Save to XML",
+      "filename": "extract-image-metadata-from-pdf__v2.cs",
+      "description": "Loads a PDF, enumerates all images on each page, retrieves their pixel dimensions and DPI resolution (using ImageInfo or ImagePlacement), and writes the collected data to an XML file.",
+      "tags": [
+        "pdf",
+        "images",
+        "metadata",
+        "xml",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.ImageInfo",
+        "Aspose.Pdf.ImagePlacement"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72513"
+    },
+    "sum-image-widths-pdf": {
+      "title": "Sum Image Widths in PDF Using ImagePlacementAbsorber",
+      "filename": "sum-image-widths-pdf.cs",
+      "description": "Loads a PDF, extracts all image placements with ImagePlacementAbsorber, sums the widths of their rectangles, and writes the total to a text file.",
+      "tags": [
+        "pdf",
+        "image",
+        "width",
+        "aspose",
+        "imageplacementabsorber"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImagePlacementAbsorber",
+        "Aspose.Pdf.ImagePlacementInfo",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72514"
+    },
+    "translate-pdf-pages-using-graphics-state": {
+      "title": "Translate PDF Pages Using Graphics State",
+      "filename": "translate-pdf-pages-using-graphics-state.cs",
+      "description": "Shows how to apply a translation to each page of a PDF by pushing the graphics state, concatenating a translation matrix, and restoring the state, then writes the matrix definition to a JSON file.",
+      "tags": [
+        "pdf",
+        "translation",
+        "graphics-state",
+        "matrix",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.GSave",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.GRestore",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72515"
+    },
+    "extract-image-dimensions-areas-to-csv": {
+      "title": "Extract Image Dimensions and Areas from PDF to CSV",
+      "filename": "extract-image-dimensions-areas-to-csv.cs",
+      "description": "Opens a PDF, iterates over each page's images, reads their width and height, computes the area, and writes the data to a CSV file.",
+      "tags": [
+        "pdf",
+        "images",
+        "aspose.pdf",
+        "csv",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72516"
+    },
+    "replace-pdf-image-resource": {
+      "title": "Replace PDF Image Resource by Index",
+      "filename": "replace-pdf-image-resource.cs",
+      "description": "Loads a PDF, finds the first page with an image resource, replaces the image at one‑based index 1 with a JPEG file, and saves the modified PDF.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72517"
+    },
+    "replace-image-in-pdf__v2": {
+      "title": "Replace Image in PDF Page",
+      "filename": "replace-image-in-pdf__v2.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, replacing an image at a specific index on the first page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "replace",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.ImageCollection",
+        "Aspose.Pdf.ImageCollection.Replace",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Resources"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72518"
+    },
+    "replace-image-in-pdf__v3": {
+      "title": "Replace Image in PDF Document",
+      "filename": "replace-image-in-pdf__v3.cs",
+      "description": "Shows how to load a PDF, locate an image on the first page by its index, replace it with a new bitmap, and save the updated PDF using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose-pdf",
+        "csharp",
+        "document-editing"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images",
+        "Aspose.Pdf.Images.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72519"
+    },
+    "replace-pdf-image-at-index": {
+      "title": "Replace Image in PDF at Specific Index",
+      "filename": "replace-pdf-image-at-index.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating an image on the first page, replacing the third image with a new TIFF file, and saving the result.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose.pdf",
+        "csharp",
+        "document-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.ImagesCollection",
+        "Aspose.Pdf.ImagesCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72520"
+    },
+    "replace-specific-image-in-pdf": {
+      "title": "Replace Specific Image in PDF by Index",
+      "filename": "replace-specific-image-in-pdf.cs",
+      "description": "Shows how to load a PDF, locate an image using its global 1‑based index, replace it with another image file, and save the updated document.",
+      "tags": [
+        "pdf",
+        "image",
+        "replace",
+        "aspose",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72521"
+    },
+    "replace-image-on-pdf-page__v2": {
+      "title": "Replace Image on Specific PDF Page",
+      "filename": "replace-image-on-pdf-page__v2.cs",
+      "description": "Shows how to load a PDF, access page 2, replace its first image with a new PNG file, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose-pdf",
+        "csharp",
+        "document-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Resources.Images",
+        "Aspose.Pdf.Resources.Images.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72522"
+    },
+    "replace-image-on-pdf-page__v3": {
+      "title": "Replace Image on a Specific PDF Page",
+      "filename": "replace-image-on-pdf-page__v3.cs",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf, locate a page, replace an image at a given index, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose-pdf",
+        "csharp",
+        "page-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72523"
+    },
+    "replace-first-image-add-stamp": {
+      "title": "Replace First Image and Add Image Stamp to PDF",
+      "filename": "replace-first-image-add-stamp.cs",
+      "description": "Loads a PDF, replaces the first embedded image with a new PNG, adds an image stamp to the first page, and saves the result as a new PDF.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "image-stamp",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Replace",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72532"
+    },
+    "replace-image-add-watermark-pdf": {
+      "title": "Replace Image and Add Image Watermark to PDF",
+      "filename": "replace-image-add-watermark-pdf.cs",
+      "description": "Demonstrates how to replace a specific image in a PDF page and apply an image watermark with a fixed width using Aspose.Pdf.",
+      "tags": [
+        "image-replacement",
+        "watermark",
+        "pdf",
+        "aspose-pdf",
+        "image-stamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72533"
+    },
+    "replace-image-add-resized-images": {
+      "title": "Replace Image and Insert Resized Images in PDF",
+      "filename": "replace-image-add-resized-images.cs",
+      "description": "Demonstrates how to replace an existing image in a PDF, add new images with a fixed width, and save the modified document using Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "resize",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Replace",
+        "Aspose.Pdf.Drawing.Image",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72534"
+    },
+    "add-image-overlay-to-pdf-page": {
+      "title": "Add Image Overlay to PDF Page",
+      "filename": "add-image-overlay-to-pdf-page.cs",
+      "description": "Loads a PDF, adds an image overlay to page 2 using an ImageStamp, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "overlay",
+        "stamp",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72535"
+    },
+    "add-image-watermark-to-pdf-page": {
+      "title": "Add Image Watermark to PDF Page",
+      "filename": "add-image-watermark-to-pdf-page.cs",
+      "description": "Shows how to load a PDF, create an Image paragraph from a JPEG stream, add it to the first page, and save the watermarked document.",
+      "tags": [
+        "pdf",
+        "watermark",
+        "image",
+        "aspose.pdf",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72536"
+    },
+    "add-image-fixed-width-to-pdf-page": {
+      "title": "Add Image with Fixed Width to PDF Page",
+      "filename": "add-image-fixed-width-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF, inserting a JPEG image onto page 2, setting its width to 180 points, and saving the result as a new PDF.",
+      "tags": [
+        "pdf",
+        "image",
+        "aspose",
+        "fixed-width",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72537"
+    },
+    "set-page-width-add-image-overlay": {
+      "title": "Resize PDF Page Width and Add Image Overlay",
+      "filename": "set-page-width-add-image-overlay.cs",
+      "description": "Demonstrates how to change the width of a specific PDF page and overlay an image on that page using Aspose.Pdf, then save the result.",
+      "tags": [
+        "pdf",
+        "page-size",
+        "image-overlay",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.PageInfo",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72538"
+    },
+    "create-pdf-with-dicom-image": {
+      "title": "Create PDF with DICOM Image and Alt Text",
+      "filename": "create-pdf-with-dicom-image.cs",
+      "description": "Shows how to generate a PDF, add a page, insert a DICOM image from a stream, assign alternative text for accessibility, and save the document.",
+      "tags": [
+        "pdf",
+        "dicom",
+        "image",
+        "alt-text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72543"
+    },
+    "create-pdf-with-image-and-alt-text": {
+      "title": "Create PDF with Image and Alternative Text",
+      "filename": "create-pdf-with-image-and-alt-text.cs",
+      "description": "Shows how to create a PDF, add a page, insert an image, set its alternative (alt) text for accessibility, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "accessibility",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72544"
+    },
+    "create-multi-page-pdf-with-dicom-images": {
+      "title": "Create Multi-Page PDF with DICOM Images and Alt Text",
+      "filename": "create-multi-page-pdf-with-dicom-images.cs",
+      "description": "Demonstrates how to generate a three‑page PDF, place a DICOM image on each page, and assign a unique alternative text to each image using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "dicom",
+        "image",
+        "alt-text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72545"
+    },
+    "create-multi-page-pdf-with-images-and-alt-text": {
+      "title": "Create Multi-Page PDF with Images and Alt Text",
+      "filename": "create-multi-page-pdf-with-images-and-alt-text.cs",
+      "description": "Demonstrates how to generate a three-page PDF, add a distinct image to each page, set alternative text for accessibility, and save the document.",
+      "tags": [
+        "pdf",
+        "images",
+        "alt-text",
+        "accessibility",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72546"
+    },
+    "create-multi-page-pdf-with-dicom-images__v2": {
+      "title": "Create Multi-Page PDF with DICOM Images and Alt Text",
+      "filename": "create-multi-page-pdf-with-dicom-images__v2.cs",
+      "description": "Demonstrates how to generate a three‑page PDF, place the same DICOM image on each page using ImageStamp, assign sequential alternative text for accessibility, and save the document.",
+      "tags": [
+        "pdf",
+        "dicom",
+        "image",
+        "alt-text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72547"
+    },
+    "create-multi-page-pdf-with-images-and-alt-text__v2": {
+      "title": "Create Multi-Page PDF with Images and Alt Text",
+      "filename": "create-multi-page-pdf-with-images-and-alt-text__v2.cs",
+      "description": "The example creates a three-page PDF, inserts the same image on each page, and assigns sequential alternative text for accessibility.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "accessibility",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.Resources.Images.Add",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72548"
+    },
+    "add-dicom-image-to-pdf-page__v2": {
+      "title": "Add DICOM Image to PDF Page with Alt Text",
+      "filename": "add-dicom-image-to-pdf-page__v2.cs",
+      "description": "Demonstrates inserting a DICOM image onto the fifth page of an existing PDF, setting alternative text for accessibility, and saving the modified document.",
+      "tags": [
+        "DICOM",
+        "PDF",
+        "Aspose.Pdf",
+        "Image",
+        "Accessibility"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72549"
+    },
+    "add-image-with-alt-text-to-page-four": {
+      "title": "Add Image with Alt Text to PDF Page Four",
+      "filename": "add-image-with-alt-text-to-page-four.cs",
+      "description": "Shows how to insert a regular image onto the fourth page of an existing PDF, assign alternative text for accessibility, and save the updated document.",
+      "tags": [
+        "image",
+        "alt-text",
+        "pdf",
+        "aspose-pdf",
+        "accessibility"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.Resources.Images.Add",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72550"
+    },
+    "create-pdf-with-image-alt-text": {
+      "title": "Create PDF with Image and Alternative Text, Extract Alt Text",
+      "filename": "create-pdf-with-image-alt-text.cs",
+      "description": "Demonstrates how to embed an image in a PDF, assign alternative (alt) text to it, save the document, then read back the alt text from the PDF and write it to a text file.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "aspose-pdf",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.XImage.GetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72568"
+    },
+    "add-dicom-image-to-pdf-with-alt-text": {
+      "title": "Add DICOM Image to PDF with Alt Text and Generate Markdown",
+      "filename": "add-dicom-image-to-pdf-with-alt-text.cs",
+      "description": "This example loads an existing PDF, adds a new page, embeds a DICOM image onto that page, sets alternative text for accessibility, saves the modified PDF, and creates a markdown summary of the operation.",
+      "tags": [
+        "pdf",
+        "dicom",
+        "image",
+        "alt-text",
+        "markdown"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72569"
+    },
+    "add-image-alt-text-to-pdf-export-markdown": {
+      "title": "Add Image with Alt Text to PDF and Export Text to Markdown",
+      "filename": "add-image-alt-text-to-pdf-export-markdown.cs",
+      "description": "The example loads an existing PDF, adds a new page, embeds a regular image with alternative text for accessibility, saves the PDF, and extracts all text to a Markdown file.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "markdown",
+        "text-extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.TextAbsorber"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72570"
+    },
+    "embed-dicom-image-with-alt-text-into-pdf": {
+      "title": "Embed DICOM Image with Alt Text into PDF",
+      "filename": "embed-dicom-image-with-alt-text-into-pdf.cs",
+      "description": "Demonstrates how to create a PDF, embed a DICOM image, set alternative text for accessibility, and save the document to a specified folder using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "dicom",
+        "image",
+        "accessibility",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72571"
+    },
+    "create-pdf-with-image-and-alt-text__v2": {
+      "title": "Create PDF with Image and Alt Text",
+      "filename": "create-pdf-with-image-and-alt-text__v2.cs",
+      "description": "Shows how to generate a PDF, embed a JPEG image, assign alternative (alt) text for accessibility, and save the file to a specific folder using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72572"
+    },
+    "delete-images-by-index-from-pdf": {
+      "title": "Delete Specific Images from PDF Page",
+      "filename": "delete-images-by-index-from-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, accessing the first page's image resources, deleting images by their one‑based resource indexes in descending order to avoid index shifting, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "images",
+        "delete",
+        "resource-index",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72573"
+    },
+    "delete-image-from-pdf-page__v2": {
+      "title": "Delete Image by Index from PDF Page",
+      "filename": "delete-image-from-pdf-page__v2.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, verifying page and image counts, removing the image at index 5 on page 3, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "delete",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Delete",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Resources"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72574"
+    },
+    "delete-specific-images-from-pdf-page": {
+      "title": "Delete Specific Images from a PDF Page",
+      "filename": "delete-specific-images-from-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, remove selected images from a given page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image-deletion",
+        "page-manipulation",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72575"
+    },
+    "remove-all-images-from-pdf__v5": {
+      "title": "Remove All Images from a PDF",
+      "filename": "remove-all-images-from-pdf__v5.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, iterate through each page, clear all image resources, and save the cleaned document.",
+      "tags": [
+        "pdf",
+        "images",
+        "remove",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.XImageCollection.Clear",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72576"
+    },
+    "replace-image-on-pdf-page__v4": {
+      "title": "Replace Image on PDF Page with PNG",
+      "filename": "replace-image-on-pdf-page__v4.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating a specific image on a given page, replacing it with a PNG file, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose",
+        "csharp",
+        "pages"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72577"
+    },
+    "replace-first-image-on-pdf-page": {
+      "title": "Replace First Image on PDF Page with JPEG",
+      "filename": "replace-first-image-on-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, access the first page's image resources, replace the first image (or add one) using a JPEG file, and save the modified PDF.",
+      "tags": [
+        "pdf",
+        "image",
+        "replace",
+        "aspose",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.XImageCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72578"
+    },
+    "replace-pdf-image-with-bmp": {
+      "title": "Replace PDF Image with BMP using Aspose.Pdf",
+      "filename": "replace-pdf-image-with-bmp.cs",
+      "description": "Demonstrates loading a PDF, locating the third image on the second page, replacing it with a BMP file, and saving the modified document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose-pdf",
+        "csharp",
+        "bmp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72579"
+    },
+    "replace-image-on-pdf-page-with-gif": {
+      "title": "Replace Image on PDF Page with GIF",
+      "filename": "replace-image-on-pdf-page-with-gif.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, removing an existing image on a specific page, inserting a GIF image, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose-pdf",
+        "gif",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images",
+        "Aspose.Pdf.Images.Delete",
+        "Aspose.Pdf.Images.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72580"
+    },
+    "replace-pdf-image-with-tiff": {
+      "title": "Replace PDF Image with TIFF using Aspose.Pdf",
+      "filename": "replace-pdf-image-with-tiff.cs",
+      "description": "Loads a PDF, locates the fifth image on page three, replaces it with a TIFF file, and saves the modified document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "tiff",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.ImageCollection",
+        "Aspose.Pdf.ImageCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72587"
+    },
+    "replace-specific-images-on-pdf-page": {
+      "title": "Replace Specific Images on a PDF Page with JPEGs",
+      "filename": "replace-specific-images-on-pdf-page.cs",
+      "description": "Demonstrates loading a PDF, locating images on a specific page, and replacing selected images by index with external JPEG files before saving the document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose-pdf",
+        "csharp",
+        "page-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72589"
+    },
+    "delete-specific-images-from-pdf-page-4": {
+      "title": "Delete Specific Images from PDF Page 4",
+      "filename": "delete-specific-images-from-pdf-page-4.cs",
+      "description": "Loads a PDF, removes images at the given indices (1 and 3) from page 4, and saves the cleaned document.",
+      "tags": [
+        "pdf",
+        "images",
+        "delete",
+        "page",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.XImageCollection.Delete"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72590"
+    },
+    "delete-images-from-pdf-page": {
+      "title": "Delete Images from a PDF Page",
+      "filename": "delete-images-from-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, accessing page 9, removing the first four images from that page, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "image-deletion",
+        "aspose-pdf",
+        "page-manipulation",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Resources"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72591"
+    },
+    "replace-image-on-pdf-page__v5": {
+      "title": "Replace Image on PDF Page with JPG",
+      "filename": "replace-image-on-pdf-page__v5.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, accessing a specific page, and replacing an existing image with a new JPG file before saving the document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose-pdf",
+        "csharp",
+        "page-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72592"
+    },
+    "remove-images-detect-text-pdf": {
+      "title": "Remove Images from PDF and Detect Remaining Text",
+      "filename": "remove-images-detect-text-pdf.cs",
+      "description": "The example loads a PDF, removes all embedded images from each page, then checks whether any textual content remains and writes the result to a text file.",
+      "tags": [
+        "pdf",
+        "image-removal",
+        "text-detection",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection.Clear",
+        "Aspose.Pdf.Text.TextAbsorber",
+        "Aspose.Pdf.Page.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72593"
+    },
+    "replace-image-on-pdf-page-with-png": {
+      "title": "Replace Image on PDF Page with PNG",
+      "filename": "replace-image-on-pdf-page-with-png.cs",
+      "description": "Shows how to load a PDF, locate the third image on page 12, replace it with a PNG file, and save the modified document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose-pdf",
+        "csharp",
+        "page-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.ImagesCollection",
+        "Aspose.Pdf.ImagesCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72595"
+    },
+    "delete-specific-image-from-pdf-page": {
+      "title": "Delete Specific Image from PDF Page",
+      "filename": "delete-specific-image-from-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, verify that page 12 and at least five images exist, delete the fifth image on that page, and save the updated document.",
+      "tags": [
+        "pdf",
+        "image",
+        "delete",
+        "aspose",
+        "page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72596"
+    },
+    "delete-images-from-pdf-page__v2": {
+      "title": "Delete Specific Images from a PDF Page",
+      "filename": "delete-images-from-pdf-page__v2.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, accessing page 2, removing images at given indexes, and saving the cleaned document.",
+      "tags": [
+        "pdf",
+        "image-deletion",
+        "page-manipulation",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Images",
+        "Aspose.Pdf.Images.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72599"
+    },
+    "replace-first-image-on-pdf-page__v2": {
+      "title": "Replace First Image on PDF Page with BMP",
+      "filename": "replace-first-image-on-pdf-page__v2.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, replacing the first image on the first page using a BMP file, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "aspose",
+        "csharp",
+        "document-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images",
+        "Aspose.Pdf.Page.Resources.Images.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72600"
+    },
+    "replace-image-on-pdf-page-with-gif__v2": {
+      "title": "Replace Image on PDF Page with GIF",
+      "filename": "replace-image-on-pdf-page-with-gif__v2.cs",
+      "description": "Shows how to load a PDF using Aspose.Pdf, locate a specific image on a given page, replace it with a GIF file, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "gif",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72603"
+    },
+    "replace-image-on-pdf-page__v6": {
+      "title": "Replace Image on Specific PDF Page with JPEG",
+      "filename": "replace-image-on-pdf-page__v6.cs",
+      "description": "Demonstrates loading a PDF, locating the second image on page 9, replacing it with a JPEG file, and saving the updated document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "image",
+        "replace",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72604"
+    },
+    "remove-image-from-pdf-page__v4": {
+      "title": "Remove Image from PDF Page by Index",
+      "filename": "remove-image-from-pdf-page__v4.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, checking page and image counts, deleting a specific image (index 3) on page 9, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "image",
+        "delete",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images",
+        "Aspose.Pdf.Images.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72605"
+    },
+    "delete-specific-images-from-pdf-page__v2": {
+      "title": "Delete Specific Images from a PDF Page",
+      "filename": "delete-specific-images-from-pdf-page__v2.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, selecting page 10, removing images at given indices, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "image-deletion",
+        "aspose-pdf",
+        "page-manipulation",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources",
+        "Aspose.Pdf.Page.Resources.Images",
+        "Aspose.Pdf.Page.Resources.Images.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72610"
+    },
+    "replace-image-on-pdf-page__v7": {
+      "title": "Replace Image on PDF Page with JPEG",
+      "filename": "replace-image-on-pdf-page__v7.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating a specific image on a given page, replacing it with a JPEG file, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "image",
+        "replace",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72611"
+    },
+    "remove-first-three-images-from-pdf-page": {
+      "title": "Remove First Three Images from a PDF Page",
+      "filename": "remove-first-three-images-from-pdf-page.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, deleting the first three images on the first page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "images",
+        "delete",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Delete",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72613"
+    },
+    "replace-image-on-pdf-page__v8": {
+      "title": "Replace Image on PDF Page with PNG",
+      "filename": "replace-image-on-pdf-page__v8.cs",
+      "description": "Shows how to load a PDF using Aspose.Pdf, locate the third image on the first page, replace it with a PNG file, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "replace",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72614"
+    },
+    "replace-image-on-pdf-page-with-gif__v3": {
+      "title": "Replace Image on PDF Page with GIF",
+      "filename": "replace-image-on-pdf-page-with-gif__v3.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating a specific image on a given page, replacing it with a GIF file, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "image-replacement",
+        "gif",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.XImageCollection.Replace",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72617"
+    },
+    "extract-first-image-alt-text-from-pdf": {
+      "title": "Extract First Image Alt Text from PDF",
+      "filename": "extract-first-image-alt-text-from-pdf.cs",
+      "description": "Loads a PDF, finds the first image on any page, retrieves its alternative (alt) text, and writes that text to a plain‑text file.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.GetAlternativeText",
+        "Aspose.Pdf.Resources.Images"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72553"
+    },
+    "extract-image-alt-text-from-pdf": {
+      "title": "Extract Image Alt Text from PDF Page and Save as JSON",
+      "filename": "extract-image-alt-text-from-pdf.cs",
+      "description": "Loads a PDF, retrieves the alternative text of the first image on page two, and writes the collected alt texts to a JSON file.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "json",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.GetAlternativeText",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72554"
+    },
+    "extract-image-alt-text-from-pdf-page": {
+      "title": "Extract Image Alt Text from PDF Page",
+      "filename": "extract-image-alt-text-from-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, access page 6, retrieve the alternative text of the first image on that page, and write it to a text file.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.GetAlternativeText"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72555"
+    },
+    "extract-image-alt-text-page-5": {
+      "title": "Extract Image Alt Text from PDF Page 5",
+      "filename": "extract-image-alt-text-page-5.cs",
+      "description": "Loads a PDF, accesses the fifth page, retrieves the alternative text of the first image (using reflection to support multiple Aspose.Pdf versions), and saves the result as a JSON document.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "json",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImageCollection",
+        "Aspose.Pdf.ImageInfo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72556"
+    },
+    "extract-image-alt-text-from-pdf__v2": {
+      "title": "Extract Image Alt Text from PDF and Save to File",
+      "filename": "extract-image-alt-text-from-pdf__v2.cs",
+      "description": "Loads a PDF, iterates through each page and its images, extracts any alternative (alt) text associated with the images, concatenates the texts, and writes them to a plain‑text file.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.GetAlternativeText",
+        "Aspose.Pdf.Page.Resources"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72557"
+    },
+    "extract-image-alt-text-first-two-pages": {
+      "title": "Extract Image Alt Text from First Two PDF Pages",
+      "filename": "extract-image-alt-text-first-two-pages.cs",
+      "description": "The example opens a PDF, iterates over images on pages 1 and 2, retrieves each image's alternative text, and outputs the collected texts as a JSON array.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "aspose",
+        "json"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.GetAlternativeText",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72558"
+    },
+    "extract-image-alt-texts-first-two-pages": {
+      "title": "Extract Image Alt Texts from First Two PDF Pages",
+      "filename": "extract-image-alt-texts-first-two-pages.cs",
+      "description": "The example opens a PDF, reads the alternative text of each image on pages 1 and 2, and writes the page number, image index, and alt text to a CSV file.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.GetAlternativeText",
+        "Aspose.Pdf.Page.Resources"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72559"
+    },
+    "set-alt-text-first-image-pdf": {
+      "title": "Set Alternative Text for the First Image in a PDF",
+      "filename": "set-alt-text-first-image-pdf.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, locate the first image on any page, assign alternative (alt) text to it, and save the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72560"
+    },
+    "update-image-alt-text-page-3": {
+      "title": "Update Image Alt Text on PDF Page 3",
+      "filename": "update-image-alt-text-page-3.cs",
+      "description": "Loads a PDF, verifies that page three exists, updates the alternative text of all images on that page, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72561"
+    },
+    "replace-image-alt-text-page-two": {
+      "title": "Replace Image Alt Text on PDF Page Two",
+      "filename": "replace-image-alt-text-page-two.cs",
+      "description": "Shows how to open a PDF with Aspose.Pdf, access page two, iterate its images, set a longer alternative text for accessibility, and save the updated file.",
+      "tags": [
+        "pdf",
+        "alt-text",
+        "accessibility",
+        "image",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72562"
+    },
+    "replace-image-alt-text-page-four": {
+      "title": "Replace Image Alt Text on PDF Page Four",
+      "filename": "replace-image-alt-text-page-four.cs",
+      "description": "Demonstrates how to set a new alternative text for all images on the fourth page of a PDF using Aspose.Pdf and then save the updated document.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72563"
+    },
+    "set-alt-text-for-all-pdf-images": {
+      "title": "Set Alternative Text for All Images in a PDF",
+      "filename": "set-alt-text-for-all-pdf-images.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, iterating through each page and its images, assigning identical alternative text to every image, and saving the updated file.",
+      "tags": [
+        "pdf",
+        "alternative-text",
+        "images",
+        "accessibility",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72564"
+    },
+    "add-dicom-image-to-pdf": {
+      "title": "Add DICOM Image to PDF with Alt Text",
+      "filename": "add-dicom-image-to-pdf.cs",
+      "description": "Demonstrates loading an existing PDF, adding a new page, embedding a DICOM image using Aspose.Pdf.Image with FileType Dicom, setting alternative text for the image, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "dicom",
+        "image",
+        "alt-text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.ImageFileType",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72565"
+    },
+    "add-image-with-alt-text-to-pdf__v2": {
+      "title": "Add Image with Alt Text to PDF",
+      "filename": "add-image-with-alt-text-to-pdf__v2.cs",
+      "description": "Demonstrates loading an existing PDF, adding a new page, embedding an image, setting alternative text for accessibility, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "alt-text",
+        "accessibility",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72566"
+    },
+    "embed-dicom-image-pdf-alt-text": {
+      "title": "Embed DICOM Image in PDF with Alt Text and Extract It",
+      "filename": "embed-dicom-image-pdf-alt-text.cs",
+      "description": "Demonstrates how to create a PDF, embed a DICOM image, assign alternative text for accessibility, then read the alt text back from the PDF and save it to a text file.",
+      "tags": [
+        "dicom",
+        "pdf",
+        "alt-text",
+        "image-embedding",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.XImage.GetAlternativeText",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Resources.Images"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72567"
+    },
+    "create-pdf-page-with-flate-compressed-image": {
+      "title": "Create PDF Page with Flate‑Compressed Image using ConcatenateMatrix",
+      "filename": "create-pdf-page-with-flate-compressed-image.cs",
+      "description": "The example creates a new PDF document, embeds a PNG image using Flate compression, positions it with a transformation matrix via ConcatenateMatrix, draws it with the Do operator, and saves the result as FlateImagePage.pdf.",
+      "tags": [
+        "pdf",
+        "image",
+        "flate",
+        "concatenatematrix",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.ImageFilterType",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Operators.Do"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "75834"
+    },
+    "insert-two-dicom-images-with-alt-text": {
+      "title": "Insert Two DICOM Images with Alt Text into PDF",
+      "filename": "insert-two-dicom-images-with-alt-text.cs",
+      "description": "Demonstrates how to add two DICOM images as separate paragraphs on a single PDF page, assign distinct alternative text for accessibility, and save the document.",
+      "tags": [
+        "dicom",
+        "pdf",
+        "images",
+        "alternative-text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72551"
+    },
+    "insert-multiple-images-with-alt-text": {
+      "title": "Insert Multiple Images with Alt Text into PDF",
+      "filename": "insert-multiple-images-with-alt-text.cs",
+      "description": "Demonstrates adding two images in separate paragraphs to a PDF and assigning distinct alternative text for accessibility using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "images",
+        "alt-text",
+        "accessibility",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Resources.Images.Add",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-04T14:33:47Z",
+      "status": "verified",
+      "task_id": "72552"
+    }
+  }
+}

@@ -8,7 +8,7 @@ parent: ../agents.md
 
 # AGENTS - pages
 
-> **Pages** in PDF using C# / .NET -- **97** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Pages** in PDF using C# / .NET -- **393** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 ## Persona
 
@@ -23,15 +23,20 @@ See the root [agents.md](../agents.md) for repository-wide conventions and bound
 
 ## Required Namespaces
 
-- `using Aspose.Pdf;` (97/97 files) ← category-specific
-- `using Aspose.Pdf.Text;` (26/97 files)
-- `using Aspose.Pdf.Annotations;` (4/97 files)
-- `using Aspose.Pdf.Drawing;` (1/97 files)
-- `using Aspose.Pdf.Facades;` (1/97 files)
-- `using System;` (97/97 files)
-- `using System.IO;` (97/97 files)
-- `using System.Collections.Generic;` (7/97 files)
-- `using System.Linq;` (2/97 files)
+- `using Aspose.Pdf;` (393/393 files) ← category-specific
+- `using Aspose.Pdf.Text;` (32/393 files)
+- `using Aspose.Pdf.Drawing;` (6/393 files)
+- `using Aspose.Pdf.Annotations;` (5/393 files)
+- `using Aspose.Pdf.Facades;` (1/393 files)
+- `using Aspose.Pdf.LogicalStructure;` (1/393 files)
+- `using System;` (393/393 files)
+- `using System.IO;` (392/393 files)
+- `using System.Collections.Generic;` (15/393 files)
+- `using System.Text.Json;` (4/393 files)
+- `using System.Linq;` (2/393 files)
+- `using System.Xml.Linq;` (2/393 files)
+- `using System.Reflection;` (1/393 files)
+- `using System.Text;` (1/393 files)
 
 ## Common Code Pattern
 
@@ -49,40 +54,40 @@ using (Document doc = new Document("input.pdf"))
 
 | File | Title | Key APIs | Description |
 |------|-------|----------|-------------|
+| [add-an-empty-page-at-the-end-copy-its-cropbox-from...](./add-an-empty-page-at-the-end-copy-its-cropbox-from-page-38-then-delete-source-page-38-and-save-both-pdfs.cs) | Add An Empty Page At The End Copy Its Cropbox From Page 38 T... | `Rectangle` | Add An Empty Page At The End Copy Its Cropbox From Page 38 Then Delete Source Page 38 And Save Bo... |
+| [add-an-empty-page-at-the-end-then-move-it-to-desti...](./add-an-empty-page-at-the-end-then-move-it-to-destination-pdf-then-assign-its-cropbox-from-page-42-and-save-both-pdfs.cs) | Add An Empty Page At The End Then Move It To Destination Pdf... | `Rectangle` | Add An Empty Page At The End Then Move It To Destination Pdf Then Assign Its Cropbox From Page 42... |
 | [add-bates-numbering-to-pdf-pages](./add-bates-numbering-to-pdf-pages.cs) | Add Bates Numbering Stamp to PDF Pages | `Document`, `PageNumberStamp`, `FontRepository` | Shows how to insert a Bates numbering stamp that starts at 1000 with a dash separator on every pa... |
 | [add-bates-numbering-to-pdf-pages__v2](./add-bates-numbering-to-pdf-pages__v2.cs) | Add Bates Numbering to PDF Pages | `Document`, `AddStamp`, `TextStamp` | Shows how to insert year‑based Bates numbers (e.g., 2026‑0001) on each page of a PDF using Aspose... |
 | [add-bates-numbering-with-custom-prefix-suffix](./add-bates-numbering-with-custom-prefix-suffix.cs) | Add Bates Numbering with Custom Prefix and Suffix to PDF | `Document`, `TextStamp`, `FindFont` | Demonstrates how to apply Bates numbering to every page of a PDF using Aspose.Pdf's TextStamp wit... |
 | [add-bates-numbering-with-prefix](./add-bates-numbering-with-prefix.cs) | Add Bates Numbering with Prefix to PDF Pages | `Document`, `FindFont`, `TextStamp` | Shows how to load a PDF, iterate over its pages, and apply an alphanumeric Bates number stamp (e.... |
+| [add-blank-page-and-retrieve-size](./add-blank-page-and-retrieve-size.cs) | Add Blank Page and Retrieve Its Size | `Document`, `Page`, `PageInfo` | Opens an existing PDF, appends a blank page, reads the page's default width and height, writes th... |
+| [add-blank-page-custom-size-rotation](./add-blank-page-custom-size-rotation.cs) | Add Blank Page with Custom Size and Rotation to PDF | `Document`, `Page`, `PageInfo` | Demonstrates how to open an existing PDF, add a new blank page, set its dimensions to 350 × 450 p... |
+| [add-blank-page-custom-size-rotation__v2](./add-blank-page-custom-size-rotation__v2.cs) | Add Blank Page with Custom Size and Rotation to PDF | `Document`, `Save`, `Page` | Shows how to open an existing PDF, add a new blank page, set its size to 450 × 600 points, rotate... |
+| [add-blank-page-custom-size](./add-blank-page-custom-size.cs) | Add Blank Page with Custom Size to PDF | `Document`, `Page`, `SetPageSize` | Shows how to open an existing PDF, add a new blank page, set its size to 500 × 500 points, and sa... |
+| [add-blank-page-delete-first-page](./add-blank-page-delete-first-page.cs) | Add Blank Page and Delete First Page in PDF | `Document`, `Pages`, `Add` | Demonstrates how to load a PDF, append a blank page, remove the original first page, and save the... |
+| [add-blank-page-move-to-index](./add-blank-page-move-to-index.cs) | Add Blank Page and Move It to Specific Position in PDF | `Document`, `Page`, `Add` | Demonstrates how to append an empty page to a PDF, then reposition that page to a given index and... |
+| [add-blank-page-resize-600x600](./add-blank-page-resize-600x600.cs) | Add Blank Page and Resize to 600×600 Points | `Document`, `Page`, `PageInfo` | Shows how to load a PDF, add a new blank page, read its default dimensions, set the page size to ... |
+| [add-blank-page-rotate-delete-pdf-page](./add-blank-page-rotate-delete-pdf-page.cs) | Add Blank Page, Rotate, and Delete PDF Page | `Document`, `Page`, `Rotation` | Shows how to load a PDF, add a blank page, rotate it 90 degrees clockwise, delete the original fi... |
+| [add-blank-page-rotate-delete-pdf](./add-blank-page-rotate-delete-pdf.cs) | Add Blank Page, Rotate It, and Delete a PDF Page | `Document`, `Page`, `Rotation` | Demonstrates how to load a PDF, append a blank page, rotate that page 90° clockwise, remove page ... |
+| [add-blank-page-to-pdf__v3](./add-blank-page-to-pdf__v3.cs) | Add Blank Page to PDF Document | `Document`, `Document(string)`, `Pages` | Demonstrates how to open an existing PDF, append a blank page at the end, and save the modified d... |
+| [add-blank-page-to-pdf__v4](./add-blank-page-to-pdf__v4.cs) | Add Blank Page to PDF | `Document`, `Pages`, `Add` | Shows how to load an existing PDF with Aspose.Pdf, insert a new blank page using Document.Pages.A... |
+| [add-blank-pages-and-get-sizes](./add-blank-pages-and-get-sizes.cs) | Add Blank Pages and Retrieve Their Sizes | `Document`, `Pages`, `Save` | Loads a PDF, appends three blank pages, writes the width and height of each new page to a text fi... |
+| [add-blank-pages-rotate-pdf](./add-blank-pages-rotate-pdf.cs) | Add Blank Pages and Rotate a PDF Page | `Document`, `Pages`, `Save` | The example loads an existing PDF, appends three blank pages, rotates the second added page by 90... |
+| [add-blank-pages-rotate-third](./add-blank-pages-rotate-third.cs) | Add Blank Pages and Rotate Third Page in PDF | `Document`, `Pages`, `Save` | Shows how to open an existing PDF, append three blank pages, rotate the third added page 90 degre... |
+| [add-blank-pages-to-pdf](./add-blank-pages-to-pdf.cs) | Add Blank Pages to PDF | `Document`, `Pages`, `Add` | Shows how to load an existing PDF, append three blank pages sequentially, and save the expanded d... |
+| [add-blank-pages-update-layout](./add-blank-pages-update-layout.cs) | Add Blank Pages and Update Layout in PDF | `Document`, `Page`, `Add` | Shows how to append blank pages to an existing PDF, reprocess paragraphs to refresh the layout, a... |
+| [add-blank-rotated-page-to-pdf](./add-blank-rotated-page-to-pdf.cs) | Add Blank Rotated Page to PDF | `Document`, `Save`, `Add` | Shows how to load an existing PDF, append a blank page, rotate it 90 degrees clockwise, and save ... |
 | [add-bold-uppercase-header-to-pdf-pages](./add-bold-uppercase-header-to-pdf-pages.cs) | Add Bold Header to Each PDF Page | `Document`, `Page`, `TextFragment` | Shows how to open a PDF, loop through all pages, and insert a bold uppercase header near the top ... |
 | [add-chapter-page-numbers-to-pdf](./add-chapter-page-numbers-to-pdf.cs) | Insert Chapter‑Prefixed Page Numbers into PDF | `Document`, `Page`, `TextFragment` | Demonstrates how to load a PDF with Aspose.Pdf, iterate through its pages, and add a custom "Chap... |
 | [add-curved-text-watermark-to-pdf-pages](./add-curved-text-watermark-to-pdf-pages.cs) | Add Curved Text Watermark to PDF Pages | `Document`, `Page`, `TextFragment` | Shows how to place a watermark that follows a cubic Bézier curve across each page of a PDF using ... |
 | [add-custom-page-numbers-to-pdf](./add-custom-page-numbers-to-pdf.cs) | Insert Custom Page Numbers into PDF | `Document`, `Page`, `TextFragment` | Shows how to add a "Page X of Y" footer to every page of a PDF using Aspose.Pdf. |
-| [add-generation-date-footer-to-pdf-pages](./add-generation-date-footer-to-pdf-pages.cs) | Add Generation Date Footer to PDF Pages | `Document`, `Page`, `TextFragment` | Shows how to load a PDF with Aspose.Pdf, create a TextFragment containing the current date, add i... |
-| [add-header-logo-image-to-pdf-pages](./add-header-logo-image-to-pdf-pages.cs) | Add Header Logo to PDF Pages | `Document`, `ImageStamp`, `Page` | Shows how to insert a left‑aligned logo image as a header on every page of a PDF using Aspose.Pdf. |
-| [add-header-to-first-pdf-page](./add-header-to-first-pdf-page.cs) | Add Text Header to First PDF Page Using MarginInfo | `Document`, `MarginInfo`, `Page` | Demonstrates how to configure page margins and place a styled text fragment as a header on the fi... |
-| [add-html-header-to-first-three-pdf-pages](./add-html-header-to-first-three-pdf-pages.cs) | Add HTML Header with CSS to First Three PDF Pages | `Document`, `Page`, `HtmlFragment` | Demonstrates how to insert an HTML fragment containing CSS‑styled header text into the first thre... |
-| [add-image-footer-to-pdf-pages](./add-image-footer-to-pdf-pages.cs) | Add Image Footer with Opacity to PDF Pages | `Document`, `ImageStamp`, `AddStamp` | Demonstrates how to add an image footer with 30% opacity to every page of a PDF using Aspose.Pdf. |
-| [add-image-footer-with-scaling-to-pdf-pages](./add-image-footer-with-scaling-to-pdf-pages.cs) | Add Scaled Footer Image to PDF Pages | `Document`, `Page`, `ImageStamp` | Shows how to insert a footer image on every page of a PDF, scaling it to 50% of the page width an... |
-| [add-image-watermark-with-opacity-to-pdf-pages](./add-image-watermark-with-opacity-to-pdf-pages.cs) | Add Image Watermark with 20% Opacity to PDF Pages | `Document`, `ImageStamp`, `AddStamp` | Demonstrates how to overlay a semi‑transparent PNG image as a watermark on every page of a PDF us... |
-| [add-lightgray-background-to-pdf-pages](./add-lightgray-background-to-pdf-pages.cs) | Add LightGray Background to All PDF Pages | `Document`, `Page`, `Save` | Demonstrates how to apply a LightGray background color to every page of a PDF using Aspose.Pdf fo... |
-| [add-multiple-empty-pages-to-pdf](./add-multiple-empty-pages-to-pdf.cs) | Add Multiple Empty Pages Sequentially to PDF | `Document`, `Document(string)`, `PageCollection` | Shows how to load a PDF with Aspose.Pdf, iterate over a list of page counts, add the specified nu... |
-| [add-page-numbers-to-even-pdf-pages](./add-page-numbers-to-even-pdf-pages.cs) | Add Page Numbers to Even PDF Pages | `Document`, `Page`, `TextFragment` | Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and insert page numbers only ... |
-| [add-page-numbers-to-odd-pdf-pages](./add-page-numbers-to-odd-pdf-pages.cs) | Add Page Numbers to Odd PDF Pages | `Document`, `TextFragment`, `Position` | Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and add a page number text fr... |
-| [add-page-numbers-to-pdf](./add-page-numbers-to-pdf.cs) | Add Centered Page Numbers to PDF | `Document`, `AddStamp`, `TextStamp` | Demonstrates how to add a centered page‑number stamp to each page of a PDF using Aspose.Pdf. |
-| [add-page-numbers-with-custom-embedded-font](./add-page-numbers-with-custom-embedded-font.cs) | Insert Page Numbers with Custom Embedded Font | `Document`, `Page`, `TextFragment` | Demonstrates how to add page numbers to each PDF page using a TrueType font loaded from an extern... |
-| [add-repeating-image-watermark-to-pdf-pages](./add-repeating-image-watermark-to-pdf-pages.cs) | Add Repeating Image Watermark to PDF Pages | `Document`, `Page`, `ImageStamp` | Shows how to load an image, convert its size to PDF points, and stamp it repeatedly in a grid pat... |
-| [add-roman-numeral-page-numbers](./add-roman-numeral-page-numbers.cs) | Add Roman Numeral Page Numbers to PDF | `Document`, `Page`, `TextFragment` | Shows how to load a PDF with Aspose.Pdf, convert page indices to Roman numerals, and insert them ... |
-| [add-rotated-image-watermark-to-pdf-pages](./add-rotated-image-watermark-to-pdf-pages.cs) | Add Rotated Image Watermark to PDF Pages | `Document`, `Page`, `ImageStamp` | Shows how to place a semi‑transparent image watermark, rotated 45°, scaled to half the page size ... |
-| [add-semi-transparent-text-watermark](./add-semi-transparent-text-watermark.cs) | Add Semi-Transparent Text Watermark to PDF Pages | `Document`, `TextStamp`, `TextState` | Shows how to open a PDF with Aspose.Pdf, create a semi‑transparent TextStamp, configure its font ... |
-| [add-superscript-page-numbers-to-pdf](./add-superscript-page-numbers-to-pdf.cs) | Add Superscript Footnote Page Numbers to PDF | `Document`, `Page`, `TextFragment` | Loads a PDF, iterates through each page, and inserts a superscript‑styled page number as a footno... |
-| [add-year-text-watermark-to-pdf](./add-year-text-watermark-to-pdf.cs) | Add Yearly Text Watermark to PDF Pages | `Document`, `TextStamp`, `AddStamp` | Shows how to create a text watermark that includes the current year and apply it to every page of... |
-| [adjust-pdf-bleedbox-for-printer-specs](./adjust-pdf-bleedbox-for-printer-specs.cs) | Adjust BleedBox for Printer Bleed in PDF | `Document`, `Page`, `Rectangle` | Loads a PDF, expands each page's BleedBox by a 5 mm margin (converted to points) to meet printer ... |
-| [append-empty-a4-page-to-pdf](./append-empty-a4-page-to-pdf.cs) | Append Empty A4 Page to PDF | `Document`, `Page`, `PageSize` | Shows how to load a PDF with Aspose.Pdf, add a new blank A4‑sized page at the end of the document... |
-| [append-page-to-pdf](./append-page-to-pdf.cs) | Append a Page from One PDF to Another | `Document`, `PageCollection`, `Add` | Demonstrates loading two PDF files and appending a page from the source PDF to the end of the tar... |
-| ... | | | *and 67 more files* |
+| [add-custom-sized-blank-page-to-pdf](./add-custom-sized-blank-page-to-pdf.cs) | Add Custom Sized Blank Page to PDF | `Document`, `Page`, `Save` | Demonstrates loading an existing PDF, adding a new blank page, setting its dimensions to 500 × 70... |
+| [add-custom-sized-page-to-pdf](./add-custom-sized-page-to-pdf.cs) | Add Custom-Sized Page to PDF | `Document`, `Page`, `PageInfo` | The example opens (or creates) a PDF, adds a new page, sets its dimensions to 600 × 800 points, a... |
+| [add-custom-sized-rotated-blank-page](./add-custom-sized-rotated-blank-page.cs) | Add Custom Sized Rotated Blank Page to PDF | `Document`, `Page`, `SetPageSize` | Demonstrates how to open an existing PDF, append a new blank page with a custom size, rotate it 9... |
+| ... | | | *and 363 more files* |
 
 ## Category Statistics
-- Total examples: 97
+- Total examples: 393
 
 ## Category-Specific Tips
 
@@ -122,5 +127,5 @@ using (Document doc = new Document("input.pdf"))
 - Review code examples in this folder for pages patterns
 
 <!-- AUTOGENERATED:START -->
-Updated: 2026-11-13 | Run: `20261113_000806_afb7ad`
+Updated: 2026-12-06 | Run: `20261206_201846_d786e6`
 <!-- AUTOGENERATED:END -->

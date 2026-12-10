@@ -1,0 +1,141 @@
+# Graphs
+
+> **Graphs** in PDF using C# / .NET -- **122** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `graphs`
+- Examples: 122
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`add-arc-to-pdf-graph.cs`](./add-arc-to-pdf-graph.cs) -- Add arc to pdf graph
+- [`add-arc-to-pdf.cs`](./add-arc-to-pdf.cs) -- Add arc to pdf
+- [`add-blue-circle-with-text-to-pdf.cs`](./add-blue-circle-with-text-to-pdf.cs) -- Add blue circle with text to pdf
+- [`add-blue-dashed-line-to-pdf-graph.cs`](./add-blue-dashed-line-to-pdf-graph.cs) -- Add blue dashed line to pdf graph
+- [`add-bordered-graph-to-pdf.cs`](./add-bordered-graph-to-pdf.cs) -- Add bordered graph to pdf
+- [`add-circle-green-border-yellow-fill.cs`](./add-circle-green-border-yellow-fill.cs) -- Add circle green border yellow fill
+- [`add-circle-no-fill-to-pdf.cs`](./add-circle-no-fill-to-pdf.cs) -- Add circle no fill to pdf
+- [`add-circle-to-pdf.cs`](./add-circle-to-pdf.cs) -- Add circle to pdf
+- [`add-circle-with-border-to-pdf.cs`](./add-circle-with-border-to-pdf.cs) -- Add circle with border to pdf
+- [`add-cyan-circle-to-pdf.cs`](./add-cyan-circle-to-pdf.cs) -- Add cyan circle to pdf
+- [`add-dashed-lines-graph-pdf.cs`](./add-dashed-lines-graph-pdf.cs) -- Add dashed lines graph pdf
+- [`add-diagonal-line-to-pdf.cs`](./add-diagonal-line-to-pdf.cs) -- Add diagonal line to pdf
+- [`add-gold-dashed-line-to-graph-pdf.cs`](./add-gold-dashed-line-to-graph-pdf.cs) -- Add gold dashed line to graph pdf
+- [`add-gold-filled-curve-no-border.cs`](./add-gold-filled-curve-no-border.cs) -- Add gold filled curve no border
+- [`add-graph-border-blue-line-pdf.cs`](./add-graph-border-blue-line-pdf.cs) -- Add graph border blue line pdf
+- [`add-green-dashed-line-to-pdf-graph.cs`](./add-green-dashed-line-to-pdf-graph.cs) -- Add green dashed line to pdf graph
+- [`add-lime-filled-arc-with-olive-border.cs`](./add-lime-filled-arc-with-olive-border.cs) -- Add lime filled arc with olive border
+- [`add-magenta-border-circle-to-pdf.cs`](./add-magenta-border-circle-to-pdf.cs) -- Add magenta border circle to pdf
+- [`add-magenta-curve-to-pdf-graph.cs`](./add-magenta-curve-to-pdf-graph.cs) -- Add magenta curve to pdf graph
+- [`add-magenta-filled-curve-no-border.cs`](./add-magenta-filled-curve-no-border.cs) -- Add magenta filled curve no border
+- [`add-maroon-dashed-line-to-pdf-graph.cs`](./add-maroon-dashed-line-to-pdf-graph.cs) -- Add maroon dashed line to pdf graph
+- [`add-maroon-dashed-line-to-pdf-graph__v2.cs`](./add-maroon-dashed-line-to-pdf-graph__v2.cs) -- Add maroon dashed line to pdf graph  v2
+- [`add-maroon-line-shape-to-pdf.cs`](./add-maroon-line-shape-to-pdf.cs) -- Add maroon line shape to pdf
+- [`add-navy-dashed-line-to-graph.cs`](./add-navy-dashed-line-to-graph.cs) -- Add navy dashed line to graph
+- [`add-olive-dashed-line-to-pdf-graph.cs`](./add-olive-dashed-line-to-pdf-graph.cs) -- Add olive dashed line to pdf graph
+- [`add-pink-dashed-line-to-pdf-graph.cs`](./add-pink-dashed-line-to-pdf-graph.cs) -- Add pink dashed line to pdf graph
+- [`add-pink-filled-curve-gray-outline.cs`](./add-pink-filled-curve-gray-outline.cs) -- Add pink filled curve gray outline
+- [`add-positioned-orange-rectangle.cs`](./add-positioned-orange-rectangle.cs) -- Add positioned orange rectangle
+- [`add-red-filled-curve-with-border.cs`](./add-red-filled-curve-with-border.cs) -- Add red filled curve with border
+- [`add-teal-dashed-line-to-pdf-graph.cs`](./add-teal-dashed-line-to-pdf-graph.cs) -- Add teal dashed line to pdf graph
+- [`add-teal-dashed-line-to-pdf-graph__v2.cs`](./add-teal-dashed-line-to-pdf-graph__v2.cs) -- Add teal dashed line to pdf graph  v2
+- [`add-teal-filled-curve-no-border.cs`](./add-teal-filled-curve-no-border.cs) -- Add teal filled curve no border
+- [`add-teal-filled-curve-no-border__v2.cs`](./add-teal-filled-curve-no-border__v2.cs) -- Add teal filled curve no border  v2
+- [`add-teal-filled-curve-no-border__v3.cs`](./add-teal-filled-curve-no-border__v3.cs) -- Add teal filled curve no border  v3
+- [`add-yellow-filled-curve-black-outline.cs`](./add-yellow-filled-curve-black-outline.cs) -- Add yellow filled curve black outline
+- [`alpha-transparent-rectangles-graph.cs`](./alpha-transparent-rectangles-graph.cs) -- Alpha transparent rectangles graph
+- [`create-250x250-graph-teal-dashed-line.cs`](./create-250x250-graph-teal-dashed-line.cs) -- Create 250x250 graph teal dashed line
+- [`create-300x300-graph-teal-dashed-line.cs`](./create-300x300-graph-teal-dashed-line.cs) -- Create 300x300 graph teal dashed line
+- [`create-blue-to-green-gradient-rectangle-pdf.cs`](./create-blue-to-green-gradient-rectangle-pdf.cs) -- Create blue to green gradient rectangle pdf
+- [`create-circle-orange-stroke-pdf.cs`](./create-circle-orange-stroke-pdf.cs) -- Create circle orange stroke pdf
+- [`create-circle-with-text-pdf.cs`](./create-circle-with-text-pdf.cs) -- Create circle with text pdf
+- [`create-cyan-curve-with-border.cs`](./create-cyan-curve-with-border.cs) -- Create cyan curve with border
+- [`create-cyan-ellipse-with-black-border-pdf.cs`](./create-cyan-ellipse-with-black-border-pdf.cs) -- Create cyan ellipse with black border pdf
+- [`create-drawing-graph-pdf.cs`](./create-drawing-graph-pdf.cs) -- Create drawing graph pdf
+- [`create-drawing-graph-with-arc-and-circle.cs`](./create-drawing-graph-with-arc-and-circle.cs) -- Create drawing graph with arc and circle
+- [`create-filled-pink-arc.cs`](./create-filled-pink-arc.cs) -- Create filled pink arc
+- [`create-gradient-ellipse-pdf.cs`](./create-gradient-ellipse-pdf.cs) -- Create gradient ellipse pdf
+- [`create-graph-cyan-curve-border.cs`](./create-graph-cyan-curve-border.cs) -- Create graph cyan curve border
+- [`create-graph-cyan-filled-curve-black-outline.cs`](./create-graph-cyan-filled-curve-black-outline.cs) -- Create graph cyan filled curve black outline
+- [`create-graph-teal-curve-border.cs`](./create-graph-teal-curve-border.cs) -- Create graph teal curve border
+- [`create-graph-with-border-and-curve.cs`](./create-graph-with-border-and-curve.cs) -- Create graph with border and curve
+- [`create-graph-with-dashed-lines.cs`](./create-graph-with-dashed-lines.cs) -- Create graph with dashed lines
+- [`create-graph-with-orange-curve.cs`](./create-graph-with-orange-curve.cs) -- Create graph with orange curve
+- [`create-pdf-bar-chart-navy-dashed-line.cs`](./create-pdf-bar-chart-navy-dashed-line.cs) -- Create pdf bar chart navy dashed line
+- [`create-pdf-blue-curve-graph.cs`](./create-pdf-blue-curve-graph.cs) -- Create pdf blue curve graph
+- [`create-pdf-blue-dashed-line-graph.cs`](./create-pdf-blue-dashed-line-graph.cs) -- Create pdf blue dashed line graph
+- [`create-pdf-blue-ellipse-with-text.cs`](./create-pdf-blue-ellipse-with-text.cs) -- Create pdf blue ellipse with text
+- [`create-pdf-bordered-green-rectangle.cs`](./create-pdf-bordered-green-rectangle.cs) -- Create pdf bordered green rectangle
+- [`create-pdf-coral-dashed-line-graph.cs`](./create-pdf-coral-dashed-line-graph.cs) -- Create pdf coral dashed line graph
+- [`create-pdf-dashed-magenta-rectangle.cs`](./create-pdf-dashed-magenta-rectangle.cs) -- Create pdf dashed magenta rectangle
+- [`create-pdf-gold-dashed-line-graph.cs`](./create-pdf-gold-dashed-line-graph.cs) -- Create pdf gold dashed line graph
+- [`create-pdf-graph-gold-dashed-line.cs`](./create-pdf-graph-gold-dashed-line.cs) -- Create pdf graph gold dashed line
+- [`create-pdf-graph-maroon-dashed-line.cs`](./create-pdf-graph-maroon-dashed-line.cs) -- Create pdf graph maroon dashed line
+- [`create-pdf-graph-red-dashed-line.cs`](./create-pdf-graph-red-dashed-line.cs) -- Create pdf graph red dashed line
+- [`create-pdf-graph-silver-dash-line.cs`](./create-pdf-graph-silver-dash-line.cs) -- Create pdf graph silver dash line
+- [`create-pdf-graph-zindex-5.cs`](./create-pdf-graph-zindex-5.cs) -- Create pdf graph zindex 5
+- [`create-pdf-locked-graph-shapes.cs`](./create-pdf-locked-graph-shapes.cs) -- Create pdf locked graph shapes
+- [`create-pdf-multiple-rectangles.cs`](./create-pdf-multiple-rectangles.cs) -- Create pdf multiple rectangles
+- [`create-pdf-red-rectangle-graph.cs`](./create-pdf-red-rectangle-graph.cs) -- Create pdf red rectangle graph
+- [`create-pdf-teal-dashed-line-graph.cs`](./create-pdf-teal-dashed-line-graph.cs) -- Create pdf teal dashed line graph
+- [`create-pdf-with-arc-circle-line.cs`](./create-pdf-with-arc-circle-line.cs) -- Create pdf with arc circle line
+- [`create-pdf-with-circles-graph.cs`](./create-pdf-with-circles-graph.cs) -- Create pdf with circles graph
+- [`create-pdf-with-colored-arcs.cs`](./create-pdf-with-colored-arcs.cs) -- Create pdf with colored arcs
+- [`create-pdf-with-custom-curve-graph.cs`](./create-pdf-with-custom-curve-graph.cs) -- Create pdf with custom curve graph
+- [`create-pdf-with-cyan-bezier-curve.cs`](./create-pdf-with-cyan-bezier-curve.cs) -- Create pdf with cyan bezier curve
+- [`create-pdf-with-dashed-bordered-ellipse.cs`](./create-pdf-with-dashed-bordered-ellipse.cs) -- Create pdf with dashed bordered ellipse
+- [`create-pdf-with-dashed-graph-border.cs`](./create-pdf-with-dashed-graph-border.cs) -- Create pdf with dashed graph border
+- [`create-pdf-with-dashed-line-graph.cs`](./create-pdf-with-dashed-line-graph.cs) -- Create pdf with dashed line graph
+- [`create-pdf-with-dashed-line-graph__v2.cs`](./create-pdf-with-dashed-line-graph__v2.cs) -- Create pdf with dashed line graph  v2
+- [`create-pdf-with-dual-color-curves.cs`](./create-pdf-with-dual-color-curves.cs) -- Create pdf with dual color curves
+- [`create-pdf-with-filled-curve.cs`](./create-pdf-with-filled-curve.cs) -- Create pdf with filled curve
+- [`create-pdf-with-gold-dashed-line-graph.cs`](./create-pdf-with-gold-dashed-line-graph.cs) -- Create pdf with gold dashed line graph
+- [`create-pdf-with-graph-black-dashed-line.cs`](./create-pdf-with-graph-black-dashed-line.cs) -- Create pdf with graph black dashed line
+- [`create-pdf-with-graph-rectangle.cs`](./create-pdf-with-graph-rectangle.cs) -- Create pdf with graph rectangle
+- [`create-pdf-with-green-dashed-line-graph.cs`](./create-pdf-with-green-dashed-line-graph.cs) -- Create pdf with green dashed line graph
+- [`create-pdf-with-green-filled-curve.cs`](./create-pdf-with-green-filled-curve.cs) -- Create pdf with green filled curve
+- [`create-pdf-with-green-red-curves.cs`](./create-pdf-with-green-red-curves.cs) -- Create pdf with green red curves
+- [`create-pdf-with-magenta-rectangle.cs`](./create-pdf-with-magenta-rectangle.cs) -- Create pdf with magenta rectangle
+- [`create-pdf-with-red-bezier-curve.cs`](./create-pdf-with-red-bezier-curve.cs) -- Create pdf with red bezier curve
+- [`create-pdf-with-red-curve-graph.cs`](./create-pdf-with-red-curve-graph.cs) -- Create pdf with red curve graph
+- [`create-pdf-with-simple-curve-graph.cs`](./create-pdf-with-simple-curve-graph.cs) -- Create pdf with simple curve graph
+- [`create-pdf-with-two-colored-curves.cs`](./create-pdf-with-two-colored-curves.cs) -- Create pdf with two colored curves
+- [`create-pdf-with-yellow-ellipse.cs`](./create-pdf-with-yellow-ellipse.cs) -- Create pdf with yellow ellipse
+- [`create-pdf-with-yellow-filled-curve.cs`](./create-pdf-with-yellow-filled-curve.cs) -- Create pdf with yellow filled curve
+- [`create-pdf-with-yellow-rectangle.cs`](./create-pdf-with-yellow-rectangle.cs) -- Create pdf with yellow rectangle
+- [`create-transparent-rectangle-pdf-graph.cs`](./create-transparent-rectangle-pdf-graph.cs) -- Create transparent rectangle pdf graph
+- [`create-transparent-red-ellipse.cs`](./create-transparent-red-ellipse.cs) -- Create transparent red ellipse
+- [`draw-arc-red-border-blue-fill.cs`](./draw-arc-red-border-blue-fill.cs) -- Draw arc red border blue fill
+- [`draw-triangle-graph-pdf.cs`](./draw-triangle-graph-pdf.cs) -- Draw triangle graph pdf
+- [`fill-arc-with-green-color.cs`](./fill-arc-with-green-color.cs) -- Fill arc with green color
+- [`fill-circle-with-purple-color.cs`](./fill-circle-with-purple-color.cs) -- Fill circle with purple color
+- [`filled-cyan-orange-curves-pdf.cs`](./filled-cyan-orange-curves-pdf.cs) -- Filled cyan orange curves pdf
+- [`gradient-border-ellipse-pdf.cs`](./gradient-border-ellipse-pdf.cs) -- Gradient border ellipse pdf
+- [`gradient-cyan-magenta-rectangle-pdf.cs`](./gradient-cyan-magenta-rectangle-pdf.cs) -- Gradient cyan magenta rectangle pdf
+- [`gray-filled-graph-no-border.cs`](./gray-filled-graph-no-border.cs) -- Gray filled graph no border
+- [`insert-gray-line-into-pdf.cs`](./insert-gray-line-into-pdf.cs) -- Insert gray line into pdf
+- [`magenta-dashed-ellipse-pdf.cs`](./magenta-dashed-ellipse-pdf.cs) -- Magenta dashed ellipse pdf
+- [`magenta-filled-curve-no-border.cs`](./magenta-filled-curve-no-border.cs) -- Magenta filled curve no border
+- [`multi-gradient-ellipses-pdf.cs`](./multi-gradient-ellipses-pdf.cs) -- Multi gradient ellipses pdf
+- [`olive-dash-phase14-line-graph.cs`](./olive-dash-phase14-line-graph.cs) -- Olive dash phase14 line graph
+- [`orange-filled-curve-gray-outline.cs`](./orange-filled-curve-gray-outline.cs) -- Orange filled curve gray outline
+- [`orange-filled-curve-no-border.cs`](./orange-filled-curve-no-border.cs) -- Orange filled curve no border
+- [`positioned-graph-with-shapes.cs`](./positioned-graph-with-shapes.cs) -- Positioned graph with shapes
+- [`set-arc-color-blue-graph.cs`](./set-arc-color-blue-graph.cs) -- Set arc color blue graph
+- [`set-graph-border-navy.cs`](./set-graph-border-navy.cs) -- Set graph border navy
+- [`set-graph-border-to-red-and-save-pdf.cs`](./set-graph-border-to-red-and-save-pdf.cs) -- Set graph border to red and save pdf
+- [`silver-dashed-line-graph-pdf.cs`](./silver-dashed-line-graph-pdf.cs) -- Silver dashed line graph pdf
+- [`transparent-blue-ellipse-graph.cs`](./transparent-blue-ellipse-graph.cs) -- Transparent blue ellipse graph
+- [`transparent-border-ellipse.cs`](./transparent-border-ellipse.cs) -- Transparent border ellipse
+- [`two-graphs-colored-rectangles.cs`](./two-graphs-colored-rectangles.cs) -- Two graphs colored rectangles
+- [`vertical-gradient-rectangle-pdf.cs`](./vertical-gradient-rectangle-pdf.cs) -- Vertical gradient rectangle pdf
+- [`violet-dashed-line-graph.cs`](./violet-dashed-line-graph.cs) -- Violet dashed line graph
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.

@@ -1,0 +1,608 @@
+{
+  "category": "fonts",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-03T05:41:16Z",
+  "examples": {
+    "create-pdf-with-embedded-system-font": {
+      "title": "Create PDF with Embedded System Font",
+      "filename": "create-pdf-with-embedded-system-font.cs",
+      "description": "Shows how to embed a system font such as Arial into a PDF using Aspose.Pdf and save the resulting document.",
+      "tags": [
+        "pdf",
+        "font-embedding",
+        "system-font",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.Font",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71379"
+    },
+    "subset-all-fonts-pdf": {
+      "title": "Subset All Fonts in a PDF Document",
+      "filename": "subset-all-fonts-pdf.cs",
+      "description": "Creates a PDF, adds a text fragment, then uses FontUtilities.SubsetFonts with SubsetAllFonts to embed only the glyphs actually used before saving the file.",
+      "tags": [
+        "fonts",
+        "subset",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.FontUtilities.SubsetFonts",
+        "Aspose.Pdf.FontSubsetStrategy"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71380"
+    },
+    "extract-font-names-from-pdf": {
+      "title": "Extract Font Names from PDF",
+      "filename": "extract-font-names-from-pdf.cs",
+      "description": "Loads a PDF file, retrieves all fonts used in the document via FontUtilities.GetAllFonts, and writes each font name to a text file.",
+      "tags": [
+        "fonts",
+        "pdf",
+        "aspose",
+        "font-extraction",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.FontUtilities",
+        "Aspose.Pdf.Document.FontUtilities.GetAllFonts",
+        "Aspose.Pdf.FontInfo",
+        "Aspose.Pdf.FontInfo.FontName"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71381"
+    },
+    "create-pdf-subset-helvetica-font": {
+      "title": "Create PDF with Subset Helvetica Font",
+      "filename": "create-pdf-subset-helvetica-font.cs",
+      "description": "Demonstrates how to embed a subset of the Helvetica font (via an Arial TTF substitution) into a PDF, add a page with text, and save the document using Aspose.Pdf.",
+      "tags": [
+        "font-subsetting",
+        "font-embedding",
+        "pdf-creation",
+        "aspose-pdf",
+        "helvetica"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.Text.SimpleFontSubstitution",
+        "Aspose.Pdf.Text.Font",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71393"
+    },
+    "create-pdf-mixed-embedded-fonts": {
+      "title": "Create PDF with Mixed Embedded Fonts",
+      "filename": "create-pdf-mixed-embedded-fonts.cs",
+      "description": "Demonstrates how to create a PDF, add a page, insert TextFragments using different fonts (Arial, Times New Roman, and a custom TrueType font), embed those fonts, and save the document as MixedFonts.pdf.",
+      "tags": [
+        "fonts",
+        "embedding",
+        "textfragment",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.FontRepository.OpenFont",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71396"
+    },
+    "create-rtl-pdf-with-embedded-font": {
+      "title": "Create RTL PDF with Embedded Font",
+      "filename": "create-rtl-pdf-with-embedded-font.cs",
+      "description": "Demonstrates how to generate a PDF with right‑to‑left reading direction, embed a TrueType font via substitution, and add Arabic text to a page.",
+      "tags": [
+        "rtl",
+        "font-embedding",
+        "pdf",
+        "aspnet",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Direction",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.FontRepository.Substitutions.Add",
+        "Aspose.Pdf.Font",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71398"
+    },
+    "extract-font-names-from-pdf__v2": {
+      "title": "Extract Font Names from PDF",
+      "filename": "extract-font-names-from-pdf__v2.cs",
+      "description": "Loads a PDF document, retrieves all fonts used via FontUtilities, and writes each font name to a text report.",
+      "tags": [
+        "fonts",
+        "pdf",
+        "font-extraction",
+        "report",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Load",
+        "Aspose.Pdf.FontUtilities",
+        "Aspose.Pdf.FontUtilities.GetAllFonts",
+        "Aspose.Pdf.FontInfo"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71399"
+    },
+    "add-verdana-text-to-pdf": {
+      "title": "Add Verdana Text to PDF",
+      "filename": "add-verdana-text-to-pdf.cs",
+      "description": "Shows how to create a PDF, add a page, insert a TextFragment, set its font to Verdana, and save the document.",
+      "tags": [
+        "pdf",
+        "font",
+        "verdana",
+        "textfragment",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71400"
+    },
+    "create-pdf-with-embedded-subset-font": {
+      "title": "Create PDF with Embedded Subset Font",
+      "filename": "create-pdf-with-embedded-subset-font.cs",
+      "description": "Demonstrates how to create a PDF, add a page, load an external TrueType font, apply it to a text fragment, and save the document with font subsetting (when enabled).",
+      "tags": [
+        "pdf",
+        "font-embedding",
+        "subset",
+        "text",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.Font",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71404"
+    },
+    "log-font-substitutions-while-saving-pdf": {
+      "title": "Log Font Substitutions While Saving PDF",
+      "filename": "log-font-substitutions-while-saving-pdf.cs",
+      "description": "Demonstrates how to attach the FontSubstitution event to a PDF document, capture original and substituted font names, write them to a log file, and save the document.",
+      "tags": [
+        "fonts",
+        "font-substitution",
+        "event",
+        "logging",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.FontSubstitution",
+        "Aspose.Pdf.FontSubstitutionInfo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71405"
+    },
+    "create-pdf-varied-text-embedded-font": {
+      "title": "Create PDF with Varied Text Sizes and Embedded Font",
+      "filename": "create-pdf-varied-text-embedded-font.cs",
+      "description": "The example creates a PDF document, adds a page, embeds the Arial font, and inserts three TextFragment objects with different font sizes at specific positions before saving the file as VariedText.pdf.",
+      "tags": [
+        "pdf",
+        "textfragment",
+        "font-embedding",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71408"
+    },
+    "create-pdf-ltr-calibri": {
+      "title": "Create PDF with LTR Direction and Calibri Font",
+      "filename": "create-pdf-ltr-calibri.cs",
+      "description": "Demonstrates how to create a PDF, set its reading direction to left‑to‑right, apply the Calibri font to text, and save the document.",
+      "tags": [
+        "pdf",
+        "font",
+        "direction",
+        "calibri",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71410"
+    },
+    "create-tagged-pdf-with-embedded-font": {
+      "title": "Create Tagged PDF with Embedded Font",
+      "filename": "create-tagged-pdf-with-embedded-font.cs",
+      "description": "Demonstrates how to generate a PDF, add a tagged Span element, embed a font, and save the document as a tagged PDF using Aspose.PDF.",
+      "tags": [
+        "tagged-pdf",
+        "font-embedding",
+        "span",
+        "structured-content",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.Tagged.SpanElement",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71412"
+    },
+    "extract-font-names-to-csv": {
+      "title": "Extract Font Names from PDF to CSV",
+      "filename": "extract-font-names-to-csv.cs",
+      "description": "Loads a PDF document, retrieves all fonts used via FontUtilities, and writes each font name to a CSV file.",
+      "tags": [
+        "pdf",
+        "fonts",
+        "csv",
+        "export",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.FontUtilities",
+        "Aspose.Pdf.Text.Font",
+        "Aspose.Pdf.Text.Font.FontName",
+        "Aspose.Pdf.FontUtilities.GetAllFonts"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71413"
+    },
+    "create-pdf-with-embedded-georgia-font": {
+      "title": "Create PDF with Embedded Georgia Font",
+      "filename": "create-pdf-with-embedded-georgia-font.cs",
+      "description": "Shows how to create a PDF, add a page, embed the Georgia font, and save the document as GeorgiaEmbedded.pdf.",
+      "tags": [
+        "pdf",
+        "font-embedding",
+        "georgia",
+        "text-fragment",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Font.IsEmbedded",
+        "Aspose.Pdf.Text.TextState.Font",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71416"
+    },
+    "log-font-substitutions-while-saving-pdf__v2": {
+      "title": "Log Font Substitutions While Saving PDF",
+      "filename": "log-font-substitutions-while-saving-pdf__v2.cs",
+      "description": "Shows how to attach a FontSubstitution event to a PDF document, record each substitution to a text file, and then save the PDF with the logged details.",
+      "tags": [
+        "font-substitution",
+        "event",
+        "logging",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.FontSubstitution",
+        "Aspose.Pdf.Text.TextAbsorber",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71419"
+    },
+    "create-pdf-embedded-subsetted-tahoma-font": {
+      "title": "Create PDF with Embedded Subsetted Tahoma Font",
+      "filename": "create-pdf-embedded-subsetted-tahoma-font.cs",
+      "description": "Demonstrates how to generate a PDF, add a page, embed the Tahoma font, enable subsetting, and save the document as TahomaSubset.pdf.",
+      "tags": [
+        "pdf",
+        "font-embedding",
+        "subset",
+        "tahoma",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Text.Font",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState.Font",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71422"
+    },
+    "create-tagged-pdf-with-span-and-font-list": {
+      "title": "Create Tagged PDF with Span and Export Font List",
+      "filename": "create-tagged-pdf-with-span-and-font-list.cs",
+      "description": "Demonstrates how to generate a PDF, add a tagged Span element using BDC, and extract all fonts used in the document to a text file.",
+      "tags": [
+        "tagged-pdf",
+        "span",
+        "fonts",
+        "accessibility",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.SpanElement",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Document.FontUtilities.GetAllFonts"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71424"
+    },
+    "create-pdf-with-embedded-courier-font": {
+      "title": "Create PDF with Embedded Courier Font",
+      "filename": "create-pdf-with-embedded-courier-font.cs",
+      "description": "Shows how to generate a PDF, add a page, insert a TextFragment using the Courier font, embed the font, and save the document.",
+      "tags": [
+        "pdf",
+        "font",
+        "embedding",
+        "courier",
+        "textfragment"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Text.Font.IsEmbedded",
+        "Aspose.Pdf.Text.TextState.Font",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71426"
+    },
+    "create-pdf-hidden-toolbar-embedded-font": {
+      "title": "Create PDF with Hidden Toolbar and Embedded Font",
+      "filename": "create-pdf-hidden-toolbar-embedded-font.cs",
+      "description": "Demonstrates how to generate a PDF, hide the viewer toolbar, embed a TrueType font, add a text fragment, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "viewer-preferences",
+        "font-embedding",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.Font",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71428"
+    },
+    "load-pdf-set-duplex-export-font-list": {
+      "title": "Load PDF, Set Duplex Mode, and Export Font List",
+      "filename": "load-pdf-set-duplex-export-font-list.cs",
+      "description": "The example loads a PDF, optionally sets duplex printing to flip long edge, saves the modified document, and writes a list of all fonts used (including embedding and subset information) to a text file.",
+      "tags": [
+        "pdf",
+        "fonts",
+        "duplex",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.FontUtilities",
+        "Aspose.Pdf.Text.Font",
+        "Aspose.Pdf.Duplex"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71429"
+    },
+    "create-pdf-with-symbol-font": {
+      "title": "Create PDF with Symbol Font Text",
+      "filename": "create-pdf-with-symbol-font.cs",
+      "description": "Shows how to create a PDF document, add a page, set the built‑in Symbol font for a TextFragment, and save the file as SymbolText.pdf.",
+      "tags": [
+        "pdf",
+        "symbol-font",
+        "textfragment",
+        "font",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Text.TextState"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71431"
+    },
+    "create-pdf-embedded-font-hide-menubar": {
+      "title": "Create PDF with Embedded Font and Hide Menubar",
+      "filename": "create-pdf-embedded-font-hide-menubar.cs",
+      "description": "Demonstrates how to create a PDF, embed a system font, add text, set the viewer preference to hide the menubar, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "font-embedding",
+        "viewer-preferences",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71435"
+    },
+    "extract-font-names-from-pdf__v3": {
+      "title": "Extract Font Names from PDF and Export to JSON",
+      "filename": "extract-font-names-from-pdf__v3.cs",
+      "description": "Loads a PDF, retrieves all fonts used in the document, writes the font names to a JSON file, and saves the original PDF unchanged.",
+      "tags": [
+        "fonts",
+        "pdf",
+        "json",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.FontUtilities",
+        "Aspose.Pdf.Text.Font",
+        "Aspose.Pdf.Text.FontUtilities.GetAllFonts",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71436"
+    },
+    "create-rtl-pdf-with-impact-font": {
+      "title": "Create RTL PDF with Impact Font",
+      "filename": "create-rtl-pdf-with-impact-font.cs",
+      "description": "Demonstrates how to create a PDF, set right‑to‑left reading direction, apply the Impact font to a text fragment, and save the document.",
+      "tags": [
+        "rtl",
+        "impact-font",
+        "aspose-pdf",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Direction",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Text.TextState"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-03T05:41:16Z",
+      "status": "verified",
+      "task_id": "71437"
+    }
+  }
+}

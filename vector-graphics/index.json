@@ -1,0 +1,824 @@
+{
+  "category": "vector-graphics",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-09T15:30:21Z",
+  "examples": {
+    "shift-vector-graphics-upward": {
+      "title": "Shift Vector Graphics Upward on PDF Page",
+      "filename": "shift-vector-graphics-upward.cs",
+      "description": "Loads a PDF, uses GraphicsAbsorber to capture vector graphics on the first page, moves each graphic 40 units upward by adjusting its transformation matrix, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphicsabsorber",
+        "matrix",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Drawing.Matrix",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73437"
+    },
+    "move-vector-graphics-on-pdf-page": {
+      "title": "Move Vector Graphics on PDF Page",
+      "filename": "move-vector-graphics-on-pdf-page.cs",
+      "description": "Loads a PDF, extracts all vector graphic elements from page 2 using GraphicsAbsorber, shifts each graphic 25 units to the right by updating its Position, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorber",
+        "position",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.Point",
+        "Aspose.Pdf.GraphicsAbsorber.Elements",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73438"
+    },
+    "remove-images-in-rectangle-from-pdf-page": {
+      "title": "Remove Images Inside a Rectangle from a PDF Page",
+      "filename": "remove-images-in-rectangle-from-pdf-page.cs",
+      "description": "The example loads a PDF, scans page 3 for image objects that are completely inside a defined rectangle (50,50,150,150), removes those images, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "image",
+        "rectangle",
+        "remove",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Drawing.Image",
+        "Aspose.Pdf.Drawing.Point",
+        "Aspose.Pdf.Page.Paragraphs.Remove",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73439"
+    },
+    "remove-graphics-in-rectangle-from-pdf-page": {
+      "title": "Delete Vector Graphics Within a Specified Rectangle on a PDF Page",
+      "filename": "remove-graphics-in-rectangle-from-pdf-page.cs",
+      "description": "Shows how to load a PDF, absorb vector graphics from page 4, select those intersecting a given rectangle, delete them from the page, and save the updated document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorption",
+        "page-manipulation",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Vector.GraphicElementCollection",
+        "Aspose.Pdf.Page.DeleteGraphics"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73440"
+    },
+    "remove-graphics-rectangle-from-pdf-page": {
+      "title": "Remove Graphics Within a Rectangle from a PDF Page",
+      "filename": "remove-graphics-rectangle-from-pdf-page.cs",
+      "description": "Demonstrates loading a PDF, using a GraphicsAbsorber to capture vector graphics on a specific page, and removing any graphic elements that intersect a defined rectangle before saving the document.",
+      "tags": [
+        "graphics",
+        "rectangle",
+        "pdf",
+        "absorption",
+        "removal"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.GraphicsAbsorber",
+        "Aspose.Pdf.GraphicsAbsorber.Visit",
+        "Aspose.Pdf.GraphicElement.Remove",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73441"
+    },
+    "move-first-vector-graphic-left": {
+      "title": "Move First Vector Graphic Left on PDF Page",
+      "filename": "move-first-vector-graphic-left.cs",
+      "description": "Demonstrates loading a PDF, using GraphicsAbsorber to capture vector graphics from page 6, shifting the first graphic 15 units to the left by adjusting its transformation matrix, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorber",
+        "transformation",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Vector.Matrix"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73442"
+    },
+    "copy-vector-graphics-page-7-to-page-8": {
+      "title": "Copy Vector Graphics from Page 7 to Page 8",
+      "filename": "copy-vector-graphics-page-7-to-page-8.cs",
+      "description": "Shows how to use Aspose.Pdf's GraphicsAbsorber to extract vector graphics from a specific page and add each graphic to another page with AddOnPage, then save the PDF.",
+      "tags": [
+        "graphics",
+        "vector",
+        "pdf",
+        "page-manipulation",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement.AddOnPage",
+        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73443"
+    },
+    "transfer-vector-graphics-page": {
+      "title": "Transfer Vector Graphics from One PDF Page to Another",
+      "filename": "transfer-vector-graphics-page.cs",
+      "description": "Shows how to extract vector graphics from a source page using GraphicsAbsorber and copy them to a target page within the same PDF document.",
+      "tags": [
+        "vector-graphics",
+        "graphics-absorber",
+        "page-manipulation",
+        "Aspose.Pdf",
+        "PDF"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Vector.GraphicElement.AddOnPage",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73444"
+    },
+    "copy-graphics-page-11-to-12": {
+      "title": "Copy Graphics from Page 11 to Page 12",
+      "filename": "copy-graphics-page-11-to-12.cs",
+      "description": "Demonstrates loading a PDF, extracting the drawing operators from page 11 and appending them to page 12, then saving the modified document.",
+      "tags": [
+        "pdf",
+        "graphics",
+        "copy",
+        "pages",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.Operator",
+        "Aspose.Pdf.Page.Contents",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73445"
+    },
+    "load-pdf-absorb-graphics-from-page-13-move-each-graphic-to-coordinates-100-200-by-setting-element.position-then-save": {
+      "title": "Load Pdf Absorb Graphics From Page 13 Move Each Graphic To Coordinates 100 200 By Setting Element.Position Then Save",
+      "filename": "load-pdf-absorb-graphics-from-page-13-move-each-graphic-to-coordinates-100-200-by-setting-element.position-then-save.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73446"
+    },
+    "move-vector-graphics-to-new-position": {
+      "title": "Move Vector Graphics to New Position on PDF Page",
+      "filename": "move-vector-graphics-to-new-position.cs",
+      "description": "Shows how to load a PDF, absorb all vector graphic elements from page 36 using GraphicsAbsorber, set each element's Position to (200,200), and save the updated document.",
+      "tags": [
+        "vector-graphics",
+        "graphics-absorber",
+        "pdf-manipulation",
+        "position",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Point",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73463"
+    },
+    "copy-vector-graphics-page-to-page": {
+      "title": "Copy Vector Graphics from One PDF Page to Another",
+      "filename": "copy-vector-graphics-page-to-page.cs",
+      "description": "Demonstrates how to extract vector graphics from page 37 of a PDF using GraphicsAbsorber and add them to page 38 with AddOnPage, then save the document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorber",
+        "page-copy",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement.AddOnPage",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73464"
+    },
+    "copy-page-graphics-to-another-page": {
+      "title": "Copy Page Graphics to Another PDF Page",
+      "filename": "copy-page-graphics-to-another-page.cs",
+      "description": "Demonstrates loading a PDF, extracting all content operators (graphics, images, text) from page 39 and appending them to page 40, then saving the modified document.",
+      "tags": [
+        "pdf",
+        "graphics",
+        "page-copy",
+        "aspose-pdf",
+        "content-operators"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.Operator",
+        "Aspose.Pdf.Page.Contents",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73465"
+    },
+    "delete-vector-graphics-rectangle-pdf": {
+      "title": "Delete Vector Graphics Within a Rectangle on a PDF Page",
+      "filename": "delete-vector-graphics-rectangle-pdf.cs",
+      "description": "The example loads a PDF, uses GraphicsAbsorber to collect vector graphics on page 43, selects those whose bounds lie completely inside a 25‑125 rectangle, removes them with DeleteGraphics, and saves the result.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorption",
+        "page-manipulation",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElementCollection",
+        "Aspose.Pdf.Page.DeleteGraphics"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73468"
+    },
+    "move-vector-graphics-upward": {
+      "title": "Move Vector Graphics Upward on a PDF Page",
+      "filename": "move-vector-graphics-upward.cs",
+      "description": "Shows how to shift vector‑graphic coordinates on page 42 of a PDF upward by 5 points using low‑level PDF operators with Aspose.Pdf.",
+      "tags": [
+        "vector-graphics",
+        "pdf-manipulation",
+        "coordinates",
+        "Aspose.Pdf",
+        "page-42"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Contents",
+        "Aspose.Pdf.Operators.MoveTo",
+        "Aspose.Pdf.Operators.LineTo",
+        "Aspose.Pdf.Operators.CurveTo",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73469"
+    },
+    "remove-intersecting-vector-graphics-page-45": {
+      "title": "Remove Vector Graphics Intersecting a Rectangle on Page 45",
+      "filename": "remove-intersecting-vector-graphics-page-45.cs",
+      "description": "Loads a PDF, uses GraphicsAbsorber to collect vector graphic elements from page 45, removes any graphics that intersect the rectangle (100,100,200,200), and saves the modified document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorber",
+        "element-removal",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73470"
+    },
+    "copy-page-graphics-to-another-page__v2": {
+      "title": "Copy Graphics Operators from One PDF Page to Another",
+      "filename": "copy-page-graphics-to-another-page__v2.cs",
+      "description": "Shows how to load a PDF, extract the drawing operators from page 46 and add them to page 47 using Aspose.Pdf, then save the updated document.",
+      "tags": [
+        "pdf",
+        "graphics",
+        "page",
+        "operators",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.Operator",
+        "Aspose.Pdf.Page.Contents",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73471"
+    },
+    "remove-graphics-inside-rectangle-page-14": {
+      "title": "Remove Vector Graphics Inside a Rectangle on PDF Page",
+      "filename": "remove-graphics-inside-rectangle-page-14.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, absorbing vector graphic elements from page 14, removing those that lie completely within a specified rectangle, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorption",
+        "element-removal",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.GraphicElement.Remove",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73447"
+    },
+    "delete-vector-graphics-from-pdf-page": {
+      "title": "Delete Vector Graphics from a PDF Page",
+      "filename": "delete-vector-graphics-from-pdf-page.cs",
+      "description": "Demonstrates how to use GraphicsAbsorber to collect vector graphic elements from a specific page and remove them with Page.DeleteGraphics, then save the modified PDF.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorber",
+        "delete-graphics",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElementCollection",
+        "Aspose.Pdf.Page.DeleteGraphics",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73448"
+    },
+    "remove-vector-graphics-rectangle-pdf": {
+      "title": "Remove Vector Graphics Inside a Specified Rectangle",
+      "filename": "remove-vector-graphics-rectangle-pdf.cs",
+      "description": "Demonstrates loading a PDF, using GraphicsAbsorber to collect vector graphic elements on page 16, filtering those fully contained in a given rectangle, removing them, and saving the modified document.",
+      "tags": [
+        "graphics",
+        "vector",
+        "pdf",
+        "rectangle",
+        "removal"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73449"
+    },
+    "shift-vector-graphics-page-17": {
+      "title": "Shift Vector Graphics on Page 17",
+      "filename": "shift-vector-graphics-page-17.cs",
+      "description": "Loads a PDF, extracts all vector graphics (Graph objects) from page 17, moves each graphic 20 units to the right, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "page-manipulation",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Page.Paragraphs",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73450"
+    },
+    "copy-vector-graphics-page-to-page__v2": {
+      "title": "Copy Vector Graphics from One PDF Page to Another",
+      "filename": "copy-vector-graphics-page-to-page__v2.cs",
+      "description": "Shows how to extract vector graphics from a source page using GraphicsAbsorber and add each graphic to a different page with AddOnPage, then save the modified PDF.",
+      "tags": [
+        "vector-graphics",
+        "pdf-manipulation",
+        "graphics-absorber",
+        "add-on-page",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Vector.GraphicElement.AddOnPage",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73451"
+    },
+    "copy-vector-graphics-page-to-page__v3": {
+      "title": "Copy Vector Graphics from One PDF Page to Another",
+      "filename": "copy-vector-graphics-page-to-page__v3.cs",
+      "description": "Loads a PDF, extracts all graphics operators from page 20 and adds them to page 21, then saves the modified document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "page-copy",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.OperatorCollection",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73452"
+    },
+    "copy-graphics-page-to-page": {
+      "title": "Copy Graphics from One PDF Page to Another",
+      "filename": "copy-graphics-page-to-page.cs",
+      "description": "Demonstrates loading a PDF, extracting the drawing operators from page 22 and appending them to page 23, then saving the modified document.",
+      "tags": [
+        "pdf",
+        "graphics",
+        "page-copy",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.Operator",
+        "Aspose.Pdf.Page.Contents",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73453"
+    },
+    "move-graphics-to-x-300": {
+      "title": "Move Graphics on PDF Page to X = 300",
+      "filename": "move-graphics-to-x-300.cs",
+      "description": "Loads a PDF, finds transformation matrix operators on page 24, changes the X translation to 300 while keeping Y unchanged, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "graphics",
+        "matrix",
+        "transformation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.Operator",
+        "Aspose.Pdf.Operators.ConcatenateMatrix",
+        "Aspose.Pdf.Page.Contents",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73454"
+    },
+    "delete-graphics-rectangle-pdf-page": {
+      "title": "Delete Graphics Within a Rectangle on a PDF Page",
+      "filename": "delete-graphics-rectangle-pdf-page.cs",
+      "description": "Demonstrates how to load a PDF, absorb all vector graphics on page 25, identify those intersecting a specified rectangle, delete the matching graphics, and save the modified document.",
+      "tags": [
+        "graphics",
+        "pdf",
+        "delete",
+        "rectangle",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElementCollection",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Page.DeleteGraphics",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73455"
+    },
+    "shift-page-graphics-downward": {
+      "title": "Shift Page Graphics Downward Using GraphicsAbsorber",
+      "filename": "shift-page-graphics-downward.cs",
+      "description": "Loads a PDF, absorbs all vector graphic elements on page 26, translates each graphic 10 units down using a transformation matrix (via reflection), and saves the updated document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorber",
+        "matrix-transform",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Vector.Matrix.Translate",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73456"
+    },
+    "copy-vector-graphics-page-to-page__v4": {
+      "title": "Copy Vector Graphics from One PDF Page to Another",
+      "filename": "copy-vector-graphics-page-to-page__v4.cs",
+      "description": "Demonstrates how to extract all vector graphics from page 27 of a PDF using GraphicsAbsorber and add them to page 28, then save the modified document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorber",
+        "page-copy",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement.AddOnPage",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73457"
+    },
+    "remove-graphics-inside-rectangle-page-35": {
+      "title": "Remove Graphics Inside a Rectangle from a Specific PDF Page",
+      "filename": "remove-graphics-inside-rectangle-page-35.cs",
+      "description": "Demonstrates how to absorb graphic elements on page 35 of a PDF, select those fully within a 0‑300 user‑space rectangle, delete them, and save the modified document.",
+      "tags": [
+        "graphics",
+        "absorption",
+        "deletion",
+        "pdf",
+        "page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElementCollection",
+        "Aspose.Pdf.Page.DeleteGraphics"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73462"
+    },
+    "remove-graphics-in-rectangle-from-pdf-page__v2": {
+      "title": "Remove Vector Graphics Inside a Rectangle on a PDF Page",
+      "filename": "remove-graphics-in-rectangle-from-pdf-page__v2.cs",
+      "description": "Loads a PDF, iterates over vector shapes on page 42, and deletes any shapes that are completely contained within the rectangle (10,10,110,110) before saving the updated document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "shape-removal",
+        "rectangle",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Shape",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73467"
+    },
+    "copy-graphics-page-29-to-30": {
+      "title": "Copy Graphics from One PDF Page to Another",
+      "filename": "copy-graphics-page-29-to-30.cs",
+      "description": "Demonstrates loading a PDF, extracting the graphic operators from page 29 and adding them to page 30, then saving the modified document.",
+      "tags": [
+        "pdf",
+        "graphics",
+        "page-copy",
+        "aspose-pdf",
+        "operators"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.Operator",
+        "Aspose.Pdf.Page.Contents",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73458"
+    },
+    "remove-vector-graphics-rectangle": {
+      "title": "Remove Vector Graphics Within a Rectangle on a PDF Page",
+      "filename": "remove-vector-graphics-rectangle.cs",
+      "description": "Shows how to load a PDF, absorb vector graphics on page 31, delete the graphics that intersect a defined rectangle, and save the modified document.",
+      "tags": [
+        "vector-graphics",
+        "graphics-absorber",
+        "pdf-manipulation",
+        "rectangle",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Vector.GraphicsAbsorber.Visit"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73459"
+    },
+    "copy-vector-graphics-page-32-to-33": {
+      "title": "Copy Vector Graphics from Page 32 to Page 33",
+      "filename": "copy-vector-graphics-page-32-to-33.cs",
+      "description": "Demonstrates how to absorb vector graphics (XForm objects) from one PDF page and add them to another page using Aspose.Pdf, then save the document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "xform",
+        "page-copy",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XForm",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Resources.Forms.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73460"
+    },
+    "move-graphics-on-pdf-page-34": {
+      "title": "Move Graphics on PDF Page 34",
+      "filename": "move-graphics-on-pdf-page-34.cs",
+      "description": "Demonstrates loading a PDF, using GraphicsAbsorber to capture vector graphics from a specific page, shifting each element's position, and saving the updated document.",
+      "tags": [
+        "graphics",
+        "vector",
+        "position",
+        "pdf",
+        "Aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Point",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Vector.GraphicsAbsorber.Visit"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73461"
+    },
+    "shift-vector-graphics-page-41": {
+      "title": "Shift Vector Graphics on a PDF Page",
+      "filename": "shift-vector-graphics-page-41.cs",
+      "description": "Shows how to load a PDF, extract all vector graphics from page 41 using GraphicsAbsorber, move them 30 points to the right by adjusting their transformation matrix, and save the updated document.",
+      "tags": [
+        "pdf",
+        "vector-graphics",
+        "graphics-absorber",
+        "translation",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Vector.GraphicsAbsorber",
+        "Aspose.Pdf.Vector.GraphicElement",
+        "Aspose.Pdf.Vector.Matrix",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T15:30:21Z",
+      "status": "verified",
+      "task_id": "73466"
+    }
+  }
+}

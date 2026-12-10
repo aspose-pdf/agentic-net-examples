@@ -1,0 +1,163 @@
+# Images
+
+> **Images** in PDF using C# / .NET -- **144** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+
+- Category: `images`
+- Examples: 144
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
+
+## Examples
+
+- [`add-dicom-image-to-pdf-page__v2.cs`](./add-dicom-image-to-pdf-page__v2.cs) -- Add dicom image to pdf page  v2
+- [`add-dicom-image-to-pdf-with-alt-text.cs`](./add-dicom-image-to-pdf-with-alt-text.cs) -- Add dicom image to pdf with alt text
+- [`add-dicom-image-to-pdf.cs`](./add-dicom-image-to-pdf.cs) -- Add dicom image to pdf
+- [`add-flipped-image-to-pdf-page-13.cs`](./add-flipped-image-to-pdf-page-13.cs) -- Add flipped image to pdf page 13
+- [`add-image-alt-text-to-pdf-export-markdown.cs`](./add-image-alt-text-to-pdf-export-markdown.cs) -- Add image alt text to pdf export markdown
+- [`add-image-fixed-width-to-pdf-page.cs`](./add-image-fixed-width-to-pdf-page.cs) -- Add image fixed width to pdf page
+- [`add-image-overlay-to-pdf-page.cs`](./add-image-overlay-to-pdf-page.cs) -- Add image overlay to pdf page
+- [`add-image-to-first-pdf-page.cs`](./add-image-to-first-pdf-page.cs) -- Add image to first pdf page
+- [`add-image-to-page-10-pdf.cs`](./add-image-to-page-10-pdf.cs) -- Add image to page 10 pdf
+- [`add-image-to-page-nine-preserve-size.cs`](./add-image-to-page-nine-preserve-size.cs) -- Add image to page nine preserve size
+- [`add-image-to-pdf-page-low-level-operators.cs`](./add-image-to-pdf-page-low-level-operators.cs) -- Add image to pdf page low level operators
+- [`add-image-to-pdf-page-low-level-operators__v2.cs`](./add-image-to-pdf-page-low-level-operators__v2.cs) -- Add image to pdf page low level operators  v2
+- [`add-image-to-pdf-using-low-level-graphics-operators.cs`](./add-image-to-pdf-using-low-level-graphics-operators.cs) -- Add image to pdf using low level graphics operators
+- [`add-image-watermark-to-pdf-page.cs`](./add-image-watermark-to-pdf-page.cs) -- Add image watermark to pdf page
+- [`add-image-with-alt-text-to-page-four.cs`](./add-image-with-alt-text-to-page-four.cs) -- Add image with alt text to page four
+- [`add-image-with-alt-text-to-pdf__v2.cs`](./add-image-with-alt-text-to-pdf__v2.cs) -- Add image with alt text to pdf  v2
+- [`add-image-with-gsave-grestore.cs`](./add-image-with-gsave-grestore.cs) -- Add image with gsave grestore
+- [`add-rotated-image-to-pdf-page.cs`](./add-rotated-image-to-pdf-page.cs) -- Add rotated image to pdf page
+- [`add-scaled-image-to-page-11.cs`](./add-scaled-image-to-page-11.cs) -- Add scaled image to page 11
+- [`add-scaled-image-to-pdf-page-14.cs`](./add-scaled-image-to-pdf-page-14.cs) -- Add scaled image to pdf page 14
+- [`add-scaled-image-to-pdf-page-3.cs`](./add-scaled-image-to-pdf-page-3.cs) -- Add scaled image to pdf page 3
+- [`add-scaled-image-to-pdf-page__v2.cs`](./add-scaled-image-to-pdf-page__v2.cs) -- Add scaled image to pdf page  v2
+- [`add-scaled-image-to-pdf-page__v3.cs`](./add-scaled-image-to-pdf-page__v3.cs) -- Add scaled image to pdf page  v3
+- [`add-stencil-mask-to-pdf-image.cs`](./add-stencil-mask-to-pdf-image.cs) -- Add stencil mask to pdf image
+- [`apply-scaling-transform-to-pdf-and-export-matrix.cs`](./apply-scaling-transform-to-pdf-and-export-matrix.cs) -- Apply scaling transform to pdf and export matrix
+- [`apply-scaling-transform-to-pdf-pages.cs`](./apply-scaling-transform-to-pdf-pages.cs) -- Apply scaling transform to pdf pages
+- [`apply-stencil-mask-to-all-images.cs`](./apply-stencil-mask-to-all-images.cs) -- Apply stencil mask to all images
+- [`apply-stencil-mask-to-pdf-images.cs`](./apply-stencil-mask-to-pdf-images.cs) -- Apply stencil mask to pdf images
+- [`average-image-position-to-csv.cs`](./average-image-position-to-csv.cs) -- Average image position to csv
+- [`calculate-pdf-image-areas.cs`](./calculate-pdf-image-areas.cs) -- Calculate pdf image areas
+- [`calculate-rotated-image-dimensions-in-pdf.cs`](./calculate-rotated-image-dimensions-in-pdf.cs) -- Calculate rotated image dimensions in pdf
+- [`calculate-total-image-coverage-area.cs`](./calculate-total-image-coverage-area.cs) -- Calculate total image coverage area
+- [`compress-pdf-images-quality-60.cs`](./compress-pdf-images-quality-60.cs) -- Compress pdf images quality 60
+- [`compute-average-horizontal-dpi-pdf.cs`](./compute-average-horizontal-dpi-pdf.cs) -- Compute average horizontal dpi pdf
+- [`compute-average-image-size-pdf-xml.cs`](./compute-average-image-size-pdf-xml.cs) -- Compute average image size pdf xml
+- [`count-embedded-images-in-pdf.cs`](./count-embedded-images-in-pdf.cs) -- Count embedded images in pdf
+- [`create-multi-page-pdf-with-dicom-images.cs`](./create-multi-page-pdf-with-dicom-images.cs) -- Create multi page pdf with dicom images
+- [`create-multi-page-pdf-with-dicom-images__v2.cs`](./create-multi-page-pdf-with-dicom-images__v2.cs) -- Create multi page pdf with dicom images  v2
+- [`create-multi-page-pdf-with-images-and-alt-text.cs`](./create-multi-page-pdf-with-images-and-alt-text.cs) -- Create multi page pdf with images and alt text
+- [`create-multi-page-pdf-with-images-and-alt-text__v2.cs`](./create-multi-page-pdf-with-images-and-alt-text__v2.cs) -- Create multi page pdf with images and alt text  v2
+- [`create-pdf-page-with-flate-compressed-image.cs`](./create-pdf-page-with-flate-compressed-image.cs) -- Create pdf page with flate compressed image
+- [`create-pdf-with-dicom-image.cs`](./create-pdf-with-dicom-image.cs) -- Create pdf with dicom image
+- [`create-pdf-with-image-alt-text.cs`](./create-pdf-with-image-alt-text.cs) -- Create pdf with image alt text
+- [`create-pdf-with-image-and-alt-text.cs`](./create-pdf-with-image-and-alt-text.cs) -- Create pdf with image and alt text
+- [`create-pdf-with-image-and-alt-text__v2.cs`](./create-pdf-with-image-and-alt-text__v2.cs) -- Create pdf with image and alt text  v2
+- [`crop-image-and-add-to-pdf.cs`](./crop-image-and-add-to-pdf.cs) -- Crop image and add to pdf
+- [`delete-first-image-from-each-pdf-page.cs`](./delete-first-image-from-each-pdf-page.cs) -- Delete first image from each pdf page
+- [`delete-image-from-pdf-page.cs`](./delete-image-from-pdf-page.cs) -- Delete image from pdf page
+- [`delete-image-from-pdf-page__v2.cs`](./delete-image-from-pdf-page__v2.cs) -- Delete image from pdf page  v2
+- [`delete-images-by-index-from-pdf.cs`](./delete-images-by-index-from-pdf.cs) -- Delete images by index from pdf
+- [`delete-images-from-page-five.cs`](./delete-images-from-page-five.cs) -- Delete images from page five
+- [`delete-images-from-pdf-page.cs`](./delete-images-from-pdf-page.cs) -- Delete images from pdf page
+- [`delete-images-from-pdf-page__v2.cs`](./delete-images-from-pdf-page__v2.cs) -- Delete images from pdf page  v2
+- [`delete-specific-image-from-pdf-page.cs`](./delete-specific-image-from-pdf-page.cs) -- Delete specific image from pdf page
+- [`delete-specific-images-from-pdf-page-4.cs`](./delete-specific-images-from-pdf-page-4.cs) -- Delete specific images from pdf page 4
+- [`delete-specific-images-from-pdf-page.cs`](./delete-specific-images-from-pdf-page.cs) -- Delete specific images from pdf page
+- [`delete-specific-images-from-pdf-page__v2.cs`](./delete-specific-images-from-pdf-page__v2.cs) -- Delete specific images from pdf page  v2
+- [`embed-dicom-image-pdf-alt-text.cs`](./embed-dicom-image-pdf-alt-text.cs) -- Embed dicom image pdf alt text
+- [`embed-dicom-image-with-alt-text-into-pdf.cs`](./embed-dicom-image-with-alt-text-into-pdf.cs) -- Embed dicom image with alt text into pdf
+- [`export-pdf-image-metrics-to-csv.cs`](./export-pdf-image-metrics-to-csv.cs) -- Export pdf image metrics to csv
+- [`extract-first-image-alt-text-from-pdf.cs`](./extract-first-image-alt-text-from-pdf.cs) -- Extract first image alt text from pdf
+- [`extract-half-widths-of-images-from-pdf.cs`](./extract-half-widths-of-images-from-pdf.cs) -- Extract half widths of images from pdf
+- [`extract-image-alt-text-first-two-pages.cs`](./extract-image-alt-text-first-two-pages.cs) -- Extract image alt text first two pages
+- [`extract-image-alt-text-from-pdf-page.cs`](./extract-image-alt-text-from-pdf-page.cs) -- Extract image alt text from pdf page
+- [`extract-image-alt-text-from-pdf.cs`](./extract-image-alt-text-from-pdf.cs) -- Extract image alt text from pdf
+- [`extract-image-alt-text-from-pdf__v2.cs`](./extract-image-alt-text-from-pdf__v2.cs) -- Extract image alt text from pdf  v2
+- [`extract-image-alt-text-page-5.cs`](./extract-image-alt-text-page-5.cs) -- Extract image alt text page 5
+- [`extract-image-alt-texts-first-two-pages.cs`](./extract-image-alt-texts-first-two-pages.cs) -- Extract image alt texts first two pages
+- [`extract-image-aspect-ratios-to-csv.cs`](./extract-image-aspect-ratios-to-csv.cs) -- Extract image aspect ratios to csv
+- [`extract-image-color-space-from-pdf.cs`](./extract-image-color-space-from-pdf.cs) -- Extract image color space from pdf
+- [`extract-image-color-spaces-csv-report.cs`](./extract-image-color-spaces-csv-report.cs) -- Extract image color spaces csv report
+- [`extract-image-coordinates-from-pdf.cs`](./extract-image-coordinates-from-pdf.cs) -- Extract image coordinates from pdf
+- [`extract-image-diagonals-from-pdf.cs`](./extract-image-diagonals-from-pdf.cs) -- Extract image diagonals from pdf
+- [`extract-image-dimensions-areas-to-csv.cs`](./extract-image-dimensions-areas-to-csv.cs) -- Extract image dimensions areas to csv
+- [`extract-image-dimensions-from-pdf.cs`](./extract-image-dimensions-from-pdf.cs) -- Extract image dimensions from pdf
+- [`extract-image-dimensions-pixel-count-to-csv.cs`](./extract-image-dimensions-pixel-count-to-csv.cs) -- Extract image dimensions pixel count to csv
+- [`extract-image-dimensions-to-csv.cs`](./extract-image-dimensions-to-csv.cs) -- Extract image dimensions to csv
+- [`extract-image-dimensions-to-csv__v2.cs`](./extract-image-dimensions-to-csv__v2.cs) -- Extract image dimensions to csv  v2
+- [`extract-image-dpi-from-pdf-to-xml.cs`](./extract-image-dpi-from-pdf-to-xml.cs) -- Extract image dpi from pdf to xml
+- [`extract-image-dpi-pdf-xml-report.cs`](./extract-image-dpi-pdf-xml-report.cs) -- Extract image dpi pdf xml report
+- [`extract-image-dpi-to-xml-report.cs`](./extract-image-dpi-to-xml-report.cs) -- Extract image dpi to xml report
+- [`extract-image-height-dpi-to-text.cs`](./extract-image-height-dpi-to-text.cs) -- Extract image height dpi to text
+- [`extract-image-heights-to-csv.cs`](./extract-image-heights-to-csv.cs) -- Extract image heights to csv
+- [`extract-image-info-from-pdf.cs`](./extract-image-info-from-pdf.cs) -- Extract image info from pdf
+- [`extract-image-metadata-from-pdf.cs`](./extract-image-metadata-from-pdf.cs) -- Extract image metadata from pdf
+- [`extract-image-metadata-from-pdf__v2.cs`](./extract-image-metadata-from-pdf__v2.cs) -- Extract image metadata from pdf  v2
+- [`extract-image-placement-coordinates.cs`](./extract-image-placement-coordinates.cs) -- Extract image placement coordinates
+- [`extract-image-placement-from-pdf.cs`](./extract-image-placement-from-pdf.cs) -- Extract image placement from pdf
+- [`extract-image-placements-bounding-box.cs`](./extract-image-placements-bounding-box.cs) -- Extract image placements bounding box
+- [`extract-image-placements-to-csv.cs`](./extract-image-placements-to-csv.cs) -- Extract image placements to csv
+- [`extract-image-placements-to-csv__v2.cs`](./extract-image-placements-to-csv__v2.cs) -- Extract image placements to csv  v2
+- [`extract-images-from-pdf__v17.cs`](./extract-images-from-pdf__v17.cs) -- Extract images from pdf  v17
+- [`extract-pdf-image-dimensions-to-csv.cs`](./extract-pdf-image-dimensions-to-csv.cs) -- Extract pdf image dimensions to csv
+- [`generate-image-color-space-report.cs`](./generate-image-color-space-report.cs) -- Generate image color space report
+- [`generate-image-size-report-from-pdf.cs`](./generate-image-size-report-from-pdf.cs) -- Generate image size report from pdf
+- [`group-pdf-images-by-vertical-resolution.cs`](./group-pdf-images-by-vertical-resolution.cs) -- Group pdf images by vertical resolution
+- [`insert-image-into-pdf-page.cs`](./insert-image-into-pdf-page.cs) -- Insert image into pdf page
+- [`insert-multiple-images-with-alt-text.cs`](./insert-multiple-images-with-alt-text.cs) -- Insert multiple images with alt text
+- [`insert-two-dicom-images-with-alt-text.cs`](./insert-two-dicom-images-with-alt-text.cs) -- Insert two dicom images with alt text
+- [`place-image-with-translation-matrix.cs`](./place-image-with-translation-matrix.cs) -- Place image with translation matrix
+- [`place-rotated-image-on-pdf.cs`](./place-rotated-image-on-pdf.cs) -- Place rotated image on pdf
+- [`recompress-pdf-images-quality-90.cs`](./recompress-pdf-images-quality-90.cs) -- Recompress pdf images quality 90
+- [`remove-all-images-from-pdf__v3.cs`](./remove-all-images-from-pdf__v3.cs) -- Remove all images from pdf  v3
+- [`remove-all-images-from-pdf__v4.cs`](./remove-all-images-from-pdf__v4.cs) -- Remove all images from pdf  v4
+- [`remove-all-images-from-pdf__v5.cs`](./remove-all-images-from-pdf__v5.cs) -- Remove all images from pdf  v5
+- [`remove-first-three-images-from-pdf-page.cs`](./remove-first-three-images-from-pdf-page.cs) -- Remove first three images from pdf page
+- [`remove-image-from-pdf-page__v4.cs`](./remove-image-from-pdf-page__v4.cs) -- Remove image from pdf page  v4
+- [`remove-images-detect-text-pdf.cs`](./remove-images-detect-text-pdf.cs) -- Remove images detect text pdf
+- [`replace-first-image-add-stamp.cs`](./replace-first-image-add-stamp.cs) -- Replace first image add stamp
+- [`replace-first-image-on-pdf-page.cs`](./replace-first-image-on-pdf-page.cs) -- Replace first image on pdf page
+- [`replace-first-image-on-pdf-page__v2.cs`](./replace-first-image-on-pdf-page__v2.cs) -- Replace first image on pdf page  v2
+- [`replace-image-add-resized-images.cs`](./replace-image-add-resized-images.cs) -- Replace image add resized images
+- [`replace-image-add-watermark-pdf.cs`](./replace-image-add-watermark-pdf.cs) -- Replace image add watermark pdf
+- [`replace-image-alt-text-page-four.cs`](./replace-image-alt-text-page-four.cs) -- Replace image alt text page four
+- [`replace-image-alt-text-page-two.cs`](./replace-image-alt-text-page-two.cs) -- Replace image alt text page two
+- [`replace-image-in-pdf__v2.cs`](./replace-image-in-pdf__v2.cs) -- Replace image in pdf  v2
+- [`replace-image-in-pdf__v3.cs`](./replace-image-in-pdf__v3.cs) -- Replace image in pdf  v3
+- [`replace-image-on-pdf-page-with-gif.cs`](./replace-image-on-pdf-page-with-gif.cs) -- Replace image on pdf page with gif
+- [`replace-image-on-pdf-page-with-gif__v2.cs`](./replace-image-on-pdf-page-with-gif__v2.cs) -- Replace image on pdf page with gif  v2
+- [`replace-image-on-pdf-page-with-gif__v3.cs`](./replace-image-on-pdf-page-with-gif__v3.cs) -- Replace image on pdf page with gif  v3
+- [`replace-image-on-pdf-page-with-png.cs`](./replace-image-on-pdf-page-with-png.cs) -- Replace image on pdf page with png
+- [`replace-image-on-pdf-page__v2.cs`](./replace-image-on-pdf-page__v2.cs) -- Replace image on pdf page  v2
+- [`replace-image-on-pdf-page__v3.cs`](./replace-image-on-pdf-page__v3.cs) -- Replace image on pdf page  v3
+- [`replace-image-on-pdf-page__v4.cs`](./replace-image-on-pdf-page__v4.cs) -- Replace image on pdf page  v4
+- [`replace-image-on-pdf-page__v5.cs`](./replace-image-on-pdf-page__v5.cs) -- Replace image on pdf page  v5
+- [`replace-image-on-pdf-page__v6.cs`](./replace-image-on-pdf-page__v6.cs) -- Replace image on pdf page  v6
+- [`replace-image-on-pdf-page__v7.cs`](./replace-image-on-pdf-page__v7.cs) -- Replace image on pdf page  v7
+- [`replace-image-on-pdf-page__v8.cs`](./replace-image-on-pdf-page__v8.cs) -- Replace image on pdf page  v8
+- [`replace-pdf-image-at-index.cs`](./replace-pdf-image-at-index.cs) -- Replace pdf image at index
+- [`replace-pdf-image-resource.cs`](./replace-pdf-image-resource.cs) -- Replace pdf image resource
+- [`replace-pdf-image-with-bmp.cs`](./replace-pdf-image-with-bmp.cs) -- Replace pdf image with bmp
+- [`replace-pdf-image-with-tiff.cs`](./replace-pdf-image-with-tiff.cs) -- Replace pdf image with tiff
+- [`replace-pdf-images-with-highres-stream.cs`](./replace-pdf-images-with-highres-stream.cs) -- Replace pdf images with highres stream
+- [`replace-pdf-images-with-new-image.cs`](./replace-pdf-images-with-new-image.cs) -- Replace pdf images with new image
+- [`replace-specific-image-in-pdf.cs`](./replace-specific-image-in-pdf.cs) -- Replace specific image in pdf
+- [`replace-specific-images-on-pdf-page.cs`](./replace-specific-images-on-pdf-page.cs) -- Replace specific images on pdf page
+- [`rotate-pdf-content-graphics-state.cs`](./rotate-pdf-content-graphics-state.cs) -- Rotate pdf content graphics state
+- [`scale-pdf-pages-using-graphics-state.cs`](./scale-pdf-pages-using-graphics-state.cs) -- Scale pdf pages using graphics state
+- [`set-alt-text-first-image-pdf.cs`](./set-alt-text-first-image-pdf.cs) -- Set alt text first image pdf
+- [`set-alt-text-for-all-pdf-images.cs`](./set-alt-text-for-all-pdf-images.cs) -- Set alt text for all pdf images
+- [`set-page-width-add-image-overlay.cs`](./set-page-width-add-image-overlay.cs) -- Set page width add image overlay
+- [`sum-image-widths-pdf.cs`](./sum-image-widths-pdf.cs) -- Sum image widths pdf
+- [`translate-pdf-pages-using-graphics-state.cs`](./translate-pdf-pages-using-graphics-state.cs) -- Translate pdf pages using graphics state
+- [`update-image-alt-text-page-3.cs`](./update-image-alt-text-page-3.cs) -- Update image alt text page 3
+
+## See Also
+
+- [`AGENTS.md`](./AGENTS.md) -- category-specific anti-patterns, API surface, and conventions for AI coding agents
+- [`../AGENTS.md`](../AGENTS.md) -- repository-wide agent guide
+- [`../README.md`](../README.md) -- full category index and project overview
+- [Aspose.PDF for .NET docs](https://docs.aspose.com/pdf/net/)
+
+> Each `.cs` file is a standalone, build-validated console example. Drop into a fresh `dotnet new console` project, add the `Aspose.PDF` NuGet (version above), and run.

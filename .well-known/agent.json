@@ -1,7 +1,7 @@
 {
   "name": "Aspose.PDF for .NET Examples Agent",
-  "description": "AI agent that generates, compiles, and validates C# code examples for Aspose.PDF for .NET 26.10.0. 2,656 build-verified examples across 35 categories.",
-  "version": "26.10.0",
+  "description": "AI agent that generates, compiles, and validates C# code examples for Aspose.PDF for .NET 26.11.0. 7,847 build-verified examples across 87 categories.",
+  "version": "26.11.0",
   "url": "https://github.com/aspose-pdf/agentic-net-examples.git",
   "api_base_url": "http://172.20.1.175:7050",
   "mcp_endpoint": "http://172.20.1.175:7050/mcp/generate",
@@ -33,24 +33,72 @@
   ],
   "categories": [
     {
+      "name": "Accessibility",
+      "examples": 110
+    },
+    {
       "name": "Accessibility and tagged PDFs",
       "examples": 43
+    },
+    {
+      "name": "Actions",
+      "examples": 5
+    },
+    {
+      "name": "Annotations",
+      "examples": 164
+    },
+    {
+      "name": "Artifacts",
+      "examples": 19
+    },
+    {
+      "name": "Attachments",
+      "examples": 48
+    },
+    {
+      "name": "Backgrounds",
+      "examples": 30
     },
     {
       "name": "Basic operations",
       "examples": 56
     },
     {
+      "name": "Bookmarks",
+      "examples": 35
+    },
+    {
       "name": "Compare PDF",
       "examples": 29
     },
     {
+      "name": "Comparison",
+      "examples": 32
+    },
+    {
       "name": "Conversion",
-      "examples": 99
+      "examples": 593
+    },
+    {
+      "name": "Decryption",
+      "examples": 6
     },
     {
       "name": "Document",
       "examples": 117
+    },
+    {
+      "name": "Documents",
+      "examples": 30
+    },
+    {
+      "name": "Encryption",
+      "examples": 32
+    },
+    {
+      "name": "Extraction",
+      "examples": 356
     },
     {
       "name": "Facades AcroForms",
@@ -58,27 +106,47 @@
     },
     {
       "name": "Facades annotations",
-      "examples": 104
+      "examples": 206
+    },
+    {
+      "name": "Facades attachments",
+      "examples": 24
     },
     {
       "name": "Facades bookmarks",
-      "examples": 35
+      "examples": 177
+    },
+    {
+      "name": "Facades conversion",
+      "examples": 139
     },
     {
       "name": "Facades convert documents",
       "examples": 40
     },
     {
+      "name": "Facades decryption",
+      "examples": 2
+    },
+    {
       "name": "Facades documents",
-      "examples": 101
+      "examples": 156
     },
     {
       "name": "Facades edit document",
       "examples": 207
     },
     {
+      "name": "Facades encryption",
+      "examples": 44
+    },
+    {
       "name": "Facades extract images and text",
       "examples": 84
+    },
+    {
+      "name": "Facades extraction",
+      "examples": 123
     },
     {
       "name": "Facades fill forms",
@@ -86,15 +154,39 @@
     },
     {
       "name": "Facades forms",
-      "examples": 86
+      "examples": 339
+    },
+    {
+      "name": "Facades headers and footers",
+      "examples": 34
+    },
+    {
+      "name": "Facades images",
+      "examples": 37
+    },
+    {
+      "name": "Facades javascript",
+      "examples": 10
+    },
+    {
+      "name": "Facades layouts",
+      "examples": 45
+    },
+    {
+      "name": "Facades merging",
+      "examples": 55
     },
     {
       "name": "Facades metadata",
-      "examples": 39
+      "examples": 163
     },
     {
       "name": "Facades pages",
-      "examples": 114
+      "examples": 452
+    },
+    {
+      "name": "Facades protection",
+      "examples": 61
     },
     {
       "name": "Facades secure documents",
@@ -105,40 +197,152 @@
       "examples": 35
     },
     {
+      "name": "Facades signatures",
+      "examples": 90
+    },
+    {
+      "name": "Facades splitting",
+      "examples": 34
+    },
+    {
       "name": "Facades stamps",
-      "examples": 50
+      "examples": 239
+    },
+    {
+      "name": "Facades text",
+      "examples": 57
     },
     {
       "name": "Facades texts and images",
       "examples": 29
     },
     {
+      "name": "Facades watermarks",
+      "examples": 6
+    },
+    {
       "name": "Facades XMP metadata",
       "examples": 43
+    },
+    {
+      "name": "Files",
+      "examples": 133
+    },
+    {
+      "name": "Fonts",
+      "examples": 25
+    },
+    {
+      "name": "Forms",
+      "examples": 202
+    },
+    {
+      "name": "Graphs",
+      "examples": 122
     },
     {
       "name": "Graphs ZUGFeRD operators",
       "examples": 86
     },
     {
+      "name": "Headers and footers",
+      "examples": 43
+    },
+    {
+      "name": "Headings",
+      "examples": 39
+    },
+    {
+      "name": "Images",
+      "examples": 144
+    },
+    {
+      "name": "Javascript",
+      "examples": 44
+    },
+    {
+      "name": "Layers",
+      "examples": 16
+    },
+    {
+      "name": "Links",
+      "examples": 79
+    },
+    {
+      "name": "Merging",
+      "examples": 13
+    },
+    {
+      "name": "Metadata",
+      "examples": 88
+    },
+    {
+      "name": "Operators",
+      "examples": 24
+    },
+    {
+      "name": "Optimization",
+      "examples": 20
+    },
+    {
       "name": "Pages",
-      "examples": 97
+      "examples": 393
     },
     {
       "name": "Parse PDF",
       "examples": 62
     },
     {
+      "name": "Portfolios",
+      "examples": 30
+    },
+    {
+      "name": "Privacy",
+      "examples": 39
+    },
+    {
+      "name": "Protection",
+      "examples": 3
+    },
+    {
       "name": "Securing and signing PDF",
       "examples": 87
+    },
+    {
+      "name": "Signatures",
+      "examples": 15
+    },
+    {
+      "name": "Splitting",
+      "examples": 11
     },
     {
       "name": "Stamping",
       "examples": 48
     },
     {
+      "name": "Stamps",
+      "examples": 182
+    },
+    {
+      "name": "Tables",
+      "examples": 121
+    },
+    {
+      "name": "Text",
+      "examples": 118
+    },
+    {
       "name": "Uncategorized",
       "examples": 1
+    },
+    {
+      "name": "Vector graphics",
+      "examples": 35
+    },
+    {
+      "name": "Watermarks",
+      "examples": 23
     },
     {
       "name": "Working with annotations",
@@ -171,12 +375,16 @@
     {
       "name": "Working with XML",
       "examples": 76
+    },
+    {
+      "name": "ZUGFeRD",
+      "examples": 1
     }
   ],
   "product": {
     "name": "Aspose.PDF for .NET",
     "nuget_package": "Aspose.PDF",
-    "nuget_version": "26.10.0",
+    "nuget_version": "26.11.0",
     "target_framework": "net10.0"
   },
   "links": {

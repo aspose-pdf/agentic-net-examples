@@ -1,0 +1,551 @@
+{
+  "category": "watermarks",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-09T16:28:42Z",
+  "examples": {
+    "load-a-pdf-add-a-centered-blue-courier-watermark-using-watermarkartifact-then-save-the-pdf": {
+      "title": "Load A Pdf Add A Centered Blue Courier Watermark Using Watermarkartifact Then Save The Pdf",
+      "filename": "load-a-pdf-add-a-centered-blue-courier-watermark-using-watermarkartifact-then-save-the-pdf.cs",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75364"
+    },
+    "add-rotated-background-watermark-to-pdf": {
+      "title": "Add Rotated Background Watermark to PDF Pages",
+      "filename": "add-rotated-background-watermark-to-pdf.cs",
+      "description": "Shows how to load a PDF, add a 45-degree semi‑transparent background watermark artifact to each page, and save the modified document.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "rotation",
+        "opacity",
+        "background"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.WatermarkArtifact",
+        "Aspose.Pdf.Page.Artifacts",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75365"
+    },
+    "add-centered-text-watermark-to-pdf": {
+      "title": "Add Centered Text Watermark to All PDF Pages",
+      "filename": "add-centered-text-watermark-to-pdf.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, create a centered semi‑transparent text stamp, apply it to every page, and save the watermarked document.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "textstamp",
+        "centered",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75366"
+    },
+    "extract-watermark-metadata-from-pdf": {
+      "title": "Extract Watermark Metadata from PDF Pages",
+      "filename": "extract-watermark-metadata-from-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, iterating each page's artifacts, extracting WatermarkArtifact properties (text, opacity, rotation), and exporting the collected data to a JSON file.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "metadata",
+        "json",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Artifact",
+        "Aspose.Pdf.WatermarkArtifact",
+        "Aspose.Pdf.Page.Artifacts"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75367"
+    },
+    "extract-watermark-coordinates-to-csv": {
+      "title": "Extract Watermark Coordinates from PDF to CSV",
+      "filename": "extract-watermark-coordinates-to-csv.cs",
+      "description": "Loads a PDF, iterates through each page's annotations, extracts the bounding rectangle of any WatermarkAnnotation, and writes the coordinates to a CSV report.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "annotation",
+        "csv",
+        "extraction"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotation",
+        "Aspose.Pdf.WatermarkAnnotation",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75368"
+    },
+    "list-distinct-watermark-artifact-subtypes": {
+      "title": "List Distinct Watermark Artifact Subtypes in a PDF",
+      "filename": "list-distinct-watermark-artifact-subtypes.cs",
+      "description": "Loads a PDF, scans each page for artifacts of subtype \"Watermark\", collects the distinct watermark subtypes, and outputs them as a JSON array.",
+      "tags": [
+        "watermark",
+        "artifact",
+        "pdf",
+        "Aspose.Pdf",
+        "metadata"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Artifact",
+        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.ArtifactCollection"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75369"
+    },
+    "add-logo-and-formatted-text-to-first-page": {
+      "title": "Add Logo and Formatted Text to First PDF Page",
+      "filename": "add-logo-and-formatted-text-to-first-page.cs",
+      "description": "The example loads an existing PDF, places a logo image on the first page, and adds three lines of text where the third line uses a custom font and color. It then saves the modified document.",
+      "tags": [
+        "pdf",
+        "logo",
+        "text",
+        "watermark",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Drawing.Color.FromRgb",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75371"
+    },
+    "add-watermark-artifact-to-page-three": {
+      "title": "Add Watermark Artifact to Page 3 of a PDF",
+      "filename": "add-watermark-artifact-to-page-three.cs",
+      "description": "Demonstrates loading a PDF, creating a default WatermarkArtifact, adding it to the third page, and saving the modified document.",
+      "tags": [
+        "watermark",
+        "artifact",
+        "pdf",
+        "aspose",
+        "page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.WatermarkArtifact",
+        "Aspose.Pdf.Page.Artifacts.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75374"
+    },
+    "add-foreground-watermark-last-page": {
+      "title": "Add Foreground Watermark to Last PDF Page",
+      "filename": "add-foreground-watermark-last-page.cs",
+      "description": "Shows how to load a PDF, create a WatermarkArtifact with styled text, add it as a foreground artifact to the document's last page, and save the modified file.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "foreground",
+        "last-page",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Color.FromRgb",
+        "Aspose.Pdf.Page.Artifacts.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75375"
+    },
+    "add-rotated-watermark-artifacts": {
+      "title": "Add Rotated Watermark Artifacts to a PDF Page",
+      "filename": "add-rotated-watermark-artifacts.cs",
+      "description": "Demonstrates loading a PDF, creating a WatermarkArtifact, duplicating it with a different rotation angle on the same page, and saving the result.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "rotation",
+        "artifact",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Color.FromRgb",
+        "Aspose.Pdf.Page.Artifacts.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75376"
+    },
+    "add-watermark-artifact-right-bottom": {
+      "title": "Add Right‑Bottom Watermark Artifact to PDF",
+      "filename": "add-watermark-artifact-right-bottom.cs",
+      "description": "Loads a PDF, creates a WatermarkArtifact with right‑horizontal and bottom‑vertical alignment, adds it to the first page, and saves the result.",
+      "tags": [
+        "watermark",
+        "artifact",
+        "alignment",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Text.HorizontalAlignment",
+        "Aspose.Pdf.Text.VerticalAlignment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75377"
+    },
+    "add-watermark-artifact-set-opacity": {
+      "title": "Add Watermark Artifact and Set Opacity",
+      "filename": "add-watermark-artifact-set-opacity.cs",
+      "description": "Demonstrates loading a PDF, adding a WatermarkArtifact with text and alignment, changing its opacity after insertion, and saving the result.",
+      "tags": [
+        "watermark",
+        "artifact",
+        "opacity",
+        "pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.WatermarkArtifact",
+        "Aspose.Pdf.Point",
+        "Aspose.Pdf.HorizontalAlignment",
+        "Aspose.Pdf.VerticalAlignment",
+        "Aspose.Pdf.ArtifactCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75378"
+    },
+    "add-watermark-artifact-rotate-pdf": {
+      "title": "Add Watermark Artifact and Rotate It in PDF",
+      "filename": "add-watermark-artifact-rotate-pdf.cs",
+      "description": "Demonstrates loading a PDF, adding a WatermarkArtifact to the first page, setting its rotation to 90 degrees, and saving the modified document.",
+      "tags": [
+        "watermark",
+        "artifact",
+        "rotation",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.WatermarkArtifact",
+        "Aspose.Pdf.Page.Artifacts.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75379"
+    },
+    "add-watermark-toggle-background-flag": {
+      "title": "Add WatermarkArtifact and Toggle Background Flag",
+      "filename": "add-watermark-toggle-background-flag.cs",
+      "description": "Demonstrates loading a PDF, adding a WatermarkArtifact to each page, toggling its IsBackground property after insertion, and saving the modified document.",
+      "tags": [
+        "watermark",
+        "artifact",
+        "background",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Color.FromRgb",
+        "Aspose.Pdf.Page.Artifacts.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75380"
+    },
+    "add-watermarkartifact-report": {
+      "title": "Add WatermarkArtifact to PDF Pages and Report Properties",
+      "filename": "add-watermarkartifact-report.cs",
+      "description": "Loads a PDF, adds a WatermarkArtifact to each page, saves the modified document, and then iterates through the pages to output a report of all watermark properties.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "artifact",
+        "report",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color.FromRgb",
+        "Aspose.Pdf.Artifact",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75383"
+    },
+    "add-watermarkartifact-to-multiple-pages": {
+      "title": "Add WatermarkArtifact to Multiple PDF Pages",
+      "filename": "add-watermarkartifact-to-multiple-pages.cs",
+      "description": "Loads a PDF, creates a WatermarkArtifact with text, adds it to the first page, copies its properties to a new instance for the second page, and saves the modified document.",
+      "tags": [
+        "watermark",
+        "artifact",
+        "pdf",
+        "Aspose.Pdf",
+        "multiple-pages"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Page.Artifacts.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75385"
+    },
+    "clone-pdf-with-watermark": {
+      "title": "Clone PDF and Preserve Watermark Artifacts",
+      "filename": "clone-pdf-with-watermark.cs",
+      "description": "Loads a PDF, adds a WatermarkArtifact to each page, clones the document by copying pages (preserving the watermarks), and saves the result as a new PDF.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "clone",
+        "artifact",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Page.Artifacts.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75386"
+    },
+    "add-confidential-watermark-to-pdf": {
+      "title": "Add Confidential Text Watermark to PDF Pages",
+      "filename": "add-confidential-watermark-to-pdf.cs",
+      "description": "The example loads an existing PDF, adds a semi‑transparent red \"CONFIDENTIAL\" watermark to every page using WatermarkArtifact, and saves the result.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "text",
+        "artifact",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75387"
+    },
+    "add-draft-watermark-to-pdf-pages": {
+      "title": "Add Draft Watermark to All PDF Pages",
+      "filename": "add-draft-watermark-to-pdf-pages.cs",
+      "description": "Loads a PDF, adds a semi‑transparent \"DRAFT\" watermark to each page using WatermarkArtifact, and saves the modified document.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "Aspose.Pdf",
+        "draft",
+        "opacity"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.WatermarkArtifact",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Page.Artifacts.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75388"
+    },
+    "add-large-blue-watermark-to-pdf-pages": {
+      "title": "Add Large Blue Watermark to PDF Pages",
+      "filename": "add-large-blue-watermark-to-pdf-pages.cs",
+      "description": "Demonstrates loading a PDF, creating a WatermarkArtifact with a 72‑point blue font, adding it to each page, and saving the result.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "aspose",
+        "textstate",
+        "blue"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Artifacts.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75389"
+    },
+    "add-text-watermark-to-pdf-pages": {
+      "title": "Add Text Watermark to PDF Pages",
+      "filename": "add-text-watermark-to-pdf-pages.cs",
+      "description": "Demonstrates loading a PDF, creating a WatermarkArtifact with a Courier font, applying it to each page, and saving the result.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "text",
+        "font",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Page.Artifacts",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75390"
+    },
+    "add-large-text-watermark-to-pdf-pages": {
+      "title": "Add Large Text Watermark to PDF Pages",
+      "filename": "add-large-text-watermark-to-pdf-pages.cs",
+      "description": "Shows how to load a PDF, create a WatermarkArtifact with 72‑point Arial text, apply it to every page, and save the watermarked document.",
+      "tags": [
+        "watermark",
+        "pdf",
+        "text",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Artifacts.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75391"
+    },
+    "add-watermark-artifact-and-count": {
+      "title": "Add Watermark Artifact and Count PDF Artifacts",
+      "filename": "add-watermark-artifact-and-count.cs",
+      "description": "The example loads a PDF, adds a WatermarkArtifact to each page, enumerates all page artifacts to count them, saves the modified PDF, and writes the count to a text file.",
+      "tags": [
+        "watermark",
+        "artifact",
+        "pdf",
+        "aspose-pdf",
+        "count"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.WatermarkArtifact",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color.FromRgb",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T16:28:42Z",
+      "status": "verified",
+      "task_id": "75392"
+    }
+  }
+}

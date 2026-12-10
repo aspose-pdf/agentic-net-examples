@@ -1,0 +1,30 @@
+{
+  "category": "zugferd",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-09T16:35:22Z",
+  "examples": {
+    "embed-zugferd-xml-into-pdf__v2": {
+      "title": "Embed ZUGFeRD XML into a PDF without PDF/A conversion",
+      "filename": "embed-zugferd-xml-into-pdf__v2.cs",
+      "description": "Demonstrates loading an existing PDF, creating a FileSpecification for a ZUGFeRD (Factur‑X) XML file, embedding it as an attached file, and saving the result as a plain PDF.",
+      "tags": [
+        "ZUGFeRD",
+        "PDF",
+        "embed",
+        "XML",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.EmbeddedFiles",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.AFRelationship"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T16:35:22Z",
+      "status": "verified",
+      "task_id": "73478"
+    }
+  }
+}

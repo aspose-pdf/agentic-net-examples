@@ -1,51 +1,175 @@
 # Facades metadata
 
-> **Facades metadata** in PDF using C# / .NET -- **39** verified, compile-tested examples for **Aspose.PDF for .NET** 26.10.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades metadata** in PDF using C# / .NET -- **163** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 - Category: `facades-metadata`
-- Examples: 39
-- NuGet: `Aspose.PDF 26.10.0` -- target `net10.0`
+- Examples: 163
+- NuGet: `Aspose.PDF 26.11.0` -- target `net10.0`
 
 ## Examples
 
+- [`add-and-retrieve-custom-pdf-metadata.cs`](./add-and-retrieve-custom-pdf-metadata.cs) -- Add and retrieve custom pdf metadata
 - [`add-custom-metadata-field-to-pdf.cs`](./add-custom-metadata-field-to-pdf.cs) -- Add custom metadata field to pdf
 - [`add-custom-metadata-reviewedby-to-pdf.cs`](./add-custom-metadata-reviewedby-to-pdf.cs) -- Add custom metadata reviewedby to pdf
+- [`add-custom-metadata-to-pdf-export-header-json.cs`](./add-custom-metadata-to-pdf-export-header-json.cs) -- Add custom metadata to pdf export header json
+- [`add-custom-metadata-to-pdf-export-json.cs`](./add-custom-metadata-to-pdf-export-json.cs) -- Add custom metadata to pdf export json
 - [`add-custom-metadata-to-pdf.cs`](./add-custom-metadata-to-pdf.cs) -- Add custom metadata to pdf
+- [`add-custom-metadata-to-pdf__v2.cs`](./add-custom-metadata-to-pdf__v2.cs) -- Add custom metadata to pdf  v2
+- [`add-custom-metadata-to-pdf__v3.cs`](./add-custom-metadata-to-pdf__v3.cs) -- Add custom metadata to pdf  v3
+- [`add-custom-metadata-to-pdf__v4.cs`](./add-custom-metadata-to-pdf__v4.cs) -- Add custom metadata to pdf  v4
+- [`add-custom-metadata-to-pdf__v5.cs`](./add-custom-metadata-to-pdf__v5.cs) -- Add custom metadata to pdf  v5
+- [`add-custom-metadata-to-pdf__v6.cs`](./add-custom-metadata-to-pdf__v6.cs) -- Add custom metadata to pdf  v6
+- [`add-custom-metadata-to-pdf__v7.cs`](./add-custom-metadata-to-pdf__v7.cs) -- Add custom metadata to pdf  v7
+- [`add-custom-metadata-to-pdf__v8.cs`](./add-custom-metadata-to-pdf__v8.cs) -- Add custom metadata to pdf  v8
+- [`add-custom-xmp-metadata-report.cs`](./add-custom-xmp-metadata-report.cs) -- Add custom xmp metadata report
+- [`add-custom-xmp-metadata-to-pdf__v10.cs`](./add-custom-xmp-metadata-to-pdf__v10.cs) -- Add custom xmp metadata to pdf  v10
+- [`add-custom-xmp-metadata-to-pdf__v11.cs`](./add-custom-xmp-metadata-to-pdf__v11.cs) -- Add custom xmp metadata to pdf  v11
+- [`add-custom-xmp-metadata-to-pdf__v12.cs`](./add-custom-xmp-metadata-to-pdf__v12.cs) -- Add custom xmp metadata to pdf  v12
+- [`add-custom-xmp-metadata-to-pdf__v13.cs`](./add-custom-xmp-metadata-to-pdf__v13.cs) -- Add custom xmp metadata to pdf  v13
+- [`add-custom-xmp-metadata-to-pdf__v14.cs`](./add-custom-xmp-metadata-to-pdf__v14.cs) -- Add custom xmp metadata to pdf  v14
+- [`add-custom-xmp-metadata-to-pdf__v15.cs`](./add-custom-xmp-metadata-to-pdf__v15.cs) -- Add custom xmp metadata to pdf  v15
+- [`add-custom-xmp-metadata-to-pdf__v16.cs`](./add-custom-xmp-metadata-to-pdf__v16.cs) -- Add custom xmp metadata to pdf  v16
+- [`add-custom-xmp-metadata-to-pdf__v17.cs`](./add-custom-xmp-metadata-to-pdf__v17.cs) -- Add custom xmp metadata to pdf  v17
+- [`add-custom-xmp-metadata-to-pdf__v18.cs`](./add-custom-xmp-metadata-to-pdf__v18.cs) -- Add custom xmp metadata to pdf  v18
+- [`add-custom-xmp-metadata-to-pdf__v19.cs`](./add-custom-xmp-metadata-to-pdf__v19.cs) -- Add custom xmp metadata to pdf  v19
+- [`add-custom-xmp-metadata-to-pdf__v2.cs`](./add-custom-xmp-metadata-to-pdf__v2.cs) -- Add custom xmp metadata to pdf  v2
+- [`add-custom-xmp-metadata-to-pdf__v20.cs`](./add-custom-xmp-metadata-to-pdf__v20.cs) -- Add custom xmp metadata to pdf  v20
+- [`add-custom-xmp-metadata-to-pdf__v21.cs`](./add-custom-xmp-metadata-to-pdf__v21.cs) -- Add custom xmp metadata to pdf  v21
+- [`add-custom-xmp-metadata-to-pdf__v22.cs`](./add-custom-xmp-metadata-to-pdf__v22.cs) -- Add custom xmp metadata to pdf  v22
+- [`add-custom-xmp-metadata-to-pdf__v3.cs`](./add-custom-xmp-metadata-to-pdf__v3.cs) -- Add custom xmp metadata to pdf  v3
+- [`add-custom-xmp-metadata-to-pdf__v4.cs`](./add-custom-xmp-metadata-to-pdf__v4.cs) -- Add custom xmp metadata to pdf  v4
+- [`add-custom-xmp-metadata-to-pdf__v5.cs`](./add-custom-xmp-metadata-to-pdf__v5.cs) -- Add custom xmp metadata to pdf  v5
+- [`add-custom-xmp-metadata-to-pdf__v6.cs`](./add-custom-xmp-metadata-to-pdf__v6.cs) -- Add custom xmp metadata to pdf  v6
+- [`add-custom-xmp-metadata-to-pdf__v7.cs`](./add-custom-xmp-metadata-to-pdf__v7.cs) -- Add custom xmp metadata to pdf  v7
+- [`add-custom-xmp-metadata-to-pdf__v8.cs`](./add-custom-xmp-metadata-to-pdf__v8.cs) -- Add custom xmp metadata to pdf  v8
+- [`add-custom-xmp-metadata-to-pdf__v9.cs`](./add-custom-xmp-metadata-to-pdf__v9.cs) -- Add custom xmp metadata to pdf  v9
 - [`add-department-metadata-to-pdfs.cs`](./add-department-metadata-to-pdfs.cs) -- Add department metadata to pdfs
+- [`add-keywords-metadata-to-pdf.cs`](./add-keywords-metadata-to-pdf.cs) -- Add keywords metadata to pdf
 - [`add-lastupdated-metadata-to-pdf.cs`](./add-lastupdated-metadata-to-pdf.cs) -- Add lastupdated metadata to pdf
+- [`add-reviewdate-metadata-and-report.cs`](./add-reviewdate-metadata-and-report.cs) -- Add reviewdate metadata and report
+- [`add-two-xmp-metadata-properties-to-pdf.cs`](./add-two-xmp-metadata-properties-to-pdf.cs) -- Add two xmp metadata properties to pdf
+- [`add-xmp-metadata-property-to-pdf.cs`](./add-xmp-metadata-property-to-pdf.cs) -- Add xmp metadata property to pdf
+- [`add-xmp-metadata-to-pdf.cs`](./add-xmp-metadata-to-pdf.cs) -- Add xmp metadata to pdf
+- [`add-xmp-metadata-to-pdf__v2.cs`](./add-xmp-metadata-to-pdf__v2.cs) -- Add xmp metadata to pdf  v2
+- [`add-xmp-metadata-to-pdf__v3.cs`](./add-xmp-metadata-to-pdf__v3.cs) -- Add xmp metadata to pdf  v3
+- [`add-xmp-metadata-to-pdf__v4.cs`](./add-xmp-metadata-to-pdf__v4.cs) -- Add xmp metadata to pdf  v4
+- [`add-xmp-metadata-to-pdf__v5.cs`](./add-xmp-metadata-to-pdf__v5.cs) -- Add xmp metadata to pdf  v5
+- [`append-pdf-modification-date-to-log.cs`](./append-pdf-modification-date-to-log.cs) -- Append pdf modification date to log
 - [`apply-metadata-changes-to-multiple-pdfs-in-parallel.cs`](./apply-metadata-changes-to-multiple-pdfs-in-parallel.cs) -- Apply metadata changes to multiple pdfs in parallel
 - [`audit-pdf-metadata-to-csv.cs`](./audit-pdf-metadata-to-csv.cs) -- Audit pdf metadata to csv
 - [`backup-and-update-pdf-metadata.cs`](./backup-and-update-pdf-metadata.cs) -- Backup and update pdf metadata
+- [`check-pdf-encryption-status-report.cs`](./check-pdf-encryption-status-report.cs) -- Check pdf encryption status report
+- [`check-pdf-encryption-status__v4.cs`](./check-pdf-encryption-status__v4.cs) -- Check pdf encryption status  v4
+- [`check-pdf-encryption-status__v5.cs`](./check-pdf-encryption-status__v5.cs) -- Check pdf encryption status  v5
+- [`check-pdf-validity-and-encryption-status.cs`](./check-pdf-validity-and-encryption-status.cs) -- Check pdf validity and encryption status
+- [`check-pdf-validity-update-creator.cs`](./check-pdf-validity-update-creator.cs) -- Check pdf validity update creator
+- [`check-pdf-validity-using-pdffileinfo.cs`](./check-pdf-validity-using-pdffileinfo.cs) -- Check pdf validity using pdffileinfo
 - [`convert-pdf-to-pdfa-1b-using-pdffileinfo.cs`](./convert-pdf-to-pdfa-1b-using-pdffileinfo.cs) -- Convert pdf to pdfa 1b using pdffileinfo
+- [`embed-xmp-metadata-into-pdf-report.cs`](./embed-xmp-metadata-into-pdf-report.cs) -- Embed xmp metadata into pdf report
+- [`embed-xmp-metadata-into-pdf.cs`](./embed-xmp-metadata-into-pdf.cs) -- Embed xmp metadata into pdf
+- [`embed-xmp-metadata-pdf-summary.cs`](./embed-xmp-metadata-pdf-summary.cs) -- Embed xmp metadata pdf summary
+- [`export-custom-pdf-header-metadata-to-json.cs`](./export-custom-pdf-header-metadata-to-json.cs) -- Export custom pdf header metadata to json
+- [`export-custom-pdf-metadata-to-json.cs`](./export-custom-pdf-metadata-to-json.cs) -- Export custom pdf metadata to json
+- [`export-pdf-custom-metadata-to-json.cs`](./export-pdf-custom-metadata-to-json.cs) -- Export pdf custom metadata to json
 - [`export-pdf-metadata-to-json.cs`](./export-pdf-metadata-to-json.cs) -- Export pdf metadata to json
+- [`extract-export-xmp-metadata-from-pdf.cs`](./extract-export-xmp-metadata-from-pdf.cs) -- Extract export xmp metadata from pdf
+- [`extract-export-xmp-metadata-pdf.cs`](./extract-export-xmp-metadata-pdf.cs) -- Extract export xmp metadata pdf
+- [`extract-export-xmp-metadata-pdf__v2.cs`](./extract-export-xmp-metadata-pdf__v2.cs) -- Extract export xmp metadata pdf  v2
+- [`extract-first-page-dimensions.cs`](./extract-first-page-dimensions.cs) -- Extract first page dimensions
+- [`extract-pdf-creation-modification-dates.cs`](./extract-pdf-creation-modification-dates.cs) -- Extract pdf creation modification dates
+- [`extract-pdf-header-metadata.cs`](./extract-pdf-header-metadata.cs) -- Extract pdf header metadata
+- [`extract-pdf-metadata-summary.cs`](./extract-pdf-metadata-summary.cs) -- Extract pdf metadata summary
+- [`extract-pdf-subject-metadata.cs`](./extract-pdf-subject-metadata.cs) -- Extract pdf subject metadata
+- [`extract-pdf-title-keywords.cs`](./extract-pdf-title-keywords.cs) -- Extract pdf title keywords
+- [`extract-pdf-title-to-text.cs`](./extract-pdf-title-to-text.cs) -- Extract pdf title to text
+- [`extract-pdf-xmp-metadata.cs`](./extract-pdf-xmp-metadata.cs) -- Extract pdf xmp metadata
+- [`extract-standard-pdf-metadata-to-csv.cs`](./extract-standard-pdf-metadata-to-csv.cs) -- Extract standard pdf metadata to csv
+- [`extract-xmp-metadata-from-pdf__v10.cs`](./extract-xmp-metadata-from-pdf__v10.cs) -- Extract xmp metadata from pdf  v10
+- [`extract-xmp-metadata-from-pdf__v3.cs`](./extract-xmp-metadata-from-pdf__v3.cs) -- Extract xmp metadata from pdf  v3
+- [`extract-xmp-metadata-from-pdf__v4.cs`](./extract-xmp-metadata-from-pdf__v4.cs) -- Extract xmp metadata from pdf  v4
+- [`extract-xmp-metadata-from-pdf__v5.cs`](./extract-xmp-metadata-from-pdf__v5.cs) -- Extract xmp metadata from pdf  v5
+- [`extract-xmp-metadata-from-pdf__v6.cs`](./extract-xmp-metadata-from-pdf__v6.cs) -- Extract xmp metadata from pdf  v6
+- [`extract-xmp-metadata-from-pdf__v7.cs`](./extract-xmp-metadata-from-pdf__v7.cs) -- Extract xmp metadata from pdf  v7
+- [`extract-xmp-metadata-from-pdf__v8.cs`](./extract-xmp-metadata-from-pdf__v8.cs) -- Extract xmp metadata from pdf  v8
+- [`extract-xmp-metadata-from-pdf__v9.cs`](./extract-xmp-metadata-from-pdf__v9.cs) -- Extract xmp metadata from pdf  v9
+- [`extract-xmp-metadata-report.cs`](./extract-xmp-metadata-report.cs) -- Extract xmp metadata report
+- [`extract-xmp-metadata-summary.cs`](./extract-xmp-metadata-summary.cs) -- Extract xmp metadata summary
+- [`get-first-page-height.cs`](./get-first-page-height.cs) -- Get first page height
+- [`get-first-page-width-pdfinfo.cs`](./get-first-page-width-pdfinfo.cs) -- Get first page width pdfinfo
 - [`handle-readonly-file-errors-when-saving-pdf-metadata.cs`](./handle-readonly-file-errors-when-saving-pdf-metadata.cs) -- Handle readonly file errors when saving pdf metadata
 - [`import-json-metadata-to-pdf.cs`](./import-json-metadata-to-pdf.cs) -- Import json metadata to pdf
 - [`list-custom-pdf-metadata-keys.cs`](./list-custom-pdf-metadata-keys.cs) -- List custom pdf metadata keys
 - [`load-pdf-retrieve-file-info-and-save.cs`](./load-pdf-retrieve-file-info-and-save.cs) -- Load pdf retrieve file info and save
 - [`merge-xmp-metadata-with-pdf-fileinfo.cs`](./merge-xmp-metadata-with-pdf-fileinfo.cs) -- Merge xmp metadata with pdf fileinfo
+- [`modify-pdf-creator-add-custom-metadata.cs`](./modify-pdf-creator-add-custom-metadata.cs) -- Modify pdf creator add custom metadata
+- [`pdf-page-size-report.cs`](./pdf-page-size-report.cs) -- Pdf page size report
 - [`read-custom-pdf-metadata-existence-check.cs`](./read-custom-pdf-metadata-existence-check.cs) -- Read custom pdf metadata existence check
+- [`read-custom-pdf-metadata-save-to-text.cs`](./read-custom-pdf-metadata-save-to-text.cs) -- Read custom pdf metadata save to text
 - [`read-pdf-author-metadata.cs`](./read-pdf-author-metadata.cs) -- Read pdf author metadata
+- [`read-pdf-creator-keywords-to-text.cs`](./read-pdf-creator-keywords-to-text.cs) -- Read pdf creator keywords to text
+- [`read-pdf-creator-metadata-to-text.cs`](./read-pdf-creator-metadata-to-text.cs) -- Read pdf creator metadata to text
 - [`read-pdf-creator-metadata.cs`](./read-pdf-creator-metadata.cs) -- Read pdf creator metadata
+- [`read-pdf-creator-moddate.cs`](./read-pdf-creator-moddate.cs) -- Read pdf creator moddate
+- [`read-pdf-metadata-to-text.cs`](./read-pdf-metadata-to-text.cs) -- Read pdf metadata to text
 - [`read-pdf-metadata-with-null-handling.cs`](./read-pdf-metadata-with-null-handling.cs) -- Read pdf metadata with null handling
 - [`read-pdf-modification-date.cs`](./read-pdf-modification-date.cs) -- Read pdf modification date
+- [`read-pdf-modification-date__v2.cs`](./read-pdf-modification-date__v2.cs) -- Read pdf modification date  v2
+- [`read-pdf-standard-metadata-to-text.cs`](./read-pdf-standard-metadata-to-text.cs) -- Read pdf standard metadata to text
+- [`read-pdf-subject-metadata.cs`](./read-pdf-subject-metadata.cs) -- Read pdf subject metadata
 - [`read-pdf-title-metadata-log.cs`](./read-pdf-title-metadata-log.cs) -- Read pdf title metadata log
 - [`read-pdf-version.cs`](./read-pdf-version.cs) -- Read pdf version
+- [`read-pdf-xmp-title-metadata.cs`](./read-pdf-xmp-title-metadata.cs) -- Read pdf xmp title metadata
 - [`read-update-pdf-metadata.cs`](./read-update-pdf-metadata.cs) -- Read update pdf metadata
+- [`read-update-xmp-metadata-pdf.cs`](./read-update-xmp-metadata-pdf.cs) -- Read update xmp metadata pdf
+- [`read-update-xmp-metadata-pdf__v2.cs`](./read-update-xmp-metadata-pdf__v2.cs) -- Read update xmp metadata pdf  v2
+- [`read-update-xmp-metadata-pdf__v3.cs`](./read-update-xmp-metadata-pdf__v3.cs) -- Read update xmp metadata pdf  v3
+- [`read-xmp-metadata-from-pdf__v3.cs`](./read-xmp-metadata-from-pdf__v3.cs) -- Read xmp metadata from pdf  v3
+- [`read-xmp-metadata-from-pdf__v4.cs`](./read-xmp-metadata-from-pdf__v4.cs) -- Read xmp metadata from pdf  v4
+- [`read-xmp-metadata-property-to-text.cs`](./read-xmp-metadata-property-to-text.cs) -- Read xmp metadata property to text
 - [`remove-custom-pdf-metadata-entry.cs`](./remove-custom-pdf-metadata-entry.cs) -- Remove custom pdf metadata entry
+- [`remove-dublin-core-xmp-metadata.cs`](./remove-dublin-core-xmp-metadata.cs) -- Remove dublin core xmp metadata
+- [`remove-unwanted-xmp-metadata-from-pdf.cs`](./remove-unwanted-xmp-metadata-from-pdf.cs) -- Remove unwanted xmp metadata from pdf
+- [`remove-unwanted-xmp-metadata-from-pdf__v2.cs`](./remove-unwanted-xmp-metadata-from-pdf__v2.cs) -- Remove unwanted xmp metadata from pdf  v2
+- [`remove-unwanted-xmp-metadata-from-pdf__v3.cs`](./remove-unwanted-xmp-metadata-from-pdf__v3.cs) -- Remove unwanted xmp metadata from pdf  v3
 - [`retrieve-custom-pdf-metadata-reviewedby.cs`](./retrieve-custom-pdf-metadata-reviewedby.cs) -- Retrieve custom pdf metadata reviewedby
 - [`retrieve-custom-pdf-metadata.cs`](./retrieve-custom-pdf-metadata.cs) -- Retrieve custom pdf metadata
 - [`retrieve-pdf-keywords-metadata.cs`](./retrieve-pdf-keywords-metadata.cs) -- Retrieve pdf keywords metadata
+- [`retrieve-pdf-page-dimensions.cs`](./retrieve-pdf-page-dimensions.cs) -- Retrieve pdf page dimensions
+- [`retrieve-pdf-page-height.cs`](./retrieve-pdf-page-height.cs) -- Retrieve pdf page height
+- [`retrieve-pdf-page-width.cs`](./retrieve-pdf-page-width.cs) -- Retrieve pdf page width
+- [`set-and-verify-pdf-creator-metadata.cs`](./set-and-verify-pdf-creator-metadata.cs) -- Set and verify pdf creator metadata
+- [`set-author-and-custom-metadata-pdf.cs`](./set-author-and-custom-metadata-pdf.cs) -- Set author and custom metadata pdf
+- [`set-custom-pdf-metadata-review-report.cs`](./set-custom-pdf-metadata-review-report.cs) -- Set custom pdf metadata review report
+- [`set-custom-pdf-metadata-save-text.cs`](./set-custom-pdf-metadata-save-text.cs) -- Set custom pdf metadata save text
+- [`set-extract-pdf-keywords.cs`](./set-extract-pdf-keywords.cs) -- Set extract pdf keywords
+- [`set-extract-pdf-title-metadata.cs`](./set-extract-pdf-title-metadata.cs) -- Set extract pdf title metadata
+- [`set-multiple-standard-pdf-metadata.cs`](./set-multiple-standard-pdf-metadata.cs) -- Set multiple standard pdf metadata
+- [`set-pdf-author-and-custom-metadata.cs`](./set-pdf-author-and-custom-metadata.cs) -- Set pdf author and custom metadata
+- [`set-pdf-author-keywords.cs`](./set-pdf-author-keywords.cs) -- Set pdf author keywords
 - [`set-pdf-creator-metadata.cs`](./set-pdf-creator-metadata.cs) -- Set pdf creator metadata
+- [`set-pdf-creator-metadata__v3.cs`](./set-pdf-creator-metadata__v3.cs) -- Set pdf creator metadata  v3
+- [`set-pdf-keywords-and-custom-metadata.cs`](./set-pdf-keywords-and-custom-metadata.cs) -- Set pdf keywords and custom metadata
+- [`set-pdf-keywords-check-encryption.cs`](./set-pdf-keywords-check-encryption.cs) -- Set pdf keywords check encryption
 - [`set-pdf-keywords-metadata.cs`](./set-pdf-keywords-metadata.cs) -- Set pdf keywords metadata
 - [`set-pdf-language-property.cs`](./set-pdf-language-property.cs) -- Set pdf language property
+- [`set-pdf-metadata-with-pdffileinfo.cs`](./set-pdf-metadata-with-pdffileinfo.cs) -- Set pdf metadata with pdffileinfo
+- [`set-pdf-metadata-with-pdffileinfo__v2.cs`](./set-pdf-metadata-with-pdffileinfo__v2.cs) -- Set pdf metadata with pdffileinfo  v2
+- [`set-retrieve-custom-pdf-metadata.cs`](./set-retrieve-custom-pdf-metadata.cs) -- Set retrieve custom pdf metadata
+- [`set-standard-pdf-metadata.cs`](./set-standard-pdf-metadata.cs) -- Set standard pdf metadata
+- [`set-verify-pdf-author-metadata.cs`](./set-verify-pdf-author-metadata.cs) -- Set verify pdf author metadata
 - [`thread-safe-parallel-pdf-metadata-update.cs`](./thread-safe-parallel-pdf-metadata-update.cs) -- Thread safe parallel pdf metadata update
 - [`update-pdf-author-metadata-conditional.cs`](./update-pdf-author-metadata-conditional.cs) -- Update pdf author metadata conditional
 - [`update-pdf-author-metadata__v3.cs`](./update-pdf-author-metadata__v3.cs) -- Update pdf author metadata  v3
+- [`update-pdf-author-metadata__v4.cs`](./update-pdf-author-metadata__v4.cs) -- Update pdf author metadata  v4
 - [`update-pdf-keywords-metadata.cs`](./update-pdf-keywords-metadata.cs) -- Update pdf keywords metadata
 - [`update-pdf-metadata-memorystream.cs`](./update-pdf-metadata-memorystream.cs) -- Update pdf metadata memorystream
 - [`update-pdf-metadata-save-new-file.cs`](./update-pdf-metadata-save-new-file.cs) -- Update pdf metadata save new file
 - [`update-pdf-subject-metadata.cs`](./update-pdf-subject-metadata.cs) -- Update pdf subject metadata
+- [`update-pdf-title-add-custom-metadata.cs`](./update-pdf-title-add-custom-metadata.cs) -- Update pdf title add custom metadata
 - [`update-pdf-title-metadata__v2.cs`](./update-pdf-title-metadata__v2.cs) -- Update pdf title metadata  v2
+- [`update-pdf-title-metadata__v3.cs`](./update-pdf-title-metadata__v3.cs) -- Update pdf title metadata  v3
+- [`update-pdf-xmp-metadata.cs`](./update-pdf-xmp-metadata.cs) -- Update pdf xmp metadata
+- [`validate-pdf-file-using-pdffileinfo.cs`](./validate-pdf-file-using-pdffileinfo.cs) -- Validate pdf file using pdffileinfo
 - [`validate-set-pdf-metadata-with-regex.cs`](./validate-set-pdf-metadata-with-regex.cs) -- Validate set pdf metadata with regex
 
 ## See Also

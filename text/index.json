@@ -1,0 +1,2821 @@
+{
+  "category": "text",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-09T07:39:52Z",
+  "examples": {
+    "add-textfragment-at-specific-position": {
+      "title": "Add TextFragment at Specific Position in PDF",
+      "filename": "add-textfragment-at-specific-position.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, placing a plain TextFragment at given X/Y coordinates on the first page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text",
+        "position",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72231"
+    },
+    "embed-true-type-font-in-pdf": {
+      "title": "Embed Custom TrueType Font and Add Text to PDF",
+      "filename": "embed-true-type-font-in-pdf.cs",
+      "description": "Shows how to register a TrueType font from a file, embed it into a PDF, and apply it to a TextFragment using Aspose.Pdf.",
+      "tags": [
+        "font-embedding",
+        "text-fragment",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.SimpleFontSubstitution",
+        "Aspose.Pdf.Font",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72232"
+    },
+    "embed-opentype-font-in-pdf": {
+      "title": "Embed OpenType Font in PDF and Add Text",
+      "filename": "embed-opentype-font-in-pdf.cs",
+      "description": "Demonstrates how to register an OpenType font from a file stream, mark it for embedding, apply it to a TextFragment, and save the modified PDF using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "font-embedding",
+        "opentype",
+        "textfragment",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.SimpleFontSubstitution",
+        "Aspose.Pdf.Font",
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72233"
+    },
+    "add-hyperlink-to-pdf-using-textsegment": {
+      "title": "Add Hyperlink to PDF Using TextSegment",
+      "filename": "add-hyperlink-to-pdf-using-textsegment.cs",
+      "description": "The example loads an existing PDF, creates a TextSegment containing a web hyperlink, places it on the first page via a TextFragment, and saves the modified document.",
+      "tags": [
+        "hyperlink",
+        "textsegment",
+        "pdf",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextSegment",
+        "Aspose.Pdf.Text.WebHyperlink",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72234"
+    },
+    "insert-html-fragment-into-pdf": {
+      "title": "Insert HTML Fragment into PDF",
+      "filename": "insert-html-fragment-into-pdf.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, create an HtmlFragment from HTML markup, add it to a page's paragraph collection, and save the updated document.",
+      "tags": [
+        "pdf",
+        "html",
+        "aspose-pdf",
+        "csharp",
+        "fragment"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.HtmlFragment",
+        "Aspose.Pdf.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72235"
+    },
+    "add-footnote-to-pdf": {
+      "title": "Add Footnote to PDF Document",
+      "filename": "add-footnote-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a TextFragment with an attached footnote (Note), and saving the modified document using Aspose.Pdf.",
+      "tags": [
+        "footnote",
+        "pdf",
+        "textfragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Note",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72236"
+    },
+    "add-endnote-to-pdf": {
+      "title": "Add Endnote to PDF with Aspose.Pdf",
+      "filename": "add-endnote-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a TextFragment with an attached endnote, and saving the modified document using Aspose.Pdf for .NET.",
+      "tags": [
+        "endnote",
+        "textfragment",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Note",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72237"
+    },
+    "configure-note-line-style-add-footnote": {
+      "title": "Configure Note Line Style and Add Footnote to PDF",
+      "filename": "configure-note-line-style-add-footnote.cs",
+      "description": "Loads a PDF, sets a custom blue line width for the page's note line style using GraphInfo, adds a simple footnote via a TextFragment, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "note-line-style",
+        "footnote",
+        "graphinfo",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.GraphInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72238"
+    },
+    "add-image-to-pdf-footnote": {
+      "title": "Add Image to PDF Footnote",
+      "filename": "add-image-to-pdf-footnote.cs",
+      "description": "Loads a PDF, locates the first footnote using TextFragmentAbsorber, inserts an image into the footnote's Paragraphs collection, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "footnote",
+        "image",
+        "aspose.pdf",
+        "text-absorption"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Note",
+        "Aspose.Pdf.Image"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72239"
+    },
+    "add-table-to-pdf-footnote__v2": {
+      "title": "Add Table to PDF Footnote",
+      "filename": "add-table-to-pdf-footnote__v2.cs",
+      "description": "Demonstrates loading a PDF, creating a footnote, inserting a table into the footnote, and saving the modified document using Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "footnote",
+        "table",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Note",
+        "Aspose.Pdf.Table",
+        "Aspose.Pdf.Row",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72240"
+    },
+    "create-two-column-floating-box": {
+      "title": "Create Two-Column Floating Box in PDF",
+      "filename": "create-two-column-floating-box.cs",
+      "description": "The example loads an existing PDF, creates an absolute-positioned floating box on the first page, configures it with two columns, adds text fragments that flow across the columns, and saves the modified document.",
+      "tags": [
+        "floating-box",
+        "columns",
+        "pdf",
+        "aspose-pdf",
+        "text-fragment"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.ColumnInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72241"
+    },
+    "create-floatingbox-with-columns": {
+      "title": "Create a FloatingBox with Columns in a PDF",
+      "filename": "create-floatingbox-with-columns.cs",
+      "description": "Loads an existing PDF, adds a FloatingBox configured with two columns and custom spacing, inserts a long paragraph that flows across the columns, and saves the result.",
+      "tags": [
+        "floatingbox",
+        "columns",
+        "pdf",
+        "textflow",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.ColumnInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72242"
+    },
+    "add-tab-stops-to-textfragment": {
+      "title": "Add Tab Stops to a TextFragment in a PDF",
+      "filename": "add-tab-stops-to-textfragment.cs",
+      "description": "Demonstrates loading a PDF, defining TabStops with alignment and leader types, applying them to a TextFragment, and saving the modified document.",
+      "tags": [
+        "tabstops",
+        "textfragment",
+        "pdf",
+        "aspose-pdf",
+        "formatting"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TabStops",
+        "Aspose.Pdf.Text.TabStop",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository.FindFont"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72243"
+    },
+    "add-custom-tabstops-to-textfragment": {
+      "title": "Add Custom TabStops to a TextFragment",
+      "filename": "add-custom-tabstops-to-textfragment.cs",
+      "description": "Loads an existing PDF, creates a TextFragment with custom TabStops to align tab‑separated columns, places it on a page, and saves the modified document.",
+      "tags": [
+        "tabstops",
+        "textfragment",
+        "pdf",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TabStops",
+        "Aspose.Pdf.Text.TabStop",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Position"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72244"
+    },
+    "adjust-character-spacing-in-pdf": {
+      "title": "Adjust Character Spacing of a TextFragment in a PDF",
+      "filename": "adjust-character-spacing-in-pdf.cs",
+      "description": "Loads an existing PDF, creates a TextFragment, sets its character spacing to two points, adds it to the first page with TextBuilder, and saves the result.",
+      "tags": [
+        "character-spacing",
+        "textfragment",
+        "pdf",
+        "aspose-pdf",
+        "textbuilder"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Text.TextBuilder",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72245"
+    },
+    "set-full-line-spacing-textfragment": {
+      "title": "Set Full Line Spacing for TextFragment in PDF",
+      "filename": "set-full-line-spacing-textfragment.cs",
+      "description": "Demonstrates loading a PDF, creating a TextFragment, configuring its line spacing to FullSize, adding it to a page, and saving the modified document.",
+      "tags": [
+        "line-spacing",
+        "textfragment",
+        "pdf",
+        "aspose-pdf",
+        "formatting"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextFormattingOptions",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72246"
+    },
+    "measure-string-width-pdf": {
+      "title": "Measure String Width in PDF with Aspose.Pdf",
+      "filename": "measure-string-width-pdf.cs",
+      "description": "Shows how to load a PDF, locate a font, measure the width of a string at a given font size, and write the measured value to a text file.",
+      "tags": [
+        "font",
+        "measure",
+        "pdf",
+        "aspose",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.Text.Font",
+        "Aspose.Pdf.Text.Font.MeasureString"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72247"
+    },
+    "measure-textfragment-width-metadata": {
+      "title": "Measure TextFragment Width and Save to Metadata",
+      "filename": "measure-textfragment-width-metadata.cs",
+      "description": "Loads a PDF, extracts the first TextFragment, measures its text width using TextState.MeasureString, and writes the result to a simple metadata file.",
+      "tags": [
+        "pdf",
+        "text-measurement",
+        "metadata",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState.MeasureString",
+        "Aspose.Pdf.Text.Paragraphs"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72248"
+    },
+    "extract-text-fragments-from-pdf": {
+      "title": "Extract Text Fragments Matching a Phrase from PDF",
+      "filename": "extract-text-fragments-from-pdf.cs",
+      "description": "Loads a PDF, searches for a specific phrase using TextFragmentAbsorber, writes each matching fragment to a text file, and saves the (unchanged) PDF.",
+      "tags": [
+        "pdf",
+        "text-search",
+        "aspose-pdf",
+        "csharp",
+        "fragment"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Accept",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72249"
+    },
+    "add-button-fields-over-text-fragments": {
+      "title": "Add Button Fields Over Text Fragments in PDF",
+      "filename": "add-button-fields-over-text-fragments.cs",
+      "description": "Loads a PDF, extracts each text fragment with its position, and creates a button field over the fragment rectangle with the fragment text as a tooltip, then saves the modified document.",
+      "tags": [
+        "pdf",
+        "button-field",
+        "text-fragment",
+        "annotations",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Forms.ButtonField",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72250"
+    },
+    "add-invisible-button-hideaction": {
+      "title": "Add Invisible Button with HideAction to PDF",
+      "filename": "add-invisible-button-hideaction.cs",
+      "description": "Demonstrates loading a PDF, placing an invisible ButtonField over a text block, assigning a HideAction to the OnEnter event, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "buttonfield",
+        "hideaction",
+        "form",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.ButtonField",
+        "Aspose.Pdf.Annotations.HideAction",
+        "Aspose.Pdf.Annotations.AnnotationFlags"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72251"
+    },
+    "assign-hideaction-to-buttonfield-reveal-hidden-text": {
+      "title": "Reveal Hidden Text with HideAction on Button Exit",
+      "filename": "assign-hideaction-to-buttonfield-reveal-hidden-text.cs",
+      "description": "Loads a PDF, finds a button form field, and assigns a HideAction to its OnExit event to show a hidden text field when the button loses focus, then saves the updated document.",
+      "tags": [
+        "pdf",
+        "form-field",
+        "hideaction",
+        "button",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Forms.ButtonField",
+        "Aspose.Pdf.Annotations.HideAction",
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72252"
+    },
+    "toggle-paragraph-visibility-button": {
+      "title": "Toggle Paragraph Visibility with ButtonField",
+      "filename": "toggle-paragraph-visibility-button.cs",
+      "description": "Loads an existing PDF, adds a TextBoxField as a paragraph, and creates a ButtonField with JavaScript actions that hide the paragraph on mouse press and show it on release, then saves the updated document.",
+      "tags": [
+        "buttonfield",
+        "javascript",
+        "visibility",
+        "textboxfield",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Forms.TextBoxField",
+        "Aspose.Pdf.Forms.ButtonField",
+        "Aspose.Pdf.Forms.DefaultAppearance",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72253"
+    },
+    "add-transparent-text-to-pdf-page": {
+      "title": "Add Transparent Text to PDF Page",
+      "filename": "add-transparent-text-to-pdf-page.cs",
+      "description": "Demonstrates loading a PDF, creating a TextFragment with semi‑transparent color using TextState.ForegroundColor, placing it on a page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "transparent-text",
+        "aspose-pdf",
+        "csharp",
+        "text-fragment"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color.FromArgb",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72254"
+    },
+    "add-textfragments-character-spacing": {
+      "title": "Add TextFragments with Different Character Spacing to PDF",
+      "filename": "add-textfragments-character-spacing.cs",
+      "description": "Loads an existing PDF, places several TextFragments on the first page and demonstrates default, increased, negative, and large character spacing values, then saves the result.",
+      "tags": [
+        "character-spacing",
+        "textfragment",
+        "pdf",
+        "aspose-pdf",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Text.TextState.CharacterSpacing",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72255"
+    },
+    "add-textfragments-custom-line-spacing": {
+      "title": "Add TextFragments with Custom Line Spacing to PDF",
+      "filename": "add-textfragments-custom-line-spacing.cs",
+      "description": "Demonstrates loading a PDF, inserting multiple TextFragment objects with default, relative, and absolute line spacing, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "textfragment",
+        "line-spacing",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72256"
+    },
+    "add-styled-text-with-embedded-otf-font": {
+      "title": "Add Styled Text with Embedded OTF Font to PDF",
+      "filename": "add-styled-text-with-embedded-otf-font.cs",
+      "description": "Demonstrates loading a PDF, embedding a custom OTF font, applying it to a TextFragment with styling, and saving the result.",
+      "tags": [
+        "pdf",
+        "font-embedding",
+        "textfragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FontRepository.OpenFont",
+        "Aspose.Pdf.Font",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72257"
+    },
+    "add-two-column-floatingbox-to-pdf": {
+      "title": "Add a Two-Column FloatingBox to a PDF",
+      "filename": "add-two-column-floatingbox-to-pdf.cs",
+      "description": "The example loads an existing PDF, creates a FloatingBox containing a two‑column table with custom column widths, adds text to each cell, and saves the modified document.",
+      "tags": [
+        "floatingbox",
+        "table",
+        "column-width",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Table",
+        "Aspose.Pdf.Row",
+        "Aspose.Pdf.Cell",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.BorderInfo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72258"
+    },
+    "add-footnote-with-image-and-table": {
+      "title": "Add Footnote with Image and Table to PDF",
+      "filename": "add-footnote-with-image-and-table.cs",
+      "description": "Demonstrates loading a PDF, creating a floating box as a footnote, and inserting a text fragment, an image, and a table into it before saving the document.",
+      "tags": [
+        "pdf",
+        "footnote",
+        "image",
+        "table",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.Table",
+        "Aspose.Pdf.Row"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72259"
+    },
+    "add-semi-transparent-blue-text": {
+      "title": "Add Semi‑Transparent Blue Text to PDF",
+      "filename": "add-semi-transparent-blue-text.cs",
+      "description": "Demonstrates loading a PDF, creating a TextFragment with a semi‑transparent blue fill color, positioning it on a page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "textfragment",
+        "color",
+        "transparency",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72260"
+    },
+    "add-underlined-textfragment-to-pdf": {
+      "title": "Add Underlined TextFragment to PDF",
+      "filename": "add-underlined-textfragment-to-pdf.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, create a TextFragment with underline formatting, place it on the first page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "textfragment",
+        "underline",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72261"
+    },
+    "add-strikeout-textfragment-to-pdf": {
+      "title": "Add Strikeout TextFragment to PDF",
+      "filename": "add-strikeout-textfragment-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, creating a TextFragment with strike‑out formatting, positioning it on a page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "strikeout",
+        "textfragment",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState.StrikeOut",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72262"
+    },
+    "add-freetext-annotation-with-border": {
+      "title": "Add FreeText Annotation with Border to PDF",
+      "filename": "add-freetext-annotation-with-border.cs",
+      "description": "The example loads an existing PDF, creates a FreeText annotation with custom appearance and a rectangular border, adds it to the first page, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "annotation",
+        "freetext",
+        "border",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.DefaultAppearance",
+        "Aspose.Pdf.Annotations.FreeTextAnnotation",
+        "Aspose.Pdf.Annotations.Border"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72263"
+    },
+    "add-simulated-stroked-text-to-pdf": {
+      "title": "Add Simulated Stroked Text to PDF",
+      "filename": "add-simulated-stroked-text-to-pdf.cs",
+      "description": "Loads an existing PDF, creates a TextFragment with a bold font and fill color to simulate a stroked effect, places it on the first page, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "text",
+        "stroke",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72264"
+    },
+    "add-custom-font-text-to-pdf": {
+      "title": "Insert Text with Custom Font into PDF",
+      "filename": "add-custom-font-text-to-pdf.cs",
+      "description": "Loads an existing PDF, creates a TextFragment, sets its font and size, adds it to the first page, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "text",
+        "font",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72265"
+    },
+    "set-text-foreground-background-colors-pdf": {
+      "title": "Set Text Foreground and Background Colors in PDF",
+      "filename": "set-text-foreground-background-colors-pdf.cs",
+      "description": "Loads an existing PDF, creates a TextFragment, applies foreground (text) and background (highlight) colors, adds it to the first page, and saves the updated document.",
+      "tags": [
+        "text",
+        "color",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72266"
+    },
+    "apply-axial-gradient-shading-to-text": {
+      "title": "Apply Axial Gradient Shading to Text in PDF",
+      "filename": "apply-axial-gradient-shading-to-text.cs",
+      "description": "Shows how to load a PDF, create a TextFragment, apply an axial gradient shading as the text color, and save the modified document.",
+      "tags": [
+        "gradient",
+        "shading",
+        "text",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Drawing.GradientAxialShading",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.Page"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72267"
+    },
+    "apply-radial-gradient-shading-to-text": {
+      "title": "Apply Radial Gradient Shading to Text in PDF",
+      "filename": "apply-radial-gradient-shading-to-text.cs",
+      "description": "Loads a PDF, creates a TextFragment, applies a radial gradient shading as the text's foreground color, and saves the modified document.",
+      "tags": [
+        "radial-gradient",
+        "text",
+        "shading",
+        "Aspose.Pdf",
+        "gradient"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Drawing.GradientRadialShading",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Text.Position"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72268"
+    },
+    "add-multiple-text-segments-to-pdf": {
+      "title": "Add Multiple Text Segments to a PDF with TextFragment",
+      "filename": "add-multiple-text-segments-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a TextFragment containing several TextSegments with different fonts and colors, adding it to a page, and saving the result.",
+      "tags": [
+        "pdf",
+        "text",
+        "aspose-pdf",
+        "textfragment",
+        "textsegment"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextSegment",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72269"
+    },
+    "add-multiline-paragraph-to-pdf": {
+      "title": "Add Multiline Paragraph to PDF",
+      "filename": "add-multiline-paragraph-to-pdf.cs",
+      "description": "Loads an existing PDF, creates a TextFragment with multiple lines, adds it to the first page, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "text",
+        "multiline",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72270"
+    },
+    "add-indented-textfragment-to-pdf": {
+      "title": "Add Indented TextFragment to PDF",
+      "filename": "add-indented-textfragment-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a TextFragment with subsequent line indentation (using line breaks and spaces or the SubsequentLinesIndent property), adding it to the first page, and saving the result.",
+      "tags": [
+        "pdf",
+        "textfragment",
+        "indentation",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page.Paragraphs",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72271"
+    },
+    "remove-hidden-text-from-pdf": {
+      "title": "Remove Hidden Text from PDF using TextFragmentAbsorber",
+      "filename": "remove-hidden-text-from-pdf.cs",
+      "description": "Loads a PDF, uses TextFragmentAbsorber to locate text fragments with zero or negative font size (hidden text), clears their content, and saves the cleaned document.",
+      "tags": [
+        "pdf",
+        "hidden-text",
+        "text-manipulation",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.PageCollection.Accept",
+        "Aspose.Pdf.Text.TextState.FontSize"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72272"
+    },
+    "add-floating-box-annotation-to-pdf": {
+      "title": "Add Floating Box Annotation to PDF",
+      "filename": "add-floating-box-annotation-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a SquareAnnotation that acts as a floating box with custom size, color, and border, adding it to a page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "annotation",
+        "floating-box",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.SquareAnnotation",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72274"
+    },
+    "add-centered-floatingbox-to-pdf": {
+      "title": "Add Centered FloatingBox to PDF Page",
+      "filename": "add-centered-floatingbox-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a FloatingBox with centered vertical and horizontal alignment, adding text to it, and saving the modified document.",
+      "tags": [
+        "floatingbox",
+        "alignment",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.VerticalAlignment",
+        "Aspose.Pdf.HorizontalAlignment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72275"
+    },
+    "center-floating-box-in-pdf": {
+      "title": "Center a FloatingBox in a PDF",
+      "filename": "center-floating-box-in-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a FloatingBox with centered horizontal alignment, adding text to it, and saving the modified document.",
+      "tags": [
+        "floatingbox",
+        "center",
+        "pdf",
+        "aspose-pdf",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.HorizontalAlignment",
+        "Aspose.Pdf.VerticalAlignment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72276"
+    },
+    "add-floatingbox-background-color-to-pdf": {
+      "title": "Add FloatingBox with Background Color to PDF",
+      "filename": "add-floatingbox-background-color-to-pdf.cs",
+      "description": "Loads an existing PDF, creates a FloatingBox with a light gray background and black border, adds it to the first page, and saves the updated document.",
+      "tags": [
+        "floatingbox",
+        "background-color",
+        "pdf",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.FloatingBox",
+        "Aspose.Pdf.Drawing.BorderInfo",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72277"
+    },
+    "add-two-column-floatingbox-to-pdf__v2": {
+      "title": "Add Two-Column FloatingBox to PDF",
+      "filename": "add-two-column-floatingbox-to-pdf__v2.cs",
+      "description": "Demonstrates loading a PDF, creating a FloatingBox with two columns using ColumnInfo, adding it to the first page, and saving the modified document.",
+      "tags": [
+        "floatingbox",
+        "columns",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.ColumnInfo",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72278"
+    },
+    "set-floatingbox-column-widths": {
+      "title": "Set Column Widths for a FloatingBox in a PDF",
+      "filename": "set-floatingbox-column-widths.cs",
+      "description": "Demonstrates loading a PDF, creating a FloatingBox, defining column widths via ColumnInfo.ColumnWidths, adding a text fragment, and saving the modified document.",
+      "tags": [
+        "floatingbox",
+        "column-widths",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.ColumnInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72279"
+    },
+    "set-column-spacing-floatingbox": {
+      "title": "Set Column Spacing for a FloatingBox in a PDF",
+      "filename": "set-column-spacing-floatingbox.cs",
+      "description": "Loads an existing PDF, creates a FloatingBox with absolute positioning, configures column spacing via ColumnInfo, and saves the modified document.",
+      "tags": [
+        "floatingbox",
+        "columnspacing",
+        "pdf",
+        "aspose",
+        "layout"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.FloatingBox",
+        "Aspose.Pdf.Text.ColumnInfo",
+        "Aspose.Pdf.Text.ParagraphPositioningMode",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72280"
+    },
+    "load-pdf-and-save": {
+      "title": "Load PDF and Save Using Aspose.Pdf",
+      "filename": "load-pdf-and-save.cs",
+      "description": "Shows how to load an existing PDF file with Aspose.Pdf, verify its presence, and save it to a new location.",
+      "tags": [
+        "pdf",
+        "load",
+        "save",
+        "aspose",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72281"
+    },
+    "load-pdf-save-no-text-reflow": {
+      "title": "Load PDF and Save Without Text Reflow",
+      "filename": "load-pdf-save-no-text-reflow.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, relying on the default setting that disables text reflow across pages, and saving the unchanged document.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "load",
+        "save",
+        "text-reflow"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Dispose"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72282"
+    },
+    "force-paragraphs-new-columns": {
+      "title": "Force Paragraphs to Start in New Columns Using FloatingBox",
+      "filename": "force-paragraphs-new-columns.cs",
+      "description": "Loads a PDF, wraps each TextFragment in a FloatingBox with IsFirstParagraphInColumn set to true, and saves the document so every paragraph begins in a new column.",
+      "tags": [
+        "pdf",
+        "floatingbox",
+        "columns",
+        "textfragment",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FloatingBox",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72283"
+    },
+    "add-absolute-floatingbox-to-pdf": {
+      "title": "Add an Absolutely Positioned FloatingBox to a PDF",
+      "filename": "add-absolute-floatingbox-to-pdf.cs",
+      "description": "Loads an existing PDF, creates a FloatingBox with specified dimensions, positions it absolutely on the first page using coordinates, and saves the modified document.",
+      "tags": [
+        "floatingbox",
+        "absolute-positioning",
+        "pdf",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.ParagraphPositioningMode",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.PageInfo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72284"
+    },
+    "add-floatingbox-absolute-position-pdf": {
+      "title": "Add Absolutely Positioned FloatingBox to PDF",
+      "filename": "add-floatingbox-absolute-position-pdf.cs",
+      "description": "The example loads an existing PDF, creates a FloatingBox with absolute positioning, sets its left and top coordinates, adds a text fragment, and saves the modified document.",
+      "tags": [
+        "floatingbox",
+        "absolute-positioning",
+        "pdf",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.ParagraphPositioningMode",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72285"
+    },
+    "set-floatingbox-top-position": {
+      "title": "Set FloatingBox Top Position in PDF",
+      "filename": "set-floatingbox-top-position.cs",
+      "description": "Loads a PDF, iterates through its pages to find FloatingBox objects, updates their Top coordinate, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "floatingbox",
+        "position",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.FloatingBox.Top"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72286"
+    },
+    "add-underline-and-strikeout-text-to-pdf": {
+      "title": "Add Underline and Strikeout Text to PDF",
+      "filename": "add-underline-and-strikeout-text-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a TextFragment with both underline and strike‑out formatting, adding it to a page, and saving the document.",
+      "tags": [
+        "pdf",
+        "textfragment",
+        "underline",
+        "strikeout",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72288"
+    },
+    "apply-axial-gradient-color-to-text": {
+      "title": "Apply Axial Gradient Color to Text in PDF",
+      "filename": "apply-axial-gradient-color-to-text.cs",
+      "description": "Shows how to load a PDF, create an axial gradient shading, use it as a pattern color space for a TextFragment, and save the modified document.",
+      "tags": [
+        "gradient",
+        "text",
+        "color",
+        "pdf",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Drawing.GradientAxialShading",
+        "Aspose.Pdf.Drawing.Color",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72289"
+    },
+    "apply-radial-gradient-pattern-to-text": {
+      "title": "Apply Radial Gradient Pattern Color to Text in PDF",
+      "filename": "apply-radial-gradient-pattern-to-text.cs",
+      "description": "Demonstrates loading a PDF, creating a TextFragment, defining a radial gradient pattern color space, applying it to the text's foreground, and saving the modified document.",
+      "tags": [
+        "gradient",
+        "text",
+        "pattern-colorspace",
+        "pdf",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Drawing.GradientRadialShading",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "advanced",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72290"
+    },
+    "add-floatingbox-background-color": {
+      "title": "Add FloatingBox with Background Color and Vertical Alignment to PDF",
+      "filename": "add-floatingbox-background-color.cs",
+      "description": "The example loads an existing PDF, creates a FloatingBox with a light‑gray background and centered vertical alignment, adds text to it, and saves the modified document.",
+      "tags": [
+        "floatingbox",
+        "background-color",
+        "vertical-alignment",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.VerticalAlignment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72291"
+    },
+    "add-floatingbox-with-two-columns-to-pdf": {
+      "title": "Create a Centered FloatingBox with a Two-Column Table in PDF",
+      "filename": "add-floatingbox-with-two-columns-to-pdf.cs",
+      "description": "Loads an existing PDF, adds a centered FloatingBox containing a two‑column table, and saves the updated document.",
+      "tags": [
+        "floatingbox",
+        "table",
+        "pdf",
+        "alignment",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Table",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.BorderInfo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72292"
+    },
+    "center-text-in-floatingbox-pdf": {
+      "title": "Center Text Inside a FloatingBox in a PDF",
+      "filename": "center-text-in-floatingbox-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a FloatingBox that spans the page, adding a centered TextFragment, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text",
+        "floatingbox",
+        "center",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.FloatingBox",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Drawing.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72293"
+    },
+    "add-text-fragments-to-floatingbox-columns": {
+      "title": "Add Text Fragments to a FloatingBox with Columns",
+      "filename": "add-text-fragments-to-floatingbox-columns.cs",
+      "description": "The example loads an existing PDF, creates a FloatingBox with two columns and custom column spacing, adds multiple TextFragment objects to it, and saves the modified document.",
+      "tags": [
+        "floatingbox",
+        "textfragment",
+        "columns",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.FloatingBox",
+        "Aspose.Pdf.Text.ColumnInfo",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72294"
+    },
+    "replace-text-pdf-auto-reflow": {
+      "title": "Replace Text in PDF with Automatic Reflow",
+      "filename": "replace-text-pdf-auto-reflow.cs",
+      "description": "Demonstrates loading a PDF, searching for the exact string \"Total:\" using TextFragmentAbsorber, replacing it with \"Amount Due:\" and saving the document, letting Aspose.Pdf automatically reflow the page content.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "aspose",
+        "csharp",
+        "reflow"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.PageCollection.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72301"
+    },
+    "insert-replaceable-symbol-header-pdf": {
+      "title": "Insert $P Header into PDF Pages",
+      "filename": "insert-replaceable-symbol-header-pdf.cs",
+      "description": "Demonstrates loading a PDF, adding a header containing the replaceable symbol $P to each page using HeaderFooter and TextFragment, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "header",
+        "textfragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.HeaderFooter",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72302"
+    },
+    "add-multi-line-text-fragment-to-pdf": {
+      "title": "Add Multi-Line Text Fragment to PDF",
+      "filename": "add-multi-line-text-fragment-to-pdf.cs",
+      "description": "Loads an existing PDF, creates a TextFragment with newline characters to form a multi-line paragraph, adds it to the first page, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "textfragment",
+        "multiline",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72303"
+    },
+    "insert-page-number-footer-into-pdf": {
+      "title": "Insert Page Number Footer into PDF",
+      "filename": "insert-page-number-footer-into-pdf.cs",
+      "description": "Demonstrates how to load a PDF, create a footer with replaceable page‑number symbols, apply it to all pages, update pagination, and save the document using Aspose.Pdf.",
+      "tags": [
+        "footer",
+        "page-number",
+        "pagination",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.HeaderFooter",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Page.Footer",
+        "Aspose.Pdf.Document.Pages.UpdatePagination",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72304"
+    },
+    "remove-text-from-page-3": {
+      "title": "Remove All Text from Page 3 of a PDF",
+      "filename": "remove-text-from-page-3.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, iterating the content stream of page 3, deleting all ShowText operators to strip visible text, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text-removal",
+        "page-manipulation",
+        "content-stream",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.OperatorCollection",
+        "Aspose.Pdf.Operators.ShowText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72305"
+    },
+    "remove-all-text-from-pdf": {
+      "title": "Remove All Text from PDF Using TextFragmentAbsorber",
+      "filename": "remove-all-text-from-pdf.cs",
+      "description": "Shows how to load a PDF, absorb every text fragment, clear its content, and save the document without any visible text.",
+      "tags": [
+        "pdf",
+        "text-removal",
+        "aspose-pdf",
+        "csharp",
+        "textfragmentabsorber"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72306"
+    },
+    "replace-text-auto-font-size-reduction": {
+      "title": "Replace Text with Automatic Font Size Reduction in PDF",
+      "filename": "replace-text-auto-font-size-reduction.cs",
+      "description": "Loads a PDF, finds all occurrences of a specific word, replaces it with new text and enables automatic font size reduction so the replacement fits the original rectangle, then saves the document.",
+      "tags": [
+        "text-replacement",
+        "font-size",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Pages.Accept"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72307"
+    },
+    "replace-and-reposition-text-pdf": {
+      "title": "Replace and Reposition Text in a PDF",
+      "filename": "replace-and-reposition-text-pdf.cs",
+      "description": "Demonstrates loading a PDF, finding a specific text string, replacing it, moving it to a new position, and saving the updated document using Aspose.Pdf.",
+      "tags": [
+        "text-replacement",
+        "positioning",
+        "pdf-manipulation",
+        "aspnet",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72308"
+    },
+    "replace-text-adjust-font-size-rectangle": {
+      "title": "Replace Text and Adjust Font Size to Fit Rectangle",
+      "filename": "replace-text-adjust-font-size-rectangle.cs",
+      "description": "The example loads a PDF, finds the word \"Short\", replaces it with a longer string, positions it within a specified rectangle, and scales the font size to fill the rectangle before saving the document.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "font-scaling",
+        "rectangle",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.Text.TextState"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72309"
+    },
+    "rotate-signature-textfragment-45-degrees": {
+      "title": "Rotate Signature TextFragment in PDF",
+      "filename": "rotate-signature-textfragment-45-degrees.cs",
+      "description": "Loads a PDF, finds all text fragments containing the word \"Signature\", rotates each fragment 45 degrees using TextFragmentState.Rotation, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "rotation",
+        "textfragment",
+        "aspose.pdf",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState.Rotation",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72310"
+    },
+    "rotate-text-fragments-page-5": {
+      "title": "Rotate Text Fragments on Page 5 of a PDF",
+      "filename": "rotate-text-fragments-page-5.cs",
+      "description": "Shows how to load a PDF, access page 5, rotate every TextFragment by 90 degrees using TextState.Rotation, and save the modified document.",
+      "tags": [
+        "pdf",
+        "text-rotation",
+        "aspose-pdf",
+        "csharp",
+        "page5"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72311"
+    },
+    "rotate-specific-text-paragraph-180": {
+      "title": "Rotate Specific Text Paragraph in PDF by 180 Degrees",
+      "filename": "rotate-specific-text-paragraph-180.cs",
+      "description": "Loads a PDF, finds the text paragraph containing \"Terms and Conditions\", sets its rotation to 180 degrees, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "rotation",
+        "text-fragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState.Rotation",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72312"
+    },
+    "rotate-text-paragraphs-first-page": {
+      "title": "Rotate Text Paragraphs on First PDF Page",
+      "filename": "rotate-text-paragraphs-first-page.cs",
+      "description": "Loads a PDF, iterates over the text fragments on page 1 and sets their rotation to 270 degrees, then saves the modified document.",
+      "tags": [
+        "pdf",
+        "rotation",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.BaseParagraph",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState.Rotation",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72313"
+    },
+    "replace-text-in-pdf__v5": {
+      "title": "Replace Text in PDF Using Aspose.Pdf",
+      "filename": "replace-text-in-pdf__v5.cs",
+      "description": "Shows how to load a PDF, locate the exact string \"Version 1.0\" with TextFragmentAbsorber, replace it with \"Version 2.0\", and save the updated document.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "aspose",
+        "csharp",
+        "document-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.PageCollection.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72314"
+    },
+    "replace-text-regex-in-pdf": {
+      "title": "Replace Text Matching Regex in PDF",
+      "filename": "replace-text-regex-in-pdf.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, searching for whole‑word occurrences of \"ABC\" using a regular expression, replacing each match with \"XYZ\", and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "regex",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72315"
+    },
+    "replace-text-rectangle-pdf": {
+      "title": "Replace Text Within a Rectangle on a PDF Page",
+      "filename": "replace-text-rectangle-pdf.cs",
+      "description": "Demonstrates loading a PDF, searching for the word \"Draft\" inside a specific rectangle on page 4, replacing it with \"Final\", and saving the updated document.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "rectangle",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72316"
+    },
+    "replace-confidential-on-page-7": {
+      "title": "Replace 'Confidential' Text on Page 7 of a PDF",
+      "filename": "replace-confidential-on-page-7.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, limiting a text search to the bounds of page 7, replacing occurrences of the word \"Confidential\" with \"Public\", and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "page-7",
+        "search-area",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72317"
+    },
+    "replace-text-pdf-automatic-reflow": {
+      "title": "Replace Text in PDF with Automatic Reflow",
+      "filename": "replace-text-pdf-automatic-reflow.cs",
+      "description": "Shows how to load a PDF, search for a specific string, replace it, let Aspose.Pdf automatically re‑arrange surrounding objects, and save the updated document.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "aspose",
+        "reflow",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.PageCollection.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72319"
+    },
+    "insert-p-header-on-pdf-pages": {
+      "title": "Insert $P Header on Each PDF Page",
+      "filename": "insert-p-header-on-pdf-pages.cs",
+      "description": "Loads a PDF, adds a TextFragment containing the replaceable symbol $P as a header on every page, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "header",
+        "textfragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Page.Paragraphs.Insert",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72320"
+    },
+    "add-textfragment-line-break-to-pdf": {
+      "title": "Add TextFragment with Line Break to PDF",
+      "filename": "add-textfragment-line-break-to-pdf.cs",
+      "description": "Shows how to load a PDF, insert a TextFragment containing a carriage‑return (\\r) to start a new paragraph, and save the modified document.",
+      "tags": [
+        "pdf",
+        "textfragment",
+        "line-break",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72321"
+    },
+    "add-replaceable-symbol-footer-to-pdf-pages": {
+      "title": "Add Replaceable Symbol Footer to PDF Pages",
+      "filename": "add-replaceable-symbol-footer-to-pdf-pages.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, iterate through each page, add a TextStamp containing the replaceable symbol $p as a footer, and save the updated document.",
+      "tags": [
+        "pdf",
+        "footer",
+        "textstamp",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextStamp",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Page.AddStamp",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72322"
+    },
+    "remove-all-text-from-pdf-page": {
+      "title": "Remove All Text from a Specific PDF Page",
+      "filename": "remove-all-text-from-pdf-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, iterate over a page's content operators, delete every TextShowOperator to clear all text, and save the result.",
+      "tags": [
+        "pdf",
+        "text-removal",
+        "operator",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.Operator",
+        "Aspose.Pdf.Operators.TextShowOperator",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.OperatorCollection.Delete"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72323"
+    },
+    "delete-all-text-from-pdf-pages": {
+      "title": "Delete All Text from PDF Pages",
+      "filename": "delete-all-text-from-pdf-pages.cs",
+      "description": "The example loads a PDF, iterates through each page's content operators, removes every ShowText operator, and saves the resulting PDF without any visible text.",
+      "tags": [
+        "pdf",
+        "text",
+        "operators",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Operators.OperatorCollection",
+        "Aspose.Pdf.Operators.ShowText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72324"
+    },
+    "replace-placeholder-text-auto-fit-font": {
+      "title": "Replace Placeholder Text with Auto‑Fit Font in PDF",
+      "filename": "replace-placeholder-text-auto-fit-font.cs",
+      "description": "Loads a PDF, finds all occurrences of the word \"Placeholder\", replaces them with a new string while preserving the original rectangle and automatically reducing the font size to fit, then saves the modified PDF.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "auto-fit",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72325"
+    },
+    "replace-placeholder-text-move-rectangle-pdf": {
+      "title": "Replace Placeholder Text and Move to New Rectangle in PDF",
+      "filename": "replace-placeholder-text-move-rectangle-pdf.cs",
+      "description": "The example loads a PDF, finds all occurrences of a placeholder string, replaces the text, and repositions the new text within a specified rectangle before saving the document.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "positioning",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Position"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72326"
+    },
+    "replace-small-expand-font-to-rectangle": {
+      "title": "Replace 'Small' and Expand Font to Fill Rectangle in PDF",
+      "filename": "replace-small-expand-font-to-rectangle.cs",
+      "description": "Loads a PDF, finds every occurrence of the word \"Small\", removes it, and inserts a new text fragment positioned inside a defined rectangle with a larger font size to fill the area, then saves the modified PDF.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "font-size",
+        "positioning",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Rectangle"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72327"
+    },
+    "rotate-specific-text-fragments-pdf": {
+      "title": "Rotate Specific Text Fragments in a PDF",
+      "filename": "rotate-specific-text-fragments-pdf.cs",
+      "description": "Shows how to load a PDF, find text fragments containing the word \"Date\" with TextFragmentAbsorber, rotate those fragments by 30 degrees, and save the modified document.",
+      "tags": [
+        "pdf",
+        "text-rotation",
+        "search",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.PageCollection.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72328"
+    },
+    "rotate-specific-text-fragments": {
+      "title": "Rotate Specific Text Fragments in PDF",
+      "filename": "rotate-specific-text-fragments.cs",
+      "description": "Loads a PDF, finds text fragments containing \"PageNumber\" with TextFragmentAbsorber, rotates those fragments by 60 degrees, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "text-rotation",
+        "text-search",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Pages.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72329"
+    },
+    "rotate-specific-text-paragraph": {
+      "title": "Rotate Specific Text Paragraph in PDF",
+      "filename": "rotate-specific-text-paragraph.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, find a TextFragment containing a given string, rotate that text by 15 degrees, and save the modified document.",
+      "tags": [
+        "pdf",
+        "text-rotation",
+        "aspose-pdf",
+        "csharp",
+        "textfragment"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72330"
+    },
+    "highlight-dates-in-pdf-using-regex": {
+      "title": "Highlight Dates in PDF Using Regex",
+      "filename": "highlight-dates-in-pdf-using-regex.cs",
+      "description": "Loads a PDF, searches for date strings with a regular expression, highlights each match in blue, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "regex",
+        "highlight",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72331"
+    },
+    "highlight-email-addresses-in-pdf": {
+      "title": "Highlight Email Addresses in PDF Using Regex",
+      "filename": "highlight-email-addresses-in-pdf.cs",
+      "description": "Loads a PDF, searches for email patterns with a regular expression, highlights each match, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "regex",
+        "highlight",
+        "text-search",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72332"
+    },
+    "extract-font-info-from-pdf": {
+      "title": "Extract Font Information from PDF Text Fragments",
+      "filename": "extract-font-info-from-pdf.cs",
+      "description": "Loads a PDF, uses a TextFragmentAbsorber with pure formatting to retrieve each text fragment's font name and size, and writes the details to a plain‑text report.",
+      "tags": [
+        "pdf",
+        "font",
+        "textfragment",
+        "extraction",
+        "report"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextExtractionOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72333"
+    },
+    "extract-pdf-text-segments": {
+      "title": "Extract PDF Text Segments with Positions",
+      "filename": "extract-pdf-text-segments.cs",
+      "description": "Loads a PDF, extracts each text segment's content and its coordinates using Aspose.Pdf's TextFragmentAbsorber, and writes the segment information to a text file.",
+      "tags": [
+        "pdf",
+        "text-extraction",
+        "coordinates",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextExtractionOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextSegment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72334"
+    },
+    "change-pdf-text-color-to-blue": {
+      "title": "Change PDF Text Color to Blue",
+      "filename": "change-pdf-text-color-to-blue.cs",
+      "description": "Loads a PDF, iterates through each page, finds all text fragments, sets their foreground color to blue, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "text-color",
+        "aspose-pdf",
+        "csharp",
+        "highlight"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72335"
+    },
+    "get-line-break-notifications": {
+      "title": "Get Line‑Break Notifications After Adding Multi‑Line Text",
+      "filename": "get-line-break-notifications.cs",
+      "description": "Demonstrates loading a PDF, adding multi‑line text, retrieving line‑break notifications from the page, and saving both the modified PDF and a notification report.",
+      "tags": [
+        "pdf",
+        "text",
+        "notifications",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.GetNotifications",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72337"
+    },
+    "extract-text-fragment-font-info": {
+      "title": "Extract Text Fragment Font Embedding Information from PDF",
+      "filename": "extract-text-fragment-font-info.cs",
+      "description": "Loads a PDF, extracts each text fragment, reads the associated font's IsEmbedded and IsSubset properties, and writes the details to a text file.",
+      "tags": [
+        "pdf",
+        "text-fragment",
+        "font",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Font",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72338"
+    },
+    "highlight-monetary-amounts-in-pdf": {
+      "title": "Highlight Monetary Amounts in PDF Using Regex",
+      "filename": "highlight-monetary-amounts-in-pdf.cs",
+      "description": "Loads a PDF, searches for monetary values with a regular expression, changes their text color to orange, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "regex",
+        "text-color",
+        "aspose-pdf",
+        "highlight"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.PageCollection.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72339"
+    },
+    "highlight-confidential-text-in-pdf": {
+      "title": "Highlight \"Confidential\" Text in PDF",
+      "filename": "highlight-confidential-text-in-pdf.cs",
+      "description": "Loads a PDF, searches for the phrase \"Confidential\", applies a magenta foreground color to each occurrence, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "search",
+        "highlight",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72341"
+    },
+    "count-agreement-phrase-in-pdf": {
+      "title": "Count Phrase Occurrences in a PDF",
+      "filename": "count-agreement-phrase-in-pdf.cs",
+      "description": "Loads a PDF, extracts all its text, counts how many times the word \"Agreement\" appears, and writes the count to a text file.",
+      "tags": [
+        "pdf",
+        "text-extraction",
+        "search",
+        "count",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextAbsorber",
+        "Aspose.Pdf.PageCollection.Accept",
+        "Aspose.Pdf.Text.TextAbsorber.Text"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72344"
+    },
+    "extract-is-subset-flag-for-report-text": {
+      "title": "Extract Font Subset Flag for Report Text in PDF",
+      "filename": "extract-is-subset-flag-for-report-text.cs",
+      "description": "Loads a PDF, extracts all text fragments, filters those containing the word \"Report\", and writes each fragment's page number together with the font's IsSubset property to a text file.",
+      "tags": [
+        "pdf",
+        "text-extraction",
+        "font-subset",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Font",
+        "Aspose.Pdf.Page"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72346"
+    },
+    "highlight-email-addresses-in-pdf__v2": {
+      "title": "Highlight Email Addresses in PDF",
+      "filename": "highlight-email-addresses-in-pdf__v2.cs",
+      "description": "Loads a PDF, searches for email addresses using a regular expression, highlights each found address with a lime background, and saves the modified PDF.",
+      "tags": [
+        "pdf",
+        "email",
+        "highlight",
+        "regex",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72347"
+    },
+    "extract-font-sizes-agreement-pdf": {
+      "title": "Extract Font Sizes of \"Agreement\" Text Fragments from PDF",
+      "filename": "extract-font-sizes-agreement-pdf.cs",
+      "description": "Loads a PDF, searches for all occurrences of the word \"Agreement\", retrieves the font size of each matching text fragment, and writes the sizes to a text file.",
+      "tags": [
+        "pdf",
+        "font-size",
+        "text-search",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72349"
+    },
+    "add-link-annotations-to-search-term": {
+      "title": "Add Link Annotations to Search Term in PDF",
+      "filename": "add-link-annotations-to-search-term.cs",
+      "description": "Loads a PDF, searches for the phrase \"Summary\", draws a visible rectangle around each occurrence and attaches a web link annotation, then saves the modified document.",
+      "tags": [
+        "pdf",
+        "search",
+        "annotation",
+        "link",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
+        "Aspose.Pdf.Annotations.Border"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72350"
+    },
+    "highlight-phone-numbers-in-pdf": {
+      "title": "Highlight Phone Numbers in PDF",
+      "filename": "highlight-phone-numbers-in-pdf.cs",
+      "description": "Loads a PDF, searches for US‑style phone numbers using a regular expression, highlights each match with a teal annotation, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "highlight",
+        "regex",
+        "phone-number",
+        "annotation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Annotations.HighlightAnnotation",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72351"
+    },
+    "highlight-appendix-text-in-pdf": {
+      "title": "Highlight \"Appendix\" Text in PDF",
+      "filename": "highlight-appendix-text-in-pdf.cs",
+      "description": "Loads a PDF, searches for the phrase \"Appendix\", applies a coral foreground color to each occurrence, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "highlight",
+        "text-search",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color.FromRgb",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72353"
+    },
+    "add-disclaimer-and-get-page-notifications": {
+      "title": "Add Disclaimer and Retrieve Page Notifications",
+      "filename": "add-disclaimer-and-get-page-notifications.cs",
+      "description": "The example loads a PDF, adds a multi‑line disclaimer to the first page using a TextFragment, retrieves line‑break notifications via Page.GetNotifications, and writes those notifications to a text file.",
+      "tags": [
+        "pdf",
+        "disclaimer",
+        "notifications",
+        "textfragment",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository.FindFont",
+        "Aspose.Pdf.Page.GetNotifications",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72354"
+    },
+    "highlight-agreement-text-in-pdf": {
+      "title": "Highlight \"Agreement\" Text in PDF",
+      "filename": "highlight-agreement-text-in-pdf.cs",
+      "description": "Shows how to load a PDF, search for the phrase \"Agreement\", apply an orange foreground color to each match, and save the modified document.",
+      "tags": [
+        "pdf",
+        "search",
+        "highlight",
+        "text",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Color.FromRgb",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72355"
+    },
+    "extract-hidden-text-from-pdf": {
+      "title": "Extract Hidden Text from PDF",
+      "filename": "extract-hidden-text-from-pdf.cs",
+      "description": "Loads a PDF, uses Aspose.Pdf's TextAbsorber with raw formatting to extract all text including hidden content, writes the extracted text to a file, and saves the (unchanged) PDF to a new file.",
+      "tags": [
+        "pdf",
+        "text-extraction",
+        "hidden-text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextAbsorber",
+        "Aspose.Pdf.Text.TextExtractionOptions",
+        "Aspose.Pdf.Text.TextExtractionOptions.TextFormattingMode",
+        "Aspose.Pdf.PageCollection.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72295"
+    },
+    "replace-text-in-pdf-using-textfragmentabsorber": {
+      "title": "Replace Text in PDF Using TextFragmentAbsorber",
+      "filename": "replace-text-in-pdf-using-textfragmentabsorber.cs",
+      "description": "Demonstrates loading a PDF, locating all occurrences of a word with TextFragmentAbsorber, replacing the text, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "aspose-pdf",
+        "textfragmentabsorber",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.PageCollection.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72296"
+    },
+    "replace-dates-in-pdf-using-regex__v2": {
+      "title": "Replace Dates in PDF Using Regex with TextFragmentAbsorber",
+      "filename": "replace-dates-in-pdf-using-regex__v2.cs",
+      "description": "Demonstrates loading a PDF, searching for date strings matching a regular expression, replacing them with a fixed date, and saving the updated document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "regex",
+        "text-replacement",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72297"
+    },
+    "replace-text-in-specific-region-pdf-page": {
+      "title": "Replace Text in a Specific Region of a PDF Page",
+      "filename": "replace-text-in-specific-region-pdf-page.cs",
+      "description": "Demonstrates loading a PDF, searching for the word \"Draft\" within a defined rectangle on page 2, replacing it with \"Final\", and saving the updated document.",
+      "tags": [
+        "text-replacement",
+        "region",
+        "pdf",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72298"
+    },
+    "replace-confidential-with-public-page-bounds": {
+      "title": "Replace 'Confidential' with 'Public' Using Page-Bound Search",
+      "filename": "replace-confidential-with-public-page-bounds.cs",
+      "description": "Loads a PDF, searches for the phrase \"Confidential\" limited to page bounds using TextSearchOptions, replaces each occurrence with \"Public\", and saves the modified document.",
+      "tags": [
+        "pdf",
+        "text-replacement",
+        "search",
+        "page-bounds",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection.Accept"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72299"
+    },
+    "highlight-isbn-numbers-in-pdf": {
+      "title": "Highlight ISBN Numbers in PDF",
+      "filename": "highlight-isbn-numbers-in-pdf.cs",
+      "description": "Loads a PDF, searches for ISBN‑10/13 patterns using a regex TextFragmentAbsorber, draws square annotations around each match, and saves the highlighted PDF.",
+      "tags": [
+        "pdf",
+        "isbn",
+        "highlight",
+        "regex",
+        "annotation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextSearchOptions",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Annotations.SquareAnnotation",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72342"
+    },
+    "change-bold-text-color-to-silver": {
+      "title": "Change Bold Text Color to Silver in PDF",
+      "filename": "change-bold-text-color-to-silver.cs",
+      "description": "Loads a PDF, finds all bold text fragments, changes their foreground color to silver, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "bold",
+        "text-color",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Text.FontStyles",
+        "Aspose.Pdf.Color.FromRgb",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72345"
+    },
+    "extract-invisible-text-from-pdf": {
+      "title": "Extract Invisible Text from PDF",
+      "filename": "extract-invisible-text-from-pdf.cs",
+      "description": "Demonstrates how to add an invisible TextFragment to a PDF, save the document, and then extract only those hidden text fragments to a plain‑text file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "hidden-text",
+        "textfragment",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextExtractionOptions"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72343"
+    },
+    "add-invisible-text-and-get-coordinates": {
+      "title": "Add Invisible Text to a PDF and Retrieve Its Coordinates",
+      "filename": "add-invisible-text-and-get-coordinates.cs",
+      "description": "Demonstrates how to insert an invisible TextFragment into a PDF, save the document, then search for that hidden text and write its page number and bounding‑box coordinates to a text file.",
+      "tags": [
+        "pdf",
+        "invisible-text",
+        "search",
+        "coordinates",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-09T07:39:52Z",
+      "status": "verified",
+      "task_id": "72352"
+    }
+  }
+}

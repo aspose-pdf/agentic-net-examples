@@ -1,0 +1,70 @@
+{
+  "category": "protection",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-07T09:38:09Z",
+  "examples": {
+    "check-pdf-open-password-csv": {
+      "title": "Check PDF for Open Password and Export Result to CSV",
+      "filename": "check-pdf-open-password-csv.cs",
+      "description": "Demonstrates how to determine whether a PDF is protected with an open (user) password using Aspose.Pdf and write the boolean result to a CSV file.",
+      "tags": [
+        "pdf",
+        "password",
+        "protection",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.InvalidPasswordException"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T09:38:09Z",
+      "status": "verified",
+      "task_id": "71723"
+    },
+    "check-pdf-edit-password-to-csv": {
+      "title": "Check if PDF Has Edit Password and Export Result to CSV",
+      "filename": "check-pdf-edit-password-to-csv.cs",
+      "description": "Attempts to open a PDF without a password; if an InvalidPasswordException is thrown the document is protected for editing, and the boolean result is written to a CSV file.",
+      "tags": [
+        "pdf",
+        "password-protection",
+        "validation",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.InvalidPasswordException"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T09:38:09Z",
+      "status": "verified",
+      "task_id": "71724"
+    },
+    "set-pdf-permissions-allow-assemble": {
+      "title": "Set PDF Permissions to Allow Only Document Assembly",
+      "filename": "set-pdf-permissions-allow-assemble.cs",
+      "description": "The example loads a PDF, encrypts it with an owner password and a permission that forbids all actions except document assembly (page insert/delete/rotate), then saves the protected file.",
+      "tags": [
+        "pdf",
+        "permissions",
+        "encryption",
+        "aspose-pdf",
+        "document-assembly"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Permissions",
+        "Aspose.Pdf.Document.Encrypt",
+        "Aspose.Pdf.CryptoAlgorithm",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-07T09:38:09Z",
+      "status": "verified",
+      "task_id": "71757"
+    }
+  }
+}

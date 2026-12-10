@@ -1,0 +1,3129 @@
+{
+  "category": "files",
+  "nuget_version": "26.11.0",
+  "last_updated": "2026-12-02T16:20:40Z",
+  "examples": {
+    "create-hello-world-pdf": {
+      "title": "Create PDF with Hello World Text",
+      "filename": "create-hello-world-pdf.cs",
+      "description": "Shows how to create a PDF document, add a single page, insert a \"Hello World\" text fragment, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "csharp",
+        "text",
+        "document-creation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71231"
+    },
+    "create-two-page-pdf-with-text": {
+      "title": "Create a Two-Page PDF with Text using Aspose.Pdf",
+      "filename": "create-two-page-pdf-with-text.cs",
+      "description": "Demonstrates how to create a PDF, add two pages, insert text on each page, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "csharp",
+        "add-pages",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71232"
+    },
+    "create-three-page-pdf-with-text": {
+      "title": "Create a Three-Page PDF with Text using Aspose.Pdf",
+      "filename": "create-three-page-pdf-with-text.cs",
+      "description": "Shows how to create a PDF document, add three pages, insert distinct text on each page using TextFragment, and save the result as a PDF file.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "text",
+        "pages",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71233"
+    },
+    "create-pdf-with-four-numbered-pages": {
+      "title": "Create PDF with Four Numbered Pages",
+      "filename": "create-pdf-with-four-numbered-pages.cs",
+      "description": "Shows how to generate a PDF, add four pages, insert a page number text fragment on each page, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "aspose-pdf",
+        "text-fragment",
+        "page-numbering",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71234"
+    },
+    "create-pdf-with-text": {
+      "title": "Create PDF with Text Using Aspose.Pdf",
+      "filename": "create-pdf-with-text.cs",
+      "description": "Shows how to create a PDF document, add a blank page, insert a text fragment, and save the file using Aspose.Pdf in C#.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "text",
+        "csharp",
+        "document-creation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71235"
+    },
+    "create-pdf-with-text__v2": {
+      "title": "Create a PDF and Add Text with Aspose.Pdf",
+      "filename": "create-pdf-with-text__v2.cs",
+      "description": "Demonstrates how to create a new PDF document, add a single page, insert a text fragment, and save the file using Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "csharp",
+        "text",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71236"
+    },
+    "add-new-page-with-text-to-pdf": {
+      "title": "Add a New Page with Text to PDF",
+      "filename": "add-new-page-with-text-to-pdf.cs",
+      "description": "Demonstrates how to load an existing PDF, append a blank page, place a text fragment on that page, and save the modified document using Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71237"
+    },
+    "insert-text-first-page-pdf": {
+      "title": "Insert Text into First Page of PDF",
+      "filename": "insert-text-first-page-pdf.cs",
+      "description": "Shows how to open a PDF with Aspose.Pdf, add a text fragment to the first page, and save the updated document.",
+      "tags": [
+        "pdf",
+        "text",
+        "insertion",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71238"
+    },
+    "add-pages-with-text-to-pdf": {
+      "title": "Add Pages with Text to PDF",
+      "filename": "add-pages-with-text-to-pdf.cs",
+      "description": "Demonstrates opening an existing PDF, adding two new pages, inserting text on each page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71239"
+    },
+    "add-two-extra-pages-to-pdf": {
+      "title": "Add Two Extra Pages with Text to PDF",
+      "filename": "add-two-extra-pages-to-pdf.cs",
+      "description": "Demonstrates loading an existing PDF, appending two new pages, inserting text on each page, and saving the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71240"
+    },
+    "add-sequential-pages-with-text": {
+      "title": "Add Sequential Pages with Text to PDF",
+      "filename": "add-sequential-pages-with-text.cs",
+      "description": "Shows how to open an existing PDF, add two new pages one after another, place a text fragment on each page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71241"
+    },
+    "add-three-labeled-pages-to-pdf": {
+      "title": "Add Three Labeled Pages to PDF",
+      "filename": "add-three-labeled-pages-to-pdf.cs",
+      "description": "Shows how to open (or create) a PDF, append three new pages each containing a custom label, and save the modified document as a new file.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71242"
+    },
+    "add-header-and-footer-to-pdf": {
+      "title": "Add Header and Footer to PDF",
+      "filename": "add-header-and-footer-to-pdf.cs",
+      "description": "Shows how to insert a header on the first page and a footer on the last page of a PDF document using Aspose.Pdf and then save the result.",
+      "tags": [
+        "pdf",
+        "header",
+        "footer",
+        "text",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71243"
+    },
+    "add-page-with-text-to-pdf__v2": {
+      "title": "Add a New Page with Text to PDF",
+      "filename": "add-page-with-text-to-pdf__v2.cs",
+      "description": "Demonstrates how to open an existing PDF, append a blank page, place a text fragment on that page, and save the result as a new file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71244"
+    },
+    "add-two-new-pages-with-text": {
+      "title": "Add Two New Pages with Text to PDF",
+      "filename": "add-two-new-pages-with-text.cs",
+      "description": "Demonstrates opening an existing PDF, appending two new pages, inserting distinct text on each page, and saving the result as a new file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71245"
+    },
+    "add-text-to-new-pdf-page": {
+      "title": "Add a New Page with Text to a PDF",
+      "filename": "add-text-to-new-pdf-page.cs",
+      "description": "Demonstrates loading an existing PDF, appending a blank page, inserting a text fragment, and saving the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71246"
+    },
+    "add-insert-page-and-page-count": {
+      "title": "Insert Pages and Display Page Count in PDF",
+      "filename": "add-insert-page-and-page-count.cs",
+      "description": "Demonstrates loading an existing PDF, adding a page with custom text, retrieving the total page count, adding another page that shows this count, and saving the result.",
+      "tags": [
+        "pdf",
+        "page-insertion",
+        "page-count",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71247"
+    },
+    "add-two-extra-pages-to-pdf__v2": {
+      "title": "Add Two Extra Pages with Text to PDF",
+      "filename": "add-two-extra-pages-to-pdf__v2.cs",
+      "description": "Demonstrates loading an existing PDF, appending two new pages, inserting a text fragment on each page, and saving the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71248"
+    },
+    "insert-top-text-first-page": {
+      "title": "Insert Text at Top of First PDF Page",
+      "filename": "insert-top-text-first-page.cs",
+      "description": "Shows how to open a PDF with Aspose.Pdf, add a text fragment near the top of the first page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "text",
+        "aspose.pdf",
+        "csharp",
+        "insert"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Text.TextState"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71249"
+    },
+    "add-bottom-text-to-last-pdf-page": {
+      "title": "Add Bottom Text to PDF's Last Page",
+      "filename": "add-bottom-text-to-last-pdf-page.cs",
+      "description": "Demonstrates opening a PDF with Aspose.Pdf, locating the last page, creating a TextFragment positioned near the bottom left, adding it to the page, and saving the result.",
+      "tags": [
+        "pdf",
+        "text",
+        "aspose-pdf",
+        "csharp",
+        "last-page"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71250"
+    },
+    "add-pages-with-text-to-pdf__v2": {
+      "title": "Add Pages with Text to PDF",
+      "filename": "add-pages-with-text-to-pdf__v2.cs",
+      "description": "Shows how to load an existing PDF, add new pages, insert text fragments on each page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text-fragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71251"
+    },
+    "add-pages-insert-text-pdf": {
+      "title": "Add Pages and Insert Text to PDF",
+      "filename": "add-pages-insert-text-pdf.cs",
+      "description": "Shows how to open an existing PDF, add a new page with text, add a second blank page, and save the modified document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71252"
+    },
+    "add-three-pages-with-text-to-pdf": {
+      "title": "Add Three Pages with Text to PDF",
+      "filename": "add-three-pages-with-text-to-pdf.cs",
+      "description": "Demonstrates loading an existing PDF, appending three new blank pages, inserting a text fragment on each page, and saving the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71253"
+    },
+    "add-header-footer-to-new-pdf-page": {
+      "title": "Add Header and Footer to a New PDF Page",
+      "filename": "add-header-footer-to-new-pdf-page.cs",
+      "description": "Shows how to load an existing PDF, add a blank page, place a header and a footer text fragment on the same page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "header",
+        "footer",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.PageInfo.Height",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71254"
+    },
+    "add-pages-with-text-to-pdf__v3": {
+      "title": "Add Pages with Text to Existing PDF",
+      "filename": "add-pages-with-text-to-pdf__v3.cs",
+      "description": "Loads an existing PDF, adds two new pages, inserts text on each page, and saves the result as a new document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71255"
+    },
+    "add-two-pages-insert-text-pdf": {
+      "title": "Add Two Pages and Insert Text into PDF",
+      "filename": "add-two-pages-insert-text-pdf.cs",
+      "description": "Shows how to load an existing PDF, add two new pages, place a text fragment on the first added page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text-fragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71256"
+    },
+    "add-text-to-new-pdf-page__v2": {
+      "title": "Add Text to a New PDF Page",
+      "filename": "add-text-to-new-pdf-page__v2.cs",
+      "description": "Loads an existing PDF, adds a blank page, inserts the text \"Only Text\" on that page, and saves the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71257"
+    },
+    "add-pages-with-text-to-pdf__v4": {
+      "title": "Add Pages with Text to PDF",
+      "filename": "add-pages-with-text-to-pdf__v4.cs",
+      "description": "Shows how to open an existing PDF, add two new pages, insert a line of text on each page, and save the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71258"
+    },
+    "add-sample-page-and-page-count": {
+      "title": "Add Sample Page and Display Page Count in PDF",
+      "filename": "add-sample-page-and-page-count.cs",
+      "description": "Demonstrates loading an existing PDF, adding a page with custom text, retrieving the total page count, adding another page that shows this count, and saving the result.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "page-count",
+        "aspose-pdf",
+        "text-fragment"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71259"
+    },
+    "add-three-labeled-pages-to-pdf__v2": {
+      "title": "Add Three Labeled Pages to PDF",
+      "filename": "add-three-labeled-pages-to-pdf__v2.cs",
+      "description": "Shows how to load an existing PDF, append three new pages, place centered text labels on each page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.PageInfo"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71260"
+    },
+    "add-intro-and-conclusion-pages-to-pdf": {
+      "title": "Add Intro and Conclusion Pages to PDF",
+      "filename": "add-intro-and-conclusion-pages-to-pdf.cs",
+      "description": "Demonstrates loading an existing PDF, adding new pages, inserting text fragments, and saving the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text-fragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71261"
+    },
+    "add-content-and-page-count-to-pdf": {
+      "title": "Add Content Page and Page Count to PDF",
+      "filename": "add-content-and-page-count-to-pdf.cs",
+      "description": "Demonstrates opening an existing PDF, adding a page with custom text, retrieving the total page count, adding another page that displays this count, and saving the result.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "page-count",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71262"
+    },
+    "decrypt-pdf-append-text-page": {
+      "title": "Decrypt PDF and Append a Text Page",
+      "filename": "decrypt-pdf-append-text-page.cs",
+      "description": "The example opens an encrypted PDF using a password, decrypts it, adds a new page containing the text \"Decrypted Page\", and saves the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "decryption",
+        "add-page",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Decrypt",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71263"
+    },
+    "decrypt-pdf-append-text-pages": {
+      "title": "Decrypt PDF and Append Text Pages",
+      "filename": "decrypt-pdf-append-text-pages.cs",
+      "description": "The example opens an encrypted PDF using a password, decrypts it, adds two new pages containing custom text, and saves the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "decryption",
+        "add-page",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Decrypt",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71264"
+    },
+    "encrypted-pdf-page-count-report": {
+      "title": "Generate Page Count Report from Encrypted PDF",
+      "filename": "encrypted-pdf-page-count-report.cs",
+      "description": "Demonstrates how to open a password‑protected PDF with Aspose.Pdf, retrieve its total page count, and create a new PDF that displays this count.",
+      "tags": [
+        "encrypted-pdf",
+        "page-count",
+        "pdf-report",
+        "aspose-pdf",
+        "password-protection"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Position"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71265"
+    },
+    "add-page-text-to-encrypted-pdf": {
+      "title": "Add Page and Text to Encrypted PDF",
+      "filename": "add-page-text-to-encrypted-pdf.cs",
+      "description": "Demonstrates opening an encrypted PDF with a password, adding a new blank page, inserting a text fragment, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "add-page",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71266"
+    },
+    "add-text-pages-to-encrypted-pdf": {
+      "title": "Add Text Pages to Encrypted PDF",
+      "filename": "add-text-pages-to-encrypted-pdf.cs",
+      "description": "Opens a password‑protected PDF, adds three new pages each containing a text fragment, and saves the modified document as a new PDF file.",
+      "tags": [
+        "encrypted-pdf",
+        "add-pages",
+        "text-fragment",
+        "Aspose.Pdf",
+        "password"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71267"
+    },
+    "create-pdf-standalone-text": {
+      "title": "Create PDF and Add Standalone Text",
+      "filename": "create-pdf-standalone-text.cs",
+      "description": "Demonstrates how to create a new PDF document, add a page, insert a text fragment, and save the file using Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "text",
+        "creation",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71268"
+    },
+    "create-two-page-pdf-with-text__v2": {
+      "title": "Create Two-Page PDF with Text using Aspose.Pdf",
+      "filename": "create-two-page-pdf-with-text__v2.cs",
+      "description": "Demonstrates how to generate a PDF document, add two separate pages, insert distinct text on each page, and save the file using Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "aspose.pdf",
+        "text",
+        "pages",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71269"
+    },
+    "create-pdf-three-pages-greek-letters": {
+      "title": "Create PDF with Three Pages and Add Greek Letters",
+      "filename": "create-pdf-three-pages-greek-letters.cs",
+      "description": "The example creates a new PDF document, adds three pages, places the words \"Alpha\", \"Beta\", and \"Gamma\" on each page, and saves the file as GreekLetters.pdf.",
+      "tags": [
+        "pdf",
+        "aspose.pdf",
+        "text",
+        "pages",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextFragment.TextState",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71270"
+    },
+    "create-pdf-with-text__v3": {
+      "title": "Create PDF with Text Using Aspose.Pdf",
+      "filename": "create-pdf-with-text__v3.cs",
+      "description": "Shows how to create a PDF document, add a page, insert a text fragment, and save the file using Aspose.Pdf in C#.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "text",
+        "csharp",
+        "document-creation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71271"
+    },
+    "create-two-page-pdf-with-text__v3": {
+      "title": "Create a Two-Page PDF with Text Lines",
+      "filename": "create-two-page-pdf-with-text__v3.cs",
+      "description": "Demonstrates how to create a PDF document, add two pages, insert a line of text on each page, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "text",
+        "pages",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71272"
+    },
+    "create-pdf-with-four-numbered-pages__v2": {
+      "title": "Create PDF with Four Numbered Pages",
+      "filename": "create-pdf-with-four-numbered-pages__v2.cs",
+      "description": "Shows how to generate a PDF, add four pages, insert a page number text on each page, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "page-number",
+        "textfragment",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.ParagraphCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71273"
+    },
+    "create-single-page-pdf": {
+      "title": "Create Single-Page PDF with Text",
+      "filename": "create-single-page-pdf.cs",
+      "description": "Shows how to create a PDF document, add a page, insert a text fragment, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "create",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.ParagraphCollection.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71274"
+    },
+    "create-pdf-header-footer": {
+      "title": "Create PDF with Header and Footer on Separate Pages",
+      "filename": "create-pdf-header-footer.cs",
+      "description": "Demonstrates how to create a PDF, add two pages, place a header on the first page and a footer on the second page, and save the document.",
+      "tags": [
+        "pdf",
+        "header",
+        "footer",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71275"
+    },
+    "create-pdf-three-pages-add-text": {
+      "title": "Create PDF with Three Pages and Add Text",
+      "filename": "create-pdf-three-pages-add-text.cs",
+      "description": "Shows how to create a PDF document, add three pages, write 'Top', 'Middle', and 'Bottom' on each respective page, and save the file.",
+      "tags": [
+        "pdf",
+        "aspose.pdf",
+        "add-page",
+        "text-fragment",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71276"
+    },
+    "create-pdf-add-initial-text": {
+      "title": "Create PDF and Add Initial Text",
+      "filename": "create-pdf-add-initial-text.cs",
+      "description": "Demonstrates how to create a new PDF document, add a page, insert a text fragment, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "text",
+        "creation",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71277"
+    },
+    "create-pdf-add-text": {
+      "title": "Create PDF and Add Text with Aspose.Pdf",
+      "filename": "create-pdf-add-text.cs",
+      "description": "Demonstrates how to create a new PDF document, add a page, insert a text fragment, and save the file using Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "csharp",
+        "text",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71278"
+    },
+    "add-page-with-text-to-pdf__v3": {
+      "title": "Add a Page with Text to PDF",
+      "filename": "add-page-with-text-to-pdf__v3.cs",
+      "description": "Shows how to load an existing PDF, append a new blank page, insert a text fragment on that page, and save the modified document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71279"
+    },
+    "insert-text-into-first-page": {
+      "title": "Insert Text into First Page of PDF",
+      "filename": "insert-text-into-first-page.cs",
+      "description": "Shows how to load a PDF with Aspose.Pdf, add a text fragment to the first page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "text-insertion",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71280"
+    },
+    "add-two-pages-with-text": {
+      "title": "Add Two Pages with Text to PDF",
+      "filename": "add-two-pages-with-text.cs",
+      "description": "Shows how to load an existing PDF, add two new pages, insert a text fragment on each page, and save the modified document as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71281"
+    },
+    "add-content-and-page-count-to-pdf__v2": {
+      "title": "Add Content Page and Page Count to PDF",
+      "filename": "add-content-and-page-count-to-pdf__v2.cs",
+      "description": "Demonstrates opening an existing PDF, adding a page with custom text, retrieving the total page count, adding another page that displays this count, and saving the result.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "page-count",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71282"
+    },
+    "add-pages-with-text-to-pdf__v5": {
+      "title": "Add Pages with Text to Existing PDF",
+      "filename": "add-pages-with-text-to-pdf__v5.cs",
+      "description": "Loads an existing PDF, adds three new blank pages, inserts the strings \"Alpha\", \"Beta\", and \"Gamma\" as text fragments on each page, and saves the result as a new PDF.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71283"
+    },
+    "add-extra-page-to-pdf": {
+      "title": "Add Extra Page with Text to PDF",
+      "filename": "add-extra-page-to-pdf.cs",
+      "description": "Demonstrates loading an existing PDF, appending a new blank page, inserting the text \"Extra\", and saving the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71284"
+    },
+    "add-two-pages-with-text__v2": {
+      "title": "Add Two Pages with Text to PDF",
+      "filename": "add-two-pages-with-text__v2.cs",
+      "description": "Shows how to open an existing PDF, add two new pages, place a text fragment on each page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71285"
+    },
+    "add-header-footer-to-pdf": {
+      "title": "Insert Header and Footer into PDF",
+      "filename": "add-header-footer-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, adding a header text fragment to the first page and a footer text fragment to the last page, then saving the modified document.",
+      "tags": [
+        "header",
+        "footer",
+        "pdf",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71286"
+    },
+    "add-new-pages-with-text-to-pdf": {
+      "title": "Insert New Pages with Text into PDF",
+      "filename": "add-new-pages-with-text-to-pdf.cs",
+      "description": "Demonstrates loading an existing PDF, adding two new pages, inserting a text fragment on each page, and saving the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71287"
+    },
+    "insert-page-show-count": {
+      "title": "Insert Page and Display Page Count in PDF",
+      "filename": "insert-page-show-count.cs",
+      "description": "Demonstrates loading an existing PDF, adding a page with custom text, retrieving the total page count, adding another page that shows this count, and saving the result.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "page-count",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71288"
+    },
+    "add-pages-with-text-to-pdf__v6": {
+      "title": "Add Pages with Text to PDF",
+      "filename": "add-pages-with-text-to-pdf__v6.cs",
+      "description": "Loads an existing PDF, adds two new pages, inserts the text \"Page A\" and \"Page B\" on them, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71289"
+    },
+    "add-new-page-with-text": {
+      "title": "Add a New Page with Text to an Existing PDF",
+      "filename": "add-new-page-with-text.cs",
+      "description": "Demonstrates loading an existing PDF, appending a blank page, inserting a text fragment, and saving the result as a new file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.ParagraphCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71290"
+    },
+    "add-numbered-pages-to-pdf": {
+      "title": "Add Numbered Pages to PDF",
+      "filename": "add-numbered-pages-to-pdf.cs",
+      "description": "Demonstrates opening an existing PDF, adding three blank pages, inserting the texts \"One\", \"Two\", and \"Three\" on each new page, and saving the result as a new PDF file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71291"
+    },
+    "insert-text-top-bottom-pdf": {
+      "title": "Insert Text at Top and Bottom of PDF",
+      "filename": "insert-text-top-bottom-pdf.cs",
+      "description": "Shows how to open a PDF, add a text fragment to the top of the first page and the bottom of the last page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "text-fragment",
+        "page-manipulation",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71292"
+    },
+    "add-new-pages-with-text-to-pdf__v2": {
+      "title": "Add New Pages with Text to Existing PDF",
+      "filename": "add-new-pages-with-text-to-pdf__v2.cs",
+      "description": "Demonstrates loading an existing PDF, appending two new pages, inserting text on each page, and saving the result as a new file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71293"
+    },
+    "add-extra-pages-and-text-to-pdf": {
+      "title": "Add Extra Pages and Text to PDF",
+      "filename": "add-extra-pages-and-text-to-pdf.cs",
+      "description": "Demonstrates how to open an existing PDF, append new pages, place a text fragment on the first added page, and save the result as a new file using Aspose.Pdf for .NET.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71294"
+    },
+    "add-new-page-with-text__v2": {
+      "title": "Add a New Page with Text to PDF",
+      "filename": "add-new-page-with-text__v2.cs",
+      "description": "The example opens an existing PDF, adds a blank page, inserts the text \"Only Insert\" at a specific position, and saves the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71295"
+    },
+    "add-header-footer-pages-to-pdf": {
+      "title": "Add Header and Footer Pages to PDF",
+      "filename": "add-header-footer-pages-to-pdf.cs",
+      "description": "Demonstrates opening an existing PDF, adding two new pages, inserting a \"Header\" and a \"Footer\" text fragment on each page, and saving the result.",
+      "tags": [
+        "pdf",
+        "header",
+        "footer",
+        "add-page",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71296"
+    },
+    "add-three-pages-with-greek-text": {
+      "title": "Add Three Pages with Greek Text to PDF",
+      "filename": "add-three-pages-with-greek-text.cs",
+      "description": "Demonstrates opening an existing PDF, adding three new pages, inserting the words \"Alpha\", \"Beta\" and \"Gamma\" as text fragments, and saving the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71297"
+    },
+    "add-intro-page-and-page-count": {
+      "title": "Add Intro Page and Display Page Count in PDF",
+      "filename": "add-intro-page-and-page-count.cs",
+      "description": "Demonstrates opening an existing PDF, adding a page with the text \"Intro\", retrieving the total page count, adding another page that shows this count, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "page-count",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71298"
+    },
+    "add-two-pages-with-text__v3": {
+      "title": "Add Two Pages with Text to PDF",
+      "filename": "add-two-pages-with-text__v3.cs",
+      "description": "Shows how to load an existing PDF, append two new pages, insert simple text on each page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71299"
+    },
+    "add-header-footer-to-pdf__v2": {
+      "title": "Insert Header and Footer into PDF",
+      "filename": "add-header-footer-to-pdf__v2.cs",
+      "description": "Demonstrates how to load a PDF, add a header text fragment to the first page and a footer text fragment to the last page, then save the modified document.",
+      "tags": [
+        "header",
+        "footer",
+        "pdf",
+        "aspose-pdf",
+        "textfragment"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.PageInfo",
+        "Aspose.Pdf.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71300"
+    },
+    "add-new-page-with-text__v3": {
+      "title": "Add a New Page with Text to an Existing PDF",
+      "filename": "add-new-page-with-text__v3.cs",
+      "description": "Demonstrates loading an existing PDF, appending a blank page, inserting a text fragment, and saving the result as a new file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71301"
+    },
+    "add-three-text-pages-to-pdf": {
+      "title": "Add Three Text Pages to Existing PDF",
+      "filename": "add-three-text-pages-to-pdf.cs",
+      "description": "Shows how to load an existing PDF, add three new pages each containing a text fragment, and save the modified document as a new file.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextFragment.TextState",
+        "Aspose.Pdf.FontRepository.FindFont"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71302"
+    },
+    "add-insert-page-and-page-count__v2": {
+      "title": "Add Insert Page and Display Page Count in PDF",
+      "filename": "add-insert-page-and-page-count__v2.cs",
+      "description": "Demonstrates opening an existing PDF, adding a page with custom text, retrieving the total page count, adding another page that shows this count, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "page-count",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71303"
+    },
+    "add-two-pages-with-text__v4": {
+      "title": "Add Two Pages with Text to an Existing PDF",
+      "filename": "add-two-pages-with-text__v4.cs",
+      "description": "Shows how to load a PDF, add two new pages, place a text fragment on each page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text-fragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71304"
+    },
+    "add-header-footer-pages-to-pdf__v2": {
+      "title": "Add Header and Footer Pages to PDF",
+      "filename": "add-header-footer-pages-to-pdf__v2.cs",
+      "description": "Demonstrates opening an existing PDF, adding separate pages for a header and a footer using TextFragment, and saving the result as a new document.",
+      "tags": [
+        "pdf",
+        "header",
+        "footer",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71305"
+    },
+    "add-page-with-text-to-pdf__v4": {
+      "title": "Add a New Page with Text to a PDF",
+      "filename": "add-page-with-text-to-pdf__v4.cs",
+      "description": "Demonstrates loading an existing PDF, appending a blank page, placing a \"Update\" text fragment on it, and saving the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "update"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71306"
+    },
+    "add-pages-and-text-to-pdf": {
+      "title": "Add Pages and Text to Existing PDF",
+      "filename": "add-pages-and-text-to-pdf.cs",
+      "description": "Shows how to open an existing PDF, add two new pages, insert a text fragment on each new page, and save the updated document as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71307"
+    },
+    "add-header-and-page-count-to-pdf": {
+      "title": "Add Header and Page Count to PDF",
+      "filename": "add-header-and-page-count-to-pdf.cs",
+      "description": "Shows how to load an existing PDF, add a page with a header, retrieve the total page count, add another page displaying that count, and save the modified document.",
+      "tags": [
+        "pdf",
+        "header",
+        "page-count",
+        "aspose-pdf",
+        "document-modification"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Pages.Count"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71308"
+    },
+    "add-alpha-beta-gamma-pages-to-pdf": {
+      "title": "Add Alpha, Beta, Gamma Pages to PDF",
+      "filename": "add-alpha-beta-gamma-pages-to-pdf.cs",
+      "description": "Demonstrates opening an existing PDF, adding three new pages, inserting the text \"Alpha\", \"Beta\", and \"Gamma\" on each page, and saving the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71309"
+    },
+    "add-footer-to-pdf-page": {
+      "title": "Add Footer to a New PDF Page",
+      "filename": "add-footer-to-pdf-page.cs",
+      "description": "Demonstrates loading an existing PDF, adding a blank page, placing a footer text fragment at the bottom of the new page, and saving the result as a new file.",
+      "tags": [
+        "pdf",
+        "footer",
+        "add-page",
+        "textfragment",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71310"
+    },
+    "add-top-bottom-pages": {
+      "title": "Add Top and Bottom Pages to PDF",
+      "filename": "add-top-bottom-pages.cs",
+      "description": "Shows how to open an existing PDF, add two new pages, place the text \"Top\" on the first and \"Bottom\" on the second, and save the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text-fragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71311"
+    },
+    "add-content-page-and-page-count": {
+      "title": "Add Content Page and Display Page Count in PDF",
+      "filename": "add-content-page-and-page-count.cs",
+      "description": "Demonstrates loading an existing PDF, adding a page with custom text, retrieving the total page count, adding another page that shows this count, and saving the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "page-count",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Pages.Count",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71312"
+    },
+    "add-three-text-pages-to-pdf__v2": {
+      "title": "Add Three Text Pages to PDF",
+      "filename": "add-three-text-pages-to-pdf__v2.cs",
+      "description": "Shows how to open an existing PDF, add three new pages, place a text fragment on each page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71313"
+    },
+    "add-intro-page-to-pdf": {
+      "title": "Add Intro Page to PDF Document",
+      "filename": "add-intro-page-to-pdf.cs",
+      "description": "Loads an existing PDF, appends a new blank page containing the word \"Intro\", and saves the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71314"
+    },
+    "add-header-footer-pages-to-pdf__v3": {
+      "title": "Add Header and Footer Pages to PDF",
+      "filename": "add-header-footer-pages-to-pdf__v3.cs",
+      "description": "Demonstrates how to open an existing PDF, add two new pages, insert a header on the first added page and a footer on the second, and save the result.",
+      "tags": [
+        "pdf",
+        "header",
+        "footer",
+        "add-page",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71315"
+    },
+    "add-main-page-and-page-count": {
+      "title": "Add Main Page and Page Count to PDF",
+      "filename": "add-main-page-and-page-count.cs",
+      "description": "Demonstrates opening an existing PDF, adding a page with custom text, retrieving the current page count, adding another page that displays the count, and saving the result.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "page-count",
+        "aspose-pdf",
+        "text-fragment"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71316"
+    },
+    "add-alpha-beta-gamma-pages-to-pdf__v2": {
+      "title": "Add Alpha, Beta, Gamma Pages to PDF",
+      "filename": "add-alpha-beta-gamma-pages-to-pdf__v2.cs",
+      "description": "Demonstrates how to open an existing PDF, add three new pages, insert specific text on each page, and save the updated document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71317"
+    },
+    "add-header-footer-pages-to-pdf__v4": {
+      "title": "Add Header and Footer Pages to PDF",
+      "filename": "add-header-footer-pages-to-pdf__v4.cs",
+      "description": "Demonstrates loading an existing PDF, adding two new pages, inserting a \"Header\" on the first page and a \"Footer\" on the second page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "header",
+        "footer",
+        "add-page",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71318"
+    },
+    "add-two-pages-with-text-to-pdf": {
+      "title": "Add Two Pages with Text to PDF",
+      "filename": "add-two-pages-with-text-to-pdf.cs",
+      "description": "Shows how to load an existing PDF, add two new pages, place a line of text on each new page, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71319"
+    },
+    "add-new-page-with-text__v4": {
+      "title": "Add a New Page with Text to an Existing PDF",
+      "filename": "add-new-page-with-text__v4.cs",
+      "description": "Shows how to load an existing PDF, append a blank page, insert a text fragment, and save the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71320"
+    },
+    "add-three-pages-with-text-to-pdf__v2": {
+      "title": "Add Three Pages with Text to Existing PDF",
+      "filename": "add-three-pages-with-text-to-pdf__v2.cs",
+      "description": "Demonstrates loading an existing PDF, appending three blank pages, inserting the words \"One\", \"Two\", \"Three\" on each page, and saving the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.ParagraphCollection.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71321"
+    },
+    "add-page-with-text-to-pdf__v5": {
+      "title": "Add a New Page with Text to an Existing PDF",
+      "filename": "add-page-with-text-to-pdf__v5.cs",
+      "description": "Shows how to load an existing PDF, add a blank page, insert a TextFragment containing \"Additional Text\", and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.ParagraphCollection.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71322"
+    },
+    "add-extra-pages-with-text": {
+      "title": "Add Extra Pages with Text to PDF",
+      "filename": "add-extra-pages-with-text.cs",
+      "description": "Shows how to load an existing PDF, add two new pages, place a TextFragment on each page, and save the modified document as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "textfragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PageCollection.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71323"
+    },
+    "add-header-footer-same-page": {
+      "title": "Insert Header and Footer on Same PDF Page",
+      "filename": "add-header-footer-same-page.cs",
+      "description": "Demonstrates loading an existing PDF, adding a new page, and placing a header and a footer text fragment on that page using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "header",
+        "footer",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71324"
+    },
+    "add-three-pages-header-body-footer": {
+      "title": "Add Three Pages with Header, Body, and Footer to PDF",
+      "filename": "add-three-pages-header-body-footer.cs",
+      "description": "Demonstrates opening an existing PDF, appending three new pages, inserting a text fragment on each page, and saving the modified document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71325"
+    },
+    "add-title-page-and-page-count": {
+      "title": "Add Title Page and Page Count to PDF",
+      "filename": "add-title-page-and-page-count.cs",
+      "description": "Demonstrates opening an existing PDF, adding a page with a title, retrieving the total page count, adding another page that displays the count, and saving the result as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "page-count",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Pages.Count"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71326"
+    },
+    "add-page-text-to-pdf-from-memorystream": {
+      "title": "Add a Page and Text to PDF from MemoryStream",
+      "filename": "add-page-text-to-pdf-from-memorystream.cs",
+      "description": "Demonstrates loading a PDF from a MemoryStream, appending a new blank page, inserting a text fragment, and saving the result to a new file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "memorystream",
+        "add-page",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71327"
+    },
+    "insert-text-into-pdf-via-memorystream": {
+      "title": "Insert Text into PDF via MemoryStream",
+      "filename": "insert-text-into-pdf-via-memorystream.cs",
+      "description": "Demonstrates loading a PDF from a MemoryStream, adding a text fragment to the first page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "text-insertion",
+        "memorystream",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71328"
+    },
+    "add-two-pages-from-memorystream": {
+      "title": "Add Two Pages to PDF from MemoryStream",
+      "filename": "add-two-pages-from-memorystream.cs",
+      "description": "Loads a PDF from a MemoryStream, adds two new pages, inserts a text fragment on each page, and saves the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "memorystream",
+        "add-page",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71329"
+    },
+    "add-page-text-from-memorystream": {
+      "title": "Add Page and Text to PDF from MemoryStream",
+      "filename": "add-page-text-from-memorystream.cs",
+      "description": "Demonstrates loading a PDF from a MemoryStream, adding a new blank page, inserting the text \"Only Stream\", and saving the result as a new file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "memorystream",
+        "add-page",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Pages.Add",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71330"
+    },
+    "pdf-page-count-report-from-memorystream": {
+      "title": "Create PDF Report Showing Page Count Using MemoryStream",
+      "filename": "pdf-page-count-report-from-memorystream.cs",
+      "description": "The example loads a PDF file into a MemoryStream, retrieves its total page count, and generates a new PDF that displays this count.",
+      "tags": [
+        "pdf",
+        "page-count",
+        "memorystream",
+        "aspose-pdf",
+        "report"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.FontRepository.FindFont",
+        "Aspose.Pdf.Position"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71331"
+    },
+    "add-page-text-to-encrypted-pdf__v2": {
+      "title": "Add Page and Text to Encrypted PDF",
+      "filename": "add-page-text-to-encrypted-pdf__v2.cs",
+      "description": "Shows how to open an encrypted PDF with a password using Aspose.Pdf, add a new page, insert a text fragment, and save the updated document.",
+      "tags": [
+        "encrypted-pdf",
+        "add-page",
+        "text-insert",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71332"
+    },
+    "add-pages-and-text-to-encrypted-pdf": {
+      "title": "Add Pages and Text to Encrypted PDF",
+      "filename": "add-pages-and-text-to-encrypted-pdf.cs",
+      "description": "Demonstrates opening a password‑protected PDF, adding two new pages, inserting text fragments on each page, and saving the modified document as a new file.",
+      "tags": [
+        "encrypted-pdf",
+        "add-pages",
+        "text-fragment",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71333"
+    },
+    "create-pdf-page-count-from-encrypted-pdf": {
+      "title": "Create PDF Showing Page Count of an Encrypted PDF",
+      "filename": "create-pdf-page-count-from-encrypted-pdf.cs",
+      "description": "The example opens an encrypted PDF using a password, reads its page count, and generates a new PDF that displays this count.",
+      "tags": [
+        "pdf",
+        "encrypted",
+        "page-count",
+        "text",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.FontRepository.FindFont"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71334"
+    },
+    "create-pdf-with-single-page-and-insert-text": {
+      "title": "Create PDF with Single Page and Insert Text",
+      "filename": "create-pdf-with-single-page-and-insert-text.cs",
+      "description": "Shows how to create a new PDF, add a blank page, insert a text fragment, and save the document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "text-insertion",
+        "document-creation",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71335"
+    },
+    "add-note-and-conclusion-pages-to-pdf": {
+      "title": "Add Note and Conclusion Pages to PDF",
+      "filename": "add-note-and-conclusion-pages-to-pdf.cs",
+      "description": "Shows how to open an existing PDF, add new pages, insert 'Note' and 'Conclusion' text fragments, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text-fragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71336"
+    },
+    "add-header-footer-pages-to-pdf__v5": {
+      "title": "Add Header and Footer Pages to PDF",
+      "filename": "add-header-footer-pages-to-pdf__v5.cs",
+      "description": "Demonstrates how to open an existing PDF, add two new pages, insert a \"Header\" on the first added page and a \"Footer\" on the second, then save the result.",
+      "tags": [
+        "pdf",
+        "header",
+        "footer",
+        "add-pages",
+        "text"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71337"
+    },
+    "add-intro-page-and-page-count__v2": {
+      "title": "Add Intro Page and Display Page Count in PDF",
+      "filename": "add-intro-page-and-page-count__v2.cs",
+      "description": "Demonstrates opening an existing PDF, adding a new page with the text \"Intro\", retrieving the total page count, adding another page that shows this count, and saving the result.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "page-count",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71338"
+    },
+    "add-page-with-text-to-pdf__v6": {
+      "title": "Add a New Page with Text to PDF",
+      "filename": "add-page-with-text-to-pdf__v6.cs",
+      "description": "Demonstrates opening an existing PDF, appending a blank page, inserting a text fragment on that page, and saving the result as a new file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71340"
+    },
+    "add-two-extra-pages-with-text": {
+      "title": "Add Two Extra Pages with Text to PDF",
+      "filename": "add-two-extra-pages-with-text.cs",
+      "description": "Demonstrates loading an existing PDF, appending two new pages, inserting a text fragment on each page, and saving the result as a new document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71341"
+    },
+    "add-custom-text-to-new-pdf-page": {
+      "title": "Add a Blank Page with Custom Text to PDF",
+      "filename": "add-custom-text-to-new-pdf-page.cs",
+      "description": "Loads an existing PDF, appends a blank page, inserts a custom text fragment at a specified position, and saves the modified document as a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text-fragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Color"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71342"
+    },
+    "add-pdf-sections-with-new-pages": {
+      "title": "Add Sections to PDF by Inserting New Pages with Titles",
+      "filename": "add-pdf-sections-with-new-pages.cs",
+      "description": "The example opens an existing PDF, appends three new pages, writes a section title on each page, and saves the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "text-fragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.TextState",
+        "Aspose.Pdf.Position",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page.Paragraphs.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71343"
+    },
+    "add-page-count-report-to-pdf": {
+      "title": "Create PDF Page Count Report",
+      "filename": "add-page-count-report-to-pdf.cs",
+      "description": "Opens an existing PDF, retrieves the total number of pages, adds a new page displaying that count, and saves the result as a new document.",
+      "tags": [
+        "pdf",
+        "page-count",
+        "add-page",
+        "text-fragment",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71344"
+    },
+    "add-page-and-text-to-encrypted-pdf": {
+      "title": "Add Page and Text to Encrypted PDF",
+      "filename": "add-page-and-text-to-encrypted-pdf.cs",
+      "description": "Demonstrates opening an encrypted PDF with a password, adding a new blank page, inserting a text fragment, and saving the modified document.",
+      "tags": [
+        "encrypted-pdf",
+        "add-page",
+        "text-fragment",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Page.Paragraphs.Add",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71345"
+    },
+    "add-pages-to-encrypted-pdf": {
+      "title": "Add Pages with Text to Encrypted PDF",
+      "filename": "add-pages-to-encrypted-pdf.cs",
+      "description": "Demonstrates opening a password‑protected PDF, adding two new pages, inserting text on each page, and saving the result as a new file.",
+      "tags": [
+        "encrypted-pdf",
+        "add-pages",
+        "text-fragment",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71346"
+    },
+    "create-pdf-header-body-footer": {
+      "title": "Create PDF with Header, Body, and Footer Pages",
+      "filename": "create-pdf-header-body-footer.cs",
+      "description": "Demonstrates how to generate a PDF, add three pages, and place distinct text fragments (Header, Body, Footer) on each page using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "text",
+        "pages",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71347"
+    },
+    "create-pdf-left-right-pages": {
+      "title": "Create PDF with Two Pages and Add Text",
+      "filename": "create-pdf-left-right-pages.cs",
+      "description": "Demonstrates how to create a PDF document, add two pages, place the text \"Left\" on the first page and \"Right\" on the second page, and save the file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "aspose.pdf",
+        "text",
+        "pages",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71348"
+    },
+    "add-page-with-text-using-memorystream": {
+      "title": "Add a Page with Text to a PDF Using MemoryStream",
+      "filename": "add-page-with-text-using-memorystream.cs",
+      "description": "Loads an existing PDF into a MemoryStream, adds a new blank page, inserts the text \"Streamed Content\", and saves the modified document as a new PDF file.",
+      "tags": [
+        "memorystream",
+        "add-page",
+        "text-fragment",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71349"
+    },
+    "add-two-streamed-pages-to-pdf": {
+      "title": "Add Two Streamed Pages to a PDF",
+      "filename": "add-two-streamed-pages-to-pdf.cs",
+      "description": "Demonstrates loading a PDF from a MemoryStream, adding two new pages, inserting text on each page, and saving the result as a new PDF file.",
+      "tags": [
+        "pdf",
+        "memorystream",
+        "add-page",
+        "text",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71350"
+    },
+    "add-empty-page-to-pdf": {
+      "title": "Add Empty Page to PDF",
+      "filename": "add-empty-page-to-pdf.cs",
+      "description": "Loads an existing PDF file, appends an empty page at the end, and saves the modified document to a new PDF file.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "csharp",
+        "add-page",
+        "document-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71351"
+    },
+    "add-empty-page-to-pdf__v2": {
+      "title": "Add Empty Page to PDF and Save via Stream",
+      "filename": "add-empty-page-to-pdf__v2.cs",
+      "description": "Demonstrates loading an existing PDF with Aspose.Pdf, appending an empty page, and saving the result to a file stream.",
+      "tags": [
+        "pdf",
+        "aspose",
+        "add-page",
+        "file-stream",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71352"
+    },
+    "add-empty-pages-to-pdf": {
+      "title": "Add Empty Pages to PDF Document",
+      "filename": "add-empty-pages-to-pdf.cs",
+      "description": "Demonstrates loading an existing PDF with Aspose.Pdf, appending two blank pages, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "aspose.pdf",
+        "add-pages",
+        "csharp",
+        "document-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71353"
+    },
+    "add-empty-pages-to-pdf__v2": {
+      "title": "Add Empty Pages to PDF Document",
+      "filename": "add-empty-pages-to-pdf__v2.cs",
+      "description": "Shows how to load an existing PDF with Aspose.Pdf, insert three blank pages, and save the modified document.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "aspose-pdf",
+        "csharp",
+        "document-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71354"
+    },
+    "add-empty-page-to-pdf-and-save-by-file-path": {
+      "title": "Add Empty Page to PDF and Save by File Path",
+      "filename": "add-empty-page-to-pdf-and-save-by-file-path.cs",
+      "description": "Loads an existing PDF, appends an empty page at the end, and saves the modified document using the Document.Save overload that accepts a file path.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "save",
+        "aspose.pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.PageCollection.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71355"
+    },
+    "add-empty-page-to-pdf__v3": {
+      "title": "Add Empty Page to PDF and Save",
+      "filename": "add-empty-page-to-pdf__v3.cs",
+      "description": "Demonstrates loading an existing PDF, appending a blank page, and saving the result using the simple Save(string) overload.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "aspose-pdf",
+        "save",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71356"
+    },
+    "add-empty-page-to-pdf-and-save-stream": {
+      "title": "Add Empty Page to PDF and Save via Stream",
+      "filename": "add-empty-page-to-pdf-and-save-stream.cs",
+      "description": "Loads an existing PDF, inserts a blank page, saves the modified document to a MemoryStream, and writes the stream to a new file on disk.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "memorystream",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Pages.Add"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71357"
+    },
+    "add-empty-page-to-pdf__v4": {
+      "title": "Add Empty Page to PDF and Save",
+      "filename": "add-empty-page-to-pdf__v4.cs",
+      "description": "Shows how to load an existing PDF with Aspose.Pdf, append an empty page, and save the modified document to a new file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "aspose",
+        "csharp",
+        "document-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71358"
+    },
+    "add-empty-page-to-pdf__v5": {
+      "title": "Add Empty Page to PDF and Save",
+      "filename": "add-empty-page-to-pdf__v5.cs",
+      "description": "Demonstrates loading an existing PDF, appending a blank page, and saving the result to a new file using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "aspose.pdf",
+        "csharp",
+        "document-manipulation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71359"
+    },
+    "add-blank-page-to-pdf__v2": {
+      "title": "Add Blank Page to PDF and Save",
+      "filename": "add-blank-page-to-pdf__v2.cs",
+      "description": "Demonstrates loading an existing PDF with Aspose.Pdf, inserting an empty page, and saving the modified document.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "aspose-pdf",
+        "document",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71360"
+    },
+    "add-empty-page-to-pdf-and-save-via-stream": {
+      "title": "Add Empty Page to PDF and Save via Stream",
+      "filename": "add-empty-page-to-pdf-and-save-via-stream.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, adding an empty page, saving the document to a MemoryStream, and persisting the stream to a file.",
+      "tags": [
+        "pdf",
+        "aspose.pdf",
+        "memorystream",
+        "add-page",
+        "file-io"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Pages.Add",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71370"
+    },
+    "add-empty-page-to-pdf-save-stream": {
+      "title": "Add Empty Page to PDF and Save via Stream",
+      "filename": "add-empty-page-to-pdf-save-stream.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, adding a blank page, and saving the modified document using the Document.Save overload that accepts a Stream.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "stream",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.PageCollection"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71371"
+    },
+    "add-empty-page-convert-pdf-v1-7": {
+      "title": "Add Empty Page and Convert PDF to Version 1.7",
+      "filename": "add-empty-page-convert-pdf-v1-7.cs",
+      "description": "Loads an existing PDF, converts it to PDF 1.7, appends an empty page, and saves the result using a memory stream to a file.",
+      "tags": [
+        "pdf",
+        "add-page",
+        "convert-version",
+        "memory-stream",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Convert",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.PdfFormat"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71372"
+    },
+    "add-empty-pages-to-pdf-saveoptions": {
+      "title": "Add Empty Pages to PDF Using SaveOptions",
+      "filename": "add-empty-pages-to-pdf-saveoptions.cs",
+      "description": "The example loads an existing PDF, appends two blank pages, and saves the modified document using the Document.Save overload that accepts a PdfSaveOptions object.",
+      "tags": [
+        "pdf",
+        "add-pages",
+        "saveoptions",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.PageCollection.Add",
+        "Aspose.Pdf.PdfSaveOptions",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-02T16:20:40Z",
+      "status": "verified",
+      "task_id": "71373"
+    }
+  }
+}
