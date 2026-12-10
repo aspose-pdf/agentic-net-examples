@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Enhanced Flow Recognition
+//
+// Demonstrates loading a PDF file and saving it as a DOCX document using DocSaveOptions with
+// EnhancedFlow recognition mode and a custom horizontal proximity setting.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core Aspose.Pdf namespace only

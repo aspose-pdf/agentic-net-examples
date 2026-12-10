@@ -1,3 +1,10 @@
+// Create PDF with Fixed-Width Image
+//
+// Shows how to create a PDF, add a page, insert an image with a fixed width of 150 points, and save
+// the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

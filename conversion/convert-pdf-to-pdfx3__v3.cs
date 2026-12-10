@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-3 and Save
+//
+// The example loads an existing PDF, converts it to PDF/X‑3 compliance using Aspose.Pdf's Convert
+// method, and saves the resulting PDF/X document to a designated output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to PDF/E-1 (fallback save)
+//
+// Demonstrates loading a PDF file, verifying its existence, and saving it, showing where PDF/E-1
+// conversion would be applied using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core Aspose.Pdf namespace

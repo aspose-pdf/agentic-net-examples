@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A‑1B and Save
+//
+// Loads a PDF file, converts it to PDF/A‑1B format using Aspose.Pdf.Document.Convert, and saves the
+// resulting PDF/A document to a specified output directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

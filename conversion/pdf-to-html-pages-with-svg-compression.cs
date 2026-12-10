@@ -1,3 +1,10 @@
+// Convert PDF to Separate HTML Pages with SVG Compression
+//
+// Demonstrates how to convert a PDF into individual HTML files per page using Aspose.Pdf, embedding
+// raster images into SVG and optionally compressing the SVG output.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

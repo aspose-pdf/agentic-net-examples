@@ -1,3 +1,10 @@
+// Convert PDF to PPTX with SlidesAsImages and High DPI
+//
+// Demonstrates converting a PDF document to a PPTX presentation using Aspose.Pdf, rendering each
+// slide as an image and setting a high image resolution (DPI) for better quality.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

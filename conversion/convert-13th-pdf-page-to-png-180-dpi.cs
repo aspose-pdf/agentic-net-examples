@@ -1,3 +1,10 @@
+// Convert 13th PDF Page to PNG with Lucida Console Font at 180 DPI
+//
+// Demonstrates how to render the 13th page of a PDF document to a PNG image at 180 DPI while
+// substituting missing fonts with Lucida Console using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

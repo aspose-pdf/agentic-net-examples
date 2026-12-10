@@ -1,3 +1,10 @@
+// Convert PDF Page 23 to PNG with Default Font Substitution
+//
+// Shows how to extract the 23rd page of a PDF and save it as a PNG image at 150 DPI, using
+// Aspose.Pdf's default fallback to Times New Roman when no font is specified.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

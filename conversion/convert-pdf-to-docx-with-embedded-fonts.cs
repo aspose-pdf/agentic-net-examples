@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Embedded Custom Fonts
+//
+// Demonstrates converting a PDF file to DOCX using Aspose.Pdf while registering and embedding
+// custom TrueType/OpenType fonts to ensure consistent rendering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

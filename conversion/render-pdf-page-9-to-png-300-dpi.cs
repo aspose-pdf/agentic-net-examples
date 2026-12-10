@@ -1,3 +1,10 @@
+// Render PDF Page 9 to PNG at 300 DPI
+//
+// Demonstrates loading a PDF with Aspose.Pdf, verifying it has at least nine pages, and rendering
+// page 9 to a PNG image at 300 DPI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

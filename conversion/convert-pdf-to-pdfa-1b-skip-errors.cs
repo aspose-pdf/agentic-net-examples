@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A-1b with Error Skipping
+//
+// Demonstrates converting a PDF to PDF/A‑1b using Aspose.Pdf while handling conversion errors by
+// skipping (or deleting) non‑convertible elements and generating a conversion log.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

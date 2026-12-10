@@ -1,3 +1,10 @@
+// Convert PDF to HTML with External SVG Output
+//
+// Demonstrates converting a PDF document to a single HTML file while extracting SVG images to a
+// custom folder and handling platform‑specific requirements.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

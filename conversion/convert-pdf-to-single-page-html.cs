@@ -1,3 +1,11 @@
+// Convert PDF to Single-Page HTML with Embedded Resources
+//
+// Shows how to load a PDF using Aspose.Pdf, configure HtmlSaveOptions to embed fonts, CSS, and
+// images, and save the document as a single-page HTML file while handling Windows‑specific GDI+
+// requirements.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;   // HtmlSaveOptions resides here

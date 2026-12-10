@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A-3b with Font Substitution and Auto-Tagging
+//
+// Demonstrates loading a PDF, applying a simple font substitution, enabling automatic tagging,
+// converting the document to PDF/A‑3b, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

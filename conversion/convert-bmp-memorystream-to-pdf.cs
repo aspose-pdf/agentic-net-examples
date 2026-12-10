@@ -1,3 +1,10 @@
+// Convert BMP MemoryStream to PDF
+//
+// Demonstrates loading a BMP image into a MemoryStream, creating an Aspose.Pdf Image from the
+// stream, and saving it as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

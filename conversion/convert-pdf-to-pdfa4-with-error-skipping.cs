@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A-4 with Error Skipping
+//
+// Demonstrates converting a PDF to PDF/A‑4 format using Aspose.Pdf, configuring the conversion to
+// skip problematic objects and applying a generic font substitution to avoid missing‑font errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

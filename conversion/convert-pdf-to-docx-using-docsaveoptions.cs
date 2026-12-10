@@ -1,3 +1,11 @@
+// Convert PDF to DOCX using DocSaveOptions
+//
+// Demonstrates loading a PDF with Aspose.Pdf, configuring DocSaveOptions for DOCX format with flow
+// recognition mode and a custom relative horizontal proximity, and saving the document as a DOCX
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

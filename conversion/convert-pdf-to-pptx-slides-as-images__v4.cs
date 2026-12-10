@@ -1,3 +1,10 @@
+// Convert PDF to PPTX with Slides as Images
+//
+// Shows how to convert a PDF document to a PPTX presentation where each slide is rendered as an
+// image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

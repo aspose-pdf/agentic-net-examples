@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Textbox Recognition
+//
+// Demonstrates how to convert a local PDF file to a DOCX document using Aspose.Pdf's DocSaveOptions
+// with DOCX format, textbox recognition mode, and a custom relative horizontal proximity setting.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

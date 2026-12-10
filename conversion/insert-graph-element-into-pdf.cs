@@ -1,3 +1,10 @@
+// Insert Graph Element into PDF via XML Binding
+//
+// Shows how to export a PDF to XML, inject a <Graph> element containing <Circle> and <GraphInfo>
+// nodes, bind the modified XML back to the document, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

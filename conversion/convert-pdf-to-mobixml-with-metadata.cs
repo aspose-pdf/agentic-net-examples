@@ -1,3 +1,10 @@
+// Convert PDF to MobiXml with Author and Publisher Metadata
+//
+// Demonstrates converting a PDF file to MobiXml format using Aspose.Pdf while setting the standard
+// author metadata and a custom publisher entry.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

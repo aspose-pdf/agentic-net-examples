@@ -1,3 +1,10 @@
+// Convert Fifth PDF Page to PNG with Courier Font at 200 DPI
+//
+// Demonstrates loading a PDF, substituting missing fonts with Courier, and rendering the fifth page
+// as a 200 DPI PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

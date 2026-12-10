@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A and Save via Stream
+//
+// Demonstrates loading a PDF with Aspose.Pdf, converting it to PDF/A‑1B using
+// PdfFormatConversionOptions, and persisting the result from a MemoryStream to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

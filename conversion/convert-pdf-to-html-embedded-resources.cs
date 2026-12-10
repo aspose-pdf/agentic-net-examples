@@ -1,3 +1,11 @@
+// Convert PDF to HTML with Embedded Resources
+//
+// Loads a PDF document, configures HTML save options to embed all resources and embed raster images
+// as PNG within SVG, then saves the PDF as a single HTML file. The example also notes layer
+// handling when supported by the library.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

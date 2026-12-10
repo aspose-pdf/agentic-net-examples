@@ -1,3 +1,10 @@
+// Convert PDF to HTML Body-Only Markup
+//
+// Shows how to convert a PDF file to HTML that contains only the <body> markup by setting
+// HtmlSaveOptions.HtmlMarkupGenerationMode to WriteOnlyBodyContent, with all resources embedded.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

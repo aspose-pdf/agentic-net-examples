@@ -1,3 +1,10 @@
+// Convert PDF Pages 4-6 to GIF at 300 DPI
+//
+// Shows how to load a PDF with Aspose.Pdf, select pages 4 to 6, and save each page as a 300 DPI GIF
+// image in an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

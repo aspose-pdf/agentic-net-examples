@@ -1,3 +1,10 @@
+// Modify PDF Page Size via XML and Generate PDF
+//
+// Shows how to load an XML file describing a PDF, change the PageInfo Width and Height attributes,
+// bind the modified XML to an Aspose.Pdf Document, and save the result as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

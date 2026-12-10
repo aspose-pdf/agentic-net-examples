@@ -1,3 +1,10 @@
+// Bind XML Data to PDF with Custom Landscape Page Size
+//
+// Shows how to load an XML file, bind it to an Aspose.Pdf Document, set a custom landscape
+// PageInfo, and save the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

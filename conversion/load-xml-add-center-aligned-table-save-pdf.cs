@@ -1,3 +1,10 @@
+// Load XML and Add Center-Aligned Table to PDF
+//
+// The example loads a PDF structure from an XML file, creates a table with center alignment, adds
+// header and data rows, inserts it into the first page, and saves the document as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

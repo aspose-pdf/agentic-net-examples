@@ -1,3 +1,10 @@
+// Convert PDF to HTML and Create a ZIP Archive
+//
+// Demonstrates loading a PDF with Aspose.Pdf, converting each page to HTML, and packaging the
+// generated files and assets into a ZIP archive for distribution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

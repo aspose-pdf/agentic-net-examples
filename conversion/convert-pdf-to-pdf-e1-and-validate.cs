@@ -1,3 +1,10 @@
+// Convert PDF to PDF/E‑1 and Validate
+//
+// Demonstrates converting a PDF file to PDF/E‑1 format with Aspose.Pdf and generating an XML
+// validation report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Update Author Metadata and Convert to PDF 2.0
+//
+// Shows how to modify the Author field in a PDF's document info, convert the file to PDF 2.0 (which
+// moves deprecated fields to XMP metadata), and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

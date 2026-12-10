@@ -1,3 +1,10 @@
+// Add Image with Fixed Height to PDF
+//
+// Demonstrates creating a PDF, adding a page, inserting an image from a file, fixing its height to
+// 150 points, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

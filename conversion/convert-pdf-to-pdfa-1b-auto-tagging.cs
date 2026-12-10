@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A-1b with Auto Tagging
+//
+// Demonstrates how to enable automatic tagging, convert a PDF to PDF/A‑1b format, and save the
+// resulting file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

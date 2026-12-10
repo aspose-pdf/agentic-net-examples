@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A-3b with Auto‑Tagging
+//
+// Shows how to enable global auto‑tagging, convert a PDF to PDF/A‑3b format, and save the result
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to ODS with Blank First Column
+//
+// Demonstrates converting a PDF document to an ODS spreadsheet using Aspose.Pdf while inserting a
+// blank column at the beginning of each sheet.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Contains Document and all SaveOptions subclasses

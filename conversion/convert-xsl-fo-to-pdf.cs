@@ -1,3 +1,10 @@
+// Convert XSL‑FO to PDF using Aspose.Pdf
+//
+// Demonstrates loading an XSL‑FO document with default XslFoLoadOptions and saving it as a PDF file
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

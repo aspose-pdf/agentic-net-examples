@@ -1,3 +1,10 @@
+// Convert CGM to PDF using CgmLoadOptions
+//
+// Demonstrates how to load a CGM file with CgmLoadOptions and save it as a PDF using Aspose.Pdf.
+// Includes basic file existence checking and deterministic disposal of the Document object.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

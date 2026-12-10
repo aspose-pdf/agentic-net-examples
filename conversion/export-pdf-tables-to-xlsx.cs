@@ -1,3 +1,10 @@
+// Export PDF Tables to XLSX Workbook
+//
+// Shows how to configure ExcelSaveOptions to export tables from a PDF document into an XLSX
+// workbook using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

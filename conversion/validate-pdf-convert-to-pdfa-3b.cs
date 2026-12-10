@@ -1,3 +1,10 @@
+// Validate PDF and Convert to PDF/A‑3b
+//
+// Loads a PDF file, validates it against PDF/A‑1b, then converts the document to PDF/A‑3b format
+// and saves the output, writing a validation log.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to Multi-Page HTML
+//
+// Demonstrates loading a PDF with Aspose.Pdf, configuring HtmlSaveOptions to split the output into
+// separate pages, and saving the result as multi‑page HTML.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

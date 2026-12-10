@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG with Original Dimensions
+//
+// Loads a PDF, aligns each page's MediaBox to its original size, and converts every page to a PNG
+// image using Aspose.Pdf's PngDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

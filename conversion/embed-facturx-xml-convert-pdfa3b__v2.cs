@@ -1,3 +1,11 @@
+// Embed Factur‑X XML and Convert PDF to PDF/A‑3B with Naming Check
+//
+// Demonstrates loading a PDF, embedding a Factur‑X (ZUGFeRD) XML file as an alternative file
+// attachment, converting the document to PDF/A‑3B for compliance, and verifying the output file
+// name.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

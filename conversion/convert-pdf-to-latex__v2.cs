@@ -1,3 +1,10 @@
+// Convert PDF to LaTeX with Default Options
+//
+// Shows how to open a PDF file and save it as a LaTeX (.tex) document using Aspose.Pdf's default
+// LaTeXSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;   // LaTeXSaveOptions resides in this namespace

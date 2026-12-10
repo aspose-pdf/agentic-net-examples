@@ -1,3 +1,10 @@
+// Convert Multiple PDFs to DOCX with Enhanced Flow
+//
+// Demonstrates converting several local PDF files to DOCX format using Aspose.Pdf's DocSaveOptions
+// with the EnhancedFlow recognition mode.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

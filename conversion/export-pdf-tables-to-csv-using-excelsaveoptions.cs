@@ -1,3 +1,10 @@
+// Export PDF Tables to CSV Using ExcelSaveOptions
+//
+// Demonstrates loading a PDF with Aspose.Pdf, exporting its tables to a CSV file using the default
+// ExcelSaveOptions, and saving the output.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

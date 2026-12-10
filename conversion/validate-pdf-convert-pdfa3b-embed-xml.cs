@@ -1,3 +1,10 @@
+// Validate PDF and Convert to PDF/A-3b with Embedded XML
+//
+// The example validates a PDF, embeds an external validation XML file as an attachment, converts
+// the document to PDF/A‑3b compliance, and saves the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

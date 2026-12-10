@@ -1,3 +1,10 @@
+// Convert Markdown to PDF Preserving Code Blocks
+//
+// Demonstrates loading a Markdown file with MdLoadOptions and converting it to a PDF while keeping
+// code block formatting intact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

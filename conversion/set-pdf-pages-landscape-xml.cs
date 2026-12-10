@@ -1,3 +1,10 @@
+// Set PDF Pages to Landscape via XML Binding
+//
+// Demonstrates exporting a PDF to XML, changing the PageInfo.IsLandscape attribute, binding the
+// modified XML back to the document, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

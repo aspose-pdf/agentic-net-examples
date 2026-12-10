@@ -1,3 +1,10 @@
+// Convert PDF to Multi‑Page TIFF
+//
+// Shows how to load a PDF file and convert all its pages into a single multi‑page TIFF image using
+// Aspose.Pdf's TiffDevice with default resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

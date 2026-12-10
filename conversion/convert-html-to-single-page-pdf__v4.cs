@@ -1,3 +1,10 @@
+// Convert HTML to Single-Page PDF with Embedded Fonts
+//
+// Demonstrates converting an HTML file to a PDF, forcing the output onto a single A4 page and
+// embedding standard fonts for visual fidelity using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to PPTX with Slides as Images and Progress Handler
+//
+// Demonstrates loading a PDF, configuring PPTX save options to render each slide as an image,
+// attaching a custom progress handler, and saving the result as a PPTX file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

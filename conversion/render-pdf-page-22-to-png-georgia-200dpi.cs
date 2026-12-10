@@ -1,3 +1,10 @@
+// Render PDF Page 22 to PNG with Georgia Font at 200 DPI
+//
+// Loads a PDF, registers Georgia as a substitution font, and renders the 22nd page to a PNG image
+// using a 200 DPI resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

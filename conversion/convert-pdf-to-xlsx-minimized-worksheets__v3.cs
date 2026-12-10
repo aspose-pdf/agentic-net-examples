@@ -1,3 +1,10 @@
+// Convert PDF to XLSX with Minimized Worksheets
+//
+// Demonstrates how to convert a PDF file to an XLSX workbook using Aspose.Pdf while enabling
+// MinimizeTheNumberOfWorksheets to reduce the number of generated worksheets.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Document, ExcelSaveOptions, etc.

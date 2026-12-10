@@ -1,3 +1,10 @@
+// Convert PDF to HTML with PNG Page Backgrounds
+//
+// Demonstrates converting a PDF file to HTML using Aspose.Pdf and configuring HtmlSaveOptions to
+// embed raster images as PNG page backgrounds.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Validate PDF and Convert to PDF/A‑4 with Font Substitution
+//
+// The example loads a PDF, validates it, applies simple font substitution for missing fonts,
+// converts the document to PDF/A‑4 while skipping conversion errors, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

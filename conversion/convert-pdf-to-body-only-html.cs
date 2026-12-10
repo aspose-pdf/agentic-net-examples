@@ -1,3 +1,10 @@
+// Convert PDF to Body-Only HTML with PNG Background Images
+//
+// Shows how to load a PDF using Aspose.Pdf, configure HtmlSaveOptions to embed all resources and
+// generate a single-page body‑only HTML, and save raster images as PNG data URLs.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

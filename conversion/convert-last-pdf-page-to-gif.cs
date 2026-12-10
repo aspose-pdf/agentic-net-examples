@@ -1,3 +1,10 @@
+// Convert Last PDF Page to GIF
+//
+// Shows how to load a PDF, select its last page, and render that page as a GIF image using
+// Aspose.Pdf's GifDevice with default conversion settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

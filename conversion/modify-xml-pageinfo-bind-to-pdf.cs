@@ -1,3 +1,10 @@
+// Modify XML PageInfo and Bind to PDF
+//
+// Shows how to load an XML file, set the PageInfo IsLandscape attribute to true, bind the modified
+// XML to a PDF template using Aspose.Pdf, and save the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

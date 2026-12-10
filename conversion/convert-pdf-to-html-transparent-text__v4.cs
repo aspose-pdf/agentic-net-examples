@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Transparent Text Layers
+//
+// Demonstrates how to convert a PDF document to HTML while preserving transparent text layers using
+// Aspose.Pdf's HtmlSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

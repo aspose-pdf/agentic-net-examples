@@ -1,3 +1,10 @@
+// Batch Convert PDFs to PNG Images Preserving Folder Structure
+//
+// Demonstrates how to recursively locate PDF files, keep their relative directory hierarchy, and
+// convert each page to a PNG image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

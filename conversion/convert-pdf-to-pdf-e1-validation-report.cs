@@ -1,3 +1,10 @@
+// Convert PDF to PDF/E-1 and Generate Validation Report
+//
+// Demonstrates converting a PDF file to PDF/E‑1 format using Aspose.Pdf and creating a conformance
+// validation report for the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core PDF classes (Document, PdfFormat, etc.)

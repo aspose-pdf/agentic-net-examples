@@ -1,3 +1,10 @@
+// Convert First PDF Page to High-Resolution JPEG
+//
+// Demonstrates loading a PDF with Aspose.Pdf, setting a 300 DPI resolution, and converting the
+// first page to a JPEG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

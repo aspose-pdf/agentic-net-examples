@@ -1,3 +1,11 @@
+// Convert PDF to HTML with Body‑Only Content and SVG Compression
+//
+// Demonstrates loading a PDF with Aspose.Pdf, configuring HtmlSaveOptions to generate only the
+// <body> fragment, embed raster images as PNG inside SVG, and save the result as a single HTML
+// file. Includes platform‑specific exception handling for GDI+ dependencies.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

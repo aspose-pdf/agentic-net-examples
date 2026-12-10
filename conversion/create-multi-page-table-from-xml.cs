@@ -1,3 +1,10 @@
+// Create a Multi-Page Table from XML and Save as PDF
+//
+// Loads an XML file into an Aspose.Pdf Document, builds a table that can break across pages,
+// populates rows, and saves the result as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

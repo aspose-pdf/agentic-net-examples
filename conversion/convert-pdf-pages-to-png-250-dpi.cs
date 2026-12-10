@@ -1,3 +1,10 @@
+// Convert PDF Pages 5-7 to PNG at 250 DPI
+//
+// Demonstrates loading a PDF with Aspose.Pdf, selecting a specific page range, and rendering each
+// page to a PNG image at 250 DPI, saving the results to a folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

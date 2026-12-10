@@ -1,3 +1,10 @@
+// Convert PDF Page to JPEG Image
+//
+// Shows how to render a specific page of a PDF document to a JPEG file using Aspose.Pdf's
+// JpegDevice with the default DPI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

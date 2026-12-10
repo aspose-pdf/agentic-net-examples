@@ -1,3 +1,10 @@
+// Convert EMF Image to PDF with Aspose.Pdf
+//
+// Demonstrates loading an EMF file into an Aspose.Pdf Image object, inserting it onto a PDF page,
+// and saving the result as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

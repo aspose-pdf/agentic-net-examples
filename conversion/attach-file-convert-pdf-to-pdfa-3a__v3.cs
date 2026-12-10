@@ -1,3 +1,10 @@
+// Attach File and Convert PDF to PDF/A‑3a with Font Substitution
+//
+// Demonstrates embedding an external file into a PDF, configuring simple font substitution,
+// converting the document to PDF/A‑3a compliance, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

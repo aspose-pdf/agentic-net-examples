@@ -1,3 +1,10 @@
+// Convert First Half of PDF Pages to PNG Images
+//
+// Loads a PDF, determines the first half of its pages, and renders each page to a 200 DPI PNG file
+// saved in an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

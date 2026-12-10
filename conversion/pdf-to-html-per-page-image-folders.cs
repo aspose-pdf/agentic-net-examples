@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Per-Page Image Subfolders
+//
+// Shows how to convert a PDF to HTML using Aspose.Pdf, split the output into separate pages, and
+// reorganize the generated raster images into page‑specific subfolders.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.RegularExpressions;

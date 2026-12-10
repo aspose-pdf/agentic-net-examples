@@ -1,3 +1,10 @@
+// Convert JPEG Image to PDF from Stream
+//
+// Shows how to load a JPEG file via a FileStream and embed it into a new PDF document using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

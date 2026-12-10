@@ -1,3 +1,10 @@
+// Convert PDF to XML Spreadsheet 2003 with Blank Column
+//
+// Demonstrates how to convert a PDF document to Excel XML Spreadsheet 2003 format using Aspose.Pdf
+// while enabling InsertBlankColumnAtFirst to add a leading blank column in each table.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // All SaveOptions subclasses are in this namespace

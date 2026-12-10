@@ -1,3 +1,10 @@
+// Adjust PageInfo Margins in XML and Generate PDF
+//
+// The example loads an XML file, updates the PageInfo margin attributes, then uses Aspose.Pdf to
+// load the modified XML and save it as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

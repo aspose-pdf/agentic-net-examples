@@ -1,3 +1,10 @@
+// Batch Convert PDFs to PDF/E-1 with Validation Reports
+//
+// Demonstrates how to process a folder of PDF files, convert each to PDF/E‑1 format, generate an
+// XML validation report, and create a human‑readable summary using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

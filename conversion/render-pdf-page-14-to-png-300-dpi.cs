@@ -1,3 +1,10 @@
+// Render PDF Page 14 to PNG at 300 DPI
+//
+// Shows how to load a PDF, verify it has at least 14 pages, and rasterize the 14th page to a PNG
+// image at 300 DPI using Aspose.Pdf and Aspose.Drawing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

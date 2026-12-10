@@ -1,3 +1,10 @@
+// Modify Table Alignment in PDF via XML Structure Binding
+//
+// Loads an XML structure, updates the Alignment attribute of a specific Table element, binds the
+// modified XML to a PDF document, and saves the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Bind Custom PageInfo XML to a PDF and Save
+//
+// Demonstrates how to create a custom PageInfo XML definition, bind it to an existing PDF using
+// Aspose.Pdf, and save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

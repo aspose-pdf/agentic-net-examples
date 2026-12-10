@@ -1,3 +1,10 @@
+// Convert Middle PDF Page to JPEG
+//
+// Loads a PDF, determines its middle page, and renders that page to a JPEG image at 200 DPI
+// resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to PDF/A-4 with Auto-Tagging and Font Substitution
+//
+// Demonstrates loading a PDF, enabling auto‑tagging, registering a simple font substitution,
+// converting the document to PDF/A‑4 while generating a conversion log, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// PDF to HTML Conversion with Sitemap Generation
+//
+// Demonstrates converting a PDF into split HTML files using Aspose.Pdf and creating a sitemap.xml
+// that lists the generated pages for SEO.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

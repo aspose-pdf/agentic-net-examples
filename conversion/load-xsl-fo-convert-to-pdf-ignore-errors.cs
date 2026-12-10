@@ -1,3 +1,10 @@
+// Load XSL‑FO and Convert to PDF (Ignore Parsing Errors)
+//
+// Demonstrates loading an XSL‑FO file (treated as a PDF when the XSL‑FO package is unavailable) and
+// saving it as a PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to Plain Text DOC using TextAbsorber
+//
+// Loads a PDF file, extracts its plain text with Aspose.Pdf's TextAbsorber, and writes the text to
+// a .doc file, demonstrating a simple PDF‑to‑DOC conversion in text mode.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

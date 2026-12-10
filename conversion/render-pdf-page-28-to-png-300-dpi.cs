@@ -1,3 +1,10 @@
+// Render PDF Page 28 to PNG with Impact Font at 300 DPI
+//
+// Demonstrates how to render the 28th page of a PDF to a PNG image at 300 DPI while substituting
+// the Impact font using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

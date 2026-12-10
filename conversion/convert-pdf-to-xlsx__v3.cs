@@ -1,3 +1,10 @@
+// Convert PDF to XLSX with ExcelSaveOptions
+//
+// Demonstrates how to load a PDF document using Aspose.Pdf and save it as an XLSX workbook by
+// configuring ExcelSaveOptions. Includes basic file existence checking and error handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // All SaveOptions are in this namespace

@@ -1,3 +1,10 @@
+// Convert PDF to Multi-Page HTML with SVG Assets
+//
+// Demonstrates converting a PDF to HTML using Aspose.Pdf, splitting each page into separate HTML
+// files and extracting SVG images into a dedicated folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

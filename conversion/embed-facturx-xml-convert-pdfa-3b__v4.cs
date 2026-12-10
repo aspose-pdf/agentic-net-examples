@@ -1,3 +1,10 @@
+// Embed Factur‑X XML and Convert PDF to PDF/A‑3B
+//
+// Demonstrates loading a PDF, embedding a Factur‑X (ZUGFeRD) XML file as an attachment, converting
+// the document to PDF/A‑3B while preserving page order, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Replace Missing Fonts During PDF/A Conversion with Font Substitution
+//
+// Shows how to map missing fonts to fallback fonts using FontRepository.Substitutions before
+// converting a PDF to PDF/A‑1b with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

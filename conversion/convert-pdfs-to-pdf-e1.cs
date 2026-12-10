@@ -1,3 +1,10 @@
+// Convert PDFs to PDF/E-1 Compliance
+//
+// Shows how to batch‑process PDF files in a folder, converting each to PDF/E‑1 compliance with
+// Aspose.Pdf, saving the converted document and an optional conversion log.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

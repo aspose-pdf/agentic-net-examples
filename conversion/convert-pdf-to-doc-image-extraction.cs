@@ -1,3 +1,10 @@
+// Convert PDF to DOC with Recognition Mode
+//
+// Shows how to load a PDF using Aspose.Pdf, set a recognition mode via DocSaveOptions, and save the
+// document as a DOC file while handling missing files and errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

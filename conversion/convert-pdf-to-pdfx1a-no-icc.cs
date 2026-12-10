@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-1a without ICC Profile
+//
+// Shows how to load a PDF with Aspose.Pdf, convert it to PDF/X-1a:2003 format without providing an
+// external ICC profile, and save the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

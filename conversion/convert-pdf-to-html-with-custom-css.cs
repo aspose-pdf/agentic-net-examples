@@ -1,3 +1,10 @@
+// Convert PDF to HTML and Apply Custom CSS
+//
+// Shows how to convert a PDF to a single HTML file using Aspose.Pdf and then inject a <link> tag to
+// reference an external CSS stylesheet.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

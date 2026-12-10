@@ -1,3 +1,10 @@
+// Remove PDF/A‑4 Compliance and Save as Regular PDF
+//
+// Shows how to load a PDF/A‑4 document, strip its PDF/A compliance using the Convert method, and
+// save the result as a standard PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

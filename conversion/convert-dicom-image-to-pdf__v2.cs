@@ -1,3 +1,10 @@
+// Convert DICOM Image to PDF from Stream
+//
+// Demonstrates loading a DICOM image from any Stream, assigning it to an Aspose.Pdf.Drawing.Image,
+// and embedding the image into a PDF document which is then saved.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

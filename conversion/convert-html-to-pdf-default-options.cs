@@ -1,3 +1,10 @@
+// Convert HTML to PDF with Default Options
+//
+// Demonstrates loading an HTML file using Aspose.Pdf's default HtmlLoadOptions and saving it as a
+// PDF, with basic file existence validation and platform‑specific error handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

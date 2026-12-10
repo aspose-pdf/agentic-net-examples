@@ -1,3 +1,10 @@
+// Convert PDF to PPTX and Encrypt with Password
+//
+// Demonstrates converting a PDF file to a PPTX presentation using Aspose.Pdf and then protecting
+// the resulting PPTX with AES‑256 encryption.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

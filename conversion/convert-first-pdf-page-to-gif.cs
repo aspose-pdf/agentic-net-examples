@@ -1,3 +1,10 @@
+// Convert First PDF Page to GIF
+//
+// Shows how to load a PDF with Aspose.Pdf, create a GifDevice, and render the first page as a GIF
+// image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

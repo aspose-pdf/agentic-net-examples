@@ -1,3 +1,10 @@
+// Bind XML Data to PDF After Placeholder Replacement
+//
+// The example reads an XML template, replaces placeholder tokens with runtime values, binds the
+// resulting XML to an XFA form in a PDF template using Aspose.Pdf, and saves the populated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

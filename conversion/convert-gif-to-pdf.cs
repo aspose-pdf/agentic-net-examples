@@ -1,3 +1,10 @@
+// Convert GIF Image to PDF using Aspose.Pdf
+//
+// Shows how to load a GIF file via Image.File, add it to a PDF page, and save the document as a
+// PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

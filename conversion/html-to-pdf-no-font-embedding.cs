@@ -1,3 +1,11 @@
+// HTML to PDF Conversion without Font Embedding
+//
+// Shows how to load an HTML file with Aspose.Pdf and save it as a PDF using the default options
+// where font embedding control is not exposed. Includes basic error handling for missing files and
+// platform‑specific GDI+ constraints.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

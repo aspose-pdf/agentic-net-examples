@@ -1,3 +1,10 @@
+// Replace Placeholder Text in PDF Loaded from XML Template
+//
+// Loads an XML template as a PDF document, locates a text fragment with a specific placeholder,
+// replaces it with new content, and saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

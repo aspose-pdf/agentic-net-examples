@@ -1,3 +1,10 @@
+// Render 16th PDF Page to PNG with Helvetica Font at 120 DPI
+//
+// Loads a PDF, substitutes missing fonts with Helvetica, and renders the sixteenth page to a PNG
+// image using a 120 DPI resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

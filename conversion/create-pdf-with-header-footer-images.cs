@@ -1,3 +1,10 @@
+// Create PDF with Header and Footer Images
+//
+// Demonstrates how to create a new PDF, add a page, insert a header PNG and a footer JPG image, and
+// save the document as twoimages.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

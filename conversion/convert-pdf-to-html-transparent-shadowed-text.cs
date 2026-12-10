@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Transparent Shadowed Text
+//
+// Shows how to convert a PDF file to HTML using Aspose.Pdf while rendering shadowed text as
+// transparent and embedding all resources into a single HTML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

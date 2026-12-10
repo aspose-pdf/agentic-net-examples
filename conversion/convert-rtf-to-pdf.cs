@@ -1,3 +1,10 @@
+// Convert RTF to PDF using Aspose.Pdf
+//
+// Demonstrates loading an RTF file with RtfLoadOptions and converting it to a PDF document saved to
+// disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core Aspose.Pdf namespace – load‑option classes (e.g., RtfLoadOptions) are defined here

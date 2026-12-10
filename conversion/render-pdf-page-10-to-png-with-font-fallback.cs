@@ -1,3 +1,10 @@
+// Render PDF Page 10 to PNG with Font Fallback
+//
+// Demonstrates loading a PDF, configuring a global Times New Roman font substitution, and rendering
+// the 10th page to a PNG image at 300 DPI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

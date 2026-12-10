@@ -1,3 +1,10 @@
+// Render Second PDF Page as GIF
+//
+// Shows how to load a PDF, verify a second page exists, and render that page to a GIF image at 150
+// DPI using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

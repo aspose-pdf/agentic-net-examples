@@ -1,3 +1,10 @@
+// Convert MHTML to PDF with Custom Page Setup
+//
+// Demonstrates loading an MHTML file using MhtLoadOptions, configuring page size and margins, and
+// saving the result as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

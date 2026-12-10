@@ -1,3 +1,10 @@
+// Convert PDF to ODS using ExcelSaveOptions
+//
+// Shows how to load a PDF document and save it as an OpenDocument Spreadsheet (ODS) by configuring
+// Aspose.Pdf's ExcelSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;                     // Core PDF API and SaveOptions classes

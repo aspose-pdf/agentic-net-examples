@@ -1,3 +1,10 @@
+// Convert TIFF Image to PDF Using MemoryStream
+//
+// Demonstrates loading a TIFF image from a MemoryStream and embedding it into a PDF page with
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

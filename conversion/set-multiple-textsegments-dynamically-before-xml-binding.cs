@@ -1,3 +1,10 @@
+// Set Multiple TextSegment Values Dynamically Before XML Binding
+//
+// Demonstrates creating a TextFragment with several TextSegments, changing their text at runtime,
+// adding the fragment to a PDF page, binding external XML data, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

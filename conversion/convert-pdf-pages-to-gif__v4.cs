@@ -1,3 +1,10 @@
+// Convert PDF Pages to GIF Images
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, and save each page as an
+// individual GIF image using the default 96 DPI resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

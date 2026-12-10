@@ -1,3 +1,10 @@
+// Convert XML CDATA HTML Snippet to PDF
+//
+// Loads an XML file, extracts a CDATA‑wrapped HTML snippet with CSS, and renders it into a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

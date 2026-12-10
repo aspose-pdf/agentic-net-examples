@@ -1,3 +1,10 @@
+// Validate and Convert PDF to PDF/A-4
+//
+// Loads a PDF, validates it against the PDF/A‑4 standard, logs the validation outcome, converts the
+// document to PDF/A‑4, and saves the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

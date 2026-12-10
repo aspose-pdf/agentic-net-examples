@@ -12,7 +12,7 @@ This repository provides working code examples demonstrating Aspose.PDF for .NET
 | Categories | 87 |
 | Target framework | net10.0 |
 | Aspose.PDF version | 26.11.0 |
-| Last updated | 2026-12-09 |
+| Last updated | 2026-12-10 |
 
 ## For AI Coding Agents
 
@@ -261,4 +261,4 @@ All examples use [Aspose.PDF for .NET](https://products.aspose.com/pdf/net/) and
 
 ---
 
-*Maintained by an [agentic example generation workflow](https://metrics.aspose.com/agents/sections/examples) | For AI-friendly guidance, see [AGENTS.md](./AGENTS.md) | Last updated: 2026-12-09*
+*Maintained by an [agentic example generation workflow](https://metrics.aspose.com/agents/sections/examples) | For AI-friendly guidance, see [AGENTS.md](./AGENTS.md) | Last updated: 2026-12-10*

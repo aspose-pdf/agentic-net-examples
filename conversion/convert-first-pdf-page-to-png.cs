@@ -1,3 +1,10 @@
+// Convert First PDF Page to PNG
+//
+// Shows how to load a PDF with Aspose.Pdf, verify it contains pages, and use PngDevice to render
+// the first page as a PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

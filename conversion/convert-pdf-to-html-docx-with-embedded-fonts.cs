@@ -1,3 +1,10 @@
+// Convert PDF to HTML and Embed Custom Font in DOCX
+//
+// Demonstrates converting a PDF to HTML with Aspose.Pdf, registering a custom TrueType font, and
+// then saving the HTML as a DOCX with the font embedded for consistent rendering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

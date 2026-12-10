@@ -1,3 +1,10 @@
+// Create PDF Graph with Circles from XML
+//
+// Loads an XML file describing circles, builds an Aspose.Pdf Graph with Circle shapes, applies
+// colors, and saves the result as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

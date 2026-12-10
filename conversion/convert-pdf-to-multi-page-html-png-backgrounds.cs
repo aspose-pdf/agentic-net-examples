@@ -1,3 +1,10 @@
+// Convert PDF to Multi-Page HTML with PNG Backgrounds
+//
+// Demonstrates converting a PDF file to HTML using Aspose.Pdf, embedding each page as a PNG image
+// inside an SVG background and splitting the output into separate HTML files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

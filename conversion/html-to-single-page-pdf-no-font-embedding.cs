@@ -1,3 +1,10 @@
+// Convert HTML to Single-Page PDF without Font Embedding
+//
+// Demonstrates loading an HTML file with Aspose.Pdf, disabling font embedding via reflection, and
+// merging all content onto a single PDF page before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

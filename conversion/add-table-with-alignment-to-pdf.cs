@@ -1,3 +1,10 @@
+// Add Table with Alignment to PDF via XML Binding
+//
+// Shows how to programmatically insert a Table element with a custom Alignment attribute into an
+// XML template and bind the modified XML to generate a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

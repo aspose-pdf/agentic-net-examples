@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-1a:2003 Format
+//
+// Demonstrates loading a PDF with Aspose.Pdf, converting it to the PDF/X‑1a:2003 standard using
+// Document.Convert, logging conversion issues, and saving the resulting file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to XPS with Transparent Texts
+//
+// Shows how to load a PDF using Aspose.Pdf, enable the SaveTransparentTexts option in
+// XpsSaveOptions, and save the document as an XPS file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

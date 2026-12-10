@@ -1,3 +1,10 @@
+// Combine HTML Fragment, Table, and Image into a PDF
+//
+// Demonstrates how to add an HTML fragment, a formatted table, and an external image to a single
+// PDF page using Aspose.Pdf and then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

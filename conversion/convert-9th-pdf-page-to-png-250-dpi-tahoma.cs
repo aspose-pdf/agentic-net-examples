@@ -1,3 +1,10 @@
+// Convert 9th PDF Page to PNG at 250 DPI Using Tahoma Font
+//
+// Loads a PDF, substitutes missing fonts with Tahoma, and renders the ninth page to a PNG image at
+// 250 DPI using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

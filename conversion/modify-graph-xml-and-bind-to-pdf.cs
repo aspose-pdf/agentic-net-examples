@@ -1,3 +1,10 @@
+// Modify Graph XML and Bind to PDF
+//
+// Shows how to load an XML file, update a Graph element's properties, bind the modified XML to a
+// PDF template using Aspose.Pdf, and save the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Convert First PDF Page to BMP Image
+//
+// Demonstrates how to load a PDF document with Aspose.Pdf, extract the first page, and render it as
+// a BMP image using BmpDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

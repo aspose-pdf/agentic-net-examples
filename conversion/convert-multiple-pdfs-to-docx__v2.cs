@@ -1,3 +1,10 @@
+// Convert Multiple PDFs to DOCX with Textbox Recognition
+//
+// Demonstrates how to load several PDF files and save each as a DOCX document using Aspose.Pdf with
+// textbox recognition mode and bullet detection enabled.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert OFD to PDF using Aspose.Pdf
+//
+// Demonstrates loading an OFD file with OfdLoadOptions and saving it as a PDF using Aspose.Pdf's
+// Document class.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core namespace contains Document and OfdLoadOptions

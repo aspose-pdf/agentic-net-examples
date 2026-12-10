@@ -1,3 +1,10 @@
+// Convert PDF Page 11 to PNG with Comic Sans Font
+//
+// Shows how to render the 11th page of a PDF as a 300 DPI PNG while substituting missing fonts with
+// Comic Sans MS using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

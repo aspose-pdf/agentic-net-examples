@@ -1,3 +1,10 @@
+// Convert PDF Pages to TIFF Images with 150 DPI
+//
+// Shows how to load a PDF, iterate through each page, and save every page as an individual TIFF
+// file at 150 DPI using Aspose.Pdf's TiffDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

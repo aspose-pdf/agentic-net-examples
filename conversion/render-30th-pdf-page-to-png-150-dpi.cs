@@ -1,3 +1,10 @@
+// Render 30th PDF Page to PNG at 150 DPI
+//
+// Loads a PDF, verifies it has at least 30 pages, renders the 30th page to a PNG image using a 150
+// DPI resolution, and saves the result to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

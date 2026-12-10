@@ -1,3 +1,10 @@
+// Convert PDF to XLSX with Blank Column
+//
+// Demonstrates converting a PDF document to an XLSX file while inserting a blank column as the
+// first column using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

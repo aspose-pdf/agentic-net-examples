@@ -1,3 +1,10 @@
+// Convert PDF to Markdown without HTML Image Tags
+//
+// Demonstrates loading a PDF with Aspose.Pdf and saving it as a Markdown file while disabling the
+// generation of HTML <img> tags for embedded images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

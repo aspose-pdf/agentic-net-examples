@@ -1,3 +1,10 @@
+// Load XML to PDF with Custom Page Settings
+//
+// The example loads a PDF document from its XML representation, applies portrait orientation with
+// custom margins using PageInfo, and saves the result as a PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Load option classes (e.g., XmlLoadOptions) are in this namespace

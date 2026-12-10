@@ -1,3 +1,10 @@
+// Convert PCL to PDF with Error Suppression
+//
+// Shows how to load a PCL file using PclLoadOptions (with error suppression) and save it as a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

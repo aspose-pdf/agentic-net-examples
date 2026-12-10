@@ -1,3 +1,10 @@
+// Convert PDF to HTML and Save SVG Images to a Folder
+//
+// Shows how to convert a PDF document to HTML using Aspose.Pdf and configure HtmlSaveOptions to
+// store generated SVG images in a specified folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

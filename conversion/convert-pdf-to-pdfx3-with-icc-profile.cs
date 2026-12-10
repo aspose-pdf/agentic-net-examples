@@ -1,3 +1,10 @@
+// Convert PDF to PDF/X-3 with Embedded ICC Profile
+//
+// Demonstrates loading a PDF, configuring PDF/X-3:2003 conversion options, embedding an external
+// ICC profile, and saving the resulting PDF/X-3 compliant document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

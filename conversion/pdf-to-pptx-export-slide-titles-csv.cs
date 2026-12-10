@@ -1,3 +1,10 @@
+// Convert PDF to PPTX and Export Slide Titles to CSV
+//
+// Demonstrates converting a PDF document to PPTX format using Aspose.Pdf and extracting the first
+// line of each page as a slide title, which is then written to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

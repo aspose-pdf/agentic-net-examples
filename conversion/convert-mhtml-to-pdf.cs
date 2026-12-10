@@ -1,3 +1,9 @@
+// Convert MHTML to PDF
+//
+// Demonstrates loading an MHTML file with MhtLoadOptions and saving it as a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace (contains Document, MhtLoadOptions)

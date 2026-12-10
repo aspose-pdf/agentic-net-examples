@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Embedded Resources
+//
+// Loads a PDF document and saves it as a single HTML file with all CSS, JavaScript, and images
+// embedded directly, using Aspose.Pdf's HtmlSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

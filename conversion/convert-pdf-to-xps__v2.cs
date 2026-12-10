@@ -1,3 +1,10 @@
+// Convert PDF to XPS with Aspose.Pdf
+//
+// Demonstrates loading a PDF file and saving it as an XPS document using Aspose.Pdf's default
+// XpsSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

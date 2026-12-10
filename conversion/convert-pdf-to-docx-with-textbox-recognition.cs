@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Textbox Recognition and Bullet Detection
+//
+// Demonstrates loading a PDF with Aspose.Pdf, configuring DocSaveOptions for DOCX format, textbox
+// recognition mode, and bullet detection, then saving the result as a DOCX file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // DocSaveOptions and Document are in this namespace

@@ -1,3 +1,11 @@
+// Convert HTML to PDF Using a MemoryStream
+//
+// Demonstrates loading an HTML file with Aspose.Pdf.Document, converting it to PDF, saving the PDF
+// into a MemoryStream, and then persisting the bytes to a file, with platform‑specific exception
+// handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

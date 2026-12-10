@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Footnotes Preservation
+//
+// Demonstrates loading a PDF file and saving it as a DOCX document while preserving footnotes using
+// Aspose.Pdf's built‑in enhanced recognition.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

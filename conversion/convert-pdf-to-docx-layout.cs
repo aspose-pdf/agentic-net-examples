@@ -1,3 +1,10 @@
+// Convert PDF to DOCX with Standard Layout Preservation
+//
+// Demonstrates how to convert a PDF file to a DOCX document using Aspose.Pdf's standard recognition
+// mode to preserve the original layout.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

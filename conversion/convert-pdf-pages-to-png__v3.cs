@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG Images at 300 DPI
+//
+// Loads a PDF, rasterizes each page to a 300‑DPI PNG image, and saves the images sequentially in a
+// folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

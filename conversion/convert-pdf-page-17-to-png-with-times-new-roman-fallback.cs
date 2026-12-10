@@ -1,3 +1,10 @@
+// Convert PDF Page 17 to PNG with Times New Roman Fallback
+//
+// Loads a PDF, registers Times New Roman as a fallback for missing fonts, and renders the 17th page
+// to a PNG image at 200 DPI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

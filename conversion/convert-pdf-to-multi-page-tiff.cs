@@ -1,3 +1,10 @@
+// Convert PDF to Multi‑Page TIFF using TiffDevice
+//
+// Demonstrates converting a PDF document into a single multi‑page TIFF file with custom resolution
+// and compression using Aspose.Pdf's TiffDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

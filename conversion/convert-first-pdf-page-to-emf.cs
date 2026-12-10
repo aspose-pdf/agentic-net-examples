@@ -1,3 +1,10 @@
+// Convert First PDF Page to EMF Image
+//
+// Shows how to load a PDF with Aspose.Pdf, create an EMF device, and convert the first page into a
+// single EMF image file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

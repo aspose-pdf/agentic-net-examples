@@ -1,3 +1,10 @@
+// Convert PCL to PDF with HP‑GL/2 Vectors
+//
+// Demonstrates loading a PCL file (including HP‑GL/2 vector graphics) using Aspose.Pdf and saving
+// it as a PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

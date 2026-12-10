@@ -1,3 +1,10 @@
+// Validate and Convert PDF to PDF/A-3b with Auto-Tagging
+//
+// The example loads a PDF, validates it against PDF/A‑3b, enables global auto‑tagging, converts the
+// document to PDF/A‑3b while generating a conversion log, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

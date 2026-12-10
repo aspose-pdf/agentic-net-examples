@@ -1,3 +1,10 @@
+// Create Single-Page TIFF from PDF
+//
+// Demonstrates loading a PDF, configuring TIFF settings (300 DPI, CCITT Group 4 compression) and
+// using Aspose.Pdf's TiffDevice to generate a single‑page TIFF from the first page of the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

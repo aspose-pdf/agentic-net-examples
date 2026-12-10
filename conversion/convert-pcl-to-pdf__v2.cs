@@ -1,3 +1,10 @@
+// Convert PCL File to PDF
+//
+// Demonstrates loading a PCL document with default PclLoadOptions (no error suppression) and saving
+// it as a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

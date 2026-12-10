@@ -1,3 +1,10 @@
+// Convert PDF to XPS with Default Settings
+//
+// Demonstrates loading a PDF document and saving it as XPS using Aspose.Pdf's XpsSaveOptions with
+// default configuration.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;   // All SaveOptions, including XpsSaveOptions, are in this namespace

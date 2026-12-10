@@ -1,3 +1,10 @@
+// Convert PDF to PPTX with Aspose.Pdf
+//
+// Demonstrates loading a PDF document and saving it as a PPTX file using Aspose.Pdf's
+// PptxSaveOptions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF to Separate HTML Pages and Create Index
+//
+// Demonstrates converting each page of a PDF into individual HTML files using Aspose.Pdf and
+// generating an index.html that links to those pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

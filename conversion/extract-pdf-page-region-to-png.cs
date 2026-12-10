@@ -1,3 +1,10 @@
+// Convert PDF Page Region to PNG
+//
+// Shows how to define a rectangular region on a PDF page, adjust the CropBox, and render that
+// region as a PNG image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

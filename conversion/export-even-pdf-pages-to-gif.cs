@@ -1,3 +1,10 @@
+// Export Even PDF Pages to GIF Images
+//
+// Shows how to extract every even-numbered page from a PDF and save it as a 300 DPI GIF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

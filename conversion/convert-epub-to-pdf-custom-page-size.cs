@@ -1,3 +1,10 @@
+// Convert EPUB to PDF with Custom Page Size
+//
+// Demonstrates loading an EPUB file using EpubLoadOptions, setting a custom page size, and saving
+// it as a PDF with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

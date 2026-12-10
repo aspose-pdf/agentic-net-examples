@@ -1,3 +1,10 @@
+// Convert PDF to Split HTML with SVG Images
+//
+// Demonstrates how to convert a PDF file to HTML using Aspose.Pdf, creating a separate HTML file
+// for each page, saving SVG images to a folder, and enabling compression.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

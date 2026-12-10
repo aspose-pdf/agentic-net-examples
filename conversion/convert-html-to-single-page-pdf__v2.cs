@@ -1,3 +1,10 @@
+// Convert HTML to Single-Page PDF
+//
+// Demonstrates loading an HTML file with Aspose.Pdf and rendering the entire document onto a single
+// PDF page by setting HtmlLoadOptions.IsRenderToSinglePage to true.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

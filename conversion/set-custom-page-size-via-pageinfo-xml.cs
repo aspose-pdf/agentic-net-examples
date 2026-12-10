@@ -1,3 +1,11 @@
+// Set Custom Page Size via PageInfo XML in PDF
+//
+// Exports a PDF to its XML representation, modifies the Width and Height attributes of each
+// PageInfo element, binds the updated XML back to the document, and saves the PDF with the new page
+// dimensions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

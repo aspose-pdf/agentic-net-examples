@@ -1,3 +1,11 @@
+// Convert PDF to PDF/A‑1b with Simple Font Substitution
+//
+// The example loads a PDF, registers a SimpleFontSubstitution to replace missing fonts, converts
+// the document to PDF/A‑1b format while generating a conversion log, and saves the resulting PDF/A
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

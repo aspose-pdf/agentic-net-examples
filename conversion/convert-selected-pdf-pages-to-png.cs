@@ -1,3 +1,10 @@
+// Convert Selected PDF Pages to PNG Images
+//
+// Demonstrates loading a PDF with Aspose.Pdf, selecting specific pages, and exporting each as a
+// 100‑pixel‑wide PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
