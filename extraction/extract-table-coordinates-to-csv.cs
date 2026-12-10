@@ -1,3 +1,11 @@
+// Extract Table Coordinates to CSV from PDF
+//
+// The example loads a PDF, uses Aspose.Pdf's TableAbsorber to locate tables on each page, and
+// writes each table's bounding rectangle (LLX, LLY, URX, URY) together with its page number to a
+// CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

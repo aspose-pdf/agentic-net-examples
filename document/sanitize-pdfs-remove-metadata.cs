@@ -1,3 +1,10 @@
+// Sanitize PDFs by Removing Metadata and Annotations
+//
+// Demonstrates loading PDF files, clearing their metadata and annotations, and saving the sanitized
+// copies to a target directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

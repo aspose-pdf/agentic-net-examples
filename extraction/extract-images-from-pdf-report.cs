@@ -1,3 +1,11 @@
+// Extract Images from PDF and Generate Report
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages to extract embedded
+// images, saving each as a JPEG file, and creating a text report that maps image filenames to their
+// source pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

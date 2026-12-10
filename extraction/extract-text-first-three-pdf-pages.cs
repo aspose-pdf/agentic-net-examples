@@ -1,3 +1,10 @@
+// Extract Text from First Three PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, extract plain text from pages 1‑3, concatenate it, and
+// write the result to a .txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

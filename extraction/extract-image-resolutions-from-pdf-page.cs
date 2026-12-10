@@ -1,3 +1,11 @@
+// Extract Image Resolutions from a PDF Page
+//
+// The example opens a PDF, uses ImagePlacementAbsorber on page 22 to collect all images, reads each
+// image's horizontal and vertical DPI, and writes a JSON file mapping generated image filenames to
+// their resolutions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

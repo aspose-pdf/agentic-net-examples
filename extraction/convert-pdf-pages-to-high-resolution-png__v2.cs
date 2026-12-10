@@ -1,3 +1,10 @@
+// Convert PDF Pages to High-Resolution PNG Images
+//
+// Demonstrates rendering each page of a PDF as a high‑resolution PNG bitmap using Aspose.Pdf's
+// PngDevice and saving the images to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF with Duplex Long Edge Printing
+//
+// Demonstrates how to create a PDF, add simple text, set the duplex printing mode to flip on the
+// long edge, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

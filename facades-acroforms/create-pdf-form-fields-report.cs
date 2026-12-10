@@ -1,3 +1,10 @@
+// Generate PDF Report of AcroForm Fields
+//
+// Loads a PDF, extracts its AcroForm fields, and creates a new PDF containing a table that lists
+// each field's name, type, and value.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

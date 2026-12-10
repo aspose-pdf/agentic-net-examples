@@ -1,3 +1,10 @@
+// Extract PDF Text and Get Byte Length
+//
+// Shows how to load a PDF with Aspose.Pdf, extract all text using TextAbsorber, write it to a
+// MemoryStream, and record the stream's byte length to an output file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

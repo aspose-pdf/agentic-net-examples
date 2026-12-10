@@ -1,3 +1,10 @@
+// Update PDF Form Fields from Byte Array
+//
+// Loads a PDF from a byte array, modifies text, checkbox, and radio button AcroForm fields, and
+// returns the updated PDF as a byte array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

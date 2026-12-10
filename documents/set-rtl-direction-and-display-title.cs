@@ -1,3 +1,10 @@
+// Set PDF Reading Direction to RTL and Display Document Title
+//
+// The example loads an existing PDF, changes its reading direction to right‑to‑left, enables the
+// document title to be shown in the viewer, and saves the result as RTLTitle.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

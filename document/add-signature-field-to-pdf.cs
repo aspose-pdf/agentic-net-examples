@@ -1,3 +1,10 @@
+// Add Signature Field with Styled Appearance to PDF
+//
+// Demonstrates how to load a PDF, create a signature form field, customize its background, border
+// and placeholder text appearance, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // needed for System.Drawing.Color

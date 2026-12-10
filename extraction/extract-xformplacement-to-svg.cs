@@ -1,3 +1,10 @@
+// Extract XFormPlacement from PDF Page and Save as SVG
+//
+// Shows how to locate an XFormPlacement graphic element on page 4 of a PDF and export it to an SVG
+// file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Stamp Annotation Text from PDF
+//
+// Loads a PDF, finds the first StampAnnotation on the first page, extracts its contents, and saves
+// the text as a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

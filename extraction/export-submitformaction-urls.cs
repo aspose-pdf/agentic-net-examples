@@ -1,3 +1,10 @@
+// Export SubmitFormAction URLs from PDF Form Fields
+//
+// Loads a PDF, iterates over its form fields, extracts the URL from any SubmitFormAction attached
+// to button fields, and writes the collected URLs to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

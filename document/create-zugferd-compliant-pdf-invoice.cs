@@ -1,3 +1,10 @@
+// Create ZUGFeRD‑Compliant PDF Invoice with Embedded XML
+//
+// Demonstrates how to generate a PDF invoice using Aspose.Pdf and embed ZUGFeRD XML data as an
+// attached file to meet the ZUGFeRD standard.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

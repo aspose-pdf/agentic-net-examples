@@ -1,3 +1,10 @@
+// Export PDF Form Fields to JSON (FDF)
+//
+// Loads a PDF, enumerates its form fields, prints each field's name and type, and exports the form
+// data to a JSON stream saved with an .fdf extension.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

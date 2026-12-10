@@ -1,3 +1,10 @@
+// Export PDF Form Password Values to JSON
+//
+// Demonstrates how to export only password field values from a PDF form to a JSON file using
+// ExportFieldsToJsonOptions with ExportPasswordValue enabled.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

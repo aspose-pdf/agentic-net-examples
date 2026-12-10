@@ -1,3 +1,10 @@
+// Export PDF Form Fields to Indented JSON
+//
+// Shows how to extract all form fields from a PDF document and write them to a pretty‑printed JSON
+// file using Aspose.Pdf's ExportToJson method with indented output.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

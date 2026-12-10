@@ -1,3 +1,10 @@
+// Add Digital Signature to PDF with Self‑Signed Certificate
+//
+// Shows how to generate a self‑signed certificate, create a signature field on a PDF page, and
+// apply a digital signature using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

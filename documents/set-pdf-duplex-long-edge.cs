@@ -1,3 +1,10 @@
+// Set PDF Duplex Printing Mode to Long Edge
+//
+// The example loads a PDF file, configures its duplex printing mode to flip on the long edge, and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

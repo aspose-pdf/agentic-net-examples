@@ -1,3 +1,10 @@
+// Export PDF Form Data to XML and Convert to HTML with XSLT
+//
+// Demonstrates exporting AcroForm fields from a PDF to Xfdf (XML) using the Form facade and then
+// transforming the XML to an HTML view with XSLT.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

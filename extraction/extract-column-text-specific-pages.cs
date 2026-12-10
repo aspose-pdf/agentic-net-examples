@@ -1,3 +1,11 @@
+// Extract Column Text from Specific PDF Pages with ScaleFactor
+//
+// Demonstrates loading a PDF, configuring TextExtractionOptions with a ScaleFactor of 2.0,
+// extracting text from pages 5‑7 using TextAbsorber, and saving the extracted text to a plain‑text
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

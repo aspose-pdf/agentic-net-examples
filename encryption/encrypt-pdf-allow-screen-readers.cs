@@ -1,3 +1,10 @@
+// Encrypt PDF Allowing Screen Readers (AES‑128)
+//
+// Demonstrates how to create a PDF, add a blank page, set permissions that enable screen‑reader
+// access, encrypt the document with user and owner passwords using AES‑128, and save it.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Security;

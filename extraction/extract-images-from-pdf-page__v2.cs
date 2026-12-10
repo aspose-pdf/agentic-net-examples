@@ -1,3 +1,10 @@
+// Extract Images from PDF Page 5 and Generate a Manifest
+//
+// Loads a PDF, extracts all images from page five, saves each image as a JPEG file, and writes a
+// manifest text file listing the saved image names.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

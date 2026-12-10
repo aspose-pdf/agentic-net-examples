@@ -1,3 +1,10 @@
+// Encrypt PDF with User and Owner Passwords and Screen Reader Permission
+//
+// Demonstrates how to encrypt a PDF using AES‑128 with a user password, an owner password, and a
+// permission that only allows screen readers, then saves the encrypted file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

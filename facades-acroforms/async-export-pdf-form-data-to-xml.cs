@@ -1,3 +1,10 @@
+// Async Export PDF Form Data to XML (JSON)
+//
+// Demonstrates how to use async/await to export form field data from a PDF to a file (named *.xml)
+// using Aspose.Pdf's ExportToJson method without blocking the UI thread.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

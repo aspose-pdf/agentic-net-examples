@@ -1,3 +1,10 @@
+// Reduce Font Size of Text Fragments on a Specific PDF Page
+//
+// Loads a PDF, extracts text fragments from page 13 using TextFragmentAbsorber, reduces each
+// fragment's font size by 5%, and writes the adjusted text to a file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

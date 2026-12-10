@@ -1,3 +1,10 @@
+// Sanitize PDF by Removing Hidden Data
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, strip hidden information such as annotations,
+// metadata, and embedded files, and save the cleaned document to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

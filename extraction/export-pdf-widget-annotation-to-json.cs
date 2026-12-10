@@ -1,3 +1,10 @@
+// Export PDF Form Widget Annotation to JSON
+//
+// Loads a PDF, retrieves a specific form widget annotation by name, extracts its rectangle and
+// value, and writes the information to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

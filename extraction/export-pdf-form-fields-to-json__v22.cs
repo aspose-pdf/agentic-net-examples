@@ -1,3 +1,10 @@
+// Export PDF Form Fields to JSON via MemoryStream
+//
+// Loads a PDF document, extracts all interactive form fields, writes the JSON representation to a
+// MemoryStream, and saves it to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

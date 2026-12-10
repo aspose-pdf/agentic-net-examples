@@ -1,3 +1,10 @@
+// Enable DisplayDocTitle and Save PDF
+//
+// Loads a PDF with Aspose.Pdf, sets the DisplayDocTitle flag so PDF viewers show the document
+// title, and saves the updated file as TitleDisplayed.pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

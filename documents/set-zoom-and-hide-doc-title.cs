@@ -1,3 +1,10 @@
+// Set PDF OpenAction Zoom and Hide Document Title
+//
+// Demonstrates how to load a PDF, set an OpenAction with a 100% zoom using a GoToAction, disable
+// the display of the document title, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

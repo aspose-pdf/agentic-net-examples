@@ -1,3 +1,10 @@
+// Convert PDF Pages to JPEG Images with Quality 80
+//
+// Demonstrates loading a PDF, iterating through its pages, and saving each page as a JPEG image
+// using Aspose.Pdf with a compression quality of 80.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

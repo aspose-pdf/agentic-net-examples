@@ -1,3 +1,10 @@
+// Extract and Sort Text from Page Three of a PDF
+//
+// Loads a PDF, extracts individual text fragments from page 3, sorts them by their Y coordinate,
+// and writes the ordered text to a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

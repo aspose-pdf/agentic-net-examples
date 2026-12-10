@@ -1,3 +1,10 @@
+// Extract Text from a Specific Rectangle (Logo Area) in PDF
+//
+// Demonstrates loading a PDF, defining a rectangle that covers a logo area, limiting text
+// extraction to that region using TextAbsorber, and saving the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

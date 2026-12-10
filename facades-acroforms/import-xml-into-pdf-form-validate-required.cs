@@ -1,3 +1,10 @@
+// Import XML Data into PDF Form and Validate Required Fields
+//
+// Demonstrates loading XML into a DataTable, filling an AcroForm using AutoFiller, and checking
+// that required fields are not empty.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

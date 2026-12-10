@@ -1,3 +1,10 @@
+// Extract PDF Form Field Names to JSON
+//
+// Shows how to read AcroForm field names from a PDF using the Form facade and output them as
+// indented JSON on the console.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Extract Header Text from PDF Using Rectangle
+//
+// Loads a PDF, defines a rectangle covering the header area on the first page, limits extraction to
+// that region, and writes the extracted header text to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

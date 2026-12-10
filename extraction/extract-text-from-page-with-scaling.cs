@@ -1,3 +1,10 @@
+// Extract Text from a Specific PDF Page Using ScaleFactor
+//
+// Demonstrates loading a PDF, configuring TextAbsorber with a ScaleFactor of 2.0 to improve column
+// detection, extracting text from page 25, and saving the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

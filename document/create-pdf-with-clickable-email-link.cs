@@ -1,3 +1,9 @@
+// Create PDF with Clickable Email Link
+//
+// Shows how to generate a PDF that contains a clickable mailto: link using Aspose.Pdf annotations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

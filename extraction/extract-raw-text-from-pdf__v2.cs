@@ -1,3 +1,10 @@
+// Extract Raw Text from PDF Preserving Spacing
+//
+// Loads a PDF document, extracts the raw text from all pages while keeping original spacing using
+// TextFragmentAbsorber, and writes the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Line Separator Annotation to PDF
+//
+// Shows how to insert a horizontal line annotation as a section separator on a PDF page using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

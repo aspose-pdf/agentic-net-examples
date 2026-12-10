@@ -1,3 +1,10 @@
+// Count Tables in PDF and Save to Text File
+//
+// Loads a PDF, extracts all tagged table elements, counts them, and writes the total number to a
+// text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Image Resolution and Position from PDF Page
+//
+// Loads a PDF, uses ImagePlacementAbsorber to collect image resolution (DPI) and placement
+// rectangle on page 9, and writes the data to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

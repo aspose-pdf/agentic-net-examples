@@ -1,3 +1,10 @@
+// Add Line Annotation with Custom Color and Thickness to PDF
+//
+// Shows how to locate specific text in a PDF using TextFragmentAbsorber and overlay it with a line
+// annotation that has a custom red color and 2‑point thickness using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Encrypt PDF with AES‑128 and Forbid All Permissions
+//
+// Opens an unprotected PDF, applies AES‑128 encryption with no user or owner passwords, and
+// disables all document operations using DocumentPrivilege.ForbidAll. The result is saved as a new
+// encrypted PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

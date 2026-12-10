@@ -1,3 +1,10 @@
+// Extract Wide Rectangles from PDF Page to SVG
+//
+// Loads a PDF, uses GraphicsAbsorber via reflection to collect graphics on page 16, filters
+// rectangles whose width exceeds 100 points, and saves the selected shapes as an SVG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

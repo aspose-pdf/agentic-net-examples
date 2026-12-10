@@ -1,3 +1,10 @@
+// Extract Images from Specific PDF Page Using ImagePlacementAbsorber
+//
+// Demonstrates how to apply ImagePlacementAbsorber to page 14 of a PDF, extract each image
+// placement, and save the images with filenames that include the page number.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

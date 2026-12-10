@@ -1,3 +1,10 @@
+// Extract Paragraph Text from PDF using TextAbsorber
+//
+// Loads a PDF document, uses Aspose.Pdf's TextAbsorber to extract all paragraph text, and writes
+// the result to a plain text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Wide Column Text from Page 9 with High ScaleFactor
+//
+// Loads a PDF, sets TextAbsorber.ExtractionOptions.ScaleFactor to 10 for high‑resolution
+// extraction, extracts text from page 9 (wide‑column layout), and saves the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

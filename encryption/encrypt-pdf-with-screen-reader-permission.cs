@@ -1,3 +1,10 @@
+// Encrypt PDF with User/Owner Passwords and Screen Reader Permission
+//
+// Shows how to encrypt a PDF using Aspose.Pdf by setting user and owner passwords, enabling the
+// screen‑reader permission, applying the RC4 128‑bit algorithm, and saving the protected document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Document, CryptoAlgorithm

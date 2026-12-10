@@ -1,3 +1,10 @@
+// Create Landscape PDF Page
+//
+// Shows how to create a PDF, add a page, set its dimensions to landscape orientation, insert a text
+// fragment, and save the document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

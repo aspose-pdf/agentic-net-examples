@@ -1,3 +1,10 @@
+// Create PDF with Centered Viewer Window and LTR Direction
+//
+// Demonstrates how to create a PDF, add a blank page, set the viewer window to open centered,
+// specify left‑to‑right reading direction, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 

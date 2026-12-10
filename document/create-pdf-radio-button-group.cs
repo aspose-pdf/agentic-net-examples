@@ -1,3 +1,10 @@
+// Create PDF Quiz Form with Radio Buttons
+//
+// Demonstrates how to generate a PDF containing a multiple‑choice quiz using Aspose.Pdf, adding
+// radio‑button groups for each question and setting a default selection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

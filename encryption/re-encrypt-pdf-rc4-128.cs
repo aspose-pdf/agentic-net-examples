@@ -1,3 +1,10 @@
+// Re‑encrypt PDF with New Passwords Using RC4‑128
+//
+// Opens a password‑protected PDF using the owner password, sets new user and owner passwords,
+// applies RC4‑128 encryption with specific permissions, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

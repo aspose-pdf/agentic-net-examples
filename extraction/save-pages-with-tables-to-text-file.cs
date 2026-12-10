@@ -1,3 +1,10 @@
+// Save Pages Containing Tables to a Text File
+//
+// The example scans a PDF, uses TableAbsorber to detect tables on each page, and writes the 1‑based
+// page numbers that contain at least one table to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

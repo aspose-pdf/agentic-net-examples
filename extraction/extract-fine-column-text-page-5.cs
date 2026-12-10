@@ -1,3 +1,10 @@
+// Extract Fine Column Text from Page 5 with Low ScaleFactor
+//
+// Loads a PDF, configures TextAbsorber to use a low ScaleFactor and fine column extraction,
+// extracts text from page 5, and writes the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

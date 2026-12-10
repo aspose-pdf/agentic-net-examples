@@ -1,3 +1,10 @@
+// Import JSON Data into PDF Form Using Aspose.Pdf Facade
+//
+// Shows how to serialize a C# object to JSON, place it in a memory stream, and import the data into
+// an AcroForm PDF with Aspose.Pdf.Facades.Form.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

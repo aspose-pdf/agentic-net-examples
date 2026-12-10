@@ -1,3 +1,10 @@
+// Export Tagged PDF Tables to CSV
+//
+// The example reads a tagged PDF, locates all table elements, and writes each table's rows and
+// cells to separate CSV files while preserving the original order.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

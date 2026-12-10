@@ -1,3 +1,10 @@
+// Count TextFragment Objects on PDF Page Two
+//
+// Shows how to load a PDF with Aspose.Pdf, access the second page, count all TextFragment objects
+// on that page, and write the count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

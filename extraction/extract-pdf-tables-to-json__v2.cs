@@ -1,3 +1,10 @@
+// Extract Tables from PDF to JSON
+//
+// The example loads a PDF file, uses Aspose.Pdf's TableAbsorber to extract tables from all pages,
+// and writes the table data as a nested JSON array of rows and cells.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

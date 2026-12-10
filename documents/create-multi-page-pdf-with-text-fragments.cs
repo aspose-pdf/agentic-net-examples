@@ -1,3 +1,10 @@
+// Create Multi‑Page PDF with Text Fragments
+//
+// Demonstrates how to create a PDF, add multiple pages, place a TextFragment on each page, and save
+// the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

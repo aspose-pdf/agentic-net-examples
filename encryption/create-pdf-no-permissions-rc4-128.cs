@@ -1,3 +1,10 @@
+// Create PDF with No Permissions and RC4 128-bit Encryption
+//
+// Demonstrates creating an empty PDF, applying RC4 128‑bit encryption with user and owner
+// passwords, forbidding all permissions, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Security;

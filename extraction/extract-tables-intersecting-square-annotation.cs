@@ -1,3 +1,11 @@
+// Extract Tables Intersecting a Square Annotation to CSV
+//
+// The example loads a PDF, locates the first SquareAnnotation, finds all tables on the same page
+// that intersect the annotation rectangle using TableAbsorber, and writes the extracted cell
+// contents to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

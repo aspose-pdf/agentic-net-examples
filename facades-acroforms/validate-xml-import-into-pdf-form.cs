@@ -1,3 +1,10 @@
+// Validate XML against XSD and Import into PDF Form
+//
+// The example validates an XML file using an XSD schema and, when the data is valid, imports it
+// into an AcroForm PDF using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

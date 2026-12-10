@@ -1,3 +1,10 @@
+// Extract Wide-Column Text from Page 22 with High Scale Factor
+//
+// Demonstrates loading a PDF, configuring TextExtractionOptions with a ScaleFactor of 10,
+// extracting wide‑column text from a specific page, and saving the result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

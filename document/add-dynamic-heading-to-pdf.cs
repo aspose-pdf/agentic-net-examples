@@ -1,3 +1,10 @@
+// Add Dynamic Heading to PDF Using Tagged Content
+//
+// Shows how to load a PDF, create a level‑1 heading with dynamic text (user name and date) via the
+// tagged content API, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

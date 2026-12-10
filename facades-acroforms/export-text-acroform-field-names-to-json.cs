@@ -1,3 +1,10 @@
+// Export Text Form Field Names to JSON
+//
+// Demonstrates how to use the Aspose.Pdf Facade to retrieve all AcroForm fields, filter only text
+// fields, and write their names to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

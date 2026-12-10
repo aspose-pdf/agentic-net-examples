@@ -1,3 +1,10 @@
+// Extract Table Dimensions from PDF to CSV
+//
+// Shows how to locate tables in a PDF using TableAbsorber, calculate each table's width and height,
+// and write the page number and dimensions to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

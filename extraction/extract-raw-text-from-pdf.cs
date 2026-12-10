@@ -1,3 +1,10 @@
+// Extract Raw Text from PDF Preserving Layout
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, extract each page's text in raw formatting mode
+// to keep the original layout, and write the combined result to a UTF-8 text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

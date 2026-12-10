@@ -1,3 +1,10 @@
+// Remove All Annotations from PDF using HiddenDataSanitizer
+//
+// Demonstrates how to configure HiddenDataSanitizerOptions to strip every annotation from a PDF and
+// save the sanitized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

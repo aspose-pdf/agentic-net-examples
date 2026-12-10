@@ -1,3 +1,10 @@
+// Extract and Sort Font Names from PDF
+//
+// Loads a PDF, retrieves all fonts used, removes duplicates, sorts the font names alphabetically,
+// and writes the list to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

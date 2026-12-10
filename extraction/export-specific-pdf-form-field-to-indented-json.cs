@@ -1,3 +1,10 @@
+// Export Specific PDF Form Field to Indented JSON
+//
+// The example loads a PDF document, exports all form fields to JSON, filters for a single field
+// (CustomerName), and writes the result as indented JSON using System.Text.Json.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

@@ -1,3 +1,10 @@
+// Extract First Page Text from PDF to TXT
+//
+// Shows how to open a PDF with Aspose.Pdf, extract the text from the first page using TextAbsorber,
+// and write it to a .txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

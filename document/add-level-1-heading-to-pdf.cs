@@ -1,3 +1,10 @@
+// Add Level 1 Heading to PDF
+//
+// Demonstrates how to create a new PDF document, set its language and title, and add a Level 1
+// heading using Aspose.Pdf's tagged content API, then save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

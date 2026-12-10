@@ -1,3 +1,10 @@
+// Detect Tables in PDF Using TableAbsorber
+//
+// Shows how to use Aspose.Pdf's TableAbsorber to detect tables on each page of a PDF and iterate
+// through rows, columns, and cell text.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

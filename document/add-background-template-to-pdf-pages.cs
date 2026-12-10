@@ -1,3 +1,10 @@
+// Add Background Image to All PDF Pages
+//
+// Shows how to apply a background image to every page of a PDF using Aspose.Pdf by creating an
+// ImageStamp sized to each page and adding it as a background stamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

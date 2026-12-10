@@ -1,3 +1,10 @@
+// Extract and Print PDF Outline Hierarchy
+//
+// Demonstrates opening a PDF with Aspose.Pdf, accessing its outline (bookmarks) collection, and
+// recursively printing the hierarchy as a tree structure.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Apply Decimal Numbering to PDF Headings
+//
+// Shows how to add hierarchical headings with Arabic decimal numbering to a PDF document using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Export Graphic State Matrices from PDF Pages
+//
+// The example opens a PDF, iterates through each page's low‑level content operators, extracts the
+// parameters of every ConcatenateMatrixOperator, and writes the matrix values to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

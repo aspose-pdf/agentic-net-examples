@@ -1,3 +1,10 @@
+// Extract Fourth Image from PDF Page and Save as JPEG
+//
+// Demonstrates loading a PDF with Aspose.Pdf, locating the fourth image on a specific page, and
+// saving it as a JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

@@ -1,3 +1,10 @@
+// Set PDF Reading Direction to Left-to-Right
+//
+// Loads a PDF file, changes its reading direction to left‑to‑right, and saves the modified document
+// as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

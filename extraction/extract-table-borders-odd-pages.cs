@@ -1,3 +1,10 @@
+// Extract Table Borders from Odd Pages as PNG
+//
+// Shows how to load a PDF with Aspose.Pdf, render only odd‑numbered pages to PNG images using
+// PngDevice, and save the resulting files containing table borders.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

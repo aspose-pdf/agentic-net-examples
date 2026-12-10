@@ -1,3 +1,10 @@
+// Create PDF Header with Current Date Using JavaScript
+//
+// Shows how to add a read‑only text box in the PDF header and fill it with the current date via a
+// JavaScript open action using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using Aspose.Pdf;

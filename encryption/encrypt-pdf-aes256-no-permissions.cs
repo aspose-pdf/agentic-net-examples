@@ -1,3 +1,10 @@
+// Encrypt PDF with AES‑256 and No Permissions
+//
+// Demonstrates loading a PDF, applying AES‑256 encryption with user and owner passwords, forbidding
+// all permissions, and saving the encrypted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

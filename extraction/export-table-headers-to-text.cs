@@ -1,3 +1,11 @@
+// Export Table Headers from Tagged PDF to Text Files
+//
+// The example loads a tagged PDF, locates each table's header row, extracts the cell texts, and
+// writes them to separate .txt files. It demonstrates using Aspose.Pdf's logical structure API to
+// work with tables.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

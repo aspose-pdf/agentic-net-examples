@@ -1,3 +1,10 @@
+// Check PDF Encryption and Generate JSON Report
+//
+// The example opens a PDF using Aspose.Pdf, determines whether it is encrypted, and writes a
+// formatted JSON report containing the file name and encryption flag.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

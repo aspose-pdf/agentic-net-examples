@@ -1,3 +1,10 @@
+// Count PDF Operator Occurrences and Export Summary
+//
+// Opens a PDF with Aspose.Pdf, iterates through each page's low‑level operators, counts the
+// occurrences of each operator type, and writes the summary to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

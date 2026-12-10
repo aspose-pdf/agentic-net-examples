@@ -1,3 +1,10 @@
+// Process PDF with Text Extraction and Detailed Error Logging
+//
+// Shows how to load a PDF, extract its text, save the document, and capture any exceptions with a
+// comprehensive crash‑report written to a log file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

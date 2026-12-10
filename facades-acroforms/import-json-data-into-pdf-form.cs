@@ -1,3 +1,10 @@
+// Import JSON Data into PDF Form
+//
+// Demonstrates loading a PDF form, importing field values from a JSON file using Form.ImportJson,
+// and saving the filled PDF with error handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

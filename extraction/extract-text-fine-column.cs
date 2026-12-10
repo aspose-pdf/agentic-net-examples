@@ -1,3 +1,10 @@
+// Extract Text from PDF with Fine Column Extraction
+//
+// Shows how to load a PDF, configure a TextAbsorber with a low ScaleFactor for fine column
+// extraction, extract text from all pages, and save the result to a .txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Create Tagged, Navigable PDF with Clean Content
+//
+// Demonstrates loading an existing PDF, copying its pages to a new document, and using Aspose.Pdf
+// tagging APIs to add language, title, headings and paragraphs, producing an accessible, navigable
+// PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

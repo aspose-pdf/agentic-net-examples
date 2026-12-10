@@ -1,3 +1,10 @@
+// Extract Graphic Element Rectangles from PDF Page to CSV
+//
+// Loads a PDF, uses GraphicsAbsorber to collect graphic elements on page 6, extracts each element's
+// bounding rectangle, and writes the coordinates to a CSV report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

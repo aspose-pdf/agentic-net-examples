@@ -1,3 +1,10 @@
+// Extract PDF Tables and Write Summary CSV
+//
+// Loads a tagged PDF, finds all table elements, counts rows, columns and total cells for each
+// table, and outputs the results to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,11 @@
+// Extract Form Field Values Within a Custom Rectangle
+//
+// The example loads a PDF, defines a custom rectangle, iterates over all form fields, selects those
+// whose rectangles intersect the custom area, and writes each field's full name and value to a JSON
+// report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

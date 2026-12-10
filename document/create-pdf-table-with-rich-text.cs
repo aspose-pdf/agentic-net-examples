@@ -1,3 +1,10 @@
+// Create PDF Table with Rich Text Formatting
+//
+// Shows how to generate a PDF document containing a table where each cell includes text with
+// different styles such as bold, italic, color, and underline using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

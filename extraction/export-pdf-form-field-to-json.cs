@@ -1,3 +1,10 @@
+// Export PDF Form Field Value to JSON
+//
+// Loads a PDF via FileStream, reads a specific form field value, and writes it as a formatted JSON
+// file using another FileStream.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

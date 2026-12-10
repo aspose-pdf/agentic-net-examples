@@ -1,3 +1,11 @@
+// Export Tables Within Square Annotation Regions to CSV
+//
+// The example loads a PDF, finds SquareAnnotation regions on each page, extracts tables with
+// TableAbsorber, checks which tables intersect the annotation rectangles, and writes each
+// intersecting table to a separate CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,7 @@
+// Export Pdf Form Fields To Json__V6
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

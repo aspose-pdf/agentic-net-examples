@@ -1,3 +1,10 @@
+// Add Text Field to PDF Using FormEditor
+//
+// Demonstrates how to add a single‑line text field at specific coordinates to an existing PDF using
+// Aspose.Pdf's FormEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

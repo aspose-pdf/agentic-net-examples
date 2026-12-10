@@ -1,3 +1,10 @@
+// Add Page Numbers to PDF Footer
+//
+// Shows how to insert sequential page numbers at the bottom center of each page in a PDF using
+// Aspose.Pdf's TextStamp.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

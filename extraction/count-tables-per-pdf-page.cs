@@ -1,3 +1,10 @@
+// Count Tables per PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, use TableAbsorber to detect tables on each page, and
+// output a plain‑text report of the number of tables per page.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

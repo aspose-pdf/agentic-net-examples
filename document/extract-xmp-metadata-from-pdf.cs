@@ -1,3 +1,10 @@
+// Extract XMP Metadata from PDF to XML
+//
+// Shows how to load a PDF with Aspose.Pdf, read its embedded XMP metadata, and write the metadata
+// to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

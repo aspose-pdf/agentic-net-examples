@@ -1,3 +1,10 @@
+// Remove Annotations and Attachments from PDF
+//
+// Shows how to delete all page annotations (comments, markup) and embedded file attachments from a
+// PDF and save the cleaned document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

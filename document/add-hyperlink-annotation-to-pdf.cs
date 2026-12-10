@@ -1,3 +1,10 @@
+// Add Hyperlink Annotation to PDF
+//
+// Demonstrates how to insert a clickable hyperlink annotation that opens an external website in a
+// PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

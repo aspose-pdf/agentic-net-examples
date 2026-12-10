@@ -1,3 +1,10 @@
+// Configure Duplex Printing and Zoom Open Action for a PDF
+//
+// Demonstrates how to load a PDF, set the duplex printing mode to flip on the long edge, define an
+// open action that zooms to 125% on the first page, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

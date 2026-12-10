@@ -1,3 +1,10 @@
+// Create PDF with Date Picker TextBox Field
+//
+// Shows how to generate a PDF document and add a TextBoxField that functions as a date picker,
+// including setting a default date value.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

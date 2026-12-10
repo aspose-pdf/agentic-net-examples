@@ -1,3 +1,10 @@
+// Extract Raw Text from PDF and Save to TXT
+//
+// Loads a PDF file, extracts the raw text from each page using Aspose.Pdf's TextAbsorber in Raw
+// formatting mode, concatenates the results, and writes the combined text to an output.txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

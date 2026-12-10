@@ -1,3 +1,10 @@
+// Add JavaScript Open Action to PDF
+//
+// Demonstrates how to attach a JavaScript action that runs when a PDF is opened, displaying an
+// alert dialog. The example loads an existing PDF, sets the OpenAction, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

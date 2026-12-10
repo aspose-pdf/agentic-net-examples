@@ -1,3 +1,10 @@
+// Extract Graphic Element Positions from PDF Page 12
+//
+// Demonstrates applying GraphicsAbsorber to a specific PDF page, retrieving each graphic element's
+// bounding rectangle, and saving an ID‑to‑position map as JSON.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

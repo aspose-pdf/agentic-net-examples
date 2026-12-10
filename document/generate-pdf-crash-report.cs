@@ -1,3 +1,10 @@
+// Generate Crash Report for PDF Loading Errors
+//
+// Demonstrates catching a PdfException, configuring CrashReportOptions, and generating a crash
+// report file with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

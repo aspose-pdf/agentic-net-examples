@@ -1,3 +1,10 @@
+// Export PDF Form Fields to JSON Including Password Values
+//
+// Shows how to load a PDF (optionally with a user password), enable the ExportPasswordValue flag,
+// and export all AcroForm fields to a JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

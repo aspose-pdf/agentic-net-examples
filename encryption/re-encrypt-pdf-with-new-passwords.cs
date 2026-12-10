@@ -1,3 +1,10 @@
+// Re‑encrypt PDF with New User and Owner Passwords (AES‑128)
+//
+// The example opens an existing password‑protected PDF, applies new user and owner passwords using
+// AES‑128 encryption, sets basic permissions, and saves the re‑encrypted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract High‑Resolution Text from a Specific PDF Page
+//
+// Demonstrates loading a PDF, configuring a high ScaleFactor for text extraction, and extracting
+// the wide‑column text from page 30 into a plain‑text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

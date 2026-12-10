@@ -1,3 +1,10 @@
+// Create Tagged PDF with Span Elements for Paragraphs
+//
+// Demonstrates how to create a PDF, add paragraphs, and tag each paragraph with a Span element
+// using Aspose.Pdf's Tagged PDF API, then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

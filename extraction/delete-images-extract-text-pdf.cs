@@ -1,3 +1,10 @@
+// Delete Specific Images from a PDF Page and Extract Text
+//
+// The example loads a PDF, removes images at indexes 2 and 4 from page 7, extracts all document
+// text, and saves it to a .txt file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

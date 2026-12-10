@@ -1,3 +1,10 @@
+// Add Company Logo Header to PDF Pages
+//
+// Shows how to load an existing PDF with Aspose.Pdf, create an ImageStamp for a logo, position it
+// as a header on every page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

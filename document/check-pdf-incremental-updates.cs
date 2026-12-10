@@ -1,3 +1,10 @@
+// Detect Incremental Updates in PDF
+//
+// Shows how to determine whether a PDF has been modified after its creation by inspecting
+// incremental update information via Aspose.Pdf and reflection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

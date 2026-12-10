@@ -1,3 +1,10 @@
+// Justify Text in PDF Form TextBox
+//
+// Demonstrates how to set a textbox form field's visual alignment to justified using FormEditor,
+// then fill the field with text and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

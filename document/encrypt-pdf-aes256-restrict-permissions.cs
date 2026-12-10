@@ -1,3 +1,10 @@
+// Encrypt PDF with AES‑256 and Restrict Printing/Copying
+//
+// Shows how to apply AES‑256 encryption to a PDF, set user and owner passwords, and disable
+// printing and copying permissions using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

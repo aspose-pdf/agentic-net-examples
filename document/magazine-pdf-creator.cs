@@ -1,3 +1,10 @@
+// Create Magazine-Style PDF with Two-Column Layout and Advertisement
+//
+// Shows how to generate a PDF with a two‑column article layout using a table and optionally add a
+// full‑page advertisement image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

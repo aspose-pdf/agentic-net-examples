@@ -1,3 +1,10 @@
+// Generate Crash Report PDF with Exception Details
+//
+// Creates a PDF file that contains the type, message, and stack trace of a caught exception using
+// Aspose.Pdf. Demonstrates basic document creation, text placement, and saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

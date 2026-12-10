@@ -1,3 +1,10 @@
+// Import Form Field Values from XML into a PDF
+//
+// Shows how to load a PDF with AcroForm fields, read an XML file as a stream, import the field
+// values using the Form facade, and save the resulting filled PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

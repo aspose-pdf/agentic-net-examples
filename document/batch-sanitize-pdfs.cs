@@ -1,3 +1,10 @@
+// Batch Sanitize PDFs by Removing Metadata, Scripts, Attachments, and Annotations
+//
+// Processes all PDF files in a folder, clears document metadata, removes JavaScript actions,
+// embedded files, and page annotations, then saves cleaned copies to an output directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set PDF to Open with Centered Window
+//
+// Loads an existing PDF, enables the CenterWindow flag so the document opens with the viewer window
+// centered, and saves the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

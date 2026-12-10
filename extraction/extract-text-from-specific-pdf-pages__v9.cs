@@ -1,3 +1,10 @@
+// Extract Text from Specific PDF Pages
+//
+// Demonstrates loading a PDF with Aspose.Pdf, extracting the text from pages 26 and 27 using
+// TextAbsorber, and saving the combined result to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

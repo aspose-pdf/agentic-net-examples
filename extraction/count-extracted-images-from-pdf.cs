@@ -1,3 +1,10 @@
+// Count Extracted Images from PDF and Write to Text File
+//
+// Loads a PDF with Aspose.Pdf, iterates through each page to count embedded images, and writes the
+// total count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

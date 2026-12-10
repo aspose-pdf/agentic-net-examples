@@ -1,3 +1,10 @@
+// Convert PDF to HTML with Progress Indicator
+//
+// Shows how to load a PDF, convert it to HTML using Aspose.Pdf, and manually update a console
+// progress bar to reflect start and completion.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

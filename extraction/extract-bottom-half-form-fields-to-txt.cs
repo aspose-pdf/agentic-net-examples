@@ -1,3 +1,10 @@
+// Extract Bottom-Half Form Field Values to Text File
+//
+// The example opens a PDF, identifies form fields that are completely located in the bottom half of
+// each page, and writes their names and values to a TXT file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

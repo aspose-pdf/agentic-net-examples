@@ -1,3 +1,10 @@
+// Set PDF Open Zoom to 150% Using XYZExplicitDestination
+//
+// Shows how to create a PDF, define an XYZ explicit destination with a 1.5 zoom factor, assign it
+// as the document's OpenAction, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;

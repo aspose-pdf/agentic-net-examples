@@ -1,3 +1,10 @@
+// Extract PDF Fonts and Save to XML
+//
+// Loads a PDF file, retrieves all embedded fonts using Aspose.Pdf, and writes each font name into
+// an XML document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

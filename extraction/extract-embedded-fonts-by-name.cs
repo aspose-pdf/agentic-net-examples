@@ -1,3 +1,10 @@
+// Extract Embedded Fonts from PDF and Save by Font Name
+//
+// Shows how to load a PDF with Aspose.Pdf, retrieve embedded fonts, group them by their FontName,
+// and write each font to separate files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,10 @@
+// Incremental Save of Large PDF in Batches
+//
+// Demonstrates how to save a large PDF incrementally by processing pages in batches, releasing
+// resources after each batch, and resuming the save operation.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

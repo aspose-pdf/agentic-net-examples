@@ -1,3 +1,10 @@
+// Extract PDF Form Fields and Save to JSON
+//
+// Demonstrates how to define a rectangle that covers an entire PDF page, iterate through all form
+// fields, collect their details, and serialize the information to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

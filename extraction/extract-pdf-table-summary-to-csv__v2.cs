@@ -1,3 +1,10 @@
+// Extract PDF Table Summary to CSV
+//
+// Loads a PDF, detects tables on each page using Aspose.Pdf's TableAbsorber, and writes a CSV file
+// with each table's index, page number, row count, and column count.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

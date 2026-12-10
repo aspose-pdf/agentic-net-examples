@@ -1,3 +1,10 @@
+// Extract Images from PDF with Page Numbers
+//
+// Loads a PDF, iterates through each page, extracts embedded images, and saves them as PNG files
+// whose names include the page number and image index.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

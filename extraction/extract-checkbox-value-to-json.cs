@@ -1,3 +1,10 @@
+// Extract Checkbox Value and Save to JSON
+//
+// Opens a PDF, reads the checked state of the 'checkbox1' field, and writes the boolean result to a
+// JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.Json;

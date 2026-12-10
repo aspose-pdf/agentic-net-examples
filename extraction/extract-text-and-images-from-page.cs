@@ -1,3 +1,10 @@
+// Extract Text and Images from a Specific PDF Page
+//
+// Loads a PDF, extracts the text of page 4 to a .txt file and saves each image on that page as a
+// JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

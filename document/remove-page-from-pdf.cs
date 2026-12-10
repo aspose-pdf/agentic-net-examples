@@ -1,3 +1,10 @@
+// Remove a Page from PDF and Renumber Remaining Pages
+//
+// Demonstrates loading a PDF with Aspose.Pdf, deleting a specific page, and saving the document.
+// Remaining pages are automatically renumbered.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

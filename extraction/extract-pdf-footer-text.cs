@@ -1,3 +1,10 @@
+// Extract PDF Footer Text Using Rectangle and TextFragmentAbsorber
+//
+// Loads a PDF, defines a rectangle covering the page footer, limits the TextFragmentAbsorber to
+// that area, extracts the footer text from each page, and saves it to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

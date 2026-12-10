@@ -1,3 +1,10 @@
+// Render PDF Pages to PNG Images
+//
+// Shows how to load a PDF with Aspose.Pdf, render each page to a high‑resolution PNG bitmap, and
+// save the images to a specified folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

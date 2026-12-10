@@ -1,3 +1,10 @@
+// Encrypt, Decrypt and Convert PDF to HTML
+//
+// Demonstrates how to encrypt a PDF with user and owner passwords, decrypt it, extract its text,
+// and save the document as an HTML file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

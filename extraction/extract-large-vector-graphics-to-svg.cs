@@ -1,3 +1,10 @@
+// Extract Large Vector Graphics from PDF Page to SVG
+//
+// Loads a PDF, extracts form XObjects (vector graphics) from page 21 whose bounding box height is
+// greater than 200 points, and saves the filtered graphics as an SVG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

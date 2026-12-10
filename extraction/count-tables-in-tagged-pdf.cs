@@ -1,3 +1,10 @@
+// Count Tables in a Tagged PDF
+//
+// The example opens a PDF, checks for tagged content, finds all TableElement objects in the
+// structure tree, and writes the total count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Extract Table Row and Column Counts from Tagged PDF
+//
+// Demonstrates how to read a tagged PDF with Aspose.Pdf, locate all TableElements, and compute the
+// number of rows and the maximum column count for each table, then output the results to a JSON
+// file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

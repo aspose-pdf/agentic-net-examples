@@ -1,3 +1,10 @@
+// Create PDF and Enable DisplayDocTitle
+//
+// Demonstrates how to create a new PDF, add a blank page, enable the DisplayDocTitle flag so
+// viewers show the document title, set the title metadata, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

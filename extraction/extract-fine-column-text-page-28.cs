@@ -1,3 +1,10 @@
+// Extract Fine Column Text from PDF Page
+//
+// Shows how to load a PDF, set a low ScaleFactor on TextAbsorber for fine column detection on page
+// 28, extract the text, and write it to an output file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

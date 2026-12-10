@@ -1,3 +1,10 @@
+// Export PDF Form Fields to XML
+//
+// Shows how to load a PDF with Aspose.Pdf, read each form field's FullName and Value, and write the
+// data to an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml.Linq;

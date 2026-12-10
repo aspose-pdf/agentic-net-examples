@@ -1,3 +1,10 @@
+// Export PDF Form Fields to XFDF
+//
+// Loads a PDF form, enumerates all form fields with their values, and exports the collected form
+// data to an XFDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

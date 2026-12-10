@@ -1,3 +1,10 @@
+// Extract Text and First Image from PDF Page
+//
+// Shows how to load a PDF with Aspose.Pdf, extract the text of the first page using TextAbsorber,
+// and save the first image resource from that page as a JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

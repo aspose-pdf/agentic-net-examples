@@ -1,3 +1,10 @@
+// Create PDF with Clickable Index
+//
+// Shows how to generate a PDF that contains an index page where each entry links to its
+// corresponding section using link annotations and explicit XYZ destinations.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

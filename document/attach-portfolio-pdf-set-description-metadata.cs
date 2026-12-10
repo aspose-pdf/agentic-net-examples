@@ -1,3 +1,10 @@
+// Attach PDF Portfolio and Set Description Metadata
+//
+// This example demonstrates how to attach another PDF as a portfolio file to an existing PDF
+// document using Aspose.Pdf, and how to set a custom description metadata entry.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

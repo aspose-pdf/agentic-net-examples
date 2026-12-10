@@ -1,3 +1,10 @@
+// Remove JavaScript Actions from PDF
+//
+// Demonstrates how to strip all JavaScript from a PDF, including document‑level scripts, page
+// actions, and annotation actions, using Aspose.Pdf and reflection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Reflection;

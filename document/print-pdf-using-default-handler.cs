@@ -1,3 +1,10 @@
+// Print PDF Document from .NET Using Shell Verb
+//
+// Shows how to verify a PDF with Aspose.Pdf and then send it to the default printer using the
+// operating system's "print" verb via Process.Start.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.Diagnostics;
 using System.IO;

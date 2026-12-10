@@ -1,3 +1,10 @@
+// Export and Re‑Import Form Data with UTF‑8 Encoding (FDF)
+//
+// Demonstrates exporting AcroForm field values to an FDF stream and importing them back, preserving
+// Unicode characters by using UTF‑8 encoding.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

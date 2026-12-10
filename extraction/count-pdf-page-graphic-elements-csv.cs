@@ -1,3 +1,10 @@
+// Count PDF Page Graphic Elements and Export to CSV
+//
+// Demonstrates how to use Aspose.Pdf's GraphicsAbsorber to count graphic elements on the first
+// three pages of a PDF and write the results to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

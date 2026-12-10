@@ -1,3 +1,10 @@
+// Extract PDF Page Dimensions to JSON
+//
+// Loads a PDF using Aspose.Pdf, reads each page's width and height, and writes the page numbers
+// with their dimensions to a formatted JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

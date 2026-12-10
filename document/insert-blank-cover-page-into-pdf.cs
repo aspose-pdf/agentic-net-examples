@@ -1,3 +1,10 @@
+// Insert Blank Cover Page into PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, insert a new blank page at the beginning as a cover
+// sheet, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

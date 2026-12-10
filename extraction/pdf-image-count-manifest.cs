@@ -1,3 +1,10 @@
+// Create PDF Image Count Manifest
+//
+// Loads a PDF using Aspose.Pdf, counts the images on each page, and writes a manifest text file
+// that lists each page number with its image count.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

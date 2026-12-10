@@ -1,3 +1,10 @@
+// Extract PDF Images to ZIP Archive
+//
+// Loads a PDF, iterates through each page to extract all embedded images, and stores them as PNG
+// files inside a ZIP archive for further analysis.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

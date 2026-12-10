@@ -1,3 +1,11 @@
+// Clean PDF Metadata, JavaScript, and Embedded Files
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, remove standard document information, clear XMP
+// metadata, delete document‑level JavaScript, and strip embedded file attachments before saving the
+// cleaned file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

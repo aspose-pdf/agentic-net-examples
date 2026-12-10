@@ -1,3 +1,10 @@
+// Read and Update PDF Metadata (Author and Title)
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, read its existing author and title metadata,
+// modify these fields, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

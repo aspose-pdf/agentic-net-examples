@@ -1,3 +1,10 @@
+// Export Customer AcroForm Fields to XML
+//
+// Loads a PDF, selects only form fields whose names start with "Customer", and writes their names
+// and values into an XML file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

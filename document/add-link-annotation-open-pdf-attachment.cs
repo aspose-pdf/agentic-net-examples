@@ -1,3 +1,10 @@
+// Add Clickable Attachment Annotation to PDF
+//
+// Demonstrates embedding a PDF file into another PDF and creating a file‑attachment annotation that
+// opens the embedded document when clicked.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

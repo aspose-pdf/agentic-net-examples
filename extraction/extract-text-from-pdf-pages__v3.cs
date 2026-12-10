@@ -1,3 +1,10 @@
+// Extract Text from PDF Pages to Separate Files
+//
+// Loads a PDF document, extracts the textual content of each page using Aspose.Pdf, and saves each
+// page's text into an individual .txt file named by page number.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

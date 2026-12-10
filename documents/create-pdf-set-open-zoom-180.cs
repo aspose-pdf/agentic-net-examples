@@ -1,3 +1,10 @@
+// Create PDF and Set Open Action Zoom to 180%
+//
+// Demonstrates how to create a PDF, add a page with text, set the document's OpenAction to a 1.8
+// (180%) zoom using XYZExplicitDestination, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;

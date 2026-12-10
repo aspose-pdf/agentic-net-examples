@@ -1,3 +1,10 @@
+// Create PDF Form with Dropdown List
+//
+// Demonstrates how to generate a PDF document containing a ComboBox (dropdown) form field, populate
+// its options from an array, set a default selection, and save the file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

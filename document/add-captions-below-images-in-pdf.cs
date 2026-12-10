@@ -1,3 +1,10 @@
+// Add Captions Below Each Image in a PDF
+//
+// Demonstrates how to iterate through PDF pages, locate images, and add a styled caption paragraph
+// beneath each image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

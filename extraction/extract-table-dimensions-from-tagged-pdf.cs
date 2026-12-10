@@ -1,3 +1,10 @@
+// Extract Table Dimensions from Tagged PDF
+//
+// The example opens a tagged PDF, traverses its logical structure to locate table elements, counts
+// rows and columns for each table, and writes the dimensions to a text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Extract Tables from PDF and Log Results
+//
+// Demonstrates how to load a PDF with Aspose.Pdf, use TableAbsorber to detect tables on each page,
+// and write a summary log file with per‑page and total table counts.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

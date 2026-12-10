@@ -1,3 +1,10 @@
+// Extract and Sort PDF Tables to CSV
+//
+// Demonstrates how to use Aspose.Pdf to extract tables from a PDF, sort them by page number, and
+// export the data to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

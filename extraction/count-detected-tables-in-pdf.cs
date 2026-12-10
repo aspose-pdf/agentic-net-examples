@@ -1,3 +1,10 @@
+// Count Detected Tables in PDF and Save to Text File
+//
+// Demonstrates how to use Aspose.Pdf's TableAbsorber to detect tables in a PDF, count them, and
+// write the total to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

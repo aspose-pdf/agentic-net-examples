@@ -1,3 +1,10 @@
+// Re‑encrypt PDF with AES‑128 while preserving passwords
+//
+// Loads an encrypted PDF using the user password, applies new AES‑128 encryption with the same
+// passwords and specific permissions, and saves the re‑encrypted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

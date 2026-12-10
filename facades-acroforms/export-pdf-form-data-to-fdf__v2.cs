@@ -1,3 +1,10 @@
+// Export PDF Form Data to FDF
+//
+// Shows how to load a PDF, bind it to the Form facade, and export its AcroForm field values to an
+// FDF file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

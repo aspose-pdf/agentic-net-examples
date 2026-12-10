@@ -1,3 +1,10 @@
+// Extract Text from a Specific PDF Region
+//
+// Demonstrates loading a PDF, defining a rectangle that covers the middle portion of a page,
+// limiting the search to page bounds, and extracting the text within that region using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

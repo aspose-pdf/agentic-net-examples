@@ -1,3 +1,10 @@
+// Extract Superscript and Subscript Text from PDF and Create JPEG Manifest
+//
+// Loads a PDF, extracts all superscript and subscript fragments, saves the extracted text to a TXT
+// file, then creates a simple PDF and converts its first page to a JPEG manifest image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

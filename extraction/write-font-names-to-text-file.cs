@@ -1,3 +1,10 @@
+// Write Font Names to a Text File
+//
+// Demonstrates how to iterate over an Aspose.Pdf.Text.Font array and write each font's FontName to
+// a text file using a StreamWriter.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Text;

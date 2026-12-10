@@ -1,3 +1,10 @@
+// Export PDF Form Fields to Indented JSON with Password Values
+//
+// Demonstrates how to load a PDF, configure ExportFieldsToJsonOptions to pretty‑print and include
+// password field values, and export all form fields to a JSON file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

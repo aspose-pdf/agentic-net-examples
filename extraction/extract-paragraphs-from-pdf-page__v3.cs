@@ -1,3 +1,10 @@
+// Extract Paragraphs from a Specific PDF Page
+//
+// Loads a PDF, verifies page 35 exists, extracts the textual content of that page using
+// Aspose.Pdf's TextFragmentAbsorber, and writes the extracted paragraphs to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

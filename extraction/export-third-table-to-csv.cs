@@ -1,3 +1,10 @@
+// Export Third Table from Tagged PDF to CSV
+//
+// Demonstrates how to locate the third table in a tagged PDF using Aspose.Pdf, extract its cell
+// contents, and write them to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

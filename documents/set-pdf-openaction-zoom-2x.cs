@@ -1,3 +1,10 @@
+// Set PDF OpenAction Zoom to 200% Using GoToAction
+//
+// Loads a PDF, creates a GoToAction with an XYZExplicitDestination that sets a 2.0 (200%) zoom
+// level, assigns it as the document's OpenAction, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

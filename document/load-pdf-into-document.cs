@@ -1,3 +1,10 @@
+// Load PDF and Read Document Metadata
+//
+// Demonstrates checking for a PDF file, loading it into an Aspose.Pdf Document, and retrieving
+// basic metadata such as page count, title, and author.
+//
+// Aspose.PDF for .NET 26.11.0 example (Document), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

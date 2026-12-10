@@ -1,3 +1,10 @@
+// Fill PDF Form Fields from JSON Template
+//
+// Demonstrates loading a JSON file, mapping its key/value pairs to AcroForm field names, and saving
+// the PDF with the fields pre‑filled using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades AcroForms), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

@@ -1,3 +1,10 @@
+// Change PDF User and Owner Passwords with Aspose.Pdf
+//
+// Demonstrates opening a password‑protected PDF using the owner password, updating both the user
+// and owner passwords, and saving the re‑encrypted document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
