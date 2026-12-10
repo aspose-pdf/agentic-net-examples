@@ -1,3 +1,10 @@
+// Delete and Flatten PDF Annotations
+//
+// Shows how to bind a PDF, delete all annotations, flatten any remaining ones, and save the
+// modified document using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

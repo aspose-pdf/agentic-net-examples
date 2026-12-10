@@ -1,3 +1,10 @@
+// Merge PDF Bookmarks from an External Document
+//
+// Shows how to import bookmark outlines from a source PDF and merge them into a target PDF while
+// preserving hierarchy and order using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

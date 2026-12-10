@@ -1,3 +1,10 @@
+// Remove Annotations by Author from PDF
+//
+// Demonstrates how to filter and delete PDF annotations whose Author matches a specified name,
+// iterating through pages and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

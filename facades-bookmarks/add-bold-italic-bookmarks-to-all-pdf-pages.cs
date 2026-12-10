@@ -1,3 +1,10 @@
+// Add Bold and Italic Bookmarks to All PDF Pages
+//
+// Demonstrates how to bind a PDF with PdfBookmarkEditor, generate a bookmark for each page using
+// bold and italic styles, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.Drawing;
 using System.IO;

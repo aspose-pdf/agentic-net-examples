@@ -1,3 +1,10 @@
+// Import Bookmarks from JSON into a PDF
+//
+// Shows how to read a JSON file, map its entries to Aspose.Pdf.Facades Bookmark objects, and add
+// the hierarchical bookmarks to a PDF using PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

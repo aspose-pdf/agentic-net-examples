@@ -1,3 +1,10 @@
+// Modify Annotation Author on a PDF Page
+//
+// Demonstrates how to change the author of a specific annotation on page three of a PDF using
+// Aspose.Pdf's PdfAnnotationEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

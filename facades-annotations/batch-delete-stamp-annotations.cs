@@ -1,3 +1,10 @@
+// Batch Delete Stamp Annotations from PDFs
+//
+// Processes each PDF in a specified folder, removes all stamp annotations using
+// PdfAnnotationEditor, and saves the updated files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // PdfAnnotationEditor resides here

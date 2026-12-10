@@ -1,3 +1,10 @@
+// Flatten Annotations in PDFs on a Network Share
+//
+// Shows how to use Aspose.Pdf.Facades.PdfAnnotationEditor to delete and flatten annotations in PDF
+// files stored on a network share, replacing the originals with the flattened versions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

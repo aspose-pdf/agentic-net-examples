@@ -1,3 +1,10 @@
+// Import XFDF into PDF and Clean Up Temporary Files
+//
+// Shows how to import XFDF data into an existing PDF using Aspose.Pdf's Form facade and delete the
+// temporary XFDF files only after a successful import.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

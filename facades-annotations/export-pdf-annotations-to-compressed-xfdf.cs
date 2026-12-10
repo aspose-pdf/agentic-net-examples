@@ -1,3 +1,10 @@
+// Export PDF Annotations to XFDF and Compress with GZip
+//
+// Shows how to export all annotations from a PDF to an XFDF file using PdfAnnotationEditor and then
+// compress the XFDF with GZip for efficient storage.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

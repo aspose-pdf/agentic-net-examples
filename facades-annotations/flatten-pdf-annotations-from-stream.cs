@@ -1,3 +1,10 @@
+// Flatten PDF Annotations from Stream
+//
+// Shows how to flatten all annotations in a PDF provided as a stream and return the modified PDF as
+// a MemoryStream, avoiding any temporary files on disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

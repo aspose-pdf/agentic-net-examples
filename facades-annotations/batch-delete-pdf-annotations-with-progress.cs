@@ -1,3 +1,11 @@
+// Batch Delete PDF Annotations with Console Progress Bar
+//
+// Demonstrates how to delete all annotations from multiple PDF files using
+// Aspose.Pdf.Facades.PdfAnnotationEditor while showing a console progress bar that reports the
+// percentage completed.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

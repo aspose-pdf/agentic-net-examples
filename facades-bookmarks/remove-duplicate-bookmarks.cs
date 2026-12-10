@@ -1,3 +1,10 @@
+// Remove Duplicate Bookmarks from PDF Outline
+//
+// Demonstrates how to extract the outline (bookmarks) of a PDF, identify and remove entries that
+// have identical titles and actions, and then rebuild the outline with only unique bookmarks.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,10 @@
+// Export Highlight Annotations from a Specific PDF Page to XFDF
+//
+// Shows how to bind a PDF with PdfAnnotationEditor and export only highlight annotations from a
+// given page into an XFDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,9 @@
+// Export PDF Annotations to XFDF
+//
+// Shows how to bind a PDF with PdfAnnotationEditor and export all its annotations to an XFDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

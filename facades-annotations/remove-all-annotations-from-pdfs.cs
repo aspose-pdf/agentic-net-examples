@@ -1,3 +1,10 @@
+// Remove All Annotations from PDFs in a Folder
+//
+// Loads each PDF file in a specified directory, clears every annotation on all pages, and
+// overwrites the original file with the cleaned version.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

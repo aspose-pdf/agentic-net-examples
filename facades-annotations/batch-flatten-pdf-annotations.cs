@@ -1,3 +1,10 @@
+// Batch Flatten PDF Annotations
+//
+// Iterates through all PDF files in a folder, flattens their annotations using Aspose.Pdf, and
+// saves new copies with a "_flattened" suffix.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

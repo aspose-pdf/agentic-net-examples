@@ -1,3 +1,10 @@
+// Merge Annotation Layers from Multiple PDFs
+//
+// Demonstrates how to combine annotation layers of several PDFs into a single document by copying
+// annotations page‑by‑page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

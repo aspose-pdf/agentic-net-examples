@@ -1,3 +1,10 @@
+// Add Text Annotations to PDF Pages with Verbose Logging
+//
+// Demonstrates loading a PDF, adding a text annotation to every page, and optionally logging each
+// operation via a --verbose command‑line flag.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

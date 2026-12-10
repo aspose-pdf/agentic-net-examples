@@ -1,3 +1,11 @@
+// Set Free Text Annotation Color to Blue
+//
+// The example loads a PDF, finds the first Free Text annotation, updates its DefaultAppearance
+// string to change the text color to blue while keeping the original font and size, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

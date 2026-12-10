@@ -1,3 +1,10 @@
+// Import Annotations from Multiple PDFs into a Brochure
+//
+// Shows how to bind a target PDF with PdfAnnotationEditor, import annotations from several source
+// PDFs in one operation, and save the combined document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

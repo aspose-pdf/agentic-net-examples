@@ -1,3 +1,10 @@
+// Import OFD Bookmarks into PDF
+//
+// Shows how to load an OFD file, convert its outline hierarchy to PDF outline items, and add them
+// to an existing PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

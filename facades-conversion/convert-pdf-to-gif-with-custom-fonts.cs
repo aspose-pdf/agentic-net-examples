@@ -1,3 +1,10 @@
+// Convert PDF to GIF Images with Custom Font Mapping
+//
+// Shows how to bind a PDF with PdfConverter, register custom font substitutions, set a 180 DPI
+// resolution, and rasterize each page to separate GIF files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

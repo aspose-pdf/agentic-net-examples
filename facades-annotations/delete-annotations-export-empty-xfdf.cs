@@ -1,3 +1,10 @@
+// Delete All Annotations and Export Empty XFDF
+//
+// Demonstrates binding a PDF with PdfAnnotationEditor, removing all annotations, and exporting the
+// resulting empty annotation set to an XFDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Add Red Bold Bookmarks with Child to PDF
+//
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating red bold bookmarks for each page,
+// adding a child bookmark under page five, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

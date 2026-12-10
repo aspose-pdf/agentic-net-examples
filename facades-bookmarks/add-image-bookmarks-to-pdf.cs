@@ -1,3 +1,10 @@
+// Add Image Bookmarks to PDF
+//
+// The example loads a PDF, iterates through each page's image resources, and creates a top‑level
+// bookmark that links directly to the image's location using an XYZ destination.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

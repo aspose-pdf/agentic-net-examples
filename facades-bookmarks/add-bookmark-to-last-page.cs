@@ -1,3 +1,10 @@
+// Add Bookmark to Last Page Using PdfBookmarkEditor
+//
+// Demonstrates loading a PDF, obtaining its page count, and adding a bookmark titled "End" on the
+// final page with PdfBookmarkEditor, then saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

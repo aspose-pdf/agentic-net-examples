@@ -1,3 +1,10 @@
+// Update Annotation Author and Title on a PDF Page
+//
+// Demonstrates loading a PDF, accessing a specific annotation on page 2, updating its author
+// (Subject) and title, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Free Text Annotation to PDF using PdfContentEditor
+//
+// The example loads a PDF with PdfContentEditor, creates a free‑text annotation on page 2 with a
+// custom rectangle, appearance and border, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color used in DefaultAppearance

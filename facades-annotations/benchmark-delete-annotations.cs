@@ -1,3 +1,10 @@
+// Benchmark DeleteAnnotation vs DeleteAnnotations
+//
+// Shows how to measure the performance difference between deleting a single annotation with
+// DeleteAnnotation and removing all annotations on a page with DeleteAnnotations using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Diagnostics;
 using System.IO;

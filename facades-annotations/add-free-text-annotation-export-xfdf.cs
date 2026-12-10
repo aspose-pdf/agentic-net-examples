@@ -1,3 +1,10 @@
+// Add Free Text Annotation and Export to XFDF
+//
+// Shows how to add a free‑text annotation to a PDF document and then export all annotations to an
+// XFDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

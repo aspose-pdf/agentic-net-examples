@@ -1,3 +1,10 @@
+// Flatten PDF Annotations and Hide Buttons
+//
+// Loads a PDF, configures flatten settings to suppress form events and hide buttons, flattens all
+// annotations using PdfAnnotationEditor, and saves the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

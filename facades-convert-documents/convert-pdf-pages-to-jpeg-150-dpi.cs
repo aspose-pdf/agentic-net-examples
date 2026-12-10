@@ -1,3 +1,11 @@
+// Convert PDF Pages to JPEG Images with 150 DPI
+//
+// Demonstrates how to load a PDF, select pages 1‑10, and convert each page to a JPEG image at 150
+// DPI using the page's CropBox.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

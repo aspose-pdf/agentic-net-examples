@@ -1,3 +1,10 @@
+// Add Attachment and Comment Annotation to PDF
+//
+// Demonstrates how to embed a file attachment and add a sticky‑note comment annotation to a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

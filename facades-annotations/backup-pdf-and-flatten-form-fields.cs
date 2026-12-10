@@ -1,3 +1,10 @@
+// Backup PDF and Flatten Annotations
+//
+// Shows how to create a backup of a PDF file before flattening its annotations using Aspose.Pdf's
+// PdfAnnotationEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

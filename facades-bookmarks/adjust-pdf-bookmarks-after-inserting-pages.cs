@@ -1,3 +1,10 @@
+// Insert Blank Pages at Document Start and Update Bookmarks
+//
+// Demonstrates how to prepend blank pages to an existing PDF and then shift all bookmark
+// destinations to keep them accurate using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

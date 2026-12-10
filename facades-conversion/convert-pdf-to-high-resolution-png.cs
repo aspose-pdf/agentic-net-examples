@@ -1,3 +1,10 @@
+// Convert PDF to High-Resolution PNG with Custom Fonts
+//
+// Demonstrates loading a PDF using PdfConverter, registering custom TrueType/OpenType fonts,
+// setting a 300 DPI resolution, and converting all pages to PNG images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

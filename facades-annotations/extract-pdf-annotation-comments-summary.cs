@@ -1,3 +1,10 @@
+// Extract PDF Annotation Summary to a New PDF
+//
+// The example reads all annotations from an input PDF, extracts their titles and contents, and
+// writes a consolidated summary into a new PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

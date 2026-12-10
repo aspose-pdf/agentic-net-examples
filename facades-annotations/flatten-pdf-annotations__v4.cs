@@ -1,3 +1,10 @@
+// Flatten PDF Annotations with PdfAnnotationEditor
+//
+// Shows how to flatten all annotations, including form fields, in a PDF so they become part of the
+// page content and then save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

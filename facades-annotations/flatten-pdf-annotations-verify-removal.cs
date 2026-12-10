@@ -1,3 +1,10 @@
+// Flatten PDF Annotations and Verify Removal
+//
+// Loads a PDF, flattens all annotation objects using PdfAnnotationEditor, saves the flattened file,
+// and then checks each page to confirm that no annotation objects remain.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

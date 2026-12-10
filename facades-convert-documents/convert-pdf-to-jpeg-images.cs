@@ -1,3 +1,11 @@
+// Convert PDF Pages to JPEG Images
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages, and saving each page as
+// a JPEG image while preserving the original page dimensions and color depth.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Read‑Only Flag on PDF Annotation
+//
+// Shows how to load a PDF, locate the first annotation on the first page, apply the read‑only flag,
+// and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

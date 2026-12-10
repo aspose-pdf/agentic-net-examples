@@ -1,3 +1,10 @@
+// Convert PDF Pages to High-Quality TIFF Images
+//
+// Demonstrates loading a PDF with PdfConverter, setting a 200 DPI resolution, and converting each
+// page to separate high‑quality TIFF files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert Cropped PDF Page to GIF
+//
+// Loads a PDF, applies a CropBox to page 5, and converts the cropped page into a GIF image using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

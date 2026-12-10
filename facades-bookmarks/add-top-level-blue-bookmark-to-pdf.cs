@@ -1,3 +1,10 @@
+// Add Top-Level Blue Bookmark to First Page
+//
+// Shows how to create a top-level bookmark that points to page 1 and sets its title color to blue
+// using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

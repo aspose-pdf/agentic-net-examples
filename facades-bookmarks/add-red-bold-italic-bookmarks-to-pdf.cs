@@ -1,3 +1,10 @@
+// Add Red Bold Italic Bookmarks to All PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, bind it to PdfBookmarkEditor, create a red, bold and
+// italic bookmark for each page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // System.Drawing.Color is needed for bookmark colors

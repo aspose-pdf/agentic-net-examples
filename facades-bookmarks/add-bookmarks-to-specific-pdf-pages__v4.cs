@@ -1,3 +1,10 @@
+// Add Bookmarks to Specific PDF Pages
+//
+// Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating bookmarks for pages 4‑6
+// with custom titles, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Remove Old Annotations from PDFs in Batch
+//
+// Demonstrates how to iterate through PDFs in a folder, examine each annotation's modification
+// date, and delete those older than a given number of days, saving the cleaned files to an output
+// directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

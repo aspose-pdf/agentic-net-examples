@@ -1,3 +1,10 @@
+// Convert PDF Pages 6-10 to BMP Images
+//
+// Demonstrates loading a PDF with PdfConverter, selecting pages 6 through 10, and converting each
+// page to BMP images using the default resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

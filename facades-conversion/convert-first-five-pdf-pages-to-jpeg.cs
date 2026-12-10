@@ -1,3 +1,10 @@
+// Convert First Five PDF Pages to JPEG Images
+//
+// Shows how to load a PDF with PdfConverter, limit conversion to pages 1‑5, set a custom
+// resolution, and save each page as a JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

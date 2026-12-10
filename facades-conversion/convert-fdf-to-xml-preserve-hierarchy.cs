@@ -1,3 +1,10 @@
+// Convert FDF Files to XML While Preserving Folder Hierarchy
+//
+// Demonstrates recursively locating FDF files, converting each to XML with FormDataConverter, and
+// writing the output to a mirrored directory structure.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

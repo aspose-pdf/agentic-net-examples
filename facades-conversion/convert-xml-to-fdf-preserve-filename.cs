@@ -1,3 +1,10 @@
+// Convert XML Form Data to FDF While Preserving Original Filename
+//
+// Shows how to load a PDF form, import XML data into it, and export the data as an FDF file,
+// keeping the original XML filename by simply changing its extension to .fdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

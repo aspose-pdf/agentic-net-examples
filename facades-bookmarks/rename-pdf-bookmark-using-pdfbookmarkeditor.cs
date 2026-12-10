@@ -1,3 +1,10 @@
+// Rename PDF Bookmark Using PdfBookmarkEditor
+//
+// Demonstrates binding a PDF with PdfBookmarkEditor, renaming a specific bookmark, and saving the
+// updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

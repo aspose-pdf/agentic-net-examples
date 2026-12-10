@@ -1,3 +1,10 @@
+// Flatten PDF Annotations with PdfAnnotationEditor
+//
+// Demonstrates how to load a PDF, bind it to PdfAnnotationEditor, flatten all annotations into the
+// page content, and save the resulting document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

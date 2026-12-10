@@ -1,3 +1,11 @@
+// Color PDF Bookmarks Based on Title
+//
+// Demonstrates how to load a PDF, extract its bookmarks using the PdfBookmarkEditor facade, and set
+// bookmark title colors (red for warnings, green for informational sections) before saving the
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

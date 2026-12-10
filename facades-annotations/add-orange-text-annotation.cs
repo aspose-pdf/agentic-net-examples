@@ -1,3 +1,10 @@
+// Add Orange Text Annotation to PDF
+//
+// Shows how to create a TextAnnotation on a PDF page, set its color to orange, and save the
+// modified document using Aspose.Pdf facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

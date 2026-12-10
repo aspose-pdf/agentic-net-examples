@@ -1,3 +1,10 @@
+// Convert PDF Pages to TIFF Images with 72 DPI
+//
+// Demonstrates loading a PDF with PdfConverter, setting a 72 DPI resolution, and saving each page
+// as an individual TIFF file for reduced file size.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

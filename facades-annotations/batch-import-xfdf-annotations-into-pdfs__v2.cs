@@ -1,3 +1,11 @@
+// Batch Import XFDF Annotations into Matching PDFs
+//
+// Demonstrates how to iterate over a folder of PDFs, locate corresponding XFDF files by name, and
+// import the XFDF annotations into each PDF using Aspose.Pdf facades, saving the results to an
+// output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

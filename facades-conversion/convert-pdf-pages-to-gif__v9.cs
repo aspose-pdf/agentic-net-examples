@@ -1,3 +1,10 @@
+// Convert PDF Pages to GIF Images with Custom Font Support
+//
+// Shows how to load a PDF, register a custom font, set a page range, and convert the selected pages
+// to GIF images using Aspose.Pdf's PdfConverter and GifDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Check for Duplicate Annotation Names in a PDF
+//
+// Loads a PDF, iterates through all pages to collect annotation names, groups them, and logs any
+// names that appear on multiple pages.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

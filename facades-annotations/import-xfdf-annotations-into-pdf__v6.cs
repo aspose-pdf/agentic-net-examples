@@ -1,3 +1,10 @@
+// Import XFDF Annotations into PDF using PdfAnnotationEditor
+//
+// Shows how to load a PDF, bind it to a PdfAnnotationEditor, import annotations from an XFDF string
+// via a temporary file, and save the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

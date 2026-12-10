@@ -1,3 +1,11 @@
+// Convert PDF Pages 4‑9 to Multi‑Page TIFF
+//
+// Shows how to extract a specific page range from a PDF and save it as a multi‑page TIFF using
+// Aspose.Pdf's PdfConverter.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

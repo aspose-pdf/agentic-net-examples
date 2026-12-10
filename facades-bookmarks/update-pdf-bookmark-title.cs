@@ -1,3 +1,10 @@
+// Add Bookmark to PDF Using MemoryStream
+//
+// Demonstrates loading a PDF from a byte array via MemoryStream, adding a top‑level bookmark, and
+// returning the modified PDF as a byte array.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

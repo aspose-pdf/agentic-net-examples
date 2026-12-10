@@ -1,3 +1,10 @@
+// Delete Line Annotations from PDF
+//
+// Shows how to load a PDF, iterate through its pages, find line annotations, remove them, and save
+// the modified file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

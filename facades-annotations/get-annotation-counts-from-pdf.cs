@@ -1,3 +1,10 @@
+// Count PDF Annotation Types
+//
+// Demonstrates opening a PDF with Aspose.Pdf, iterating through its pages and annotations, and
+// returning a dictionary that maps each annotation type name to its occurrence count.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

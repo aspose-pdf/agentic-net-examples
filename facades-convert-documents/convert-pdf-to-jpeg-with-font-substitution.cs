@@ -1,3 +1,11 @@
+// Convert PDF to JPEG with Font Substitution
+//
+// Shows how to replace missing fonts in a PDF using a custom TrueType font and then render each
+// page as a high‑resolution JPEG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

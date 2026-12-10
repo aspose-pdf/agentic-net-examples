@@ -1,3 +1,11 @@
+// Convert PDF Pages to BMP Images (1‑20) at 150 DPI
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfConverter to convert the first 20 pages of a PDF
+// into BMP images with a resolution of 150 DPI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

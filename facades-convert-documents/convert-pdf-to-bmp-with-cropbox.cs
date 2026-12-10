@@ -1,3 +1,11 @@
+// Convert PDF to BMP Images Using CropBox
+//
+// Shows how to convert each page of a PDF to BMP files with Aspose.Pdf, automatically trimming
+// margins by using the page's CropBox.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

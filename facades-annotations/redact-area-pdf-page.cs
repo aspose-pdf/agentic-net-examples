@@ -1,3 +1,10 @@
+// Redact Area on PDF Page Using PdfAnnotationEditor
+//
+// Demonstrates how to load a PDF, bind it to a PdfAnnotationEditor, redact a rectangular area on
+// the first page with the default black color, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Yellow Bold Italic Bookmarks to All PDF Pages
+//
+// Loads a PDF with PdfBookmarkEditor, creates a yellow-colored bold italic bookmark for each page,
+// and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

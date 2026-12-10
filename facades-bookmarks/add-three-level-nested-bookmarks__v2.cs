@@ -1,3 +1,10 @@
+// Add Three-Level Nested Bookmarks to PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, create a three‑level bookmark hierarchy (Series A →
+// Episode 1 → Scene 1.1) and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

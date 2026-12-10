@@ -1,3 +1,11 @@
+// Convert PDF to TIFF Images with 300 DPI
+//
+// Demonstrates converting each page of a PDF to separate TIFF files using
+// Aspose.Pdf.Facades.PdfConverter with a 300 DPI resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

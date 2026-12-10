@@ -1,3 +1,10 @@
+// Convert PDF Pages to BMP Starting from Page 5
+//
+// Shows how to load a PDF with PdfConverter, set the start page to 5, and convert all subsequent
+// pages to BMP images using the standard conversion flow.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

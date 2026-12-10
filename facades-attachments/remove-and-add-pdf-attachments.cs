@@ -1,3 +1,10 @@
+// Remove Existing Attachments and Add New Stream Attachments to PDF
+//
+// Demonstrates how to load a PDF, delete all embedded file attachments, and then add new
+// attachments from memory streams or files before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

@@ -1,3 +1,10 @@
+// Add Page Bookmarks with Blue Bold Titles
+//
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark for each page styled with
+// blue color and bold font, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

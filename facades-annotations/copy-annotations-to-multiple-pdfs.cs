@@ -1,3 +1,10 @@
+// Copy Annotations from Template PDF to Multiple PDFs
+//
+// Demonstrates exporting annotations from a template PDF to an XFDF file and importing them into a
+// batch of target PDFs, saving the annotated copies to an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

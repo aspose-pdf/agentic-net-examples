@@ -1,3 +1,10 @@
+// Export PDF Bookmarks to CSV
+//
+// Shows how to extract all bookmarks from a PDF using Aspose.Pdf.Facades.PdfBookmarkEditor and
+// write each bookmark's title, destination, and hierarchy level to a CSV file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

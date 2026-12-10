@@ -1,3 +1,10 @@
+// Flatten PDF Annotations While Preserving Appearance
+//
+// Demonstrates how to convert interactive annotations in a PDF to static graphics while keeping
+// their visual appearance using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Convert PDF to PNG Images at 300 DPI
+//
+// Shows how to use Aspose.Pdf's PdfConverter to convert each page of a PDF document into PNG images
+// with a resolution of 300 DPI.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

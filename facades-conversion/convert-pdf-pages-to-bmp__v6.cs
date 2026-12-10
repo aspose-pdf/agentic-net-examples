@@ -1,3 +1,10 @@
+// Convert PDF Pages to BMP Images with PdfConverter
+//
+// Shows how to load a PDF using Aspose.Pdf.Facades.PdfConverter, configure conversion settings, and
+// save each page as an individual BMP file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

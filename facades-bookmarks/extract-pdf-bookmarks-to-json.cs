@@ -1,3 +1,10 @@
+// Export PDF Bookmarks to Nested JSON
+//
+// Shows how to extract the hierarchical bookmark structure from a PDF using Aspose.Pdf.Facades and
+// serialize it into a nested JSON file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

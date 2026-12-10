@@ -1,3 +1,10 @@
+// Performance Logging for PDF Annotation Operations
+//
+// Demonstrates how to wrap PDF annotation actions (text annotation and image stamp) with a
+// Stopwatch to log execution time, using Aspose.Pdf classes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Diagnostics;

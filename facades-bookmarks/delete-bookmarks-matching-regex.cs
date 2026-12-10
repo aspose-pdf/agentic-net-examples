@@ -1,3 +1,11 @@
+// Delete Bookmarks Matching a Regex Pattern
+//
+// Demonstrates how to remove PDF bookmarks whose titles match a regular expression using the
+// Aspose.Pdf.Facades bookmark editor. The example recursively traverses the bookmark tree and
+// deletes matching entries.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text.RegularExpressions;

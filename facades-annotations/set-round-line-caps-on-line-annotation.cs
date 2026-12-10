@@ -1,3 +1,10 @@
+// Set Round Line Caps on a Line Annotation
+//
+// Demonstrates how to create a line annotation with round (circle) caps at both ends using
+// PdfContentEditor and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

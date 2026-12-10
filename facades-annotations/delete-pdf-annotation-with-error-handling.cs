@@ -1,3 +1,10 @@
+// Delete PDF Annotation with Error Handling
+//
+// Demonstrates how to bind a PDF, attempt to delete a named annotation, and handle errors when the
+// annotation does not exist using Aspose.Pdf.Facades.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

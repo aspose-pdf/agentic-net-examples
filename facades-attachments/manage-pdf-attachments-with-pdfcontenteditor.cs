@@ -1,3 +1,10 @@
+// Manage PDF Attachments with PdfContentEditor
+//
+// The example demonstrates binding a PDF with PdfContentEditor, removing all existing embedded file
+// attachments, adding a new attachment from a file stream, and saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Convert PDF to Multi‑Page TIFF with Font Substitution
+//
+// Demonstrates converting a PDF document to a multi‑page TIFF image while substituting the Courier
+// font with Liberation Mono for improved rendering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

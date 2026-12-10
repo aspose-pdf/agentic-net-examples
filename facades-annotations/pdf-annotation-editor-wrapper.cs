@@ -1,3 +1,11 @@
+// Wrapper for Adding, Deleting, and Flattening PDF Annotations
+//
+// Demonstrates a custom PdfAnnotationHelper class that abstracts Aspose.Pdf's PdfAnnotationEditor
+// and Document APIs to load a PDF, add text annotations, optionally delete or flatten existing
+// annotations, and save the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

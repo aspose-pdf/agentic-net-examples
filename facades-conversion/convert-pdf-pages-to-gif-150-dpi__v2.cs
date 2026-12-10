@@ -1,3 +1,10 @@
+// Convert PDF Pages 2-4 to GIF Images at 150 DPI
+//
+// Shows how to load a PDF with PdfConverter, set a 150 DPI resolution, specify a page range (2‑4),
+// and export each page as a GIF image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

@@ -1,3 +1,10 @@
+// Convert PDF Pages to BMP with CropBox using PdfConverter
+//
+// Shows how to load a PDF with PdfConverter, set a page range and resolution, and convert pages 1‑2
+// to BMP images while automatically respecting the CropBox.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

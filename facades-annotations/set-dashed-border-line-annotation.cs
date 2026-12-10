@@ -1,3 +1,10 @@
+// Set Dashed Border for a Line Annotation
+//
+// Loads a PDF, locates the first line annotation, changes its border style to dashed (default dash
+// pattern), and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

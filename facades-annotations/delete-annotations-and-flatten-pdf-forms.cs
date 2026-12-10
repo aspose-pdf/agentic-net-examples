@@ -1,3 +1,11 @@
+// Delete Annotations and Flatten PDF Forms with Custom Settings
+//
+// The example loads a PDF, removes all annotations using PdfAnnotationEditor, flattens any
+// remaining form fields with custom FlattenSettings (CallEvents disabled), and saves the resulting
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

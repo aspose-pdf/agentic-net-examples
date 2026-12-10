@@ -1,3 +1,10 @@
+// Flatten PDF Annotations and Measure Execution Time
+//
+// Loads a PDF, flattens all its annotations using PdfAnnotationEditor, saves the flattened file,
+// and measures the time taken to evaluate performance impact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Diagnostics;
 using System.IO;

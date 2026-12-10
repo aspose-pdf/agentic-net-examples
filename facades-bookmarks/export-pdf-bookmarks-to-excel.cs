@@ -1,3 +1,10 @@
+// Export PDF Bookmarks to CSV for Excel
+//
+// Demonstrates how to extract PDF bookmarks using Aspose.Pdf.Facades.PdfBookmarkEditor and write
+// them to a CSV file that can be opened in Excel, with title, level, and destination columns.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

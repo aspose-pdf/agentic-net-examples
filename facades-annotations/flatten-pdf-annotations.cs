@@ -1,3 +1,10 @@
+// Flatten PDF Annotations to Static Visual Elements
+//
+// Shows how to flatten all annotations in a PDF into non‑editable visual elements using
+// Aspose.Pdf.Facades.PdfAnnotationEditor and save the flattened document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG with CropBox Cropping
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and render each page to a PNG
+// image while honoring the document's CropBox.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

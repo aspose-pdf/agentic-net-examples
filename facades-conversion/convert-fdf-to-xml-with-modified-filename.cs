@@ -1,3 +1,10 @@
+// Convert FDF to XML with Modified Filename
+//
+// Demonstrates using Aspose.Pdf's FormDataConverter to convert an FDF file to XML and save the
+// output with a "_converted" suffix added before the .xml extension.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

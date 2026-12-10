@@ -1,3 +1,10 @@
+// Log Original and Flattened PDF File Sizes After Annotation Flattening
+//
+// Demonstrates how to flatten all annotations in a PDF using Aspose.Pdf.Facades and log the
+// original and resulting file sizes for audit purposes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

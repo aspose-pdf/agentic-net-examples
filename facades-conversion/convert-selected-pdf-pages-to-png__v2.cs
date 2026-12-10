@@ -1,3 +1,10 @@
+// Convert Selected PDF Pages to PNG with Specified Resolution
+//
+// Demonstrates loading a PDF with PdfConverter, setting the resolution before defining page range,
+// and converting specific pages to PNG images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

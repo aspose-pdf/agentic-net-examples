@@ -1,3 +1,10 @@
+// Delete a Single PDF Bookmark and Verify Removal
+//
+// Demonstrates how to delete a specific bookmark from a PDF using the PdfBookmarkEditor facade,
+// save the changes, and confirm the bookmark was removed by re‑extracting the bookmarks.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

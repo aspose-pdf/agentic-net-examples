@@ -1,3 +1,11 @@
+// Delete Existing Attachments and Add New File Attachments to PDF
+//
+// Demonstrates how to remove all existing attachments from a PDF using
+// PdfContentEditor.DeleteAttachments, then add new file attachments with the Document API and save
+// the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

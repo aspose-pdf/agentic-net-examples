@@ -1,3 +1,10 @@
+// Set Line Annotation Thickness to 3 Points
+//
+// Loads a PDF, locates the first line annotation, changes its border width to 3 points, and saves
+// the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

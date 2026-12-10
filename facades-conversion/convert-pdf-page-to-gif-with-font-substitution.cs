@@ -1,3 +1,10 @@
+// Convert PDF Page to GIF with Font Substitution
+//
+// Demonstrates loading a PDF, applying a font substitution, binding it with PdfConverter, and
+// rendering page 6 as a GIF image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

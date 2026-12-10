@@ -1,3 +1,10 @@
+// Convert PDF Page 6 to TIFF with CropBox and 72 DPI
+//
+// Demonstrates loading a PDF, setting a 72 DPI resolution, using the CropBox coordinate type, and
+// converting only page 6 to a TIFF image via the PdfConverter facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

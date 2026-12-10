@@ -1,3 +1,10 @@
+// Update PDF Bookmark Titles to Title Case
+//
+// Loads a PDF, walks through its bookmark (outline) hierarchy, and converts each title to title
+// case while preserving predefined proper nouns. The modified PDF is then saved.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

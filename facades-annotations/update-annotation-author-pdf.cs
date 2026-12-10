@@ -1,3 +1,10 @@
+// Update Annotation Author in PDF
+//
+// Loads a PDF, accesses the first annotation on page 1, changes its author (Title) to "Carol", and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

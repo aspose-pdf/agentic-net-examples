@@ -1,3 +1,10 @@
+// Extract PDF Annotation Details to DTO
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and extract each annotation's
+// name, type, and bounding rectangle into a custom C# DTO.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

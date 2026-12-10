@@ -1,3 +1,10 @@
+// Add Magenta Bookmarks to All PDF Pages
+//
+// Shows how to bind a PDF with PdfBookmarkEditor, create regular magenta‑colored bookmarks for
+// every page, and save the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

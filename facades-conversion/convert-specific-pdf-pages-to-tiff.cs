@@ -1,3 +1,10 @@
+// Convert Specific PDF Pages to TIFF with Custom Font Substitution
+//
+// Demonstrates loading a PDF, adding a custom font substitution rule, binding it to PdfConverter,
+// and converting pages 4‑5 to separate TIFF images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

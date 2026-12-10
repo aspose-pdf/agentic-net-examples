@@ -1,3 +1,10 @@
+// Extract PDF Bookmarks and Write Count to XML
+//
+// Shows how to bind a PDF with PdfBookmarkEditor, extract its bookmarks, count them, and generate a
+// simple XML report containing the bookmark count.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Xml;

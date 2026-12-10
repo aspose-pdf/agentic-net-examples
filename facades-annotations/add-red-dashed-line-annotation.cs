@@ -1,3 +1,10 @@
+// Add Red Dashed Line Annotation to PDF Page
+//
+// Shows how to load a PDF, create a red dashed line annotation on page 2, and save the modified
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

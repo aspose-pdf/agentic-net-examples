@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG with Custom Font and Page Range
+//
+// Demonstrates loading a PDF, registering a custom TrueType font, selecting pages 2‑5, setting a
+// 150 dpi resolution, and converting each page to PNG images using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

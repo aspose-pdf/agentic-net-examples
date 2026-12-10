@@ -1,3 +1,10 @@
+// Convert PDF Pages 1-3 to JPEG with Font Substitution
+//
+// Demonstrates loading a PDF with PdfConverter, registering a font substitution, setting 300 DPI
+// resolution, and converting pages 1‑3 to JPEG images.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

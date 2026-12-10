@@ -1,3 +1,10 @@
+// Convert PDF Page to BMP with Font Substitution and 300 DPI
+//
+// Shows how to load a PDF, set up font substitution, configure a 300 DPI resolution via
+// PdfConverter, and render a specific page (page 4) to a BMP image using BmpDevice.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Annotation Open Flag on PDF Page
+//
+// Demonstrates loading a PDF, binding it to PdfAnnotationEditor, locating a specific annotation on
+// page 4, setting its Open property to true, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

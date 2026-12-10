@@ -1,3 +1,10 @@
+// Add Text Annotation to PDF Asynchronously
+//
+// Demonstrates adding a text annotation to a PDF document with Aspose.Pdf and executing the
+// operation asynchronously using Task.Run.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading.Tasks;

@@ -1,3 +1,10 @@
+// Add Glossary Bookmark to PDF Using PdfBookmarkEditor
+//
+// Shows how to load a PDF with PdfBookmarkEditor, create a bookmark named "Glossary" on page 4, and
+// save the modified file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

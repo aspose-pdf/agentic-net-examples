@@ -1,3 +1,10 @@
+// Add Purple Bold Italic Bookmarks to All PDF Pages
+//
+// Loads a PDF, determines its page count, and uses PdfBookmarkEditor to create a purple-colored,
+// bold and italic bookmark for each page before saving the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // keep for other drawing needs if any

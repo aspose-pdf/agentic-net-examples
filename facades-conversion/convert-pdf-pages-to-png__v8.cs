@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG Images Using PdfConverter
+//
+// Shows how to load a PDF with Aspose.Pdf.Facades.PdfConverter, convert each page to an in‑memory
+// image, and save the pages as separate PNG files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

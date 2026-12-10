@@ -1,3 +1,10 @@
+// Delete Text Annotations from PDF
+//
+// Demonstrates how to remove only text‑type annotations from a PDF using
+// Aspose.Pdf.Facades.PdfAnnotationEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

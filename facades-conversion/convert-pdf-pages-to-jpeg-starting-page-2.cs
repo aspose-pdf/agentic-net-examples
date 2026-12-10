@@ -1,3 +1,10 @@
+// Convert PDF Pages to JPEG Starting from Page 2
+//
+// Demonstrates how to use Aspose.Pdf.Facades.PdfConverter to load a PDF, start conversion from page
+// 2, and save each subsequent page as a JPEG image with default settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

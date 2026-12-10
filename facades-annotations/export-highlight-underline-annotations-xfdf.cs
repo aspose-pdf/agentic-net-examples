@@ -1,3 +1,10 @@
+// Export Highlight and Underline Annotations to XFDF
+//
+// Shows how to bind a PDF, then export only Highlight and Underline annotations from pages 5‑10 to
+// an XFDF file using PdfAnnotationEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

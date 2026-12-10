@@ -1,3 +1,10 @@
+// Convert PDF Pages to GIF Images using PdfConverter
+//
+// Shows how to load a PDF with PdfConverter, bind it, and convert each page into separate GIF files
+// using the default 150 DPI resolution.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

@@ -1,3 +1,11 @@
+// Convert Odd PDF Pages to PNG Images
+//
+// Loads a PDF file, iterates over its odd‑numbered pages, and saves each page as a separate PNG
+// image using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

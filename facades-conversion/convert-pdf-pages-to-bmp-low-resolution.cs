@@ -1,3 +1,10 @@
+// Convert PDF Pages to BMP Images with Low Resolution
+//
+// Demonstrates how to load a PDF with PdfConverter, set a low 72 DPI resolution, and export each
+// page as a BMP image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

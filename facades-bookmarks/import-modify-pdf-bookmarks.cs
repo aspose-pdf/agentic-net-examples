@@ -1,3 +1,10 @@
+// Import and Modify PDF Bookmarks with PdfBookmarkEditor
+//
+// Shows how to bind a PDF, import bookmarks from an XML file, rename a specific bookmark, and save
+// the updated PDF using Aspose.Pdf's PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

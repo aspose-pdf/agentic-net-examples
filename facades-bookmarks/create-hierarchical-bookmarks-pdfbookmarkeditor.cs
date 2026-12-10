@@ -1,3 +1,10 @@
+// Create Hierarchical Bookmarks with PdfBookmarkEditor
+//
+// Shows how to load a PDF, build a parent bookmark with child and grand‑child items using
+// Aspose.Pdf.Facades, and save the document with the new bookmark hierarchy.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

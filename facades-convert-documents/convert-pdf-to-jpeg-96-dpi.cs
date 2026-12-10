@@ -1,3 +1,11 @@
+// Convert PDF Pages to JPEG Images at 96 DPI
+//
+// Shows how to load a PDF with Aspose.Pdf, create a JpegDevice with 96 DPI and 80% quality, and
+// save each page as a JPEG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

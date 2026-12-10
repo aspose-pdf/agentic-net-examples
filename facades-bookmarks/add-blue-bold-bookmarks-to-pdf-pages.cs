@@ -1,3 +1,10 @@
+// Add Blue Bold Bookmarks to Each PDF Page
+//
+// Demonstrates how to load a PDF with PdfBookmarkEditor, create a blue, bold top-level bookmark for
+// every page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

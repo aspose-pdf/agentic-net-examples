@@ -1,3 +1,11 @@
+// Convert PDF to TIFF with Symbol‑to‑Arial Unicode Font Substitution
+//
+// Demonstrates loading a PDF, applying a custom Symbol → Arial Unicode MS font substitution, and
+// converting each page to a separate TIFF image using Aspose.Pdf's PdfConverter.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

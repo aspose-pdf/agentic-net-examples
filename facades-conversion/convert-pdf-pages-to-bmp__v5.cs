@@ -1,3 +1,10 @@
+// Convert PDF Pages 1-3 to BMP Images
+//
+// Demonstrates loading a PDF with PdfConverter, selecting pages 1 to 3, and exporting each page as
+// a BMP image file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

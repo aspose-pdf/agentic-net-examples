@@ -1,3 +1,10 @@
+// Convert PDF Page 4 to TIFF Image
+//
+// Loads a PDF document and uses Aspose.Pdf's PdfConverter to convert only page 4 into a
+// high‑resolution TIFF image, preserving form field rendering.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

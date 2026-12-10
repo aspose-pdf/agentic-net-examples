@@ -1,3 +1,10 @@
+// Import Hierarchical Bookmarks into PDF using PdfBookmarkEditor
+//
+// Demonstrates how to bind a PDF file, import hierarchical bookmarks from an XML file, and save the
+// updated PDF using Aspose.Pdf's PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

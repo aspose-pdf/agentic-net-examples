@@ -1,3 +1,11 @@
+// Flatten PDF Annotations with Custom Settings and Modify Text Annotation
+//
+// The example loads a PDF, binds it to a PdfAnnotationEditor, changes the Open flag of a specific
+// TextAnnotation, configures flatten settings (disabling CallEvents and enabling ApplyRedactions),
+// flattens the annotations, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add a Bookmark to a PDF using PdfBookmarkEditor
+//
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a "Conclusion" bookmark on page 15,
+// and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

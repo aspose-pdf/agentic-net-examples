@@ -1,3 +1,11 @@
+// Import XFDF Annotations into PDF from Streams
+//
+// Demonstrates how to load a PDF and an XFDF file from FileStream objects and import the XFDF
+// annotations directly into the PDF without creating temporary files, then save the updated
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

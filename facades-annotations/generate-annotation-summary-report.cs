@@ -1,3 +1,10 @@
+// Generate PDF Annotation Summary Report
+//
+// Scans all PDF files in a folder, counts each annotation type using Aspose.Pdf, and writes a
+// summary text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

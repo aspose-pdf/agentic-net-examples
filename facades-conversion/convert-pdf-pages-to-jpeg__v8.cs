@@ -1,3 +1,10 @@
+// Convert PDF Pages 2‑6 to JPEG Images
+//
+// Loads a PDF, selects pages 2 through 6, and converts each page to a JPEG image using Aspose.Pdf's
+// JpegDevice with a specified resolution and quality.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

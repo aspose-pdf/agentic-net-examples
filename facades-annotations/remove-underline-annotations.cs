@@ -1,3 +1,10 @@
+// Remove Underline Annotations from PDF
+//
+// Demonstrates how to bind a PDF with PdfAnnotationEditor, delete all underline annotations, and
+// save the result as a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Import FDF Annotations, Delete Specific Annotation, and Save PDF
+//
+// Demonstrates binding a PDF with PdfAnnotationEditor, importing annotations from an FDF file via
+// the Form facade, removing a particular annotation on page three, and saving the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

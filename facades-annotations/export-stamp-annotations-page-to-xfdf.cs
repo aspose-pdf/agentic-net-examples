@@ -1,3 +1,10 @@
+// Export Stamp Annotations from a PDF Page to XFDF
+//
+// Demonstrates how to bind a PDF with PdfAnnotationEditor and export only stamp annotations from a
+// specific page (page 7) to an XFDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

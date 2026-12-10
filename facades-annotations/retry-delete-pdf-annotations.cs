@@ -1,3 +1,10 @@
+// Retry Deleting PDF Annotation with Rebind
+//
+// Demonstrates how to delete a named PDF annotation using Aspose.Pdf.Facades.PdfAnnotationEditor
+// with a retry mechanism that rebinds the document if the first attempt fails.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // PdfAnnotationEditor resides here

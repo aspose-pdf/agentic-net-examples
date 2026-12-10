@@ -1,3 +1,10 @@
+// Add Multiple Stream Attachments to PDF and List Embedded Files
+//
+// Demonstrates how to embed several in‑memory text files into a PDF using Aspose.Pdf, save the
+// document, and then enumerate the embedded files to display a summary.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

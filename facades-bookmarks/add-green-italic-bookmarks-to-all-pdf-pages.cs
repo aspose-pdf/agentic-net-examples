@@ -1,3 +1,10 @@
+// Add Green Italic Bookmarks to All PDF Pages
+//
+// Demonstrates how to use PdfBookmarkEditor to add a green italic top‑level bookmark for each page
+// of a PDF and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

@@ -1,3 +1,11 @@
+// Import, Modify, and Export PDF Bookmarks using PdfBookmarkEditor
+//
+// Demonstrates binding a PDF, importing bookmarks from an XML hierarchy, deleting a specific
+// bookmark, and exporting the updated bookmark list to a new XML file using Aspose.Pdf's
+// PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

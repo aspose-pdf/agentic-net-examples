@@ -1,3 +1,10 @@
+// Add Bookmark to Last Page of PDF
+//
+// Shows how to load a PDF, determine its last page, create a "References" bookmark on that page
+// using PdfBookmarkEditor, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

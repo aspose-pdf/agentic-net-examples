@@ -1,3 +1,11 @@
+// Convert PDF to BMP Images (First 10 Pages)
+//
+// Shows how to load a PDF with Aspose.Pdf, render up to the first ten pages to BMP format, and save
+// each page as a separate image file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

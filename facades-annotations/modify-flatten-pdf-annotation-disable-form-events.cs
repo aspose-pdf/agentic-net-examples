@@ -1,3 +1,10 @@
+// Modify and Flatten PDF Annotation with Disabled Form Events
+//
+// Loads a PDF, binds it to PdfAnnotationEditor, changes the color of the first annotation on page 7
+// to orange, disables form event calls during flattening, and saves the flattened PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

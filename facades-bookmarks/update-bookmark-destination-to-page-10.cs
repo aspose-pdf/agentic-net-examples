@@ -1,3 +1,10 @@
+// Update Bookmark Destination to Page 10
+//
+// Shows how to delete an existing PDF bookmark and create a new one that points to page 10 using
+// Aspose.Pdf.Facades.PdfBookmarkEditor.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades; // PdfBookmarkEditor

@@ -1,3 +1,11 @@
+// Batch Update Annotation Author Across Multiple PDFs
+//
+// Shows how to iterate over PDF files in a directory and use
+// PdfAnnotationEditor.ModifyAnnotationsAuthor to set a new author for all annotations, saving the
+// updated PDFs to an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

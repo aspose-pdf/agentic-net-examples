@@ -1,3 +1,10 @@
+// Add File Attachments to PDF Using Aspose.Pdf
+//
+// Shows how to load a PDF, create file specifications from streams with distinct descriptions,
+// embed them as attachments, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

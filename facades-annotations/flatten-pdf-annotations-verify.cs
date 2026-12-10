@@ -1,3 +1,10 @@
+// Flatten PDF Annotations and Verify Removal
+//
+// Shows how to flatten all annotations in a PDF using Aspose.Pdf.Facades and then confirm that no
+// annotation objects remain by scanning the document's object tree.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

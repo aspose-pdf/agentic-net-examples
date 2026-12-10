@@ -1,3 +1,11 @@
+// Convert PDF to JPEG Images (First 5 Pages, 200 DPI)
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate over up to five pages, and save each page as a
+// 200‑DPI JPEG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

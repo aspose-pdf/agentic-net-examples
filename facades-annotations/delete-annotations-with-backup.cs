@@ -1,3 +1,10 @@
+// Backup PDF and Remove All Annotations
+//
+// Creates a backup of the source PDF, then loads the document and clears all annotations from each
+// page, saving the cleaned PDF to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

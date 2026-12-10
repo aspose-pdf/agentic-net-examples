@@ -1,3 +1,10 @@
+// Delete All Annotations from PDFs in a Folder
+//
+// Demonstrates how to batch‑process PDF files in a directory and remove every annotation using
+// Aspose.Pdf's PdfAnnotationEditor class.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

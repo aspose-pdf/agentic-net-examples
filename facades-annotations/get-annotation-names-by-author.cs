@@ -1,3 +1,11 @@
+// Retrieve PDF Annotation Names by Author
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages and annotations, and return
+// the names of markup annotations whose author (stored in the Subject property) matches a supplied
+// filter.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

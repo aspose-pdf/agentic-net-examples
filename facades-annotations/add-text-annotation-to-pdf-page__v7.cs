@@ -1,3 +1,10 @@
+// Add Text Annotation to PDF Page with Open Flag
+//
+// Shows how to load a PDF, bind it to PdfAnnotationEditor, create a TextAnnotation on page 3 with
+// the Open property set to true, and save the annotated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

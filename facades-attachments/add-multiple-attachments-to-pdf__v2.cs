@@ -1,3 +1,10 @@
+// Add Multiple Attachments to a PDF using Aspose.Pdf
+//
+// Shows how to load an existing PDF, embed several files as attachments, and save the resulting
+// document with the new embedded files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

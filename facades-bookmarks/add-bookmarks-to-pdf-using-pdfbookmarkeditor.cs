@@ -1,3 +1,10 @@
+// Add Bookmarks to PDF Using PdfBookmarkEditor
+//
+// Demonstrates how to bind an existing PDF, create a hierarchical bookmark (Chapter 10 with Section
+// 10.1) using PdfBookmarkEditor, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

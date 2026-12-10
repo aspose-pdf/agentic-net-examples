@@ -1,3 +1,10 @@
+// Import Bookmarks from Database into PDF
+//
+// Shows how to read bookmark records (simulated with a DataTable) and add them to an existing PDF
+// using the PdfBookmarkEditor facade.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

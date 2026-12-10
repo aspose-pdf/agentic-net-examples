@@ -1,3 +1,10 @@
+// Add Text Annotation with Exponential Backoff Retry
+//
+// Demonstrates adding a text annotation to a PDF using Aspose.Pdf while applying a retry policy
+// with exponential backoff to handle transient file access errors.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Threading;

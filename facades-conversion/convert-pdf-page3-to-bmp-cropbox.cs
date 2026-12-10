@@ -1,3 +1,10 @@
+// Convert PDF Page 3 to BMP Using CropBox Cropping
+//
+// Demonstrates loading a PDF with PdfConverter, setting the start page to 3, using the CropBox
+// coordinate type, converting the page to a TIFF and then saving it as a BMP image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

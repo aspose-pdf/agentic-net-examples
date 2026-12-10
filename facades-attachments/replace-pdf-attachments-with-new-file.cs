@@ -1,3 +1,10 @@
+// Replace PDF Attachments with a New File
+//
+// Shows how to load a PDF, remove all embedded file attachments, add a new file attachment, and
+// save the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

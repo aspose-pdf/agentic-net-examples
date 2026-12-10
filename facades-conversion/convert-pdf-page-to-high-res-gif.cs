@@ -1,3 +1,10 @@
+// Convert PDF Page to High-Resolution GIF with Custom Fonts
+//
+// Loads a PDF, registers custom TrueType/OpenType fonts, renders page 7 at 300 DPI using a PNG
+// device, and saves it as a GIF with crisp details.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing;

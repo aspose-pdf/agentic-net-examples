@@ -1,3 +1,10 @@
+// Create Lime-Colored Bold Bookmarks for PDF Pages
+//
+// Loads a PDF, determines its page count, and uses PdfBookmarkEditor to add a lime‑colored bold
+// bookmark for each page before saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing; // for System.Drawing.Color

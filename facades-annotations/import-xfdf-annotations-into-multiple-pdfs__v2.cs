@@ -1,3 +1,10 @@
+// Import XFDF Annotations into Multiple PDFs
+//
+// Shows how to read an XFDF file with reviewer comments and import those annotations into every PDF
+// in a specified folder, saving the changes back to the original files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

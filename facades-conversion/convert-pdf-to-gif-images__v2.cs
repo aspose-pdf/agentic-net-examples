@@ -1,3 +1,10 @@
+// Convert PDF Pages to GIF Images using PdfConverter
+//
+// Shows how to bind a PDF with Aspose.Pdf.Facades.PdfConverter, configure conversion settings,
+// export each page as a GIF file, and properly close the converter.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

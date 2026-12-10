@@ -1,3 +1,11 @@
+// Convert PDF Pages to BMP Images (Pages 3-8)
+//
+// Shows how to convert a specific range of PDF pages to BMP images using Aspose.Pdf, including
+// page‑range validation and custom resolution settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

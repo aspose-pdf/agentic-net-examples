@@ -1,3 +1,10 @@
+// Convert PDF Pages 1-8 to BMP Images (250 DPI)
+//
+// Demonstrates how to load a PDF with PdfConverter, set a page range and 250 DPI resolution, and
+// convert each page (1‑8) to separate BMP image files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;

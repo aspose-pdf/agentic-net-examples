@@ -1,3 +1,11 @@
+// Convert PDF Pages 3‑8 to TIFF Images
+//
+// Shows how to convert a specific range of PDF pages (pages 3 through 8) into separate TIFF files
+// using Aspose.Pdf with the default 96 DPI resolution and automatic CropBox handling.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades convert documents), compile-tested before
+// publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

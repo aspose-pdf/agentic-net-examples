@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG Images with PdfConverter
+//
+// The example loads a PDF, binds it with PdfConverter to obtain the page count, and then converts
+// each page to a PNG file using the default PngDevice settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

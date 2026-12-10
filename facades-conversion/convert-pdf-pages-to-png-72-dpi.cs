@@ -1,3 +1,10 @@
+// Convert PDF Pages to PNG at 72 DPI
+//
+// Loads a PDF document, sets a low resolution of 72 DPI, and renders the first two pages as PNG
+// images saved to an output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

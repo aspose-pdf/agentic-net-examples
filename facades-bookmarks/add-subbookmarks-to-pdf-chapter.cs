@@ -1,3 +1,10 @@
+// Add Child Bookmarks Under an Existing Parent Bookmark
+//
+// Demonstrates how to locate an existing outline entry in a PDF and add child bookmarks that point
+// to specific pages, then save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

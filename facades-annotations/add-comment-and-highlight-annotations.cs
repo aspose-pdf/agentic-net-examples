@@ -1,3 +1,10 @@
+// Add Comment and Highlight Annotations to PDF
+//
+// Demonstrates loading a PDF, adding a text (sticky‑note) comment and a yellow highlight
+// annotation, then saving the annotated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
