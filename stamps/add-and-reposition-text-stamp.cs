@@ -1,3 +1,10 @@
+// Add and Reposition a Text Stamp on a PDF Page
+//
+// The example loads a PDF, adds a TextStamp to page 10, saves a temporary file, then reopens it to
+// locate the stamp annotation and move it to specific coordinates before saving the final document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

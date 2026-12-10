@@ -1,3 +1,10 @@
+// Sanitize PDF Hidden Data with High Image Compression
+//
+// Loads a PDF, applies high image compression, removes hidden metadata and other concealed content
+// using Aspose.Pdf's HiddenDataSanitizer, and saves the sanitized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

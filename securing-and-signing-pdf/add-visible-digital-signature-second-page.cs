@@ -1,3 +1,11 @@
+// Add Visible Digital Signature to Bottom‑Right of PDF Page 2
+//
+// Demonstrates how to place a visible digital signature field in the bottom‑right corner of the
+// second page of a PDF, configure its appearance, and sign it using a PKCS#7 certificate with
+// Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

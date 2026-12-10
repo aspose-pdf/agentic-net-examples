@@ -1,3 +1,10 @@
+// Sign PDF with Digital Signature Using Aspose.Pdf
+//
+// Loads a PDF, adds a signature field, signs it with a PKCS#7 certificate from a PFX file, and
+// saves the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

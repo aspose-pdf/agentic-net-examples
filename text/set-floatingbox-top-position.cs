@@ -1,3 +1,10 @@
+// Set FloatingBox Top Position in PDF
+//
+// Loads a PDF, iterates through its pages to find FloatingBox objects, updates their Top
+// coordinate, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

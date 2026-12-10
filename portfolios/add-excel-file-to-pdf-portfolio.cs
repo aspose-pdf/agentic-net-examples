@@ -1,3 +1,10 @@
+// Add Excel File to PDF Portfolio
+//
+// Shows how to embed an Excel file into a PDF portfolio, set a custom description, and save the
+// portfolio as a PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

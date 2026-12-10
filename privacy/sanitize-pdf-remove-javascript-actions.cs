@@ -1,3 +1,10 @@
+// Sanitize PDF by Removing JavaScript and Actions
+//
+// Loads a PDF, configures HiddenDataSanitizationOptions to strip all JavaScript and action objects,
+// sanitizes the document, and saves the cleaned PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

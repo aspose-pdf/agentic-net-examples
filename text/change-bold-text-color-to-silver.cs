@@ -1,3 +1,10 @@
+// Change Bold Text Color to Silver in PDF
+//
+// Loads a PDF, finds all bold text fragments, changes their foreground color to silver, and saves
+// the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

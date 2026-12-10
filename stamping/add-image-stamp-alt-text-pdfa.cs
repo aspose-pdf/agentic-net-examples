@@ -1,3 +1,10 @@
+// Add Image Stamp with Alternative Text for PDF/A‑1b
+//
+// Demonstrates stamping an image on each page, setting alternative text for accessibility, and
+// converting the document to PDF/A‑1b compliance using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

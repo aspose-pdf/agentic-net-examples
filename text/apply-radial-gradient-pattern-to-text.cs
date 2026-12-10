@@ -1,3 +1,10 @@
+// Apply Radial Gradient Pattern Color to Text in PDF
+//
+// Demonstrates loading a PDF, creating a TextFragment, defining a radial gradient pattern color
+// space, applying it to the text's foreground, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

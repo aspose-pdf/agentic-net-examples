@@ -1,3 +1,10 @@
+// Extract Embedded Files from PDF Portfolio Using Unicode Names
+//
+// Loads a PDF portfolio, iterates through its embedded FileSpecification objects, and saves each
+// attached file to a directory, preferring the UnicodeName when it is available.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

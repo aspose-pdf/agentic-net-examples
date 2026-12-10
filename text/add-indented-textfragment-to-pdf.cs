@@ -1,3 +1,11 @@
+// Add Indented TextFragment to PDF
+//
+// Demonstrates loading a PDF, creating a TextFragment with subsequent line indentation (using line
+// breaks and spaces or the SubsequentLinesIndent property), adding it to the first page, and saving
+// the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

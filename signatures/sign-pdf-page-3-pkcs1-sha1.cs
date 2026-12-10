@@ -1,3 +1,10 @@
+// Sign PDF Page 3 with PKCS#1 SHA-1
+//
+// Loads a PDF, adds a visible signature field on page 3, creates a PKCS#1 signature using a PFX
+// certificate with a SHA‑1 digest, and saves the signed PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

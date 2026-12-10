@@ -1,3 +1,10 @@
+// Create PDF Portfolio with Long Description and Extract Files
+//
+// Demonstrates how to build a PDF portfolio, embed a file with a multi‑line description, and then
+// extract all embedded files using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

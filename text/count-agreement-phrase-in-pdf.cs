@@ -1,3 +1,10 @@
+// Count Phrase Occurrences in a PDF
+//
+// Loads a PDF, extracts all its text, counts how many times the word "Agreement" appears, and
+// writes the count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

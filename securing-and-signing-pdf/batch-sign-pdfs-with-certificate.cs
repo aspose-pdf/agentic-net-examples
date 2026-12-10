@@ -1,3 +1,11 @@
+// Batch Sign PDFs with Certificate and Timestamp
+//
+// Demonstrates how to iterate through a folder of PDF files and apply a visible digital signature
+// using a PFX certificate, including timestamp authority integration, saving the signed PDFs to an
+// output directory.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add TextFragment at Specific Position in PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, placing a plain TextFragment at given X/Y coordinates
+// on the first page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

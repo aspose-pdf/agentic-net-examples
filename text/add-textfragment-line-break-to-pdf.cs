@@ -1,3 +1,10 @@
+// Add TextFragment with Line Break to PDF
+//
+// Shows how to load a PDF, insert a TextFragment containing a carriage‑return (\r) to start a new
+// paragraph, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

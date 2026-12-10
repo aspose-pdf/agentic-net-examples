@@ -1,3 +1,10 @@
+// Extract Embedded File Names from PDF Portfolio
+//
+// Loads a PDF portfolio, reads the Name property of each embedded file, and writes the list of file
+// names to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

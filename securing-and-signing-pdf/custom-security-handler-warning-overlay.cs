@@ -1,3 +1,10 @@
+// Secure PDF with Copy‑Paste Disabled and Warning Overlay
+//
+// Loads a PDF, adds a semi‑transparent warning stamp to every page, and applies AES‑256 encryption
+// that disables content extraction (copy‑paste) while allowing printing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Remove PDF Metadata Using Hidden Data Sanitizer
+//
+// Demonstrates loading a PDF, configuring HiddenDataSanitizationOptions to strip metadata,
+// sanitizing the document, and saving the cleaned file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

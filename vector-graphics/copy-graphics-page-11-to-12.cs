@@ -1,3 +1,10 @@
+// Copy Graphics from Page 11 to Page 12
+//
+// Demonstrates loading a PDF, extracting the drawing operators from page 11 and appending them to
+// page 12, then saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

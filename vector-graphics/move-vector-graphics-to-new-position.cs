@@ -1,3 +1,10 @@
+// Move Vector Graphics to New Position on PDF Page
+//
+// Shows how to load a PDF, absorb all vector graphic elements from page 36 using GraphicsAbsorber,
+// set each element's Position to (200,200), and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

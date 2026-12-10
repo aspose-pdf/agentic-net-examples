@@ -1,3 +1,10 @@
+// Add Image Stamp Watermark to PDF Page 5
+//
+// Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp with custom opacity, rotation
+// angle, and alternative text, applying it to page 5, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

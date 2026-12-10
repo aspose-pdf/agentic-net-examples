@@ -1,3 +1,10 @@
+// Modify Table Cell Text on a Specific PDF Page
+//
+// Demonstrates how to open a PDF, extract tables from page 35 using TableAbsorber, change the text
+// of the first cell, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

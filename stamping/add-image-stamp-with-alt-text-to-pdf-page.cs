@@ -1,3 +1,10 @@
+// Add Image Stamp with Alt Text to PDF Page 3
+//
+// Demonstrates how to place an image stamp on the third page of a PDF and assign alternative text
+// to the image for accessibility using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

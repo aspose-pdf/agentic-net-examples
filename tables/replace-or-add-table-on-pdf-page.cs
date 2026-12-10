@@ -1,3 +1,10 @@
+// Replace or Add Table on PDF Page Using TableAbsorber
+//
+// Demonstrates how to open a PDF, locate an existing table on page 10 with TableAbsorber, replace
+// it with a newly created Table, or add the table if none exists, and then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

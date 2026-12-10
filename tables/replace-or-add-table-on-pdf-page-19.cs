@@ -1,3 +1,10 @@
+// Replace or Add Table on PDF Page 19
+//
+// Shows how to open a PDF with Aspose.Pdf, create a table with a default border, locate an existing
+// table on a specific page, replace it (or add a new one) and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

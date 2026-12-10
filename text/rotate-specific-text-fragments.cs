@@ -1,3 +1,10 @@
+// Rotate Specific Text Fragments in PDF
+//
+// Loads a PDF, finds text fragments containing "PageNumber" with TextFragmentAbsorber, rotates
+// those fragments by 60 degrees, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

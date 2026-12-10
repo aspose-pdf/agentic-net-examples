@@ -1,3 +1,10 @@
+// Replace Table on Page 13 with Custom Column Widths
+//
+// The example opens an existing PDF, creates a new table with specified column widths, replaces the
+// first table on page 13 (or adds it if none exists), and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // Core Aspose.Pdf namespace

@@ -1,3 +1,10 @@
+// Add Fully Opaque Image Stamp to PDF
+//
+// Demonstrates how to load a PDF, create an ImageStamp with 100% opacity, and apply it as a
+// centered watermark on every page using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

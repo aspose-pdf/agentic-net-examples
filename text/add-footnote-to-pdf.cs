@@ -1,3 +1,10 @@
+// Add Footnote to PDF Document
+//
+// Demonstrates loading a PDF, creating a TextFragment with an attached footnote (Note), and saving
+// the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

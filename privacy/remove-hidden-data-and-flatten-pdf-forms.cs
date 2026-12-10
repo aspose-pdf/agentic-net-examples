@@ -1,3 +1,10 @@
+// Remove Hidden Data and Flatten PDF Forms
+//
+// Loads a PDF, sanitizes it by removing hidden data such as JavaScript, actions, and embedded
+// files, then flattens all form fields to static content before saving the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

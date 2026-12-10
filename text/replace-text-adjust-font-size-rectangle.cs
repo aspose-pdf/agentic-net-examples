@@ -1,3 +1,11 @@
+// Replace Text and Adjust Font Size to Fit Rectangle
+//
+// The example loads a PDF, finds the word "Short", replaces it with a longer string, positions it
+// within a specified rectangle, and scales the font size to fill the rectangle before saving the
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

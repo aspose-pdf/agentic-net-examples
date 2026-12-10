@@ -1,3 +1,10 @@
+// Add TextFragments with Custom Line Spacing to PDF
+//
+// Demonstrates loading a PDF, inserting multiple TextFragment objects with default, relative, and
+// absolute line spacing, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

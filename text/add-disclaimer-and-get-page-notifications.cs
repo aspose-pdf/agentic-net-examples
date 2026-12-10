@@ -1,3 +1,11 @@
+// Add Disclaimer and Retrieve Page Notifications
+//
+// The example loads a PDF, adds a multi‑line disclaimer to the first page using a TextFragment,
+// retrieves line‑break notifications via Page.GetNotifications, and writes those notifications to a
+// text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

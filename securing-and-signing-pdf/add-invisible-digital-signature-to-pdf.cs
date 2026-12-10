@@ -1,3 +1,10 @@
+// Add Invisible Digital Signature to PDF
+//
+// Demonstrates how to create an invisible signature field, apply a PKCS#7 digital signature, and
+// save the PDF without altering its layout.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

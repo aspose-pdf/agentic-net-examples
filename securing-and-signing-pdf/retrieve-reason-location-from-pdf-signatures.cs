@@ -1,3 +1,10 @@
+// Retrieve Reason and Location from PDF Digital Signatures
+//
+// Demonstrates how to open a PDF with Aspose.Pdf, locate signature fields, and read the Reason and
+// Location metadata of each digital signature.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

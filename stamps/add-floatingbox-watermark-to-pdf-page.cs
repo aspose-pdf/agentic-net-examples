@@ -1,3 +1,10 @@
+// Add FloatingBox Watermark to PDF Page
+//
+// Loads a PDF, creates a FloatingBox with a background image watermark, positions it 15 points from
+// the left and bottom on page 4, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

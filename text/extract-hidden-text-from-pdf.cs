@@ -1,3 +1,10 @@
+// Extract Hidden Text from PDF
+//
+// Loads a PDF, uses Aspose.Pdf's TextAbsorber with raw formatting to extract all text including
+// hidden content, writes the extracted text to a file, and saves the (unchanged) PDF to a new file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

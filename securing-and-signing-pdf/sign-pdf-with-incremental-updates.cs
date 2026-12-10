@@ -1,3 +1,10 @@
+// Sign PDF with a Visible Signature Field for Future Signatures
+//
+// Demonstrates adding a signature field to a PDF, applying a PKCS#7 digital signature using a PFX
+// certificate, and saving the document so additional signatures can be added later.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

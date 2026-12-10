@@ -1,3 +1,10 @@
+// Create PDF Portfolio with Embedded File and Unicode Name
+//
+// Demonstrates how to create a PDF portfolio, embed a file with a description and a Unicode display
+// name, and save the resulting PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Batch Sign PDFs Using Metadata-Driven Certificates
+//
+// Shows how to process a folder of PDFs, select a PFX certificate based on each document's title
+// metadata, add a visible signature field, and apply a PKCS#7 digital signature with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

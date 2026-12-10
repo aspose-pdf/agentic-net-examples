@@ -1,3 +1,10 @@
+// Sanitize PDF While Preserving Metadata
+//
+// Loads a PDF, sanitizes hidden data using Aspose.Pdf's HiddenDataSanitizer with metadata removal
+// disabled, and saves the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

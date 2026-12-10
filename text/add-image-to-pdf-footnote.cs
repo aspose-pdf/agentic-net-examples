@@ -1,3 +1,10 @@
+// Add Image to PDF Footnote
+//
+// Loads a PDF, locates the first footnote using TextFragmentAbsorber, inserts an image into the
+// footnote's Paragraphs collection, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

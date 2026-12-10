@@ -1,3 +1,11 @@
+// Encrypt PDF with RC4 128‑bit and Restrict Editing
+//
+// Demonstrates loading a PDF, applying RC4 128‑bit encryption with user and owner passwords,
+// setting permissions to allow printing and content extraction while disabling modifications, and
+// saving the encrypted file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

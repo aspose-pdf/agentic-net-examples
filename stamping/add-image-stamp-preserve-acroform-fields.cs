@@ -1,3 +1,10 @@
+// Add Image Stamp While Preserving AcroForm Fields
+//
+// Shows how to apply an image stamp to every page of a PDF using Aspose.Pdf and keep the existing
+// AcroForm fields editable.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

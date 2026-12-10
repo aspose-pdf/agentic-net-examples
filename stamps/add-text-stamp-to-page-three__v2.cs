@@ -1,3 +1,10 @@
+// Add Centered Top Text Stamp to PDF Page
+//
+// Demonstrates loading a PDF, creating a TextStamp with centered horizontal and top vertical
+// alignment, setting its color to navy, and applying it to page 3 before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

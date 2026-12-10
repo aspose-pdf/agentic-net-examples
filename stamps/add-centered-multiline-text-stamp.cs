@@ -1,3 +1,10 @@
+// Add Centered Multi-Line Text Stamp to PDF Page
+//
+// Shows how to load a PDF, create a centered multi-line TextStamp on the second page, and save the
+// updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

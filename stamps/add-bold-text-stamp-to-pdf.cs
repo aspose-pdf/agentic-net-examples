@@ -1,3 +1,10 @@
+// Add Bold Text Stamp to PDF Page
+//
+// Demonstrates loading a PDF, creating a TextStamp with bold font, size 22, and black color,
+// placing it on the first page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

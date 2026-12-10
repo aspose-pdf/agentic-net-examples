@@ -1,3 +1,10 @@
+// Add Table with Merged Header and AutoFit Columns to PDF
+//
+// Demonstrates loading an existing PDF, creating a table whose columns auto‑fit the page width,
+// merging header cells using ColSpan, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

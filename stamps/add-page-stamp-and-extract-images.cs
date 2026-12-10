@@ -1,3 +1,11 @@
+// Add Page Stamp to PDF and Extract Images
+//
+// Demonstrates loading a PDF, ensuring it has at least six pages, applying a PdfPageStamp to page 6
+// with foreground rendering, saving the stamped document, and then extracting all embedded images
+// to PNG files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

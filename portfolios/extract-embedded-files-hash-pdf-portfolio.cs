@@ -1,3 +1,10 @@
+// Extract Embedded Files from PDF Portfolio and Compute SHA256 Hashes
+//
+// Loads a PDF portfolio, extracts each embedded file, computes its SHA256 hash, and writes the
+// filename‑hash pairs to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Text;

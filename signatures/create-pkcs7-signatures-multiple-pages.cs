@@ -1,3 +1,10 @@
+// Create PKCS7 Signatures on Multiple PDF Pages
+//
+// Loads a PDF, adds a PKCS7 signature field to pages 1‑3, signs each field, and saves the signed
+// document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

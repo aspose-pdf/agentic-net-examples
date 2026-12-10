@@ -1,3 +1,10 @@
+// Sign PDF with Visible Signature from Memory Stream
+//
+// Loads a PDF from an expandable memory stream, creates a visible signature field on the first
+// page, configures a PKCS#7 signature, and writes the signed PDF back to disk.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

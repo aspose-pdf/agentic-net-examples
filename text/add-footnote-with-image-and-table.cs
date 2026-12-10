@@ -1,3 +1,10 @@
+// Add Footnote with Image and Table to PDF
+//
+// Demonstrates loading a PDF, creating a floating box as a footnote, and inserting a text fragment,
+// an image, and a table into it before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

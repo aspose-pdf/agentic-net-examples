@@ -1,3 +1,10 @@
+// Replace Text in a Specific Region of a PDF Page
+//
+// Demonstrates loading a PDF, searching for the word "Draft" within a defined rectangle on page 2,
+// replacing it with "Final", and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

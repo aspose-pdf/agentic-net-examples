@@ -1,3 +1,10 @@
+// Add Underlined TextFragment to PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, create a TextFragment with underline formatting, place
+// it on the first page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

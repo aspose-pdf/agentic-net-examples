@@ -1,3 +1,10 @@
+// Add Table with Custom Column Widths and Border to PDF
+//
+// Loads an existing PDF, creates a table with specified column widths and a 2‑point border, adds
+// header and data rows, inserts the table into the first page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

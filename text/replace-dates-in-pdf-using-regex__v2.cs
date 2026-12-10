@@ -1,3 +1,10 @@
+// Replace Dates in PDF Using Regex with TextFragmentAbsorber
+//
+// Demonstrates loading a PDF, searching for date strings matching a regular expression, replacing
+// them with a fixed date, and saving the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

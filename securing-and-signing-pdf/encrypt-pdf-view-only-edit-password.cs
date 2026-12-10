@@ -1,3 +1,10 @@
+// Encrypt PDF with Owner Password for Editing Only
+//
+// Shows how to encrypt a PDF using Aspose.Pdf so it can be viewed without a password while
+// requiring an owner password for any editing, with specific permissions set.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace (contains Document, Permissions, CryptoAlgorithm)

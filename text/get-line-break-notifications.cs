@@ -1,3 +1,10 @@
+// Get Line‑Break Notifications After Adding Multi‑Line Text
+//
+// Demonstrates loading a PDF, adding multi‑line text, retrieving line‑break notifications from the
+// page, and saving both the modified PDF and a notification report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

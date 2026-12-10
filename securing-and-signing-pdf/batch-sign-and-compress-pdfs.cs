@@ -1,3 +1,10 @@
+// Batch Sign and Compress PDFs
+//
+// Shows how to iterate through PDF files, add a digital signature field, sign it with a PKCS#7
+// certificate, and compress the signed documents using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

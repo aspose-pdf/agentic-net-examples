@@ -1,3 +1,10 @@
+// Decrypt PDF Encrypted with Certificate Using Hardware Token
+//
+// Shows how to locate a certificate on a hardware token, create certificate‑based encryption
+// options, open an encrypted PDF with Aspose.Pdf, and save it unencrypted.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

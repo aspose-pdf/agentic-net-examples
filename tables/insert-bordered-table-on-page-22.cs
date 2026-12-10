@@ -1,3 +1,10 @@
+// Insert Bordered Table on Page 22 of a PDF
+//
+// Demonstrates how to create a table with a default cell border, remove any existing tables on a
+// specific page, and add the new table to page 22 of a PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Create PDF Portfolio, Embed File with Empty Description, and Extract Files
+//
+// Demonstrates how to create a PDF portfolio, add an embedded file with an empty description, save
+// the document, and then extract all embedded files from the portfolio.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

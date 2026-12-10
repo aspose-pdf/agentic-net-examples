@@ -1,3 +1,10 @@
+// Replace Table Cell Content on a Specific PDF Page
+//
+// Demonstrates how to open a PDF, use TableAbsorber to locate tables on page 26, replace each
+// cell's text with a new fragment, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

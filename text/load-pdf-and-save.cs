@@ -1,3 +1,10 @@
+// Load PDF and Save Using Aspose.Pdf
+//
+// Shows how to load an existing PDF file with Aspose.Pdf, verify its presence, and save it to a new
+// location.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

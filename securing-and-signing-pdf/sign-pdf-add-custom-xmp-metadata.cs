@@ -1,3 +1,10 @@
+// Sign PDF and Embed Custom XMP Metadata
+//
+// Demonstrates loading a PDF, adding custom XMP metadata, creating a digital signature field,
+// signing the document with a PKCS#7 certificate, and saving the signed PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

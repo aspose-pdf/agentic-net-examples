@@ -1,3 +1,10 @@
+// Copy Vector Graphics from One PDF Page to Another
+//
+// Demonstrates how to extract all vector graphics from page 27 of a PDF using GraphicsAbsorber and
+// add them to page 28, then save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

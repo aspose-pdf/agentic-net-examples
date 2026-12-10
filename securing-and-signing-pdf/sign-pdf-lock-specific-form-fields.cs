@@ -1,3 +1,10 @@
+// Sign PDF and Lock Form Fields with Aspose.Pdf
+//
+// Demonstrates loading a PDF, adding a digital signature field, applying a PKCS#7 signature, and
+// setting specific form fields to read‑only to prevent further edits.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Replace or Add Table on PDF Page
+//
+// Demonstrates how to create a table, locate an existing table on page four of a PDF, and replace
+// it (or add a new one) using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

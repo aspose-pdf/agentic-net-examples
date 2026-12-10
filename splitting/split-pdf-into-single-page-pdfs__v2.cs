@@ -1,3 +1,10 @@
+// Split PDF into Single-Page PDFs
+//
+// Opens a PDF, iterates through each page, creates a new document containing only that page, and
+// saves each as an individually named PDF file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

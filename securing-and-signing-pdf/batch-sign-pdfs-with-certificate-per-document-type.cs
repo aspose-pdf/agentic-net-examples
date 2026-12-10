@@ -1,3 +1,10 @@
+// Batch Sign PDFs Using Document-Type Certificates
+//
+// Demonstrates how to sign multiple PDF files in a folder, selecting a certificate based on the
+// document's metadata (title) and adding a visible signature field to each PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

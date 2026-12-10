@@ -1,3 +1,10 @@
+// Add Image Stamp While Preserving Embedded Files
+//
+// Demonstrates loading a PDF that contains embedded files, applying an image stamp to each page,
+// and saving the document while keeping the original embedded attachments intact.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core PDF API (Document, Page, ImageStamp, etc.)

@@ -1,3 +1,10 @@
+// Extract Font Information from PDF Text Fragments
+//
+// Loads a PDF, uses a TextFragmentAbsorber with pure formatting to retrieve each text fragment's
+// font name and size, and writes the details to a plain‑text report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add a New Table Row to a Specific PDF Page
+//
+// Shows how to open a PDF, use TableAbsorber to target page 13, create a table with a row and
+// cells, add it to the page, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

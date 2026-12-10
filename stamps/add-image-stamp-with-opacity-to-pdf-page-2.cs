@@ -1,3 +1,10 @@
+// Add Image Stamp with Opacity to PDF Page 2
+//
+// This example loads a PDF, creates an ImageStamp with alternative text and 80% opacity, positions
+// it at the bottom‑right of page 2, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

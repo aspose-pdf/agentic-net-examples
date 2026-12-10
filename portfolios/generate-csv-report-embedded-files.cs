@@ -1,3 +1,10 @@
+// Generate CSV Report of Embedded Files in a PDF
+//
+// The example loads a PDF, iterates through its embedded file collection, extracts each file's name
+// and size, and writes the information to a CSV report.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

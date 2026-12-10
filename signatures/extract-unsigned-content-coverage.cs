@@ -1,3 +1,10 @@
+// Extract Unsigned Content Coverage from PDF
+//
+// Loads a PDF document, uses (or falls back from) the UnsignedContentAbsorber to obtain the
+// unsigned content coverage status, and writes the status to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

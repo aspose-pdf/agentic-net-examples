@@ -1,3 +1,10 @@
+// Add Table with Row Starting on New Page to PDF
+//
+// Loads an existing PDF, creates a three‑column table with three rows, sets the third row to begin
+// on a new page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

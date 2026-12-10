@@ -1,3 +1,10 @@
+// Add Auto-Fitting Table with Borders to PDF
+//
+// Demonstrates loading an existing PDF, creating a table whose columns auto‑fit to content,
+// applying solid borders, inserting it into the first page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

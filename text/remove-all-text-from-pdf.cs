@@ -1,3 +1,10 @@
+// Remove All Text from PDF Using TextFragmentAbsorber
+//
+// Shows how to load a PDF, absorb every text fragment, clear its content, and save the document
+// without any visible text.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

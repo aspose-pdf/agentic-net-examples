@@ -1,3 +1,10 @@
+// Log Access Attempts for Encrypted PDF
+//
+// Demonstrates encrypting a PDF with user and owner passwords, then opening it while logging each
+// access attempt and handling invalid passwords.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

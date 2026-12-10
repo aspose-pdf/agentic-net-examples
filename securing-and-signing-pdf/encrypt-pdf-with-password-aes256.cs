@@ -1,3 +1,10 @@
+// Encrypt PDF with Passwords (AES-256)
+//
+// Loads a PDF from a byte array, applies AES-256 encryption with user and owner passwords, and
+// returns the encrypted PDF bytes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

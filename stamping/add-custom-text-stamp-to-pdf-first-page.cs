@@ -1,3 +1,10 @@
+// Add Blue Text Stamp to First PDF Page
+//
+// Demonstrates how to create a text stamp with a custom font, size, and blue color, and apply it
+// only to the first page of a PDF document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

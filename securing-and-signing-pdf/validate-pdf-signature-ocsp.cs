@@ -1,3 +1,10 @@
+// Validate PDF Signature Using OCSP
+//
+// Demonstrates how to locate a digital signature in a PDF and verify its integrity and revocation
+// status using an OCSP responder with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

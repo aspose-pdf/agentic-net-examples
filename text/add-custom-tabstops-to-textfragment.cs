@@ -1,3 +1,10 @@
+// Add Custom TabStops to a TextFragment
+//
+// Loads an existing PDF, creates a TextFragment with custom TabStops to align tab‑separated
+// columns, places it on a page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

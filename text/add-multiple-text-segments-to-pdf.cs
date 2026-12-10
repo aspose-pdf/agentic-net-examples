@@ -1,3 +1,10 @@
+// Add Multiple Text Segments to a PDF with TextFragment
+//
+// Demonstrates loading a PDF, creating a TextFragment containing several TextSegments with
+// different fonts and colors, adding it to a page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Text Foreground and Background Colors in PDF
+//
+// Loads an existing PDF, creates a TextFragment, applies foreground (text) and background
+// (highlight) colors, adds it to the first page, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

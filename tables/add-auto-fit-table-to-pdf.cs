@@ -1,3 +1,10 @@
+// Add Auto-Fit Table to PDF
+//
+// Loads an existing PDF, creates a table with ColumnAdjustment.AutoFitToWindow to automatically fit
+// the page width, adds header and data rows, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

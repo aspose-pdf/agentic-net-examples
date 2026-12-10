@@ -1,3 +1,10 @@
+// Add Justified Italic Orange Text Stamp to PDF Page 3
+//
+// The example loads a PDF, creates a TextStamp with justified alignment, italic style and orange
+// color, adds it to the third page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

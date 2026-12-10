@@ -1,3 +1,10 @@
+// Move Vector Graphics Upward on a PDF Page
+//
+// Shows how to shift vector‑graphic coordinates on page 42 of a PDF upward by 5 points using
+// low‑level PDF operators with Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

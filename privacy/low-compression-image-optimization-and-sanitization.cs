@@ -1,3 +1,11 @@
+// Low Compression Image Optimization and PDF Sanitization
+//
+// The example loads a PDF, applies low‑compression (high‑quality) image optimization using
+// OptimizationOptions, sanitizes hidden data with HiddenDataSanitizer, and saves the cleaned
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Multi-Line Text Stamp to PDF Page
+//
+// Demonstrates loading a PDF, creating a TextStamp with multi‑line content, positioning it on the
+// first page, and saving the stamped document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add TextFragments with Different Character Spacing to PDF
+//
+// Loads an existing PDF, places several TextFragments on the first page and demonstrates default,
+// increased, negative, and large character spacing values, then saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Image Stamp with Percentage Offsets to PDF Pages
+//
+// Shows how to place an image stamp on each page of a PDF using X and Y offsets expressed as
+// percentages of the page width and height.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

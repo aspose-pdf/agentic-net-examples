@@ -1,3 +1,10 @@
+// Create Read‑Only Secured PDF and Add Digital Signature
+//
+// The example builds a PDF in memory, applies AES‑256 encryption with read‑only permissions, adds a
+// signature field, and digitally signs the document using a PKCS#7 certificate.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

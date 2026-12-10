@@ -1,3 +1,10 @@
+// Add Underline and Strikeout Text to PDF
+//
+// Demonstrates loading a PDF, creating a TextFragment with both underline and strike‑out
+// formatting, adding it to a page, and saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

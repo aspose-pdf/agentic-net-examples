@@ -1,3 +1,10 @@
+// Import DataView into PDF Table with Headers
+//
+// Shows how to load a PDF, create a table from a DataView starting at column 2 with header rows,
+// insert it into the first page, and save the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.Data;
 using System.IO;

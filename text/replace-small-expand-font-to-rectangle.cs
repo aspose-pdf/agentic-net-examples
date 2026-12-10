@@ -1,3 +1,11 @@
+// Replace 'Small' and Expand Font to Fill Rectangle in PDF
+//
+// Loads a PDF, finds every occurrence of the word "Small", removes it, and inserts a new text
+// fragment positioned inside a defined rectangle with a larger font size to fill the area, then
+// saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

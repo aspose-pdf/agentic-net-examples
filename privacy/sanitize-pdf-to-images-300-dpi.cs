@@ -1,3 +1,10 @@
+// Sanitize PDF by Rendering Pages to 300 DPI Images
+//
+// Loads a PDF, converts each page to a 300‑DPI PNG image, stamps the image onto a new blank page to
+// remove original content, and saves the sanitized PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

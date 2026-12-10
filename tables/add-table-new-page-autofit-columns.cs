@@ -1,3 +1,10 @@
+// Add Table to New Page with AutoFit Columns in PDF
+//
+// Loads an existing PDF, creates a table that starts on a new page with column widths automatically
+// adjusted to the cell content, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

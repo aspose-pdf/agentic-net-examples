@@ -1,3 +1,11 @@
+// Extract Signing Time from PDF Signature and Convert to UTC
+//
+// Shows how to load a signed PDF with Aspose.Pdf, retrieve signature fields, extract the signing
+// time from the signature dictionary using reflection, parse the PDF date format, and convert the
+// timestamp to UTC.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

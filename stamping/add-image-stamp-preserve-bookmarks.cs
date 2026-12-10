@@ -1,3 +1,10 @@
+// Add Image Stamp While Preserving Bookmarks
+//
+// Shows how to overlay an image stamp on every page of a PDF using Aspose.Pdf and keep the existing
+// bookmarks/outlines unchanged.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

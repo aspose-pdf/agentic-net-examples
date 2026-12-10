@@ -1,3 +1,10 @@
+// Add Rotated Image Stamp to PDF Page 4
+//
+// Loads a PDF, creates an ImageStamp from a PNG, rotates it 270 degrees, sets it as a background,
+// adds it to page 4, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

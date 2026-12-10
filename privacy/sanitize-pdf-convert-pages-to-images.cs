@@ -1,3 +1,10 @@
+// Sanitize PDF by Converting Pages to Images
+//
+// Loads a PDF, sanitizes hidden data by converting each page to a 150 DPI image, and saves the
+// cleaned PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

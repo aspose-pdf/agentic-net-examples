@@ -1,3 +1,10 @@
+// Extract Embedded Files from PDF Portfolio
+//
+// Demonstrates how to load a PDF portfolio using Aspose.Pdf, enumerate its embedded files, and save
+// each file to a specified output folder.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

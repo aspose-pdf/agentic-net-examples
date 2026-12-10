@@ -1,3 +1,10 @@
+// Rasterize PDF Pages to Images and Sanitize PDF
+//
+// Loads a PDF, converts each page to a 72‑DPI JPEG image, rebuilds a new PDF with those images,
+// removes annotations and private metadata, and saves the sanitized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

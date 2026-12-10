@@ -1,3 +1,10 @@
+// Add Table with Cell Padding to PDF
+//
+// Demonstrates loading an existing PDF, creating a table, setting a uniform cell padding of 5
+// points using MarginInfo, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

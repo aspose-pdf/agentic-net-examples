@@ -1,3 +1,10 @@
+// Add FloatingBox with Background Image to PDF Page
+//
+// Demonstrates loading a PDF, creating a 350×350 FloatingBox with a background image, placing it on
+// page 4, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Detect Potential Signature Compromise in PDF
+//
+// Loads a PDF, inspects its signature fields for unsigned signatures, and writes a JSON report
+// indicating whether the document may be compromised.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

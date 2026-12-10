@@ -1,3 +1,10 @@
+// Change PDF Text Color to Blue
+//
+// Loads a PDF, iterates through each page, finds all text fragments, sets their foreground color to
+// blue, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

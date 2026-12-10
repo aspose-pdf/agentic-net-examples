@@ -1,3 +1,10 @@
+// Embed OpenType Font in PDF and Add Text
+//
+// Demonstrates how to register an OpenType font from a file stream, mark it for embedding, apply it
+// to a TextFragment, and save the modified PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

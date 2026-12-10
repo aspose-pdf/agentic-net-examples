@@ -1,3 +1,10 @@
+// Add Hyperlink to PDF Using TextSegment
+//
+// The example loads an existing PDF, creates a TextSegment containing a web hyperlink, places it on
+// the first page via a TextFragment, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

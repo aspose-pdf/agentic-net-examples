@@ -1,3 +1,10 @@
+// Add Table with New Page Row to PDF
+//
+// Loads an existing PDF, creates a two‑column table, forces the second row onto a new page using
+// IsInNewPage, adds the table to the first page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

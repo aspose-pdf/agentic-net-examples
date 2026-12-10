@@ -1,3 +1,10 @@
+// Extract Text Fragment Font Embedding Information from PDF
+//
+// Loads a PDF, extracts each text fragment, reads the associated font's IsEmbedded and IsSubset
+// properties, and writes the details to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Flatten PDF Form Fields Using Hidden Data Sanitizer
+//
+// Loads a PDF, configures HiddenDataSanitizationOptions to flatten all form fields, sanitizes the
+// document with HiddenDataSanitizer, and saves the sanitized PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

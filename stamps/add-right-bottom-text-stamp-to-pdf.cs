@@ -1,3 +1,10 @@
+// Add Right-Bottom Text Stamp to PDF Page
+//
+// Loads a PDF, creates a TextStamp with right horizontal and bottom vertical alignment and a
+// 24‑point font, adds it to the first page, and saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

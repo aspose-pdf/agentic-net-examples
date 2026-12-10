@@ -1,3 +1,10 @@
+// List Signature Dictionaries and Their Object IDs
+//
+// Shows how to enumerate signature fields in a PDF with Aspose.Pdf and obtain each field's
+// underlying PDF dictionary object ID using reflection.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

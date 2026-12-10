@@ -1,3 +1,10 @@
+// Rotate Text Paragraphs on First PDF Page
+//
+// Loads a PDF, iterates over the text fragments on page 1 and sets their rotation to 270 degrees,
+// then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

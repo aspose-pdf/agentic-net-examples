@@ -1,3 +1,10 @@
+// Insert Text with Custom Font into PDF
+//
+// Loads an existing PDF, creates a TextFragment, sets its font and size, adds it to the first page,
+// and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

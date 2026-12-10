@@ -1,3 +1,10 @@
+// Sanitize PDF by Removing All Annotations
+//
+// Loads a PDF file, clears all page annotations to sanitize the document, and saves the cleaned
+// PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

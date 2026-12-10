@@ -1,3 +1,10 @@
+// Remove Vector Graphics Intersecting a Rectangle on Page 45
+//
+// Loads a PDF, uses GraphicsAbsorber to collect vector graphic elements from page 45, removes any
+// graphics that intersect the rectangle (100,100,200,200), and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

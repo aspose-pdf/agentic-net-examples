@@ -1,3 +1,10 @@
+// Add Multiline Paragraph to PDF
+//
+// Loads an existing PDF, creates a TextFragment with multiple lines, adds it to the first page, and
+// saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

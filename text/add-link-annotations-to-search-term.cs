@@ -1,3 +1,10 @@
+// Add Link Annotations to Search Term in PDF
+//
+// Loads a PDF, searches for the phrase "Summary", draws a visible rectangle around each occurrence
+// and attaches a web link annotation, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

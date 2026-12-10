@@ -1,3 +1,10 @@
+// Replace 'Confidential' with 'Public' Using Page-Bound Search
+//
+// Loads a PDF, searches for the phrase "Confidential" limited to page bounds using
+// TextSearchOptions, replaces each occurrence with "Public", and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

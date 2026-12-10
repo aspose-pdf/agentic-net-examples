@@ -1,3 +1,10 @@
+// Add Text Stamp to First PDF Page
+//
+// Shows how to load a PDF, create a TextStamp with the "Courier New" font, size 14, fill rendering
+// mode, place it on the first page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Encrypt PDF and Disable All Permissions
+//
+// Demonstrates how to load a PDF, encrypt it with AES‑256, and set permissions to block all content
+// extraction and other actions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

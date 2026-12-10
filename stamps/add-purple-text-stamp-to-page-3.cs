@@ -1,3 +1,10 @@
+// Add Right‑Aligned Purple Text Stamp to Page 3
+//
+// Demonstrates loading a PDF, creating a TextStamp with right/top alignment and a purple foreground
+// color, applying it to the third page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

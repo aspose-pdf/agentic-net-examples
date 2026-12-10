@@ -1,3 +1,10 @@
+// Sanitize PDF and Convert Pages to 200 DPI Images
+//
+// Loads a PDF, renders each page to a 200 DPI JPEG image (discarded), removes annotations, metadata
+// and private information, then saves the sanitized PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Image Stamp with Alternative Text to PDF Page 5
+//
+// Loads a PDF, creates an ImageStamp from a PNG, sets its alternative text for accessibility,
+// positions it on page 5, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

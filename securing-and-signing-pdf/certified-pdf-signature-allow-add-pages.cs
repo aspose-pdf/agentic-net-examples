@@ -1,3 +1,11 @@
+// Sign PDF with Certification Allowing Additional Pages
+//
+// The example opens an existing PDF, creates a signature field, signs it with a PKCS#7 certificate,
+// and then adds a new blank page, demonstrating a certification level that permits adding pages
+// after signing.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

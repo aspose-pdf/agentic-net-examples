@@ -1,3 +1,8 @@
+// Load Pdf Extract Pages 1 3 And 4 6 Into Separate Documents Using Document.Pages Then Save Both
+// Pdfs
+//
+// Aspose.PDF for .NET 26.11.0 example (Splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

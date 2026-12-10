@@ -1,3 +1,10 @@
+// Align Text Stamp to Bottom-Left Corner
+//
+// Demonstrates adding a TextStamp to each page of a PDF and positioning it at the bottom‑left
+// corner with a 10‑point margin using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace

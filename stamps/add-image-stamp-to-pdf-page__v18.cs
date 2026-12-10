@@ -1,3 +1,10 @@
+// Add Image Stamp to a Specific PDF Page
+//
+// Demonstrates loading a PDF, placing an ImageStamp (logo) at a given X/Y indent on page 4, and
+// saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

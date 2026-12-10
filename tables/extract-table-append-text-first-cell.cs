@@ -1,3 +1,11 @@
+// Extract Table from PDF and Append Text to First Cell
+//
+// The example opens a PDF, uses TableAbsorber to locate a table on page 36, accesses the first row
+// and cell, and appends a new TextFragment to that cell. It then saves the document (note that
+// modifications to AbsorbedTable do not alter the original PDF).
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

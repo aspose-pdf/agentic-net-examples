@@ -1,3 +1,10 @@
+// Encrypt PDF with Smart Card Certificate
+//
+// Demonstrates loading a certificate from a smart card (HSM) and encrypting a PDF with that
+// certificate, applying specific permissions and saving the protected file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

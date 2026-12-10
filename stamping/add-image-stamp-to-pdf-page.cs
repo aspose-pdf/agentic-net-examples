@@ -1,3 +1,11 @@
+// Add Image Stamp to PDF Page with Quality and Opacity
+//
+// Demonstrates how to place an image stamp on the second page of a PDF using Aspose.Pdf, setting
+// the stamp's image quality to 100 % and opacity to 80 %. The example also includes basic file
+// existence checks and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

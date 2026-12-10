@@ -1,3 +1,10 @@
+// Shift Vector Graphics Upward on PDF Page
+//
+// Loads a PDF, uses GraphicsAbsorber to capture vector graphics on the first page, moves each
+// graphic 40 units upward by adjusting its transformation matrix, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

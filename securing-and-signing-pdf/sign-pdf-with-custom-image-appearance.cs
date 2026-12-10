@@ -1,3 +1,10 @@
+// Sign PDF with Visible Image Signature
+//
+// Shows how to add a visible signature field to a PDF and sign it using a PFX certificate while
+// using a custom PNG image as the signature appearance.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

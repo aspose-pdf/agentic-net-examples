@@ -1,3 +1,10 @@
+// Add Two-Column FloatingBox to PDF
+//
+// Demonstrates loading a PDF, creating a FloatingBox with two columns using ColumnInfo, adding it
+// to the first page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

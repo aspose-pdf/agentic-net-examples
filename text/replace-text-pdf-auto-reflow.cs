@@ -1,3 +1,11 @@
+// Replace Text in PDF with Automatic Reflow
+//
+// Demonstrates loading a PDF, searching for the exact string "Total:" using TextFragmentAbsorber,
+// replacing it with "Amount Due:" and saving the document, letting Aspose.Pdf automatically reflow
+// the page content.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

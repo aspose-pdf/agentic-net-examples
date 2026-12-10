@@ -1,3 +1,10 @@
+// Add Table with Specified Column Widths to PDF
+//
+// Demonstrates loading an existing PDF, creating a five‑column table with custom column widths,
+// inserting it into a page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

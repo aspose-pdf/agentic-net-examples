@@ -1,3 +1,10 @@
+// Insert a Table on Page Six of a PDF
+//
+// Demonstrates opening a PDF, creating a table with column widths, and replacing the content of
+// page six with the table using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

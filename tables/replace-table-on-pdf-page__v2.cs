@@ -1,3 +1,10 @@
+// Replace Table on Specific PDF Page
+//
+// Shows how to create a new table, locate page 14 of a PDF, replace the first existing table on
+// that page, and save the modified document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

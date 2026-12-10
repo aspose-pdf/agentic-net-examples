@@ -1,3 +1,10 @@
+// Extract Signature Certificate Chain and Verify Expiration
+//
+// Loads a PDF, finds signature fields, extracts the signing certificate, builds its X509 chain, and
+// reports each certificate's validity period and expiration status.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

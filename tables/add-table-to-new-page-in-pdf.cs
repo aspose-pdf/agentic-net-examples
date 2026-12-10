@@ -1,3 +1,10 @@
+// Add Table to New Page in PDF
+//
+// Shows how to load an existing PDF, create a table that starts on a fresh page using IsInNewPage,
+// and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,7 @@
+// Load Pdf Call Movestamp On Page 11 Stamp Index 0 To Coordinates 110 210 Save Pdf
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

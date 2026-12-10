@@ -1,3 +1,10 @@
+// Extract Embedded Files from PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, enumerate its embedded files collection, and write each
+// file to disk using the original file name extracted via Path.GetFileName.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

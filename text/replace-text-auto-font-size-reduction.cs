@@ -1,3 +1,11 @@
+// Replace Text with Automatic Font Size Reduction in PDF
+//
+// Loads a PDF, finds all occurrences of a specific word, replaces it with new text and enables
+// automatic font size reduction so the replacement fits the original rectangle, then saves the
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

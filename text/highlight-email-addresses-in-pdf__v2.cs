@@ -1,3 +1,10 @@
+// Highlight Email Addresses in PDF
+//
+// Loads a PDF, searches for email addresses using a regular expression, highlights each found
+// address with a lime background, and saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

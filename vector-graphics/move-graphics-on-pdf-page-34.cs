@@ -1,3 +1,10 @@
+// Move Graphics on PDF Page 34
+//
+// Demonstrates loading a PDF, using GraphicsAbsorber to capture vector graphics from a specific
+// page, shifting each element's position, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Red Rotated Text Stamp to PDF Page 3
+//
+// The example loads a PDF, creates a TextStamp with a red foreground color and a 30‑degree
+// rotation, adds it to page 3, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

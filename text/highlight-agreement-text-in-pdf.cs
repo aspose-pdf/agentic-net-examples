@@ -1,3 +1,10 @@
+// Highlight "Agreement" Text in PDF
+//
+// Shows how to load a PDF, search for the phrase "Agreement", apply an orange foreground color to
+// each match, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

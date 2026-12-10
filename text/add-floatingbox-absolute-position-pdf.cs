@@ -1,3 +1,10 @@
+// Add Absolutely Positioned FloatingBox to PDF
+//
+// The example loads an existing PDF, creates a FloatingBox with absolute positioning, sets its left
+// and top coordinates, adds a text fragment, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

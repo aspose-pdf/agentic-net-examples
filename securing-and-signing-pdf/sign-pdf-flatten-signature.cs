@@ -1,3 +1,10 @@
+// Sign PDF and Flatten Signature Appearance
+//
+// Demonstrates how to add a digital signature to a PDF, apply a PKCS#7 certificate, and flatten the
+// signature appearance so it cannot be edited.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

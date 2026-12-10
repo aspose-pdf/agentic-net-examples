@@ -1,3 +1,10 @@
+// Remove Hidden Data from PDF While Preserving Form Fields
+//
+// The example loads a PDF, configures hidden‑data sanitization to strip all hidden information but
+// keeps form fields intact, and saves the sanitized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Table to PDF and Retrieve Its Width
+//
+// Demonstrates loading an existing PDF, inserting a simple two‑column table, obtaining the table's
+// width with GetWidth(), and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

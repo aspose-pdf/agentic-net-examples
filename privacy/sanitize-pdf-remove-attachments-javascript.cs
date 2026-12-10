@@ -1,3 +1,10 @@
+// Sanitize PDF by Removing Attachments and JavaScript
+//
+// Loads a PDF, configures hidden‑data sanitization to strip both embedded attachments and
+// JavaScript/actions, then saves the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add FreeText Annotation with Border to PDF
+//
+// The example loads an existing PDF, creates a FreeText annotation with custom appearance and a
+// rectangular border, adds it to the first page, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

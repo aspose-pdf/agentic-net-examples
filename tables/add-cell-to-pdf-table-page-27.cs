@@ -1,3 +1,10 @@
+// Insert a New Cell into an Existing PDF Table
+//
+// Demonstrates how to open a PDF, extract a table from page 27 using TableAbsorber, add a new cell
+// to the table, replace the original table, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

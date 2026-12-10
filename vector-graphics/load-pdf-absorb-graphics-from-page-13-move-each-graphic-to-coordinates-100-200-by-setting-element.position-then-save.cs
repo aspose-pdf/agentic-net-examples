@@ -1,3 +1,8 @@
+// Load Pdf Absorb Graphics From Page 13 Move Each Graphic To Coordinates 100 200 By Setting
+// Element.Position Then Save
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Drawing.Imaging;

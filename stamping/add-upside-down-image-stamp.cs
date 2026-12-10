@@ -1,3 +1,10 @@
+// Add Upside-Down Image Stamp to PDF Page
+//
+// Demonstrates how to place an image stamp on a PDF page and rotate it 180 degrees so it appears
+// upside‑down using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 

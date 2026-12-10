@@ -1,3 +1,10 @@
+// Create PDF Signature with SHA‑384 Digest
+//
+// Demonstrates how to add a visible PKCS#7 signature field to a PDF and configure the signature to
+// use the SHA‑384 digest algorithm via Aspose.Pdf's TimestampSettings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

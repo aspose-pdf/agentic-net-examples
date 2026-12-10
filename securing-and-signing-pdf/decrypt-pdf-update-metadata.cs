@@ -1,3 +1,10 @@
+// Decrypt PDF with Owner Password and Update Metadata
+//
+// Demonstrates opening an encrypted PDF using the owner password, removing its encryption,
+// modifying document metadata (title, author, subject, keywords), and saving the updated file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;               // Core Aspose.Pdf namespace

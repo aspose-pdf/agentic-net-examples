@@ -1,3 +1,10 @@
+// Add Auto-Fit Table with Padding to PDF
+//
+// Demonstrates loading an existing PDF, creating a table whose columns automatically fit the page
+// width, applying a 2‑point cell padding, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

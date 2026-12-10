@@ -1,3 +1,10 @@
+// Create PDF Portfolio with Embedded Files and Descriptions
+//
+// Demonstrates how to build a PDF portfolio, embed multiple files with distinct descriptions, and
+// save the result as a single PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

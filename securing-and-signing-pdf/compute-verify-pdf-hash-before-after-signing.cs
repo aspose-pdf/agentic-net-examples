@@ -1,3 +1,10 @@
+// Compute and Verify PDF Hash Before and After Signing
+//
+// Demonstrates how to calculate a SHA‑256 hash of a PDF, apply a digital signature with Aspose.Pdf,
+// then recompute the hash to confirm that signing altered the file while preserving integrity.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

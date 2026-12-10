@@ -1,3 +1,10 @@
+// Add Text Stamp with Left Horizontal Alignment to Page 3
+//
+// Loads a PDF, creates a TextStamp with left horizontal alignment (optionally right text
+// alignment), adds it to page 3, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert SVG Image into a PDF Table with Tagged Content
+//
+// Demonstrates loading a PDF, creating a tagged table, and embedding an SVG image inside a table
+// cell, then saving the updated PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

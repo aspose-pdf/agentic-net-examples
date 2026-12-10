@@ -1,3 +1,10 @@
+// Remove All Text from Page 3 of a PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, iterating the content stream of page 3, deleting all
+// ShowText operators to strip visible text, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

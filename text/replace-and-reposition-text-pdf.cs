@@ -1,3 +1,10 @@
+// Replace and Reposition Text in a PDF
+//
+// Demonstrates loading a PDF, finding a specific text string, replacing it, moving it to a new
+// position, and saving the updated document using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

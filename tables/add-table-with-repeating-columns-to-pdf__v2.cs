@@ -1,3 +1,11 @@
+// Add Table with Repeating Columns to PDF
+//
+// Demonstrates how to load a PDF, enable tagged content, create a table element with the first
+// three columns set to repeat on each page, populate header and body rows, and save the modified
+// document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

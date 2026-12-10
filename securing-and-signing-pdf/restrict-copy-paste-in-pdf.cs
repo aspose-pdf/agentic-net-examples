@@ -1,3 +1,10 @@
+// Restrict Copy‑Paste in PDF with AES‑256 Encryption
+//
+// Demonstrates how to apply a security handler that disables copy‑paste by encrypting a PDF with
+// AES‑256 and setting specific permissions.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

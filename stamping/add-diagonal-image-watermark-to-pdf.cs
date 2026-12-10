@@ -1,3 +1,10 @@
+// Add Diagonal Image Watermark to PDF
+//
+// Demonstrates how to apply a rotated image stamp as a diagonal watermark on each page of a PDF
+// using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

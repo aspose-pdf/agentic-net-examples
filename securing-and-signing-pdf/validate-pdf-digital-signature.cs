@@ -1,3 +1,10 @@
+// Validate Detached PKCS#7 Signature and Certificate Chain for a PDF
+//
+// Shows how to verify a detached PKCS#7 signature on a PDF file and examine the signer's
+// certificate chain using .NET cryptography classes.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography;

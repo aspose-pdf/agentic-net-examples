@@ -1,3 +1,10 @@
+// Add Tab Stops to a TextFragment in a PDF
+//
+// Demonstrates loading a PDF, defining TabStops with alignment and leader types, applying them to a
+// TextFragment, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

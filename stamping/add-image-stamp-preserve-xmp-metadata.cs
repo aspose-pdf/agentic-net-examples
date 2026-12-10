@@ -1,3 +1,10 @@
+// Add Image Stamp While Preserving XMP Metadata
+//
+// Demonstrates loading a PDF, extracting its XMP metadata, applying an image stamp to every page,
+// and then restoring the original metadata before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

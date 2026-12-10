@@ -1,3 +1,10 @@
+// Add Table with Bold HTML Cell to PDF
+//
+// Loads an existing PDF, creates a tagged table, embeds an HTML paragraph with bold text in the
+// third header cell, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

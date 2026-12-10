@@ -1,3 +1,10 @@
+// Add Styled Text with Embedded OTF Font to PDF
+//
+// Demonstrates loading a PDF, embedding a custom OTF font, applying it to a TextFragment with
+// styling, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

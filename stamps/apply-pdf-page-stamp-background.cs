@@ -1,3 +1,10 @@
+// Apply PDF Page Stamp as Background to a Specific Page
+//
+// Demonstrates loading a PDF, creating a PdfPageStamp from another PDF, setting it as a background,
+// and applying it to a chosen page before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

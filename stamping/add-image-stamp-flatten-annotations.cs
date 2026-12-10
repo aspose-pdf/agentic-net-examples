@@ -1,3 +1,10 @@
+// Add Image Stamp and Flatten Annotations to Create Read‑Only PDF
+//
+// Demonstrates how to stamp an image onto every page of a PDF and then flatten all annotations so
+// the result becomes a read‑only document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

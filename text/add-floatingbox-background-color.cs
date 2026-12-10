@@ -1,3 +1,10 @@
+// Add FloatingBox with Background Color and Vertical Alignment to PDF
+//
+// The example loads an existing PDF, creates a FloatingBox with a light‑gray background and
+// centered vertical alignment, adds text to it, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

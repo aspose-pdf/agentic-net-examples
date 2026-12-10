@@ -1,3 +1,10 @@
+// List PDF Signature Field Names
+//
+// Loads a PDF document, extracts the names of all signature fields using Aspose.Pdf, and writes the
+// list to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

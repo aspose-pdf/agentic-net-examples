@@ -1,3 +1,10 @@
+// Add Footer Image to Specific PDF Page
+//
+// Loads a PDF, places a footer image on page 4 using an ImageStamp with X/Y indents, and saves the
+// modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

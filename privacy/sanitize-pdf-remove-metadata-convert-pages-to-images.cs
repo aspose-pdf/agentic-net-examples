@@ -1,3 +1,10 @@
+// Sanitize PDF by Removing Metadata and Converting Pages to Images
+//
+// Loads a PDF, removes all document and XMP metadata, rasterizes each page to a 150 DPI PNG image,
+// clears annotations, and saves the sanitized PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

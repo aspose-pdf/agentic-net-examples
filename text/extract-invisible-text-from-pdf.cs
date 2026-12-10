@@ -1,3 +1,10 @@
+// Extract Invisible Text from PDF
+//
+// Demonstrates how to add an invisible TextFragment to a PDF, save the document, and then extract
+// only those hidden text fragments to a plain‑text file using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

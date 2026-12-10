@@ -1,3 +1,10 @@
+// Add Page Stamp to PDF and Export as Image
+//
+// Demonstrates loading a PDF, applying a PdfPageStamp to page 9 with custom height and background
+// settings, saving the modified document, and rendering the stamped page to a PNG image.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Place Image Stamp with Custom Coordinates
+//
+// Shows how to add an image stamp to each page of a PDF at specific X and Y positions using
+// Aspose.Pdf, with optional opacity and background settings.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

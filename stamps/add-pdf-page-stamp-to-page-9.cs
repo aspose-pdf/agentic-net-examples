@@ -1,3 +1,10 @@
+// Add PDF Page Stamp to Page 9
+//
+// Demonstrates loading a PDF, creating a PdfPageStamp from another PDF, setting its height, and
+// applying it to the ninth page of the target document before saving.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Add Confidential Text Stamp to PDF Page
+//
+// Demonstrates loading a PDF, creating a TextStamp with the text "Confidential" in Arial font, and
+// applying it to the first page before saving the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

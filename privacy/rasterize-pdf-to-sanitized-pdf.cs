@@ -1,3 +1,10 @@
+// Rasterize PDF Pages and Save Sanitized PDF
+//
+// Loads a PDF, rasterizes each page to a JPEG image at 200 DPI, embeds the images into a new PDF,
+// and saves the resulting sanitized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

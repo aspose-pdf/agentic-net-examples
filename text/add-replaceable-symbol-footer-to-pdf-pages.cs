@@ -1,3 +1,10 @@
+// Add Replaceable Symbol Footer to PDF Pages
+//
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, add a TextStamp containing
+// the replaceable symbol $p as a footer, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Insert HTML Fragment into PDF
+//
+// Shows how to load a PDF with Aspose.Pdf, create an HtmlFragment from HTML markup, add it to a
+// page's paragraph collection, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

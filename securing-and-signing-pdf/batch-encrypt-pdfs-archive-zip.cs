@@ -1,3 +1,10 @@
+// Batch Encrypt PDFs and Create ZIP Archive
+//
+// Shows how to encrypt multiple PDF files with unique passwords using Aspose.Pdf and bundle the
+// encrypted PDFs and a password list into a ZIP file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.IO.Compression;

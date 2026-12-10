@@ -1,3 +1,10 @@
+// Add Left-Aligned Top Text Stamp to PDF Page 5
+//
+// Loads a PDF, creates a TextStamp with left horizontal and top vertical alignment (optionally
+// justified), adds it to page 5, and saves the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Set Column Widths for a FloatingBox in a PDF
+//
+// Demonstrates loading a PDF, creating a FloatingBox, defining column widths via
+// ColumnInfo.ColumnWidths, adding a text fragment, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

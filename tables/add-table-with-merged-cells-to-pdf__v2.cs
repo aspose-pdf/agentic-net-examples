@@ -1,3 +1,10 @@
+// Add Table with Merged Cells to PDF
+//
+// Demonstrates loading a PDF, creating a table, merging the first cell across two columns using
+// Cell.ColSpan, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Batch Encrypt and Digitally Sign PDFs
+//
+// Demonstrates how to encrypt multiple PDF files with AES‑256 and then apply a PKCS#7 digital
+// signature to each encrypted document in a batch process.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

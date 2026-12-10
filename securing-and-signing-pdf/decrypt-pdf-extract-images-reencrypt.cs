@@ -1,3 +1,11 @@
+// Decrypt PDF, Extract Images, and Re‑encrypt with New Owner Password
+//
+// The example opens an encrypted PDF using a user password, decrypts it, extracts all embedded
+// images to a folder, and then re‑encrypts the document with a new owner password while preserving
+// the original user password.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

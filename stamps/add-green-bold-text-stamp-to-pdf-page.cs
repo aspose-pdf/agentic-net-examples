@@ -1,3 +1,10 @@
+// Add Green Bold Text Stamp to PDF Page
+//
+// Loads a PDF, creates a bold green TextStamp (simulating a stroke effect) and adds it to page 3,
+// then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

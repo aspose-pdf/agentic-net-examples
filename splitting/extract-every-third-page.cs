@@ -1,3 +1,10 @@
+// Extract Every Third Page from a PDF
+//
+// Shows how to iterate through a PDF, copy each third page into a new document, and save the
+// resulting PDF using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

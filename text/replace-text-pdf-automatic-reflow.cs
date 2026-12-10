@@ -1,3 +1,10 @@
+// Replace Text in PDF with Automatic Reflow
+//
+// Shows how to load a PDF, search for a specific string, replace it, let Aspose.Pdf automatically
+// re‑arrange surrounding objects, and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

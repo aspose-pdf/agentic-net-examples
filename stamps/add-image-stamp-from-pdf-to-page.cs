@@ -1,3 +1,10 @@
+// Add Image Stamp from External PDF to a Specific Page
+//
+// Demonstrates loading a PDF, rendering a page from another PDF as an image, creating an ImageStamp
+// with a custom height, and applying it to page 6 of the target document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

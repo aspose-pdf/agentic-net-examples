@@ -1,3 +1,10 @@
+// Validate PDF Signature Revocation Using CRL Distribution Points
+//
+// Demonstrates how to extract a signing certificate from a PDF signature field and verify its
+// revocation status by building a certificate chain with online CRL checking using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

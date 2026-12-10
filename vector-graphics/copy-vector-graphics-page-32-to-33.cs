@@ -1,3 +1,10 @@
+// Copy Vector Graphics from Page 32 to Page 33
+//
+// Demonstrates how to absorb vector graphics (XForm objects) from one PDF page and add them to
+// another page using Aspose.Pdf, then save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

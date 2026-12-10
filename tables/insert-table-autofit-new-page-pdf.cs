@@ -1,3 +1,10 @@
+// Insert Table with AutoFit and New Page into PDF
+//
+// Demonstrates loading an existing PDF, creating a table whose columns auto‑fit to the window,
+// placing the table on a new page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

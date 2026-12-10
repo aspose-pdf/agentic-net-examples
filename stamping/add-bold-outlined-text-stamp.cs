@@ -1,3 +1,10 @@
+// Add Bold Outline Text Stamp to PDF
+//
+// Shows how to place a text stamp with a simulated bold outline on every page of a PDF using
+// Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

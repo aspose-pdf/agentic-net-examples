@@ -1,3 +1,10 @@
+// Extract Signature Field Metadata from PDF
+//
+// Shows how to open a PDF with Aspose.Pdf, locate signature form fields, and read their metadata
+// such as signer name, reason, location, date and validation status.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

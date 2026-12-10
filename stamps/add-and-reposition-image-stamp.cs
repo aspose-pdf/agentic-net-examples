@@ -1,3 +1,10 @@
+// Add and Reposition Image Stamp on PDF Page
+//
+// Shows how to load a PDF, add an image stamp to a specific page, assign an identifier to the
+// stamp, and then move the stamp to a new location using Aspose.Pdf.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

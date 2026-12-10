@@ -1,3 +1,10 @@
+// Replace Table Cell Content Using TableAbsorber
+//
+// Demonstrates how to open a PDF, absorb a table on a specific page, replace each cell's text with
+// custom fragments, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

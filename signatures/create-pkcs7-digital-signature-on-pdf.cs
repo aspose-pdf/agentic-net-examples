@@ -1,3 +1,10 @@
+// Create PKCS#7 Digital Signature on PDF Page Using Aspose.Pdf
+//
+// Demonstrates loading a PDF, adding a signature field on the second page, signing it with a PKCS#7
+// certificate from a .pfx file, and saving the signed document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Signatures), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

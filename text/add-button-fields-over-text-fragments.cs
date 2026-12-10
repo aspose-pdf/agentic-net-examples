@@ -1,3 +1,10 @@
+// Add Button Fields Over Text Fragments in PDF
+//
+// Loads a PDF, extracts each text fragment with its position, and creates a button field over the
+// fragment rectangle with the fragment text as a tooltip, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

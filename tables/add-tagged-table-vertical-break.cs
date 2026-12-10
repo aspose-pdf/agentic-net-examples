@@ -1,3 +1,10 @@
+// Add Tagged Table with Vertical Break to PDF
+//
+// Demonstrates loading a PDF, creating a tagged table, setting its break behavior to keep vertical
+// content on the same page, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

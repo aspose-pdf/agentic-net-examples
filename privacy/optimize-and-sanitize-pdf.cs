@@ -1,3 +1,10 @@
+// Optimize and Sanitize PDF with Image Compression
+//
+// Shows how to load a PDF, enable all optimization options, lower image quality for higher
+// compression, remove private information and metadata, and save the sanitized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Validate PDF Signature and Verify Timestamp Within Certificate Validity
+//
+// Loads a signed PDF, verifies each digital signature, extracts the signing certificate, and checks
+// that the signing timestamp falls inside the certificate's validity period.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;

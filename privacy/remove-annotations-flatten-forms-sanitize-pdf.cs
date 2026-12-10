@@ -1,3 +1,10 @@
+// Remove Annotations, Flatten Forms, and Sanitize PDF
+//
+// Loads a PDF, clears all annotations, flattens form fields into static content, sanitizes hidden
+// data, and saves the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

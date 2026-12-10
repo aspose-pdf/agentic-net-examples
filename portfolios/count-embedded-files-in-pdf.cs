@@ -1,3 +1,10 @@
+// Count Embedded Files in PDF
+//
+// Shows how to retrieve the EmbeddedFileCollection from a PDF using Aspose.Pdf, count the embedded
+// files, and write the count to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

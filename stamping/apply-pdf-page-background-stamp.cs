@@ -1,3 +1,10 @@
+// Apply PDF Page as Background Stamp
+//
+// Demonstrates how to render a page from one PDF to an image and use it as a background stamp for
+// every page of another PDF document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

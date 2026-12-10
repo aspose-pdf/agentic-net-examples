@@ -1,3 +1,10 @@
+// Sanitize PDF and Apply High Image Compression
+//
+// Loads a PDF, aggressively compresses embedded images, removes search index and private
+// information, and saves the sanitized document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,11 @@
+// Download PDF, Add Placeholder Signature Field, and Save
+//
+// The example downloads a PDF from a URL, loads it with Aspose.Pdf, creates a signature field
+// placeholder on the first page, and saves the modified document to a local folder representing
+// Azure Blob storage.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Net.Http;

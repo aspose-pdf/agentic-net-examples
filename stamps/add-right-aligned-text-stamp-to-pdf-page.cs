@@ -1,3 +1,10 @@
+// Add Right-Aligned Text Stamp to PDF Page
+//
+// The example loads a PDF, creates a TextStamp with right alignment, 22‑point maroon font, places
+// it on page 5, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

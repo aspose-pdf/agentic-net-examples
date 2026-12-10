@@ -1,3 +1,10 @@
+// Replace Text in PDF Using TextFragmentAbsorber
+//
+// Demonstrates loading a PDF, locating all occurrences of a word with TextFragmentAbsorber,
+// replacing the text, and saving the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

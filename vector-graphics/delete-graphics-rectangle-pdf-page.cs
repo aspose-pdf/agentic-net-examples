@@ -1,3 +1,10 @@
+// Delete Graphics Within a Rectangle on a PDF Page
+//
+// Demonstrates how to load a PDF, absorb all vector graphics on page 25, identify those
+// intersecting a specified rectangle, delete the matching graphics, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Vector graphics), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

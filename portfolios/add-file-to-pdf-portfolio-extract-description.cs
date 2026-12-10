@@ -1,3 +1,10 @@
+// Add File to PDF Portfolio and Extract Its Description
+//
+// Demonstrates how to embed a file into a PDF portfolio using Aspose.Pdf, assign a description, and
+// then read that description back and write it to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

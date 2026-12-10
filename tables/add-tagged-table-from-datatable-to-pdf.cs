@@ -1,3 +1,10 @@
+// Add Tagged Table from DataTable to PDF with Repeating Header
+//
+// The example loads an existing PDF, creates a tagged table using a DataTable with 8 rows and 3
+// columns, sets the header row to repeat on each page, and saves the modified PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Data;

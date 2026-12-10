@@ -1,3 +1,10 @@
+// Add Table with Cell Borders to PDF
+//
+// Demonstrates loading an existing PDF, creating a table, setting a uniform 1‑point border on all
+// cells, inserting the table into the first page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

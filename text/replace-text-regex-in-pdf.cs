@@ -1,3 +1,10 @@
+// Replace Text Matching Regex in PDF
+//
+// Demonstrates loading a PDF with Aspose.Pdf, searching for whole‑word occurrences of "ABC" using a
+// regular expression, replacing each match with "XYZ", and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

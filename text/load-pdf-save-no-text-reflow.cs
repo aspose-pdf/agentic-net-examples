@@ -1,3 +1,10 @@
+// Load PDF and Save Without Text Reflow
+//
+// Demonstrates loading a PDF with Aspose.Pdf, relying on the default setting that disables text
+// reflow across pages, and saving the unchanged document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Signature Image from PDF Signature Field
+//
+// Loads a signed PDF, retrieves the normal appearance XForm of the first signature field, renders
+// it to a temporary one‑page PDF, and saves the rendered image as a PNG file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

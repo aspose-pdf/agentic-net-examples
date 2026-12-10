@@ -1,3 +1,10 @@
+// Rotate Multi-line TextStamp on PDF Page 4
+//
+// Loads a PDF, creates a multi-line TextStamp, rotates it 30 degrees, centers it on page 4, and
+// saves the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

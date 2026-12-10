@@ -1,3 +1,10 @@
+// Add Table with SVG Image to PDF
+//
+// Demonstrates loading an existing PDF, creating a two‑column table, inserting an SVG image into
+// the second cell, and saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

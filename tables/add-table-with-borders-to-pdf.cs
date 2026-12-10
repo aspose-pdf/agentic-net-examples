@@ -1,3 +1,10 @@
+// Add Table with Borders to PDF
+//
+// Shows how to load an existing PDF, create a table, set a default cell border using BorderInfo,
+// insert the table into the first page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

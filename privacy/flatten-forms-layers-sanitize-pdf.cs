@@ -1,3 +1,10 @@
+// Flatten Forms and Layers and Sanitize PDF
+//
+// Loads a PDF, flattens interactive form fields and optional content layers, removes embedded
+// files, sanitizes hidden data such as JavaScript, and saves the cleaned document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Extract Even Pages from PDF
+//
+// Demonstrates iterating through a PDF, selecting even‑numbered pages, adding them to a new
+// Document, and saving the resulting PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Splitting), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

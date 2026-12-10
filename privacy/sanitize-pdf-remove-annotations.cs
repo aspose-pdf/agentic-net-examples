@@ -1,3 +1,10 @@
+// Sanitize PDF by Removing Annotations
+//
+// Loads a PDF, configures hidden‑data sanitization to strip all annotations, sanitizes the
+// document, and saves the cleaned PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

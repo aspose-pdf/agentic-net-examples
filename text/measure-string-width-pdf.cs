@@ -1,3 +1,10 @@
+// Measure String Width in PDF with Aspose.Pdf
+//
+// Shows how to load a PDF, locate a font, measure the width of a string at a given font size, and
+// write the measured value to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

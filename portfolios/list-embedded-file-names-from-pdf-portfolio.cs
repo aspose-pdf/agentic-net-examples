@@ -1,3 +1,10 @@
+// List Embedded File Names from PDF Portfolio
+//
+// Demonstrates how to open a PDF portfolio, enumerate its embedded files, and write each file's
+// name to a text file.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

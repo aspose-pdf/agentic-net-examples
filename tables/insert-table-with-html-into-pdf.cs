@@ -1,3 +1,10 @@
+// Insert Table with HTML Content into PDF
+//
+// Demonstrates loading an existing PDF, creating a table, adding plain text and HTML fragments to
+// cells, and saving the modified document using Aspose.Pdf for .NET.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

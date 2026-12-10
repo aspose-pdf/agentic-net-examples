@@ -1,3 +1,10 @@
+// Extract Text Fragments Matching a Phrase from PDF
+//
+// Loads a PDF, searches for a specific phrase using TextFragmentAbsorber, writes each matching
+// fragment to a text file, and saves the (unchanged) PDF.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

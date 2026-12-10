@@ -1,3 +1,10 @@
+// Add Text Stamp to Page 3 of a PDF
+//
+// Demonstrates loading a PDF, creating a teal-colored TextStamp with left‑horizontal and
+// middle‑vertical alignment, adding it to the third page, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

@@ -1,3 +1,10 @@
+// Scale Image Stamp to Full Page Width in PDF
+//
+// Demonstrates how to add an image stamp to each page of a PDF, scaling it to the page width while
+// preserving the image's aspect ratio.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf; // ImageStamp is in this namespace

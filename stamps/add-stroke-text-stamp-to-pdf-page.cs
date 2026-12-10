@@ -1,3 +1,10 @@
+// Add Stroke Text Stamp to PDF Page
+//
+// Demonstrates loading a PDF, creating a TextStamp with Calibri font, size 16 and stroke rendering,
+// placing it on page 2, and saving the result.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

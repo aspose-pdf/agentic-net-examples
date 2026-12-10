@@ -1,3 +1,10 @@
+// Add Text Stamp to Page 6 of a PDF
+//
+// Demonstrates loading a PDF, creating a TextStamp of size 200x100, placing it on page 6, and
+// saving the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

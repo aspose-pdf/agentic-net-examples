@@ -1,3 +1,10 @@
+// Batch Decrypt Password-Protected PDFs Using a Lookup Table
+//
+// Demonstrates iterating over a folder of encrypted PDFs, trying a list of possible passwords,
+// decrypting each with Aspose.Pdf, and saving the unprotected files.
+//
+// Aspose.PDF for .NET 26.11.0 example (Securing and signing PDF), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Collections.Generic;

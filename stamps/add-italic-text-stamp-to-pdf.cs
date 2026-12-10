@@ -1,3 +1,10 @@
+// Add Italic Text Stamp to PDF Page
+//
+// Loads a PDF, creates a TextStamp with italic styling (simulated outline) and adds it to the first
+// page, then saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

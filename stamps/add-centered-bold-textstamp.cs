@@ -1,3 +1,10 @@
+// Add Centered Bold TextStamp to PDF Page
+//
+// Shows how to load a PDF, create a TextStamp with bold 26‑point Arial text centered on the page,
+// add it to the first page, and save the document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

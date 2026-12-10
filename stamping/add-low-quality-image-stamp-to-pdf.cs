@@ -1,3 +1,10 @@
+// Add Low‑Quality Image Stamp to PDF Pages
+//
+// Shows how to apply a low‑quality (10 % JPEG) image stamp to every page of a PDF using Aspose.Pdf,
+// which helps improve performance on large documents.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamping), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

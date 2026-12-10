@@ -1,3 +1,10 @@
+// Add Text Stamp to Page 4 with Right‑Bottom Alignment
+//
+// Loads a PDF, creates a TextStamp aligned to the right‑bottom corner (centered text), adds it to
+// page 4, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

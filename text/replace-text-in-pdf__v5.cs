@@ -1,3 +1,10 @@
+// Replace Text in PDF Using Aspose.Pdf
+//
+// Shows how to load a PDF, locate the exact string "Version 1.0" with TextFragmentAbsorber, replace
+// it with "Version 2.0", and save the updated document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Text), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

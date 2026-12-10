@@ -1,3 +1,10 @@
+// Remove Tables from a Specific PDF Page
+//
+// Demonstrates how to open a PDF, detect tables on page four using TableAbsorber, copy the tables
+// to an array, remove them from the page, and save the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Tables), compile-tested before publishing.
+
 using System;
 using System.IO;
 using System.Linq;

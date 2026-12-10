@@ -1,3 +1,10 @@
+// Add Rotated Georgia Text Stamp to PDF Page
+//
+// The example loads a PDF, creates a TextStamp with Georgia font, dark blue color, rotates it 10
+// degrees, adds it to page 2, and saves the modified document.
+//
+// Aspose.PDF for .NET 26.11.0 example (Stamps), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

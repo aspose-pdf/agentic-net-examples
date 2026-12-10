@@ -1,3 +1,10 @@
+// Delete All Embedded Files from PDF Portfolio
+//
+// Shows how to remove every embedded file from a PDF portfolio using the EmbeddedFiles collection
+// and save the resulting empty portfolio.
+//
+// Aspose.PDF for .NET 26.11.0 example (Portfolios), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;

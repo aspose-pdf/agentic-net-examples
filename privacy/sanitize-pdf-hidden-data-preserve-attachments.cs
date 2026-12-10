@@ -1,3 +1,10 @@
+// Sanitize PDF Hidden Data While Preserving Attachments
+//
+// Loads a PDF, configures hidden‑data sanitization to keep attachments, sanitizes the document, and
+// saves the cleaned file. Demonstrates using Aspose.Pdf's HiddenDataSanitizer with custom options.
+//
+// Aspose.PDF for .NET 26.11.0 example (Privacy), compile-tested before publishing.
+
 using System;
 using System.IO;
 using Aspose.Pdf;
