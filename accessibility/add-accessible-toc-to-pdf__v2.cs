@@ -1,9 +1,9 @@
 // Add Accessible Table of Contents to PDF
 //
-// Demonstrates how to create a tagged PDF, add a new page with a visible TOC title, build a
-// hierarchical accessible structure using Div and Header elements, and save the updated document.
+// Shows how to insert a visual Table of Contents page, create a tagged structure tree with
+// hierarchical headings, and save the PDF for accessibility using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,65 +25,67 @@ class Program
             return;
         }
 
-        // Open the existing PDF
+        // Load the existing PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document is tagged (creates a tagged structure if missing)
+            // Access the tagged content interface
             ITaggedContent taggedContent = doc.TaggedContent;
+
+            // Set language and title for accessibility (write‑only setters)
             taggedContent.SetLanguage("en-US");
             taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
             // -----------------------------------------------------------------
-            // 1. Add a new page that will hold the Table of Contents (TOC)
+            // 1. Create a new page that will hold the visual Table of Contents
             // -----------------------------------------------------------------
-            Page tocPage = doc.Pages.Add();
+            Page tocPage = doc.Pages.Add(); // adds as the last page
+            // Simple margin for readability
+            tocPage.PageInfo.Margin = new MarginInfo { Top = 20, Bottom = 20, Left = 20, Right = 20 };
 
-            // Add a visible title on the page
-            TextFragment tocTitle = new TextFragment("Table of Contents")
+            // Add a heading text fragment to the page
+            TextFragment tocHeader = new TextFragment("Table of Contents")
             {
-                // Simple formatting for the title
                 TextState = { FontSize = 20, FontStyle = FontStyles.Bold }
             };
-            tocPage.Paragraphs.Add(tocTitle);
+            tocPage.Paragraphs.Add(tocHeader);
 
             // -----------------------------------------------------------------
             // 2. Build the logical structure for the TOC
             // -----------------------------------------------------------------
-            // Root element of the existing tagged structure
-            StructureElement root = taggedContent.RootElement; // no cast needed
+            // Root element of the tagged structure tree
+            var root = taggedContent.RootElement;
 
             // Create a container (Div) for the TOC entries
             DivElement tocDiv = taggedContent.CreateDivElement();
-            tocDiv.AlternativeText = "Accessible table of contents";
-            root.AppendChild(tocDiv); // attach to the document's structure tree
+            // Use ActualText to set the visible text of the Div element (DivElement has no SetText method)
+            tocDiv.ActualText = "Table of Contents";
+            root.AppendChild(tocDiv); // attach to the document's root
 
             // Example hierarchical headings
-            // H1 – Chapter 1
-            HeaderElement chapter1 = taggedContent.CreateHeaderElement(1);
-            chapter1.SetText("Chapter 1: Introduction");
-            tocDiv.AppendChild(chapter1);
+            // Level 1 heading
+            HeaderElement h1 = taggedContent.CreateHeaderElement(1);
+            h1.ActualText = "Chapter 1 – Introduction";
+            tocDiv.AppendChild(h1);
 
-            // H2 – Section 1.1
-            HeaderElement section11 = taggedContent.CreateHeaderElement(2);
-            section11.SetText("1.1 Overview");
-            tocDiv.AppendChild(section11);
+            // Level 2 heading under Chapter 1
+            HeaderElement h2 = taggedContent.CreateHeaderElement(2);
+            h2.ActualText = "1.1 Overview";
+            tocDiv.AppendChild(h2);
 
-            // H2 – Section 1.2
-            HeaderElement section12 = taggedContent.CreateHeaderElement(2);
-            section12.SetText("1.2 Background");
-            tocDiv.AppendChild(section12);
+            // Level 2 heading under Chapter 1
+            HeaderElement h2b = taggedContent.CreateHeaderElement(2);
+            h2b.ActualText = "1.2 Scope";
+            tocDiv.AppendChild(h2b);
 
-            // H1 – Chapter 2
-            HeaderElement chapter2 = taggedContent.CreateHeaderElement(1);
-            chapter2.SetText("Chapter 2: Methodology");
-            tocDiv.AppendChild(chapter2);
+            // Level 1 heading for Chapter 2
+            HeaderElement h1b = taggedContent.CreateHeaderElement(1);
+            h1b.ActualText = "Chapter 2 – Methodology";
+            tocDiv.AppendChild(h1b);
 
-            // H2 – Section 2.1
-            HeaderElement section21 = taggedContent.CreateHeaderElement(2);
-            section21.SetText("2.1 Data Collection");
-            tocDiv.AppendChild(section21);
-
-            // (Additional headings can be added in the same way)
+            // Level 2 heading under Chapter 2
+            HeaderElement h2c = taggedContent.CreateHeaderElement(2);
+            h2c.ActualText = "2.1 Data Collection";
+            tocDiv.AppendChild(h2c);
 
             // -----------------------------------------------------------------
             // 3. Save the modified PDF (no PreSave call required)
@@ -91,6 +93,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF with accessible TOC saved to '{outputPath}'.");
+        Console.WriteLine($"PDF with accessible Table of Contents saved to '{outputPath}'.");
     }
 }

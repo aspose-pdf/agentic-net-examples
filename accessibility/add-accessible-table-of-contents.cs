@@ -1,16 +1,16 @@
 // Add Accessible Table of Contents to PDF
 //
-// Shows how to create a visible Table of Contents page, build its logical structure using tagged
-// PDF elements, and save the PDF with an accessible TOC attached to the structure tree.
+// Shows how to insert a new page, create a tagged Table of Contents using Div and Paragraph
+// elements, set accessibility metadata, and save the PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Text; // TextFragment and related text classes
 
 class Program
 {
@@ -25,88 +25,50 @@ class Program
             return;
         }
 
-        // Open the existing PDF
+        // Load the existing PDF
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has a tagged content tree
+            // Insert a new page at the beginning for the Table of Contents
+            Page tocPage = doc.Pages.Insert(1);
+            // Add a visible title on the page (optional visual representation)
+            TextFragment pageTitle = new TextFragment("Table of Contents");
+            tocPage.Paragraphs.Add(pageTitle);
+
+            // Access the tagged content API
             ITaggedContent taggedContent = doc.TaggedContent;
             taggedContent.SetLanguage("en-US");
             taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Add a new page that will hold the Table of Contents
-            Page tocPage = doc.Pages.Add();
+            // Root of the logical structure tree
+            var root = taggedContent.RootElement;
 
-            // Visible TOC title
-            TextFragment titleTf = new TextFragment("Table of Contents");
-            titleTf.TextState.FontSize = 20;
-            titleTf.TextState.FontStyle = FontStyles.Bold;
-            tocPage.Paragraphs.Add(titleTf);
-
-            // Visible TOC entries (simple list)
-            string[] entries = new[]
-            {
-                "1. Introduction...........................................1",
-                "2. Chapter One...........................................5",
-                "   2.1 Section A...........................................6",
-                "   2.2 Section B...........................................8",
-                "3. Conclusion...........................................12"
-            };
-
-            foreach (string entry in entries)
-            {
-                TextFragment tf = new TextFragment(entry);
-                tf.TextState.FontSize = 12;
-                tocPage.Paragraphs.Add(tf);
-            }
-
-            // Build the logical structure for the TOC
-            var root = taggedContent.RootElement; // root of the tagged structure tree
-
-            // Container for the TOC (Div)
+            // Create a container (Div) for the TOC structure
             DivElement tocDiv = taggedContent.CreateDivElement();
-            // Use the Title property (DivElement does not have SetText)
-            tocDiv.Title = "Table of Contents";
+            // Div itself cannot hold text directly – add a ParagraphElement for the title
+            ParagraphElement divTitle = taggedContent.CreateParagraphElement();
+            divTitle.SetText("Table of Contents");
+            tocDiv.AppendChild(divTitle);
             root.AppendChild(tocDiv);
 
-            // Title element (Paragraph)
-            ParagraphElement titlePara = taggedContent.CreateParagraphElement();
-            titlePara.SetText("Table of Contents");
-            tocDiv.AppendChild(titlePara);
-
-            // First‑level and sub‑level entries (Paragraphs)
-            foreach (string entry in entries)
+            // Define TOC entries (title and nested sub‑entries)
+            string[] tocEntries = new[]
             {
-                bool isSubEntry = entry.StartsWith("   ");
-                ParagraphElement para = taggedContent.CreateParagraphElement();
-                para.SetText(entry.Trim());
+                "1 Introduction",
+                "2 Chapter One",
+                "   2.1 Section A",
+                "   2.2 Section B",
+                "3 Conclusion"
+            };
 
-                if (isSubEntry)
-                {
-                    // Find or create a sub‑list container (Div) inside the main TOC Div
-                    DivElement subDiv = null;
-                    foreach (Element child in tocDiv.ChildElements)
-                    {
-                        if (child is DivElement d && d.AlternativeText == "SubList")
-                        {
-                            subDiv = d;
-                            break;
-                        }
-                    }
-                    if (subDiv == null)
-                    {
-                        subDiv = taggedContent.CreateDivElement();
-                        subDiv.AlternativeText = "SubList";
-                        tocDiv.AppendChild(subDiv);
-                    }
-                    subDiv.AppendChild(para);
-                }
-                else
-                {
-                    tocDiv.AppendChild(para);
-                }
+            // Add each entry as a paragraph element under the TOC container
+            foreach (string entry in tocEntries)
+            {
+                ParagraphElement para = taggedContent.CreateParagraphElement();
+                para.SetText(entry);
+                tocDiv.AppendChild(para);
             }
 
-            // Save the updated PDF
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

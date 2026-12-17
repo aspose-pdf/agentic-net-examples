@@ -1,9 +1,9 @@
 // Set Table Cell Column Span in a Tagged PDF
 //
-// Demonstrates loading a tagged PDF, locating a table cell element, setting its ColSpan property,
-// and saving the updated document.
+// Loads a tagged PDF, locates a table cell in the logical structure, sets its ColSpan property,
+// updates the cell text, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,8 +15,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "tagged_input.pdf";
-        const string outputPath = "tagged_output.pdf";
+        const string inputPath  = "input_tagged.pdf";
+        const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -27,33 +27,45 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify that the document is tagged by checking TaggedContent for null
+            // Ensure the document is tagged (IsTagged property does not exist; use TaggedContent null‑check)
             if (doc.TaggedContent == null)
             {
-                Console.Error.WriteLine("The PDF is not tagged. Operation aborted.");
+                Console.WriteLine("The PDF is not a tagged PDF.");
                 return;
             }
 
             // Access the tagged content interface
             ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Get the root structure element (no cast required)
+            // Get the root of the structure tree
             StructureElement root = taggedContent.RootElement;
 
-            // Find the first table cell element (TH or TD) in the structure tree
-            // TableCellElement is the base type for TableTHElement and TableTDElement
-            var cells = root.FindElements<TableCellElement>(true);
-            if (cells.Count == 0)
+            // Find the first table element in the structure (recursive search)
+            var tables = root.FindElements<TableElement>(true);
+            if (tables.Count == 0)
             {
-                Console.Error.WriteLine("No table cell elements found in the tagged PDF.");
+                Console.WriteLine("No table elements found in the tagged PDF.");
                 return;
             }
 
-            // Example: set column span on the first cell found
-            TableCellElement firstCell = cells[0];
-            firstCell.ColSpan = 2; // Span across two columns
+            TableElement table = tables[0];
 
-            // Save the modified PDF (PDF format, no SaveOptions needed)
+            // Find the first table cell (TD or TH) inside the table
+            var cells = table.FindElements<TableCellElement>(true);
+            if (cells.Count == 0)
+            {
+                Console.WriteLine("No table cells found in the table.");
+                return;
+            }
+
+            // Example: set column span on the first cell
+            TableCellElement cell = cells[0];
+            cell.ColSpan = 2; // Span two columns
+
+            // Optionally update the cell text to reflect the change
+            cell.SetText("Spanned cell");
+
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

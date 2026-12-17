@@ -1,13 +1,14 @@
-// Add Caption to Image in Tagged PDF
+// Add Caption to Image Figure in Tagged PDF
 //
-// The example loads a PDF, verifies it has a logical structure, finds the first Figure (image)
-// element, creates a paragraph caption, inserts it as a child of the image tag, and saves the
-// updated document.
+// Loads a PDF, accesses its logical structure tree, creates a paragraph element as a caption,
+// inserts it as the first child of a FigureElement (image) to improve accessibility, and saves the
+// updated tagged PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
@@ -16,8 +17,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -27,38 +28,36 @@ class Program
 
         using (Document doc = new Document(inputPath))
         {
-            // Verify that the PDF contains a logical structure (tagged content)
-            if (doc.TaggedContent == null)
-            {
-                Console.WriteLine("Document is not tagged; no logical structure to modify.");
-                return;
-            }
-
+            // Access tagged content
             ITaggedContent tagged = doc.TaggedContent;
+            tagged.SetLanguage("en-US");
+            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Locate the first FigureElement (image tag) in the structure tree
-            FigureElement figure = null;
-            var figures = tagged.RootElement.FindElements<FigureElement>(true);
-            if (figures.Count > 0)
-                figure = figures[0];
+            // Root of the logical structure tree
+            StructureElement root = tagged.RootElement;
 
-            if (figure == null)
+            // Locate the first image tag (FigureElement) in the structure tree
+            FigureElement imageFigure = root.FindElements<FigureElement>(true).FirstOrDefault();
+
+            if (imageFigure != null)
             {
-                Console.WriteLine("No image (FigureElement) found in the document.");
-                return;
+                // Create a caption as a ParagraphElement
+                ParagraphElement caption = tagged.CreateParagraphElement();
+                caption.SetText("Figure 1: Sample image caption.");
+
+                // Insert the caption as the first child of the image figure
+                // InsertChild(Element element, int index) inserts at the specified position
+                imageFigure.InsertChild(caption, 0);
+            }
+            else
+            {
+                Console.WriteLine("No image tag (FigureElement) found in the document.");
             }
 
-            // Create a caption paragraph element
-            ParagraphElement caption = tagged.CreateParagraphElement();
-            caption.SetText("Figure 1: Sample image description.");
-
-            // Insert the caption as a child of the image tag (as the first child)
-            figure.InsertChild(caption, 0);
-
-            // Save the updated PDF
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with caption: {outputPath}");
+        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
     }
 }

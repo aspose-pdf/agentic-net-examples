@@ -1,9 +1,9 @@
 // Set Alternative Text for Images in a Tagged PDF
 //
-// Loads a PDF, verifies it is tagged, finds all image (Figure) elements in the logical structure
-// tree, assigns descriptive alternative text, and saves the updated document.
+// Loads a PDF, checks for tagged content, finds all image (FigureElement) objects, assigns a
+// descriptive alternative text, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,7 +17,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const string altText = "Descriptive alternative text for image";
+        const string altText = "Descriptive alternate text for image";
 
         if (!File.Exists(inputPath))
         {
@@ -25,28 +25,26 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // Verify the document is tagged; otherwise there is no structure tree to traverse
-            if (doc.TaggedContent == null)
+            // Access the tagged content (structure tree)
+            ITaggedContent tagged = doc.TaggedContent;
+            if (tagged == null)
             {
                 Console.WriteLine("Document is not tagged. No structure elements to process.");
                 doc.Save(outputPath);
                 return;
             }
 
-            // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
+            // Root element of the structure tree
+            StructureElement root = tagged.RootElement;
 
-            // Get the root of the logical structure tree (no cast required)
-            StructureElement root = taggedContent.RootElement;
+            // Recursively find all FigureElement objects (image elements)
+            var figures = root.FindElements<FigureElement>(true);
 
-            // Recursively find all FigureElement objects (image elements) in the structure
-            var figureElements = root.FindElements<FigureElement>(true);
-
-            // Set the AlternativeText for each found image element
-            foreach (FigureElement fig in figureElements)
+            // Set alternative text for each image element
+            foreach (FigureElement fig in figures)
             {
                 fig.AlternativeText = altText;
             }

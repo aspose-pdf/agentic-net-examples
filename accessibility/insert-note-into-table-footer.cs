@@ -1,9 +1,10 @@
-// Insert Note Element into Table Footer of Tagged PDF
+// Insert Note into Table Footer of Tagged PDF
 //
-// Demonstrates how to load a tagged PDF, create a table with a footer, add a Note element to the
-// footer, and save the updated document using Aspose.Pdf.
+// Loads a tagged PDF, locates or creates a table footer, adds a Note element inside the footer, and
+// saves the updated document. Demonstrates using Aspose.Pdf's tagged content API for accessibility
+// structures.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,47 +16,50 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input_tagged.pdf";
-        const string outputPath = "output_with_note.pdf";
+        const string inputPath = "input_tagged.pdf";
+        const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the tagged PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content API
-            ITaggedContent taggedContent = doc.TaggedContent;
+            // Access the tagged content of the document
+            ITaggedContent tagged = doc.TaggedContent;
 
-            // Ensure the document is tagged (Tagging can be added even if it wasn't)
-            // Set language and title (optional)
-            taggedContent.SetLanguage("en-US");
-            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+            // Attempt to locate an existing table footer (TableTFootElement)
+            TableTFootElement foot = null;
+            var footers = tagged.RootElement.FindElements<TableTFootElement>(true);
+            if (footers != null && footers.Count > 0)
+                foot = footers[0];
 
-            // Root of the logical structure tree
-            StructureElement root = taggedContent.RootElement;
+            if (foot == null)
+            {
+                // No existing footer found – create a new table with a footer
+                TableElement table = tagged.CreateTableElement();
+                table.AlternativeText = "Generated table with footer";
 
-            // Create a new table element and attach it to the root
-            TableElement table = taggedContent.CreateTableElement();
-            table.AlternativeText = "Sample data table with footer note";
-            root.AppendChild(table);
+                // Append the new table to the document root
+                StructureElement root = tagged.RootElement;
+                root.AppendChild(table);
 
-            // Create the table footer (TFoot) element
-            TableTFootElement tfoot = taggedContent.CreateTableTFootElement();
-            table.AppendChild(tfoot);
+                // Create the footer element and attach it to the table
+                foot = tagged.CreateTableTFootElement();
+                table.AppendChild(foot);
+            }
 
-            // Create a Note element, set its text, and add it to the footer
-            NoteElement note = taggedContent.CreateNoteElement();
-            note.SetText("This is a footnote placed in the table footer.");
-            tfoot.AppendChild(note);
+            // Create a Note element and insert it into the footer
+            NoteElement note = tagged.CreateNoteElement();
+            note.SetText("This is a note inside the table footer.");
+            foot.AppendChild(note);
 
-            // Save the modified PDF (default PDF format)
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with note element: {outputPath}");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

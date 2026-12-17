@@ -1,9 +1,9 @@
-// Extract Tagged PDF Structure Tree to XML
+// Export Tagged PDF Structure Tree to XML
 //
-// Shows how to obtain the root structure element of a tagged PDF and save the logical structure
-// tree as an XML file using Aspose.Pdf.
+// Loads a PDF, checks for tagged content, retrieves the root of the logical structure tree, and
+// saves that structure as an XML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,37 +15,37 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputXml = "structure.xml";
+        const string inputPdfPath = "input.pdf";
+        const string outputXmlPath = "structure.xml";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Verify that the PDF is tagged – Document.IsTagged does not exist, use TaggedContent null‑check
+            // Verify that the PDF contains a tagged structure
             if (doc.TaggedContent == null)
             {
-                Console.WriteLine("The document is not a tagged PDF.");
+                Console.WriteLine("The PDF is not tagged; no structure tree to export.");
                 return;
             }
 
             // Access the tagged content interface
-            ITaggedContent tagged = doc.TaggedContent;
-            // Obtain the root structure element of the tagged PDF
-            StructTreeRootElement structRoot = tagged.StructTreeRootElement;
+            ITaggedContent taggedContent = doc.TaggedContent;
 
-            // (Optional) you can work with structRoot here, e.g., inspect its children.
-            Console.WriteLine($"Root element has {structRoot.ChildElements.Count} child elements.");
+            // The root of the structure tree can be obtained if needed
+            StructTreeRootElement structRoot = taggedContent.StructTreeRootElement;
+            // (structRoot can be inspected here – e.g., structRoot.ChildElements.Count)
 
-            // Save the logical‑structure tree as an XML file
-            doc.Save(outputXml, new XmlSaveOptions());
+            // Save the structure tree as an XML file using XmlSaveOptions.
+            // XmlSaveOptions writes only the logical structure (tag tree) to the file.
+            doc.Save(outputXmlPath, new XmlSaveOptions());
         }
 
-        Console.WriteLine($"Structure tree XML saved to '{outputXml}'.");
+        Console.WriteLine($"Structure tree XML saved to '{outputXmlPath}'.");
     }
 }

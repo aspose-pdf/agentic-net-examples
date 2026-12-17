@@ -1,13 +1,14 @@
-// Move Paragraph Element Down by 20 Points
+// Move Paragraph Down and Update Tagged Structure
 //
-// Shows how to locate a ParagraphElement in a tagged PDF, shift its position 20 points lower using
-// AdjustPosition, and save the modified document.
+// Shows how to shift a paragraph 20 points down on a PDF page, adjust its Position, create a
+// corresponding ParagraphElement in the logical structure tree, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Text;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
 
@@ -16,7 +17,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_moved.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -27,30 +28,36 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content (logical structure) of the document
-            ITaggedContent taggedContent = doc.TaggedContent;
+            // Access tagged content (creates it if missing) and set basic properties
+            ITaggedContent tagged = doc.TaggedContent;
+            tagged.SetLanguage("en-US");
+            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Find the first ParagraphElement in the structure tree (recursive search)
-            var paragraphs = taggedContent.RootElement.FindElements<ParagraphElement>(true);
-            if (paragraphs.Count > 0)
-            {
-                ParagraphElement paragraph = paragraphs[0];
+            // Root element of the logical structure tree
+            StructureElement root = tagged.RootElement;
 
-                // Move the paragraph 20 points down using AdjustPosition with a top margin
-                paragraph.AdjustPosition(new PositionSettings
-                {
-                    Margin = new MarginInfo { Top = 20 }
-                });
-            }
-            else
+            // Work with the first page (Aspose.Pdf uses 1‑based indexing)
+            Page page = doc.Pages[1];
+
+            // Ensure the page contains at least one paragraph (TextFragment)
+            if (page.Paragraphs.Count > 0 && page.Paragraphs[1] is TextFragment tf)
             {
-                Console.WriteLine("No ParagraphElement found in the document.");
+                // Move the paragraph 20 points down (decrease Y coordinate)
+                Position oldPos = tf.Position;
+                tf.Position = new Position(oldPos.XIndent, oldPos.YIndent - 20);
+
+                // Create a new ParagraphElement representing this paragraph in the structure tree
+                ParagraphElement paraElem = tagged.CreateParagraphElement();
+                paraElem.SetText(tf.Text);
+
+                // Attach the paragraph element to the root of the structure tree
+                root.AppendChild(paraElem);
             }
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with moved paragraph: {outputPath}");
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

@@ -1,10 +1,9 @@
-// Insert Table with Header and Body into PDF Tagged Structure
+// Insert Paragraph into Table in a Tagged PDF
 //
-// Demonstrates how to load a PDF, access its tagged content, create a table element with header and
-// body rows using InsertChild, and save the updated document. This showcases building accessible
-// PDF structures programmatically.
+// Demonstrates how to enable auto‑tagging, locate or create a TableElement in a PDF's logical
+// structure, and insert a ParagraphElement as a child of the table before saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,52 +24,39 @@ class Program
             return;
         }
 
+        // Enable auto‑tagging *before* loading the document so that a TaggedContent tree is created.
+        AutoTaggingSettings.Default.EnableAutoTagging = true;
+
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content of the document
+            // The Document.IsTagged property does not exist. Use the TaggedContent property to determine tagging.
             ITaggedContent tagged = doc.TaggedContent;
+            if (tagged == null)
+            {
+                Console.Error.WriteLine("The PDF could not be tagged.");
+                return;
+            }
 
-            // Root element of the logical structure tree
-            StructureElement root = tagged.RootElement;
+            // Locate an existing TableElement; create one if none exists.
+            TableElement table = null;
+            var tables = tagged.RootElement.FindElements<TableElement>(true);
+            if (tables.Count > 0)
+                table = tables[0];
+            else
+            {
+                table = tagged.CreateTableElement();
+                table.AlternativeText = "Generated table";
+                tagged.RootElement.AppendChild(table);
+            }
 
-            // Create a new table element and add it to the root
-            TableElement table = tagged.CreateTableElement();
-            table.AlternativeText = "Sample data table";
-            root.AppendChild(table); // attach table to the root
+            // Create a new ParagraphElement to insert under the table.
+            ParagraphElement para = tagged.CreateParagraphElement();
+            para.SetText("Inserted paragraph under table.");
 
-            // ----- Build table header -----
-            TableTHeadElement thead = tagged.CreateTableTHeadElement();
-            TableTRElement headerRow = tagged.CreateTableTRElement();
-            TableTHElement th1 = tagged.CreateTableTHElement();
-            th1.SetText("Column A");
-            TableTHElement th2 = tagged.CreateTableTHElement();
-            th2.SetText("Column B");
+            // Insert the paragraph as the first child of the table (index 0 = beginning).
+            table.InsertChild(para, 0);
 
-            // Insert header row and header cells at specific positions
-            thead.InsertChild(headerRow, 0);   // first child of thead
-            headerRow.InsertChild(th1, 0);     // first cell
-            headerRow.InsertChild(th2, 1);     // second cell
-
-            // Attach header to the table
-            table.AppendChild(thead);
-
-            // ----- Build table body -----
-            TableTBodyElement tbody = tagged.CreateTableTBodyElement();
-            TableTRElement dataRow = tagged.CreateTableTRElement();
-            TableTDElement td1 = tagged.CreateTableTDElement();
-            td1.SetText("Value 1");
-            TableTDElement td2 = tagged.CreateTableTDElement();
-            td2.SetText("Value 2");
-
-            // Insert data cells and row
-            dataRow.InsertChild(td1, 0);
-            dataRow.InsertChild(td2, 1);
-            tbody.InsertChild(dataRow, 0); // first row in tbody
-
-            // Attach body to the table
-            table.AppendChild(tbody);
-
-            // Save the modified PDF
+            // Save the modified PDF.
             doc.Save(outputPath);
         }
 

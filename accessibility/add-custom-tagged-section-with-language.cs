@@ -1,63 +1,65 @@
-// Create Custom Tagged Section with Language in PDF
+// Add Custom Tagged Section with Language to PDF
 //
-// Loads a tagged PDF, creates a custom Div element with a user-defined tag, sets a specific
-// language for the element, adds a paragraph of text, attaches it to the structure tree, and saves
-// the updated document.
+// Loads a tagged PDF, creates a new section element with a custom BDC tag, sets its language, adds
+// a paragraph, attaches the section to the structure tree, and saves the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Operators; // for BDC operator
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "tagged_input.pdf";
-        const string outputPath = "tagged_output.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the existing tagged PDF
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
+            using (Document doc = new Document(inputPath))
+            {
+                // Access the tagged content of the PDF
+                ITaggedContent tagged = doc.TaggedContent;
 
-            // Optional: set document language (applies to the whole PDF)
-            taggedContent.SetLanguage("en-US");
+                // Create a new section element (SectElement)
+                SectElement section = tagged.CreateSectElement();
 
-            // Get the root of the structure tree
-            StructureElement root = taggedContent.RootElement;
+                // Set a custom tag name for the new element using a BDC operator
+                BDC customTag = new BDC("MyCustomSection");
+                section.Tag(customTag);
 
-            // Create a new section element (using DivElement as a generic container)
-            DivElement section = taggedContent.CreateDivElement();
+                // Set the language for this section
+                section.Language = "fr-FR";
 
-            // Set a custom tag name for the new element using the proper setter method
-            section.SetTag("MyCustomSection");
+                // Add a paragraph inside the new section
+                ParagraphElement paragraph = tagged.CreateParagraphElement();
+                paragraph.SetText("This is a custom section with French language.");
+                section.AppendChild(paragraph);
 
-            // Set the language for this specific section
-            section.Language = "fr-FR";
+                // Attach the new section to the root of the structure tree
+                StructureElement root = tagged.RootElement;
+                root.AppendChild(section);
 
-            // Add some accessible text to the section
-            ParagraphElement para = taggedContent.CreateParagraphElement();
-            para.SetText("Ceci est une section accessible avec une langue spécifique.");
-            section.AppendChild(para);
+                // Save the modified PDF
+                doc.Save(outputPath);
+            }
 
-            // Attach the new section to the root of the structure tree
-            root.AppendChild(section);
-
-            // Save the modified PDF
-            doc.Save(outputPath);
+            Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
 // Export PDF Tagged Structure Hierarchy to Text
 //
-// Loads a PDF, accesses its tagged content, retrieves the root structure element, and writes the
-// logical structure tree to an indented plain‑text file.
+// Opens a PDF, checks for tagged content, retrieves the root structure element, and writes the
+// logical structure tree as an indented plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "structure.txt";
 
         if (!File.Exists(inputPath))
@@ -24,49 +24,54 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Open the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Check if the document contains a tagged structure (IsTagged does not exist)
+            // Verify that the document contains a tagged structure
+            // The Document.IsTagged property does not exist; use a null‑check on TaggedContent instead.
             if (doc.TaggedContent == null)
             {
-                Console.WriteLine("Document is not tagged. No structure tree to export.");
+                Console.WriteLine("The PDF is not tagged. No structure tree to export.");
                 return;
             }
 
-            // Access the tagged content API
-            ITaggedContent tagged = doc.TaggedContent;
+            // Access the tagged content interface
+            ITaggedContent taggedContent = doc.TaggedContent;
 
             // Retrieve the root structure element (no cast required)
-            StructureElement root = tagged.RootElement;
+            StructureElement root = taggedContent.RootElement;
 
             // Write the hierarchy to a plain‑text file
             using (StreamWriter writer = new StreamWriter(outputPath))
             {
-                WriteElement(root, writer, 0);
+                WriteElement(root, 0, writer);
             }
 
             Console.WriteLine($"Structure hierarchy exported to '{outputPath}'.");
         }
     }
 
-    // Recursively writes an element and its children with indentation
-    static void WriteElement(StructureElement element, StreamWriter writer, int depth)
+    // Recursively writes each structure element with indentation
+    static void WriteElement(StructureElement element, int depth, StreamWriter writer)
     {
         string indent = new string(' ', depth * 2);
-        string actual = element.ActualText ?? string.Empty;
-        string alt    = element.AlternativeText ?? string.Empty;
+        string line   = $"{indent}{element.GetType().Name}";
 
-        // Output element type and any associated text
-        writer.WriteLine($"{indent}{element.GetType().Name}: {actual}{(string.IsNullOrEmpty(alt) ? "" : $" (Alt: {alt})")}");
+        // Include visible text if present
+        if (!string.IsNullOrEmpty(element.ActualText))
+            line += $" - Text: \"{element.ActualText}\"";
 
-        // Iterate over child elements using ChildElements (not Elements)
+        // Include alternative text if present
+        if (!string.IsNullOrEmpty(element.AlternativeText))
+            line += $" - Alt: \"{element.AlternativeText}\"";
+
+        writer.WriteLine(line);
+
+        // Iterate over child elements using the correct ChildElements property
         foreach (Element child in element.ChildElements)
         {
             if (child is StructureElement se)
-            {
-                WriteElement(se, writer, depth + 1);
-            }
+                WriteElement(se, depth + 1, writer);
         }
     }
 }

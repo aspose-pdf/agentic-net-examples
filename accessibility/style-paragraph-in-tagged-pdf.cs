@@ -1,9 +1,9 @@
-// Apply Bold Red Styling to Paragraph in Tagged PDF
+// Apply Bold Red Styling to a Tagged Paragraph in PDF
 //
-// Loads a tagged PDF, finds the first paragraph element in the structure tree, and applies bold
-// Arial font with red color using StructureTextState, then saves the modified document.
+// Loads a tagged PDF, locates the first paragraph element in the structure tree, and applies bold
+// font style and red foreground color using StructureTextState before saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,36 +25,38 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block (document‑disposal‑with‑using rule)
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access tagged content (must be a tagged PDF to modify structure)
+            // Verify that the document has tagged content (IsTagged property does not exist)
+            if (doc.TaggedContent == null)
+            {
+                Console.WriteLine("Document is not tagged. No structure elements to modify.");
+                return;
+            }
+
+            // Access the tagged content interface
             ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Get the root of the structure tree (no cast needed)
-            StructureElement root = taggedContent.RootElement;
-
             // Find the first paragraph element in the structure tree
-            var paragraphs = root.FindElements<ParagraphElement>(true);
-            if (paragraphs.Count > 0)
+            var paragraphs = taggedContent.RootElement.FindElements<ParagraphElement>(true);
+            if (paragraphs.Count == 0)
             {
-                ParagraphElement paragraph = paragraphs[0];
-
-                // Apply styling via the read‑only StructureTextState property (members are settable)
-                paragraph.StructureTextState.Font = FontRepository.FindFont("Arial");
-                paragraph.StructureTextState.FontSize = 12;
-                paragraph.StructureTextState.FontStyle = FontStyles.Bold;
-                paragraph.StructureTextState.ForegroundColor = Color.Red; // Aspose.Pdf.Color
-            }
-            else
-            {
-                Console.WriteLine("No paragraph elements found to style.");
+                Console.WriteLine("No paragraph elements found in the tagged structure.");
+                return;
             }
 
-            // Save the modified PDF (PDF format, so no SaveOptions needed)
+            ParagraphElement targetParagraph = paragraphs[0];
+
+            // Apply bold font style and red foreground color via StructureTextState
+            // StructureTextState is read‑only, but its members are settable.
+            targetParagraph.StructureTextState.FontStyle = FontStyles.Bold;
+            targetParagraph.StructureTextState.ForegroundColor = Color.Red;
+
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Styled PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with styled text to '{outputPath}'.");
     }
 }

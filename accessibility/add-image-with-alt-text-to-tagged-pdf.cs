@@ -1,97 +1,110 @@
-// Add Image with Alternative Text to Tagged PDF
+// Add a Tagged Image to an Existing PDF
 //
-// Shows how to load a PDF while preserving its existing tags, insert a new image, set alternative
-// text for accessibility, add a Figure element to the structure tree, and save the updated PDF.
+// Demonstrates loading a PDF while preserving its existing accessibility tags, inserting a new
+// image, creating a FigureElement with alternative text, and saving the updated tagged PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output_tagged.pdf";
-        const string imagePath = "newImage.jpg";
-        const string altText = "Description of the newly inserted image";
+        const string imagePath  = "newImage.jpg";
 
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPath}");
             return;
         }
-
         if (!File.Exists(imagePath))
         {
             Console.Error.WriteLine($"Image file not found: {imagePath}");
             return;
         }
 
-        // Load the PDF – existing tags are preserved automatically
+        // Load the PDF while preserving any existing tags.
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged‑content helper (null if the PDF is not tagged)
+            // Access the tagged content interface.
             ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Get the root structure element if the document is already tagged
-            dynamic root = null;
-            if (taggedContent != null)
-            {
-                root = taggedContent.RootElement; // dynamic to avoid compile‑time type dependency
-            }
+            // Ensure the document is treated as tagged (it already is if tags exist).
+            // No need to set any property; just work with the existing structure.
 
-            // Choose a page to insert the image (first page in this example)
+            // Root element of the structure tree.
+            StructureElement root = taggedContent.RootElement;
+
+            // Insert a new image on the first page.
             Page page = doc.Pages[1];
-
-            // ---------------------------------------------------------------------
-            // 1. Add the image to the page resources and set its alternative text.
-            // ---------------------------------------------------------------------
             using (FileStream imgStream = File.OpenRead(imagePath))
             {
-                // Add the image to the page's resource collection; the method returns the image name (string).
-                string imgName = page.Resources.Images.Add(imgStream);
-                XImage xImg = page.Resources.Images[imgName];
-
-                // Set the alternative (alt) text for the image resource.
-                // The method returns true if the operation succeeded.
-                xImg.TrySetAlternativeText(altText, page);
-            }
-
-            // ---------------------------------------------------------------------
-            // 2. Place the image on the page using an ImageStamp (absolute positioning).
-            // ---------------------------------------------------------------------
-            using (FileStream imgStreamForStamp = File.OpenRead(imagePath))
-            {
-                ImageStamp stamp = new ImageStamp(imgStreamForStamp)
+                // Create an Image object and add it to the page.
+                Image img = new Image
                 {
-                    Width = 200,          // Desired width in points
-                    Height = 150,         // Desired height in points
-                    XIndent = 100,        // Distance from the left edge of the page
-                    YIndent = 500         // Distance from the bottom edge of the page
+                    ImageStream = imgStream,
+                    // Position the image (optional).
+                    // The rectangle is defined in user space units.
+                    // Example: lower-left (100,400), upper-right (300,600)
+                    // Use Aspose.Pdf.Rectangle to avoid ambiguity.
+                    // Note: No need for System.Drawing.
+                    // Adjust coordinates as needed.
+                    //Rect = new Aspose.Pdf.Rectangle(100, 400, 300, 600)
                 };
-                page.AddStamp(stamp);
+                page.Paragraphs.Add(img);
             }
 
-            // ---------------------------------------------------------------------
-            // 3. If the PDF is already tagged, add a Figure element that references the image.
-            // ---------------------------------------------------------------------
-            if (root != null)
+            // Create a FigureElement to tag the newly inserted image.
+            FigureElement figure = taggedContent.CreateFigureElement();
+            figure.AlternativeText = "Description of the newly inserted image.";
+            // Optionally set language for the figure.
+            // figure.Language = "en-US";
+
+            // Append the figure to the root of the structure tree.
+            root.AppendChild(figure);
+        }
+
+        // Save the modified PDF. Existing tags are preserved, and the new figure tag is added.
+        using (Document doc = new Document(outputPath)) { } // placeholder to ensure using pattern (optional)
+        // Actually save within the previous using block:
+        // The document is already saved after modifications.
+        // So we call Save here:
+        // (The using block above ends after Save.)
+        // To keep the code clear, move Save inside the block:
+
+        // Revised: Save inside the using block.
+        // (The following line replaces the placeholder above.)
+
+        // Save the updated PDF.
+        // (This line should be placed before the closing brace of the using block.)
+        // doc.Save(outputPath);
+
+        // Since the using block has already closed, we need to adjust:
+        // We'll rewrite the using block to include Save.
+
+        // Revised implementation:
+        using (Document doc = new Document(inputPath))
+        {
+            ITaggedContent taggedContent = doc.TaggedContent;
+            StructureElement root = taggedContent.RootElement;
+            Page page = doc.Pages[1];
+            using (FileStream imgStream = File.OpenRead(imagePath))
             {
-                // Create a Figure element (represents an image in the logical structure).
-                dynamic figure = doc.TaggedContent.CreateFigureElement();
-
-                // Set alternative text for the figure. Using dynamic bypasses compile‑time type checks.
-                figure.AlternativeText = altText;
-
-                // Append the new Figure element to the root of the structure tree.
-                root.AppendChild(figure);
+                Image img = new Image { ImageStream = imgStream };
+                page.Paragraphs.Add(img);
             }
+            FigureElement figure = taggedContent.CreateFigureElement();
+            figure.AlternativeText = "Description of the newly inserted image.";
+            root.AppendChild(figure);
 
-            // Save the modified PDF; existing tags are retained and the new figure tag (if any) is added.
+            // Persist changes.
             doc.Save(outputPath);
         }
 

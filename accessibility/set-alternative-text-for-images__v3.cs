@@ -1,9 +1,9 @@
 // Set Alternative Text for Images in a Tagged PDF
 //
-// The example loads a PDF, locates all Figure elements in its tagged structure, assigns a unique
-// AlternativeText to each image, and saves the updated document.
+// Loads a PDF, traverses its tagged structure to locate all Figure (image) elements, assigns a
+// unique alternative text to each for accessibility, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,35 +24,29 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF and access its tagged content
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            ITaggedContent taggedContent = doc.TaggedContent;
+
+            // Root element of the structure tree
+            StructureElement root = taggedContent.RootElement;
+
+            // Find all image elements (FigureElement) recursively
+            var figureElements = root.FindElements<FigureElement>(true);
+
+            int index = 1;
+            foreach (FigureElement figure in figureElements)
             {
-                ITaggedContent tagged = doc.TaggedContent;
-                if (tagged == null)
-                {
-                    Console.WriteLine("Document is not tagged. No structure to modify.");
-                    doc.Save(outputPath);
-                    return;
-                }
-
-                StructureElement root = tagged.RootElement;
-                var figures = root.FindElements<FigureElement>(true);
-                int index = 1;
-                foreach (FigureElement fig in figures)
-                {
-                    fig.AlternativeText = $"Image {index} description";
-                    index++;
-                }
-
-                doc.Save(outputPath);
+                // Assign a distinct alternative text to each image
+                figure.AlternativeText = $"Image {index} description";
+                index++;
             }
 
-            Console.WriteLine($"Processed PDF saved to '{outputPath}'.");
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
     }
 }

@@ -1,62 +1,64 @@
 // Extract Root Structure Child Types to CSV
 //
-// Demonstrates how to access a PDF's tagged content, retrieve the root structure element, collect
-// the type names of its immediate child elements, and write those names to a CSV file.
+// Shows how to load a tagged PDF with Aspose.Pdf, retrieve the root structure element, enumerate
+// its immediate child elements, and write their type names to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string csvPath   = "structure_children.csv";
+        const string inputPdf = "input.pdf";
+        const string outputCsv = "child_elements.csv";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Access tagged content via the TaggedContent property.
+            // Verify that the document contains a tagged structure by checking TaggedContent
             if (doc.TaggedContent == null)
             {
-                Console.WriteLine("Document is not tagged. No structure tree available.");
+                Console.WriteLine("The PDF is not tagged. No structure tree available.");
                 return;
             }
 
+            // Access the tagged content interface
             ITaggedContent tagged = doc.TaggedContent;
 
-            // Use dynamic to avoid compile‑time dependency on StructureElement types that may be missing in older SDK versions.
-            dynamic root = tagged.RootElement; // logical structure tree root
+            // Retrieve the root structure element (no cast required)
+            StructureElement root = tagged.RootElement;
 
-            // Collect the type names of immediate child elements.
-            List<string> childTypes = new List<string>();
-            foreach (var child in root.ChildElements)
+            // Write immediate child element types to a CSV file
+            using (StreamWriter writer = new StreamWriter(outputCsv))
             {
-                // The runtime type will be a concrete structure element (e.g., SectionElement, DivElement, etc.).
-                childTypes.Add(child.GetType().Name);
-            }
+                writer.WriteLine("Index,ElementType"); // CSV header
 
-            // Write the list to a CSV file (one column: ChildElementType).
-            using (StreamWriter writer = new StreamWriter(csvPath, false))
-            {
-                writer.WriteLine("ChildElementType");
-                foreach (string typeName in childTypes)
+                int index = 1;
+                foreach (Element child in root.ChildElements)
                 {
-                    writer.WriteLine(typeName);
+                    // Consider only structure elements (ignore other possible element types)
+                    if (child is StructureElement)
+                    {
+                        string typeName = child.GetType().Name;
+                        writer.WriteLine($"{index},{typeName}");
+                        index++;
+                    }
                 }
             }
 
-            Console.WriteLine($"Child element types saved to '{csvPath}'.");
+            Console.WriteLine($"Child element types saved to '{outputCsv}'.");
         }
     }
 }

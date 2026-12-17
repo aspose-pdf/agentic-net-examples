@@ -1,12 +1,13 @@
-// Remove a Paragraph Element from a Tagged PDF
+// Remove Paragraph Element from PDF Logical Structure
 //
-// Loads a PDF, checks for tagged content, finds the first paragraph element in the logical
-// structure tree, removes it, and saves the modified document.
+// Loads a PDF, accesses its tagged logical structure, finds the first paragraph element, removes it
+// from the structure tree, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
@@ -15,7 +16,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,40 +25,44 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Check if the document is tagged by verifying TaggedContent is not null
-            if (doc.TaggedContent == null)
+            // Access the tagged content (structure tree)
+            ITaggedContent tagged = doc.TaggedContent;
+            if (tagged == null)
             {
                 Console.WriteLine("Document is not tagged. No structure to modify.");
                 doc.Save(outputPath);
                 return;
             }
 
-            // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
+            // Root element of the logical structure
+            StructureElement root = tagged.RootElement;
 
-            // Root element of the logical structure tree
-            StructureElement root = taggedContent.RootElement;
+            // Find the first ParagraphElement in the tree (example target)
+            ParagraphElement paraToRemove = root.FindElements<ParagraphElement>(true).FirstOrDefault();
 
-            // Find the first ParagraphElement in the structure (recursive search)
-            var paragraphs = root.FindElements<ParagraphElement>(true);
-            if (paragraphs.Count > 0)
+            if (paraToRemove != null)
             {
-                ParagraphElement paragraphToRemove = paragraphs[0];
-
-                // Remove the selected element from its parent. Use Remove() on the element itself
-                // because StructureElement.RemoveChild expects an index, not an element.
-                paragraphToRemove.Remove();
-                Console.WriteLine("Paragraph element removed successfully.");
+                // Determine its direct parent in the structure tree
+                StructureElement parent = paraToRemove.ParentElement as StructureElement;
+                if (parent != null)
+                {
+                    // Remove the element itself (Remove() removes it from its parent)
+                    paraToRemove.Remove();
+                    Console.WriteLine("Paragraph element removed from the structure.");
+                }
+                else
+                {
+                    Console.WriteLine("Parent element not found; cannot remove.");
+                }
             }
             else
             {
-                Console.WriteLine("No paragraph elements found to remove.");
+                Console.WriteLine("No ParagraphElement found to remove.");
             }
 
-            // Save the modified PDF (PDF format by default)
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

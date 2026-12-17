@@ -1,10 +1,10 @@
-// Print PDF Tagged Structure Outline
+// Extract PDF Structure Outline from Tagged Content
 //
-// Shows how to load a PDF with Aspose.Pdf, access its tagged content tree, retrieve the root
-// structure element, and recursively output the logical structure hierarchy as a plain‑text
-// outline.
+// Shows how to load a tagged PDF with Aspose.Pdf, obtain the root structure element, and
+// recursively walk the logical structure tree to produce a plain‑text outline of the document
+// hierarchy.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,42 +27,40 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Check if the document contains a tagged structure tree
+            // Verify that the document is tagged (IsTagged property does not exist)
             if (doc.TaggedContent == null)
             {
-                Console.WriteLine("The PDF is not tagged; no structure hierarchy to display.");
+                Console.WriteLine("The PDF is not a tagged document.");
                 return;
             }
 
             // Access the tagged content interface
-            ITaggedContent tagged = doc.TaggedContent;
+            ITaggedContent taggedContent = doc.TaggedContent;
 
             // Obtain the root structure element (no cast required)
-            StructureElement root = tagged.RootElement;
+            StructureElement root = taggedContent.RootElement;
 
-            Console.WriteLine("Structure Outline:");
-            PrintElement(root, 0);
+            Console.WriteLine("Document Structure Outline:");
+            WalkStructure(root, 0);
         }
     }
 
-    // Recursively prints each structure element with indentation
-    static void PrintElement(StructureElement element, int depth)
+    // Recursively walk the structure tree and write an indented outline
+    static void WalkStructure(StructureElement element, int depth)
     {
-        // Two spaces per hierarchy level
+        // Indentation based on depth
         string indent = new string(' ', depth * 2);
 
-        // Prefer ActualText; fall back to AlternativeText if ActualText is null/empty
-        string text = element.ActualText ?? element.AlternativeText ?? string.Empty;
-
-        // Output element type and its associated text
+        // Use the element type name and its actual text (if any) for the outline line
+        string text = element.ActualText ?? string.Empty;
         Console.WriteLine($"{indent}{element.GetType().Name}: {text}");
 
-        // Iterate over child elements using the correct ChildElements property
+        // Iterate over child elements using the ChildElements property
         foreach (Element child in element.ChildElements)
         {
-            if (child is StructureElement se)
+            if (child is StructureElement childStruct)
             {
-                PrintElement(se, depth + 1);
+                WalkStructure(childStruct, depth + 1);
             }
         }
     }

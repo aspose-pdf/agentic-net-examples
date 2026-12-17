@@ -1,15 +1,18 @@
-// Generate Accessibility Tags and Tag Report for PDF
+// Auto‑Tag PDF and Generate Tag Report
 //
-// Loads a PDF, enables automatic tagging, accesses the logical structure tree, ensures text
-// elements are tagged, prints a comprehensive tag report, and saves the tagged PDF.
+// Demonstrates how to enable Aspose.Pdf auto‑tagging, traverse the logical structure tree, create a
+// detailed tag report, and save the tagged PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
+using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -17,6 +20,7 @@ class Program
     {
         const string inputPath  = "input.pdf";
         const string outputPath = "tagged_output.pdf";
+        const string reportPath = "tag_report.txt";
 
         if (!File.Exists(inputPath))
         {
@@ -24,61 +28,75 @@ class Program
             return;
         }
 
-        // Enable automatic tagging before loading the document.
+        // Enable automatic tagging before loading the document
         AutoTaggingSettings.Default.EnableAutoTagging = true;
 
-        // Load the PDF inside a using block for deterministic disposal.
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the tagged content interface.
-            ITaggedContent tagged = doc.TaggedContent;
+            using (Document doc = new Document(inputPath))
+            {
+                // Access tagged content (auto‑tagging has already created the structure)
+                ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Set language and title for accessibility.
-            tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+                // Optional: set language and title for the tagged PDF
+                taggedContent.SetLanguage("en-US");
+                taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Root of the logical structure tree (no cast required).
-            StructureElement root = tagged.RootElement;
+                // Root of the logical structure tree
+                StructureElement root = taggedContent.RootElement;
 
-            // Generate a comprehensive tag report.
-            Console.WriteLine("=== Tag Report ===");
-            ProcessElement(root, 0);
+                // Prepare data structures for the report
+                var typeCounts = new Dictionary<string, int>();
+                StringBuilder reportBuilder = new StringBuilder();
 
-            // Save the modified PDF.
-            doc.Save(outputPath);
+                // Recursive walk of the structure tree
+                void Walk(StructureElement element, int depth)
+                {
+                    string indent = new string(' ', depth * 2);
+                    string typeName = element.GetType().Name;
+                    string actualText = element.ActualText ?? string.Empty;
+                    string altText = element.AlternativeText ?? string.Empty;
+
+                    // Update counts
+                    if (typeCounts.ContainsKey(typeName))
+                        typeCounts[typeName]++;
+                    else
+                        typeCounts[typeName] = 1;
+
+                    // Append element info to the report
+                    reportBuilder.AppendLine($"{indent}{typeName}: Text=\"{actualText}\" Alt=\"{altText}\"");
+
+                    // Recurse into children
+                    foreach (Element child in element.ChildElements)
+                    {
+                        if (child is StructureElement se)
+                            Walk(se, depth + 1);
+                    }
+                }
+
+                // Start traversal from the root
+                Walk(root, 0);
+
+                // Append summary statistics
+                reportBuilder.AppendLine();
+                reportBuilder.AppendLine("=== Tag Summary ===");
+                foreach (var kvp in typeCounts)
+                {
+                    reportBuilder.AppendLine($"{kvp.Key}: {kvp.Value}");
+                }
+
+                // Write the report to a text file
+                File.WriteAllText(reportPath, reportBuilder.ToString());
+                Console.WriteLine($"Tag report written to '{reportPath}'.");
+
+                // Save the (now tagged) PDF
+                doc.Save(outputPath);
+                Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+            }
         }
-
-        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
-    }
-
-    // Recursively walks the structure tree, prints details, and ensures text elements are tagged.
-    static void ProcessElement(StructureElement element, int depth)
-    {
-        string indent = new string(' ', depth * 2);
-        string text = element.ActualText ?? string.Empty;
-        string alt  = element.AlternativeText ?? string.Empty;
-
-        Console.WriteLine($"{indent}{element.GetType().Name}: Text='{text}' Alt='{alt}'");
-
-        // Example of ensuring a text element has content; replace with real logic as needed.
-        if (element is ParagraphElement para && string.IsNullOrWhiteSpace(text))
+        catch (Exception ex)
         {
-            para.SetText("Placeholder paragraph.");
-        }
-        else if (element is HeaderElement header && string.IsNullOrWhiteSpace(text))
-        {
-            header.SetText("Placeholder header.");
-        }
-        else if (element is SpanElement span && string.IsNullOrWhiteSpace(text))
-        {
-            span.SetText("Placeholder span.");
-        }
-
-        // Recurse into child elements.
-        foreach (Element child in element.ChildElements)
-        {
-            if (child is StructureElement se)
-                ProcessElement(se, depth + 1);
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

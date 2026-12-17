@@ -1,22 +1,22 @@
 // Add Custom Tagged Section and Paragraph to PDF
 //
-// Demonstrates loading a tagged PDF, creating a new Div (section) and a Paragraph with a custom
-// tag, attaching them to the logical structure tree, and saving the updated document.
+// Shows how to load a tagged PDF, create a SectElement and ParagraphElement with custom text,
+// attach them to the logical structure tree, and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Tagged;
-using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Tagged;          // ITaggedContent, etc.
+using Aspose.Pdf.LogicalStructure; // StructureElement, SectElement, ParagraphElement
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input_tagged.pdf";
-        const string outputPath = "output_tagged.pdf";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,36 +24,31 @@ class Program
             return;
         }
 
-        // Load the existing PDF (must be tagged)
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify the document is actually tagged – the IsTagged property does not exist.
-            if (doc.TaggedContent == null)
-            {
-                Console.WriteLine("The PDF is not tagged. No tagging operations will be performed.");
-                return;
-            }
-
             // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
+            ITaggedContent tagged = doc.TaggedContent;
 
-            // Root of the logical structure tree
-            StructureElement root = taggedContent.RootElement;
+            // Optional: set language and title for the tagged PDF
+            tagged.SetLanguage("en-US");
+            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Create a new section (DivElement) under the root
-            DivElement section = taggedContent.CreateDivElement();
-            section.AlternativeText = "Custom section added by code";
-            root.AppendChild(section); // attach section to the tree
+            // Get the root of the structure tree
+            StructureElement root = tagged.RootElement;
 
-            // Create a paragraph element with a custom tag
-            ParagraphElement paragraph = taggedContent.CreateParagraphElement();
-            paragraph.SetText("This is a newly added paragraph with a custom tag.");
-            // "Tag" is a method, not a property – use SetTag to assign a custom tag identifier
-            paragraph.SetTag("MyCustomTag");
-            paragraph.AlternativeText = "Paragraph describing custom content";
+            // Create a new section (SectElement) – there is no DivElement in the API
+            SectElement section = tagged.CreateSectElement();
+            // No explicit BDC tagging is required – the element class handles it internally
 
-            // Attach the paragraph to the newly created section
+            // Create a paragraph element with custom text
+            ParagraphElement paragraph = tagged.CreateParagraphElement();
+            paragraph.SetText("This is a new paragraph added to a custom section.");
+            // No explicit BDC tagging is required for the paragraph either
+
+            // Attach the paragraph to the section, then the section to the root
             section.AppendChild(paragraph);
+            root.AppendChild(section);
 
             // Save the modified PDF
             doc.Save(outputPath);

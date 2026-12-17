@@ -1,9 +1,9 @@
-// Add Custom Tag to Structure Element in Tagged PDF
+// Assign Custom Tags to PDF Structure Elements
 //
-// Shows how to load a tagged PDF, create a paragraph structure element, assign a custom tag using
-// SetTag, attach it to the structure tree, and save the updated document.
+// Loads a tagged PDF, assigns custom tags to the root and a paragraph structure element, and saves
+// the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,36 +24,38 @@ class Program
             return;
         }
 
-        // Load the PDF (must be a tagged PDF)
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Verify that the document actually contains a tag structure
-            if (doc.TaggedContent == null)
+            using (Document doc = new Document(inputPath))
             {
-                Console.WriteLine("The document is not tagged. No structure tree to modify.");
-                return;
+                // Ensure the document has tagged content; if not, enable auto‑tagging
+                if (doc.TaggedContent == null)
+                {
+                    Console.WriteLine("Document is not tagged. Enabling auto‑tagging.");
+                    AutoTaggingSettings.Default.EnableAutoTagging = true;
+                }
+
+                ITaggedContent tagged = doc.TaggedContent;
+                StructureElement root = tagged.RootElement;
+
+                // Assign a custom tag to the root element
+                root.SetTag("CustomRootTag");
+
+                // Create a paragraph element with its own custom tag
+                ParagraphElement para = tagged.CreateParagraphElement();
+                para.SetText("Sample paragraph with custom tag.");
+                para.SetTag("CustomParagraphTag");
+                root.AppendChild(para);
+
+                // Save the modified PDF
+                doc.Save(outputPath);
             }
 
-            // Access the tagged content interface
-            ITaggedContent tagged = doc.TaggedContent;
-
-            // Get the root element of the structure tree
-            StructureElement root = tagged.RootElement;
-
-            // Create a new paragraph element
-            ParagraphElement para = tagged.CreateParagraphElement();
-            para.SetText("This paragraph has a custom tag.");
-
-            // Assign a custom tag name to the element
-            para.SetTag("MyCustomTag");
-
-            // Attach the new element to the root of the structure tree
-            root.AppendChild(para);
-
-            // Save the modified PDF
-            doc.Save(outputPath);
+            Console.WriteLine($"PDF saved with custom tags to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF saved with custom tag to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

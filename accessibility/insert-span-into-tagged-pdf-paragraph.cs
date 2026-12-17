@@ -1,22 +1,23 @@
 // Insert Span Element into Tagged PDF Paragraph
 //
-// Shows how to load a tagged PDF, create a ParagraphElement and a SpanElement, insert the span into
-// the paragraph, and save the updated document using Aspose.Pdf.
+// Demonstrates loading a tagged PDF, creating a paragraph and a span element, inserting the span
+// into the paragraph, attaching the paragraph to the document's structure tree, and saving the
+// updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Tagged;               // ITaggedContent
-using Aspose.Pdf.LogicalStructure;    // StructureElement, ParagraphElement, SpanElement
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input_tagged.pdf";
-        const string outputPath = "output_modified.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,29 +25,29 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content API
-            ITaggedContent taggedContent = doc.TaggedContent;
+            // Access the tagged content of the PDF
+            ITaggedContent tagged = doc.TaggedContent;
 
-            // Ensure the document is tagged; otherwise the API will still work but may create a new structure tree
-            StructureElement root = taggedContent.RootElement;
+            // Get the root structure element (no cast needed)
+            StructureElement root = tagged.RootElement;
 
             // Create a new paragraph element
-            ParagraphElement paragraph = taggedContent.CreateParagraphElement();
+            ParagraphElement paragraph = tagged.CreateParagraphElement();
+            paragraph.SetText("This is a paragraph with a span.");
 
             // Create a span element and set its text
-            SpanElement span = taggedContent.CreateSpanElement();
-            span.SetText("This is a newly inserted span inside a paragraph.");
+            SpanElement span = tagged.CreateSpanElement();
+            span.SetText("Inserted span text.");
 
-            // Append the span to the paragraph
-            paragraph.AppendChild(span);   // AppendChild with one argument (bool defaults to true)
+            // Insert the span into the paragraph
+            paragraph.AppendChild(span); // AppendChild with one argument
 
-            // Append the paragraph to the root of the structure tree
+            // Attach the paragraph to the document's structure tree
             root.AppendChild(paragraph);
 
-            // Save the modified PDF (no PreSave call required)
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

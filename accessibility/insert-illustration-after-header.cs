@@ -1,10 +1,9 @@
 // Insert Illustration Element After Header in Tagged PDF
 //
-// Demonstrates how to load a PDF, ensure it is tagged, locate the first header element, create an
-// illustration element with alternative text, insert it after the header, and save the updated
-// document.
+// Demonstrates how to load a PDF, work with its tagged structure, create a FigureElement for an
+// illustration, and insert it directly after the first header element before saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,58 +24,63 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document is marked as tagged (works across library versions)
-            var tagged = doc.TaggedContent;
-            if (tagged != null)
+            // Access tagged content (creates a tagged structure if none exists)
+            ITaggedContent tagged = doc.TaggedContent;
+            tagged.SetLanguage("en-US");
+            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+
+            // Root of the logical structure tree
+            StructureElement root = tagged.RootElement;
+
+            // Locate the first HeaderElement (any level) under the root
+            HeaderElement header = null;
+            foreach (Element child in root.ChildElements)
             {
-                var setTaggedMethod = tagged.GetType().GetMethod("SetTagged");
-                if (setTaggedMethod != null)
+                if (child is HeaderElement h)
                 {
-                    setTaggedMethod.Invoke(tagged, new object[] { true });
+                    header = h;
+                    break;
+                }
+            }
+
+            // Create a FigureElement (used for images/illustrations)
+            FigureElement illustration = tagged.CreateFigureElement();
+            illustration.AlternativeText = "Illustration placed after the header.";
+
+            if (header != null)
+            {
+                // Find the header's index among the root's children
+                int headerIndex = -1;
+                for (int i = 0; i < root.ChildElements.Count; i++)
+                {
+                    if (root.ChildElements[i] == header)
+                    {
+                        headerIndex = i;
+                        break;
+                    }
+                }
+
+                if (headerIndex >= 0)
+                {
+                    // Insert the illustration directly after the header using InsertChild
+                    root.InsertChild(illustration, headerIndex + 1);
                 }
                 else
                 {
-                    var isTaggedProp = tagged.GetType().GetProperty("IsTagged");
-                    if (isTaggedProp != null && isTaggedProp.CanWrite)
-                    {
-                        isTaggedProp.SetValue(tagged, true);
-                    }
+                    // Fallback: append at the end
+                    root.AppendChild(illustration);
                 }
-            }
-
-            ITaggedContent taggedContent = doc.TaggedContent;
-
-            // Find the first HeaderElement in the structure tree
-            HeaderElement header = null;
-            var headers = taggedContent.RootElement.FindElements<HeaderElement>(true);
-            if (headers.Count > 0)
-                header = headers[0];
-
-            if (header == null)
-            {
-                Console.Error.WriteLine("No HeaderElement found in the document.");
-                return;
-            }
-
-            // Create an IllustrationElement using dynamic to avoid direct reference to the concrete TaggedContent class
-            var illustration = ((dynamic)taggedContent).CreateIllustrationElement();
-            illustration.AlternativeText = "Programmatically added illustration.";
-
-            // Insert the illustration after the header by appending it to the same parent.
-            StructureElement parent = header.ParentElement as StructureElement;
-            if (parent != null)
-            {
-                parent.AppendChild(illustration);
             }
             else
             {
-                // Fallback – add to the root element
-                taggedContent.RootElement.AppendChild(illustration);
+                // No header found – simply append the illustration
+                root.AppendChild(illustration);
             }
 
-            // Save the updated PDF
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

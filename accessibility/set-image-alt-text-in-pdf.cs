@@ -1,9 +1,9 @@
 // Set Image Alternative Text in PDF
 //
-// Loads a PDF, iterates through its pages and images, sets alternative (alt) text for each image
-// using Aspose.Pdf, and saves the updated document.
+// Demonstrates loading a PDF with Aspose.Pdf, locating an image resource, assigning alternative
+// (alt) text for accessibility, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     {
         const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
-        const string altText    = "Description of the image";
+        const string newAltText = "Descriptive alternate text for the image";
 
         if (!File.Exists(inputPath))
         {
@@ -23,20 +23,29 @@ class Program
             return;
         }
 
-        // Load the PDF document with deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Iterate through all pages
-            foreach (Page page in doc.Pages)
+            bool altSet = false;
+
+            // Iterate through all pages (1‑based indexing) and their image resources
+            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
             {
-                // Iterate through all images on the current page
+                Page page = doc.Pages[pageNum];
+
                 foreach (XImage img in page.Resources.Images)
                 {
-                    // Set the alternative text for the image
-                    img.TrySetAlternativeText(altText, page);
-                    // If only a specific image should be updated, add a condition or break here
+                    // Set alternative text for the first image found
+                    img.TrySetAlternativeText(newAltText, page);
+                    altSet = true;
+                    break; // remove this break if you want to set alt text on all images
                 }
+
+                if (altSet) break;
             }
+
+            if (!altSet)
+                Console.WriteLine("No images found in the document.");
 
             // Save the modified PDF
             doc.Save(outputPath);

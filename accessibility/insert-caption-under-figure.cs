@@ -1,9 +1,9 @@
-// Insert Caption Under Figure in a Tagged PDF
+// Add Captions to Figures in a Tagged PDF
 //
-// Demonstrates how to load a tagged PDF, locate a Figure element in the logical structure, create a
-// paragraph caption, attach it as a child of the figure, and save the modified document.
+// The example loads a PDF, accesses its tagged structure, finds all figure elements, inserts a
+// paragraph caption under each figure, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,44 +24,67 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access tagged content (document must be tagged)
-            ITaggedContent taggedContent = doc.TaggedContent;
-
-            // Root of the structure tree
-            StructureElement root = taggedContent.RootElement;
-
-            // Find the first Figure element in the structure (recursive search)
-            var figures = root.FindElements<FigureElement>(true);
-            if (figures.Count == 0)
+            using (Document doc = new Document(inputPath))
             {
-                Console.WriteLine("No Figure elements found in the document.");
+                // Access tagged content; if none, just save the original PDF
+                ITaggedContent tagged = doc.TaggedContent;
+                if (tagged == null)
+                {
+                    Console.WriteLine("Document is not tagged. No structure to modify.");
+                    doc.Save(outputPath);
+                    return;
+                }
+
+                // Root of the structure tree
+                StructureElement root = tagged.RootElement;
+
+                // Find all FigureElements recursively
+                var figures = root.FindElements<FigureElement>(true);
+                Console.WriteLine($"Found {figures.Count} figure element(s).");
+
+                int captionIndex = 1;
+                foreach (FigureElement fig in figures)
+                {
+                    // Create a paragraph element as the caption
+                    ParagraphElement caption = tagged.CreateParagraphElement();
+                    caption.SetText($"Figure {captionIndex}: Caption describing the image.");
+
+                    // Insert the caption under the figure element
+                    fig.AppendChild(caption); // AppendChild with one argument (default bool)
+
+                    Console.WriteLine($"Added caption to Figure {captionIndex}.");
+                    captionIndex++;
+                }
+
+                // Generate a simple console report of the structure after modifications
+                Console.WriteLine("Structure after modifications:");
+                WalkStructure(root, 0);
+
+                // Save the modified PDF
+                doc.Save(outputPath);
+                Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
             }
-            else
-            {
-                // Use the first figure for demonstration
-                FigureElement figure = figures[0];
-
-                // Create a caption as a Paragraph element
-                ParagraphElement caption = taggedContent.CreateParagraphElement();
-                caption.SetText("Figure caption: This is an automatically added description.");
-
-                // Insert the caption as a child of the figure
-                // AppendChild with a single argument is the correct API
-                figure.AppendChild(caption);
-
-                // Generate a simple report to the console
-                Console.WriteLine("Caption inserted under Figure element.");
-                Console.WriteLine($"Figure AlternativeText: {figure.AlternativeText ?? "(none)"}");
-                Console.WriteLine($"Caption text: {caption.ActualText}");
-            }
-
-            // Save the modified PDF (no PreSave required)
-            doc.Save(outputPath);
         }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
+    }
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+    // Recursive traversal to display the structure hierarchy
+    static void WalkStructure(StructureElement element, int depth)
+    {
+        string indent = new string(' ', depth * 2);
+        string typeName = element.GetType().Name;
+        string text = element.ActualText ?? string.Empty;
+        Console.WriteLine($"{indent}{typeName}: {text}");
+
+        foreach (Element child in element.ChildElements)
+        {
+            if (child is StructureElement se)
+                WalkStructure(se, depth + 1);
+        }
     }
 }

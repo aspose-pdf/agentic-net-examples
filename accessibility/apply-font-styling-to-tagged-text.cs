@@ -1,14 +1,15 @@
-// Apply Font Styling to Tagged Text in PDF
+// Apply Font Styling to a Tagged Paragraph in PDF
 //
-// Demonstrates loading a PDF, creating tagged paragraph and span elements, and applying font, size,
-// style, and color using StructureTextState before saving the document.
+// Loads a PDF, enables tagged content if necessary, finds the first paragraph element, and sets its
+// font, size, style, and color using StructureTextState before saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 using Aspose.Pdf.Text;
 
 class Program
@@ -24,37 +25,51 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the tagged content API
-            var tagged = doc.TaggedContent;
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
+            {
+                // Ensure the document has a tagged structure; enable auto‑tagging if needed
+                if (doc.TaggedContent == null)
+                {
+                    // Auto‑tagging can be enabled globally; after loading the document the TaggedContent instance will be created
+                    AutoTaggingSettings.Default.EnableAutoTagging = true;
+                }
 
-            // Use dynamic to avoid compile‑time dependency on concrete tagged‑content classes
-            dynamic root = tagged.RootElement;
+                // Work with the tagged content API (no IsTagged property exists)
+                ITaggedContent tagged = doc.TaggedContent;
+                tagged.SetLanguage("en-US");
 
-            // Create a new paragraph element
-            dynamic para = tagged.CreateParagraphElement();
+                // Access the root structure element
+                StructureElement root = tagged.RootElement;
 
-            // Create a span element that will hold the actual text and styling
-            dynamic span = tagged.CreateSpanElement();
-            span.SetText("Styled paragraph text.");
+                // Find the first paragraph element in the structure tree
+                var paragraphs = root.FindElements<ParagraphElement>(true);
+                if (paragraphs.Count > 0)
+                {
+                    ParagraphElement para = paragraphs[0];
 
-            // Apply font styling via StructureTextState on the span
-            dynamic txtState = span.TextState;
-            txtState.Font = FontRepository.FindFont("Helvetica");               // Font
-            txtState.FontSize = 14;                                            // FontSize
-            txtState.FontStyle = FontStyles.Bold | FontStyles.Italic;          // FontStyle
-            txtState.ForegroundColor = Aspose.Pdf.Color.FromRgb(0.2, 0.0, 0.6); // ForegroundColor (dark purple)
+                    // Apply styling via the read‑only StructureTextState property (members are settable)
+                    para.StructureTextState.Font = FontRepository.FindFont("Arial");
+                    para.StructureTextState.FontSize = 14f;
+                    para.StructureTextState.FontStyle = FontStyles.Bold | FontStyles.Italic;
+                    para.StructureTextState.ForegroundColor = Color.FromRgb(0, 0, 255); // Blue
+                }
+                else
+                {
+                    Console.WriteLine("No paragraph elements found to style.");
+                }
 
-            // Attach the span to the paragraph, then the paragraph to the root
-            para.AppendChild(span);
-            root.AppendChild(para);
+                // Save the modified PDF
+                doc.Save(outputPath);
+            }
 
-            // Save the modified PDF (PDF format by default)
-            doc.Save(outputPath);
+            Console.WriteLine($"Styled PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

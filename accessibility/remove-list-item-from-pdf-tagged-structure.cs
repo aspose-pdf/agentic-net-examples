@@ -1,9 +1,9 @@
-// Remove a List Item from PDF Tagged Structure
+// Remove First Child from List Elements in Tagged PDF
 //
-// Demonstrates how to load a PDF with Aspose.Pdf, access its logical structure, locate a List
-// element, remove a child element using RemoveChild, and save the modified document.
+// Demonstrates how to load a tagged PDF, locate List elements in the logical structure, remove
+// their first child element using RemoveChild, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,39 +27,35 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content (creates it if missing)
-            ITaggedContent tagged = doc.TaggedContent;
-
-            // Ensure the document has a structure tree
-            StructureElement root = tagged.RootElement;
-
-            // Find the first List element in the structure (if any)
-            var lists = root.FindElements<ListElement>(true);
-            if (lists.Count > 0)
+            // Access the tagged content (document must be tagged)
+            ITaggedContent taggedContent = doc.TaggedContent;
+            if (taggedContent == null)
             {
-                ListElement list = lists[0];
+                Console.Error.WriteLine("Document does not contain tagged content.");
+                return;
+            }
 
-                // Ensure the list has at least one child (e.g., a ListItem)
+            // Root of the logical structure tree
+            StructureElement root = taggedContent.RootElement;
+
+            // Find all List elements in the structure (e.g., bullet or numbered lists)
+            var listElements = root.FindElements<ListElement>(true);
+
+            foreach (ListElement list in listElements)
+            {
+                // Example: remove the first child element of each list, if any
                 if (list.ChildElements.Count > 0)
                 {
-                    // Remove the first child from the list using the index overload
+                    // RemoveChild expects an index, not an Element instance
                     list.RemoveChild(0);
-                    Console.WriteLine("Removed a child element from the list.");
+                    Console.WriteLine("Removed the first child element from a ListElement.");
                 }
-                else
-                {
-                    Console.WriteLine("The List element has no children to remove.");
-                }
-            }
-            else
-            {
-                Console.WriteLine("No List element found in the document structure.");
             }
 
-            // Save the modified PDF
+            // Save the modified PDF (no PreSave required)
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Document saved to '{outputPath}'.");
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

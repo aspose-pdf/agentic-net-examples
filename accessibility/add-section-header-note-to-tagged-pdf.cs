@@ -1,9 +1,9 @@
-// Add Section with Header and Note to Tagged PDF
+// Add Section with Header and Note to a Tagged PDF
 //
-// The example loads an existing tagged PDF, creates a new Section element containing a level‑1
-// Header and an embedded Note, attaches them to the structure tree, and saves the updated document.
+// Loads an existing PDF, creates a new section element with a level‑1 header and a note, attaches
+// them to the tagged structure tree, and saves the updated accessible PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input_tagged.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,32 +24,36 @@ class Program
             return;
         }
 
-        // Load the existing tagged PDF
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
+            // Access the tagged content of the PDF
+            ITaggedContent tagged = doc.TaggedContent;
 
-            // Optional: set language and title for the document
-            taggedContent.SetLanguage("en-US");
-            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+            // Set language and title for the tagged PDF
+            tagged.SetLanguage("en-US");
+            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Root of the structure tree
-            var root = taggedContent.RootElement;
+            // Root element of the structure tree
+            StructureElement root = tagged.RootElement;
 
-            // Create a new Section element and attach it to the root
-            var section = taggedContent.CreateSectElement();
-            root.AppendChild(section);
+            // Create a new Section element (SectElement) using the correct factory method
+            SectElement section = tagged.CreateSectElement();
+            // SectElement does not have SetText; use ActualText to assign visible text
+            section.ActualText = "New Section";
 
-            // Create a Header (level 1) inside the section
-            var header = taggedContent.CreateHeaderElement(1);
-            header.SetText("New Section Header");
+            // Create a Header element (level 1) inside the section
+            HeaderElement header = tagged.CreateHeaderElement(1);
+            header.SetText("Section Header");
+
+            // Create a Note element inside the header
+            NoteElement note = tagged.CreateNoteElement();
+            // NoteElement also uses ActualText for its content
+            note.ActualText = "This is a note inside the header.";
+
+            // Build the hierarchy: Section -> Header -> Note
             section.AppendChild(header);
-
-            // Create a Note element and embed it within the header
-            var note = taggedContent.CreateNoteElement();
-            note.SetText("This note is attached to the header.");
             header.AppendChild(note);
+            root.AppendChild(section);
 
             // Save the modified PDF
             doc.Save(outputPath);

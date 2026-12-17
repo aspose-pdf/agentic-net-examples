@@ -1,10 +1,9 @@
-// Tag PDF for Accessibility: Images and Text Elements
+// Automatically Tag PDF Content and Add Alt Text to Images
 //
-// Demonstrates loading a PDF, enabling automatic tagging, adding alternative text to images, and
-// setting language and placeholder text for paragraph, header, and span elements before saving the
-// tagged PDF.
+// Demonstrates loading a PDF, enabling automatic tagging, setting language and title metadata,
+// adding alternative text to each image, and saving the tagged PDF for accessibility.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,79 +25,30 @@ class Program
             return;
         }
 
-        // Enable automatic tagging for untagged PDFs
-        AutoTaggingSettings.Default.EnableAutoTagging = true;
-
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access tagged content (creates a TaggedContent object if the PDF was untagged)
+            // Enable automatic tagging of all content (text, images, tables, etc.)
+            AutoTaggingSettings.Default.EnableAutoTagging = true;
+
+            // Access the tagged content interface
             ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Set document language and title (write‑only setters)
+            // Set language and title for the tagged PDF
             taggedContent.SetLanguage("en-US");
             taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // -----------------------------------------------------------------
-            // 1. Tag all image resources with alternative text
-            // -----------------------------------------------------------------
+            // OPTIONAL: provide explicit alternative text for each image resource
             foreach (Page page in doc.Pages)
             {
                 foreach (XImage img in page.Resources.Images)
                 {
-                    // Provide a generic description; in real scenarios use a meaningful text
+                    // The alt text can be generic or derived from context; here we use a placeholder
                     img.TrySetAlternativeText("Image description", page);
                 }
             }
 
-            // -----------------------------------------------------------------
-            // 2. Ensure logical structure elements for images have AlternativeText
-            // -----------------------------------------------------------------
-            StructureElement root = taggedContent.RootElement; // no cast needed
-
-            var figureElements = root.FindElements<FigureElement>(true);
-            foreach (FigureElement fig in figureElements)
-            {
-                if (string.IsNullOrWhiteSpace(fig.AlternativeText))
-                {
-                    fig.AlternativeText = "Image description";
-                }
-            }
-
-            // -----------------------------------------------------------------
-            // 3. Tag all textual structure elements (Paragraph, Header, Span)
-            // -----------------------------------------------------------------
-            var paragraphElements = root.FindElements<ParagraphElement>(true);
-            foreach (ParagraphElement para in paragraphElements)
-            {
-                // Example: set language on each paragraph
-                para.Language = "en-US";
-                // If the paragraph has no text, you could set a placeholder
-                if (string.IsNullOrWhiteSpace(para.ActualText))
-                {
-                    para.SetText("Placeholder text");
-                }
-            }
-
-            var headerElements = root.FindElements<HeaderElement>(true);
-            foreach (HeaderElement hdr in headerElements)
-            {
-                hdr.Language = "en-US";
-                if (string.IsNullOrWhiteSpace(hdr.ActualText))
-                {
-                    hdr.SetText("Header placeholder");
-                }
-            }
-
-            var spanElements = root.FindElements<SpanElement>(true);
-            foreach (SpanElement span in spanElements)
-            {
-                span.Language = "en-US";
-                // Span elements usually inherit text from their parent; no SetText needed
-            }
-
-            // -----------------------------------------------------------------
-            // Save the modified PDF (no PreSave required)
-            // -----------------------------------------------------------------
+            // No need to call PreSave(); simply save the document
             doc.Save(outputPath);
         }
 

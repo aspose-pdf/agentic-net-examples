@@ -1,13 +1,12 @@
 // Set Row Span for a Table Cell in a Tagged PDF
 //
-// Demonstrates loading a tagged PDF, locating a specific table cell by its displayed text, setting
-// its RowSpan property to merge rows, and saving the updated document.
+// Demonstrates loading a tagged PDF, locating a table cell element in the logical structure,
+// setting its RowSpan property, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
@@ -16,8 +15,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input_tagged.pdf";
-        const string outputPath = "output_tagged.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -28,57 +27,30 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify that the document contains a tagged structure
-            if (doc.TaggedContent == null)
-            {
-                Console.WriteLine("Document is not tagged. No structure to modify.");
-                return;
-            }
-
-            // Access the tagged content API
+            // Access tagged content; the document must be a tagged PDF
             ITaggedContent tagged = doc.TaggedContent;
-            tagged.SetLanguage("en-US");                                   // optional language setting
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));   // optional title
-
-            // Root of the logical structure tree
-            StructureElement root = tagged.RootElement;
-
-            // Find the first TableElement in the structure (adjust as needed)
-            TableElement table = root.FindElements<TableElement>(true).FirstOrDefault();
-            if (table == null)
+            if (tagged == null)
             {
-                Console.WriteLine("No table found in the tagged structure.");
-                doc.Save(outputPath);
+                Console.Error.WriteLine("The document is not tagged.");
                 return;
             }
 
-            // Locate the specific TableTDElement (cell) by its displayed text.
-            // Here we look for a cell containing the word "Target".
-            TableTDElement targetCell = null;
-            foreach (TableTDElement cell in table.FindElements<TableTDElement>(true))
+            // Locate the first table cell (TableTDElement) in the structure tree
+            var cells = tagged.RootElement.FindElements<TableTDElement>(true);
+            if (cells.Count == 0)
             {
-                if (!string.IsNullOrEmpty(cell.ActualText) && cell.ActualText.Contains("Target"))
-                {
-                    targetCell = cell;
-                    break;
-                }
+                Console.Error.WriteLine("No table cells found in the tagged structure.");
+                return;
             }
 
-            if (targetCell != null)
-            {
-                // Set the row span (merge with the cell below). Value of 2 means the cell spans two rows.
-                targetCell.RowSpan = 2;
-                Console.WriteLine("RowSpan set for the target cell.");
-            }
-            else
-            {
-                Console.WriteLine("Target cell not found.");
-            }
+            // Set the row span for the selected cell (e.g., span 2 rows)
+            TableTDElement cell = cells[0];
+            cell.RowSpan = 2;
 
-            // Save the modified PDF. No PreSave() call is required.
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

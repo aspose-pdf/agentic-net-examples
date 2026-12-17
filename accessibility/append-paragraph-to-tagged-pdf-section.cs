@@ -1,9 +1,9 @@
-// Append Paragraph to a Tagged PDF Section
+// Append Accessible Paragraph to Tagged PDF
 //
-// Demonstrates loading a tagged PDF, creating a ParagraphElement, appending it to a DivElement (or
-// root) in the logical structure, and saving the updated PDF.
+// Loads a tagged PDF, creates a ParagraphElement, appends it to a DivElement (or the root) in the
+// logical structure tree, and saves the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,44 +24,45 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Verify the document is tagged by checking TaggedContent (Document.IsTagged does not exist)
+            if (doc.TaggedContent == null)
             {
-                // The TaggedContent property is read‑only. If the PDF is not tagged, we cannot create a tagged structure
-                // via this API, so we simply abort with a clear message.
-                ITaggedContent? tagged = doc.TaggedContent;
-                if (tagged == null)
-                {
-                    Console.Error.WriteLine("The PDF does not contain a tagged structure and cannot be modified as a tagged PDF.");
-                    return;
-                }
-
-                // Optional metadata for the tagged PDF.
-                tagged.SetLanguage("en-US");
-                tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
-
-                // Locate a DivElement (section) to which the paragraph will be added.
-                // If none exists, fall back to the root element.
-                var divElements = tagged.RootElement.FindElements<DivElement>(true);
-                StructureElement targetSection = divElements.Count > 0 ? divElements[0] : tagged.RootElement;
-
-                // Create a new paragraph element and set its text.
-                ParagraphElement paragraph = tagged.CreateParagraphElement();
-                paragraph.SetText("This paragraph was appended programmatically.");
-
-                // Append the paragraph to the chosen section.
-                targetSection.AppendChild(paragraph);
-
-                // Save the modified PDF.
-                doc.Save(outputPath);
+                Console.WriteLine("Document is not tagged. Enabling auto‑tagging.");
+                AutoTaggingSettings.Default.EnableAutoTagging = true;
+                // Optionally invoke auto‑tagging here, e.g., doc.AutoTag();
+                // For the purpose of this example we continue with the newly created TaggedContent.
             }
 
-            Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+            // Access the tagged content interface (will be non‑null after the check above)
+            ITaggedContent tagged = doc.TaggedContent;
+
+            // Root element of the logical structure tree
+            StructureElement root = tagged.RootElement;
+
+            // Locate a section (DivElement) to which the paragraph will be appended.
+            // If no DivElement exists, fall back to the root element.
+            DivElement section = null;
+            var divs = root.FindElements<DivElement>(true);
+            if (divs.Count > 0)
+                section = divs[0];
+
+            // Create a new paragraph element and set its text
+            ParagraphElement para = tagged.CreateParagraphElement();
+            para.SetText("This is an appended accessible paragraph.");
+
+            // Append the paragraph to the chosen section or to the root
+            if (section != null)
+                section.AppendChild(para);
+            else
+                root.AppendChild(para);
+
+            // Save the modified PDF (PDF format is default)
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
     }
 }

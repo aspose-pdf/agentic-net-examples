@@ -1,9 +1,9 @@
-// Set Minimum Row Height for Table Rows in a Tagged PDF
+// Set Minimum Row Height for Tagged PDF Tables
 //
-// Demonstrates how to load a tagged PDF, locate all table row elements in the logical structure
-// tree, set a minimum row height, and save the updated document.
+// Loads a tagged PDF, locates all table row elements in the structure tree, sets a minimum row
+// height, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,33 +27,31 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify that the PDF is tagged by checking the TaggedContent property
-            if (doc.TaggedContent == null)
+            // Access the tagged content of the document
+            ITaggedContent tagged = doc.TaggedContent;
+            if (tagged == null)
             {
-                Console.Error.WriteLine("The PDF is not tagged. No structure tree to modify.");
+                Console.Error.WriteLine("Document does not contain tagged content.");
                 return;
             }
 
-            // Access the tagged content API
-            ITaggedContent taggedContent = doc.TaggedContent;
-
-            // Root element of the logical structure tree
-            StructureElement root = taggedContent.RootElement;
+            // Get the root of the structure tree
+            StructureElement root = tagged.RootElement;
 
             // Find all table row elements (TableTRElement) in the structure tree
-            var tableRows = root.FindElements<TableTRElement>(true);
+            var rows = root.FindElements<TableTRElement>(true);
 
-            // Set a minimum row height for each table row
-            foreach (TableTRElement row in tableRows)
+            // Configure the minimum row height for each table row
+            foreach (TableTRElement row in rows)
             {
-                // Height is expressed in points (1/72 inch). Adjust as needed.
-                row.MinRowHeight = 12.0;
+                // Set the desired minimum height (e.g., 20 points)
+                row.MinRowHeight = 20;
             }
 
-            // Save the modified PDF
+            // Save the modified PDF (PDF format by default)
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Tagged PDF saved with updated row heights to '{outputPath}'.");
+        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
     }
 }

@@ -1,16 +1,16 @@
-// Tag a Text Fragment in a PDF with Aspose.Pdf
+// Tag PDF Text Elements for Accessibility
 //
-// Loads a PDF, finds a specific text fragment, creates a SpanElement in the logical structure tree,
-// tags the text for accessibility, and saves the updated document.
+// Loads a PDF, marks it as tagged, extracts all text fragments, creates paragraph structure
+// elements for each fragment, and saves the document as a tagged PDF to improve accessibility.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
-using Aspose.Pdf.LogicalStructure;   // Structure elements (SpanElement, etc.)
-using Aspose.Pdf.Tagged;             // ITaggedContent
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
@@ -25,40 +25,34 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Locate the desired text fragment (e.g., the first occurrence of "Sample Text")
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber("Sample Text");
+            // Ensure the document is marked as tagged (required for accessibility)
+            ITaggedContent tagged = doc.TaggedContent;
+            tagged.SetLanguage("en-US");
+            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+
+            // Get the root element of the structure tree
+            StructureElement root = tagged.RootElement;
+
+            // Extract all text fragments from the document
+            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
             doc.Pages.Accept(absorber);
 
-            // Aspose.Pdf collections are 1‑based; get the first matching fragment
-            if (absorber.TextFragments.Count > 0)
+            // For each fragment, create a paragraph structure element and set its text
+            foreach (TextFragment fragment in absorber.TextFragments)
             {
-                TextFragment fragment = absorber.TextFragments[1];
-
-                // ----- Tagging the text using the Tagged PDF API -----
-                // The TextFragment class does not expose a Tag property. To tag text we
-                // create a structure element (SpanElement) via the ITaggedContent API and
-                // add it to the logical structure tree.
-                ITaggedContent tagged = doc.TaggedContent;          // Access the tagged‑content manager
-                StructureElement root = tagged.RootElement;        // Root of the structure tree
-
-                // Create a SpanElement, set its text to the fragment's text and append it
-                // to the root (or any other appropriate parent element).
-                SpanElement span = tagged.CreateSpanElement();
-                span.SetText(fragment.Text);
-                root.AppendChild(span);
-                // -----------------------------------------------------
-
-                // Save the modified PDF
-                doc.Save(outputPath);
-                Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+                ParagraphElement para = tagged.CreateParagraphElement();
+                para.SetText(fragment.Text);
+                // Append the paragraph to the root (or any other container you prefer)
+                root.AppendChild(para);
             }
-            else
-            {
-                Console.WriteLine("No matching text fragment found.");
-            }
+
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
+
+        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
     }
 }

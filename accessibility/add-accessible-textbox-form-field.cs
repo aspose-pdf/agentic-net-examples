@@ -1,83 +1,82 @@
-// Add Accessible Text Box Form Field to a Tagged PDF
+// Create Interactive Tagged Form Field in PDF
 //
-// Demonstrates how to create a text box form field, register it in the AcroForm, link it to a /Form
-// structure element, and save the PDF as a tagged document for accessibility.
+// Demonstrates how to add an interactive text box to a PDF, register it in the AcroForm, create a
+// /Form structure element, link them, and save the document as a tagged PDF for accessibility.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
-using System.IO;
-using System.Drawing;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms;
-using Aspose.Pdf.Annotations;   // DefaultAppearance, Border, BorderStyle, AnnotationFlags
-using Aspose.Pdf.Tagged;
-using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Annotations; // Border, BorderStyle, DefaultAppearance, AnnotationFlags
+using Aspose.Pdf.Forms;       // TextBoxField and other form types
+using Aspose.Pdf.Tagged;      // Tagged‑content API
+using Aspose.Pdf.LogicalStructure; // StructureElement and FormElement
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output_tagged_form.pdf";
+        const string outputPath = "interactive_tagged_form.pdf";
 
-        if (!File.Exists(inputPath))
+        // Create a new PDF document inside a using block for deterministic disposal.
+        using (Document doc = new Document())
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
-            return;
-        }
-
-        using (Document doc = new Document(inputPath))
-        {
-            // Set basic tagged‑PDF properties
-            ITaggedContent tagged = doc.TaggedContent;
-            tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
-
-            // Root of the structure tree
-            var root = tagged.RootElement;
+            // Add a single blank page.
+            Page page = doc.Pages.Add();
 
             // -----------------------------------------------------------------
-            // 1. Create a text box form field on the first page
+            // 1. Create an interactive text box field and register it in the AcroForm.
             // -----------------------------------------------------------------
-            // Use fully‑qualified Aspose.Pdf.Rectangle to avoid ambiguity with System.Drawing.Rectangle
-            Aspose.Pdf.Rectangle fieldRect = new Aspose.Pdf.Rectangle(100, 600, 300, 650);
-            TextBoxField textField = new TextBoxField(doc.Pages[1], fieldRect);
-            textField.PartialName = "SampleField";
-            textField.Value = "Default text";
+            // Define the field rectangle (llx, lly, urx, ury).
+            Aspose.Pdf.Rectangle fieldRect = new Aspose.Pdf.Rectangle(100, 600, 300, 630);
 
-            // Appearance – font name, size and colour are set via DefaultAppearance
-            // DefaultAppearance expects a System.Drawing.Color, so we qualify it explicitly
-            textField.DefaultAppearance = new DefaultAppearance(
-                "Helvetica",               // font name (system font or a font from FontRepository)
-                12,                         // font size
-                System.Drawing.Color.Black); // text colour
+            // Create the text box field on the page.
+            TextBoxField txtField = new TextBoxField(page, fieldRect);
+            txtField.PartialName = "SampleTextBox";          // field name
+            txtField.Value = "Enter text here";               // default value
 
-            // Optional visual tweaks (background / border colours)
-            // Characteristics properties also use System.Drawing.Color
-            textField.Characteristics.Background = System.Drawing.Color.LightYellow;
-            textField.Characteristics.Border = System.Drawing.Color.Gray;
-            textField.Border = new Border(textField) { Width = 1, Style = BorderStyle.Solid };
+            // Configure visual appearance.
+            txtField.Characteristics.Background = System.Drawing.Color.LightGray; // background colour
+            txtField.Characteristics.Border = System.Drawing.Color.Black;          // border colour (optional)
+            txtField.Border = new Border(txtField)
+            {
+                Style = BorderStyle.Solid,
+                Width = 1
+            };
 
-            // Register the field in the AcroForm (the document's Form collection)
-            doc.Form.Add(textField);
+            // Register the field in the document's AcroForm (visible on page 1).
+            doc.Form.Add(txtField, 1);
 
             // -----------------------------------------------------------------
-            // 2. Create a /Form structure element and attach it to the tagged tree
+            // 2. Create a /Form structure element and attach it to the tagged tree.
             // -----------------------------------------------------------------
-            FormElement formStruct = tagged.CreateFormElement();
-            formStruct.AlternativeText = "Sample text field for accessibility";
+            ITaggedContent taggedContent = doc.TaggedContent;
+
+            // Ensure the document is marked as tagged.
+            taggedContent.SetTitle("Interactive Tagged PDF");
+            taggedContent.SetLanguage("en-US");
+
+            // Get the root element of the structure tree.
+            StructureElement root = taggedContent.RootElement;
+
+            // Create a FormElement (represents a /Form structure element).
+            FormElement formStruct = taggedContent.CreateFormElement();
+            formStruct.AlternativeText = "User input field";
+
+            // Attach the FormElement to the root of the structure tree.
             root.AppendChild(formStruct);
 
-            // Associate the form field with the structure element
-            formStruct.Tag(textField);
+            // -----------------------------------------------------------------
+            // 3. Link the interactive field to the /Form structure element.
+            // -----------------------------------------------------------------
+            formStruct.Tag(txtField); // associate the field with the structure element
 
             // -----------------------------------------------------------------
-            // 3. Save the modified PDF
+            // 4. Save the PDF.
             // -----------------------------------------------------------------
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Tagged PDF with form saved to '{outputPath}'.");
+        Console.WriteLine($"PDF with interactive form and tagged structure saved to '{outputPath}'.");
     }
 }

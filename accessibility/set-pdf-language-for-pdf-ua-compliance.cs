@@ -1,9 +1,9 @@
-// Set PDF Language for PDF/UA Compliance
+// Set PDF Document Language for PDF/UA Compliance
 //
-// Demonstrates loading a tagged PDF, setting its document language to English to satisfy PDF/UA
-// accessibility requirements, and saving the updated file.
+// Loads a tagged PDF, sets its language to English to satisfy PDF/UA accessibility requirements,
+// and saves the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,12 +14,12 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string inputPath  = "input_tagged.pdf";
+        const string outputPath = "output_english.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 

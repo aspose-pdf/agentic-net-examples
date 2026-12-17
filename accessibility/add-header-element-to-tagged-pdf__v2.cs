@@ -1,9 +1,9 @@
 // Add Header Element to Tagged PDF
 //
-// Shows how to load a tagged PDF, create a HeaderElement, attach it to the structure tree, and save
-// the updated PDF with accessibility metadata.
+// Loads a tagged PDF, creates a level‑1 header element, attaches it to the structure tree, and
+// saves the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,24 +27,20 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Obtain the tagged content interface
+            // Access the tagged content interface
             ITaggedContent tagged = doc.TaggedContent;
 
-            // Optionally set language and title for the tagged PDF
-            tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
-
-            // Get the root element of the structure tree (no cast required)
+            // Get the root of the structure tree (no cast needed)
             StructureElement root = tagged.RootElement;
 
-            // Create a new header element (level 1 = H1)
+            // Create a level‑1 header element
             HeaderElement header = tagged.CreateHeaderElement(1);
             header.SetText("New Section Header");
 
-            // Attach the header to the root (or to a specific section element)
+            // Attach the header to the root element
             root.AppendChild(header);
 
-            // Save the modified PDF; no PreSave call is needed
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

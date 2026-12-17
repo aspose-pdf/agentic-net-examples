@@ -1,9 +1,9 @@
-// Add Accessible Paragraph to Existing Tagged PDF
+// Add Accessible Paragraph Tag to PDF
 //
-// Demonstrates loading a PDF while preserving its existing tag structure, creating a new paragraph
-// element, adding it to the logical structure, and saving the updated PDF.
+// Demonstrates loading a PDF, preserving its existing tags, creating a new paragraph element in the
+// logical structure tree, and saving the document with the added tag.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,27 +24,32 @@ class Program
             return;
         }
 
-        // Load the PDF and keep its existing tag structure
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
+            using (Document doc = new Document(inputPath))
+            {
+                // Access existing tagged content; tags are preserved automatically
+                ITaggedContent tagged = doc.TaggedContent;
 
-            // Optionally set language or title (preserves existing tags)
-            taggedContent.SetLanguage("en-US");
+                // Retrieve the root of the structure tree (no cast needed)
+                StructureElement root = tagged.RootElement;
 
-            // Get the root of the logical structure (no cast needed)
-            StructureElement root = taggedContent.RootElement;
+                // Create a new paragraph element and set its text
+                ParagraphElement newParagraph = tagged.CreateParagraphElement();
+                newParagraph.SetText("This is an added accessible paragraph.");
 
-            // Create a new paragraph element, set its text, and add it to the root
-            ParagraphElement newParagraph = taggedContent.CreateParagraphElement();
-            newParagraph.SetText("This is a newly added accessible paragraph.");
-            root.AppendChild(newParagraph); // AppendChild with single argument
+                // Append the new paragraph to the root element
+                root.AppendChild(newParagraph);
 
-            // Save the PDF; existing tags are preserved and the new paragraph is added
-            doc.Save(outputPath);
+                // Save the PDF with the new tag
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"PDF saved with new tag: {outputPath}");
         }
-
-        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
-// Set Paragraph FontStyle Bold and Size 14 via StructureTextState
+// Set Bold FontStyle and FontSize on Tagged Paragraph
 //
-// Demonstrates how to create a paragraph structure element in a tagged PDF, apply bold styling and
-// a 14‑point font size using the StructureTextState property, and save the updated document.
+// The example loads a PDF, creates a tagged paragraph element, applies a bold font style and a font
+// size of 14 using StructureTextState, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,23 +25,24 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access tagged content (creates a tagged PDF if not already tagged)
+            // Access the tagged content API
             ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Root structure element
+            // Ensure the document has a structure root
             StructureElement root = taggedContent.RootElement;
 
             // Create a new paragraph structure element
             ParagraphElement paragraph = taggedContent.CreateParagraphElement();
-            paragraph.SetText("This paragraph is bold and size 14.");
+            paragraph.SetText("This paragraph is bold and uses font size 14.");
 
-            // Apply text styling via the read‑only StructureTextState property
+            // Apply text styling via StructureTextState (read‑only property with settable members)
             paragraph.StructureTextState.FontSize = 14f;
             paragraph.StructureTextState.FontStyle = FontStyles.Bold;
 
-            // Append the paragraph to the root element
+            // Attach the paragraph to the root element
             root.AppendChild(paragraph);
 
             // Save the modified PDF
