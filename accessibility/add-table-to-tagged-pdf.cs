@@ -1,9 +1,9 @@
-// Add Table to Tagged PDF
+// Insert Table into a Tagged PDF
 //
-// Shows how to load a tagged PDF, create a table with a body, rows, and cells using the
-// Aspose.Pdf.Tagged API, attach it to the structure tree, and save the updated document.
+// Demonstrates loading a tagged PDF, creating a table element with a body, row, and cells,
+// attaching it to the structure tree, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,7 @@ class Program
     static void Main()
     {
         const string inputPath  = "input_tagged.pdf";
-        const string outputPath = "output_tagged.pdf";
+        const string outputPath = "output_with_table.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -27,41 +27,38 @@ class Program
         // Load the tagged PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content interface
+            // Access the tagged content API
             ITaggedContent tagged = doc.TaggedContent;
 
             // Optional: set language and title for the document
             tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+            tagged.SetTitle("Document with Table");
 
-            // Get the root structure element (no cast required)
+            // Root element of the structure tree (no cast required)
             StructureElement root = tagged.RootElement;
 
-            // Create a new table element via the factory and attach it to the root
+            // Create a new TableElement and attach it to the root
             TableElement table = tagged.CreateTableElement();
             table.AlternativeText = "Sample data table";
-            root.AppendChild(table);
+            root.AppendChild(table); // AppendChild with one argument
 
-            // Create a table body using TableElement.CreateTBody (automatically attached)
+            // Create the table body using the TableElement API (auto‑attached)
             TableTBodyElement tbody = table.CreateTBody();
 
-            // Create a row and attach it to the body
-            TableTRElement row = tagged.CreateTableTRElement();
-            tbody.AppendChild(row);
+            // Add a row to the body
+            TableTRElement row = tbody.CreateTR();
 
-            // Create two cells, set their text, and attach them to the row
-            TableTDElement cell1 = tagged.CreateTableTDElement();
-            cell1.SetText("Item 1");
-            row.AppendChild(cell1);
+            // Add cells to the row and set their text
+            TableTDElement cell1 = row.CreateTD();
+            cell1.SetText("Item A");
 
-            TableTDElement cell2 = tagged.CreateTableTDElement();
-            cell2.SetText("Value 1");
-            row.AppendChild(cell2);
+            TableTDElement cell2 = row.CreateTD();
+            cell2.SetText("42");
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF with table saved to '{outputPath}'.");
     }
 }

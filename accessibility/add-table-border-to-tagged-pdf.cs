@@ -1,22 +1,23 @@
-// Add Border to Table in Tagged PDF
+// Style Table Borders in a Tagged PDF
 //
-// Demonstrates loading a tagged PDF, locating the first visual table using TableAbsorber, applying
-// a visible border with a transparent SquareAnnotation, and saving the modified document.
+// Loads a tagged PDF, finds all tables using TableAbsorber, applies a solid black border to the
+// table and its cells, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Tagged;
 using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "styled_table.pdf";
+        const string inputPath = "input_tagged.pdf";
+        const string outputPath = "output_styled.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,51 +25,60 @@ class Program
             return;
         }
 
-        // Load the PDF document
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Locate the first visual table using TableAbsorber
-            TableAbsorber absorber = new TableAbsorber();
-            foreach (Page page in doc.Pages)
+            // Verify that the document is tagged – use TaggedContent property.
+            if (doc.TaggedContent == null)
             {
-                absorber.Visit(page);
-                if (absorber.TableList.Count > 0)
-                    break; // stop after the first table is found
-            }
-
-            if (absorber.TableList.Count == 0)
-            {
-                Console.Error.WriteLine("No table found in the PDF.");
+                Console.WriteLine("Document is not tagged. Saving unchanged PDF.");
+                doc.Save(outputPath);
                 return;
             }
 
-            // The first absorbed table
-            AbsorbedTable absorbedTable = absorber.TableList[0];
-
-            // Get the page that contains the table and its bounding rectangle
-            Page tablePage = doc.Pages[absorbedTable.PageNum];
-            Aspose.Pdf.Rectangle tableRect = absorbedTable.Rectangle;
-
-            // Create a transparent square annotation that matches the table bounds
-            // and give it a visible border (1‑point black)
-            var borderAnnotation = new SquareAnnotation(tablePage, tableRect)
+            // Locate all tables on all pages using TableAbsorber.
+            var absorber = new TableAbsorber();
+            foreach (Page page in doc.Pages)
             {
-                // Fill should be transparent so we only see the border
-                Color = Aspose.Pdf.Color.Transparent,
-                InteriorColor = Aspose.Pdf.Color.Transparent
-            };
-            // Border requires the parent annotation in its constructor
-            borderAnnotation.Border = new Border(borderAnnotation) { Width = 1 };
-            // The border colour is taken from the annotation's own Color property
-            borderAnnotation.Color = Aspose.Pdf.Color.Black;
+                absorber.Visit(page);
+            }
 
-            // Add the annotation to the page
-            tablePage.Annotations.Add(borderAnnotation);
+            // For each absorbed table create a new Table with the desired border style
+            // and replace the original table with it.
+            foreach (AbsorbedTable absorbed in absorber.TableList)
+            {
+                // Get the page that contains the absorbed table.
+                Page page = doc.Pages[absorbed.PageNum];
+
+                // Build a new Table that mirrors the original content.
+                var newTable = new Table
+                {
+                    // Apply a solid black border of 1 point to the whole table and its cells.
+                    Border = new BorderInfo(BorderSide.All, 1.0f, Color.Black),
+                    DefaultCellBorder = new BorderInfo(BorderSide.All, 1.0f, Color.Black)
+                };
+
+                // Copy rows and cells from the absorbed table.
+                foreach (var absorbedRow in absorbed.RowList)
+                {
+                    var newRow = newTable.Rows.Add();
+                    foreach (var absorbedCell in absorbedRow.CellList)
+                    {
+                        // Concatenate all text fragments inside the cell.
+                        string cellText = string.Concat(absorbedCell.TextFragments.Select(tf => tf.Text));
+                        // Add the text to the new cell.
+                        newRow.Cells.Add(cellText);
+                    }
+                }
+
+                // Replace the original table with the newly created styled table.
+                absorber.Replace(page, absorbed, newTable);
+            }
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with styled table border to '{outputPath}'.");
+        Console.WriteLine($"Styled PDF saved to '{outputPath}'.");
     }
 }

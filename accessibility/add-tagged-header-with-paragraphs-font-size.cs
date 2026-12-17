@@ -1,9 +1,9 @@
-// Add Tagged Header with Paragraphs and Font Sizes
+// Add Header with Paragraphs and Font Sizes to Tagged PDF
 //
-// Loads an existing PDF, creates a level‑1 header in the tagged structure, adds two paragraph
-// children with different font sizes using StructureTextState, and saves the tagged PDF.
+// Loads an existing PDF, creates a tagged header element with two paragraph children, applies
+// different font sizes via StructureTextState, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,8 +15,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output_tagged.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,45 +24,44 @@ class Program
             return;
         }
 
-        // Load the existing PDF
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content interface
-            ITaggedContent tagged = doc.TaggedContent;
+            // Access the tagged content (creates a tagged structure if none exists)
+            ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Set language and title (optional)
-            tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+            // Optional accessibility settings
+            taggedContent.SetLanguage("en-US");
+            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Get the root of the structure tree (no cast needed)
-            StructureElement root = tagged.RootElement;
+            // Root of the structure tree
+            StructureElement root = taggedContent.RootElement;
 
             // Create a header element (level 1)
-            HeaderElement header = tagged.CreateHeaderElement(1);
+            HeaderElement header = taggedContent.CreateHeaderElement(1);
             header.SetText("Document Header");
+            // Apply font size via StructureTextState (correct API)
+            header.StructureTextState.FontSize = 20f;
+
             // Append the header to the root
             root.AppendChild(header);
 
-            // First paragraph child
-            ParagraphElement para1 = tagged.CreateParagraphElement();
-            para1.SetText("First paragraph with larger font.");
-            // Apply a specific font size using StructureTextState
-            para1.StructureTextState.FontSize = 16f; // larger font
-            // Append to header
+            // First paragraph child with its own font size
+            ParagraphElement para1 = taggedContent.CreateParagraphElement();
+            para1.SetText("This is the first paragraph under the header.");
+            para1.StructureTextState.FontSize = 12f;
             header.AppendChild(para1);
 
-            // Second paragraph child
-            ParagraphElement para2 = tagged.CreateParagraphElement();
-            para2.SetText("Second paragraph with smaller font.");
-            // Apply a different font size using StructureTextState
-            para2.StructureTextState.FontSize = 10f; // smaller font
-            // Append to header
+            // Second paragraph child with a different font size
+            ParagraphElement para2 = taggedContent.CreateParagraphElement();
+            para2.SetText("This is the second paragraph, slightly larger for emphasis.");
+            para2.StructureTextState.FontSize = 14f;
             header.AppendChild(para2);
 
-            // Save the modified PDF (no PreSave required)
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with header and paragraphs to '{outputPath}'.");
     }
 }

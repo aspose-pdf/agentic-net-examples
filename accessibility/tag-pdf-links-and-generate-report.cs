@@ -1,13 +1,14 @@
-// Tag PDF Links and Generate Verification Report
+// Tag PDF Link Annotations for Accessibility
 //
-// Demonstrates loading a PDF with Aspose.Pdf, accessing its logical structure to find link
-// elements, adding alternative text, creating a verification report, and saving the tagged PDF.
+// Loads a PDF, accesses its logical structure, creates link elements for each link annotation, and
+// saves the document as a tagged PDF with a verification report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
 
@@ -15,73 +16,71 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "tagged_output.pdf";
-        const string reportPath = "link_verification_report.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Access tagged content and set basic properties
+            ITaggedContent tagged = doc.TaggedContent;
+            tagged.SetLanguage("en-US");
+            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+
+            // Root element of the logical structure tree
+            StructureElement root = tagged.RootElement;
+
+            int linkCount = 0;
+
+            // Iterate over pages and find LinkAnnotations
+            foreach (Page page in doc.Pages)
             {
-                // Access the tagged content API
-                ITaggedContent taggedContent = doc.TaggedContent;
-
-                // Set document language and title (optional)
-                taggedContent.SetLanguage("en-US");
-                taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
-
-                // Get the root of the logical structure tree
-                StructureElement root = taggedContent.RootElement;
-
-                // Find all link elements in the structure (recursive search)
-                var linkElements = root.FindElements<LinkElement>(true);
-
-                // Prepare a report writer
-                using (StreamWriter reportWriter = new StreamWriter(reportPath, false))
+                foreach (Annotation annot in page.Annotations)
                 {
-                    reportWriter.WriteLine($"Link Elements Verification Report - {DateTime.Now}");
-                    reportWriter.WriteLine(new string('=', 50));
-                    reportWriter.WriteLine();
-
-                    int index = 1;
-                    foreach (LinkElement link in linkElements)
+                    if (annot is LinkAnnotation linkAnnot)
                     {
-                        // Example tagging: set alternative text if missing
-                        if (string.IsNullOrEmpty(link.AlternativeText))
+                        // Create a LinkElement for each link annotation
+                        LinkElement linkElement = tagged.CreateLinkElement();
+
+                        // Extract the URI from a GoToURIAction (the correct way in recent Aspose.Pdf versions)
+                        if (linkAnnot.Action is GoToURIAction uriAction && !string.IsNullOrEmpty(uriAction.URI))
                         {
-                            link.AlternativeText = $"Link #{index}";
+                            linkElement.SetText(uriAction.URI);
+                            linkElement.AlternativeText = uriAction.URI;
+                        }
+                        else
+                        {
+                            // Fallback when no URI is present
+                            linkElement.SetText("Link");
+                            linkElement.AlternativeText = string.Empty;
                         }
 
-                        // Write verification info to the report
-                        reportWriter.WriteLine($"Link #{index}");
-                        reportWriter.WriteLine($"  ActualText      : {link.ActualText ?? "(none)"}");
-                        reportWriter.WriteLine($"  AlternativeText : {link.AlternativeText}");
-                        reportWriter.WriteLine($"  Language        : {link.Language ?? "(inherit)"}");
-                        reportWriter.WriteLine();
-
-                        index++;
+                        // Attach the link element to the structure tree
+                        root.AppendChild(linkElement);
+                        linkCount++;
                     }
-
-                    reportWriter.WriteLine($"Total link elements processed: {linkElements.Count}");
                 }
-
-                // Save the modified PDF (no PreSave call required)
-                doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
-            Console.WriteLine($"Verification report written to '{reportPath}'.");
+            // Verification report
+            Console.WriteLine($"Total link annotations processed: {linkCount}");
+            var linkElements = root.FindElements<LinkElement>(true);
+            int idx = 1;
+            foreach (var le in linkElements)
+            {
+                Console.WriteLine($"Link {idx}: Text='{le.ActualText}', URI='{le.AlternativeText}'");
+                idx++;
+            }
+
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
     }
 }

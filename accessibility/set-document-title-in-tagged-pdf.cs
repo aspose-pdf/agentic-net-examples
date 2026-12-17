@@ -1,9 +1,8 @@
-// Set Document Title in Tagged PDF
+// Set PDF Document Title for Accessibility
 //
-// Shows how to load a tagged PDF, set its accessible document title, and save the updated file
-// using Aspose.Pdf.
+// Loads a tagged PDF, sets its document title to improve accessibility, and saves the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,19 +22,19 @@ class Program
             return;
         }
 
-        // Load the PDF document.
+        // Load the PDF inside a using block for deterministic disposal.
         using (Document doc = new Document(inputPath))
         {
             // Access the tagged content interface.
             ITaggedContent tagged = doc.TaggedContent;
 
-            // Set the accessible document title.
+            // Set the document title for accessibility purposes.
             tagged.SetTitle("Accessibility Example");
 
-            // Save the updated PDF.
+            // Save the modified PDF.
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Saved updated PDF to '{outputPath}'.");
     }
 }

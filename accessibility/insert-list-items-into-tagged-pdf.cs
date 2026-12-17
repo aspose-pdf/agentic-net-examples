@@ -1,16 +1,16 @@
-// Insert List Items into Tagged PDF Structure
+// Add List Structure to a Tagged PDF
 //
-// Shows how to load a tagged PDF, create list item elements with label and body, insert them into
-// an existing List element using InsertChild, and save the modified document.
+// Demonstrates loading a PDF, enabling auto‑tagging, creating a list element with list items,
+// inserting the items using InsertChild, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
-using Aspose.Pdf.Text; // for FontStyles, Color, etc.
+using Aspose.Pdf.Text; // for Color if needed
 
 class Program
 {
@@ -28,70 +28,51 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify that the document contains a tagged structure
-            if (doc.TaggedContent == null)
-            {
-                Console.WriteLine("Document is not tagged. No logical structure to modify.");
-                return;
-            }
+            // Access the tagged content interface
+            ITaggedContent tagged = doc.TaggedContent;
 
-            // Access the tagged content API
-            ITaggedContent taggedContent = doc.TaggedContent;
+            // Enable auto‑tagging – the document will be tagged on Save if it is not already tagged
+            AutoTaggingSettings.Default.EnableAutoTagging = true;
 
-            // Get the root of the structure tree
-            var root = taggedContent.RootElement;
+            // Root element of the structure tree
+            StructureElement root = tagged.RootElement;
 
-            // Find the first List element in the structure (recursive search)
-            var lists = root.FindElements<ListElement>(true);
-            if (lists.Count == 0)
-            {
-                Console.WriteLine("No List element found in the document.");
-                return;
-            }
+            // Create a List element and attach it to the root
+            ListElement list = tagged.CreateListElement();
+            list.AlternativeText = "Sample list";
+            root.AppendChild(list); // AppendChild with one argument is the preferred form
 
-            ListElement list = lists[0]; // use the first list found
-
-            // ------------------------------------------------------------
-            // Helper method to create a ListLI (list item) with label and body text
-            // ------------------------------------------------------------
-            ListLIElement CreateListItem(string labelText, string bodyText)
+            // Insert three ListItem (ListLI) children under the List using InsertChild
+            for (int i = 1; i <= 3; i++)
             {
                 // Create the list item container
-                ListLIElement li = taggedContent.CreateListLIElement();
+                ListLIElement li = tagged.CreateListLIElement();
 
-                // Create and fill the label part (e.g., "1.")
-                ListLblElement lbl = taggedContent.CreateListLblElement();
-                SpanElement lblSpan = taggedContent.CreateSpanElement();
-                lblSpan.SetText(labelText);
+                // Create the label part (e.g., "1.")
+                ListLblElement lbl = tagged.CreateListLblElement();
+                SpanElement lblSpan = tagged.CreateSpanElement();
+                lblSpan.SetText($"{i}.");
                 lbl.AppendChild(lblSpan);
 
-                // Create and fill the body part (the actual list item text)
-                ListLBodyElement body = taggedContent.CreateListLBodyElement();
-                ParagraphElement bodyPara = taggedContent.CreateParagraphElement();
-                bodyPara.SetText(bodyText);
+                // Create the body part (the actual item text)
+                ListLBodyElement body = tagged.CreateListLBodyElement();
+                ParagraphElement bodyPara = tagged.CreateParagraphElement();
+                bodyPara.SetText($"Item {i}");
                 body.AppendChild(bodyPara);
 
                 // Assemble the list item
                 li.AppendChild(lbl);
                 li.AppendChild(body);
 
-                return li;
+                // Insert the list item at the end of the current children collection
+                int insertIndex = list.ChildElements.Count;
+                list.InsertChild(li, insertIndex);
             }
-
-            // Create the first list item and insert it as the last child of the list
-            ListLIElement listItem1 = CreateListItem("1.", "First inserted list item");
-            // Append at the end: use the current child count as index and set isAppend = true
-            list.InsertChild(listItem1, list.ChildElements.Count, true);
-
-            // Create the second list item and insert it at index 1 (second position)
-            ListLIElement listItem2 = CreateListItem("2.", "Second inserted list item");
-            // Insert at position 1 without appending (isAppend = false)
-            list.InsertChild(listItem2, 1, false);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF with list items saved to '{outputPath}'.");
     }
 }

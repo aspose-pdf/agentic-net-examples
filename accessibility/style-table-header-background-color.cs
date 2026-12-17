@@ -1,9 +1,9 @@
-// Style Table Header Background Color in Tagged PDF
+// Style Table Header Background Color in a Tagged PDF
 //
-// Loads a tagged PDF, locates all table header (TH) elements in the tag structure, applies a light
-// gray background color to each header cell, and saves the modified document.
+// Loads a tagged PDF, locates all table header (TH) elements, applies a light‑gray background
+// color, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,8 +15,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "tagged_input.pdf";
-        const string outputPath = "styled_output.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "styled_table.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,27 +24,25 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
-
-            // Ensure the document actually contains a tagged structure
-            if (taggedContent == null || taggedContent.RootElement == null)
+            // Verify the PDF is tagged; Document.IsTagged does not exist, use TaggedContent null‑check
+            if (doc.TaggedContent == null)
             {
-                Console.WriteLine("The PDF is not tagged. No changes applied.");
+                Console.WriteLine("Document is not tagged. Saving unchanged file.");
                 doc.Save(outputPath);
                 return;
             }
 
-            // Find all table header cells (TH elements) in the structure tree
-            var headerCells = taggedContent.RootElement.FindElements<TableTHElement>(true);
+            // Access the tagged content interface
+            ITaggedContent tagged = doc.TaggedContent;
 
-            // Apply a background color to each header cell
+            // Find all table header cells (TH elements) in the structure tree
+            var headerCells = tagged.RootElement.FindElements<TableTHElement>(true);
+
+            // Apply background color to each header cell
             foreach (TableTHElement th in headerCells)
             {
-                // Use Aspose.Pdf.Color (cross‑platform) instead of System.Drawing.Color
                 th.BackgroundColor = Aspose.Pdf.Color.LightGray;
             }
 

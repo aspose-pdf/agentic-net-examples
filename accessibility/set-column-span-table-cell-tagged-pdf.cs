@@ -1,9 +1,9 @@
 // Set Column Span for Table Cell in Tagged PDF
 //
-// Loads a tagged PDF, locates a table cell element in the structure tree, sets its column span, and
-// saves the modified document.
+// Loads a tagged PDF, finds the first table data cell (TableTDElement) in the structure tree, sets
+// its column span to 2, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "tagged_input.pdf";
+        const string inputPath  = "tagged_input.pdf";
         const string outputPath = "tagged_output.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,38 +24,34 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Access the tagged content of the document
+            ITaggedContent taggedContent = doc.TaggedContent;
+
+            // Get the root structure element (no cast required)
+            StructureElement root = taggedContent.RootElement;
+
+            // Find all table data cells (TableTDElement) in the structure tree
+            var tableCells = root.FindElements<TableTDElement>(true);
+
+            if (tableCells.Count > 0)
             {
-                // Check for tagged content – Document.IsTagged does not exist in current API
-                ITaggedContent tagged = doc.TaggedContent;
-                if (tagged != null)
-                {
-                    // Retrieve all table cell elements (TableTDElement) in the structure tree
-                    var cells = tagged.RootElement.FindElements<TableTDElement>(true);
-
-                    if (cells.Count > 0)
-                    {
-                        // Set column span on the first cell found – use ColSpan, not ColumnSpan
-                        TableTDElement firstCell = cells[0];
-                        firstCell.ColSpan = 2; // span two columns
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("The PDF is not tagged; no structure modifications applied.");
-                }
-
-                // Save the modified PDF
-                doc.Save(outputPath);
+                // Example: set column span of the first cell to span 2 columns
+                TableTDElement cell = tableCells[0];
+                cell.ColSpan = 2; // Correct property name for column span in TableTDElement
+                Console.WriteLine("Column span set for the first TableTDElement.");
+            }
+            else
+            {
+                Console.WriteLine("No TableTDElement found in the tagged PDF.");
             }
 
-            Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
     }
 }

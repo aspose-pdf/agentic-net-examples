@@ -1,71 +1,63 @@
-// Create Tagged PDF Structure with Headings and Paragraphs
+// Create Nested Tagged Structure with Headings and Paragraphs
 //
-// Demonstrates how to build a two‑level structure tree with headings (H1, H2) and paragraphs using
-// Aspose.Pdf's tagging API, then save the PDF as an accessible document.
+// Demonstrates building a two‑level heading hierarchy with three paragraphs using Aspose.Pdf's
+// tagged content API and saving the PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";   // existing PDF to tag (can be empty)
-        const string outputPath = "tagged_output.pdf";
+        const string outputPath = "output.pdf";
 
-        if (!File.Exists(inputPath))
+        // Create a new PDF document and ensure it is disposed properly
+        using (Document doc = new Document())
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
-            return;
-        }
+            // Add a blank page (required for a valid PDF)
+            Page page = doc.Pages.Add();
 
-        // Open the PDF and work with its tagged content
-        using (Document doc = new Document(inputPath))
-        {
-            // Obtain the ITaggedContent interface
-            ITaggedContent tagged = doc.TaggedContent;
+            // Optional: add some visible content so the page is not empty
+            TextFragment tf = new TextFragment("Sample content");
+            page.Paragraphs.Add(tf);
 
-            // Set language and title for the tagged PDF
-            tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+            // Access the tagged content interface
+            ITaggedContent taggedContent = doc.TaggedContent;
+            taggedContent.SetLanguage("en-US");
+            taggedContent.SetTitle("Nested Structure Example");
 
-            // Root element of the structure tree (no cast required)
-            StructureElement root = tagged.RootElement;
+            // Root element of the structure tree
+            StructureElement root = taggedContent.RootElement;
 
             // First level heading (H1)
-            HeaderElement h1 = tagged.CreateHeaderElement(1);
-            h1.SetText("Chapter 1");
-            root.AppendChild(h1);
+            HeaderElement heading1 = taggedContent.CreateHeaderElement(1);
+            heading1.SetText("Heading Level 1");
+            root.AppendChild(heading1); // attach to root
 
-            // Paragraph under H1
-            ParagraphElement p1 = tagged.CreateParagraphElement();
-            p1.SetText("This is the first paragraph under Chapter 1.");
-            h1.AppendChild(p1);
+            // Second level heading (H2) under the first heading
+            HeaderElement heading2 = taggedContent.CreateHeaderElement(2);
+            heading2.SetText("Heading Level 2");
+            heading1.AppendChild(heading2); // attach to H1
 
-            // Second level heading (H2) under the root
-            HeaderElement h2 = tagged.CreateHeaderElement(2);
-            h2.SetText("Section 1.1");
-            root.AppendChild(h2);
+            // Three paragraphs under the second heading
+            for (int i = 1; i <= 3; i++)
+            {
+                ParagraphElement para = taggedContent.CreateParagraphElement();
+                para.SetText($"Paragraph {i} under Heading Level 2.");
+                heading2.AppendChild(para); // attach to H2
+            }
 
-            // First paragraph under H2
-            ParagraphElement p2 = tagged.CreateParagraphElement();
-            p2.SetText("This is the first paragraph under Section 1.1.");
-            h2.AppendChild(p2);
-
-            // Second paragraph under H2
-            ParagraphElement p3 = tagged.CreateParagraphElement();
-            p3.SetText("This is the second paragraph under Section 1.1.");
-            h2.AppendChild(p3);
-
-            // Save the modified PDF (no PreSave call needed)
+            // Save the PDF (no PreSave call needed)
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

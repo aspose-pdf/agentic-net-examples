@@ -1,9 +1,9 @@
 // Adjust Text Fragment Position in PDF
 //
-// Demonstrates loading a PDF with Aspose.Pdf, locating a text fragment on the first page, changing
-// its coordinates, and saving the updated document.
+// Loads a PDF, finds the first TextFragment on the first page, changes its visual coordinates, and
+// saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,40 +23,45 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Aspose.Pdf.Document doc = new Aspose.Pdf.Document(inputPath))
+            // Ensure the document has at least one page
+            if (doc.Pages.Count < 1)
             {
-                // Verify that the document has at least one page
-                if (doc.Pages.Count > 0)
-                {
-                    // Access the first page (1‑based indexing)
-                    Aspose.Pdf.Page page = doc.Pages[1];
-
-                    // Verify that the page contains at least one paragraph (text fragment)
-                    if (page.Paragraphs.Count > 0)
-                    {
-                        // Retrieve the first paragraph and cast it to TextFragment
-                        Aspose.Pdf.Text.TextFragment tf = page.Paragraphs[1] as Aspose.Pdf.Text.TextFragment;
-
-                        if (tf != null)
-                        {
-                            // Adjust the position of the text fragment (example coordinates)
-                            tf.Position = new Aspose.Pdf.Text.Position(100, 500);
-                        }
-                    }
-                }
-
-                // Save the modified PDF
-                doc.Save(outputPath);
+                Console.Error.WriteLine("Document contains no pages.");
+                return;
             }
 
-            Console.WriteLine($"PDF saved to '{outputPath}'.");
+            // Access the first page (Aspose.Pdf uses 1‑based indexing)
+            Page page = doc.Pages[1];
+
+            // Find the first TextFragment on the page
+            TextFragment textFragment = null;
+            foreach (var element in page.Paragraphs)
+            {
+                if (element is TextFragment tf)
+                {
+                    textFragment = tf;
+                    break;
+                }
+            }
+
+            if (textFragment == null)
+            {
+                Console.Error.WriteLine("No TextFragment found on the first page.");
+                return;
+            }
+
+            // Adjust the visual position of the text fragment.
+            // Position expects Aspose.Pdf.Text.Position, not Aspose.Pdf.Point.
+            // Example: move the text to coordinates (100, 700) on the page.
+            textFragment.Position = new Position(100, 700);
+
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF saved with updated text position to '{outputPath}'.");
     }
 }

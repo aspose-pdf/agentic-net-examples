@@ -1,10 +1,9 @@
-// Add Tagged Headers and Paragraphs with Font Styling to PDF
+// Create Tagged PDF with Styled Headers and Paragraphs
 //
-// Loads an existing PDF, enables tagged PDF accessibility, creates header and paragraph structure
-// elements with distinct font styles, attaches them to the structure tree, and saves the updated
-// document.
+// Shows how to load a PDF, add tagged header and paragraph elements with custom font styling, and
+// save the document as an accessible tagged PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,7 +16,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "tagged_output.pdf";
 
         if (!File.Exists(inputPath))
@@ -26,68 +25,61 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF and work with its tagged content
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content interface
+            // Ensure the document has a TaggedContent object
             ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Set document language and title (write‑only setters)
+            // Optional: set language and title for the tagged PDF
             taggedContent.SetLanguage("en-US");
             taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Get the root of the structure tree (no cast required)
+            // Get the root of the structure tree
             StructureElement root = taggedContent.RootElement;
 
-            // ---------- Create a Header element ----------
-            // Level 1 header (equivalent to <H1>)
-            HeaderElement header1 = taggedContent.CreateHeaderElement(1);
-            header1.SetText("Chapter 1: Introduction");
-
+            // ----- Create a Header element (level 1) -----
+            HeaderElement header = taggedContent.CreateHeaderElement(1);
+            header.SetText("Document Title");
             // Apply distinct font styling to the header via StructureTextState
-            header1.StructureTextState.Font = FontRepository.FindFont("Helvetica-Bold");
-            header1.StructureTextState.FontSize = 24f;
-            header1.StructureTextState.FontStyle = FontStyles.Bold;
-
+            header.StructureTextState.Font = FontRepository.FindFont("Times New Roman");
+            header.StructureTextState.FontSize = 24f;
+            header.StructureTextState.FontStyle = FontStyles.Bold;
+            header.StructureTextState.ForegroundColor = Color.Blue;
             // Attach the header to the root
-            root.AppendChild(header1);
+            root.AppendChild(header);
 
-            // ---------- Create a Paragraph element ----------
-            ParagraphElement para1 = taggedContent.CreateParagraphElement();
-            para1.SetText("This paragraph provides an overview of the document. It uses a different font style from the header.");
-
+            // ----- Create a Paragraph element -----
+            ParagraphElement paragraph = taggedContent.CreateParagraphElement();
+            paragraph.SetText("This is the first paragraph of the document. It demonstrates custom font styling applied to a paragraph element.");
             // Apply distinct font styling to the paragraph via StructureTextState
-            para1.StructureTextState.Font = FontRepository.FindFont("Times New Roman");
-            para1.StructureTextState.FontSize = 12f;
-            para1.StructureTextState.FontStyle = FontStyles.Regular;
+            paragraph.StructureTextState.Font = FontRepository.FindFont("Arial");
+            paragraph.StructureTextState.FontSize = 12f;
+            paragraph.StructureTextState.FontStyle = FontStyles.Regular;
+            paragraph.StructureTextState.ForegroundColor = Color.Black;
+            // Attach the paragraph to the root (as a sibling of the header)
+            root.AppendChild(paragraph);
 
-            // Attach the paragraph to the root (after the header)
-            root.AppendChild(para1);
+            // ----- Create a second Header element (level 2) -----
+            HeaderElement subHeader = taggedContent.CreateHeaderElement(2);
+            subHeader.SetText("Section Heading");
+            subHeader.StructureTextState.Font = FontRepository.FindFont("Calibri");
+            subHeader.StructureTextState.FontSize = 18f;
+            subHeader.StructureTextState.FontStyle = FontStyles.Italic;
+            subHeader.StructureTextState.ForegroundColor = Color.DarkGreen;
+            root.AppendChild(subHeader);
 
-            // ---------- Create a second Header element ----------
-            HeaderElement header2 = taggedContent.CreateHeaderElement(2);
-            header2.SetText("Section 1.1: Details");
+            // ----- Create a second Paragraph element -----
+            ParagraphElement secondParagraph = taggedContent.CreateParagraphElement();
+            secondParagraph.SetText("This is a second paragraph under the section heading, with its own styling.");
+            secondParagraph.StructureTextState.Font = FontRepository.FindFont("Helvetica");
+            secondParagraph.StructureTextState.FontSize = 11f;
+            // Underline is a separate boolean property, not a FontStyle flag
+            secondParagraph.StructureTextState.Underline = true;
+            secondParagraph.StructureTextState.ForegroundColor = Color.DarkRed;
+            root.AppendChild(secondParagraph);
 
-            // Styling for the second header
-            header2.StructureTextState.Font = FontRepository.FindFont("Arial");
-            header2.StructureTextState.FontSize = 18f;
-            header2.StructureTextState.FontStyle = FontStyles.Italic;
-
-            root.AppendChild(header2);
-
-            // ---------- Create a second Paragraph element ----------
-            ParagraphElement para2 = taggedContent.CreateParagraphElement();
-            para2.SetText("Further details are described in this section, using a smaller font size.");
-
-            // Styling for the second paragraph
-            para2.StructureTextState.Font = FontRepository.FindFont("Courier New");
-            para2.StructureTextState.FontSize = 10f;
-            // "Oblique" is not a valid FontStyles value; use Italic instead
-            para2.StructureTextState.FontStyle = FontStyles.Italic;
-
-            root.AppendChild(para2);
-
-            // Save the modified PDF (no PreSave call required)
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

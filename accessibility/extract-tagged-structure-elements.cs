@@ -1,9 +1,9 @@
-// Extract Tagged Structure Elements Text to Separate Files
+// Extract Tagged PDF Structure Elements to Text Files
 //
-// Loads a PDF, checks for tagged content, walks the logical structure tree and writes each
-// element's actual or alternative text to individual text files in an output folder.
+// The example loads a PDF, checks for tagged content, traverses the logical structure tree, and
+// writes each element's text to separate .txt files in an output folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,59 +18,57 @@ class Program
         const string inputPath = "input.pdf";
         const string outputFolder = "ExtractedElements";
 
-        // Verify input file exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Ensure output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Load PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Check if the PDF is tagged by inspecting TaggedContent (IsTagged does not exist)
-            if (doc.TaggedContent == null)
+            using (Document doc = new Document(inputPath))
             {
-                Console.WriteLine("Document is not tagged. No structure to extract.");
-                return;
+                // The Document.IsTagged property does not exist. Use a null‑check on TaggedContent instead.
+                if (doc.TaggedContent == null)
+                {
+                    Console.WriteLine("Document is not tagged. No structure to extract.");
+                    return;
+                }
+
+                ITaggedContent tagged = doc.TaggedContent;
+                StructureElement root = tagged.RootElement;
+
+                int counter = 0;
+                TraverseAndSave(root, outputFolder, ref counter);
             }
 
-            // Access tagged content via the correct API
-            ITaggedContent tagged = doc.TaggedContent;
-            StructureElement root = tagged.RootElement; // No cast needed
-
-            int elementIndex = 0;
-            // Recursively walk the structure tree and write each element's text
-            TraverseAndSave(root, outputFolder, ref elementIndex);
+            Console.WriteLine("Extraction completed.");
         }
-
-        Console.WriteLine("Extraction completed.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 
-    // Recursively processes a StructureElement and its children
     static void TraverseAndSave(StructureElement element, string folder, ref int index)
     {
-        // Prefer ActualText; if missing, use AlternativeText; otherwise ignore empty elements
-        string text = element.ActualText ?? element.AlternativeText ?? string.Empty;
-
+        // Write element's text if it has any
+        string text = element.ActualText ?? string.Empty;
         if (!string.IsNullOrWhiteSpace(text))
         {
-            // Create a unique filename per element
-            string fileName = Path.Combine(folder, $"Element_{index:D4}_{element.GetType().Name}.txt");
-            File.WriteAllText(fileName, text);
+            string fileName = $"{element.GetType().Name}_{index}.txt";
+            string filePath = Path.Combine(folder, fileName);
+            File.WriteAllText(filePath, text);
             index++;
         }
 
-        // Iterate over child elements using the correct ChildElements property
+        // Recursively process child elements
         foreach (Element child in element.ChildElements)
         {
-            if (child is StructureElement childStruct)
-            {
-                TraverseAndSave(childStruct, folder, ref index);
-            }
+            if (child is StructureElement se)
+                TraverseAndSave(se, folder, ref index);
         }
     }
 }

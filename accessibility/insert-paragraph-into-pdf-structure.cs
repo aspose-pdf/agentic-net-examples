@@ -1,9 +1,9 @@
-// Insert Paragraph into PDF Logical Structure
+// Insert Tagged Paragraph into PDF Structure
 //
-// Loads a PDF, enables tagging, creates a paragraph element and inserts it as the first child of
-// the root logical structure element, then saves the document.
+// Demonstrates loading a PDF, accessing its logical structure, creating a paragraph element,
+// inserting it as a child under a parent tag, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,55 +24,28 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // -----------------------------------------------------------------
-            // Enable tagging for the document (compatible with multiple Aspose.Pdf versions)
-            // -----------------------------------------------------------------
-            var tagged = doc.TaggedContent;
-            if (tagged != null)
-            {
-                // Try to call SetTagged(bool) if it exists; otherwise set IsTagged property via reflection
-                var setTaggedMethod = tagged.GetType().GetMethod("SetTagged");
-                if (setTaggedMethod != null)
-                {
-                    setTaggedMethod.Invoke(tagged, new object[] { true });
-                }
-                else
-                {
-                    var isTaggedProp = tagged.GetType().GetProperty("IsTagged");
-                    if (isTaggedProp != null && isTaggedProp.CanWrite)
-                    {
-                        isTaggedProp.SetValue(tagged, true);
-                    }
-                }
-            }
+            // Access the tagged content interface
+            ITaggedContent tagged = doc.TaggedContent;
 
-            // After enabling tagging the root element should be available
-            StructureElement rootElement = doc.TaggedContent.RootElement;
-            if (rootElement == null)
-            {
-                // As a fallback, create a section element and treat it as the root.
-                // This scenario is rare but ensures the code works even if the library
-                // does not auto‑create a root element.
-                var sect = doc.TaggedContent.CreateSectElement();
-                // The RootElement property is read‑only; the newly created element becomes
-                // the logical root automatically when added to the document's structure.
-                // Append it to the document's structure tree.
-                // Since there is no direct setter, we simply use it as the parent for further inserts.
-                rootElement = sect;
-            }
+            // Get the root structure element (no cast required)
+            StructureElement root = tagged.RootElement;
 
-            // Create a new paragraph element to insert
-            ParagraphElement paragraph = doc.TaggedContent.CreateParagraphElement();
-            paragraph.SetText("This paragraph was inserted using InsertChild.");
+            // Choose a parent element under which to insert the new child.
+            // For this example we use the root element itself as the parent.
+            StructureElement parent = root;
 
-            // Insert the new paragraph as the first child of the root element
-            // InsertChild takes the element to insert and the zero‑based index position
-            rootElement.InsertChild(paragraph, 0);
+            // Create a new paragraph element via the ITaggedContent factory
+            ParagraphElement newParagraph = tagged.CreateParagraphElement();
+            newParagraph.SetText("Inserted paragraph via InsertChild.");
 
-            // Save the modified PDF
+            // Insert the new paragraph as the first child of the parent element.
+            // InsertChild(Element element, int index) inserts at the specified position.
+            parent.InsertChild(newParagraph, 0);
+
+            // Save the modified PDF (no PreSave call needed)
             doc.Save(outputPath);
         }
 

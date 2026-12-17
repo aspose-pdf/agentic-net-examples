@@ -1,9 +1,9 @@
-// Add Tagged Image to Existing PDF
+// Add a Tagged Image to an Existing PDF
 //
-// Loads a PDF while preserving its existing tag structure, creates a new Figure tag for an inserted
-// image, adds the image to the first page, and saves the updated document.
+// Shows how to load a PDF while preserving its existing tags, insert an image using an ImageStamp,
+// and create a Figure element to tag the new image for accessibility before saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,13 +15,13 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string imagePath     = "newImage.jpg";
+        const string inputPdf  = "input.pdf";
+        const string outputPdf = "output_tagged.pdf";
+        const string imagePath = "newImage.jpg";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
 
@@ -31,49 +31,45 @@ class Program
             return;
         }
 
-        // Load the PDF while preserving any existing tags.
-        using (Document doc = new Document(inputPdfPath))
+        try
         {
-            // Access the tagged content interface.
-            ITaggedContent taggedContent = doc.TaggedContent;
-
-            // Ensure the document has a tag structure (it will be null for untagged PDFs).
-            if (taggedContent == null)
+            // Load the PDF while preserving any existing tags
+            using (Document doc = new Document(inputPdf))
             {
-                Console.Error.WriteLine("The PDF does not contain a tag structure.");
-                return;
-            }
+                // Access the tagged content interface
+                ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Get the root structure element (no cast required).
-            StructureElement root = taggedContent.RootElement;
+                // Optional: set language and title for the document
+                taggedContent.SetLanguage("en-US");
+                taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPdf));
 
-            // Create a new Figure element to represent the image in the tag tree.
-            FigureElement figure = taggedContent.CreateFigureElement();
-            figure.AlternativeText = "Description of the newly inserted image.";
-            // Append the figure to the root (or any other appropriate parent).
-            root.AppendChild(figure);
-
-            // Insert the image into the first page.
-            Page page = doc.Pages[1];
-            using (FileStream imgStream = File.OpenRead(imagePath))
-            {
-                // The Image class adds the image as a page content element.
-                Image img = new Image
+                // Insert the image onto the first page using an ImageStamp
+                Page page = doc.Pages[1];
+                ImageStamp imgStamp = new ImageStamp(imagePath)
                 {
-                    ImageStream = imgStream,
-                    // Optional positioning – here we place it at (100,500) with a width/height.
-                    // The rectangle uses Aspose.Pdf.Rectangle (cross‑platform).
-                    // Adjust as needed.
-                    //Rect = new Aspose.Pdf.Rectangle(100, 500, 300, 650)
+                    // Position the image (example values)
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment   = VerticalAlignment.Center,
+                    // Ensure the image is placed on top of existing content
+                    Background = false
                 };
-                page.Paragraphs.Add(img);
+                page.AddStamp(imgStamp);
+
+                // Create a new Figure element to tag the inserted image
+                StructureElement root = taggedContent.RootElement; // no cast needed
+                FigureElement figure = taggedContent.CreateFigureElement();
+                figure.AlternativeText = "Description of the newly inserted image.";
+                root.AppendChild(figure); // attach the figure to the structure tree
+
+                // Save the modified PDF (tags are preserved automatically)
+                doc.Save(outputPdf);
             }
 
-            // Save the modified PDF. Existing tags are retained, and the new figure tag
-            // is now associated with the inserted image.
-            doc.Save(outputPdfPath);
+            Console.WriteLine($"Tagged PDF saved to '{outputPdf}'.");
         }
-
-        Console.WriteLine($"PDF saved with new tagged image: {outputPdfPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

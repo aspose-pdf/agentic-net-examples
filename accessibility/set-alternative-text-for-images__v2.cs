@@ -1,9 +1,9 @@
-// Set Alternative Text for Images in Tagged PDF
+// Set Generic Alternative Text for All Images in a Tagged PDF
 //
-// The example opens a PDF, traverses its tagged structure to locate all FigureElement (image)
-// nodes, assigns a generic alternative text, and saves the updated PDF.
+// Loads a PDF, traverses its tagged structure to locate all FigureElement (image) nodes, assigns a
+// generic AlternativeText, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,8 +15,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output_tagged.pdf";
+        const string genericAlt = "Image description";
 
         if (!File.Exists(inputPath))
         {
@@ -24,35 +25,35 @@ class Program
             return;
         }
 
-        // Open the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
-
-            // Ensure the document has a tagged structure
-            if (taggedContent == null)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine("Document does not contain tagged content.");
-                return;
+                // Access the tagged content of the document
+                ITaggedContent tagged = doc.TaggedContent;
+
+                // Get the root structure element (no cast required)
+                StructureElement root = tagged.RootElement;
+
+                // Recursively find all FigureElement nodes (image figures)
+                var figures = root.FindElements<FigureElement>(true);
+
+                // Set a generic alternative text for each figure
+                foreach (FigureElement fig in figures)
+                {
+                    fig.AlternativeText = genericAlt;
+                }
+
+                // Save the modified PDF
+                doc.Save(outputPath);
             }
 
-            // Get the root element of the structure tree (no cast needed)
-            StructureElement root = taggedContent.RootElement;
-
-            // Find all FigureElement nodes recursively
-            var figures = root.FindElements<FigureElement>(true);
-
-            // Set a generic alternative text for each image figure
-            foreach (FigureElement fig in figures)
-            {
-                fig.AlternativeText = "Image description";
-            }
-
-            // Save the modified PDF (no PreSave required)
-            doc.Save(outputPath);
+            Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

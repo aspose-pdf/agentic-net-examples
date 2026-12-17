@@ -1,9 +1,9 @@
-// Add Alt Text to PDF Images
+// Set Image Alt Text in PDF for Accessibility
 //
-// Loads a PDF, iterates through each image on every page, sets descriptive alternative text that
-// includes keywords, and saves the updated document.
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through each page's image resources,
+// assigning descriptive alternative text to improve accessibility, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     {
         const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
-        const string keywords   = "sample, diagram, example";
+        const string altText    = "Descriptive keywords for the image";
 
         if (!File.Exists(inputPath))
         {
@@ -26,21 +26,18 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Iterate over all pages
+            // Iterate over each page in the document
             foreach (Page page in doc.Pages)
             {
-                // Iterate over all images on the current page
+                // Iterate over each image resource on the page
                 foreach (XImage img in page.Resources.Images)
                 {
-                    // Create a descriptive alt text that includes the keywords
-                    string altText = $"Image description: {keywords}";
-
-                    // Set the alternative text on the image resource
+                    // Set the alternative text (alt) for the image
                     img.TrySetAlternativeText(altText, page);
                 }
             }
 
-            // Save the modified PDF (PDF format is the default)
+            // Save the modified PDF (PDF format by default)
             doc.Save(outputPath);
         }
 

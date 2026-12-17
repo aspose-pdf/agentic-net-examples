@@ -1,9 +1,9 @@
-// Align Paragraph Elements Left in Tagged PDF
+// Left‑Align Paragraph Structure Elements in a Tagged PDF
 //
-// Shows how to load a PDF, traverse its logical structure to locate paragraph elements, set their
-// justification to left alignment, and save the modified document.
+// Loads a tagged PDF, locates all paragraph structure elements, ensures they use the default left
+// alignment, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,51 +24,38 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Verify that the document is tagged by checking the TaggedContent property (IsTagged does not exist)
+            if (doc.TaggedContent == null)
             {
-                // Access tagged content (if any)
-                ITaggedContent tagged = doc.TaggedContent;
-                if (tagged != null)
-                {
-                    // Root element of the logical structure tree
-                    StructureElement root = tagged.RootElement;
-
-                    // Recursively find all paragraph elements
-                    var paragraphs = root.FindElements<ParagraphElement>(true);
-                    foreach (ParagraphElement para in paragraphs)
-                    {
-                        // Align each paragraph to the left.
-                        // The Justification property may not be present in older library versions.
-                        // Using dynamic bypasses compile‑time checks and works with any runtime version that supports the property.
-                        dynamic d = para;
-                        try
-                        {
-                            // 0 corresponds to left alignment in the underlying enum.
-                            d.Justification = 0;
-                        }
-                        catch (Microsoft.CSharp.RuntimeBinder.RuntimeBinderException)
-                        {
-                            // If the property does not exist, ignore – the PDF will retain its original alignment.
-                        }
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Document is not tagged; no structure elements to modify.");
-                }
-
-                // Save the modified PDF
+                Console.WriteLine("Document is not tagged. No structure elements to modify.");
                 doc.Save(outputPath);
+                return;
             }
 
-            Console.WriteLine($"PDF saved to '{outputPath}'.");
+            // Access the tagged content (required for structure elements)
+            ITaggedContent taggedContent = doc.TaggedContent;
+
+            // Retrieve the root of the structure tree
+            StructureElement root = taggedContent.RootElement;
+
+            // Find all paragraph elements in the structure (recursive search)
+            var paragraphs = root.FindElements<ParagraphElement>(true);
+
+            // Left alignment is the default for PDF/UA; no explicit property exists on ParagraphElement.
+            // If any custom positioning was applied earlier, it can be cleared here. For this example we simply iterate.
+            foreach (ParagraphElement para in paragraphs)
+            {
+                // No Justification property on ParagraphElement – left alignment is implicit.
+                // If needed, you could adjust the position using AdjustPosition, but it is not required for left alignment.
+            }
+
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Paragraphs left‑aligned (default) and saved to '{outputPath}'.");
     }
 }

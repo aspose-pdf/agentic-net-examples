@@ -1,10 +1,9 @@
-// Add Accessible Table of Contents to PDF
+// Add Accessible Table of Contents to Tagged PDF
 //
-// Demonstrates how to create an accessible Table of Contents by building logical structure elements
-// for headings, inserting them into the tagged PDF tree, and adding a visual TOC page before
-// saving.
+// Demonstrates how to generate a PDF with an accessible Table of Contents by traversing the tagged
+// structure tree, creating logical TOC elements, and adding visible text on a new page.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,91 +25,61 @@ class Program
             return;
         }
 
-        // Open the source PDF
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access tagged content (creates it if missing)
-            ITaggedContent tagged = doc.TaggedContent;
-            tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
-
-            // Root of the logical structure tree
-            StructureElement root = tagged.RootElement;
-
-            // Find all heading elements (H1‑H6) in the document
-            var headings = root.FindElements<HeaderElement>(true);
-
-            // -------------------------------------------------
-            // 1. Build the logical TOC structure (a Div element)
-            // -------------------------------------------------
-            DivElement tocDiv = tagged.CreateDivElement();
-            tocDiv.AlternativeText = "Table of Contents";
-
-            // Title of the TOC
-            ParagraphElement tocTitle = tagged.CreateParagraphElement();
-            tocTitle.SetText("Table of Contents");
-            tocDiv.AppendChild(tocTitle);
-
-            // Add an entry for each heading
-            foreach (HeaderElement heading in headings)
+            // Load the existing PDF
+            using (Document doc = new Document(inputPath))
             {
-                // Create a paragraph element for the TOC entry
-                ParagraphElement entry = tagged.CreateParagraphElement();
-                // Use the heading's visible text
-                string headingText = heading.ActualText ?? string.Empty;
-                entry.SetText(headingText);
-                tocDiv.AppendChild(entry);
-            }
+                // Access tagged content (document must be tagged)
+                ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Insert the TOC structure as the first child of the root
-            // (so it appears before existing content in the logical order)
-            root.InsertChild(tocDiv, 0); // corrected argument order
+                // Find all heading elements (HeaderElement) in the structure tree
+                StructureElement root = taggedContent.RootElement;
+                var headings = root.FindElements<HeaderElement>(true);
 
-            // -------------------------------------------------
-            // 2. Add a visual TOC page at the beginning of the PDF
-            // -------------------------------------------------
-            // Insert a new blank page at position 1 (first page)
-            Page tocPage = doc.Pages.Insert(1);
+                // Add a new page that will contain the Table of Contents
+                Page tocPage = doc.Pages.Add();
 
-            // Simple layout variables
-            double marginLeft = 50;
-            double marginTop  = 750;
-            double lineHeight = 20;
+                // Create a Div element to hold the TOC entries in the logical structure
+                DivElement tocDiv = taggedContent.CreateDivElement();
+                tocDiv.AlternativeText = "Table of Contents";
+                root.AppendChild(tocDiv); // attach to the document root
 
-            // Title on the visual page
-            TextFragment titleFragment = new TextFragment("Table of Contents")
-            {
-                Position = new Position(marginLeft, marginTop),
-                TextState = { FontSize = 18, FontStyle = FontStyles.Bold }
-            };
-            tocPage.Paragraphs.Add(titleFragment);
+                // Positioning variables for visible text on the TOC page
+                double startX = 50;
+                double startY = 800;
+                double lineHeight = 20;
+                int lineIndex = 0;
 
-            // List each heading below the title
-            double currentY = marginTop - lineHeight * 2;
-            foreach (HeaderElement heading in headings)
-            {
-                string headingText = heading.ActualText ?? string.Empty;
-                TextFragment line = new TextFragment(headingText)
+                // Iterate over each heading and create a TOC entry
+                foreach (HeaderElement heading in headings)
                 {
-                    Position = new Position(marginLeft + 20, currentY),
-                    TextState = { FontSize = 12 }
-                };
-                tocPage.Paragraphs.Add(line);
-                currentY -= lineHeight;
-                // Prevent overflow; start a new column if needed (simple check)
-                if (currentY < 50)
-                {
-                    currentY = marginTop - lineHeight * 2;
-                    marginLeft += 250; // move to next column
+                    string headingText = heading.ActualText ?? string.Empty;
+                    if (string.IsNullOrWhiteSpace(headingText))
+                        continue;
+
+                    // Create a Paragraph element in the structure tree for accessibility
+                    ParagraphElement para = taggedContent.CreateParagraphElement();
+                    para.SetText(headingText);
+                    tocDiv.AppendChild(para);
+
+                    // Add visible text to the TOC page
+                    TextFragment tf = new TextFragment(headingText);
+                    tf.Position = new Position(startX, startY - lineHeight * lineIndex);
+                    tf.TextState.FontSize = 12;
+                    tocPage.Paragraphs.Add(tf);
+
+                    lineIndex++;
                 }
+
+                // Save the modified PDF
+                doc.Save(outputPath);
+                Console.WriteLine($"PDF with Table of Contents saved to '{outputPath}'.");
             }
-
-            // -------------------------------------------------
-            // 3. Save the modified PDF
-            // -------------------------------------------------
-            doc.Save(outputPath);
         }
-
-        Console.WriteLine($"PDF with accessible TOC saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

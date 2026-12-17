@@ -1,9 +1,9 @@
-// Set Alternative Text for PDF Images
+// Set Alternative Text for Images in PDF
 //
-// Demonstrates how to iterate through all images in a PDF, assign descriptive alternative text for
-// accessibility, and save the updated document.
+// Demonstrates loading a PDF with Aspose.Pdf, iterating over each page's image resources, assigning
+// alternative text for accessibility, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,9 +13,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const string altText    = "Descriptive text";
+        const string altText = "Descriptive text";
 
         if (!File.Exists(inputPath))
         {
@@ -28,13 +28,13 @@ class Program
             // Load the PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Iterate over all pages
+                // Iterate through each page in the document
                 foreach (Page page in doc.Pages)
                 {
-                    // Iterate over all images on the page
+                    // Iterate through each image resource on the page
                     foreach (XImage img in page.Resources.Images)
                     {
-                        // Set alternative text for the image
+                        // Set the alternative text for the image (accessibility)
                         img.TrySetAlternativeText(altText, page);
                     }
                 }

@@ -1,14 +1,15 @@
-// Remove List Item from Tagged PDF
+// Remove List Item from Tagged PDF Structure
 //
-// Shows how to load a tagged PDF, locate a list (tag "L") in the structure tree, remove one of its
-// list‑item children using RemoveChild, and save the updated document.
+// Demonstrates loading a PDF, navigating its logical structure to locate a list element, removing a
+// list item (LI) using the Remove method, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
@@ -23,57 +24,57 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify that the PDF is tagged
+            // Verify the document actually contains a structure tree
             if (doc.TaggedContent == null)
             {
-                Console.WriteLine("Document is not tagged. Saving unchanged file.");
+                Console.WriteLine("Document is not tagged; nothing to modify.");
                 doc.Save(outputPath);
                 return;
             }
 
-            // Access the tagged‑content API
+            // Access the tagged content interface
             ITaggedContent tagged = doc.TaggedContent;
-            // Use dynamic to avoid compile‑time dependency on concrete structure element types
-            dynamic root = tagged.RootElement;
 
-            // Find the first List element (tag "L") in the structure tree
-            dynamic listElement = null;
-            foreach (var child in root.ChildElements)
-            {
-                // The Tag property holds the PDF structure tag (e.g., "L" for List)
-                if (child.Tag == "L")
-                {
-                    listElement = child;
-                    break;
-                }
-            }
+            // Root element of the logical structure (no cast needed)
+            var root = tagged.RootElement;
 
-            if (listElement == null)
+            // Find any ListElement in the structure tree (recursive search)
+            var listElements = root.FindElements<ListElement>(true);
+            if (listElements.Count == 0)
             {
-                Console.WriteLine("No list elements found.");
+                Console.WriteLine("No list elements found in the document.");
                 doc.Save(outputPath);
                 return;
             }
 
-            // Locate the first list item (any child of the list)
-            dynamic itemToRemove = null;
-            foreach (var item in listElement.ChildElements)
-            {
-                itemToRemove = item;
-                break;
-            }
+            // Use the first list found
+            ListElement list = listElements[0];
 
-            if (itemToRemove == null)
+            // Ensure the list has at least one child (ListLIElement)
+            if (list.ChildElements.Count == 0)
             {
-                Console.WriteLine("List contains no items to remove.");
+                Console.WriteLine("The list has no items to remove.");
                 doc.Save(outputPath);
                 return;
             }
 
-            // Remove the selected list item from its parent list
-            listElement.RemoveChild(itemToRemove);
+            // Retrieve the first child element
+            Element firstChild = list.ChildElements[0];
+
+            // Confirm it is a ListLIElement (list item) before removal
+            if (firstChild is ListLIElement listItem)
+            {
+                // Remove the list item from its parent list. Either remove by index or call Remove() on the element.
+                listItem.Remove();
+                Console.WriteLine("Removed a list item from the list.");
+            }
+            else
+            {
+                Console.WriteLine("First child is not a ListLIElement; no removal performed.");
+            }
 
             // Save the modified PDF
             doc.Save(outputPath);

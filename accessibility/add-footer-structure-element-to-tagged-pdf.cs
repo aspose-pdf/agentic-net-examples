@@ -1,9 +1,9 @@
-// Add Footer Structure Element to Tagged PDF
+// Add Footer to a Tagged PDF Using ITaggedContent
 //
-// Loads an existing PDF, creates a paragraph element as a footer, attaches it to the document's
-// tagged structure tree, and saves the PDF with updated accessibility metadata.
+// Demonstrates how to load a PDF, create a paragraph element as a footer, attach it to the tagged
+// structure tree, and save the document as an accessible tagged PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -30,23 +30,23 @@ class Program
             // Access the tagged content interface
             ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Set language and title (optional, but good practice for accessibility)
+            // Optionally set language and title for the tagged PDF
             taggedContent.SetLanguage("en-US");
             taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
             // Get the root of the structure tree (no cast required)
             StructureElement root = taggedContent.RootElement;
 
-            // Create a new paragraph element that will serve as the footer
+            // Create a paragraph element that will serve as the footer
             ParagraphElement footer = taggedContent.CreateParagraphElement();
             footer.SetText("© 2026 My Company – All rights reserved.");
             // Optionally set language on the element itself
             footer.Language = "en-US";
 
-            // Append the footer as the last child of the root element
+            // Append the footer to the root element (adds it as the last child)
             root.AppendChild(footer);
 
-            // Save the modified PDF (still a PDF, no SaveOptions needed)
+            // Save the modified PDF; no PreSave() call is required
             doc.Save(outputPath);
         }
 

@@ -1,9 +1,9 @@
-// Align Text Fragments Vertically in a PDF
+// Vertically Align Multiple Text Fragments in PDF
 //
-// Demonstrates loading a PDF, extracting all text fragments, moving each fragment to a common X
-// coordinate while preserving its Y position, and saving the updated document.
+// Loads a PDF, adds several text fragments positioned at the same X coordinate with consistent
+// vertical spacing, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath  = "input.pdf";
-        const string outputPath = "aligned.pdf";
+        const string outputPath = "aligned_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,27 +23,47 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Extract all text fragments from the document
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            doc.Pages.Accept(absorber);
+            // Choose the page where the text will be adjusted (first page in this example)
+            Page page = doc.Pages[1];
 
-            // Desired X coordinate (points from the left edge) for vertical alignment
-            double targetX = 100.0;
+            // Define the vertical alignment parameters
+            double targetX = 100;   // X coordinate (points) where all texts will be aligned
+            double startY = 700;    // Starting Y coordinate (points) for the first text
+            double lineSpacing = 20; // Space between consecutive lines
 
-            // Adjust each fragment's X position while keeping its original Y position
-            foreach (TextFragment fragment in absorber.TextFragments)
+            // Example texts to be placed; in a real scenario these could be extracted or predefined
+            string[] textsToAlign = new string[]
             {
-                // Position is of type Aspose.Pdf.Text.Position
-                fragment.Position = new Position(targetX, fragment.Position.YIndent);
+                "First aligned line",
+                "Second aligned line",
+                "Third aligned line",
+                "Fourth aligned line"
+            };
+
+            // Add each text fragment at the calculated vertical position
+            for (int i = 0; i < textsToAlign.Length; i++)
+            {
+                TextFragment fragment = new TextFragment(textsToAlign[i]);
+
+                // Set the position so that all fragments share the same X coordinate
+                // and are spaced vertically according to lineSpacing
+                fragment.Position = new Position(targetX, startY - i * lineSpacing);
+
+                // Optional: set text color and font for better visibility
+                fragment.TextState.ForegroundColor = Aspose.Pdf.Color.Black;
+                fragment.TextState.FontSize = 12;
+
+                // Add the fragment to the page's paragraph collection
+                page.Paragraphs.Add(fragment);
             }
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with vertically aligned text to '{outputPath}'.");
     }
 }

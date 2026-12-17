@@ -1,9 +1,9 @@
-// Clear Table Children in Tagged PDF
+// Clear All Children from Table Elements in a Tagged PDF
 //
-// Loads a PDF, checks if it is tagged, finds all table elements in the logical structure, removes
-// their child elements using ClearChilds, and saves the modified document.
+// Shows how to load a tagged PDF, locate every table element in the logical structure tree, remove
+// all of its child elements, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output_cleared.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,38 +24,29 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Access the tagged content (must be a tagged PDF)
+            ITaggedContent taggedContent = doc.TaggedContent;
+
+            // Get the root of the logical structure tree
+            StructureElement root = taggedContent.RootElement;
+
+            // Find all table elements in the structure (recursive search)
+            var tables = root.FindElements<TableElement>(true);
+
+            // Clear all children from each table element
+            foreach (TableElement table in tables)
             {
-                // Determine whether the PDF is tagged by checking TaggedContent for null
-                if (doc.TaggedContent == null)
-                {
-                    Console.WriteLine("Document is not tagged; no logical structure to modify.");
-                }
-                else
-                {
-                    ITaggedContent tagged = doc.TaggedContent;
-
-                    // Find all TableElement objects in the structure tree (recursive search)
-                    var tables = tagged.RootElement.FindElements<TableElement>(true);
-
-                    foreach (TableElement table in tables)
-                    {
-                        // Remove all child elements from the table
-                        table.ClearChilds();
-                    }
-                }
-
-                // Save the modified PDF
-                doc.Save(outputPath);
+                // Remove all child elements (rows, cells, etc.)
+                table.ClearChilds();
             }
 
-            Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Processed PDF saved to '{outputPath}'.");
     }
 }

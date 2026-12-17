@@ -1,190 +1,190 @@
 {
   "category": "accessibility",
-  "nuget_version": "26.11.0",
-  "last_updated": "2026-11-23T09:36:47Z",
+  "nuget_version": "26.12.0",
+  "last_updated": "2026-12-17T07:29:40Z",
   "examples": {
     "add-header-element-to-tagged-pdf": {
-      "title": "Add Header Element to a Tagged PDF",
+      "title": "Add Header Element to Tagged PDF",
       "filename": "add-header-element-to-tagged-pdf.cs",
-      "description": "Shows how to load a PDF, create a level‑1 header structure element via ITaggedContent, attach it to the document's structure tree, and save the file as a tagged PDF for accessibility.",
+      "description": "Shows how to load a PDF, create a header structure element via ITaggedContent, attach it to the document's structure tree, and save the resulting tagged PDF.",
       "tags": [
         "tagged-pdf",
         "header",
         "accessibility",
         "structure",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.Tagged.HeaderElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateHeaderElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.SetLanguage",
+        "Aspose.Pdf.Tagged.ITaggedContent.SetTitle",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74123"
+    },
+    "add-paragraph-element-to-tagged-pdf": {
+      "title": "Add Accessible Paragraph to PDF Using Tagged Content",
+      "filename": "add-paragraph-element-to-tagged-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a paragraph structure element via the ITaggedContent interface, attaching it to the tagged structure tree, and saving the document as an accessible PDF.",
+      "tags": [
+        "accessibility",
+        "tagged-pdf",
+        "paragraph",
+        "csharp",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.HeaderElement",
         "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateHeaderElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.AppendChild",
+        "Aspose.Pdf.Tagged.ParagraphElement",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74123"
-    },
-    "add-paragraph-element-to-tagged-pdf": {
-      "title": "Add Paragraph Element to Tagged PDF",
-      "filename": "add-paragraph-element-to-tagged-pdf.cs",
-      "description": "Shows how to load a PDF, create a paragraph structure element via ITaggedContent, attach it to the tagged structure tree, and save the PDF with updated accessibility information.",
-      "tags": [
-        "tagged-pdf",
-        "accessibility",
-        "paragraph",
-        "structure",
-        "Aspose.Pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74124"
     },
     "create-tagged-pdf-structure-tree": {
-      "title": "Create Tagged PDF with Custom Structure Tree",
+      "title": "Create Tagged PDF Structure with Paragraph, Figure, and Table",
       "filename": "create-tagged-pdf-structure-tree.cs",
-      "description": "Loads an existing PDF, enables tagged content, sets language and title, builds a logical structure tree with paragraph, figure, and table elements using AppendChild, and saves the tagged PDF.",
+      "description": "Loads an existing PDF, enables tagged content, builds a logical structure tree by adding paragraph, figure, and table elements, and saves the document as a tagged PDF.",
       "tags": [
+        "pdf",
+        "tagged",
         "accessibility",
-        "tagged-pdf",
-        "structure-tree",
-        "aspose-pdf",
-        "csharp"
+        "structure",
+        "table"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.TableElement",
-        "Aspose.Pdf.Tagged.StructureElement.AppendChild",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.FigureElement",
+        "Aspose.Pdf.Tagged.TableElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74125"
     },
     "apply-font-styling-to-tagged-text": {
-      "title": "Apply Font Styling to Tagged Text in PDF",
+      "title": "Apply Font Styling to a Tagged Paragraph in PDF",
       "filename": "apply-font-styling-to-tagged-text.cs",
-      "description": "Demonstrates loading a PDF, creating tagged paragraph and span elements, and applying font, size, style, and color using StructureTextState before saving the document.",
+      "description": "Loads a PDF, enables tagged content if necessary, finds the first paragraph element, and sets its font, size, style, and color using StructureTextState before saving the document.",
       "tags": [
         "pdf",
-        "tagged-content",
-        "font-styling",
         "accessibility",
-        "aspose-pdf"
+        "font-styling",
+        "tagged-pdf",
+        "aspnet"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.TaggedContent",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateSpanElement",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
         "Aspose.Pdf.Tagged.StructureTextState",
-        "Aspose.Pdf.Text.FontRepository.FindFont",
-        "Aspose.Pdf.Color.FromRgb",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Text.FontRepository",
+        "Aspose.Pdf.Text.Color",
+        "Aspose.Pdf.Tagged.AutoTaggingSettings"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74126"
     },
     "adjust-text-fragment-position": {
       "title": "Adjust Text Fragment Position in PDF",
       "filename": "adjust-text-fragment-position.cs",
-      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating a text fragment on the first page, changing its coordinates, and saving the updated document.",
+      "description": "Loads a PDF, finds the first TextFragment on the first page, changes its visual coordinates, and saves the modified document.",
       "tags": [
         "pdf",
-        "text-fragment",
-        "position",
+        "text-position",
         "accessibility",
+        "aspose-pdf",
+        "document-editing"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Text.Position"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74127"
+    },
+    "add-accessible-textbox-form-field": {
+      "title": "Create Interactive Tagged Form Field in PDF",
+      "filename": "add-accessible-textbox-form-field.cs",
+      "description": "Demonstrates how to add an interactive text box to a PDF, register it in the AcroForm, create a /Form structure element, link them, and save the document as a tagged PDF for accessibility.",
+      "tags": [
+        "accessibility",
+        "acroform",
+        "tagged-pdf",
+        "form-field",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Page",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Text.Position",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74127"
-    },
-    "add-accessible-textbox-form-field": {
-      "title": "Add Accessible Text Box Form Field to a Tagged PDF",
-      "filename": "add-accessible-textbox-form-field.cs",
-      "description": "Demonstrates how to create a text box form field, register it in the AcroForm, link it to a /Form structure element, and save the PDF as a tagged document for accessibility.",
-      "tags": [
-        "pdf",
-        "accessibility",
-        "form",
-        "tagged-pdf",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.FormElement",
         "Aspose.Pdf.Forms.TextBoxField",
-        "Aspose.Pdf.Forms.DefaultAppearance",
         "Aspose.Pdf.Annotations.Border",
-        "Aspose.Pdf.Annotations.BorderStyle"
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Tagged.FormElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74129"
     },
     "add-accessible-table-of-contents": {
       "title": "Add Accessible Table of Contents to PDF",
       "filename": "add-accessible-table-of-contents.cs",
-      "description": "Shows how to create a visible Table of Contents page, build its logical structure using tagged PDF elements, and save the PDF with an accessible TOC attached to the structure tree.",
+      "description": "Shows how to insert a new page, create a tagged Table of Contents using Div and Paragraph elements, set accessibility metadata, and save the PDF.",
       "tags": [
         "accessibility",
-        "table-of-contents",
-        "tagged-pdf",
-        "logical-structure",
+        "toc",
+        "tagged-content",
+        "pdf",
         "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.DivElement",
         "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Page"
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74130"
     },
     "extract-tagged-pdf-structure-to-xml": {
-      "title": "Extract Tagged PDF Structure Tree to XML",
+      "title": "Export Tagged PDF Structure Tree to XML",
       "filename": "extract-tagged-pdf-structure-to-xml.cs",
-      "description": "Shows how to obtain the root structure element of a tagged PDF and save the logical structure tree as an XML file using Aspose.Pdf.",
+      "description": "Loads a PDF, checks for tagged content, retrieves the root of the logical structure tree, and saves that structure as an XML file.",
       "tags": [
         "tagged-pdf",
         "structure-tree",
-        "xml",
+        "xml-export",
         "accessibility",
-        "Aspose.Pdf"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -194,14 +194,14 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74131"
     },
     "enumerate-pdf-structure-elements-to-json": {
-      "title": "Enumerate PDF Structure Elements and Export to JSON",
+      "title": "Enumerate PDF Structure Children and Export to JSON",
       "filename": "enumerate-pdf-structure-elements-to-json.cs",
-      "description": "The example opens a tagged PDF, enumerates the child structure elements using the ElementList class, and writes selected element information to a JSON file.",
+      "description": "The example loads a tagged PDF, iterates over the root structure element's child elements using the ElementList, extracts key accessibility properties, and writes the information to a formatted JSON file.",
       "tags": [
         "pdf",
         "accessibility",
@@ -217,38 +217,38 @@
         "Aspose.Pdf.Tagged.Element"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74132"
     },
     "set-alternative-text-for-images": {
       "title": "Set Alternative Text for Images in a Tagged PDF",
       "filename": "set-alternative-text-for-images.cs",
-      "description": "Loads a PDF, verifies it is tagged, finds all image (Figure) elements in the logical structure tree, assigns descriptive alternative text, and saves the updated document.",
+      "description": "Loads a PDF, checks for tagged content, finds all image (FigureElement) objects, assigns a descriptive alternative text, and saves the updated document.",
       "tags": [
         "accessibility",
         "pdf",
         "alternative-text",
-        "image",
-        "tagged-pdf"
+        "tagged-pdf",
+        "aspose"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.FigureElement",
-        "Aspose.Pdf.Tagged.StructureElement.FindElements<T>(bool)",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.LogicalStructure.FigureElement",
+        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements<T>",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74133"
     },
     "add-tagged-headers-paragraphs-font-styling": {
-      "title": "Add Tagged Headers and Paragraphs with Font Styling to PDF",
+      "title": "Create Tagged PDF with Styled Headers and Paragraphs",
       "filename": "add-tagged-headers-paragraphs-font-styling.cs",
-      "description": "Loads an existing PDF, enables tagged PDF accessibility, creates header and paragraph structure elements with distinct font styles, attaches them to the structure tree, and saves the updated document.",
+      "description": "Shows how to load a PDF, add tagged header and paragraph elements with custom font styling, and save the document as an accessible tagged PDF.",
       "tags": [
         "tagged-pdf",
         "accessibility",
@@ -262,148 +262,144 @@
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.HeaderElement",
         "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Text.StructureTextState",
         "Aspose.Pdf.Text.FontRepository"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74134"
     },
     "create-nested-tagged-structure": {
       "title": "Create Nested Tagged Structure in PDF",
       "filename": "create-nested-tagged-structure.cs",
-      "description": "Shows how to load a PDF, build a three‑level heading and paragraph hierarchy using the TaggedContent API, and save the document as an accessible tagged PDF.",
+      "description": "Shows how to load an existing PDF, build a three‑level logical structure tree with headings and paragraphs using Aspose.Pdf.Tagged API, and save the document with the new accessibility tags.",
       "tags": [
         "tagged-pdf",
         "structure-tree",
         "accessibility",
-        "aspose-pdf",
-        "nested-headings"
+        "header",
+        "paragraph"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateHeaderElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.ParagraphElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74135"
     },
     "style-paragraph-in-tagged-pdf": {
-      "title": "Apply Bold Red Styling to Paragraph in Tagged PDF",
+      "title": "Apply Bold Red Styling to a Tagged Paragraph in PDF",
       "filename": "style-paragraph-in-tagged-pdf.cs",
-      "description": "Loads a tagged PDF, finds the first paragraph element in the structure tree, and applies bold Arial font with red color using StructureTextState, then saves the modified document.",
+      "description": "Loads a tagged PDF, locates the first paragraph element in the structure tree, and applies bold font style and red foreground color using StructureTextState before saving the document.",
       "tags": [
-        "pdf",
-        "accessibility",
         "tagged-pdf",
         "text-styling",
-        "csharp"
+        "accessibility",
+        "structure",
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.LogicalStructure.ParagraphElement",
-        "Aspose.Pdf.Tagged.StructureTextState",
-        "Aspose.Pdf.Text.FontRepository.FindFont",
-        "Aspose.Pdf.Color"
+        "Aspose.Pdf.Text.StructureTextState",
+        "Aspose.Pdf.Text.FontStyles",
+        "Aspose.Pdf.Text.Color"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74136"
     },
     "insert-illustration-before-first-paragraph": {
-      "title": "Insert Illustration Element Before First Paragraph in Tagged PDF",
+      "title": "Insert Illustration Element Before Paragraph in Tagged PDF",
       "filename": "insert-illustration-before-first-paragraph.cs",
-      "description": "Shows how to load a PDF, use the tagged content API to locate the first paragraph element, create a FigureElement as an illustration, insert it before that paragraph, and save the updated PDF.",
+      "description": "Shows how to load a PDF, enable or access its tagged content, locate a paragraph element in the structure tree, insert a FigureElement (illustration) before that paragraph, and save the updated document.",
       "tags": [
         "pdf",
-        "tagged",
+        "tagged-content",
         "illustration",
         "accessibility",
-        "figure"
+        "aspnet"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.ParagraphElement",
-        "Aspose.Pdf.LogicalStructure.FigureElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateFigureElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.AppendChild"
+        "Aspose.Pdf.Tagged.AutoTaggingSettings",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Tagged.FigureElement",
+        "Aspose.Pdf.Tagged.StructureElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74137"
     },
     "move-text-fragment-to-new-position": {
       "title": "Move Text Fragment to New Position in PDF",
       "filename": "move-text-fragment-to-new-position.cs",
-      "description": "Shows how to load a PDF, locate a specific text fragment with TextFragmentAbsorber, change its Position, and save the modified document.",
+      "description": "Demonstrates loading a PDF, locating a specific text fragment with TextFragmentAbsorber, changing its Position coordinates, and saving the modified document.",
       "tags": [
         "pdf",
         "text-fragment",
         "position",
         "accessibility",
-        "aspose"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Text.TextFragmentCollection",
         "Aspose.Pdf.Text.TextFragment",
         "Aspose.Pdf.Text.Position",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74138"
     },
     "create-tagged-pdf-form-field": {
-      "title": "Create Tagged PDF Form Field with AcroForm",
+      "title": "Add Tagged Interactive TextBox Form Field to PDF",
       "filename": "create-tagged-pdf-form-field.cs",
-      "description": "Demonstrates how to add an interactive text box to a PDF, register it in the AcroForm, associate it with a /Form structure element, and update the tagged structure tree for accessibility.",
+      "description": "Shows how to create an interactive text box, register it in the AcroForm, link it to a /Form structure element, and save the PDF as a tagged, accessible document.",
       "tags": [
         "accessibility",
-        "pdf-form",
         "tagged-pdf",
-        "acroform",
-        "aspnet-pdf"
+        "form-field",
+        "aspnet",
+        "pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.FormElement",
+        "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Forms.TextBoxField",
-        "Aspose.Pdf.Text.DefaultAppearance",
-        "Aspose.Pdf.Text.FontRepository.FindFont",
-        "Aspose.Pdf.Forms.Border",
-        "Aspose.Pdf.Tagged.FormElement.Tag"
+        "Aspose.Pdf.Forms.Form",
+        "Aspose.Pdf.Tagged.FormElement",
+        "Aspose.Pdf.Rectangle"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74139"
     },
     "add-accessible-toc-to-pdf": {
-      "title": "Add Accessible Table of Contents to PDF",
+      "title": "Add Accessible Table of Contents to Tagged PDF",
       "filename": "add-accessible-toc-to-pdf.cs",
-      "description": "Demonstrates how to create an accessible Table of Contents by building logical structure elements for headings, inserting them into the tagged PDF tree, and adding a visual TOC page before saving.",
+      "description": "Demonstrates how to generate a PDF with an accessible Table of Contents by traversing the tagged structure tree, creating logical TOC elements, and adding visible text on a new page.",
       "tags": [
         "accessibility",
         "toc",
         "tagged-pdf",
-        "structure",
-        "aspnet-pdf"
+        "Aspose.Pdf",
+        "C#"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -412,328 +408,318 @@
         "Aspose.Pdf.LogicalStructure.HeaderElement",
         "Aspose.Pdf.Tagged.DivElement",
         "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Page"
+        "Aspose.Pdf.Text.TextFragment"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74140"
     },
     "extract-tagged-structure-elements": {
-      "title": "Extract Tagged Structure Elements Text to Separate Files",
+      "title": "Extract Tagged PDF Structure Elements to Text Files",
       "filename": "extract-tagged-structure-elements.cs",
-      "description": "Loads a PDF, checks for tagged content, walks the logical structure tree and writes each element's actual or alternative text to individual text files in an output folder.",
+      "description": "The example loads a PDF, checks for tagged content, traverses the logical structure tree, and writes each element's text to separate .txt files in an output folder.",
       "tags": [
         "accessibility",
         "tagged-pdf",
-        "structure-extraction",
-        "aspose-pdf",
-        "csharp"
+        "structure",
+        "extraction",
+        "aspnet"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.TaggedContent",
         "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.Element",
-        "Aspose.Pdf.Tagged.ITaggedContent.RootElement"
+        "Aspose.Pdf.LogicalStructure.Element"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74141"
     },
     "extract-root-structure-children-to-csv": {
       "title": "Extract Root Structure Child Types to CSV",
       "filename": "extract-root-structure-children-to-csv.cs",
-      "description": "Demonstrates how to access a PDF's tagged content, retrieve the root structure element, collect the type names of its immediate child elements, and write those names to a CSV file.",
+      "description": "Shows how to load a tagged PDF with Aspose.Pdf, retrieve the root structure element, enumerate its immediate child elements, and write their type names to a CSV file.",
       "tags": [
         "pdf",
-        "tagged-content",
-        "structure-tree",
+        "tagged-pdf",
+        "structure",
         "csv",
         "accessibility"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.TaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.StructureElement.ChildElements"
+        "Aspose.Pdf.LogicalStructure.Element",
+        "Aspose.Pdf.Document.TaggedContent"
       ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "difficulty": "beginner",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74142"
     },
     "set-alternative-text-for-images__v2": {
-      "title": "Set Alternative Text for Images in Tagged PDF",
+      "title": "Set Generic Alternative Text for All Images in a Tagged PDF",
       "filename": "set-alternative-text-for-images__v2.cs",
-      "description": "The example opens a PDF, traverses its tagged structure to locate all FigureElement (image) nodes, assigns a generic alternative text, and saves the updated PDF.",
+      "description": "Loads a PDF, traverses its tagged structure to locate all FigureElement (image) nodes, assigns a generic AlternativeText, and saves the updated document.",
       "tags": [
-        "pdf",
         "accessibility",
+        "pdf",
         "alternative-text",
-        "tagged-content",
-        "aspnet"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.FigureElement",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74143"
-    },
-    "add-footer-structure-element-to-tagged-pdf": {
-      "title": "Add Footer Structure Element to Tagged PDF",
-      "filename": "add-footer-structure-element-to-tagged-pdf.cs",
-      "description": "Loads an existing PDF, creates a paragraph element as a footer, attaches it to the document's tagged structure tree, and saves the PDF with updated accessibility metadata.",
-      "tags": [
-        "pdf",
-        "accessibility",
-        "footer",
-        "tagged",
-        "Aspose.Pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.ParagraphElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.SetLanguage",
-        "Aspose.Pdf.Tagged.ITaggedContent.SetTitle",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.AppendChild"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74144"
-    },
-    "add-styled-paragraph-to-tagged-pdf": {
-      "title": "Add Styled Paragraph to a Tagged PDF",
-      "filename": "add-styled-paragraph-to-tagged-pdf.cs",
-      "description": "Demonstrates loading a PDF, creating a paragraph element in the tagged structure, setting its font size and style via StructureTextState, attaching it to the root element, and saving the updated PDF.",
-      "tags": [
         "tagged-pdf",
-        "accessibility",
-        "paragraph",
-        "font-style",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.StructureTextState",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.Tagged.StructureElement.AppendChild",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.FigureElement",
+        "StructureElement.FindElements<T>",
+        "Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74143"
+    },
+    "add-footer-structure-element-to-tagged-pdf": {
+      "title": "Add Footer to a Tagged PDF Using ITaggedContent",
+      "filename": "add-footer-structure-element-to-tagged-pdf.cs",
+      "description": "Demonstrates how to load a PDF, create a paragraph element as a footer, attach it to the tagged structure tree, and save the document as an accessible tagged PDF.",
+      "tags": [
+        "accessibility",
+        "tagged-pdf",
+        "footer",
+        "Aspose.Pdf",
+        "ITaggedContent"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.ITaggedContent.SetLanguage",
+        "Aspose.Pdf.Tagged.ITaggedContent.SetTitle",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.LogicalStructure.StructureElement.AppendChild",
+        "Aspose.Pdf.LogicalStructure.ParagraphElement",
+        "Aspose.Pdf.LogicalStructure.ParagraphElement.SetText"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74144"
+    },
+    "add-styled-paragraph-to-tagged-pdf": {
+      "title": "Add Paragraph with Custom Font Size and Style to Tagged PDF",
+      "filename": "add-styled-paragraph-to-tagged-pdf.cs",
+      "description": "The example loads an existing PDF, creates a paragraph structure element, sets its font size and bold style via StructureTextState, attaches it to the document's tagged structure tree, and saves the result.",
+      "tags": [
+        "tagged-pdf",
+        "accessibility",
+        "paragraph",
+        "font-size",
+        "font-style"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Tagged.StructureTextState",
+        "Aspose.Pdf.Text.FontStyles"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74145"
     },
     "align-text-fragments-vertically": {
-      "title": "Align Text Fragments Vertically in a PDF",
+      "title": "Vertically Align Multiple Text Fragments in PDF",
       "filename": "align-text-fragments-vertically.cs",
-      "description": "Demonstrates loading a PDF, extracting all text fragments, moving each fragment to a common X coordinate while preserving its Y position, and saving the updated document.",
+      "description": "Loads a PDF, adds several text fragments positioned at the same X coordinate with consistent vertical spacing, and saves the updated document.",
       "tags": [
         "pdf",
         "text-alignment",
         "aspose-pdf",
-        "accessibility",
-        "positioning"
+        "csharp",
+        "accessibility"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.Text.TextFragmentAbsorber",
+        "Aspose.Pdf.Page",
         "Aspose.Pdf.Text.TextFragment",
         "Aspose.Pdf.Text.Position",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Color"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74146"
     },
     "print-pdf-tagged-structure-outline": {
-      "title": "Print PDF Tagged Structure Outline",
+      "title": "Extract PDF Structure Outline from Tagged Content",
       "filename": "print-pdf-tagged-structure-outline.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, access its tagged content tree, retrieve the root structure element, and recursively output the logical structure hierarchy as a plain‑text outline.",
+      "description": "Shows how to load a tagged PDF with Aspose.Pdf, obtain the root structure element, and recursively walk the logical structure tree to produce a plain‑text outline of the document hierarchy.",
       "tags": [
         "pdf",
         "tagged",
         "structure",
-        "accessibility",
-        "outline"
+        "outline",
+        "accessibility"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.Element"
+        "Aspose.Pdf.Tagged.Element",
+        "Aspose.Pdf.Tagged.StructureElement.RootElement",
+        "Aspose.Pdf.Tagged.StructureElement.ChildElements"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74147"
     },
     "export-root-structure-element-ids-to-csv": {
-      "title": "Export Root Structure Element IDs to CSV",
+      "title": "Export Root Structure Element Ids To Csv",
       "filename": "export-root-structure-element-ids-to-csv.cs",
-      "description": "Loads a tagged PDF, retrieves the root structure element, iterates its direct child elements, and writes each element's ID to a CSV file.",
-      "tags": [
-        "pdf",
-        "tagged-content",
-        "structure",
-        "csv",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.TaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.ElementList",
-        "Aspose.Pdf.Tagged.Element"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74148"
     },
     "set-alternative-text-for-images__v3": {
       "title": "Set Alternative Text for Images in a Tagged PDF",
       "filename": "set-alternative-text-for-images__v3.cs",
-      "description": "The example loads a PDF, locates all Figure elements in its tagged structure, assigns a unique AlternativeText to each image, and saves the updated document.",
+      "description": "Loads a PDF, traverses its tagged structure to locate all Figure (image) elements, assigns a unique alternative text to each for accessibility, and saves the updated document.",
       "tags": [
         "accessibility",
         "tagged-pdf",
         "alternative-text",
-        "figure-element",
-        "aspnet"
+        "image",
+        "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.FigureElement",
-        "Aspose.Pdf.Tagged.StructureElement.FindElements"
+        "Aspose.Pdf.Tagged.StructureElement.FindElements<T>",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74149"
     },
     "add-tagged-header-with-paragraphs-font-size": {
-      "title": "Add Tagged Header with Paragraphs and Font Sizes",
+      "title": "Add Header with Paragraphs and Font Sizes to Tagged PDF",
       "filename": "add-tagged-header-with-paragraphs-font-size.cs",
-      "description": "Loads an existing PDF, creates a level‑1 header in the tagged structure, adds two paragraph children with different font sizes using StructureTextState, and saves the tagged PDF.",
+      "description": "Loads an existing PDF, creates a tagged header element with two paragraph children, applies different font sizes via StructureTextState, and saves the updated document.",
       "tags": [
-        "tagged-pdf",
+        "pdf",
+        "accessibility",
         "header",
-        "paragraph",
         "font-size",
-        "accessibility"
+        "tagged-content"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.HeaderElement",
         "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.StructureTextState"
+        "Aspose.Pdf.Tagged.StructureTextState",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateHeaderElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74150"
     },
     "add-italic-paragraph-to-tagged-pdf": {
-      "title": "Add Italic Paragraph to Tagged PDF Structure",
+      "title": "Add Italic Paragraph to Tagged PDF",
       "filename": "add-italic-paragraph-to-tagged-pdf.cs",
-      "description": "Demonstrates loading a PDF, creating a paragraph structure element, setting its text to italic via StructureTextState, and attaching it to the document's tagged structure tree.",
+      "description": "Shows how to load a PDF, create a paragraph structure element, apply an italic font style via StructureTextState, attach the element to the tagged structure tree, and save the updated tagged PDF.",
       "tags": [
-        "accessibility",
         "tagged-pdf",
-        "structure",
+        "accessibility",
+        "structure-element",
         "italic",
-        "paragraph"
+        "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.TaggedContent",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.Tagged.StructureTextState.FontStyle",
-        "Aspose.Pdf.Text.FontStyles",
-        "Aspose.Pdf.Tagged.StructureElement.AppendChild",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Text.FontStyles"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74151"
     },
     "insert-illustration-after-header": {
       "title": "Insert Illustration Element After Header in Tagged PDF",
       "filename": "insert-illustration-after-header.cs",
-      "description": "Demonstrates how to load a PDF, ensure it is tagged, locate the first header element, create an illustration element with alternative text, insert it after the header, and save the updated document.",
+      "description": "Demonstrates how to load a PDF, work with its tagged structure, create a FigureElement for an illustration, and insert it directly after the first header element before saving the document.",
       "tags": [
         "pdf",
         "accessibility",
         "tagged-pdf",
         "illustration",
-        "aspnet"
+        "structure"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.IllustrationElement",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateIllustrationElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.FindElements",
-        "Aspose.Pdf.Tagged.StructureElement.AppendChild"
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.LogicalStructure.HeaderElement",
+        "Aspose.Pdf.Tagged.FigureElement",
+        "Aspose.Pdf.Tagged.TaggedContent.CreateFigureElement",
+        "Aspose.Pdf.LogicalStructure.StructureElement.InsertChild",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74152"
     },
     "align-paragraph-left-in-tagged-pdf": {
-      "title": "Align Paragraph Elements Left in Tagged PDF",
+      "title": "Left‑Align Paragraph Structure Elements in a Tagged PDF",
       "filename": "align-paragraph-left-in-tagged-pdf.cs",
-      "description": "Shows how to load a PDF, traverse its logical structure to locate paragraph elements, set their justification to left alignment, and save the modified document.",
+      "description": "Loads a tagged PDF, locates all paragraph structure elements, ensures they use the default left alignment, and saves the updated document.",
       "tags": [
         "pdf",
+        "tagged-pdf",
         "accessibility",
-        "tagged",
         "paragraph",
         "alignment"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74153"
     },
     "export-pdf-tagged-structure-hierarchy": {
       "title": "Export PDF Tagged Structure Hierarchy to Text",
       "filename": "export-pdf-tagged-structure-hierarchy.cs",
-      "description": "Loads a PDF, accesses its tagged content, retrieves the root structure element, and writes the logical structure tree to an indented plain‑text file.",
+      "description": "Opens a PDF, checks for tagged content, retrieves the root structure element, and writes the logical structure tree as an indented plain‑text file.",
       "tags": [
         "pdf",
         "tagged-content",
@@ -745,283 +731,281 @@
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.Element",
-        "Aspose.Pdf.Tagged.StructureElement.ChildElements"
+        "Aspose.Pdf.Tagged.StructureElement.ChildElements",
+        "Aspose.Pdf.Tagged.StructureElement.ActualText"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74154"
     },
     "extract-paragraph-child-ids": {
-      "title": "Extract Paragraph Child Element IDs and Export to JSON",
+      "title": "Enumerate Paragraph Child Elements and Save IDs to JSON",
       "filename": "extract-paragraph-child-ids.cs",
-      "description": "The example loads a tagged PDF, finds the first paragraph (P) element, gathers the IDs of its child structure elements, and writes the list to a JSON file.",
+      "description": "Demonstrates how to locate a ParagraphElement in a tagged PDF, iterate its child structure elements, collect their IDs, and write the list to a JSON file.",
       "tags": [
+        "pdf",
         "tagged-pdf",
-        "structure-elements",
+        "accessibility",
         "json",
-        "aspose-pdf",
-        "accessibility"
+        "aspnet"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.TaggedContent",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Tagged.ElementList",
         "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.ElementList"
+        "Aspose.Pdf.Tagged.Element.FindElements<T>"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74155"
     },
     "set-alternative-text-for-pdf-images": {
-      "title": "Set Alternative Text for PDF Images",
+      "title": "Set Alternative Text for Images in PDF",
       "filename": "set-alternative-text-for-pdf-images.cs",
-      "description": "Demonstrates how to iterate through all images in a PDF, assign descriptive alternative text for accessibility, and save the updated document.",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, iterating over each page's image resources, assigning alternative text for accessibility, and saving the modified document.",
       "tags": [
         "pdf",
         "accessibility",
-        "image",
         "alternative-text",
+        "images",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Page",
         "Aspose.Pdf.XImage",
-        "Aspose.Pdf.XImage.TrySetAlternativeText",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.XImage.TrySetAlternativeText"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74156"
     },
     "add-header-to-tagged-pdf": {
-      "title": "Add Header Element to Tagged PDF with Styling",
+      "title": "Add Header Element with Styling to Tagged PDF",
       "filename": "add-header-to-tagged-pdf.cs",
-      "description": "Demonstrates loading a PDF, creating a level‑1 header structure element, applying font size and blue color via StructureTextState, and attaching it to the tagged structure tree before saving.",
+      "description": "Shows how to load a PDF, create a level‑1 header structure element, apply a 18‑point blue font using StructureTextState, attach it to the tagged structure tree, and save the document.",
       "tags": [
         "tagged-pdf",
         "header",
-        "accessibility",
         "structure",
-        "styling"
+        "accessibility",
+        "font-styling"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.StructureTextState",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateHeaderElement",
-        "Aspose.Pdf.Tagged.StructureElement.AppendChild",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.StructureTextState"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74157"
     },
     "create-tagged-pdf-structure-headings-paragraphs": {
-      "title": "Create Tagged PDF Structure with Headings and Paragraphs",
+      "title": "Create Nested Tagged Structure with Headings and Paragraphs",
       "filename": "create-tagged-pdf-structure-headings-paragraphs.cs",
-      "description": "Demonstrates how to build a two‑level structure tree with headings (H1, H2) and paragraphs using Aspose.Pdf's tagging API, then save the PDF as an accessible document.",
+      "description": "Demonstrates building a two‑level heading hierarchy with three paragraphs using Aspose.Pdf's tagged content API and saving the PDF.",
       "tags": [
         "tagged-pdf",
         "structure-tree",
-        "accessibility",
         "headings",
-        "paragraphs"
+        "paragraphs",
+        "accessibility"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.HeaderElement",
         "Aspose.Pdf.Tagged.ParagraphElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74158"
     },
     "set-paragraph-fontstyle-bold-size-14": {
-      "title": "Set Paragraph FontStyle Bold and Size 14 via StructureTextState",
+      "title": "Set Bold FontStyle and FontSize on Tagged Paragraph",
       "filename": "set-paragraph-fontstyle-bold-size-14.cs",
-      "description": "Demonstrates how to create a paragraph structure element in a tagged PDF, apply bold styling and a 14‑point font size using the StructureTextState property, and save the updated document.",
+      "description": "The example loads a PDF, creates a tagged paragraph element, applies a bold font style and a font size of 14 using StructureTextState, and saves the updated document.",
       "tags": [
         "tagged-pdf",
-        "structure-element",
-        "fontstyle",
-        "fontsize",
-        "accessibility"
+        "font-style",
+        "font-size",
+        "accessibility",
+        "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.ParagraphElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
         "Aspose.Pdf.Text.FontStyles",
-        "Aspose.Pdf.Text.StructureTextState"
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74159"
     },
     "insert-illustration-element-into-tagged-pdf": {
-      "title": "Insert Illustration Element into Tagged PDF",
+      "title": "Insert Illustration Element Before Paragraph in Tagged PDF",
       "filename": "insert-illustration-element-into-tagged-pdf.cs",
-      "description": "Demonstrates loading a PDF, enabling tagged content, setting language and title, creating a FigureElement with alternative text, inserting it before paragraph elements, and saving the updated tagged PDF.",
+      "description": "Demonstrates how to use Aspose.Pdf to work with a PDF's tagged structure, create a FigureElement for an illustration, insert it before an existing paragraph, and save the updated tagged PDF.",
       "tags": [
-        "accessibility",
         "tagged-pdf",
         "illustration",
         "figure-element",
+        "accessibility",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.FigureElement",
-        "Aspose.Pdf.Tagged.ParagraphElement",
         "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Tagged.FigureElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateFigureElement",
+        "Aspose.Pdf.Tagged.StructureElement.InsertChild",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74160"
     },
     "move-paragraph-down-20-points": {
-      "title": "Move Paragraph Element Down by 20 Points",
+      "title": "Move Paragraph Down and Update Tagged Structure",
       "filename": "move-paragraph-down-20-points.cs",
-      "description": "Shows how to locate a ParagraphElement in a tagged PDF, shift its position 20 points lower using AdjustPosition, and save the modified document.",
+      "description": "Shows how to shift a paragraph 20 points down on a PDF page, adjust its Position, create a corresponding ParagraphElement in the logical structure tree, and save the updated document.",
       "tags": [
         "pdf",
+        "position",
         "tagged-content",
         "paragraph",
-        "position",
-        "aspose-pdf"
+        "aspnet"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.PositionSettings",
-        "Aspose.Pdf.Tagged.MarginInfo",
-        "Aspose.Pdf.Tagged.ElementBase.AdjustPosition",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Text.TextFragment",
+        "Aspose.Pdf.Tagged.Position",
+        "Aspose.Pdf.Tagged.ParagraphElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74161"
     },
     "add-accessible-toc-to-pdf__v2": {
       "title": "Add Accessible Table of Contents to PDF",
       "filename": "add-accessible-toc-to-pdf__v2.cs",
-      "description": "Demonstrates how to create a tagged PDF, add a new page with a visible TOC title, build a hierarchical accessible structure using Div and Header elements, and save the updated document.",
+      "description": "Shows how to insert a visual Table of Contents page, create a tagged structure tree with hierarchical headings, and save the PDF for accessibility using Aspose.Pdf.",
       "tags": [
         "accessibility",
         "toc",
-        "tagged-pdf",
-        "aspose.pdf",
-        "csharp"
+        "tagged-structure",
+        "Aspose.Pdf",
+        "C#"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Text.TextFragment",
         "Aspose.Pdf.Tagged.DivElement",
         "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Page"
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.MarginInfo"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74162"
     },
     "extract-tagged-text-from-pdf": {
-      "title": "Extract Tagged Text from PDF",
+      "title": "Extract Tagged Text from PDF to Consolidated File",
       "filename": "extract-tagged-text-from-pdf.cs",
-      "description": "Shows how to read a PDF's tagged content, recursively collect the ActualText of each structure element, and write the consolidated text to a file.",
+      "description": "Demonstrates how to load a PDF, traverse its tagged structure tree, collect the ActualText of each element, and write the combined text to a single output file.",
       "tags": [
         "pdf",
         "tagged-content",
         "accessibility",
         "text-extraction",
-        "aspose"
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements<T>",
+        "Aspose.Pdf.LogicalStructure.StructureElement.ActualText"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74163"
+    },
+    "extract-pdf-tagged-structure-to-json": {
+      "title": "Export PDF Structure Hierarchy to JSON",
+      "filename": "extract-pdf-tagged-structure-to-json.cs",
+      "description": "Shows how to access the root structure element of a tagged PDF, build a serializable model of its logical structure, and save the hierarchy as an indented JSON file.",
+      "tags": [
+        "pdf",
+        "accessibility",
+        "structure",
+        "json",
+        "tagged"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.StructureElement.ActualText",
-        "Aspose.Pdf.Tagged.StructureElement.ChildElements"
+        "Aspose.Pdf.Tagged.Element"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74163"
-    },
-    "extract-pdf-tagged-structure-to-json": {
-      "title": "Extract PDF Tagged Structure to JSON",
-      "filename": "extract-pdf-tagged-structure-to-json.cs",
-      "description": "Shows how to read a PDF's tagged logical structure with Aspose.Pdf, build a hierarchical model of StructureElements, and serialize the hierarchy to a JSON file.",
-      "tags": [
-        "pdf",
-        "tagged-content",
-        "accessibility",
-        "json",
-        "structure"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.TaggedContent",
-        "Aspose.Pdf.Tagged.ITaggedContent.RootElement",
-        "Aspose.Pdf.Tagged.StructureElement.ChildElements",
-        "Aspose.Pdf.Tagged.StructureElement.ActualText",
-        "Aspose.Pdf.Tagged.StructureElement.AlternativeText",
-        "Aspose.Pdf.Tagged.StructureElement.Language"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74164"
     },
     "create-and-attach-section-in-tagged-pdf": {
-      "title": "Create and Attach a Section in a Tagged PDF",
+      "title": "Add Section to Tagged PDF",
       "filename": "create-and-attach-section-in-tagged-pdf.cs",
-      "description": "Shows how to load a PDF, enable tagged content, create a new section element with a paragraph, and save the updated accessible PDF using Aspose.Pdf.",
+      "description": "Shows how to load a tagged PDF, create a new section with a paragraph using ITaggedContent, attach it to the structure tree, and save the updated document.",
       "tags": [
         "tagged-pdf",
-        "accessibility",
         "section",
-        "structure",
+        "accessibility",
+        "structure-tree",
         "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.SectElement",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateSectElement"
+        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateSectElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74165"
     },
     "add-header-element-to-tagged-pdf__v2": {
       "title": "Add Header Element to Tagged PDF",
       "filename": "add-header-element-to-tagged-pdf__v2.cs",
-      "description": "Shows how to load a tagged PDF, create a HeaderElement, attach it to the structure tree, and save the updated PDF with accessibility metadata.",
+      "description": "Loads a tagged PDF, creates a level‑1 header element, attaches it to the structure tree, and saves the updated PDF.",
       "tags": [
         "tagged-pdf",
         "header-element",
@@ -1033,153 +1017,146 @@
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateHeaderElement",
-        "Aspose.Pdf.Tagged.StructureElement.AppendChild",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateHeaderElement"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74166"
     },
     "append-paragraph-to-tagged-pdf-section": {
-      "title": "Append Paragraph to a Tagged PDF Section",
+      "title": "Append Accessible Paragraph to Tagged PDF",
       "filename": "append-paragraph-to-tagged-pdf-section.cs",
-      "description": "Demonstrates loading a tagged PDF, creating a ParagraphElement, appending it to a DivElement (or root) in the logical structure, and saving the updated PDF.",
+      "description": "Loads a tagged PDF, creates a ParagraphElement, appends it to a DivElement (or the root) in the logical structure tree, and saves the updated PDF.",
       "tags": [
         "tagged-pdf",
         "accessibility",
         "paragraph",
-        "structure",
+        "auto-tagging",
         "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.DivElement",
         "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.SetLanguage",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.AppendChild",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.AutoTaggingSettings"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74167"
     },
     "insert-span-into-tagged-pdf-paragraph": {
       "title": "Insert Span Element into Tagged PDF Paragraph",
       "filename": "insert-span-into-tagged-pdf-paragraph.cs",
-      "description": "Shows how to load a tagged PDF, create a ParagraphElement and a SpanElement, insert the span into the paragraph, and save the updated document using Aspose.Pdf.",
+      "description": "Demonstrates loading a tagged PDF, creating a paragraph and a span element, inserting the span into the paragraph, attaching the paragraph to the document's structure tree, and saving the updated PDF.",
       "tags": [
         "tagged-pdf",
         "accessibility",
-        "span",
-        "paragraph",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateSpanElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.AppendChild",
-        "Aspose.Pdf.LogicalStructure.ParagraphElement.AppendChild",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74168"
-    },
-    "add-custom-tag-to-structure-element": {
-      "title": "Add Custom Tag to Structure Element in Tagged PDF",
-      "filename": "add-custom-tag-to-structure-element.cs",
-      "description": "Shows how to load a tagged PDF, create a paragraph structure element, assign a custom tag using SetTag, attach it to the structure tree, and save the updated document.",
-      "tags": [
-        "tagged-pdf",
-        "custom-tag",
-        "structure-element",
-        "accessibility",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.ParagraphElement",
-        "Aspose.Pdf.LogicalStructure.ParagraphElement.SetTag",
-        "Aspose.Pdf.LogicalStructure.ITaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.AppendChild",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74169"
-    },
-    "add-hyperlink-to-tagged-pdf": {
-      "title": "Add Hyperlink to Tagged PDF Structure",
-      "filename": "add-hyperlink-to-tagged-pdf.cs",
-      "description": "Demonstrates loading a tagged PDF, creating a LinkElement via ITaggedContent, attaching it to the structure tree, and saving the document with an accessible hyperlink.",
-      "tags": [
-        "tagged-pdf",
-        "accessibility",
-        "hyperlink",
-        "structure",
+        "span-element",
+        "paragraph-element",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.LinkElement",
-        "Aspose.Pdf.Annotations.WebHyperlink",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Tagged.SpanElement",
         "Aspose.Pdf.Document.Save"
       ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74168"
+    },
+    "add-custom-tag-to-structure-element": {
+      "title": "Assign Custom Tags to PDF Structure Elements",
+      "filename": "add-custom-tag-to-structure-element.cs",
+      "description": "Loads a tagged PDF, assigns custom tags to the root and a paragraph structure element, and saves the modified document.",
+      "tags": [
+        "tagged-pdf",
+        "accessibility",
+        "custom-tag",
+        "structure-element",
+        "Aspose.Pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement.SetTag",
+        "Aspose.Pdf.Tagged.TaggedContent.CreateParagraphElement",
+        "Aspose.Pdf.LogicalStructure.ParagraphElement.SetText",
+        "Aspose.Pdf.LogicalStructure.ParagraphElement.SetTag",
+        "Aspose.Pdf.LogicalStructure.StructureElement.AppendChild",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74169"
+    },
+    "add-hyperlink-to-tagged-pdf": {
+      "title": "Add Tagged Link Element to PDF",
+      "filename": "add-hyperlink-to-tagged-pdf.cs",
+      "description": "Loads a PDF, creates a tagged link structure element, attaches it to the document's structure tree, and saves the updated PDF.",
+      "tags": [
+        "tagged-pdf",
+        "accessibility",
+        "link-element",
+        "structure-tree",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateLinkElement",
+        "Aspose.Pdf.Tagged.LinkElement",
+        "Aspose.Pdf.Annotations.WebHyperlink",
+        "Aspose.Pdf.LogicalStructure.StructureElement"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74170"
     },
     "add-accessibility-note-to-tagged-pdf": {
       "title": "Add Accessibility Note to Tagged PDF",
       "filename": "add-accessibility-note-to-tagged-pdf.cs",
-      "description": "Demonstrates loading a tagged PDF, creating a NoteElement, setting its text and alternative text, appending it to the document's structure tree, and saving the updated PDF.",
+      "description": "Shows how to load a tagged PDF, create a NoteElement, insert it into the structure tree, and save the updated document.",
       "tags": [
-        "tagged-pdf",
         "accessibility",
-        "note",
-        "aspose-pdf",
-        "csharp"
+        "tagged-pdf",
+        "note-element",
+        "Aspose.Pdf",
+        "pdf-modification"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.NoteElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateNoteElement",
-        "Aspose.Pdf.Tagged.NoteElement.SetText",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74171"
     },
     "set-pdf-language-for-pdf-ua-compliance": {
-      "title": "Set PDF Language for PDF/UA Compliance",
+      "title": "Set PDF Document Language for PDF/UA Compliance",
       "filename": "set-pdf-language-for-pdf-ua-compliance.cs",
-      "description": "Demonstrates loading a tagged PDF, setting its document language to English to satisfy PDF/UA accessibility requirements, and saving the updated file.",
+      "description": "Loads a tagged PDF, sets its language to English to satisfy PDF/UA accessibility requirements, and saves the updated file.",
       "tags": [
-        "PDF/UA",
-        "language",
+        "pdf-ua",
         "tagged-pdf",
+        "language",
         "accessibility",
-        "Aspose.Pdf"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -1189,48 +1166,47 @@
         "Aspose.Pdf.Tagged"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74172"
     },
     "set-document-title-in-tagged-pdf": {
-      "title": "Set Document Title in Tagged PDF",
+      "title": "Set PDF Document Title for Accessibility",
       "filename": "set-document-title-in-tagged-pdf.cs",
-      "description": "Shows how to load a tagged PDF, set its accessible document title, and save the updated file using Aspose.Pdf.",
+      "description": "Loads a tagged PDF, sets its document title to improve accessibility, and saves the updated file.",
       "tags": [
         "pdf",
         "accessibility",
         "tagged-pdf",
         "title",
-        "aspnet"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Document.TaggedContent",
         "Aspose.Pdf.Tagged.ITaggedContent.SetTitle",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74173"
     },
     "add-tagged-table-to-pdf": {
-      "title": "Add Tagged Table to PDF for Accessibility",
+      "title": "Create Tagged Table in PDF",
       "filename": "add-tagged-table-to-pdf.cs",
-      "description": "Loads an existing PDF, creates a tagged table with header and body rows using the ITaggedContent API, and saves the document, enhancing accessibility.",
+      "description": "Shows how to load a PDF, use the ITaggedContent API to create a table element with header and body rows, attach it to the structure tree, and save the tagged PDF.",
       "tags": [
-        "pdf",
-        "accessibility",
-        "tagged-content",
+        "tagged-pdf",
         "table",
-        "aspnet"
+        "accessibility",
+        "structure",
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.Tagged.TableElement",
         "Aspose.Pdf.Tagged.TableTHeadElement",
         "Aspose.Pdf.Tagged.TableTRElement",
@@ -1238,17 +1214,44 @@
         "Aspose.Pdf.Tagged.TableTDElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74174"
     },
     "add-table-header-to-tagged-pdf": {
       "title": "Add Table Header to Tagged PDF",
       "filename": "add-table-header-to-tagged-pdf.cs",
-      "description": "Demonstrates loading a tagged PDF, creating a table element with a header row, attaching it to the document's structure tree, and saving the updated PDF.",
+      "description": "Shows how to load a tagged PDF, create a table element with a header (thead) using the Aspose.Pdf tagged content API, attach it to the structure tree, and save the updated document.",
       "tags": [
         "tagged-pdf",
         "table-header",
+        "accessibility",
+        "aspose-pdf",
+        "pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.Tagged.TableElement",
+        "Aspose.Pdf.Tagged.TableTHeadElement",
+        "Aspose.Pdf.Tagged.TableTRElement",
+        "Aspose.Pdf.Tagged.TableTHElement",
+        "Aspose.Pdf.Tagged.TableTBodyElement",
+        "Aspose.Pdf.Tagged.TableTDElement"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74175"
+    },
+    "add-table-to-tagged-pdf": {
+      "title": "Insert Table into a Tagged PDF",
+      "filename": "add-table-to-tagged-pdf.cs",
+      "description": "Demonstrates loading a tagged PDF, creating a table element with a body, row, and cells, attaching it to the structure tree, and saving the updated document.",
+      "tags": [
+        "tagged-pdf",
+        "table",
         "accessibility",
         "aspose-pdf",
         "csharp"
@@ -1258,127 +1261,97 @@
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.TableElement",
-        "Aspose.Pdf.Tagged.TableElement.CreateTHead",
-        "Aspose.Pdf.Tagged.TableTHeadElement",
+        "Aspose.Pdf.Tagged.TableTBodyElement",
         "Aspose.Pdf.Tagged.TableTRElement",
-        "Aspose.Pdf.Tagged.TableTHElement"
+        "Aspose.Pdf.Tagged.TableTDElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74175"
-    },
-    "add-table-to-tagged-pdf": {
-      "title": "Add Table to Tagged PDF",
-      "filename": "add-table-to-tagged-pdf.cs",
-      "description": "Shows how to load a tagged PDF, create a table with a body, rows, and cells using the Aspose.Pdf.Tagged API, attach it to the structure tree, and save the updated document.",
-      "tags": [
-        "tagged-pdf",
-        "table",
-        "accessibility",
-        "aspnet",
-        "pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.TableElement",
-        "Aspose.Pdf.Tagged.TableElement.CreateTBody",
-        "Aspose.Pdf.Tagged.TableTRElement",
-        "Aspose.Pdf.Tagged.TableTDElement",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74176"
     },
     "add-table-footer-to-tagged-pdf": {
-      "title": "Add Table Footer to a Tagged PDF",
+      "title": "Add Table Footer to Tagged PDF",
       "filename": "add-table-footer-to-tagged-pdf.cs",
-      "description": "Shows how to load a tagged PDF, locate or create a TableElement, add a table footer (TFoot) with a row and cell, and save the document while preserving the accessibility structure.",
+      "description": "Demonstrates loading a tagged PDF, creating a table element, adding a table footer with a row and cell, and saving the updated document while preserving the accessibility structure.",
       "tags": [
         "tagged-pdf",
         "table-footer",
         "accessibility",
         "Aspose.Pdf",
-        "structure"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.TableElement",
-        "Aspose.Pdf.Tagged.TableTFootElement",
-        "Aspose.Pdf.Tagged.TableTRElement",
-        "Aspose.Pdf.Tagged.TableTDElement",
-        "Aspose.Pdf.Tagged.TableElement.CreateTFoot",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74177"
-    },
-    "set-table-background-color-in-tagged-pdf": {
-      "title": "Set Table Background Color in a Tagged PDF",
-      "filename": "set-table-background-color-in-tagged-pdf.cs",
-      "description": "Shows how to load a tagged PDF, create a TableElement, set its background color for accessibility, and save the updated document.",
-      "tags": [
-        "tagged-pdf",
-        "accessibility",
-        "table",
-        "background-color",
-        "Aspose.Pdf"
+        "PDF-structure"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.Tagged.TableElement",
+        "Aspose.Pdf.Tagged.TableTFootElement",
+        "Aspose.Pdf.Tagged.TableTRElement",
+        "Aspose.Pdf.Tagged.TableTDElement"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74177"
+    },
+    "set-table-background-color-in-tagged-pdf": {
+      "title": "Set Table Background Color in Tagged PDF",
+      "filename": "set-table-background-color-in-tagged-pdf.cs",
+      "description": "Loads a tagged PDF, finds the first TableElement in the structure tree, sets its background color, and saves the modified document.",
+      "tags": [
+        "tagged-pdf",
+        "table-element",
+        "background-color",
+        "accessibility",
+        "aspdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.TableElement",
         "Aspose.Pdf.Color",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateTableElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.AppendChild",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74178"
     },
     "set-table-borders-in-tagged-pdf": {
-      "title": "Set Table Borders in a Tagged PDF",
+      "title": "Set Table Border in a Tagged PDF",
       "filename": "set-table-borders-in-tagged-pdf.cs",
-      "description": "Loads a tagged PDF, recursively finds all TableElement objects in the structure tree, applies a black 1‑point border to each table, and saves the modified document.",
+      "description": "Demonstrates how to load a tagged PDF, create a TableElement, apply a solid border using BorderInfo, and save the updated document for improved accessibility.",
       "tags": [
         "tagged-pdf",
-        "table-border",
+        "table",
+        "border",
         "accessibility",
-        "structure-tree",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.TableElement",
         "Aspose.Pdf.Tagged.BorderInfo",
+        "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74179"
     },
     "set-min-row-height-table-rows-tagged-pdf": {
-      "title": "Set Minimum Row Height for Table Rows in a Tagged PDF",
+      "title": "Set Minimum Row Height for Tagged PDF Tables",
       "filename": "set-min-row-height-table-rows-tagged-pdf.cs",
-      "description": "Demonstrates how to load a tagged PDF, locate all table row elements in the logical structure tree, set a minimum row height, and save the updated document.",
+      "description": "Loads a tagged PDF, locates all table row elements in the structure tree, sets a minimum row height, and saves the updated document.",
       "tags": [
         "tagged-pdf",
-        "table-row",
+        "table",
         "accessibility",
         "row-height",
-        "Aspose.Pdf"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -1388,14 +1361,14 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74180"
     },
     "set-table-row-vertical-alignment": {
       "title": "Set Table Row Vertical Alignment in Tagged PDF",
       "filename": "set-table-row-vertical-alignment.cs",
-      "description": "Demonstrates loading a tagged PDF, creating a table structure, setting the vertical alignment of a table row via TableTRElement.VerticalAlignment, and saving the modified document.",
+      "description": "Shows how to load a tagged PDF with Aspose.Pdf, create a table element, set the VerticalAlignment of a TableTRElement (row), add cells, and save the modified document.",
       "tags": [
         "tagged-pdf",
         "table",
@@ -1409,22 +1382,22 @@
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.TableElement",
         "Aspose.Pdf.Tagged.TableTRElement",
-        "Aspose.Pdf.Tagged.TableTDElement",
         "Aspose.Pdf.Tagged.VerticalAlignment",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.TableTHElement",
+        "Aspose.Pdf.Tagged.TableTDElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74181"
     },
     "set-table-cell-colspan-in-tagged-pdf": {
       "title": "Set Table Cell Column Span in a Tagged PDF",
       "filename": "set-table-cell-colspan-in-tagged-pdf.cs",
-      "description": "Demonstrates loading a tagged PDF, locating a table cell element, setting its ColSpan property, and saving the updated document.",
+      "description": "Loads a tagged PDF, locates a table cell in the logical structure, sets its ColSpan property, updates the cell text, and saves the modified document.",
       "tags": [
         "tagged-pdf",
-        "table-cell",
+        "table",
         "colspan",
         "accessibility",
         "aspose-pdf"
@@ -1433,69 +1406,72 @@
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.TableCellElement",
+        "Aspose.Pdf.Tagged.TableElement",
+        "Aspose.Pdf.Tagged.TableCellElement",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74182"
     },
     "set-table-cell-rowspan": {
-      "title": "Set Table Cell RowSpan in a Tagged PDF",
+      "title": "Create Tagged PDF Table with RowSpan",
       "filename": "set-table-cell-rowspan.cs",
-      "description": "Loads a tagged PDF, locates the first table cell element, sets its RowSpan property to span multiple rows, and saves the modified document.",
+      "description": "Shows how to load a PDF, enable tagged content, build a table structure, set a cell's RowSpan property, and save the updated PDF.",
       "tags": [
         "tagged-pdf",
-        "rowspan",
         "table",
+        "rowspan",
         "accessibility",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.TableElement",
         "Aspose.Pdf.Tagged.TableTDElement",
-        "Aspose.Pdf.Tagged.TaggedContent",
-        "Aspose.Pdf.Tagged.Element.FindElements",
+        "Aspose.Pdf.Tagged.TableTRElement",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74183"
     },
     "validate-pdf-ua-compliance": {
       "title": "Validate PDF/UA Compliance and Generate Report",
       "filename": "validate-pdf-ua-compliance.cs",
-      "description": "Loads a tagged PDF, runs PDF/UA validation using Aspose.Pdf, and saves the compliance results to an XML report.",
+      "description": "Loads a tagged PDF, runs PDF/UA 1 validation using Aspose.Pdf, and writes an XML compliance report. The example also prints the validation result to the console.",
       "tags": [
         "pdf-ua",
         "validation",
         "accessibility",
-        "aspose-pdf",
-        "xml"
+        "aspose.pdf",
+        "report"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Document.Validate",
-        "Aspose.Pdf.PdfFormat"
+        "Aspose.Pdf.PdfFormat",
+        "Aspose.Pdf.Document..ctor(string)",
+        "Aspose.Pdf.Document.Dispose"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74184"
     },
     "add-tagged-section-to-pdf": {
-      "title": "Add Tagged Section with Header and Paragraph to PDF",
+      "title": "Add Section with Header and Paragraph to Tagged PDF",
       "filename": "add-tagged-section-to-pdf.cs",
-      "description": "Demonstrates how to load a PDF, access its tagged content, create a new section (DivElement) with a header and paragraph, attach them to the structure tree, and save the updated PDF.",
+      "description": "Demonstrates loading a tagged PDF, creating a new section (DivElement) with a header and paragraph, attaching them to the structure tree, and saving the updated PDF.",
       "tags": [
-        "accessibility",
         "tagged-pdf",
-        "structure-tree",
-        "aspnet",
-        "pdf-modification"
+        "accessibility",
+        "section",
+        "header",
+        "paragraph"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -1503,98 +1479,46 @@
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.DivElement",
         "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.ParagraphElement"
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74185"
     },
     "add-section-paragraph-span-to-tagged-pdf": {
-      "title": "Add Section with Paragraph and Span to Tagged PDF",
+      "title": "Add Accessible Span to Tagged PDF",
       "filename": "add-section-paragraph-span-to-tagged-pdf.cs",
-      "description": "Loads an existing tagged PDF, creates a new Div (section) containing a paragraph with a span of text, attaches it to the document's structure tree, and saves the updated PDF.",
+      "description": "Shows how to load a tagged PDF, create a paragraph and span element, attach them to the structure tree, and save the PDF with updated accessibility metadata.",
       "tags": [
         "tagged-pdf",
         "accessibility",
-        "structure-tree",
         "paragraph",
-        "span"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.DivElement",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.SpanElement",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74186"
-    },
-    "add-custom-header-to-tagged-pdf-section": {
-      "title": "Add Custom Header to a Tagged PDF Section",
-      "filename": "add-custom-header-to-tagged-pdf-section.cs",
-      "description": "Demonstrates loading a PDF, enabling tagged content, creating a custom section with a level‑1 header, assigning a custom PDF tag, and saving the updated tagged PDF.",
-      "tags": [
-        "tagged-pdf",
-        "accessibility",
-        "header",
-        "section",
-        "custom-tag"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.AutoTaggingSettings",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateSectElement",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateHeaderElement",
-        "Aspose.Pdf.Tagged.StructureElement.SetText",
-        "Aspose.Pdf.Tagged.StructureElement.SetTag",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74187"
-    },
-    "add-custom-tagged-section-paragraph": {
-      "title": "Add Custom Tagged Section and Paragraph to PDF",
-      "filename": "add-custom-tagged-section-paragraph.cs",
-      "description": "Demonstrates loading a tagged PDF, creating a new Div (section) and a Paragraph with a custom tag, attaching them to the logical structure tree, and saving the updated document.",
-      "tags": [
-        "tagged-pdf",
-        "accessibility",
-        "structure",
-        "custom-tag",
+        "span",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.DivElement",
         "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateDivElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.Tagged.ParagraphElement.SetTag"
+        "Aspose.Pdf.Tagged.SpanElement",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
-      "task_id": "74188"
+      "task_id": "74186"
     },
-    "add-section-with-hyperlink-to-tagged-pdf": {
-      "title": "Add Section with Hyperlink to Tagged PDF",
-      "filename": "add-section-with-hyperlink-to-tagged-pdf.cs",
-      "description": "Loads an existing PDF, accesses its tagged content, creates a new section containing a heading and a paragraph with a clickable hyperlink, attaches the section to the logical structure tree, and saves the updated PDF.",
+    "add-custom-header-to-tagged-pdf-section": {
+      "title": "Add Custom Header to a Tagged PDF Section",
+      "filename": "add-custom-header-to-tagged-pdf-section.cs",
+      "description": "Demonstrates loading a tagged PDF, creating a new section with a custom header element, attaching it to the structure tree, and saving the updated document.",
       "tags": [
         "tagged-pdf",
         "accessibility",
-        "hyperlink",
+        "header",
         "section",
         "Aspose.Pdf"
       ],
@@ -1603,52 +1527,97 @@
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.SectElement",
-        "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.LinkElement",
-        "Aspose.Pdf.Text.WebHyperlink"
+        "Aspose.Pdf.Tagged.HeaderElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
-      "task_id": "74189"
+      "task_id": "74187"
     },
-    "add-section-header-note-to-tagged-pdf": {
-      "title": "Add Section with Header and Note to Tagged PDF",
-      "filename": "add-section-header-note-to-tagged-pdf.cs",
-      "description": "The example loads an existing tagged PDF, creates a new Section element containing a level‑1 Header and an embedded Note, attaches them to the structure tree, and saves the updated document.",
+    "add-custom-tagged-section-paragraph": {
+      "title": "Add Custom Tagged Section and Paragraph to PDF",
+      "filename": "add-custom-tagged-section-paragraph.cs",
+      "description": "Shows how to load a tagged PDF, create a SectElement and ParagraphElement with custom text, attach them to the logical structure tree, and save the updated PDF.",
       "tags": [
         "tagged-pdf",
         "accessibility",
         "section",
-        "header",
+        "paragraph",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.LogicalStructure.SectElement",
+        "Aspose.Pdf.LogicalStructure.ParagraphElement",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74188"
+    },
+    "add-section-with-hyperlink-to-tagged-pdf": {
+      "title": "Add Section with Hyperlink to Tagged PDF",
+      "filename": "add-section-with-hyperlink-to-tagged-pdf.cs",
+      "description": "Demonstrates loading a tagged PDF, creating a new section with a paragraph and a clickable link, attaching it to the structure tree, and saving the updated PDF.",
+      "tags": [
+        "tagged-pdf",
+        "accessibility",
+        "link",
+        "section",
+        "Aspose.PDF"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.DivElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Tagged.LinkElement",
+        "Aspose.Pdf.Annotations.WebHyperlink"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74189"
+    },
+    "add-section-header-note-to-tagged-pdf": {
+      "title": "Add Section with Header and Note to a Tagged PDF",
+      "filename": "add-section-header-note-to-tagged-pdf.cs",
+      "description": "Loads an existing PDF, creates a new section element with a level‑1 header and a note, attaches them to the tagged structure tree, and saves the updated accessible PDF.",
+      "tags": [
+        "pdf",
+        "accessibility",
+        "tagged-pdf",
+        "section",
         "note"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.TaggedContent.SetLanguage",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateSectElement",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateHeaderElement",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateNoteElement",
-        "Aspose.Pdf.Tagged.StructureElement.AppendChild",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.SectElement",
+        "Aspose.Pdf.Tagged.HeaderElement",
+        "Aspose.Pdf.Tagged.NoteElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateSectElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateHeaderElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateNoteElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74190"
     },
     "create-tagged-table-pdf": {
-      "title": "Create Tagged Table with Header, Body, and Footer in PDF",
+      "title": "Add a Tagged Table to a PDF",
       "filename": "create-tagged-table-pdf.cs",
-      "description": "Demonstrates loading a tagged PDF, building a logical table structure (thead, tbody, tfoot) with cells, and saving the updated PDF while preserving accessibility tags.",
+      "description": "Demonstrates loading a tagged PDF, creating a table with header, body, and footer elements, attaching it to the structure tree, and saving the updated PDF using Aspose.Pdf.",
       "tags": [
         "tagged-pdf",
         "table",
         "accessibility",
-        "aspnet",
-        "pdf-manipulation"
+        "aspose-pdf",
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -1656,119 +1625,118 @@
         "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.Tagged.TableElement",
         "Aspose.Pdf.Tagged.TableTHeadElement",
-        "Aspose.Pdf.Tagged.TableTBodyElement",
-        "Aspose.Pdf.Tagged.TableTFootElement"
+        "Aspose.Pdf.Tagged.TableTRElement",
+        "Aspose.Pdf.Tagged.TableTDElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74191"
     },
     "style-table-header-background-color": {
-      "title": "Style Table Header Background Color in Tagged PDF",
+      "title": "Style Table Header Background Color in a Tagged PDF",
       "filename": "style-table-header-background-color.cs",
-      "description": "Loads a tagged PDF, locates all table header (TH) elements in the tag structure, applies a light gray background color to each header cell, and saves the modified document.",
+      "description": "Loads a tagged PDF, locates all table header (TH) elements, applies a light‑gray background color, and saves the modified document.",
       "tags": [
+        "pdf",
         "tagged-pdf",
         "table-header",
         "background-color",
-        "accessibility",
-        "aspose-pdf"
+        "accessibility"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.TableTHElement",
-        "Aspose.Pdf.Tagged.Element.FindElements<T>",
-        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Tagged.TaggedContent.RootElement.FindElements<T>",
+        "Aspose.Pdf.Color.LightGray",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74192"
     },
     "add-table-border-to-tagged-pdf": {
-      "title": "Add Border to Table in Tagged PDF",
+      "title": "Style Table Borders in a Tagged PDF",
       "filename": "add-table-border-to-tagged-pdf.cs",
-      "description": "Demonstrates loading a tagged PDF, locating the first visual table using TableAbsorber, applying a visible border with a transparent SquareAnnotation, and saving the modified document.",
+      "description": "Loads a tagged PDF, finds all tables using TableAbsorber, applies a solid black border to the table and its cells, and saves the modified document.",
       "tags": [
-        "pdf",
-        "table",
+        "tagged-pdf",
+        "table-styling",
         "border",
-        "annotation",
-        "accessibility"
+        "accessibility",
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.TableAbsorber",
-        "Aspose.Pdf.AbsorbedTable",
-        "Aspose.Pdf.Annotations.SquareAnnotation",
-        "Aspose.Pdf.Annotations.Border",
-        "Aspose.Pdf.Page.Annotations.Add",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.TableAbsorber",
+        "Aspose.Pdf.Tagged.AbsorbedTable",
+        "Aspose.Pdf.Table",
+        "Aspose.Pdf.BorderInfo",
+        "Aspose.Pdf.Color",
+        "Aspose.Pdf.Page"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74193"
     },
     "add-table-footer-to-tagged-pdf__v2": {
-      "title": "Add Table Footer to Tagged PDF",
+      "title": "Set Table Footer Vertical Alignment in a Tagged PDF",
       "filename": "add-table-footer-to-tagged-pdf__v2.cs",
-      "description": "Loads a tagged PDF, sets language and title for accessibility, creates a table with a footer element, adds a row and cell containing text, and saves the updated document.",
+      "description": "Loads a tagged PDF, creates a table with header, body, and footer, sets the vertical alignment of the footer cells to bottom, and saves the updated document.",
       "tags": [
         "tagged-pdf",
-        "accessibility",
-        "table-footer",
-        "aspose-pdf",
-        "pdf-structure"
+        "table",
+        "footer",
+        "vertical-alignment",
+        "accessibility"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.ITaggedContent.SetLanguage",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateTableElement",
-        "Aspose.Pdf.LogicalStructure.TableTFootElement",
-        "Aspose.Pdf.LogicalStructure.TableTDElement.SetText",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.TableElement",
+        "Aspose.Pdf.Tagged.TableTFootElement",
+        "Aspose.Pdf.Tagged.TableTDElement",
+        "Aspose.Pdf.VerticalAlignment"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74194"
     },
     "set-column-span-table-cell-tagged-pdf": {
       "title": "Set Column Span for Table Cell in Tagged PDF",
       "filename": "set-column-span-table-cell-tagged-pdf.cs",
-      "description": "Loads a tagged PDF, locates a table cell element in the structure tree, sets its column span, and saves the modified document.",
+      "description": "Loads a tagged PDF, finds the first table data cell (TableTDElement) in the structure tree, sets its column span to 2, and saves the updated document.",
       "tags": [
         "tagged-pdf",
-        "table",
-        "colspan",
+        "table-cell",
+        "col-span",
         "accessibility",
-        "aspdf"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.TableTDElement",
-        "Aspose.Pdf.Tagged.Element.FindElements<T>",
-        "Aspose.Pdf.Tagged.TableTDElement.ColSpan",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.LogicalStructure.TableTDElement",
+        "Aspose.Pdf.StructureElementExtensions.FindElements<T>",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74195"
     },
     "set-row-span-table-cell-tagged-pdf": {
       "title": "Set Row Span for a Table Cell in a Tagged PDF",
       "filename": "set-row-span-table-cell-tagged-pdf.cs",
-      "description": "Demonstrates loading a tagged PDF, locating a specific table cell by its displayed text, setting its RowSpan property to merge rows, and saving the updated document.",
+      "description": "Demonstrates loading a tagged PDF, locating a table cell element in the logical structure, setting its RowSpan property, and saving the updated document.",
       "tags": [
         "tagged-pdf",
-        "table",
+        "table-cell",
         "row-span",
         "accessibility",
         "aspose-pdf"
@@ -1776,148 +1744,146 @@
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.TableElement",
-        "Aspose.Pdf.Tagged.TableTDElement"
+        "Aspose.Pdf.Tagged.TaggedContent.RootElement",
+        "Aspose.Pdf.Tagged.TaggedElement.FindElements<T>",
+        "Aspose.Pdf.Tagged.TableTDElement.RowSpan",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74196"
     },
     "add-link-element-to-tagged-pdf-table": {
-      "title": "Add Link Element to Tagged PDF Table",
+      "title": "Insert Link into Tagged PDF Table Cell",
       "filename": "add-link-element-to-tagged-pdf-table.cs",
-      "description": "Shows how to load a tagged PDF, create a table structure, insert a link structure element inside a table cell, add a visual link annotation, and save the updated PDF.",
+      "description": "Loads a tagged PDF, creates a table in the structure tree, adds a clickable link element inside a table cell, and saves the updated PDF.",
       "tags": [
         "tagged-pdf",
-        "accessibility",
         "link",
         "table",
+        "accessibility",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.TableElement",
         "Aspose.Pdf.Tagged.LinkElement",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.GoToURIAction"
+        "Aspose.Pdf.Annotations.WebHyperlink",
+        "Aspose.Pdf.Tagged.TableTHeadElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74197"
     },
     "insert-note-into-table-footer": {
-      "title": "Insert Note Element into Table Footer of Tagged PDF",
+      "title": "Insert Note into Table Footer of Tagged PDF",
       "filename": "insert-note-into-table-footer.cs",
-      "description": "Demonstrates how to load a tagged PDF, create a table with a footer, add a Note element to the footer, and save the updated document using Aspose.Pdf.",
+      "description": "Loads a tagged PDF, locates or creates a table footer, adds a Note element inside the footer, and saves the updated document. Demonstrates using Aspose.Pdf's tagged content API for accessibility structures.",
       "tags": [
         "tagged-pdf",
         "accessibility",
-        "note-element",
         "table-footer",
-        "aspdf"
+        "note-element",
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.TableElement",
         "Aspose.Pdf.Tagged.TableTFootElement",
-        "Aspose.Pdf.Tagged.NoteElement"
+        "Aspose.Pdf.Tagged.TableElement",
+        "Aspose.Pdf.Tagged.NoteElement",
+        "Aspose.Pdf.Tagged.TaggedContent.CreateNoteElement",
+        "Aspose.Pdf.Tagged.TaggedContent.FindElements",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74198"
     },
     "add-custom-tagged-section-with-language": {
-      "title": "Create Custom Tagged Section with Language in PDF",
+      "title": "Add Custom Tagged Section with Language to PDF",
       "filename": "add-custom-tagged-section-with-language.cs",
-      "description": "Loads a tagged PDF, creates a custom Div element with a user-defined tag, sets a specific language for the element, adds a paragraph of text, attaches it to the structure tree, and saves the updated document.",
+      "description": "Loads a tagged PDF, creates a new section element with a custom BDC tag, sets its language, adds a paragraph, attaches the section to the structure tree, and saves the document.",
       "tags": [
         "tagged-pdf",
-        "accessibility",
         "custom-tag",
         "language",
-        "Aspose.Pdf"
+        "section",
+        "accessibility"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.DivElement",
+        "Aspose.Pdf.Tagged.SectElement",
+        "Aspose.Pdf.Operators.BDC",
         "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.SetLanguage",
-        "Aspose.Pdf.Tagged.DivElement.SetTag"
+        "Aspose.Pdf.LogicalStructure.StructureElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74199"
     },
     "tag-images-in-pdf": {
-      "title": "Tag Images in a PDF for Accessibility",
+      "title": "Tag Images in PDF for Accessibility",
       "filename": "tag-images-in-pdf.cs",
-      "description": "Loads a PDF, verifies it is tagged, creates figure elements with alternative text for each image, adds them to the logical structure tree, and saves the updated tagged PDF.",
+      "description": "Loads a PDF, accesses its logical structure, creates Figure elements for each image with alternative text, and saves the tagged PDF.",
       "tags": [
         "pdf",
         "accessibility",
         "tagging",
         "images",
-        "csharp"
+        "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.FigureElement",
         "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.XImage",
-        "Aspose.Pdf.Tagged.TaggedContent.SetLanguage",
-        "Aspose.Pdf.Tagged.TaggedContent.SetTitle",
-        "Aspose.Pdf.XImage.TrySetAlternativeText"
+        "Aspose.Pdf.Tagged.FigureElement",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74200"
     },
     "tag-text-fragment-in-pdf": {
-      "title": "Tag a Text Fragment in a PDF with Aspose.Pdf",
+      "title": "Tag PDF Text Elements for Accessibility",
       "filename": "tag-text-fragment-in-pdf.cs",
-      "description": "Loads a PDF, finds a specific text fragment, creates a SpanElement in the logical structure tree, tags the text for accessibility, and saves the updated document.",
+      "description": "Loads a PDF, marks it as tagged, extracts all text fragments, creates paragraph structure elements for each fragment, and saves the document as a tagged PDF to improve accessibility.",
       "tags": [
-        "pdf",
-        "tagging",
+        "tagged-pdf",
         "accessibility",
-        "text-fragment",
-        "aspose"
+        "text-fragments",
+        "structure",
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Text.TextFragmentAbsorber",
         "Aspose.Pdf.Text.TextFragment",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.SpanElement",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Tagged.ParagraphElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74201"
     },
     "assign-link-tag-to-pdf-link-element": {
-      "title": "Assign Link Tag to PDF Link Element",
+      "title": "Add Link Tag to PDF for Accessibility",
       "filename": "assign-link-tag-to-pdf-link-element.cs",
-      "description": "The example loads a PDF, finds the first link element in its tagged structure, assigns the PDF tag \"Link\" to that element, and saves the modified document.",
+      "description": "Shows how to load a PDF, create a Link element in the tagged structure, set alternative text for accessibility, and save the updated PDF.",
       "tags": [
         "pdf",
-        "tagging",
         "accessibility",
-        "link",
+        "link-tag",
+        "tagged-content",
         "aspose"
       ],
       "apis_used": [
@@ -1925,48 +1891,48 @@
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.LinkElement",
-        "Aspose.Pdf.Tagged.StructureElement.FindElements<T>",
-        "Aspose.Pdf.Tagged.LinkElement.SetTag"
+        "Aspose.Pdf.Document.Save"
       ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "difficulty": "beginner",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74202"
     },
     "insert-paragraph-into-pdf-structure": {
-      "title": "Insert Paragraph into PDF Logical Structure",
+      "title": "Insert Tagged Paragraph into PDF Structure",
       "filename": "insert-paragraph-into-pdf-structure.cs",
-      "description": "Loads a PDF, enables tagging, creates a paragraph element and inserts it as the first child of the root logical structure element, then saves the document.",
+      "description": "Demonstrates loading a PDF, accessing its logical structure, creating a paragraph element, inserting it as a child under a parent tag, and saving the modified document.",
       "tags": [
         "pdf",
-        "tagged-pdf",
-        "accessibility",
+        "tagged-content",
         "structure",
+        "accessibility",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.TaggedContent",
+        "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.ParagraphElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement",
         "Aspose.Pdf.LogicalStructure.StructureElement.InsertChild",
-        "Aspose.Pdf.LogicalStructure.ParagraphElement.SetText"
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74203"
     },
     "remove-paragraph-element-from-tagged-pdf": {
-      "title": "Remove a Paragraph Element from a Tagged PDF",
+      "title": "Remove Paragraph Element from PDF Logical Structure",
       "filename": "remove-paragraph-element-from-tagged-pdf.cs",
-      "description": "Loads a PDF, checks for tagged content, finds the first paragraph element in the logical structure tree, removes it, and saves the modified document.",
+      "description": "Loads a PDF, accesses its tagged logical structure, finds the first paragraph element, removes it from the structure tree, and saves the updated document.",
       "tags": [
         "pdf",
         "accessibility",
-        "tagged-pdf",
+        "tagged-content",
         "structure",
-        "remove-element"
+        "remove"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -1976,20 +1942,20 @@
         "Aspose.Pdf.LogicalStructure.StructureElement.Remove"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74204"
     },
     "clear-pdf-tag-children": {
-      "title": "Clear All Children from PDF Tag Structure",
+      "title": "Clear Tagged Structure Children in a PDF",
       "filename": "clear-pdf-tag-children.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, access its logical (tagged) structure, remove all child elements from a structure element, and save the modified document.",
+      "description": "Demonstrates loading a PDF, accessing its logical structure tree, removing all child elements from a tag, and saving the modified document.",
       "tags": [
         "pdf",
         "accessibility",
         "tagged-content",
         "structure",
-        "clear-children"
+        "clear"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -1999,20 +1965,20 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74205"
     },
     "set-image-alt-text-in-pdf": {
       "title": "Set Image Alternative Text in PDF",
       "filename": "set-image-alt-text-in-pdf.cs",
-      "description": "Loads a PDF, iterates through its pages and images, sets alternative (alt) text for each image using Aspose.Pdf, and saves the updated document.",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, locating an image resource, assigning alternative (alt) text for accessibility, and saving the modified document.",
       "tags": [
         "pdf",
         "accessibility",
-        "image-alt-text",
-        "aspose-pdf",
-        "csharp"
+        "image",
+        "alt-text",
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -2021,139 +1987,137 @@
         "Aspose.Pdf.XImage.TrySetAlternativeText",
         "Aspose.Pdf.Document.Save"
       ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74206"
     },
     "add-image-with-alt-text-to-tagged-pdf": {
-      "title": "Add Image with Alternative Text to Tagged PDF",
+      "title": "Add a Tagged Image to an Existing PDF",
       "filename": "add-image-with-alt-text-to-tagged-pdf.cs",
-      "description": "Shows how to load a PDF while preserving its existing tags, insert a new image, set alternative text for accessibility, add a Figure element to the structure tree, and save the updated PDF.",
-      "tags": [
-        "pdf",
-        "accessibility",
-        "image",
-        "alt-text",
-        "tagged-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.ImageStamp",
-        "Aspose.Pdf.XImage.TrySetAlternativeText",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateFigureElement"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74207"
-    },
-    "tag-pdf-paragraphs-and-report": {
-      "title": "Tag PDF Pages with Paragraph Elements and Generate a Report",
-      "filename": "tag-pdf-paragraphs-and-report.cs",
-      "description": "The example loads a PDF, extracts plain text from each page, creates paragraph tags in the logical structure tree, and writes a change report.",
+      "description": "Demonstrates loading a PDF while preserving its existing accessibility tags, inserting a new image, creating a FigureElement with alternative text, and saving the updated tagged PDF.",
       "tags": [
         "pdf",
         "accessibility",
         "tagging",
-        "paragraph",
-        "report"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.Text.TextAbsorber",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74208"
-    },
-    "insert-table-into-pdf-tagged-structure": {
-      "title": "Insert Table with Header and Body into PDF Tagged Structure",
-      "filename": "insert-table-into-pdf-tagged-structure.cs",
-      "description": "Demonstrates how to load a PDF, access its tagged content, create a table element with header and body rows using InsertChild, and save the updated document. This showcases building accessible PDF structures programmatically.",
-      "tags": [
-        "pdf",
-        "accessibility",
-        "tagged-content",
-        "table",
+        "image",
         "aspnet"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.TableElement",
-        "Aspose.Pdf.Tagged.TableTHeadElement",
-        "Aspose.Pdf.Tagged.TableTRElement",
-        "Aspose.Pdf.Tagged.TableTHElement",
-        "Aspose.Pdf.Tagged.TableTDElement"
+        "Aspose.Pdf.Tagged.FigureElement",
+        "Aspose.Pdf.Image",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74207"
+    },
+    "tag-pdf-paragraphs-and-report": {
+      "title": "Add Paragraph Tags to PDF Pages",
+      "filename": "tag-pdf-paragraphs-and-report.cs",
+      "description": "Demonstrates loading a PDF, accessing or creating its logical structure, extracting page text, tagging each page as a paragraph element, setting language metadata, and generating a tag‑change report.",
+      "tags": [
+        "pdf-tagging",
+        "accessibility",
+        "logical-structure",
+        "text-extraction",
+        "report"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Text.TextAbsorber",
+        "Aspose.Pdf.Page.Accept",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74208"
+    },
+    "insert-table-into-pdf-tagged-structure": {
+      "title": "Insert Paragraph into Table in a Tagged PDF",
+      "filename": "insert-table-into-pdf-tagged-structure.cs",
+      "description": "Demonstrates how to enable auto‑tagging, locate or create a TableElement in a PDF's logical structure, and insert a ParagraphElement as a child of the table before saving the document.",
+      "tags": [
+        "tagged-pdf",
+        "accessibility",
+        "table",
+        "paragraph",
+        "insert-child"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.AutoTaggingSettings",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.TableElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Tagged.TableElement.InsertChild"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74209"
     },
     "remove-list-item-from-pdf-tagged-structure": {
-      "title": "Remove a List Item from PDF Tagged Structure",
+      "title": "Remove First Child from List Elements in Tagged PDF",
       "filename": "remove-list-item-from-pdf-tagged-structure.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, access its logical structure, locate a List element, remove a child element using RemoveChild, and save the modified document.",
+      "description": "Demonstrates how to load a tagged PDF, locate List elements in the logical structure, remove their first child element using RemoveChild, and save the modified document.",
       "tags": [
-        "pdf",
-        "tagged-content",
-        "list",
-        "accessibility",
-        "remove-child"
+        "tagged-pdf",
+        "logical-structure",
+        "list-element",
+        "remove-child",
+        "accessibility"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.LogicalStructure.ListElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements",
-        "Aspose.Pdf.LogicalStructure.ListElement.RemoveChild"
+        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements<T>",
+        "Aspose.Pdf.LogicalStructure.ListElement.RemoveChild",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74210"
     },
     "clear-figure-children-from-tagged-pdf": {
       "title": "Clear Child Elements from Figure Tags in a Tagged PDF",
       "filename": "clear-figure-children-from-tagged-pdf.cs",
-      "description": "Loads a PDF, verifies it contains a tagged structure, finds all Figure elements, removes their child elements with ClearChilds, and saves the modified document.",
+      "description": "The example loads a PDF, verifies that it contains a tagged structure, finds all Figure elements, removes their child elements using ClearChilds, and saves the modified document.",
       "tags": [
+        "pdf",
         "accessibility",
         "tagged-pdf",
         "figure",
-        "clear-children",
-        "aspose-pdf"
+        "clear-children"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.LogicalStructure.FigureElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements<T>",
         "Aspose.Pdf.LogicalStructure.FigureElement.ClearChilds",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74211"
     },
     "set-image-alt-text-in-pdf__v2": {
       "title": "Set Image Alternative Text in PDF for Accessibility",
       "filename": "set-image-alt-text-in-pdf__v2.cs",
-      "description": "Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages and images, assigning alternative text to each image, and saving the updated document.",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, iterating through pages and image resources, assigning alternative text to each image, and saving the updated document.",
       "tags": [
         "pdf",
         "accessibility",
@@ -2165,90 +2129,89 @@
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Page",
         "Aspose.Pdf.XImage",
-        "Aspose.Pdf.XImage.TrySetAlternativeText",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.XImage.TrySetAlternativeText"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74212"
     },
     "add-accessible-paragraph-to-tagged-pdf": {
-      "title": "Add Accessible Paragraph to Existing Tagged PDF",
+      "title": "Add Accessible Paragraph Tag to PDF",
       "filename": "add-accessible-paragraph-to-tagged-pdf.cs",
-      "description": "Demonstrates loading a PDF while preserving its existing tag structure, creating a new paragraph element, adding it to the logical structure, and saving the updated PDF.",
+      "description": "Demonstrates loading a PDF, preserving its existing tags, creating a new paragraph element in the logical structure tree, and saving the document with the added tag.",
       "tags": [
         "pdf",
         "accessibility",
-        "tagged-pdf",
+        "tagged-content",
         "paragraph",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74213"
+    },
+    "tag-pdf-links-and-generate-report": {
+      "title": "Tag PDF Link Annotations for Accessibility",
+      "filename": "tag-pdf-links-and-generate-report.cs",
+      "description": "Loads a PDF, accesses its logical structure, creates link elements for each link annotation, and saves the document as a tagged PDF with a verification report.",
+      "tags": [
+        "pdf",
+        "accessibility",
+        "tagging",
+        "link-annotation",
         "aspnet"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Tagged.LinkElement",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction",
         "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74213"
-    },
-    "tag-pdf-links-and-generate-report": {
-      "title": "Tag PDF Links and Generate Verification Report",
-      "filename": "tag-pdf-links-and-generate-report.cs",
-      "description": "Demonstrates loading a PDF with Aspose.Pdf, accessing its logical structure to find link elements, adding alternative text, creating a verification report, and saving the tagged PDF.",
-      "tags": [
-        "pdf",
-        "accessibility",
-        "tagging",
-        "link",
-        "report"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.ITaggedContent.SetLanguage",
-        "Aspose.Pdf.Tagged.ITaggedContent.SetTitle",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements",
-        "Aspose.Pdf.LogicalStructure.LinkElement",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74214"
     },
     "set-custom-tag-on-pdf-table-cell": {
-      "title": "Set Custom Tag on PDF Table Cell",
+      "title": "Tag a PDF Table Cell Using Aspose.Pdf",
       "filename": "set-custom-tag-on-pdf-table-cell.cs",
-      "description": "Loads a PDF, accesses its tagged structure, finds a table cell element, assigns a custom tag and alternative text for accessibility, and saves the updated document.",
+      "description": "The example loads a PDF, accesses its tagged structure, finds a table cell element, sets an alternative text tag, and saves the updated document.",
       "tags": [
         "pdf",
-        "tagged",
-        "accessibility",
+        "tagging",
         "table",
-        "custom-tag"
+        "accessibility",
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.TableTDElement",
-        "Aspose.Pdf.Tagged.TableTDElement.SetTag",
-        "Aspose.Pdf.Tagged.TableTDElement.AlternativeText"
+        "Aspose.Pdf.Tagged.Element.FindElements<T>",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74215"
     },
     "add-caption-to-image-in-tagged-pdf": {
-      "title": "Add Caption to Image in Tagged PDF",
+      "title": "Add Caption to Image Figure in Tagged PDF",
       "filename": "add-caption-to-image-in-tagged-pdf.cs",
-      "description": "The example loads a PDF, verifies it has a logical structure, finds the first Figure (image) element, creates a paragraph caption, inserts it as a child of the image tag, and saves the updated document.",
+      "description": "Loads a PDF, accesses its logical structure tree, creates a paragraph element as a caption, inserts it as the first child of a FigureElement (image) to improve accessibility, and saves the updated tagged PDF.",
       "tags": [
         "pdf",
         "accessibility",
@@ -2259,101 +2222,100 @@
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.LogicalStructure.FigureElement",
         "Aspose.Pdf.LogicalStructure.ParagraphElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.LogicalStructure.FigureElement.InsertChild",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements<T>",
+        "Aspose.Pdf.LogicalStructure.StructureElement.InsertChild"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74216"
     },
     "remove-caption-from-image-tag": {
-      "title": "Remove Caption from Image Tag in a Tagged PDF",
+      "title": "Remove Caption from Image Tag in Tagged PDF",
       "filename": "remove-caption-from-image-tag.cs",
-      "description": "Loads a tagged PDF, locates the first Figure (image) element, removes its caption child using RemoveChild, and saves the updated document.",
+      "description": "Loads a PDF, accesses its tagged logical structure, finds FigureElements (images), removes the first ParagraphElement caption child, and saves the modified document.",
       "tags": [
+        "pdf",
         "accessibility",
         "tagged-pdf",
-        "figure-element",
-        "remove-child",
-        "Aspose.Pdf"
+        "logical-structure",
+        "remove-caption"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.LogicalStructure.FigureElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements<T>",
-        "Aspose.Pdf.LogicalStructure.StructureElement.RemoveChild",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.LogicalStructure.ParagraphElement"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74217"
     },
     "clear-section-children-in-tagged-pdf": {
-      "title": "Clear Children of Section Elements in a Tagged PDF",
+      "title": "Clear Children of a Section Element in a Tagged PDF",
       "filename": "clear-section-children-in-tagged-pdf.cs",
-      "description": "Shows how to load a PDF, access its logical structure, locate all Section (Sect) elements, remove their child elements using ClearChilds, and save the modified document.",
+      "description": "Demonstrates how to load a PDF, access its tagged (logical) structure, locate the first Sect element, remove all of its child elements, and save the modified document.",
       "tags": [
         "pdf",
-        "tagged-content",
+        "tagged",
         "accessibility",
         "structure",
-        "clear-children"
+        "aspnet"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.Tagged.TaggedContent",
         "Aspose.Pdf.LogicalStructure.SectElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements<T>",
+        "Aspose.Pdf.LogicalStructure.Element.FindElements<T>",
         "Aspose.Pdf.LogicalStructure.SectElement.ClearChilds",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74218"
     },
     "assign-heading-tag-to-pdf-element": {
-      "title": "Assign Heading Tag to PDF Element Using Aspose.Pdf",
+      "title": "Replace Paragraph with Heading Tag in a Tagged PDF",
       "filename": "assign-heading-tag-to-pdf-element.cs",
-      "description": "Loads a PDF, locates the first heading element in the logical structure tree, changes its tag to a specific heading level (e.g., H2), and saves the updated tagged PDF.",
+      "description": "Demonstrates how to load a PDF, locate a paragraph element in the tagged structure, replace it with a heading (H1) element while preserving the rest of the tags, and save the updated document.",
       "tags": [
-        "pdf",
-        "tagging",
         "accessibility",
+        "pdf-tagging",
         "heading",
-        "aspose-pdf"
+        "structure",
+        "aspose.pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
         "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.HeaderElement.SetTag",
-        "Aspose.Pdf.Tagged.StructureElement.FindElements",
+        "Aspose.Pdf.Tagged.TaggedContent.CreateHeaderElement",
+        "Aspose.Pdf.Tagged.StructureElement.InsertChild",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74219"
     },
     "generate-accessibility-tags-and-report": {
-      "title": "Generate Accessibility Tags and Tag Report for PDF",
+      "title": "Auto‑Tag PDF and Generate Tag Report",
       "filename": "generate-accessibility-tags-and-report.cs",
-      "description": "Loads a PDF, enables automatic tagging, accesses the logical structure tree, ensures text elements are tagged, prints a comprehensive tag report, and saves the tagged PDF.",
+      "description": "Demonstrates how to enable Aspose.Pdf auto‑tagging, traverse the logical structure tree, create a detailed tag report, and save the tagged PDF.",
       "tags": [
-        "accessibility",
-        "tagging",
-        "logical-structure",
         "pdf",
+        "accessibility",
+        "auto-tagging",
+        "structure",
         "report"
       ],
       "apis_used": [
@@ -2361,269 +2323,23 @@
         "Aspose.Pdf.AutoTaggingSettings",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.HeaderElement",
-        "Aspose.Pdf.Tagged.SpanElement"
+        "Aspose.Pdf.Tagged.TaggedContent",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74220"
     },
     "add-alt-text-to-pdf-images": {
-      "title": "Add Alt Text to PDF Images",
+      "title": "Set Image Alternate Text in PDF",
       "filename": "add-alt-text-to-pdf-images.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, iterate over each page's image resources, set alternative (alt) text for the images, and save the updated document.",
+      "description": "Shows how to load a PDF with Aspose.Pdf, iterate through pages and image resources, assign descriptive alternate text to each image, and save the updated document.",
       "tags": [
         "pdf",
         "accessibility",
+        "image",
         "alt-text",
-        "image",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.XImage",
-        "Aspose.Pdf.XImage.TrySetAlternativeText",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74221"
-    },
-    "tag-pdf-accessibility-images-text": {
-      "title": "Tag PDF for Accessibility: Images and Text Elements",
-      "filename": "tag-pdf-accessibility-images-text.cs",
-      "description": "Demonstrates loading a PDF, enabling automatic tagging, adding alternative text to images, and setting language and placeholder text for paragraph, header, and span elements before saving the tagged PDF.",
-      "tags": [
-        "accessibility",
-        "pdf-tagging",
-        "images",
-        "text",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.AutoTaggingSettings",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.XImage.TrySetAlternativeText",
-        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements",
-        "Aspose.Pdf.LogicalStructure.FigureElement",
-        "Aspose.Pdf.LogicalStructure.ParagraphElement",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74222"
-    },
-    "add-tagged-image-to-pdf": {
-      "title": "Add Tagged Image to Existing PDF",
-      "filename": "add-tagged-image-to-pdf.cs",
-      "description": "Loads a PDF while preserving its existing tag structure, creates a new Figure tag for an inserted image, adds the image to the first page, and saves the updated document.",
-      "tags": [
-        "pdf",
-        "accessibility",
-        "tagging",
-        "image",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.FigureElement",
-        "Aspose.Pdf.StructureElement",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Image"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74223"
-    },
-    "tag-pdf-links-accessibility-report": {
-      "title": "Tag PDF Links for Accessibility and Generate a Report",
-      "filename": "tag-pdf-links-accessibility-report.cs",
-      "description": "The example loads a PDF, accesses or creates its tagged content, finds link annotations, creates corresponding LinkElements in the logical structure, and saves a modification report.",
-      "tags": [
-        "pdf",
-        "accessibility",
-        "tagging",
-        "links",
-        "report"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.LinkElement",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.GoToURIAction",
-        "Aspose.Pdf.LogicalStructure.StructureElement"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74224"
-    },
-    "insert-list-items-into-tagged-pdf": {
-      "title": "Insert List Items into Tagged PDF Structure",
-      "filename": "insert-list-items-into-tagged-pdf.cs",
-      "description": "Shows how to load a tagged PDF, create list item elements with label and body, insert them into an existing List element using InsertChild, and save the modified document.",
-      "tags": [
-        "pdf",
-        "accessibility",
-        "tagged-pdf",
-        "list",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.ListElement",
-        "Aspose.Pdf.Tagged.ListLIElement",
-        "Aspose.Pdf.Tagged.ListLblElement",
-        "Aspose.Pdf.Tagged.ListLBodyElement",
-        "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.SpanElement",
-        "Aspose.Pdf.LogicalStructure.ListElement.InsertChild"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74225"
-    },
-    "remove-list-item-from-tagged-pdf": {
-      "title": "Remove List Item from Tagged PDF",
-      "filename": "remove-list-item-from-tagged-pdf.cs",
-      "description": "Shows how to load a tagged PDF, locate a list (tag \"L\") in the structure tree, remove one of its list‑item children using RemoveChild, and save the updated document.",
-      "tags": [
-        "pdf",
-        "tagged",
-        "accessibility",
-        "list",
-        "remove-child"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.StructureElement",
-        "Aspose.Pdf.Tagged.StructureElement.ChildElements",
-        "Aspose.Pdf.Tagged.StructureElement.RemoveChild"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74226"
-    },
-    "clear-table-children-in-tagged-pdf": {
-      "title": "Clear Table Children in Tagged PDF",
-      "filename": "clear-table-children-in-tagged-pdf.cs",
-      "description": "Loads a PDF, checks if it is tagged, finds all table elements in the logical structure, removes their child elements using ClearChilds, and saves the modified document.",
-      "tags": [
-        "pdf",
-        "tagged",
-        "accessibility",
-        "table",
-        "clear"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.Tagged.TableElement",
-        "Aspose.Pdf.Tagged.TaggedElement",
-        "Aspose.Pdf.Tagged.TaggedContent",
-        "Aspose.Pdf.Tagged.TaggedElement.FindElements<T>",
-        "Aspose.Pdf.Tagged.TableElement.ClearChilds"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74227"
-    },
-    "insert-caption-under-figure": {
-      "title": "Insert Caption Under Figure in a Tagged PDF",
-      "filename": "insert-caption-under-figure.cs",
-      "description": "Demonstrates how to load a tagged PDF, locate a Figure element in the logical structure, create a paragraph caption, attach it as a child of the figure, and save the modified document.",
-      "tags": [
-        "accessibility",
-        "tagged-pdf",
-        "figure",
-        "caption",
-        "aspose.pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.FigureElement",
-        "Aspose.Pdf.Tagged.TaggedContent.CreateParagraphElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.AppendChild"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74228"
-    },
-    "remove-caption-from-figure": {
-      "title": "Remove Caption from Figure in Tagged PDF",
-      "filename": "remove-caption-from-figure.cs",
-      "description": "Demonstrates how to load a PDF, navigate its logical structure to locate a Figure element, remove its Caption child, and save the modified document.",
-      "tags": [
-        "accessibility",
-        "tagged-pdf",
-        "figure",
-        "caption",
-        "remove-element"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.LogicalStructure.FigureElement",
-        "Aspose.Pdf.LogicalStructure.CaptionElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements",
-        "Aspose.Pdf.LogicalStructure.CaptionElement.Remove",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74229"
-    },
-    "clear-root-tag-children": {
-      "title": "Clear All Children from PDF Root Tag",
-      "filename": "clear-root-tag-children.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, access its logical (tagged) structure, remove all child elements from the root structure element, and save the updated document.",
-      "tags": [
-        "pdf",
-        "accessibility",
-        "tagged-content",
-        "structure",
-        "clear-children"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Tagged.ITaggedContent",
-        "Aspose.Pdf.LogicalStructure.StructureElement",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.StructureElement.ClearChilds"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
-      "status": "verified",
-      "task_id": "74230"
-    },
-    "add-alt-text-to-pdf-images__v2": {
-      "title": "Add Alt Text to PDF Images",
-      "filename": "add-alt-text-to-pdf-images__v2.cs",
-      "description": "Loads a PDF, iterates through each image on every page, sets descriptive alternative text that includes keywords, and saves the updated document.",
-      "tags": [
-        "pdf",
-        "accessibility",
-        "alt-text",
-        "image",
         "aspose"
       ],
       "apis_used": [
@@ -2634,58 +2350,299 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74221"
+    },
+    "tag-pdf-accessibility-images-text": {
+      "title": "Automatically Tag PDF Content and Add Alt Text to Images",
+      "filename": "tag-pdf-accessibility-images-text.cs",
+      "description": "Demonstrates loading a PDF, enabling automatic tagging, setting language and title metadata, adding alternative text to each image, and saving the tagged PDF for accessibility.",
+      "tags": [
+        "accessibility",
+        "auto-tagging",
+        "image-alt-text",
+        "pdf-tagging",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.AutoTaggingSettings",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.TaggedContent.SetLanguage",
+        "Aspose.Pdf.Tagged.TaggedContent.SetTitle",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74222"
+    },
+    "add-tagged-image-to-pdf": {
+      "title": "Add a Tagged Image to an Existing PDF",
+      "filename": "add-tagged-image-to-pdf.cs",
+      "description": "Shows how to load a PDF while preserving its existing tags, insert an image using an ImageStamp, and create a Figure element to tag the new image for accessibility before saving the document.",
+      "tags": [
+        "pdf",
+        "accessibility",
+        "image",
+        "tagging",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.ImageStamp",
+        "Aspose.Pdf.Tagged.FigureElement",
+        "Aspose.Pdf.Tagged.StructureElement"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74223"
+    },
+    "tag-pdf-links-accessibility-report": {
+      "title": "Tag PDF Link Annotations for Accessibility",
+      "filename": "tag-pdf-links-accessibility-report.cs",
+      "description": "Loads a PDF, scans each page for link annotations, creates corresponding logical structure LinkElements, adds them to the document's tag tree, and saves the tagged PDF while reporting the modifications.",
+      "tags": [
+        "accessibility",
+        "tagging",
+        "link-annotations",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.LinkElement",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.GoToURIAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74224"
+    },
+    "insert-list-items-into-tagged-pdf": {
+      "title": "Add List Structure to a Tagged PDF",
+      "filename": "insert-list-items-into-tagged-pdf.cs",
+      "description": "Demonstrates loading a PDF, enabling auto‑tagging, creating a list element with list items, inserting the items using InsertChild, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "accessibility",
+        "tagged-pdf",
+        "list",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.Tagged.ListElement",
+        "Aspose.Pdf.Tagged.ListLIElement",
+        "Aspose.Pdf.Tagged.ListLblElement",
+        "Aspose.Pdf.Tagged.ListLBodyElement",
+        "Aspose.Pdf.Tagged.ITaggedContent.InsertChild"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74225"
+    },
+    "remove-list-item-from-tagged-pdf": {
+      "title": "Remove List Item from Tagged PDF Structure",
+      "filename": "remove-list-item-from-tagged-pdf.cs",
+      "description": "Demonstrates loading a PDF, navigating its logical structure to locate a list element, removing a list item (LI) using the Remove method, and saving the modified document.",
+      "tags": [
+        "accessibility",
+        "tagged-pdf",
+        "list-element",
+        "remove-child",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.ListElement",
+        "Aspose.Pdf.LogicalStructure.ListLIElement",
+        "Aspose.Pdf.LogicalStructure.Element.Remove",
+        "Aspose.Pdf.LogicalStructure.Element.FindElements"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74226"
+    },
+    "clear-table-children-in-tagged-pdf": {
+      "title": "Clear All Children from Table Elements in a Tagged PDF",
+      "filename": "clear-table-children-in-tagged-pdf.cs",
+      "description": "Shows how to load a tagged PDF, locate every table element in the logical structure tree, remove all of its child elements, and save the modified document.",
+      "tags": [
+        "pdf",
+        "accessibility",
+        "tagged-pdf",
+        "table",
+        "clear-children"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.LogicalStructure.TableElement",
+        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements<T>",
+        "Aspose.Pdf.LogicalStructure.TableElement.ClearChilds",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74227"
+    },
+    "insert-caption-under-figure": {
+      "title": "Add Captions to Figures in a Tagged PDF",
+      "filename": "insert-caption-under-figure.cs",
+      "description": "The example loads a PDF, accesses its tagged structure, finds all figure elements, inserts a paragraph caption under each figure, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "accessibility",
+        "tagged-pdf",
+        "figure",
+        "caption"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.Tagged.StructureElement",
+        "Aspose.Pdf.Tagged.FigureElement",
+        "Aspose.Pdf.Tagged.ParagraphElement",
+        "Aspose.Pdf.Tagged.StructureElement.AppendChild",
+        "Aspose.Pdf.Tagged.StructureElement.FindElements"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74228"
+    },
+    "remove-caption-from-figure": {
+      "title": "Remove Caption from Figure Element in Tagged PDF",
+      "filename": "remove-caption-from-figure.cs",
+      "description": "Loads a PDF, accesses its tagged logical structure, finds the first Figure element, removes its caption (Paragraph) child, and saves the updated document.",
+      "tags": [
+        "pdf",
+        "accessibility",
+        "tagged-pdf",
+        "logical-structure",
+        "remove-child"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.LogicalStructure.FigureElement",
+        "Aspose.Pdf.LogicalStructure.ParagraphElement"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74229"
+    },
+    "clear-root-tag-children": {
+      "title": "Clear All Children from PDF Root Tag",
+      "filename": "clear-root-tag-children.cs",
+      "description": "Shows how to load a tagged PDF, remove every child element from the document's root structure element using ClearChilds, optionally add a placeholder paragraph, and save the resulting file.",
+      "tags": [
+        "pdf",
+        "tagged-pdf",
+        "structure",
+        "clear-children",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Tagged.ITaggedContent",
+        "Aspose.Pdf.LogicalStructure.StructureElement",
+        "Aspose.Pdf.LogicalStructure.StructureElement.ClearChilds",
+        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement",
+        "Aspose.Pdf.LogicalStructure.ParagraphElement.SetText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-17T07:29:40Z",
+      "status": "verified",
+      "task_id": "74230"
+    },
+    "add-alt-text-to-pdf-images__v2": {
+      "title": "Set Image Alt Text in PDF for Accessibility",
+      "filename": "add-alt-text-to-pdf-images__v2.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, iterating through each page's image resources, assigning descriptive alternative text to improve accessibility, and saving the updated document.",
+      "tags": [
+        "pdf",
+        "accessibility",
+        "image-alt-text",
+        "aspose-pdf",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.XImage",
+        "Aspose.Pdf.XImage.TrySetAlternativeText",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74231"
     },
     "insert-child-tag-into-pdf": {
-      "title": "Insert Child Tag into Existing PDF Structure",
+      "title": "Insert a Paragraph into a Tagged PDF Structure",
       "filename": "insert-child-tag-into-pdf.cs",
-      "description": "Demonstrates loading a PDF while preserving its accessibility tags, creating a new paragraph element, inserting it as a child of an existing tag, and saving the updated document.",
+      "description": "Demonstrates loading a PDF, preserving its existing tags, creating a new paragraph element, and inserting it as a child of a parent tag using InsertChild (or appending as fallback), then saving the updated PDF.",
       "tags": [
         "pdf",
         "accessibility",
-        "tagging",
-        "insert",
-        "aspnet"
+        "tagged-pdf",
+        "insert-child",
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.Tagged.StructureElement",
         "Aspose.Pdf.Tagged.ParagraphElement",
-        "Aspose.Pdf.Tagged.ITaggedContent.CreateParagraphElement",
         "Aspose.Pdf.Tagged.StructureElement.InsertChild",
-        "Aspose.Pdf.Tagged.StructureElement.FindElements",
+        "Aspose.Pdf.Tagged.StructureElement.AppendChild",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74232"
     },
     "remove-child-from-heading-tagged-pdf": {
       "title": "Remove a Child Element from a Heading in a Tagged PDF",
       "filename": "remove-child-from-heading-tagged-pdf.cs",
-      "description": "Demonstrates loading a tagged PDF, locating a heading element in the logical structure, removing its first child element, and saving the modified document.",
+      "description": "Demonstrates how to load a tagged PDF, locate a heading element in the logical structure, remove its first child using RemoveChild, and save the modified document.",
       "tags": [
         "accessibility",
         "tagged-pdf",
         "logical-structure",
         "remove-child",
-        "Aspose.Pdf"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Tagged.ITaggedContent",
         "Aspose.Pdf.LogicalStructure.StructureElement",
         "Aspose.Pdf.LogicalStructure.HeaderElement",
-        "Aspose.Pdf.LogicalStructure.StructureElement.FindElements<T>",
         "Aspose.Pdf.LogicalStructure.StructureElement.RemoveChild",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T09:36:47Z",
+      "generated_at": "2026-12-17T07:29:40Z",
       "status": "verified",
       "task_id": "74233"
     }

@@ -1,9 +1,9 @@
-// Assign Link Tag to PDF Link Element
+// Add Link Tag to PDF for Accessibility
 //
-// The example loads a PDF, finds the first link element in its tagged structure, assigns the PDF
-// tag "Link" to that element, and saves the modified document.
+// Shows how to load a PDF, create a Link element in the tagged structure, set alternative text for
+// accessibility, and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,33 +24,27 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access tagged content (document must be tagged)
-            ITaggedContent tagged = doc.TaggedContent;
-            if (tagged == null)
-            {
-                Console.Error.WriteLine("Document does not support tagging.");
-                return;
-            }
+            // Access the tagged content interface
+            ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Root of the structure tree
-            StructureElement root = tagged.RootElement;
+            // Ensure the document has a structure root
+            StructureElement root = taggedContent.RootElement;
 
-            // Find all link elements in the tree
-            var linkElements = root.FindElements<LinkElement>(true);
-            if (linkElements.Count == 0)
-            {
-                Console.WriteLine("No link elements found in the document.");
-            }
-            else
-            {
-                // Assign the PDF tag "Link" to the first link element
-                LinkElement link = linkElements[0];
-                // Use the SetTag method because Tag is a method group, not a property
-                link.SetTag("Link");
-                Console.WriteLine("Tag assigned to a link element.");
-            }
+            // Create a LinkElement (represents a PDF /Link tag)
+            LinkElement linkElement = taggedContent.CreateLinkElement();
+
+            // The default tag name for a LinkElement is "Link"; no need to assign.
+            // If you need to set a custom tag name, use the Tag method instead of a property:
+            // linkElement.Tag("CustomLink");
+
+            // Provide alternative text for accessibility
+            linkElement.AlternativeText = "Sample hyperlink";
+
+            // Append the link element to the structure tree
+            root.AppendChild(linkElement);
 
             // Save the modified PDF
             doc.Save(outputPath);

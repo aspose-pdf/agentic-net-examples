@@ -1,9 +1,7 @@
-// Export Root Structure Element IDs to CSV
+// Enumerate child elements of the root structure using ElementList and export their IDs to a CSV
+// file.
 //
-// Loads a tagged PDF, retrieves the root structure element, iterates its direct child elements, and
-// writes each element's ID to a CSV file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +14,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputCsv = "structure_ids.csv";
+        const string csvPath   = "structure_ids.csv";
 
         if (!File.Exists(inputPath))
         {
@@ -24,37 +22,56 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        using (Aspose.Pdf.Document doc = new Aspose.Pdf.Document(inputPath))
+        try
         {
-            // Verify that the document contains tagged content
-            if (doc.TaggedContent == null)
+            using (Document doc = new Document(inputPath))
             {
-                Console.WriteLine("The PDF does not contain tagged content.");
-                return;
-            }
-
-            // Obtain the root structure element
-            StructureElement root = doc.TaggedContent.RootElement;
-
-            // Get the list of direct child elements of the root
-            ElementList childElements = root.ChildElements;
-
-            // Write the IDs of the child elements to a CSV file
-            using (StreamWriter writer = new StreamWriter(outputCsv))
-            {
-                // CSV header
-                writer.WriteLine("ElementId");
-
-                foreach (Element element in childElements)
+                // The presence of TaggedContent indicates a tagged PDF.
+                if (doc.TaggedContent == null)
                 {
-                    // The ID property is read‑only and named "ID" on StructureElement
-                    string id = (element as StructureElement)?.ID ?? string.Empty;
-                    writer.WriteLine(id);
+                    Console.WriteLine("Document is not tagged. No structure tree available.");
+                    return;
                 }
-            }
 
-            Console.WriteLine($"Exported {childElements.Count} element IDs to '{outputCsv}'.");
+                ITaggedContent tagged = doc.TaggedContent;
+                // Root element of the logical structure tree.
+                var root = tagged.RootElement;
+                if (root == null)
+                {
+                    Console.WriteLine("Tagged PDF does not contain a root structure element.");
+                    return;
+                }
+
+                // ChildElements returns an ElementList.
+                ElementList children = root.ChildElements;
+
+                using (StreamWriter writer = new StreamWriter(csvPath))
+                {
+                    // CSV header
+                    writer.WriteLine("Id");
+
+                    // Enumerate child elements and write their IDs.
+                    foreach (Element child in children)
+                    {
+                        // Only StructureElement (and its derived types) expose the ID property.
+                        if (child is StructureElement se)
+                        {
+                            writer.WriteLine(se.ID ?? string.Empty);
+                        }
+                        else
+                        {
+                            // For non‑structure elements write an empty value to keep CSV rows aligned.
+                            writer.WriteLine(string.Empty);
+                        }
+                    }
+                }
+
+                Console.WriteLine($"Exported {children.Count} child IDs to '{csvPath}'.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

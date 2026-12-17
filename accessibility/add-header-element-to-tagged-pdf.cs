@@ -1,9 +1,9 @@
-// Add Header Element to a Tagged PDF
+// Add Header Element to Tagged PDF
 //
-// Shows how to load a PDF, create a level‑1 header structure element via ITaggedContent, attach it
-// to the document's structure tree, and save the file as a tagged PDF for accessibility.
+// Shows how to load a PDF, create a header structure element via ITaggedContent, attach it to the
+// document's structure tree, and save the resulting tagged PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,24 +24,24 @@ class Program
             return;
         }
 
-        // Load the PDF; using ensures deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Obtain the tagged content interface
-            ITaggedContent tagged = doc.TaggedContent;
+            // Access the tagged content interface
+            ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Optional: set language and title for the tagged PDF
-            tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+            // Optionally set language and title for the tagged PDF
+            taggedContent.SetLanguage("en-US");
+            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
             // Get the root of the structure tree (no cast required)
-            StructureElement root = tagged.RootElement;
+            StructureElement root = taggedContent.RootElement;
 
-            // Create a level‑1 header element via the ITaggedContent factory
-            HeaderElement header = tagged.CreateHeaderElement(1);
-            header.SetText("Document Header");
+            // Create a header element (level 1 = H1) via the ITaggedContent factory
+            HeaderElement header = taggedContent.CreateHeaderElement(1);
+            header.SetText("Document Header Added Programmatically");
 
-            // Attach the header to the root element
+            // Attach the header to the root of the structure tree
             root.AppendChild(header);
 
             // Save the modified PDF; no PreSave() call is needed

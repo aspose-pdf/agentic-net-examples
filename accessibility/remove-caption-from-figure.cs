@@ -1,9 +1,9 @@
-// Remove Caption from Figure in Tagged PDF
+// Remove Caption from Figure Element in Tagged PDF
 //
-// Demonstrates how to load a PDF, navigate its logical structure to locate a Figure element, remove
-// its Caption child, and save the modified document.
+// Loads a PDF, accesses its tagged logical structure, finds the first Figure element, removes its
+// caption (Paragraph) child, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -28,7 +28,15 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the tagged content of the document
+            // Check whether the document contains a tagged structure
+            if (doc.TaggedContent == null)
+            {
+                Console.WriteLine("Document is not tagged. No logical structure to modify.");
+                doc.Save(outputPath);
+                return;
+            }
+
+            // Access the tagged content interface
             ITaggedContent taggedContent = doc.TaggedContent;
 
             // Get the root of the logical structure tree
@@ -36,28 +44,44 @@ class Program
 
             // Find the first Figure element in the structure (recursive search)
             FigureElement figure = root.FindElements<FigureElement>(true).FirstOrDefault();
-
-            if (figure != null)
+            if (figure == null)
             {
-                // Locate a Caption child within the Figure (if any)
-                CaptionElement caption = figure.ChildElements
-                                               .OfType<CaptionElement>()
-                                               .FirstOrDefault();
+                Console.WriteLine("No Figure element found in the document.");
+                doc.Save(outputPath);
+                return;
+            }
 
-                if (caption != null)
+            // Locate a caption child within the figure.
+            // For demonstration we treat the first ParagraphElement child as the caption.
+            ParagraphElement caption = null;
+            foreach (Element child in figure.ChildElements)
+            {
+                if (child is ParagraphElement para)
                 {
-                    // Remove the caption from the figure. RemoveChild expects an index, so use the element's Remove() method.
-                    caption.Remove();
-                    Console.WriteLine("Caption removed from figure.");
+                    caption = para;
+                    break;
+                }
+            }
+
+            if (caption != null)
+            {
+                // Remove the caption from the figure.
+                // RemoveChild expects an index, so we obtain the index of the caption.
+                int captionIndex = figure.ChildElements.Cast<Element>().ToList().IndexOf(caption);
+                if (captionIndex >= 0)
+                {
+                    figure.RemoveChild(captionIndex);
                 }
                 else
                 {
-                    Console.WriteLine("No caption child found in the figure.");
+                    // Fallback – remove the element itself.
+                    caption.Remove();
                 }
+                Console.WriteLine("Caption removed from figure.");
             }
             else
             {
-                Console.WriteLine("No figure element found in the document.");
+                Console.WriteLine("No caption child found within the figure.");
             }
 
             // Save the modified PDF

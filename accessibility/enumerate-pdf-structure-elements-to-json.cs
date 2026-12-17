@@ -1,13 +1,14 @@
-// Enumerate PDF Structure Elements and Export to JSON
+// Enumerate PDF Structure Children and Export to JSON
 //
-// The example opens a tagged PDF, enumerates the child structure elements using the ElementList
-// class, and writes selected element information to a JSON file.
+// The example loads a tagged PDF, iterates over the root structure element's child elements using
+// the ElementList, extracts key accessibility properties, and writes the information to a formatted
+// JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
@@ -15,19 +16,18 @@ using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
-    // DTO with nullable properties to satisfy the compiler warnings
-    private class ElementInfo
+    // Simple DTO for JSON serialization of a structure element
+    public class StructureElementInfo
     {
         public string? ElementType { get; set; }
         public string? ActualText { get; set; }
         public string? AlternativeText { get; set; }
-        public string? Language { get; set; }
     }
 
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
-        const string outputJsonPath = "structure_elements.json";
+        const string outputJsonPath = "structure_children.json";
 
         if (!File.Exists(inputPdfPath))
         {
@@ -35,52 +35,49 @@ class Program
             return;
         }
 
-        // Open the PDF document
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPdfPath))
         {
-            // Check whether the PDF is tagged by verifying TaggedContent is not null
+            // Ensure the document is tagged; otherwise there is no structure tree
             if (doc.TaggedContent == null)
             {
-                Console.WriteLine("The PDF is not a tagged PDF. No structure elements to enumerate.");
+                Console.WriteLine("The PDF is not tagged. No structure elements to enumerate.");
                 return;
             }
 
-            // Access the tagged content interface
+            // Access the tagged content API
             ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Get the root structure element
+            // Get the root structure element (no cast required)
             StructureElement root = taggedContent.RootElement;
 
-            // Retrieve the child elements using the ElementList class
+            // ChildElements returns an ElementList which implements IEnumerable<Element>
             ElementList children = root.ChildElements;
 
             // Prepare a list to hold serializable information
-            List<ElementInfo> elementInfos = new List<ElementInfo>();
+            List<StructureElementInfo> childInfoList = new List<StructureElementInfo>();
 
-            // Enumerate each child element
             foreach (Element child in children)
             {
-                // Process only StructureElement instances
+                // Only StructureElement-derived objects carry the properties we need
                 if (child is StructureElement se)
                 {
-                    elementInfos.Add(new ElementInfo
+                    childInfoList.Add(new StructureElementInfo
                     {
                         ElementType = se.GetType().Name,
                         ActualText = se.ActualText,
-                        AlternativeText = se.AlternativeText,
-                        // Language property is not available in all versions; keep it null
-                        Language = null
+                        AlternativeText = se.AlternativeText
                     });
                 }
             }
 
             // Serialize the list to JSON with indentation for readability
             JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(elementInfos, jsonOptions);
+            string json = JsonSerializer.Serialize(childInfoList, jsonOptions);
 
             // Write JSON to the output file
             File.WriteAllText(outputJsonPath, json);
-            Console.WriteLine($"Structure elements written to '{outputJsonPath}'.");
+            Console.WriteLine($"Child elements written to '{outputJsonPath}'.");
         }
     }
 }

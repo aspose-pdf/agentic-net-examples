@@ -1,9 +1,9 @@
-// Add Hyperlink to Tagged PDF Structure
+// Add Tagged Link Element to PDF
 //
-// Demonstrates loading a tagged PDF, creating a LinkElement via ITaggedContent, attaching it to the
-// structure tree, and saving the document with an accessible hyperlink.
+// Loads a PDF, creates a tagged link structure element, attaches it to the document's structure
+// tree, and saves the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,8 +16,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input_tagged.pdf";
-        const string outputPath = "output_with_link.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -25,35 +25,35 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
+            using (Document doc = new Document(inputPath))
+            {
+                ITaggedContent tagged = doc.TaggedContent;
+                tagged.SetLanguage("en-US");
+                tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Optionally set language and title (write‑only setters)
-            taggedContent.SetLanguage("en-US");
-            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+                StructureElement root = tagged.RootElement;
 
-            // Get the root of the structure tree (no cast required)
-            StructureElement root = taggedContent.RootElement;
+                // Create a link structure element
+                LinkElement link = tagged.CreateLinkElement();
+                link.SetText("Visit Aspose");
+                // Assign the hyperlink using WebHyperlink (no "Link" property exists)
+                link.Hyperlink = new WebHyperlink("https://www.aspose.com");
+                link.AlternativeText = "Link to Aspose website";
 
-            // Create a link element via the ITaggedContent factory
-            LinkElement link = taggedContent.CreateLinkElement();
+                // Attach the link element to the root of the structure tree
+                root.AppendChild(link);
 
-            // Set the visible text of the link
-            link.SetText("Visit Aspose");
+                // Save the modified PDF
+                doc.Save(outputPath);
+            }
 
-            // Set the target URI for the link using the correct property
-            link.Hyperlink = new WebHyperlink("https://www.aspose.com");
-
-            // Attach the link element to the root of the structure tree
-            root.AppendChild(link); // default checkIfCanBeAppended = true
-
-            // Save the modified PDF (no PreSave call needed)
-            doc.Save(outputPath);
+            Console.WriteLine($"Tagged PDF with link saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF saved with link element to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,10 +1,9 @@
-// Create Tagged PDF with Custom Structure Tree
+// Create Tagged PDF Structure with Paragraph, Figure, and Table
 //
-// Loads an existing PDF, enables tagged content, sets language and title, builds a logical
-// structure tree with paragraph, figure, and table elements using AppendChild, and saves the tagged
-// PDF.
+// Loads an existing PDF, enables tagged content, builds a logical structure tree by adding
+// paragraph, figure, and table elements, and saves the document as a tagged PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,8 +15,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "tagged_output.pdf";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -25,62 +24,71 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the tagged content interface
-            ITaggedContent tagged = doc.TaggedContent;
+            // Load the PDF document
+            using (Document doc = new Document(inputPath))
+            {
+                // Access tagged content (creates a tagged structure if none exists)
+                ITaggedContent taggedContent = doc.TaggedContent;
+                taggedContent.SetLanguage("en-US");
+                taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Set language and title for accessibility
-            tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+                // Root element of the structure tree (no cast required)
+                StructureElement root = taggedContent.RootElement;
 
-            // Root element of the logical structure tree (no cast needed)
-            StructureElement root = tagged.RootElement;
+                // Create a paragraph element and add it to the root
+                ParagraphElement paragraph = taggedContent.CreateParagraphElement();
+                paragraph.SetText("This is the first paragraph in the tagged PDF.");
+                root.AppendChild(paragraph);
 
-            // Create a paragraph element and attach it to the root
-            ParagraphElement paragraph = tagged.CreateParagraphElement();
-            paragraph.SetText("This PDF has been enhanced with a custom structure tree.");
-            root.AppendChild(paragraph);
+                // Create a figure element (image placeholder) and nest it under the paragraph
+                FigureElement figure = taggedContent.CreateFigureElement();
+                figure.AlternativeText = "Description of the figure image.";
+                paragraph.AppendChild(figure);
 
-            // Create a figure element (image placeholder) under the paragraph
-            FigureElement figure = tagged.CreateFigureElement();
-            figure.AlternativeText = "Sample diagram illustrating the concept.";
-            paragraph.AppendChild(figure); // AppendChild with one argument
+                // Create a table element and add it to the root
+                TableElement table = taggedContent.CreateTableElement();
+                table.AlternativeText = "Sample data table.";
+                root.AppendChild(table);
 
-            // Create a table element under the root
-            TableElement table = tagged.CreateTableElement();
-            table.AlternativeText = "Data table showing sample values.";
-            root.AppendChild(table);
+                // Build table header row
+                TableTHeadElement thead = taggedContent.CreateTableTHeadElement();
+                table.AppendChild(thead);
+                TableTRElement headerRow = taggedContent.CreateTableTRElement();
+                thead.AppendChild(headerRow);
 
-            // Build table header
-            TableTHeadElement thead = tagged.CreateTableTHeadElement();
-            table.AppendChild(thead);
-            TableTRElement headerRow = tagged.CreateTableTRElement();
-            thead.AppendChild(headerRow);
-            TableTHElement th1 = tagged.CreateTableTHElement();
-            th1.SetText("Parameter");
-            headerRow.AppendChild(th1);
-            TableTHElement th2 = tagged.CreateTableTHElement();
-            th2.SetText("Value");
-            headerRow.AppendChild(th2);
+                TableTHElement th1 = taggedContent.CreateTableTHElement();
+                th1.SetText("Column A");
+                headerRow.AppendChild(th1);
 
-            // Build table body
-            TableTBodyElement tbody = tagged.CreateTableTBodyElement();
-            table.AppendChild(tbody);
-            TableTRElement bodyRow = tagged.CreateTableTRElement();
-            tbody.AppendChild(bodyRow);
-            TableTDElement td1 = tagged.CreateTableTDElement();
-            td1.SetText("Speed");
-            bodyRow.AppendChild(td1);
-            TableTDElement td2 = tagged.CreateTableTDElement();
-            td2.SetText("42 km/h");
-            bodyRow.AppendChild(td2);
+                TableTHElement th2 = taggedContent.CreateTableTHElement();
+                th2.SetText("Column B");
+                headerRow.AppendChild(th2);
 
-            // Save the modified PDF (no PreSave required)
-            doc.Save(outputPath);
+                // Build table body row
+                TableTBodyElement tbody = taggedContent.CreateTableTBodyElement();
+                table.AppendChild(tbody);
+                TableTRElement bodyRow = taggedContent.CreateTableTRElement();
+                tbody.AppendChild(bodyRow);
+
+                TableTDElement td1 = taggedContent.CreateTableTDElement();
+                td1.SetText("Row 1, Cell 1");
+                bodyRow.AppendChild(td1);
+
+                TableTDElement td2 = taggedContent.CreateTableTDElement();
+                td2.SetText("Row 1, Cell 2");
+                bodyRow.AppendChild(td2);
+
+                // Save the modified PDF (no PreSave call needed)
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,13 +1,14 @@
-// Tag PDF Pages with Paragraph Elements and Generate a Report
+// Add Paragraph Tags to PDF Pages
 //
-// The example loads a PDF, extracts plain text from each page, creates paragraph tags in the
-// logical structure tree, and writes a change report.
+// Demonstrates loading a PDF, accessing or creating its logical structure, extracting page text,
+// tagging each page as a paragraph element, setting language metadata, and generating a tag‑change
+// report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
@@ -27,57 +28,54 @@ class Program
             return;
         }
 
-        StringBuilder reportBuilder = new StringBuilder();
+        var reportLines = new List<string>();
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
-
-            // Optionally set language and title for the tagged PDF
-            taggedContent.SetLanguage("en-US");
-            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
-
-            // Root element of the logical structure tree (no cast required)
-            StructureElement root = taggedContent.RootElement;
-
-            // Iterate over each page, extract its plain text and create a Paragraph tag
-            for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber++)
+            using (Document doc = new Document(inputPath))
             {
-                // Extract text from the current page
-                TextAbsorber absorber = new TextAbsorber {
-                    ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-                };
-                doc.Pages[pageNumber].Accept(absorber);
-                string pageText = absorber.Text?.Trim();
+                // Access tagged content (creates structure if missing)
+                ITaggedContent taggedContent = doc.TaggedContent;
+                taggedContent.SetLanguage("en-US");
+                taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-                if (!string.IsNullOrEmpty(pageText))
+                // Root element of the logical structure tree
+                StructureElement root = taggedContent.RootElement;
+
+                // Iterate over each page, extract its text, and create a paragraph tag
+                for (int i = 1; i <= doc.Pages.Count; i++)
                 {
-                    // Create a new paragraph element and set its text
-                    ParagraphElement paragraph = taggedContent.CreateParagraphElement();
-                    paragraph.SetText(pageText);
+                    Page page = doc.Pages[i];
 
-                    // Attach the paragraph to the root of the structure tree
-                    root.AppendChild(paragraph);
+                    // Extract text from the current page
+                    TextAbsorber absorber = new TextAbsorber();
+                    page.Accept(absorber);
+                    string pageText = absorber.Text?.Trim() ?? string.Empty;
 
-                    // Record the change in the report
-                    reportBuilder.AppendLine($"Page {pageNumber}: Added Paragraph tag (text length = {pageText.Length})");
+                    // Create a paragraph element for the extracted text
+                    ParagraphElement para = taggedContent.CreateParagraphElement();
+                    para.SetText(pageText);
+                    para.Language = "en-US";
+
+                    // Append the paragraph to the root of the structure tree
+                    root.AppendChild(para);
+
+                    // Record the tagging action for the report
+                    reportLines.Add($"Page {i}: Added Paragraph tag, text length = {pageText.Length}");
                 }
-                else
-                {
-                    reportBuilder.AppendLine($"Page {pageNumber}: No text extracted; no tag added.");
-                }
+
+                // Save the modified PDF
+                doc.Save(outputPath);
             }
 
-            // Save the modified PDF (no PreSave call required)
-            doc.Save(outputPath);
+            // Write the tag change report
+            File.WriteAllLines(reportPath, reportLines);
+            Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+            Console.WriteLine($"Tag change report written to '{reportPath}'.");
         }
-
-        // Write the tag change report to a text file
-        File.WriteAllText(reportPath, reportBuilder.ToString());
-
-        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
-        Console.WriteLine($"Tag change report written to '{reportPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

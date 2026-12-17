@@ -1,9 +1,9 @@
-// Add Tagged Section with Header and Paragraph to PDF
+// Add Section with Header and Paragraph to Tagged PDF
 //
-// Demonstrates how to load a PDF, access its tagged content, create a new section (DivElement) with
-// a header and paragraph, attach them to the structure tree, and save the updated PDF.
+// Demonstrates loading a tagged PDF, creating a new section (DivElement) with a header and
+// paragraph, attaching them to the structure tree, and saving the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,8 +15,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output_tagged.pdf";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,43 +24,37 @@ class Program
             return;
         }
 
-        try
+        // Load the existing PDF (must be a tagged PDF)
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
-            {
-                // Access the tagged content of the PDF
-                ITaggedContent tagged = doc.TaggedContent;
+            // Access the tagged content interface
+            ITaggedContent taggedContent = doc.TaggedContent;
 
-                // Optional: set language and title for the document
-                tagged.SetLanguage("en-US");
-                tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+            // Optional: set language and title for the document
+            taggedContent.SetLanguage("en-US");
+            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-                // Get the root element of the structure tree
-                StructureElement root = tagged.RootElement;
+            // Get the root of the structure tree (no cast needed)
+            StructureElement root = taggedContent.RootElement;
 
-                // Create a new section (DivElement) and attach it to the root
-                DivElement section = tagged.CreateDivElement();
-                root.AppendChild(section);
+            // Create a new section using a DivElement as a container
+            DivElement section = taggedContent.CreateDivElement();
+            root.AppendChild(section); // attach the section to the root
 
-                // Create a header element (H1) and add it to the section
-                HeaderElement header = tagged.CreateHeaderElement(1);
-                header.SetText("Section Title");
-                section.AppendChild(header);
+            // Add a header (level 1) to the new section
+            HeaderElement header = taggedContent.CreateHeaderElement(1);
+            header.SetText("New Section Header");
+            section.AppendChild(header);
 
-                // Create a paragraph element and add it to the section
-                ParagraphElement paragraph = tagged.CreateParagraphElement();
-                paragraph.SetText("This is a new paragraph added to the PDF for accessibility.");
-                section.AppendChild(paragraph);
+            // Add a paragraph to the new section
+            ParagraphElement paragraph = taggedContent.CreateParagraphElement();
+            paragraph.SetText("This paragraph is part of the newly created section.");
+            section.AppendChild(paragraph);
 
-                // Save the modified PDF
-                doc.Save(outputPath);
-            }
-
-            Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
     }
 }

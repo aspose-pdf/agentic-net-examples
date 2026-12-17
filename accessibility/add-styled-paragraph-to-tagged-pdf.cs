@@ -1,17 +1,17 @@
-// Add Styled Paragraph to a Tagged PDF
+// Add Paragraph with Custom Font Size and Style to Tagged PDF
 //
-// Demonstrates loading a PDF, creating a paragraph element in the tagged structure, setting its
-// font size and style via StructureTextState, attaching it to the root element, and saving the
-// updated PDF.
+// The example loads an existing PDF, creates a paragraph structure element, sets its font size and
+// bold style via StructureTextState, attaches it to the document's tagged structure tree, and saves
+// the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
-using Aspose.Pdf.Text; // FontStyles
+using Aspose.Pdf.Text; // for FontStyles
 
 class Program
 {
@@ -26,33 +26,29 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            ITaggedContent tagged = doc.TaggedContent;
-            if (tagged == null)
-            {
-                Console.Error.WriteLine("Document does not support tagging.");
-                return;
-            }
+            // Access the tagged content interface
+            ITaggedContent taggedContent = doc.TaggedContent;
 
-            // optional metadata
-            tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+            // Ensure the document is marked as tagged (if not, this will create the structure)
+            StructureElement root = taggedContent.RootElement;
 
-            StructureElement root = tagged.RootElement;
+            // Create a new paragraph structure element via the factory
+            ParagraphElement paragraph = taggedContent.CreateParagraphElement();
 
-            // create a paragraph element
-            ParagraphElement paragraph = tagged.CreateParagraphElement();
-            paragraph.SetText("This paragraph is styled via StructureTextState.");
+            // Set the visible text of the paragraph
+            paragraph.SetText("This is a paragraph with custom font size and style.");
 
-            // configure font size and style via the read‑only StructureTextState property
-            paragraph.StructureTextState.FontSize = 14f;
-            paragraph.StructureTextState.FontStyle = FontStyles.Bold;
+            // Configure font size and style using StructureTextState (the correct API)
+            paragraph.StructureTextState.FontSize = 14f;                     // 14 points
+            paragraph.StructureTextState.FontStyle = FontStyles.Bold;      // Bold style
 
-            // attach the paragraph to the root of the structure tree
+            // Attach the paragraph to the root of the structure tree
             root.AppendChild(paragraph);
 
-            // save the modified PDF
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

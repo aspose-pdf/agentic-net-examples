@@ -1,9 +1,10 @@
-// Add Paragraph Element to Tagged PDF
+// Add Accessible Paragraph to PDF Using Tagged Content
 //
-// Shows how to load a PDF, create a paragraph structure element via ITaggedContent, attach it to
-// the tagged structure tree, and save the PDF with updated accessibility information.
+// Demonstrates loading a PDF, creating a paragraph structure element via the ITaggedContent
+// interface, attaching it to the tagged structure tree, and saving the document as an accessible
+// PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,8 +16,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "tagged_output.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output_tagged.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,27 +25,27 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
             // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
+            ITaggedContent tagged = doc.TaggedContent;
 
             // Optional: set language and title for the tagged PDF
-            taggedContent.SetLanguage("en-US");
-            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+            tagged.SetLanguage("en-US");
+            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Get the root of the structure tree (no cast required)
-            StructureElement root = taggedContent.RootElement;
+            // Get the root element of the structure tree (no cast required)
+            StructureElement root = tagged.RootElement;
 
             // Create a new paragraph element via the ITaggedContent factory
-            ParagraphElement paragraph = taggedContent.CreateParagraphElement();
+            ParagraphElement paragraph = tagged.CreateParagraphElement();
 
             // Set the visible text of the paragraph
-            paragraph.SetText("This paragraph was added programmatically to make the PDF accessible.");
+            paragraph.SetText("This is an added accessible paragraph.");
 
             // Attach the paragraph to the root of the structure tree
-            root.AppendChild(paragraph); // AppendChild with a single argument is the correct form
+            root.AppendChild(paragraph);
 
             // Save the modified PDF (no PreSave call needed)
             doc.Save(outputPath);

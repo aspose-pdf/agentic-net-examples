@@ -1,44 +1,37 @@
 // Validate PDF/UA Compliance and Generate Report
 //
-// Loads a tagged PDF, runs PDF/UA validation using Aspose.Pdf, and saves the compliance results to
-// an XML report.
+// Loads a tagged PDF, runs PDF/UA 1 validation using Aspose.Pdf, and writes an XML compliance
+// report. The example also prints the validation result to the console.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf; // Core Aspose.Pdf namespace
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "tagged_input.pdf";
+        const string inputPdf = "tagged_input.pdf";
         const string reportPath = "validation_report.xml";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
-            {
-                // Perform PDF/UA validation. The method writes an XML report to the
-                // supplied path and returns a boolean indicating compliance.
-                bool isCompliant = doc.Validate(reportPath, PdfFormat.PDF_UA_1);
+            // Perform PDF/UA validation. The method writes an XML report and returns a bool.
+            bool isCompliant = doc.Validate(reportPath, PdfFormat.PDF_UA_1);
 
-                Console.WriteLine(isCompliant
-                    ? $"Document is PDF/UA compliant. Report saved to '{reportPath}'."
-                    : $"Document is NOT PDF/UA compliant. Report saved to '{reportPath}'.");
-            }
+            // Output basic validation status to console
+            Console.WriteLine($"PDF/UA compliance: {(isCompliant ? "Valid" : "Invalid")}");
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during validation: {ex.Message}");
-        }
+
+        Console.WriteLine($"Validation report saved to '{reportPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Create Tagged Table with Header, Body, and Footer in PDF
+// Add a Tagged Table to a PDF
 //
-// Demonstrates loading a tagged PDF, building a logical table structure (thead, tbody, tfoot) with
-// cells, and saving the updated PDF while preserving accessibility tags.
+// Demonstrates loading a tagged PDF, creating a table with header, body, and footer elements,
+// attaching it to the structure tree, and saving the updated PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output_tagged_table.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,86 +24,78 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the tagged content interface
-            ITaggedContent tagged = doc.TaggedContent;
+            using (Document doc = new Document(inputPath))
+            {
+                // Access tagged content and set basic properties
+                ITaggedContent tagged = doc.TaggedContent;
+                tagged.SetLanguage("en-US");
+                tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Optional: set language and title for the tagged PDF
-            tagged.SetLanguage("en-US");
-            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+                // Root of the structure tree
+                StructureElement root = tagged.RootElement;
 
-            // Root of the logical structure tree (no cast required)
-            StructureElement root = tagged.RootElement;
+                // Create a table element and attach it to the root
+                TableElement table = tagged.CreateTableElement();
+                table.AlternativeText = "Sample data table with header, body, and footer.";
+                root.AppendChild(table);
 
-            // Create a table element and attach it to the root
-            TableElement table = tagged.CreateTableElement();
-            table.AlternativeText = "Sample data table with header, body, and footer.";
-            root.AppendChild(table);
+                // ----- Header -----
+                TableTHeadElement thead = tagged.CreateTableTHeadElement();
+                table.AppendChild(thead);
+                TableTRElement headerRow = tagged.CreateTableTRElement();
+                thead.AppendChild(headerRow);
 
-            // ---------- Header ----------
-            TableTHeadElement thead = tagged.CreateTableTHeadElement();
-            table.AppendChild(thead);
+                TableTHElement th1 = tagged.CreateTableTHElement();
+                th1.SetText("Column A");
+                headerRow.AppendChild(th1);
 
-            TableTRElement headerRow = tagged.CreateTableTRElement();
-            thead.AppendChild(headerRow);
+                TableTHElement th2 = tagged.CreateTableTHElement();
+                th2.SetText("Column B");
+                headerRow.AppendChild(th2);
 
-            TableTHElement th1 = tagged.CreateTableTHElement();
-            th1.SetText("Column A");
-            headerRow.AppendChild(th1);
+                // ----- Body -----
+                TableTBodyElement tbody = tagged.CreateTableTBodyElement();
+                table.AppendChild(tbody);
 
-            TableTHElement th2 = tagged.CreateTableTHElement();
-            th2.SetText("Column B");
-            headerRow.AppendChild(th2);
+                for (int i = 1; i <= 3; i++)
+                {
+                    TableTRElement dataRow = tagged.CreateTableTRElement();
+                    tbody.AppendChild(dataRow);
 
-            // ---------- Body ----------
-            TableTBodyElement tbody = tagged.CreateTableTBodyElement();
-            table.AppendChild(tbody);
+                    TableTDElement td1 = tagged.CreateTableTDElement();
+                    td1.SetText($"Row {i} - A");
+                    dataRow.AppendChild(td1);
 
-            // First data row
-            TableTRElement bodyRow1 = tagged.CreateTableTRElement();
-            tbody.AppendChild(bodyRow1);
+                    TableTDElement td2 = tagged.CreateTableTDElement();
+                    td2.SetText($"Row {i} - B");
+                    dataRow.AppendChild(td2);
+                }
 
-            TableTDElement td11 = tagged.CreateTableTDElement();
-            td11.SetText("Row1-Cell1");
-            bodyRow1.AppendChild(td11);
+                // ----- Footer -----
+                TableTFootElement tfoot = tagged.CreateTableTFootElement();
+                table.AppendChild(tfoot);
+                TableTRElement footerRow = tagged.CreateTableTRElement();
+                tfoot.AppendChild(footerRow);
 
-            TableTDElement td12 = tagged.CreateTableTDElement();
-            td12.SetText("Row1-Cell2");
-            bodyRow1.AppendChild(td12);
+                TableTDElement footTd1 = tagged.CreateTableTDElement();
+                footTd1.SetText("Footer A");
+                footerRow.AppendChild(footTd1);
 
-            // Second data row
-            TableTRElement bodyRow2 = tagged.CreateTableTRElement();
-            tbody.AppendChild(bodyRow2);
+                TableTDElement footTd2 = tagged.CreateTableTDElement();
+                footTd2.SetText("Footer B");
+                footerRow.AppendChild(footTd2);
 
-            TableTDElement td21 = tagged.CreateTableTDElement();
-            td21.SetText("Row2-Cell1");
-            bodyRow2.AppendChild(td21);
+                // Save the modified PDF
+                doc.Save(outputPath);
+            }
 
-            TableTDElement td22 = tagged.CreateTableTDElement();
-            td22.SetText("Row2-Cell2");
-            bodyRow2.AppendChild(td22);
-
-            // ---------- Footer ----------
-            TableTFootElement tfoot = tagged.CreateTableTFootElement();
-            table.AppendChild(tfoot);
-
-            TableTRElement footerRow = tagged.CreateTableTRElement();
-            tfoot.AppendChild(footerRow);
-
-            TableTDElement footCell1 = tagged.CreateTableTDElement();
-            footCell1.SetText("Footer1");
-            footerRow.AppendChild(footCell1);
-
-            TableTDElement footCell2 = tagged.CreateTableTDElement();
-            footCell2.SetText("Footer2");
-            footerRow.AppendChild(footCell2);
-
-            // Save the modified PDF (no PreSave required)
-            doc.Save(outputPath);
+            Console.WriteLine($"Tagged PDF with table saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Tagged PDF with table saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

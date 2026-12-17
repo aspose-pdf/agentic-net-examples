@@ -1,9 +1,9 @@
-// Add Tagged Table to PDF for Accessibility
+// Create Tagged Table in PDF
 //
-// Loads an existing PDF, creates a tagged table with header and body rows using the ITaggedContent
-// API, and saves the document, enhancing accessibility.
+// Shows how to load a PDF, use the ITaggedContent API to create a table element with header and
+// body rows, attach it to the structure tree, and save the tagged PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,62 +24,60 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
-            {
-                // Access the tagged content of the document
-                ITaggedContent tagged = doc.TaggedContent;
+            // Access the tagged content interface
+            ITaggedContent tagged = doc.TaggedContent;
 
-                // Set language and title for accessibility (optional)
-                tagged.SetLanguage("en-US");
-                tagged.SetTitle("PDF with Table");
+            // Optional: set language and title for the tagged PDF
+            tagged.SetLanguage("en-US");
+            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-                // Root element of the structure tree
-                StructureElement root = tagged.RootElement;
+            // Get the root of the structure tree (no cast required)
+            StructureElement root = tagged.RootElement;
 
-                // Create a table element and attach it to the root
-                TableElement table = tagged.CreateTableElement();
-                table.AlternativeText = "Sample data table";
-                root.AppendChild(table);
+            // Create a table element using the ITaggedContent factory
+            TableElement table = tagged.CreateTableElement();
+            table.AlternativeText = "Sample data table";
 
-                // Create table header
-                TableTHeadElement thead = tagged.CreateTableTHeadElement();
-                table.AppendChild(thead);
-                TableTRElement headerRow = tagged.CreateTableTRElement();
-                thead.AppendChild(headerRow);
+            // Attach the table to the root element
+            root.AppendChild(table);
 
-                TableTHElement th1 = tagged.CreateTableTHElement();
-                th1.SetText("Product");
-                headerRow.AppendChild(th1);
+            // ----- Build table header -----
+            TableTHeadElement thead = tagged.CreateTableTHeadElement();
+            table.AppendChild(thead);
 
-                TableTHElement th2 = tagged.CreateTableTHElement();
-                th2.SetText("Price");
-                headerRow.AppendChild(th2);
+            TableTRElement headerRow = tagged.CreateTableTRElement();
+            thead.AppendChild(headerRow);
 
-                // Create table body
-                TableTBodyElement tbody = tagged.CreateTableTBodyElement();
-                table.AppendChild(tbody);
-                TableTRElement dataRow = tagged.CreateTableTRElement();
-                tbody.AppendChild(dataRow);
+            TableTHElement thProduct = tagged.CreateTableTHElement();
+            thProduct.SetText("Product");
+            headerRow.AppendChild(thProduct);
 
-                TableTDElement td1 = tagged.CreateTableTDElement();
-                td1.SetText("Widget A");
-                dataRow.AppendChild(td1);
+            TableTHElement thPrice = tagged.CreateTableTHElement();
+            thPrice.SetText("Price");
+            headerRow.AppendChild(thPrice);
 
-                TableTDElement td2 = tagged.CreateTableTDElement();
-                td2.SetText("$25.00");
-                dataRow.AppendChild(td2);
+            // ----- Build table body -----
+            TableTBodyElement tbody = tagged.CreateTableTBodyElement();
+            table.AppendChild(tbody);
 
-                // Save the modified PDF
-                doc.Save(outputPath);
-            }
+            TableTRElement bodyRow = tagged.CreateTableTRElement();
+            tbody.AppendChild(bodyRow);
 
-            Console.WriteLine($"Tagged PDF with table saved to '{outputPath}'.");
+            TableTDElement tdItem = tagged.CreateTableTDElement();
+            tdItem.SetText("Widget A");
+            bodyRow.AppendChild(tdItem);
+
+            TableTDElement tdCost = tagged.CreateTableTDElement();
+            tdCost.SetText("$50");
+            bodyRow.AppendChild(tdCost);
+
+            // Save the modified PDF (no PreSave call needed)
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Tagged PDF with table saved to '{outputPath}'.");
     }
 }

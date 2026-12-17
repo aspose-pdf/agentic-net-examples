@@ -1,9 +1,9 @@
 // Move Text Fragment to New Position in PDF
 //
-// Shows how to load a PDF, locate a specific text fragment with TextFragmentAbsorber, change its
-// Position, and save the modified document.
+// Demonstrates loading a PDF, locating a specific text fragment with TextFragmentAbsorber, changing
+// its Position coordinates, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,11 +14,11 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "moved_text.pdf";
-        const string searchText = "Sample Text"; // text to move
-        const double newX = 100; // new X coordinate (points)
-        const double newY = 500; // new Y coordinate (points)
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
+        const string searchText = "MoveMe"; // text to relocate
+        double newX = 100; // new horizontal coordinate
+        double newY = 500; // new vertical coordinate
 
         if (!File.Exists(inputPath))
         {
@@ -26,29 +26,35 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Locate the text fragment containing the target string
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber(searchText);
-            doc.Pages.Accept(absorber);
-
-            // Ensure at least one occurrence was found
-            if (absorber.TextFragments.Count == 0)
+            using (Document doc = new Document(inputPath))
             {
-                Console.WriteLine($"Text \"{searchText}\" not found in the document.");
-                doc.Save(outputPath); // Save unchanged document
-                return;
+                // Locate the text fragment containing the target string
+                TextFragmentAbsorber absorber = new TextFragmentAbsorber(searchText);
+                doc.Pages.Accept(absorber);
+                TextFragmentCollection fragments = absorber.TextFragments;
+
+                if (fragments.Count == 0)
+                {
+                    Console.WriteLine($"Text \"{searchText}\" not found.");
+                }
+                else
+                {
+                    // Move the first found fragment to the new position
+                    TextFragment fragment = fragments[1]; // collections are 1‑based
+                    fragment.Position = new Position(newX, newY);
+                }
+
+                // Save the modified PDF
+                doc.Save(outputPath);
             }
 
-            // Take the first found fragment and move it to the new position
-            TextFragment fragment = absorber.TextFragments[1]; // 1‑based indexing
-            fragment.Position = new Position(newX, newY);
-
-            // Save the modified PDF
-            doc.Save(outputPath);
+            Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Document saved with moved text to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

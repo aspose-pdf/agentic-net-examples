@@ -1,9 +1,9 @@
 // Set Image Alternative Text in PDF for Accessibility
 //
-// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages and images, assigning
-// alternative text to each image, and saving the updated document.
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through pages and image resources,
+// assigning alternative text to each image, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,24 +23,31 @@ class Program
             return;
         }
 
-        // Load the PDF and ensure deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Iterate through all pages
-            foreach (Page page in doc.Pages)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Iterate through all images on the page
-                foreach (XImage img in page.Resources.Images)
+                // Iterate over each page in the document
+                foreach (Page page in doc.Pages)
                 {
-                    // Set alternative text for the image
-                    img.TrySetAlternativeText(altText, page);
+                    // Iterate over each image resource on the page
+                    foreach (XImage img in page.Resources.Images)
+                    {
+                        // Set the alternative text for the image
+                        img.TrySetAlternativeText(altText, page);
+                    }
                 }
+
+                // Save the modified PDF
+                doc.Save(outputPath);
             }
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+            Console.WriteLine($"PDF saved with updated image alt text to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF saved with updated image alt text to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

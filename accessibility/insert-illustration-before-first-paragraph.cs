@@ -1,22 +1,23 @@
-// Insert Illustration Element Before First Paragraph in Tagged PDF
+// Insert Illustration Element Before Paragraph in Tagged PDF
 //
-// Shows how to load a PDF, use the tagged content API to locate the first paragraph element, create
-// a FigureElement as an illustration, insert it before that paragraph, and save the updated PDF.
+// Shows how to load a PDF, enable or access its tagged content, locate a paragraph element in the
+// structure tree, insert a FigureElement (illustration) before that paragraph, and save the updated
+// document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Accessibility), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Accessibility), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Tagged;               // ITaggedContent
-using Aspose.Pdf.LogicalStructure;    // StructureElement, ParagraphElement, FigureElement
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output_tagged.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -28,62 +29,62 @@ class Program
         using (Document doc = new Document(inputPath))
         {
             // Access the tagged content API
-            ITaggedContent taggedContent = doc.TaggedContent;
+            ITaggedContent tagged = doc.TaggedContent;
 
-            // Set language and title (optional)
-            taggedContent.SetLanguage("en-US");
-            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
-
-            // Get the root structure element (no cast needed)
-            StructureElement root = taggedContent.RootElement;
+            // Ensure the document is tagged; if not, enable auto‑tagging
+            if (tagged == null)
+            {
+                // Enable auto‑tagging for the document (if supported)
+                AutoTaggingSettings.Default.EnableAutoTagging = true;
+                // Re‑tag the whole document (simple approach)
+                // After enabling auto‑tagging, the TaggedContent property becomes available
+                tagged = doc.TaggedContent;
+                if (tagged != null)
+                {
+                    tagged.SetLanguage("en-US");
+                    tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+                }
+                else
+                {
+                    Console.Error.WriteLine("Unable to enable tagging for the document.");
+                    return;
+                }
+            }
 
             // Find the first paragraph element in the structure tree
-            ParagraphElement firstParagraph = null;
-            var paragraphs = root.FindElements<ParagraphElement>(true);
-            if (paragraphs != null && paragraphs.Count > 0)
-                firstParagraph = paragraphs[0];
+            ParagraphElement paragraph = tagged.RootElement.FindElements<ParagraphElement>(true)[0];
 
-            // Create a FigureElement (used as an illustration)
-            FigureElement illustration = taggedContent.CreateFigureElement();
-            illustration.AlternativeText = "Illustration inserted before the first paragraph.";
+            // Get the parent of the paragraph (usually the root element)
+            StructureElement parent = paragraph.ParentElement as StructureElement ?? tagged.RootElement;
 
-            // Insert the illustration before the first paragraph.
-            // Since the API only provides AppendChild, we re‑order manually:
-            if (firstParagraph != null)
+            // Determine the index of the paragraph within its parent's child collection
+            int paraIndex = -1;
+            for (int i = 0; i < parent.ChildElements.Count; i++)
             {
-                // Get the parent of the paragraph (should be the root in this simple case)
-                StructureElement parent = (StructureElement)firstParagraph.ParentElement;
-
-                // Remove the paragraph from its current position
-                // (ElementList does not have a Remove method, so we rebuild the child list)
-                var newChildren = new System.Collections.Generic.List<Element>();
-                foreach (Element child in parent.ChildElements)
+                if (parent.ChildElements[i] == paragraph)
                 {
-                    if (!object.ReferenceEquals(child, firstParagraph))
-                        newChildren.Add(child);
+                    paraIndex = i;
+                    break;
                 }
-
-                // Clear existing children by re‑creating the parent element (simplified approach)
-                // Note: Aspose.Pdf does not expose a Clear method; rebuilding the tree is a safe workaround.
-                // Remove all children by creating a fresh StructureElement and re‑adding needed ones.
-                // For brevity, we will just append the illustration first, then re‑append the paragraph.
-
-                // Append illustration first
-                parent.AppendChild(illustration);
-
-                // Re‑append the paragraph (it will now appear after the illustration)
-                parent.AppendChild(firstParagraph);
             }
-            else
+
+            if (paraIndex == -1)
             {
-                // If no paragraph found, just append the illustration to the root
-                root.AppendChild(illustration);
+                Console.Error.WriteLine("Paragraph element not found in its parent's children.");
+                return;
             }
+
+            // Create a FigureElement (used for images, figures, etc.)
+            FigureElement illustration = tagged.CreateFigureElement();
+            illustration.AlternativeText = "Descriptive text for the illustration.";
+
+            // Insert the illustration before the paragraph using InsertChild
+            parent.InsertChild(illustration, paraIndex);
 
             // Save the updated PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with illustration inserted: {outputPath}");
     }
 }
