@@ -1,9 +1,9 @@
-// Set OpenAction to GoTo Page 12
+// Set OpenAction to GoTo Page 12 with XYZ Destination
 //
-// Loads a PDF, creates a GoToAction with an XYZExplicitDestination pointing to page 12, replaces
-// the document's OpenAction, and saves the result.
+// Demonstrates loading a PDF, creating an XYZ explicit destination for page 12, assigning it as a
+// GoToAction to the document's OpenAction, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Actions), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Actions), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,27 +26,28 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 12 pages
+            // Ensure the document has at least 12 pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 12)
             {
-                Console.Error.WriteLine("Document has fewer than 12 pages.");
+                Console.Error.WriteLine("The document does not contain page 12.");
                 return;
             }
 
-            // Get the 12th page (Aspose.Pdf uses 1‑based indexing)
-            Page targetPage = doc.Pages[12];
+            // Create an XYZ explicit destination pointing to page 12.
+            // Parameters: page, left (X), top (Y), zoom factor.
+            // Using 0 for left/top keeps the current view position; 1.0 for 100% zoom.
+            XYZExplicitDestination destination = new XYZExplicitDestination(doc.Pages[12], 0, 0, 1.0);
 
-            // Create a GoToAction that jumps to the 12th page using XYZExplicitDestination.
-            // XYZExplicitDestination(page, left, top, zoom). Using 0,0,0 keeps the default view.
-            GoToAction goTo = new GoToAction(new XYZExplicitDestination(targetPage, 0, 0, 0));
+            // Create a GoToAction that uses the destination.
+            GoToAction goToAction = new GoToAction(destination);
 
-            // Replace the existing OpenAction with the new GoToAction
-            doc.OpenAction = goTo;
+            // Replace the document's OpenAction with the new GoToAction.
+            doc.OpenAction = goToAction;
 
-            // Save the modified PDF
+            // Save the modified PDF.
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with new OpenAction to page 12: {outputPath}");
+        Console.WriteLine($"PDF saved with new OpenAction to '{outputPath}'.");
     }
 }

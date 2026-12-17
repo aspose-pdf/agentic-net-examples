@@ -1,20 +1,20 @@
-// Set Open Action to Navigate to Page Five
+// Set PDF Open Action to Go to Page 5
 //
-// Demonstrates how to load a PDF, create an XYZ explicit destination for page five, assign it to a
-// GoTo action, set it as the document's open action, and save the file.
+// Shows how to load a PDF, create an XYZ explicit destination for page five, assign it as the
+// document's open action using a GoToAction, and save the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Actions), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Actions), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // required for XYZExplicitDestination, GoToAction
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,21 +23,12 @@ class Program
             return;
         }
 
-        // Load the PDF and ensure deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least five pages
-            if (doc.Pages.Count < 5)
-            {
-                Console.Error.WriteLine("Document does not contain five pages.");
-                return;
-            }
-
-            // Retrieve page five (Aspose.Pdf uses 1‑based indexing)
-            Page pageFive = doc.Pages[5];
-
-            // Create an XYZ explicit destination (left = 0, top = 0, zoom = 0)
-            XYZExplicitDestination destination = new XYZExplicitDestination(pageFive, 0, 0, 0);
+            // Create an XYZ explicit destination for page 5 (1‑based indexing)
+            // left = 0, top = 0, zoom = 0 (default view)
+            XYZExplicitDestination destination = new XYZExplicitDestination(5, 0, 0, 0);
 
             // Create a GoTo action that points to the destination
             GoToAction openAction = new GoToAction(destination);

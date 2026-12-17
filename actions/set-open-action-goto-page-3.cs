@@ -1,14 +1,14 @@
 // Set PDF Open Action to GoTo Page 3 with XYZ Destination
 //
-// Demonstrates loading a PDF, creating an XYZExplicitDestination for page three, assigning it to a
-// GoToAction, setting the document's OpenAction, and saving the modified file.
+// Demonstrates loading a PDF, creating an XYZ explicit destination for page three, assigning it as
+// the document's open action via a GoToAction, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Actions), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Actions), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // GoToAction and XYZExplicitDestination live here
 
 class Program
 {
@@ -23,29 +23,20 @@ class Program
             return;
         }
 
-        // Load the PDF document
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify that page 3 exists (Aspose.Pdf pages are 1‑based)
-            if (doc.Pages.Count < 3)
-            {
-                Console.Error.WriteLine("The document contains fewer than 3 pages.");
-                return;
-            }
+            // Create an explicit XYZ destination on page 3 (1‑based index)
+            // left = 0, top = 0, zoom = 1.0 (default view)
+            XYZExplicitDestination destination = new XYZExplicitDestination(doc.Pages[3], 0, 0, 1.0);
 
-            // Create a destination that opens page 3 with default view parameters
-            XYZExplicitDestination destination = new XYZExplicitDestination(doc.Pages[3], 0, 0, 0);
-
-            // Create a GoTo action using the destination
-            GoToAction openAction = new GoToAction(destination);
-
-            // Set the document's open action
-            doc.OpenAction = openAction;
+            // Set the document's open action to a GoToAction that uses the destination
+            doc.OpenAction = new GoToAction(destination);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with open action to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with open action to page 3: {outputPath}");
     }
 }
