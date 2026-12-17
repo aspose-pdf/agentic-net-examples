@@ -1,9 +1,9 @@
 // Remove Open Action from PDF
 //
-// Shows how to load a PDF with Aspose.Pdf, clear the document's OpenAction to prevent any automatic
-// action on opening, and save the modified file.
+// Shows how to load a PDF with Aspose.Pdf, clear the document's OpenAction to eliminate any
+// JavaScript or actions that run on opening, and save the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Actions), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Actions), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -22,10 +22,10 @@ class Program
             return;
         }
 
-        // Load the PDF and ensure deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Remove any action that would be executed when the document is opened
+            // Remove any open action (e.g., JavaScript that runs on document open)
             doc.OpenAction = null;
 
             // Save the modified PDF
