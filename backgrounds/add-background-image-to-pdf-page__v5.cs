@@ -1,66 +1,62 @@
 // Add Background Image to a PDF Page
 //
-// Shows how to load an image stream, configure a BackgroundArtifact, attach it to the fourth page
-// of a PDF, and save the updated document.
+// Demonstrates loading an image stream, creating a BackgroundArtifact with opacity, attaching it to
+// page four of a PDF, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Drawing; // Image class lives here
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";      // source PDF (must have at least 4 pages)
-        const string outputPdfPath = "output.pdf";    // result PDF
-        const string imagePath = "background.jpg";   // image to use as background
+        const string pdfPath    = "input.pdf";
+        const string imagePath  = "background.png";
+        const string outputPath = "output.pdf";
 
-        // Verify files exist
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
         if (!File.Exists(imagePath))
         {
-            Console.Error.WriteLine($"Image file not found: {imagePath}");
+            Console.Error.WriteLine($"Image not found: {imagePath}");
             return;
         }
 
-        // Load the PDF document first (so the stream can be reused later)
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Open the PDF document; using ensures deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // Ensure the document has at least four pages
-            if (pdfDoc.Pages.Count < 4)
+            // Load the image as a stream; keep the stream open until the document is saved
+            using (FileStream imgStream = File.OpenRead(imagePath))
             {
-                Console.Error.WriteLine("The PDF does not contain a fourth page.");
-                return;
-            }
-
-            // Load the image bytes and create a MemoryStream for the background artifact
-            using (MemoryStream imgStream = new MemoryStream(File.ReadAllBytes(imagePath)))
-            {
-                // Create and configure the BackgroundArtifact
-                var bgArtifact = new BackgroundArtifact
+                // BackgroundArtifact expects a Stream for the background image
+                BackgroundArtifact bgArtifact = new BackgroundArtifact
                 {
-                    // Position expects Aspose.Pdf.Point (not Aspose.Pdf.Drawing.Point)
-                    Position = new Aspose.Pdf.Point(0, 0),
-                    Opacity = 1.0,
-                    // BackgroundImage property is a Stream, assign the MemoryStream directly
-                    BackgroundImage = imgStream
+                    BackgroundImage = imgStream, // assign the stream directly
+                    Opacity = 0.3 // 30% opacity
                 };
 
-                // Attach the background artifact to page four (1‑based indexing)
-                Page targetPage = pdfDoc.Pages[4];
-                targetPage.Artifacts.Add(bgArtifact);
+                // Attach the artifact to page 4 (Aspose.Pdf uses 1‑based page indexing)
+                if (doc.Pages.Count >= 4)
+                {
+                    doc.Pages[4].Artifacts.Add(bgArtifact);
+                }
+                else
+                {
+                    Console.Error.WriteLine("The document has fewer than 4 pages.");
+                }
 
-                // Save the modified PDF
-                pdfDoc.Save(outputPdfPath);
+                // Save the modified PDF while the image stream is still alive
+                doc.Save(outputPath);
             }
         }
 
-        Console.WriteLine($"Background artifact added and saved to '{outputPdfPath}'.");
+        Console.WriteLine($"PDF saved with background artifact to '{outputPath}'.");
     }
 }

@@ -1,44 +1,57 @@
-// Add Background Image to PDF Page from Stream
+// Add Background Image to New PDF Page
 //
-// Demonstrates how to add a new page to a PDF, set its background image using a file stream, and
-// save the document.
+// Shows how to append a blank page to an existing PDF, assign a background image (via file path or
+// stream), and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Drawing;
 
 class Program
 {
     static void Main()
     {
-        const string imagePath = "background.jpg";
-        const string outputPath = "result.pdf";
+        const string inputPdf = "input.pdf";
+        const string outputPdf = "output.pdf";
+        const string bgImagePath = "background.jpg";
 
-        if (!File.Exists(imagePath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Image not found: {imagePath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
 
-        using (var doc = new Document())
+        if (!File.Exists(bgImagePath))
         {
-            // Add a new blank page
-            Page page = doc.Pages.Add();
-
-            // Load the background image from a stream and assign it to the page
-            using (FileStream imgStream = File.OpenRead(imagePath))
-            {
-                Image bgImage = new Image { ImageStream = imgStream };
-                page.BackgroundImage = bgImage;
-            }
-
-            // Save the PDF
-            doc.Save(outputPath);
+            Console.Error.WriteLine($"Background image not found: {bgImagePath}");
+            return;
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        // Load the existing PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
+        {
+            // Add a new blank page at the end of the document
+            Page newPage = doc.Pages.Add();
+
+            // Create an Image object for the page background
+            Image bgImg = new Image();
+            // You can assign the image via a file path
+            bgImg.File = bgImagePath;
+            // Or, if you prefer a stream, uncomment the following lines:
+            // using (FileStream imgStream = File.OpenRead(bgImagePath))
+            // {
+            //     bgImg.ImageStream = imgStream;
+            // }
+
+            // Assign the background image to the new page
+            newPage.BackgroundImage = bgImg;
+
+            // Save the modified PDF
+            doc.Save(outputPdf);
+        }
+
+        Console.WriteLine($"PDF saved to '{outputPdf}'.");
     }
 }

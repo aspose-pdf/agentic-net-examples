@@ -1,9 +1,9 @@
-// Add Background Image to PDF Page Using Stream
+// Set Background Image on Page Five of PDF
 //
-// Demonstrates creating a BackgroundArtifact, assigning an image stream as its BackgroundImage,
-// attaching it to the fifth page of a PDF, and saving the document.
+// Demonstrates how to create a BackgroundArtifact, assign an image stream as its background, add it
+// to the fifth page of a PDF, and save the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
     static void Main()
     {
         const string outputPath = "output.pdf";
-        const string imagePath = "background.jpg";
+        const string imagePath  = "background.jpg";
 
         if (!File.Exists(imagePath))
         {
@@ -22,28 +22,28 @@ class Program
             return;
         }
 
-        // Open the image stream once and keep it alive until the document is saved
-        using (FileStream imgStream = File.OpenRead(imagePath))
+        // Create a new PDF document and ensure it has at least five pages.
+        using (Document doc = new Document())
         {
-            using (Document doc = new Document())
+            // Add pages until we have page 5 (Aspose.Pdf uses 1‑based indexing).
+            while (doc.Pages.Count < 5)
+                doc.Pages.Add();
+
+            // Load the image bytes and keep the stream open until the document is saved.
+            byte[] imgBytes = File.ReadAllBytes(imagePath);
+            using (MemoryStream imgStream = new MemoryStream(imgBytes))
             {
-                // Ensure the document has at least five pages (Aspose.Pdf uses 1‑based indexing)
-                for (int i = 0; i < 5; i++)
-                    doc.Pages.Add();
+                // Create the background artifact.
+                BackgroundArtifact bgArtifact = new BackgroundArtifact();
 
-                // Retrieve page five
+                // Assign the image stream directly to the artifact's BackgroundImage property.
+                bgArtifact.BackgroundImage = imgStream;
+
+                // Add the artifact to page 5.
                 Page pageFive = doc.Pages[5];
-
-                // Create the background artifact and set its BackgroundImage property to the stream
-                BackgroundArtifact bgArtifact = new BackgroundArtifact
-                {
-                    BackgroundImage = imgStream
-                };
-
-                // Add the artifact to the page's artifact collection
                 pageFive.Artifacts.Add(bgArtifact);
 
-                // Save the modified PDF
+                // Save the PDF while the image stream is still open.
                 doc.Save(outputPath);
             }
         }

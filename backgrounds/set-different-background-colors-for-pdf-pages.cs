@@ -1,31 +1,38 @@
-// Set Different Background Colors for PDF Pages
+// Create PDF with Different Page Backgrounds
 //
-// Shows how to create a PDF document, add two pages, and assign distinct background colors to each
-// page using Aspose.Pdf.
+// Demonstrates how to create a PDF, add two pages, set a distinct background color for each page,
+// and save the document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
+using System.IO;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
+        // Output file path (adjust as needed)
         const string outputPath = "output.pdf";
 
-        // Ensure the Document is disposed properly
-        using (var doc = new Document())
+        // Ensure the output directory exists (handle possible null from GetDirectoryName)
+        string outDir = Path.GetDirectoryName(Path.GetFullPath(outputPath));
+        if (!string.IsNullOrEmpty(outDir) && !Directory.Exists(outDir))
+            Directory.CreateDirectory(outDir);
+
+        // Create a new PDF document
+        using (Document doc = new Document())
         {
-            // Add the first page and set its background color via Page.Background
-            var page1 = doc.Pages.Add();
-            page1.Background = Color.LightGray; // same background for first page
+            // First page – set background via Page.Background
+            Page page1 = doc.Pages.Add();
+            page1.Background = Color.LightGray; // Aspose.Pdf.Color
 
-            // Add the second page and set a different background color via Page.Background
-            var page2 = doc.Pages.Add();
-            page2.Background = Color.LightBlue; // different background for second page
+            // Second page – different background
+            Page page2 = doc.Pages.Add();
+            page2.Background = Color.LightBlue; // Aspose.Pdf.Color
 
-            // Save the PDF document
+            // Save the PDF (default format is PDF)
             doc.Save(outputPath);
         }
 

@@ -1,54 +1,56 @@
 // Add Decorative Background Image to PDF Page
 //
-// Demonstrates how to place an image as a background on the first page of a PDF using Aspose.Pdf
-// and then save the document.
+// Demonstrates how to insert a full‑page background image into the first page of a newly created
+// PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Drawing;
+using Aspose.Pdf.Annotations; // for ImageStamp
 
 class Program
 {
     static void Main()
     {
-        const string imagePath = "background.jpg";
         const string outputPath = "decorated.pdf";
+        const string backgroundImagePath = "background.jpg";
 
-        if (!File.Exists(imagePath))
+        if (!File.Exists(backgroundImagePath))
         {
-            Console.Error.WriteLine($"Image not found: {imagePath}");
+            Console.Error.WriteLine($"Background image not found: {backgroundImagePath}");
             return;
         }
 
-        // Document must be disposed deterministically
+        // Create a new PDF document and ensure deterministic disposal
         using (Document doc = new Document())
         {
-            // Add the first page (pages are 1‑based)
+            // Add a single page (page index will be 1)
             Page page = doc.Pages.Add();
 
             // Create an ImageStamp for the background image
-            ImageStamp bgStamp = new ImageStamp(imagePath)
+            ImageStamp bgStamp = new ImageStamp(backgroundImagePath)
             {
-                // Place the image behind other page content
+                // Mark as background so it appears behind other content
                 Background = true,
-                // Stretch the image to fill the entire page
+                // Scale the image to fill the entire page
                 Width = page.PageInfo.Width,
                 Height = page.PageInfo.Height,
-                // Center alignment (optional, as size matches page)
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center
+                // Align to the page origin (0,0)
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Bottom,
+                XIndent = 0,
+                YIndent = 0
             };
 
-            // Apply the background stamp to the page
+            // Apply the stamp to the first page
             page.AddStamp(bgStamp);
 
-            // Save the resulting PDF
+            // Save the PDF document
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF with decorative background saved to '{outputPath}'.");
     }
 }

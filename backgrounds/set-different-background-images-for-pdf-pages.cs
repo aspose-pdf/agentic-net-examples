@@ -1,68 +1,73 @@
-// Set Different Background Images for PDF Pages
+// Create PDF with Different Background Images per Page
 //
-// Demonstrates how to add three pages to a PDF and assign a distinct background image to each page
-// using image streams.
+// Demonstrates how to generate a PDF, add three pages, and assign a distinct background image to
+// each page using ImageStamp streams.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Annotations; // ImageStamp lives here
 
 class Program
 {
     static void Main()
     {
-        const string outputPath = "output.pdf";
-        const string img1Path = "bg1.jpg";
-        const string img2Path = "bg2.jpg";
-        const string img3Path = "bg3.jpg";
+        // Paths to background image files (replace with actual file locations)
+        const string bgPath1 = "background1.jpg";
+        const string bgPath2 = "background2.jpg";
+        const string bgPath3 = "background3.jpg";
 
-        if (!File.Exists(img1Path) || !File.Exists(img2Path) || !File.Exists(img3Path))
+        // Ensure all image files exist before proceeding
+        if (!File.Exists(bgPath1) || !File.Exists(bgPath2) || !File.Exists(bgPath3))
         {
-            Console.Error.WriteLine("One or more background image files were not found.");
+            Console.Error.WriteLine("One or more background image files are missing.");
             return;
         }
 
-        // Keep the image streams alive until the document is saved
-        var streams = new List<FileStream>();
-
+        // Open image streams and the PDF document within using blocks for deterministic disposal
+        using (FileStream stream1 = File.OpenRead(bgPath1))
+        using (FileStream stream2 = File.OpenRead(bgPath2))
+        using (FileStream stream3 = File.OpenRead(bgPath3))
         using (Document doc = new Document())
         {
-            // Add three pages (1‑based indexing)
-            doc.Pages.Add(); // Page 1
-            doc.Pages.Add(); // Page 2
-            doc.Pages.Add(); // Page 3
+            // ----- Page 1 -----
+            Page page1 = doc.Pages.Add();
+            var stamp1 = new ImageStamp(stream1)
+            {
+                // Place the image behind any page content
+                Background = true,
+                // Stretch the image to cover the whole page
+                Width = page1.PageInfo.Width,
+                Height = page1.PageInfo.Height
+            };
+            page1.AddStamp(stamp1);
 
-            // Page 1 background image
-            var fs1 = File.OpenRead(img1Path);
-            streams.Add(fs1);
-            var bgImg1 = new Image { ImageStream = fs1 };
-            doc.Pages[1].BackgroundImage = bgImg1;
+            // ----- Page 2 -----
+            Page page2 = doc.Pages.Add();
+            var stamp2 = new ImageStamp(stream2)
+            {
+                Background = true,
+                Width = page2.PageInfo.Width,
+                Height = page2.PageInfo.Height
+            };
+            page2.AddStamp(stamp2);
 
-            // Page 2 background image
-            var fs2 = File.OpenRead(img2Path);
-            streams.Add(fs2);
-            var bgImg2 = new Image { ImageStream = fs2 };
-            doc.Pages[2].BackgroundImage = bgImg2;
+            // ----- Page 3 -----
+            Page page3 = doc.Pages.Add();
+            var stamp3 = new ImageStamp(stream3)
+            {
+                Background = true,
+                Width = page3.PageInfo.Width,
+                Height = page3.PageInfo.Height
+            };
+            page3.AddStamp(stamp3);
 
-            // Page 3 background image
-            var fs3 = File.OpenRead(img3Path);
-            streams.Add(fs3);
-            var bgImg3 = new Image { ImageStream = fs3 };
-            doc.Pages[3].BackgroundImage = bgImg3;
-
-            // Save the PDF
-            doc.Save(outputPath);
+            // Save the resulting PDF
+            doc.Save("output.pdf");
         }
 
-        // Dispose the streams after the document has been saved
-        foreach (var s in streams)
-        {
-            s.Dispose();
-        }
-
-        Console.WriteLine($"PDF successfully saved to '{outputPath}'.");
+        Console.WriteLine("PDF with three pages and distinct background images has been created.");
     }
 }

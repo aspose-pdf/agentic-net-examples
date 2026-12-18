@@ -1,9 +1,9 @@
-// Create PDF with Unique Background Image per Page
+// Add Unique Background Images to PDF Pages
 //
-// Shows how to generate a PDF, add five pages, set a different background image on each page, and
-// save the file using Aspose.Pdf.
+// Shows how to create a PDF, add five pages, and set a different background image on each page
+// using Aspose.Pdf's ImageStamp.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,8 +13,9 @@ class Program
 {
     static void Main()
     {
-        // Paths to background images (ensure these files exist)
-        string[] bgImages = {
+        // Paths to background images – replace with actual file locations
+        string[] backgroundImages = new string[]
+        {
             "bg1.jpg",
             "bg2.jpg",
             "bg3.jpg",
@@ -22,48 +23,45 @@ class Program
             "bg5.jpg"
         };
 
-        const string outputPdf = "output.pdf";
-
-        // Verify all image files exist before proceeding
-        foreach (string imgPath in bgImages)
+        // Verify that all image files exist before proceeding
+        foreach (string imgPath in backgroundImages)
         {
             if (!File.Exists(imgPath))
             {
-                Console.Error.WriteLine($"Missing image: {imgPath}");
+                Console.Error.WriteLine($"Image not found: {imgPath}");
                 return;
             }
         }
 
-        // Create a new PDF document and ensure proper disposal
+        // Create a new PDF document inside a using block for deterministic disposal
         using (Document doc = new Document())
         {
-            // Add five pages, one for each background image
-            for (int i = 0; i < bgImages.Length; i++)
+            // Add five pages and set a unique background image on each page
+            for (int i = 0; i < 5; i++)
             {
-                // Add a new blank page (Aspose.Pdf uses 1‑based indexing)
+                // Add a new blank page
                 Page page = doc.Pages.Add();
 
-                // Create an ImageStamp that will act as a background image
-                ImageStamp bgStamp = new ImageStamp(bgImages[i])
+                // Create an ImageStamp for the background image
+                ImageStamp bgStamp = new ImageStamp(backgroundImages[i])
                 {
-                    // Place the stamp behind existing page content
+                    // Mark the stamp as a background so it appears behind page content
                     Background = true,
-
                     // Stretch the image to fill the entire page
-                    // Page dimensions are in points (1 point = 1/72 inch)
-                    // Use the page's width and height for exact fit
                     Width = page.PageInfo.Width,
-                    Height = page.PageInfo.Height
+                    Height = page.PageInfo.Height,
+                    XIndent = 0,
+                    YIndent = 0
                 };
 
-                // Apply the background stamp to the current page
+                // Apply the stamp to the current page (must be called per page)
                 page.AddStamp(bgStamp);
             }
 
             // Save the resulting PDF
-            doc.Save(outputPdf);
+            string outputPath = "output.pdf";
+            doc.Save(outputPath);
+            Console.WriteLine($"PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF created with 5 pages: {outputPdf}");
     }
 }

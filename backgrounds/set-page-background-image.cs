@@ -1,9 +1,9 @@
 // Set Page Background Image in PDF
 //
-// Demonstrates loading an image file and assigning it as the background image of a PDF page using
-// Aspose.PDF, then saving the document.
+// Shows how to load an image stream, assign it as the BackgroundImage of a PDF page, and save the
+// resulting document using Aspose.PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,23 +23,26 @@ class Program
             return;
         }
 
-        // Create a new PDF document with deterministic disposal
+        // Open the image stream once and keep it alive until the document is saved
+        using (FileStream imgStream = File.OpenRead(imagePath))
         using (Document doc = new Document())
         {
-            // Add a blank page
+            // Add a single page to the document
             Page page = doc.Pages.Add();
 
-            // Load the image and set it as the page background
-            using (FileStream imgStream = File.OpenRead(imagePath))
+            // Create the Image object using the parameter‑less constructor and assign the stream
+            Image bgImage = new Image
             {
-                Image bgImage = new Image
-                {
-                    ImageStream = imgStream
-                };
-                page.BackgroundImage = bgImage;
-            }
+                ImageStream = imgStream,
+                // Optionally stretch the image to fill the whole page
+                FixWidth = page.PageInfo.Width,
+                FixHeight = page.PageInfo.Height
+            };
 
-            // Save the PDF
+            // Set the loaded image as the page background
+            page.BackgroundImage = bgImage;
+
+            // Save the PDF to the specified path
             doc.Save(outputPdf);
         }
 

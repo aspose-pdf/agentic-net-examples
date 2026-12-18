@@ -1,12 +1,11 @@
-// Add Image Background to PDF Pages
+// Add Background Image to PDF Pages
 //
-// Shows how to load an image into memory, create BackgroundArtifact objects, assign them as page
-// backgrounds for multiple pages, and save the resulting PDF using Aspose.Pdf.
+// Shows how to load an image into a MemoryStream, create a BackgroundArtifact, assign it to
+// multiple PDF pages, and save the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
 
@@ -23,40 +22,31 @@ class Program
             return;
         }
 
-        // Load the image bytes once – we will create separate streams for each artifact.
-        byte[] imageBytes = File.ReadAllBytes(imagePath);
-        // Keep the streams alive until the document is saved.
-        var imageStreams = new List<MemoryStream>();
+        // Load the image bytes once – we will create a fresh MemoryStream for each page
+        byte[] imgBytes = File.ReadAllBytes(imagePath);
 
         // Create a new PDF document
-        using (var pdfDoc = new Document())
+        using (Document doc = new Document())
         {
-            // ---------- First page ----------
-            Page page1 = pdfDoc.Pages.Add();
-
-            // Create a stream for the first background artifact.
-            var bgStream1 = new MemoryStream(imageBytes);
-            imageStreams.Add(bgStream1);
-            var bgArtifact1 = new BackgroundArtifact
+            // First page with background
+            Page page1 = doc.Pages.Add();
+            BackgroundArtifact bgArtifact1 = new BackgroundArtifact
             {
-                BackgroundImage = bgStream1,
-                Opacity = 1.0
+                // BackgroundImage expects a Stream, so we supply a MemoryStream
+                BackgroundImage = new MemoryStream(imgBytes)
             };
             page1.Artifacts.Add(bgArtifact1);
 
-            // ---------- Second page (reuse same background) ----------
-            Page page2 = pdfDoc.Pages.Add();
-            var bgStream2 = new MemoryStream(imageBytes);
-            imageStreams.Add(bgStream2);
-            var bgArtifact2 = new BackgroundArtifact
+            // Second page with the same background image
+            Page page2 = doc.Pages.Add();
+            BackgroundArtifact bgArtifact2 = new BackgroundArtifact
             {
-                BackgroundImage = bgStream2,
-                Opacity = 1.0
+                BackgroundImage = new MemoryStream(imgBytes)
             };
             page2.Artifacts.Add(bgArtifact2);
 
             // Save the PDF
-            pdfDoc.Save(outputPdf);
+            doc.Save(outputPdf);
         }
 
         Console.WriteLine($"PDF saved to '{outputPdf}'.");
