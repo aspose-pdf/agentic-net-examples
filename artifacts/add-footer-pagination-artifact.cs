@@ -1,13 +1,14 @@
-// Add Footer Pagination Artifact to PDF Page
+// Add Footer Artifact to Specific PDF Page
 //
-// Loads a PDF, creates a pagination footer artifact containing the page number, adds it to page
-// six, and saves the modified document.
+// Shows how to load a PDF, create a FooterArtifact (pagination footer) on page 6, and save the
+// updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -22,27 +23,27 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
             // Ensure the document has at least six pages (1‑based indexing)
             if (doc.Pages.Count < 6)
             {
-                Console.Error.WriteLine("The PDF contains fewer than 6 pages.");
+                Console.Error.WriteLine("The document does not contain page 6.");
                 return;
             }
 
-            // Retrieve page six
-            Page page = doc.Pages[6];
-
-            // Create a pagination footer artifact with descriptive text
-            // FooterArtifact is a concrete pagination artifact whose subtype is Footer.
+            // Create a FooterArtifact (type Pagination, subtype Footer) with the desired text
             FooterArtifact footer = new FooterArtifact
             {
-                Text = $"Page {page.Number}"
+                Text = "Page 6",
+                // Optional: define font and size via TextState if needed
+                // TextState = new TextState { Font = FontRepository.FindFont("Helvetica"), FontSize = 12 }
             };
 
-            // Add the artifact to the page's artifact collection
-            page.Artifacts.Add(footer);
+            // Add the artifact to page six
+            Page pageSix = doc.Pages[6];
+            pageSix.Artifacts.Add(footer);
 
             // Save the modified PDF
             doc.Save(outputPath);

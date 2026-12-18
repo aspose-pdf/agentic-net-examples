@@ -1,9 +1,9 @@
-// Add Background Image Artifact to PDF Page
+// Add Background Image to First PDF Page
 //
-// Shows how to load a PDF, create a BackgroundArtifact from an image stream, add it to the first
-// page, and save the updated document.
+// Demonstrates loading a PDF, creating a BackgroundArtifact with an image stream, adding it to the
+// first page, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,46 +13,57 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "output.pdf";
-        const string bgImage = "background.png";
+        const string inputPdfPath = "input.pdf";
+        const string imagePath = "background.jpg";
+        const string outputPdfPath = "output.pdf";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            return;
+        }
+        if (!File.Exists(imagePath))
+        {
+            Console.Error.WriteLine($"Background image not found: {imagePath}");
             return;
         }
 
-        if (!File.Exists(bgImage))
+        try
         {
-            Console.Error.WriteLine($"Background image not found: {bgImage}");
-            return;
-        }
-
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
-        {
-            // Aspose.Pdf uses 1‑based page indexing
-            Page page = doc.Pages[1];
-
-            // BackgroundArtifact has only a parameter‑less constructor.
-            // The image must be supplied via the BackgroundImage property as a stream.
-            byte[] imageBytes = File.ReadAllBytes(bgImage);
-            using (var imageStream = new MemoryStream(imageBytes))
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdfPath))
             {
-                var background = new BackgroundArtifact
+                // Ensure the document has at least one page
+                if (doc.Pages.Count < 1)
                 {
-                    BackgroundImage = imageStream,
-                    Opacity = 1.0 // optional – set desired opacity (0.0‑1.0)
-                };
+                    Console.Error.WriteLine("The PDF contains no pages.");
+                    return;
+                }
 
-                page.Artifacts.Add(background);
+                // Get the first page (1‑based indexing)
+                Page page = doc.Pages[1];
 
-                // Save the modified PDF while the image stream is still alive
-                doc.Save(outputPdf);
+                // Create a BackgroundArtifact and assign the background image via a stream.
+                // BackgroundArtifact has only a parameterless constructor; its BackgroundImage property
+                // accepts a Stream (the image data). The stream must stay alive until the document is saved.
+                using (FileStream imgStream = File.OpenRead(imagePath))
+                {
+                    BackgroundArtifact background = new BackgroundArtifact();
+                    background.BackgroundImage = imgStream; // assign image stream
+                    // Optional: set opacity, alignment, etc.
+                    // background.Opacity = 0.8;
+                    page.Artifacts.Add(background);
+
+                    // Save the modified PDF while the image stream is still open
+                    doc.Save(outputPdfPath);
+                }
             }
-        }
 
-        Console.WriteLine($"PDF saved with background artifact to '{outputPdf}'.");
+            Console.WriteLine($"PDF saved with background artifact to '{outputPdfPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

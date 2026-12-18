@@ -1,9 +1,9 @@
 // Add Bates Numbering to PDF Pages
 //
-// Shows how to load a PDF, generate sequential Bates numbers, apply them as TextStamp artifacts on
-// each page, and save the updated document.
+// Shows how to load a PDF, generate sequential Bates numbers, stamp each page with the number, and
+// save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,49 +23,54 @@ class Program
             return;
         }
 
-        // Bates numbering configuration (core API replacement for BatesNumberingOptions)
-        string  prefix          = "ABC-";
-        string  suffix          = "-2023";
-        int     startNumber     = 1;
-        int     numberOfDigits  = 5;
-        double  margin          = 10;               // points – used for Right/Bottom margins
-        HorizontalAlignment  hAlign = HorizontalAlignment.Right;
-        VerticalAlignment    vAlign = VerticalAlignment.Bottom;
-        int     fontSize        = 12;
-        Aspose.Pdf.Color    fontColor = Aspose.Pdf.Color.Black;
-        var     font           = FontRepository.FindFont("Helvetica");
+        // Settings for Bates numbering
+        const string prefix      = "Page ";
+        const string suffix      = "";
+        const int    startNumber = 1;      // first Bates number
+        const int    digits      = 4;      // zero‑pad to 4 digits
+        const float  fontSize    = 12f;
+        const float  bottomMargin = 10f;   // distance from bottom edge
 
-        // Load the PDF document using the core Document class
-        var doc = new Document(inputPath);
-
-        // Add a TextStamp to each page representing the Bates number
-        for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
+        try
         {
-            int number = startNumber + pageIndex - 1;
-            string numberString = number.ToString().PadLeft(numberOfDigits, '0');
-            string stampText = $"{prefix}{numberString}{suffix}";
-
-            var stamp = new TextStamp(stampText)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Text appearance
-                TextState =
+                // Iterate over all pages (1‑based indexing)
+                for (int i = 1; i <= doc.Pages.Count; i++)
                 {
-                    Font = font,
-                    FontSize = fontSize,
-                    ForegroundColor = fontColor
-                },
-                // Positioning – use core alignment properties and individual margins
-                HorizontalAlignment = hAlign,
-                VerticalAlignment   = vAlign,
-                RightMargin = margin,
-                BottomMargin = margin
-            };
+                    // Compute the Bates number for this page
+                    int number = startNumber + (i - 1);
+                    string numberStr = number.ToString().PadLeft(digits, '0');
+                    string stampText = $"{prefix}{numberStr}{suffix}";
 
-            doc.Pages[pageIndex].AddStamp(stamp);
+                    // Create a TextStamp for the current page
+                    TextStamp textStamp = new TextStamp(stampText)
+                    {
+                        // Positioning
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment   = VerticalAlignment.Bottom,
+                        BottomMargin        = bottomMargin
+                    };
+
+                    // Appearance – modify the read‑only TextState object
+                    textStamp.TextState.FontSize = fontSize;
+                    textStamp.TextState.Font = FontRepository.FindFont("Arial");
+                    textStamp.TextState.ForegroundColor = Color.Black;
+
+                    // Add the stamp to the page
+                    doc.Pages[i].AddStamp(textStamp);
+                }
+
+                // Save the modified PDF
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"Bates numbering added and saved to '{outputPath}'.");
         }
-
-        // Save the modified PDF
-        doc.Save(outputPath);
-        Console.WriteLine($"Bates numbering added. Saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

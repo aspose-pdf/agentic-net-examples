@@ -1,16 +1,21 @@
-// Replace Background Image of a PDF Page
+// Replace PDF Page Background Image via BackgroundArtifact
 //
-// Shows how to load a PDF with Aspose.Pdf, locate or create a BackgroundArtifact on page two,
-// replace its background image with a new image, and save the updated document.
+// Demonstrates loading a PDF, locating or creating a BackgroundArtifact on the second page,
+// replacing its background image with a new image stream, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Drawing;
 
 class Program
 {
+    // Keep a reference to the image streams so they stay alive until the document is saved.
+    private static readonly List<Stream> _imageStreams = new List<Stream>();
+
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
@@ -29,47 +34,52 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal.
         using (Document doc = new Document(inputPdfPath))
         {
-            // Aspose.Pdf uses 1‑based page indexing
+            // Page indexing in Aspose.Pdf is 1‑based.
             if (doc.Pages.Count < 2)
             {
                 Console.Error.WriteLine("The document has fewer than 2 pages.");
                 return;
             }
 
-            // Get page 2
             Page page = doc.Pages[2];
 
-            // Find an existing BackgroundArtifact, if any
-            BackgroundArtifact bgArtifact = null;
+            // Locate an existing BackgroundArtifact on the page.
+            BackgroundArtifact? bgArtifact = null;
             foreach (Artifact art in page.Artifacts)
             {
-                if (art is BackgroundArtifact)
+                if (art is BackgroundArtifact ba)
                 {
-                    bgArtifact = (BackgroundArtifact)art;
+                    bgArtifact = ba;
                     break;
                 }
             }
 
-            // If there is no BackgroundArtifact, create one and add it to the page
+            // If no BackgroundArtifact exists, create one and add it to the page.
             if (bgArtifact == null)
             {
                 bgArtifact = new BackgroundArtifact();
                 page.Artifacts.Add(bgArtifact);
             }
 
-            // Replace the background image with the new image.
-            // BackgroundImage expects a Stream; keep the stream open until the document is saved.
-            using (FileStream imgStream = File.OpenRead(newImagePath))
-            {
-                bgArtifact.BackgroundImage = imgStream;
-                // Save the modified PDF (Document.Save without SaveOptions always writes PDF)
-                doc.Save(outputPdfPath);
-            }
+            // ---------------------------------------------------------------------
+            // Replace the background image.
+            // BackgroundArtifact.BackgroundImage expects a System.IO.Stream, not an XImage.
+            // Load the image into a MemoryStream, keep the stream alive, and assign it.
+            // ---------------------------------------------------------------------
+            byte[] imgBytes = File.ReadAllBytes(newImagePath);
+            MemoryStream imgStream = new MemoryStream(imgBytes);
+            // Keep the stream reference so it is not disposed before saving.
+            _imageStreams.Add(imgStream);
+
+            bgArtifact.BackgroundImage = imgStream;
+
+            // Save the modified PDF.
+            doc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"Background image on page 2 replaced and saved to '{outputPdfPath}'.");
+        Console.WriteLine($"Background image replaced and saved to '{outputPdfPath}'.");
     }
 }

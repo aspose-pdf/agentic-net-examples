@@ -1,9 +1,9 @@
-// Extract Background Images from PDF Page
+// Extract Background Artifact Images from PDF Page
 //
-// Loads a PDF, accesses page three, iterates its artifacts, extracts any BackgroundArtifact images,
-// and saves them as PNG files to a specified folder.
+// Loads a PDF, iterates over the artifacts on page three, extracts any background images, and saves
+// them as PNG files to a specified folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,56 +13,58 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath   = "input.pdf";          // source PDF
-        const string outputDir = "BackgroundImages";   // folder for extracted images
+        const string pdfPath = "input.pdf";
+        const string outputFolder = "ExtractedImages";
 
-        // Verify source file exists
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // Load PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(pdfPath))
         {
-            // Aspose.Pdf uses 1‑based page indexing
+            // Page indexing in Aspose.Pdf is 1‑based; page three is at index 3
             if (doc.Pages.Count < 3)
             {
                 Console.Error.WriteLine("The document has fewer than 3 pages.");
                 return;
             }
 
-            // Get page three
-            Page page = doc.Pages[3];
+            Page pageThree = doc.Pages[3];
 
-            int imageCounter = 1;
-
+            int imageIndex = 1;
             // Iterate over all artifacts on the page
-            foreach (Artifact artifact in page.Artifacts)
+            foreach (Artifact artifact in pageThree.Artifacts)
             {
-                // Background artifacts are represented by the BackgroundArtifact class.
-                // Use pattern matching to safely cast and check for an image.
-                if (artifact is BackgroundArtifact bg && bg.Image != null)
+                // Process only background artifacts that contain an image
+                if (artifact is BackgroundArtifact bgArtifact && bgArtifact.Image != null)
                 {
-                    string outPath = Path.Combine(outputDir, $"bg_image_{imageCounter}.png");
+                    // The Image property returns an XImage instance
+                    Aspose.Pdf.XImage img = bgArtifact.Image;
 
-                    // Save the XImage to disk. XImage.Save expects a Stream.
-                    using (FileStream fs = File.Create(outPath))
+                    // Build a unique file name for each extracted image
+                    string imagePath = Path.Combine(outputFolder, $"Page3_BackgroundImage_{imageIndex}.png");
+
+                    // XImage.Save expects a Stream, not a file path
+                    using (FileStream fs = new FileStream(imagePath, FileMode.Create, FileAccess.Write))
                     {
-                        bg.Image.Save(fs);
+                        img.Save(fs);
                     }
 
-                    Console.WriteLine($"Saved background image {imageCounter} to '{outPath}'.");
-                    imageCounter++;
+                    Console.WriteLine($"Saved image {imageIndex} to '{imagePath}'");
+                    imageIndex++;
                 }
             }
 
-            if (imageCounter == 1)
-                Console.WriteLine("No background images found on page 3.");
+            if (imageIndex == 1)
+            {
+                Console.WriteLine("No background images were found on page three.");
+            }
         }
     }
 }

@@ -1,14 +1,14 @@
 // Add Multiple Watermark Artifacts to a PDF Page
 //
-// The example loads a PDF, accesses page five, adds two WatermarkArtifact objects to the page's
-// ArtifactCollection, and saves the modified document.
+// Shows how to load a PDF, create two WatermarkArtifact objects with custom text, opacity, and
+// styling, add them to page 5 via the ArtifactCollection, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // TextState, FontRepository, Position, Point
+using Aspose.Pdf.Text; // TextState, FontRepository
 
 class Program
 {
@@ -23,57 +23,50 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least five pages
             if (doc.Pages.Count < 5)
             {
-                Console.Error.WriteLine("The document does not contain page 5.");
+                Console.Error.WriteLine("The document contains fewer than 5 pages.");
                 return;
             }
 
-            // Get page five (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[5];
 
-            // Access the ArtifactCollection of the page
-            ArtifactCollection artifacts = page.Artifacts;
-
-            // First watermark artifact
-            var wm1 = new WatermarkArtifact
+            var watermark1 = new WatermarkArtifact
             {
                 Text = "Confidential",
-                // Text styling lives in TextState
+                Opacity = 0.5,
                 TextState = new TextState
                 {
                     FontSize = 72,
                     ForegroundColor = Color.FromRgb(1, 0, 0), // Red
                     Font = FontRepository.FindFont("Arial")
                 },
-                Opacity = 0.5,
-                Position = new Point(100, 500) // X, Y coordinates (Aspose.Pdf.Point)
+                ArtifactHorizontalAlignment = HorizontalAlignment.Center,
+                ArtifactVerticalAlignment = VerticalAlignment.Center
             };
-            artifacts.Add(wm1);
 
-            // Second watermark artifact
-            var wm2 = new WatermarkArtifact
+            var watermark2 = new WatermarkArtifact
             {
                 Text = "Draft",
+                Opacity = 0.3,
                 TextState = new TextState
                 {
                     FontSize = 48,
                     ForegroundColor = Color.FromRgb(0, 0, 1), // Blue
                     Font = FontRepository.FindFont("Arial")
                 },
-                Opacity = 0.3,
-                Position = new Point(200, 300)
+                ArtifactHorizontalAlignment = HorizontalAlignment.Center,
+                ArtifactVerticalAlignment = VerticalAlignment.Center
             };
-            artifacts.Add(wm2);
 
-            // Save the modified PDF
+            page.Artifacts.Add(watermark1);
+            page.Artifacts.Add(watermark2);
+
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Watermarked PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Watermark artifacts added to page 5 and saved as '{outputPath}'.");
     }
 }
