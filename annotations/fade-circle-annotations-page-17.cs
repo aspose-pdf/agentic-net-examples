@@ -1,9 +1,9 @@
 // Fade Circle Annotations on Page 17
 //
-// Demonstrates loading a PDF with Aspose.Pdf, locating CircleAnnotation objects on page 17, setting
-// their opacity to 0.3, and saving the modified document.
+// Loads a PDF, finds all CircleAnnotation objects on page 17, sets their opacity to 30 % and saves
+// the result as a new file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,37 +23,32 @@ class Program
             return;
         }
 
-        try
+        // Load PDF with deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Verify that page 17 exists (pages are 1‑based)
+            if (doc.Pages.Count < 17)
             {
-                // Verify that page 17 exists (pages are 1‑based)
-                if (doc.Pages.Count < 17)
-                {
-                    Console.Error.WriteLine("The document has fewer than 17 pages.");
-                    return;
-                }
-
-                Page page = doc.Pages[17];
-
-                // Iterate over annotations and adjust opacity for CircleAnnotations
-                foreach (Annotation annot in page.Annotations)
-                {
-                    if (annot is CircleAnnotation circle)
-                    {
-                        circle.Opacity = 0.3f; // Set desired opacity
-                    }
-                }
-
-                // Save the modified document
-                doc.Save(outputPath);
+                Console.Error.WriteLine("The document has fewer than 17 pages.");
+                return;
             }
 
-            Console.WriteLine($"Circles faded and saved to '{outputPath}'.");
+            // Access page 17
+            Page page = doc.Pages[17];
+
+            // Find all CircleAnnotation objects on the page and set their opacity
+            foreach (Annotation annot in page.Annotations)
+            {
+                if (annot is CircleAnnotation circle)
+                {
+                    circle.Opacity = 0.3f; // 30% opacity
+                }
+            }
+
+            // Save the modified document
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Saved faded circles to '{outputPath}'.");
     }
 }

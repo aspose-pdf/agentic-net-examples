@@ -3,7 +3,7 @@
 // Demonstrates loading a PDF, adding a RedactionAnnotation with overlay text "Top Secret" on page
 // 9, applying the redaction, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "redacted_output.pdf";
+        const string outputPath = "redacted.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,39 +23,28 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 9 pages (1‑based indexing)
+            // Verify that page 9 exists (pages are 1‑based)
             if (doc.Pages.Count < 9)
             {
-                Console.Error.WriteLine("Document does not contain page 9.");
+                Console.Error.WriteLine("The document contains fewer than 9 pages.");
                 return;
             }
 
-            // Get page 9
-            Page page = doc.Pages[9];
+            // Define the area to be redacted (coordinates in points)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Define a rectangle covering the whole page (coordinates: llx, lly, urx, ury)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(
-                0,
-                0,
-                page.PageInfo.Width,
-                page.PageInfo.Height);
-
-            // Create the redaction annotation
-            RedactionAnnotation redaction = new RedactionAnnotation(page, rect)
-            {
-                // Text that will appear over the redacted area
-                OverlayText = "Top Secret",
-                // Optional: set fill color for the redaction box
-                FillColor = Aspose.Pdf.Color.Black
-            };
+            // Create the redaction annotation on page 9
+            RedactionAnnotation redaction = new RedactionAnnotation(doc.Pages[9], rect);
+            redaction.OverlayText = "Top Secret";
+            redaction.FillColor = Aspose.Pdf.Color.Black; // optional fill color
 
             // Add the annotation to the page
-            page.Annotations.Add(redaction);
+            doc.Pages[9].Annotations.Add(redaction);
 
-            // Apply the redaction (Document.Redact() does not exist in recent versions)
+            // Apply the redaction so the content is removed
             redaction.Redact();
 
             // Save the modified PDF

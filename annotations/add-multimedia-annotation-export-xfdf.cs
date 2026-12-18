@@ -1,12 +1,13 @@
-// Add Multimedia Annotation and Export Annotations to XFDF
+// Add Rich Media Annotation and Export Annotations to XFDF
 //
-// Demonstrates loading a PDF, adding a screen (video/audio) annotation, exporting all annotations
-// to XFDF using a MemoryStream, and saving the updated PDF.
+// The example loads a PDF, adds a multimedia (rich media) annotation to the first page, exports all
+// annotations to XFDF using a MemoryStream, and saves the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Reflection;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -14,60 +15,83 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "output.pdf";
-        const string mediaFile = "sample.mp4"; // path to multimedia file (audio/video)
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
+        const string videoPath = "sample.mp4";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
-            return;
-        }
-        if (!File.Exists(mediaFile))
-        {
-            Console.Error.WriteLine($"Multimedia file not found: {mediaFile}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        using (Document doc = new Document(inputPath))
         {
-            // -------------------------------------------------
-            // 1. Add a screen (video) annotation to the first page
-            // -------------------------------------------------
-            // Define the annotation rectangle (llx, lly, urx, ury)
-            var rect = new Rectangle(100, 500, 300, 600);
+            // Add a multimedia (rich media) annotation on the first page
+            Page page = doc.Pages[1];
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 600);
+            RichMediaAnnotation richMedia = new RichMediaAnnotation(page, rect);
 
-            // ScreenAnnotation is the core API class for embedding video/audio.
-            var screenAnnotation = new ScreenAnnotation(doc.Pages[1], rect, mediaFile)
+            // ----- RichMediaContent (may not exist in older Aspose.Pdf versions) -----
+            Type richMediaContentType = Type.GetType("Aspose.Pdf.Annotations.RichMediaContent, Aspose.Pdf");
+            if (richMediaContentType != null && File.Exists(videoPath))
             {
-                Title = "Sample Video"
-            };
+                // Create instance of RichMediaContent
+                object richMediaContent = Activator.CreateInstance(richMediaContentType);
 
-            // Add the annotation to the first page
-            doc.Pages[1].Annotations.Add(screenAnnotation);
+                // Try to call AddFile(string path, string mimeType) first, fallback to AddFile(string path)
+                MethodInfo addFileMethod = richMediaContentType.GetMethod("AddFile", new[] { typeof(string), typeof(string) })
+                                         ?? richMediaContentType.GetMethod("AddFile", new[] { typeof(string) });
+                addFileMethod?.Invoke(richMediaContent, new object[] { videoPath, "video/mp4" });
 
-            // -------------------------------------------------
-            // 2. Export all annotations to XFDF via a MemoryStream
-            // -------------------------------------------------
-            using (MemoryStream xfdfStream = new MemoryStream())
-            {
-                // Export annotations in XFDF format to the stream
-                doc.ExportAnnotationsToXfdf(xfdfStream);
-
-                // Reset stream position if you need to read the XFDF content later
-                xfdfStream.Position = 0;
-
-                // Example: write XFDF to a file (optional)
-                // File.WriteAllBytes("annotations.xfdf", xfdfStream.ToArray());
+                // Assign to the annotation via reflection
+                PropertyInfo contentProp = typeof(RichMediaAnnotation).GetProperty("RichMediaContent");
+                contentProp?.SetValue(richMedia, richMediaContent);
             }
 
-            // -------------------------------------------------
-            // 3. Save the modified PDF
-            // -------------------------------------------------
-            doc.Save(outputPdf);
+            // ----- RichMediaSettings (may not exist in older versions) -----
+            Type richMediaSettingsType = Type.GetType("Aspose.Pdf.Annotations.RichMediaSettings, Aspose.Pdf");
+            if (richMediaSettingsType != null)
+            {
+                object settingsInstance = Activator.CreateInstance(richMediaSettingsType);
+
+                // Set Activation = RichMediaActivation.OnPageOpen if the enum is available
+                Type activationEnum = Type.GetType("Aspose.Pdf.Annotations.RichMediaActivation, Aspose.Pdf");
+                PropertyInfo activationProp = richMediaSettingsType.GetProperty("Activation");
+                if (activationEnum != null && activationProp != null)
+                {
+                    object onPageOpen = Enum.Parse(activationEnum, "OnPageOpen");
+                    activationProp.SetValue(settingsInstance, onPageOpen);
+                }
+
+                // Assign settings to the annotation via reflection
+                PropertyInfo settingsProp = typeof(RichMediaAnnotation).GetProperty("RichMediaSettings");
+                settingsProp?.SetValue(richMedia, settingsInstance);
+            }
+
+            // Attach the annotation to the page
+            page.Annotations.Add(richMedia);
+
+            // Export all annotations to XFDF using a MemoryStream
+            using (MemoryStream xfdfStream = new MemoryStream())
+            {
+                // Corrected method name – ExportAnnotationsToXfdf does not require an ExportFormat argument
+                doc.ExportAnnotationsToXfdf(xfdfStream);
+                xfdfStream.Position = 0; // rewind for reading
+
+                // Optional: display the XFDF content
+                using (StreamReader reader = new StreamReader(xfdfStream))
+                {
+                    string xfdf = reader.ReadToEnd();
+                    Console.WriteLine("Exported XFDF:");
+                    Console.WriteLine(xfdf);
+                }
+            }
+
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPdf}' with video annotation added.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

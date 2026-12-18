@@ -1,9 +1,9 @@
-// Create GoTo Link Annotation with XYZ Destination
+// Add Link Annotation with XYZ Destination and 150% Zoom
 //
-// The example loads an existing PDF, adds a link annotation on the first page that navigates to a
-// specific XYZ destination with a 150% zoom, and saves the updated document.
+// Demonstrates loading a PDF, creating a LinkAnnotation that uses a GoToAction with an
+// XYZExplicitDestination set to 150% zoom, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,30 +23,32 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // First page
+            // Choose the page where the link annotation will be placed (first page)
             Page page = doc.Pages[1];
 
-            // Rectangle for the clickable area (points)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 550);
+            // Define the rectangle area for the clickable link (coordinates in points)
+            // Fully qualify Rectangle to avoid ambiguity with System.Drawing.Rectangle
+            Aspose.Pdf.Rectangle linkRect = new Aspose.Pdf.Rectangle(100, 700, 300, 750);
 
-            // XYZ explicit destination: page 1, top‑left (0,0), zoom 150% (1.5)
+            // Create the link annotation
+            LinkAnnotation link = new LinkAnnotation(page, linkRect);
+
+            // Create a GoToAction that points to page 1 with XYZ explicit destination
+            // XYZExplicitDestination(pageNumber, left, top, zoom)
+            // Zoom factor 1.5 corresponds to 150%
             XYZExplicitDestination destination = new XYZExplicitDestination(1, 0, 0, 1.5);
             GoToAction goTo = new GoToAction(destination);
 
-            // Create the link annotation
-            LinkAnnotation link = new LinkAnnotation(page, rect)
-            {
-                Action = goTo,
-                // Border colour is set via the annotation's Color property
-                Color = Aspose.Pdf.Color.Blue
-            };
-            // Border must be created with the parent annotation instance
-            link.Border = new Border(link) { Width = 1, Style = BorderStyle.Solid };
+            // Assign the action to the link annotation
+            link.Action = goTo;
 
-            // Add annotation to the page and save
+            // Add the annotation to the page's annotation collection
             page.Annotations.Add(link);
+
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

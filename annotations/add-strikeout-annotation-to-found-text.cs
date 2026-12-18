@@ -1,9 +1,10 @@
-// Add StrikeOut Annotation to Found Text in PDF
+// Add Strike‑Out Annotation to Found Text in PDF
 //
-// Demonstrates how to locate a specific text fragment using TextFragmentAbsorber, create a
-// StrikeOutAnnotation at the fragment's coordinates, and save the updated PDF.
+// The example searches for a specific phrase in a PDF using TextFragmentAbsorber, then creates a
+// red semi‑transparent strike‑out annotation at the location of the first occurrence and saves the
+// modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,39 +26,49 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Use TextFragmentAbsorber to locate the desired text fragment
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber(searchText);
-            absorber.TextSearchOptions = new TextSearchOptions(true); // case‑insensitive
-
-            // Apply the absorber to all pages
-            doc.Pages.Accept(absorber);
-
-            // Iterate over each found fragment
-            foreach (TextFragment fragment in absorber.TextFragments)
+            // Load the PDF document
+            using (Document doc = new Document(inputPath))
             {
-                // The fragment already knows its page
-                Page page = fragment.Page;
+                // Search for the text using TextFragmentAbsorber (gives access to TextFragments)
+                TextFragmentAbsorber absorber = new TextFragmentAbsorber(searchText);
+                absorber.TextSearchOptions = new TextSearchOptions(true); // case‑insensitive
+                doc.Pages.Accept(absorber);
 
-                // The fragment provides its bounding rectangle (Aspose.Pdf.Rectangle)
+                // If no fragments were found, exit
+                if (absorber.TextFragments.Count == 0)
+                {
+                    Console.WriteLine("Text not found.");
+                    doc.Save(outputPath); // save unchanged PDF
+                    return;
+                }
+
+                // Use the first occurrence's rectangle for the annotation (0‑based indexing)
+                TextFragment fragment = absorber.TextFragments[0];
                 Aspose.Pdf.Rectangle rect = fragment.Rectangle;
 
-                // Create a StrikeOutAnnotation at the fragment's rectangle
-                StrikeOutAnnotation strike = new StrikeOutAnnotation(page, rect);
-                // Optional: set appearance properties
-                strike.Color = Aspose.Pdf.Color.Red;
-                strike.Opacity = 0.5;
+                // The fragment knows the page it belongs to
+                Page page = fragment.Page;
+
+                // Create a strike‑out annotation on that page
+                StrikeOutAnnotation strike = new StrikeOutAnnotation(page, rect)
+                {
+                    Color = Aspose.Pdf.Color.Red,
+                    Opacity = 0.5
+                };
 
                 // Add the annotation to the page
                 page.Annotations.Add(strike);
+
+                // Save the modified PDF
+                doc.Save(outputPath);
+                Console.WriteLine($"Strike‑out annotation added and saved to '{outputPath}'.");
             }
-
-            // Save the modified PDF
-            doc.Save(outputPath);
         }
-
-        Console.WriteLine($"Strike‑out annotations added and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

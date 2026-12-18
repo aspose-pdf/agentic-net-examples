@@ -1,16 +1,16 @@
-// Add FreeText Annotation at Located Text Position
+// Add FreeText Annotation Using TextFragmentAbsorber
 //
-// The example searches for a specific string in a PDF using TextFragmentAbsorber, then places a
-// FreeTextAnnotation over the found text and saves the modified document.
+// Shows how to locate specific text in a PDF with TextFragmentAbsorber, create a FreeTextAnnotation
+// at the found coordinates, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
+using System.Drawing; // for System.Drawing.Color used in DefaultAppearance
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Text;
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -18,7 +18,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const string searchText = "Sample Text"; // text to locate
+        const string searchText = "Sample";
 
         if (!File.Exists(inputPath))
         {
@@ -26,54 +26,49 @@ class Program
             return;
         }
 
-        try
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Locate the desired text fragments
+            TextFragmentAbsorber absorber = new TextFragmentAbsorber(searchText);
+            doc.Pages.Accept(absorber);
+
+            // DefaultAppearance is mandatory for FreeTextAnnotation
+            DefaultAppearance appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
+
+            foreach (TextFragment fragment in absorber.TextFragments)
             {
-                // Search for the specified text and obtain its fragment(s)
-                TextFragmentAbsorber absorber = new TextFragmentAbsorber(searchText);
-                doc.Pages.Accept(absorber);
+                // Bounding rectangle of the found fragment
+                Aspose.Pdf.Rectangle rect = fragment.Rectangle;
 
-                // If no fragment is found, exit
-                if (absorber.TextFragments.Count == 0)
+                // Optional padding around the fragment
+                double padding = 5;
+                Aspose.Pdf.Rectangle annotationRect = new Aspose.Pdf.Rectangle(
+                    rect.LLX - padding,
+                    rect.LLY - padding,
+                    rect.URX + padding,
+                    rect.URY + padding);
+
+                // Create the free‑text annotation on the page where the fragment was found
+                FreeTextAnnotation freeText = new FreeTextAnnotation(
+                    fragment.Page,
+                    annotationRect,
+                    appearance)
                 {
-                    Console.WriteLine($"Text \"{searchText}\" not found.");
-                    doc.Save(outputPath); // still save original if needed
-                    return;
-                }
-
-                // Use the first occurrence (0‑based index)
-                TextFragment fragment = absorber.TextFragments[0];
-                // The TextFragment provides the page via the Page property
-                Page page = fragment.Page;
-                // Its bounding rectangle
-                Aspose.Pdf.Rectangle fragRect = fragment.Rectangle;
-
-                // Create a FreeTextAnnotation positioned over the found text
-                // The constructor requires a DefaultAppearance (font, size, color)
-                var defaultAppearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
-                FreeTextAnnotation freeText = new FreeTextAnnotation(page, fragRect, defaultAppearance)
-                {
-                    Contents = "Annotation added by FreeTextAnnotation.",
-                    Color = Aspose.Pdf.Color.Yellow // background colour of the annotation
+                    Contents = "Annotation added by TextFragmentAbsorber",
+                    Color = Aspose.Pdf.Color.Yellow // background / border colour
                 };
 
-                // Border must be created with the annotation as its parent; it has no Color property
+                // Border requires the parent annotation in its constructor and has no Color property
                 freeText.Border = new Border(freeText) { Width = 1 };
 
-                // Add the annotation to the page
-                page.Annotations.Add(freeText);
-
-                // Save the modified PDF
-                doc.Save(outputPath);
+                // Add the annotation to the page's annotation collection
+                fragment.Page.Annotations.Add(freeText);
             }
 
-            Console.WriteLine($"PDF saved with annotation to '{outputPath}'.");
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF saved with annotations to '{outputPath}'.");
     }
 }

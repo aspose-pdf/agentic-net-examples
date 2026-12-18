@@ -1,9 +1,9 @@
-// Set Link Annotation Color to Green
+// Recolor Link Annotations to Green in a PDF
 //
-// Loads a PDF, iterates through its pages to find link annotations, changes each annotation's color
-// to green, and saves the updated document.
+// Loads a PDF, iterates through its pages, finds all LinkAnnotation objects, changes their color to
+// green, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,8 +14,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "updated.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -26,15 +26,15 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based in Aspose.Pdf
+            // Iterate pages (1‑based indexing)
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
                 Page page = doc.Pages[i];
 
-                // Iterate over annotations on the page
+                // Iterate all annotations on the page
                 foreach (Annotation annot in page.Annotations)
                 {
-                    // Process only LinkAnnotations
+                    // Process only LinkAnnotation instances
                     if (annot is LinkAnnotation link)
                     {
                         // Set the annotation color to green using Aspose.Pdf.Color (cross‑platform)
@@ -43,10 +43,10 @@ class Program
                 }
             }
 
-            // Save the updated PDF
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Link annotations recolored and saved to '{outputPath}'.");
     }
 }

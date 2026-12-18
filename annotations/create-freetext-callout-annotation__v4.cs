@@ -1,15 +1,15 @@
-// Create FreeText Callout Annotation with Arrow
+// Create FreeText Callout Annotation with Arrow Ending
 //
-// Demonstrates how to add a FreeText annotation of type Callout to a PDF page, set its intent to
-// FreeTextCallout, define an OpenArrow ending style, and save the document.
+// Demonstrates how to add a FreeText annotation of type Callout to a PDF page, set its intent,
+// define an open‑arrow ending style, and specify callout points before saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // needed for DefaultAppearance color
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using System.Drawing; // for System.Drawing.Color
 
 class Program
 {
@@ -24,34 +24,46 @@ class Program
             return;
         }
 
+        // Open the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // First page
+            // Choose the page to place the annotation (first page in this example)
             Page page = doc.Pages[1];
 
-            // Annotation rectangle (llx, lly, urx, ury)
+            // Define the annotation rectangle (llx, lly, urx, ury)
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
             // Default appearance required by FreeTextAnnotation constructor
-            // DefaultAppearance expects a System.Drawing.Color, so we keep the System.Drawing namespace.
-            DefaultAppearance appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
+            var appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
 
-            // Create the FreeTextAnnotation with the required appearance
+            // Create a FreeTextAnnotation with the rectangle and appearance
             FreeTextAnnotation freeText = new FreeTextAnnotation(page, rect, appearance)
             {
-                Contents = "Callout annotation",
-                Intent = FreeTextIntent.FreeTextCallout, // use enum, not string
-                EndingStyle = LineEnding.OpenArrow,      // correct enum for arrow style
-                Color = Aspose.Pdf.Color.LightGray      // optional background colour (fully qualified)
+                // Set the intent to a callout type
+                Intent = FreeTextIntent.FreeTextCallout,
+
+                // Define the ending style of the callout line
+                EndingStyle = LineEnding.OpenArrow,
+
+                // Optional: set some visible text for the annotation
+                Contents = "Callout annotation"
             };
 
-            // Add annotation to the page
+            // Optional: define callout points (target, knee, box edge)
+            freeText.Callout = new[]
+            {
+                new Aspose.Pdf.Point(120, 480),
+                new Aspose.Pdf.Point(150, 490),
+                new Aspose.Pdf.Point(200, 500)
+            };
+
+            // Add the annotation to the page's annotation collection
             page.Annotations.Add(freeText);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"FreeTextAnnotation with Intent='FreeTextCallout' and EndingStyle='OpenArrow' saved to '{outputPath}'.");
+        Console.WriteLine($"FreeTextAnnotation saved to '{outputPath}'.");
     }
 }

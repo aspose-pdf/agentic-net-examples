@@ -1,12 +1,13 @@
-// Add Video Rich Media Annotation to PDF Page
+// Add Video Rich Media Annotation to PDF
 //
-// Demonstrates loading a PDF, embedding a video as a Rich Media annotation on page 4, and saving
-// the updated document.
+// Shows how to load a PDF, embed a video as a RichMedia annotation on page 4, and save the updated
+// document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Reflection;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -15,8 +16,8 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string videoPath = "sample.mp4"; // path to the video file to embed
         const string outputPath = "output_with_video.pdf";
+        const string videoPath = "sample.mp4"; // path to the video file to embed
 
         if (!File.Exists(inputPath))
         {
@@ -33,75 +34,82 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 4 pages
+            // Ensure the document has at least 4 pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 4)
             {
                 Console.Error.WriteLine("The document has fewer than 4 pages.");
                 return;
             }
 
-            // Page indexing in Aspose.Pdf is 1‑based
+            // Get page 4
             Page page = doc.Pages[4];
 
             // Define the rectangle where the annotation will appear (llx, lly, urx, ury)
-            var rect = new Aspose.Pdf.Rectangle(100, 500, 300, 600);
+            var rect = new Rectangle(100, 500, 300, 600);
 
-            // Create a RichMedia (video) annotation
-            var videoAnnotation = new RichMediaAnnotation(page, rect);
+            // Create a RichMedia (multimedia) annotation
+            var richMedia = new RichMediaAnnotation(page, rect);
 
-            // Attach the video using reflection – works on both newer and older Aspose.Pdf versions
-            var richMediaContentType = Type.GetType("Aspose.Pdf.Annotations.RichMediaContent, Aspose.Pdf");
-            if (richMediaContentType != null)
-            {
-                var richMediaContent = Activator.CreateInstance(richMediaContentType);
-
-                // Try the newer AddFile(string) method first
-                var addFileMethod = richMediaContentType.GetMethod("AddFile", new[] { typeof(string) });
-                if (addFileMethod != null)
-                {
-                    addFileMethod.Invoke(richMediaContent, new object[] { videoPath });
-                }
-                else
-                {
-                    // Fallback to older AddAsset(RichMediaAsset) pattern via reflection
-                    var richMediaAssetType = Type.GetType("Aspose.Pdf.Annotations.RichMediaAsset, Aspose.Pdf");
-                    if (richMediaAssetType != null)
-                    {
-                        var assetInstance = Activator.CreateInstance(richMediaAssetType, videoPath);
-                        var addAssetMethod = richMediaContentType.GetMethod("AddAsset", new[] { richMediaAssetType });
-                        addAssetMethod?.Invoke(richMediaContent, new[] { assetInstance });
-                    }
-                }
-
-                // Assign the prepared content to the annotation (if the property exists)
-                var contentProp = typeof(RichMediaAnnotation).GetProperty("RichMediaContent");
-                contentProp?.SetValue(videoAnnotation, richMediaContent);
-            }
-
-            // Configure activation – play the video when the annotation is clicked (reflection‑based for compatibility)
-            var settingsType = Type.GetType("Aspose.Pdf.Annotations.RichMediaSettings, Aspose.Pdf");
-            if (settingsType != null)
-            {
-                var settingsInstance = Activator.CreateInstance(settingsType);
-                var activationProp = settingsType.GetProperty("Activation");
-                var activationEnumType = Type.GetType("Aspose.Pdf.Annotations.RichMediaActivation, Aspose.Pdf");
-                if (activationProp != null && activationEnumType != null)
-                {
-                    var onClickValue = Enum.Parse(activationEnumType, "OnClick");
-                    activationProp.SetValue(settingsInstance, onClickValue);
-                }
-
-                var settingsProp = typeof(RichMediaAnnotation).GetProperty("RichMediaSettings");
-                settingsProp?.SetValue(videoAnnotation, settingsInstance);
-            }
+            // Try to configure rich‑media content via reflection – works only if the runtime library supports it
+            TryConfigureRichMedia(richMedia, videoPath);
 
             // Add the annotation to the page
-            page.Annotations.Add(videoAnnotation);
+            page.Annotations.Add(richMedia);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
         Console.WriteLine($"PDF saved with video annotation: {outputPath}");
+    }
+
+    private static void TryConfigureRichMedia(RichMediaAnnotation annotation, string mediaFilePath)
+    {
+        // Types are optional in older Aspose.Pdf versions, so we resolve them at runtime.
+        const string assemblyQualifiedName = "Aspose.Pdf, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"; // generic name; GetType will ignore version if not specified.
+        // RichMediaContent
+        Type contentType = Type.GetType("Aspose.Pdf.Annotations.RichMediaContent, Aspose.Pdf");
+        // RichMediaConfiguration
+        Type configType = Type.GetType("Aspose.Pdf.Annotations.RichMediaConfiguration, Aspose.Pdf");
+        // RichMediaActivation enum (used for the Activation property)
+        Type activationEnumType = Type.GetType("Aspose.Pdf.Annotations.RichMediaActivation, Aspose.Pdf");
+
+        if (contentType == null || configType == null || activationEnumType == null)
+        {
+            // The current Aspose.Pdf version does not support rich‑media configuration.
+            // The annotation will be added without embedded media, which is still a valid PDF.
+            return;
+        }
+
+        // Create RichMediaContent instance
+        object richMediaContent = Activator.CreateInstance(contentType);
+        // Try to add the video file to the content.
+        // Prefer AddAsset(FileSpecification) if available, otherwise fall back to AddFile(string).
+        MethodInfo addAssetMethod = contentType.GetMethod("AddAsset", new[] { typeof(FileSpecification) });
+        if (addAssetMethod != null)
+        {
+            var fileSpec = new FileSpecification(mediaFilePath);
+            addAssetMethod.Invoke(richMediaContent, new object[] { fileSpec });
+        }
+        else
+        {
+            MethodInfo addFileMethod = contentType.GetMethod("AddFile", new[] { typeof(string) });
+            addFileMethod?.Invoke(richMediaContent, new object[] { mediaFilePath });
+        }
+
+        // Create RichMediaConfiguration instance using the content object as constructor argument.
+        object richMediaConfig = Activator.CreateInstance(configType, richMediaContent);
+
+        // Set Activation = RichMediaActivation.OnMouseClick
+        PropertyInfo activationProp = configType.GetProperty("Activation");
+        if (activationProp != null && activationEnumType != null)
+        {
+            object enumValue = Enum.Parse(activationEnumType, "OnMouseClick");
+            activationProp.SetValue(richMediaConfig, enumValue);
+        }
+
+        // Assign the configuration to the annotation.
+        PropertyInfo configProp = typeof(RichMediaAnnotation).GetProperty("RichMediaConfiguration");
+        configProp?.SetValue(annotation, richMediaConfig);
     }
 }

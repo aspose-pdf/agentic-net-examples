@@ -1,9 +1,9 @@
 // Add Text Annotation with Key Icon to PDF
 //
-// Shows how to create a TextAnnotation, set its Open property to false and its Icon to Key, add it
-// to a PDF page, and save the modified document.
+// Shows how to create a TextAnnotation, set its Open property to false and use the Key icon, add it
+// to a page, and save the PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string outputPath = "annotated.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,37 +23,30 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF with deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Access the first page (1‑based indexing)
+            Page page = doc.Pages[1];
+
+            // Define the annotation rectangle (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+
+            // Create a TextAnnotation, set properties, and add it to the page
+            TextAnnotation annotation = new TextAnnotation(page, rect)
             {
-                // Ensure there is at least one page
-                Page page = doc.Pages.Count > 0 ? doc.Pages[1] : doc.Pages.Add();
+                Title    = "Key Annotation",
+                Contents = "This annotation uses the Key icon.",
+                Open     = false,          // Do not open automatically
+                Icon     = TextIcon.Key    // Use the Key icon
+            };
 
-                // Define the annotation rectangle (lower‑left x, lower‑left y, upper‑right x, upper‑right y)
-                Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+            page.Annotations.Add(annotation);
 
-                // Create the TextAnnotation with required properties
-                TextAnnotation annotation = new TextAnnotation(page, rect)
-                {
-                    Title = "Note",
-                    Contents = "Sample annotation",
-                    Open = false,          // annotation is closed by default
-                    Icon = TextIcon.Key    // use the Key icon
-                };
-
-                // Add the annotation to the page
-                page.Annotations.Add(annotation);
-
-                // Save the modified PDF
-                doc.Save(outputPath);
-            }
-
-            Console.WriteLine($"Annotation added and saved to '{outputPath}'.");
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF saved with annotation to '{outputPath}'.");
     }
 }

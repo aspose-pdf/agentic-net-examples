@@ -1,9 +1,9 @@
 // Add Circle Annotation with Popup Note to PDF
 //
-// Shows how to load a PDF, create a red semi‑transparent circle annotation, attach a popup
-// annotation containing the text "Check figure", and save the modified document.
+// Demonstrates loading a PDF, creating a CircleAnnotation, attaching a PopupAnnotation as a note to
+// it, and saving the result as a new PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,40 +19,46 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based; get the first page
+            // Ensure the document has at least one page
+            if (doc.Pages.Count == 0)
+            {
+                Console.Error.WriteLine("Document contains no pages.");
+                return;
+            }
+
+            // 1‑based page indexing
             Page page = doc.Pages[1];
 
-            // Define the rectangle where the circle will be drawn
-            Aspose.Pdf.Rectangle circleRect = new Aspose.Pdf.Rectangle(100, 500, 200, 600);
+            // Define the rectangle for the annotations (lower‑left x/y, upper‑right x/y)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 600);
 
-            // Create a circle annotation
-            CircleAnnotation circle = new CircleAnnotation(page, circleRect)
-            {
-                Color = Aspose.Pdf.Color.Red,
-                Opacity = 0.5
-            };
-            page.Annotations.Add(circle); // attach circle to the page
+            // Create a CircleAnnotation
+            CircleAnnotation circle = new CircleAnnotation(page, rect);
+            circle.Color = Aspose.Pdf.Color.Yellow; // optional visual cue
+            circle.Contents = "Figure annotation";
 
-            // Create a popup annotation that will be linked to the circle
-            PopupAnnotation popup = new PopupAnnotation(page, circleRect)
-            {
-                // Title property is not available in older Aspose.Pdf versions; omit it.
-                Contents = "Check figure",
-                Parent = circle // link the popup to its parent annotation
-            };
-            page.Annotations.Add(popup); // attach popup to the page
+            // Add the circle to the page
+            page.Annotations.Add(circle);
+
+            // Create a PopupAnnotation linked to the circle
+            PopupAnnotation popup = new PopupAnnotation(page, rect);
+            popup.Contents = "Check figure";
+            popup.Parent = circle; // associate popup with the circle annotation
+
+            // Add the popup to the page
+            page.Annotations.Add(popup);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved: {outputPath}");
+        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
     }
 }

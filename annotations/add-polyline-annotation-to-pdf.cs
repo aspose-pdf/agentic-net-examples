@@ -1,14 +1,15 @@
 // Add Polyline Annotation with Opacity to PDF
 //
-// Demonstrates loading an existing PDF, creating a polyline annotation with specified vertices,
-// subject, and opacity, adding it to the first page, and saving the result.
+// Demonstrates loading a PDF, creating a PolylineAnnotation with specified vertices, subject and
+// opacity, adding it to a page, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Drawing; // for GraphInfo, Color, etc.
 
 class Program
 {
@@ -25,34 +26,39 @@ class Program
 
         using (Document doc = new Document(inputPath))
         {
-            // Use the first page for the annotation
+            if (doc.Pages.Count == 0)
+            {
+                Console.Error.WriteLine("The PDF has no pages.");
+                return;
+            }
+
             Page page = doc.Pages[1];
 
-            // Define a rectangle that encloses the polyline points (annotation bounds)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(40, 40, 160, 160);
+            // Annotation rectangle (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle annRect = new Aspose.Pdf.Rectangle(50, 50, 150, 150);
 
-            // Define the polyline vertices
-            Point[] vertices = new Point[]
+            // Vertices for the polyline
+            Aspose.Pdf.Point[] vertices = new Aspose.Pdf.Point[]
             {
-                new Point(50, 50),
-                new Point(100, 150),
-                new Point(150, 50)
+                new Aspose.Pdf.Point(50, 50),
+                new Aspose.Pdf.Point(100, 150),
+                new Aspose.Pdf.Point(150, 50)
             };
 
-            // Create the polyline annotation with required properties
-            PolylineAnnotation poly = new PolylineAnnotation(page, rect, vertices)
+            // Create the polyline annotation with the required vertices parameter
+            PolylineAnnotation polyline = new PolylineAnnotation(page, annRect, vertices)
             {
                 Subject = "Path",
                 Opacity = 0.8f
             };
 
-            // Attach the annotation to the page
-            page.Annotations.Add(poly);
+            // Add the annotation to the page
+            page.Annotations.Add(polyline);
 
-            // Save the updated PDF
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved annotated PDF to '{outputPath}'.");
+        Console.WriteLine($"Polyline annotation added and saved to '{outputPath}'.");
     }
 }

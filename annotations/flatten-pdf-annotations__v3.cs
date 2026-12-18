@@ -1,9 +1,9 @@
 // Flatten PDF Annotations
 //
-// Opens a PDF, iterates through each page's annotations, flattens them into the page content, and
-// saves the result as AnnotationsFlattened.pdf.
+// The example opens a PDF, iterates through each page's annotations, flattens them into the page
+// content, and saves the result as a new PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,10 +23,10 @@ class Program
             return;
         }
 
-        // Open the PDF inside a using block for deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
+            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
                 Page page = doc.Pages[i];
@@ -34,12 +34,12 @@ class Program
                 // Iterate all annotations on the current page
                 foreach (Annotation annotation in page.Annotations)
                 {
-                    // Flatten the annotation into the page content
+                    // Convert the annotation to regular page content
                     annotation.Flatten();
                 }
             }
 
-            // Save the modified document
+            // Save the modified document as a PDF
             doc.Save(outputPath);
         }
 

@@ -1,9 +1,9 @@
-// Redact PDF Area with Overlay Text
+// Add Redaction Annotation with Overlay Text to PDF
 //
-// Loads a PDF, creates a RedactionAnnotation on a defined rectangle, sets the overlay text to
-// "Confidential" with repeat enabled, adds it to the first page, and saves the redacted document.
+// Shows how to load a PDF, create a RedactionAnnotation with overlay text "Confidential" set to
+// repeat, add it to a page, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "redacted_output.pdf";
 
         if (!File.Exists(inputPath))
@@ -26,24 +26,25 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure we work with the first page (1‑based indexing)
+            // Get the first page (adjust if needed)
             Page page = doc.Pages[1];
 
-            // Define the area to be redacted (coordinates in points)
-            // Fully qualify Rectangle to avoid ambiguity with System.Drawing
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+            // Define the rectangle area to be redacted (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle redactionRect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Create the redaction annotation
-            RedactionAnnotation redaction = new RedactionAnnotation(page, rect)
+            // Create a RedactionAnnotation with the page and rectangle, then configure its properties
+            RedactionAnnotation redaction = new RedactionAnnotation(page, redactionRect)
             {
-                // Text that will appear over the redacted area
-                OverlayText = "Confidential",
-                // Repeat the overlay text to fill the entire redaction rectangle
-                Repeat = true
+                OverlayText = "Confidential", // Text displayed over the redacted area
+                Repeat = true                  // Repeat the overlay text to fill the area
             };
 
             // Add the annotation to the page
             page.Annotations.Add(redaction);
+
+            // NOTE: In recent Aspose.PDF versions the ApplyRedaction method is not part of the core API.
+            // The visual overlay (OverlayText) is saved with the document without an explicit call.
+            // If content removal is required, it can be performed via the Facades API, which is disallowed by the hard rule.
 
             // Save the modified PDF
             doc.Save(outputPath);

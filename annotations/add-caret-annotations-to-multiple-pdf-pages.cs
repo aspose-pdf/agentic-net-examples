@@ -1,9 +1,9 @@
-// Add Caret Annotations to Multiple PDF Pages
+// Add Caret Annotations with Titles to PDF Pages
 //
-// Shows how to load a PDF, create distinct CaretAnnotation objects on pages 1, 2 and 3 with unique
-// titles and contents, and save the modified document.
+// Demonstrates loading a PDF, creating three CaretAnnotation objects with distinct titles on pages
+// 1‑3, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath  = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string outputPath = "output_caret.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -34,34 +34,49 @@ class Program
             }
 
             // Helper to create a CaretAnnotation on a given page
-            void AddCaretAnnotation(int pageNumber, string title, string contents, Aspose.Pdf.Rectangle rect)
+            CaretAnnotation CreateCaret(int pageNumber, string title, string contents, double llx, double lly, double urx, double ury)
             {
-                // Pages are 1‑based in Aspose.Pdf
-                Page page = doc.Pages[pageNumber];
+                // Define the annotation rectangle (lower‑left x/y, upper‑right x/y)
+                Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(llx, lly, urx, ury);
 
-                // Create the annotation with the specified rectangle
-                CaretAnnotation caret = new CaretAnnotation(page, rect)
+                // Create the annotation and set its properties
+                CaretAnnotation caret = new CaretAnnotation(doc.Pages[pageNumber], rect)
                 {
-                    Title    = title,      // Distinct title for each annotation
-                    Contents = contents,   // Optional visible text when the annotation is opened
-                    // Optional appearance settings can be added here
+                    Title    = title,      // distinct title for each annotation
+                    Contents = contents,   // optional tooltip text
+                    // Optional visual styling
+                    // Color = Aspose.Pdf.Color.LightGray,
+                    // Opacity = 0.5
                 };
 
-                // Add the annotation to the page's annotation collection
-                page.Annotations.Add(caret);
+                return caret;
             }
 
-            // Define rectangles for each annotation (coordinates are in points)
-            Aspose.Pdf.Rectangle rect1 = new Aspose.Pdf.Rectangle(100, 700, 150, 750);
-            Aspose.Pdf.Rectangle rect2 = new Aspose.Pdf.Rectangle(200, 600, 250, 650);
-            Aspose.Pdf.Rectangle rect3 = new Aspose.Pdf.Rectangle(300, 500, 350, 550);
+            // Add a caret annotation to page 1
+            CaretAnnotation caret1 = CreateCaret(
+                pageNumber: 1,
+                title: "Note for Page 1",
+                contents: "This is a caret annotation on page 1.",
+                llx: 100, lly: 700, urx: 120, ury: 720);
+            doc.Pages[1].Annotations.Add(caret1);
 
-            // Add caret annotations to pages 1, 2 and 3 with distinct titles
-            AddCaretAnnotation(1, "Caret on Page 1", "Note for page 1", rect1);
-            AddCaretAnnotation(2, "Caret on Page 2", "Note for page 2", rect2);
-            AddCaretAnnotation(3, "Caret on Page 3", "Note for page 3", rect3);
+            // Add a caret annotation to page 2
+            CaretAnnotation caret2 = CreateCaret(
+                pageNumber: 2,
+                title: "Note for Page 2",
+                contents: "This is a caret annotation on page 2.",
+                llx: 150, lly: 650, urx: 170, ury: 670);
+            doc.Pages[2].Annotations.Add(caret2);
 
-            // Save the modified PDF
+            // Add a caret annotation to page 3
+            CaretAnnotation caret3 = CreateCaret(
+                pageNumber: 3,
+                title: "Note for Page 3",
+                contents: "This is a caret annotation on page 3.",
+                llx: 200, lly: 600, urx: 220, ury: 620);
+            doc.Pages[3].Annotations.Add(caret3);
+
+            // Save the modified PDF while the Document is still alive
             doc.Save(outputPath);
         }
 

@@ -1,9 +1,9 @@
-// Change Starting Style of Line Annotations to Square
+// Set Starting Style of Line Annotations to Square
 //
-// Demonstrates loading a PDF, locating line annotations on page 8, setting their starting line
-// style to a square, and saving the modified document.
+// Loads a PDF, accesses page 8, iterates over its annotations, changes the starting line style of
+// any LineAnnotation to a square, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "LinesStyleChanged.pdf";
 
         if (!File.Exists(inputPath))
@@ -26,27 +26,27 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Page indexing in Aspose.Pdf is 1‑based; page 8 is accessed via index 8
-            if (doc.Pages.Count < 8)
+            // Aspose.Pdf uses 1‑based page indexing
+            const int targetPageNumber = 8;
+            if (targetPageNumber > doc.Pages.Count)
             {
-                Console.Error.WriteLine("The document has fewer than 8 pages.");
+                Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages.");
                 return;
             }
 
-            Page pageEight = doc.Pages[8];
+            Page page = doc.Pages[targetPageNumber];
 
-            // Iterate over all annotations on page 8
-            foreach (Annotation annot in pageEight.Annotations)
+            // Iterate over all annotations on the page and modify LineAnnotations
+            foreach (Annotation annotation in page.Annotations)
             {
-                // Process only line annotations
-                if (annot is LineAnnotation lineAnnot)
+                if (annotation is LineAnnotation lineAnno)
                 {
                     // Set the starting line style to Square
-                    lineAnnot.StartingStyle = LineEnding.Square;
+                    lineAnno.StartingStyle = LineEnding.Square;
                 }
             }
 
-            // Save the modified PDF
+            // Save the modified document as PDF
             doc.Save(outputPath);
         }
 

@@ -1,53 +1,44 @@
-// Import XFDF FreeText Annotation with Callout into PDF
+// Import XFDF FreeText Callout Annotations into PDF
 //
-// Demonstrates loading a PDF, importing a FreeText annotation (including a callout line) from an
-// XFDF file, and saving the updated document.
+// Loads a PDF document, imports FreeText annotations with callout lines from an XFDF file using
+// Aspose.Pdf, and saves the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // Annotation types live here
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";   // existing PDF to receive the annotation
-        const string xfdfPath = "annotations.xfdf"; // XFDF file containing a FreeTextAnnotation with callout line
-        const string outputPdf = "output.pdf";
+        const string pdfPath   = "input.pdf";      // source PDF
+        const string xfdfPath  = "annotations.xfdf"; // XFDF containing FreeTextAnnotation with callout
+        const string outputPath = "output.pdf";    // result PDF
 
+        // Verify input files exist
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
-
         if (!File.Exists(xfdfPath))
         {
-            Console.Error.WriteLine($"XFDF not found: {xfdfPath}");
+            Console.Error.WriteLine($"XFDF file not found: {xfdfPath}");
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(pdfPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(pdfPath))
-            {
-                // Import XFDF annotations using the core XFDF API.
-                // The core API provides ImportAnnotationsFromXfdf(string path) (or stream) – no extra options needed.
-                doc.ImportAnnotationsFromXfdf(xfdfPath);
+            // Import annotations from the XFDF file using the correct core API method
+            pdfDoc.ImportAnnotationsFromXfdf(xfdfPath);
 
-                // Save the updated PDF. No SaveOptions needed because the default format is PDF.
-                doc.Save(outputPdf);
-            }
+            // Save the updated PDF (PDF format, no extra SaveOptions needed)
+            pdfDoc.Save(outputPath);
+        }
 
-            Console.WriteLine($"Annotations imported and saved to '{outputPdf}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Annotations imported and saved to '{outputPath}'.");
     }
 }

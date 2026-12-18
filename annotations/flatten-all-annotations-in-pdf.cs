@@ -1,9 +1,9 @@
 // Flatten All Annotations in a PDF
 //
-// Loads a PDF, iterates through each page, flattens every annotation using Annotation.Flatten(),
-// and saves the result as a new PDF.
+// Loads a PDF, iterates through each page, flattens every annotation, and saves the result as a new
+// PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,14 +19,14 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document with deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based in Aspose.Pdf
+            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
                 Page page = doc.Pages[i];
@@ -38,10 +38,10 @@ class Program
                 }
             }
 
-            // Save the result
+            // Save the modified document
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Flattened PDF saved to '{outputPath}'.");
+        Console.WriteLine($"All annotations flattened and saved to '{outputPath}'.");
     }
 }

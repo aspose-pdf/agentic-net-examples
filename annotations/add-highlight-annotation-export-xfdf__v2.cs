@@ -1,15 +1,14 @@
 // Add Highlight Annotation and Export to XFDF
 //
-// Demonstrates loading a PDF, adding a highlight annotation, exporting all highlight annotations to
-// an XFDF file via a stream, and saving the modified PDF.
+// Demonstrates loading a PDF, creating a yellow highlight annotation on the first page, exporting
+// all annotations to an XFDF file via a FileStream, and saving the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text; // for Color (if needed)
 
 class Program
 {
@@ -25,57 +24,41 @@ class Program
             return;
         }
 
-        // Load the PDF, add a highlight annotation, export highlights to XFDF, then save the PDF.
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPdfPath))
         {
-            // -------------------------------------------------
-            // 1. Add a highlight annotation on the first page.
-            // -------------------------------------------------
-            Page page = doc.Pages[1]; // 1‑based indexing
+            // Access the first page (Aspose.Pdf uses 1‑based indexing)
+            Page page = doc.Pages[1];
 
-            // Define the rectangle (llx, lly, urx, ury) in points.
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 700, 300, 720);
+            // Create a highlight annotation over a rectangle region
+            // Fully qualify Rectangle to avoid ambiguity with System.Drawing
+            HighlightAnnotation highlight = new HighlightAnnotation(
+                page,
+                new Aspose.Pdf.Rectangle(100, 500, 300, 520) // llx, lly, urx, ury
+            );
 
-            // Create the highlight annotation.
-            HighlightAnnotation highlight = new HighlightAnnotation(page, rect)
-            {
-                // Use a semi‑transparent yellow.
-                Color = Aspose.Pdf.Color.FromRgb(1.0, 1.0, 0.0), // Yellow
-                Opacity = 0.5,
-                Title = "Sample Highlight",
-                Contents = "This is a highlighted text."
-            };
+            // Use Aspose.Pdf.Color (cross‑platform) for the highlight color
+            highlight.Color = Aspose.Pdf.Color.Yellow;
 
-            // Add the annotation to the page.
+            // Add the annotation to the page
             page.Annotations.Add(highlight);
 
-            // -------------------------------------------------
-            // 2. Export all highlight annotations to XFDF.
-            // -------------------------------------------------
-            // Export annotations directly to a stream (no extra XfdfSaveOptions class needed).
+            // Export all annotations (including the highlight) to XFDF
+            // The core API provides ExportAnnotationsToXfdf; no XfdfSaveOptions class exists.
             using (FileStream xfdfStream = new FileStream(xfdfPath, FileMode.Create, FileAccess.Write))
             {
                 doc.ExportAnnotationsToXfdf(xfdfStream);
-                // Reset the stream position to read its contents.
-                xfdfStream.Position = 0;
-
-                // -------------------------------------------------
-                // 3. Retrieve XFDF contents as a string (optional).
-                // -------------------------------------------------
-                using (StreamReader reader = new StreamReader(xfdfStream))
-                {
-                    string xfdfContent = reader.ReadToEnd();
-                    Console.WriteLine("Exported XFDF content:");
-                    Console.WriteLine(xfdfContent);
-                }
             }
 
-            // -------------------------------------------------
-            // 4. Save the modified PDF.
-            // -------------------------------------------------
+            // Retrieve and display the XFDF content
+            string xfdfContent = File.ReadAllText(xfdfPath);
+            Console.WriteLine("XFDF Export:");
+            Console.WriteLine(xfdfContent);
+
+            // Save the modified PDF back to disk
             doc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPdfPath}'. Highlights exported to '{xfdfPath}'.");
+        Console.WriteLine($"Modified PDF saved to '{outputPdfPath}'.");
     }
 }

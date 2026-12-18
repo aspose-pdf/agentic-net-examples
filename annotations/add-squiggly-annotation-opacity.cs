@@ -1,9 +1,9 @@
 // Add Squiggly Annotation with Opacity to PDF
 //
-// Demonstrates loading a PDF, creating a SquigglyAnnotation, setting its opacity, adding it to a
-// page, and saving the modified document.
+// Loads an existing PDF, creates a yellow squiggly annotation with 70% opacity on the first page,
+// and saves the result as a new PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,30 +23,31 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Get the first page (pages are 1‑based)
+            // Use the first page; adjust index as needed
             Page page = doc.Pages[1];
 
-            // Define the annotation rectangle (llx, lly, urx, ury)
+            // Define the annotation rectangle (lower‑left x, lower‑left y, upper‑right x, upper‑right y)
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Create a SquigglyAnnotation and set its opacity (HighlightSettings does not exist for SquigglyAnnotation)
+            // Create the squiggly annotation
             SquigglyAnnotation squiggly = new SquigglyAnnotation(page, rect)
             {
-                Opacity = 0.7f // 70% opacity
-                // Optional: set a color for the squiggly line
-                // Color = Color.Yellow
+                Title = "Review",
+                Contents = "Please review this section.",
+                Opacity = 0.7f,
+                // Use Aspose.Pdf.Color for the annotation color to avoid ambiguity with System.Drawing.Color
+                Color = Aspose.Pdf.Color.Yellow
             };
 
             // Add the annotation to the page
             page.Annotations.Add(squiggly);
 
-            // Save the modified PDF
+            // Save the updated PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Squiggly annotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
     }
 }

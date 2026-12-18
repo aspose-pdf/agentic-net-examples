@@ -1,9 +1,9 @@
-// Redact PDF Area with Light Blue Fill
+// Redact PDF Using Redaction Annotation
 //
-// Loads a PDF, adds a RedactionAnnotation with a light‑blue fill color, applies the redaction, and
-// saves the result.
+// Demonstrates loading a PDF, adding a RedactionAnnotation with a LightBlue fill color, applying
+// the redaction, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,8 +14,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "redacted_output.pdf";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "redacted.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -26,22 +26,22 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based in Aspose.Pdf
+            // Aspose.Pdf uses 1‑based page indexing
             Page page = doc.Pages[1];
 
-            // Define the rectangle area to be redacted (llx, lly, urx, ury)
-            var rect = new Rectangle(100, 500, 300, 550);
+            // Define the area to be redacted (lower‑left x/y, upper‑right x/y)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Create the redaction annotation and set its fill color
-            var redaction = new RedactionAnnotation(page, rect)
-            {
-                FillColor = Color.LightBlue
-            };
+            // Create the redaction annotation on the selected page
+            RedactionAnnotation redaction = new RedactionAnnotation(page, rect);
 
-            // Add the annotation to the page
+            // Set the fill color to LightBlue using Aspose.Pdf.Color (cross‑platform)
+            redaction.FillColor = Aspose.Pdf.Color.LightBlue;
+
+            // Attach the annotation to the page
             page.Annotations.Add(redaction);
 
-            // Apply the redaction for this annotation (Document.Redact() does not exist)
+            // Apply the redaction for this annotation
             redaction.Redact();
 
             // Save the modified PDF

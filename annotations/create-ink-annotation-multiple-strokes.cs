@@ -1,9 +1,9 @@
 // Create Ink Annotation with Multiple Strokes
 //
-// Loads a PDF, builds an InkAnnotation containing three separate stroke arrays on page 18, sets a
-// border width of 1, and saves the modified document.
+// Demonstrates how to load a PDF, add an InkAnnotation containing three separate stroke arrays on
+// page 18, configure a solid border of width 1, and save the result as a new PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
@@ -24,23 +24,33 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify the document has at least 18 pages (1‑based indexing)
             if (doc.Pages.Count < 18)
             {
-                Console.Error.WriteLine("Document does not contain page 18.");
+                Console.Error.WriteLine("The document does not contain page 18.");
                 return;
             }
 
-            // Get page 18
             Page page = doc.Pages[18];
 
             // Define the annotation rectangle (llx, lly, urx, ury)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 400, 800);
+            Rectangle rect = new Rectangle(100, 500, 400, 800);
 
-            // Prepare three separate strokes (each stroke is an array of points)
+            // Create InkAnnotation using the Document‑based constructor (required by this API version)
+            InkAnnotation ink = new InkAnnotation(doc, new List<Point[]>())
+            {
+                Rect = rect
+            };
+
+            // Configure a solid border with width 1 (Border requires the parent annotation in its ctor)
+            ink.Border = new Border(ink)
+            {
+                Style = BorderStyle.Solid,
+                Width = 1
+            };
+
+            // Stroke 1
             Point[] stroke1 = new Point[]
             {
                 new Point(120, 520),
@@ -48,6 +58,7 @@ class Program
                 new Point(180, 540)
             };
 
+            // Stroke 2
             Point[] stroke2 = new Point[]
             {
                 new Point(200, 600),
@@ -55,6 +66,7 @@ class Program
                 new Point(300, 620)
             };
 
+            // Stroke 3
             Point[] stroke3 = new Point[]
             {
                 new Point(320, 700),
@@ -62,23 +74,18 @@ class Program
                 new Point(380, 710)
             };
 
-            // InkList expects IList<Point[]> where each entry represents a stroke
-            IList<Point[]> inkList = new List<Point[]> { stroke1, stroke2, stroke3 };
+            // Add strokes to the annotation
+            ink.InkList.Add(stroke1);
+            ink.InkList.Add(stroke2);
+            ink.InkList.Add(stroke3);
 
-            // Create the InkAnnotation using the Document constructor (the overload that accepts an InkList)
-            InkAnnotation ink = new InkAnnotation(doc, inkList);
-            ink.Rect = rect; // assign the rectangle after construction
-
-            // Set border width to 1 (Border constructor requires the parent annotation)
-            ink.Border = new Border(ink) { Width = 1 };
-
-            // Add the annotation to the page
+            // Attach the annotation to the page
             page.Annotations.Add(ink);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Ink annotation saved to '{outputPath}'.");
+        Console.WriteLine($"Ink annotation with multiple strokes saved to '{outputPath}'.");
     }
 }

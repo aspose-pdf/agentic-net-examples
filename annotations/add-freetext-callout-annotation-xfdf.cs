@@ -1,49 +1,53 @@
-// Add FreeText Callout Annotation via XFDF
+// Create FreeText Callout Annotation via XFDF
 //
-// Demonstrates creating an XFDF string that defines a FreeText annotation with a callout line,
-// importing it into a PDF document, and saving the updated file.
+// Demonstrates how to build an XFDF string that defines a FreeText annotation with a callout line,
+// import it into a PDF document, and save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
+using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string outputPdf = "output.pdf";
 
-        if (!File.Exists(inputPath))
+        // 1. Create a blank PDF with a single page
+        using (Document doc = new Document())
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
-            return;
+            doc.Pages.Add(); // page numbers are 1‑based in the core API
+        
+            // 2. Build an XFDF string that defines a FreeText annotation with a callout line
+            //    The XFDF format follows the Adobe specification – the <callout> element contains three <point> elements.
+            string xfdf = "<?xml version='1.0' encoding='UTF-8'?>\n" +
+                         "<xfdf xmlns='http://ns.adobe.com/xfdf/'>\n" +
+                         "  <annots>\n" +
+                         "    <freeText page='0' rect='100 500 300 600' contents='Callout annotation' intent='FreeTextCallout'>\n" +
+                         "      <callout>\n" +
+                         "        <point x='150' y='550'/>\n" +
+                         "        <point x='200' y='560'/>\n" +
+                         "        <point x='250' y='570'/>\n" +
+                         "      </callout>\n" +
+                         "    </freeText>\n" +
+                         "  </annots>\n" +
+                         "</xfdf>";
+
+            // 3. Import the XFDF into the document.  The API accepts a stream, so we wrap the string in a MemoryStream.
+            using (var ms = new MemoryStream(Encoding.UTF8.GetBytes(xfdf)))
+            {
+                doc.ImportAnnotationsFromXfdf(ms);
+            }
+
+            // 4. Save the resulting PDF
+            doc.Save(outputPdf);
         }
 
-        // XFDF defining a FreeText annotation with a callout line
-        string xfdf = @"<?xml version='1.0' encoding='UTF-8'?>
-<xfdf xmlns='http://ns.adobe.com/xfdf/'>
-  <annots>
-    <freeText page='1' rect='100,500,300,600' contents='Sample callout'>
-      <callout>
-        <point x='150' y='550'/>
-        <point x='200' y='560'/>
-        <point x='250' y='570'/>
-      </callout>
-    </freeText>
-  </annots>
-</xfdf>";
-
-        // Load the PDF, import the XFDF annotation, and save
-        using (Document doc = new Document(inputPath))
-        {
-            // Correct method name: ImportAnnotationsFromXfdf (lower‑case "f")
-            doc.ImportAnnotationsFromXfdf(xfdf);
-            doc.Save(outputPath);
-        }
-
-        Console.WriteLine($"PDF saved with FreeText callout annotation to '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPdf}'.");
     }
 }

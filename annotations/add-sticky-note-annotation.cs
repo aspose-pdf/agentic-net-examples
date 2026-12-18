@@ -1,9 +1,9 @@
 // Add Sticky Note Annotation to PDF
 //
-// Demonstrates loading a PDF, creating a TextAnnotation (sticky note) on the first page, retrieving
-// its contents, and saving the updated document.
+// Shows how to load a PDF, place a TextAnnotation (sticky note) on the first page, read its
+// properties, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,35 +23,38 @@ class Program
             return;
         }
 
-        // Load the PDF with deterministic disposal
+        // Load the PDF document with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
             // Access the first page (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[1];
 
-            // Define the annotation rectangle (lower‑left x/y, upper‑right x/y)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 600);
+            // Define the annotation rectangle (lower‑left x,y and upper‑right x,y)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 550);
 
-            // Create a sticky note (TextAnnotation) and set its properties
+            // Create a sticky note (text annotation) and set its properties
             TextAnnotation sticky = new TextAnnotation(page, rect)
             {
                 Title = "Note",
                 Contents = "This is a sticky annotation.",
                 Open = true,
-                Icon = TextIcon.Comment // alternative: TextIcon.Note
+                Icon = TextIcon.Comment // typical sticky‑note icon
             };
 
             // Add the annotation to the page
             page.Annotations.Add(sticky);
 
-            // Retrieve and display the annotation contents
-            string retrieved = sticky.Contents;
-            Console.WriteLine($"Added annotation contents: {retrieved}");
+            // Retrieve the annotation we just added and output its data
+            if (page.Annotations.Count > 0 && page.Annotations[1] is TextAnnotation retrieved)
+            {
+                Console.WriteLine($"Annotation Title: {retrieved.Title}");
+                Console.WriteLine($"Annotation Contents: {retrieved.Contents}");
+            }
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with sticky annotation to '{outputPath}'.");
     }
 }

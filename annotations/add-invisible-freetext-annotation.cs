@@ -1,13 +1,13 @@
-// Add Invisible FreeTextAnnotation to PDF
+// Add Invisible FreeText Annotation to PDF
 //
-// Demonstrates how to create a FreeTextAnnotation with invisible flags (Print | NoView) on a PDF
-// page and save the modified document using Aspose.Pdf.
+// Demonstrates how to create a FreeTextAnnotation with the Print and NoView flags so the annotation
+// is printable but not visible, and then saves the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
+using System.Drawing; // needed for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -24,37 +24,44 @@ class Program
             return;
         }
 
-        // Open the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Choose the first page (pages are 1‑based)
-            Page page = doc.Pages[1];
-
-            // Define the annotation rectangle (llx, lly, urx, ury) – use fully qualified Aspose.Pdf.Rectangle
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-
-            // FreeTextAnnotation requires a DefaultAppearance (font, size, color)
-            // DefaultAppearance expects System.Drawing.Color, so we keep the System.Drawing namespace here
-            DefaultAppearance appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
-
-            // Create a FreeTextAnnotation with invisible flags (Print | NoView)
-            FreeTextAnnotation freeText = new FreeTextAnnotation(page, rect, appearance)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Optional content displayed when the annotation is opened
-                Contents = "Sample free text annotation",
-                // Set the annotation's flags to make it printable but not visible in the viewer
-                Flags = AnnotationFlags.Print | AnnotationFlags.NoView,
-                // Background colour – use Aspose.Pdf.Color
-                Color = Aspose.Pdf.Color.LightGray
-            };
+                // Choose the page to add the annotation (first page in this example)
+                Page page = doc.Pages[1];
 
-            // Add the annotation to the page
-            page.Annotations.Add(freeText);
+                // Define the annotation rectangle (llx, lly, urx, ury) – fully qualified to avoid ambiguity
+                Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+                // FreeTextAnnotation requires a DefaultAppearance (font, size, colour)
+                // DefaultAppearance expects a System.Drawing.Color, so we keep the System.Drawing namespace here
+                DefaultAppearance appearance = new DefaultAppearance("Arial", 12, System.Drawing.Color.Black);
+
+                // Create the FreeTextAnnotation with the rectangle and appearance
+                FreeTextAnnotation freeText = new FreeTextAnnotation(page, rect, appearance)
+                {
+                    // Set the annotation's visible text (optional)
+                    Contents = "Sample free text annotation",
+                    // Make it printable but not viewable
+                    Flags = AnnotationFlags.Print | AnnotationFlags.NoView,
+                    // Background colour – Aspose.Pdf.Color is required for the annotation's Color property
+                    Color = Aspose.Pdf.Color.LightGray
+                };
+
+                // Add the annotation to the page's annotation collection
+                page.Annotations.Add(freeText);
+
+                // Save the modified PDF
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"FreeTextAnnotation added and saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF saved with FreeTextAnnotation to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
-// Redact Entire Page 8 in PDF
+// Add Redaction Annotation to Page 8
 //
-// Demonstrates loading a PDF, creating a RedactionAnnotation that covers the whole of page 8,
-// disabling repeat, applying the redaction, and saving the result.
+// Demonstrates how to load a PDF, create a redaction annotation that covers the entire eighth page,
+// set its Repeat property to false, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,36 +26,37 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 8 pages
+            // Ensure the document has at least 8 pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 8)
             {
-                Console.Error.WriteLine("The document does not contain page 8.");
+                Console.Error.WriteLine("Document does not contain page 8.");
                 return;
             }
 
-            // Page indexing in Aspose.Pdf is 1‑based
+            // Get page 8
             Page page = doc.Pages[8];
 
-            // Use the page's rectangle (full page size) for the redaction area
-            Aspose.Pdf.Rectangle rect = page.Rect;
+            // Determine page dimensions
+            double pageWidth  = page.PageInfo.Width;
+            double pageHeight = page.PageInfo.Height;
 
-            // Create the redaction annotation covering the whole page
+            // Create a rectangle that covers the whole page (lower‑left = 0,0)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(0, 0, pageWidth, pageHeight);
+
+            // Create the redaction annotation
             RedactionAnnotation redaction = new RedactionAnnotation(page, rect)
             {
                 // Do not repeat the redaction on subsequent pages
                 Repeat = false
             };
 
-            // Apply the redaction (removes the content within the rectangle)
-            redaction.Redact();
-
-            // Add the annotation to the page's annotation collection
+            // Add the annotation to the page
             page.Annotations.Add(redaction);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Redaction applied and saved to '{outputPath}'.");
+        Console.WriteLine($"Redaction annotation added and saved to '{outputPath}'.");
     }
 }

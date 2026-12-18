@@ -1,21 +1,23 @@
-// Add Page Navigation Buttons to PDF
+// Add First/Prev/Next/Last Navigation Buttons to a PDF
 //
-// Loads a PDF, creates LinkAnnotation buttons on page 12 for First, Previous, Next, and Last page
-// navigation, and saves the updated document.
+// Demonstrates loading a PDF, creating form button fields on a specific page, assigning GoTo
+// actions for first, previous, next, and last page navigation, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing; // needed for System.Drawing.Color used in DefaultAppearance
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Forms;
+using Aspose.Pdf.Annotations; // GoToAction lives here
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string outputPath = "output_with_nav_buttons.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,69 +25,75 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 12 pages
-            if (doc.Pages.Count < 12)
+            const int navigationPageNumber = 12;
+            if (doc.Pages.Count < navigationPageNumber)
             {
-                Console.Error.WriteLine("Document has fewer than 12 pages.");
+                Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages; page {navigationPageNumber} is required.");
                 return;
             }
 
-            // Page 12 (1‑based indexing)
-            Page page12 = doc.Pages[12];
+            Page navPage = doc.Pages[navigationPageNumber];
 
-            // Helper to create a navigation button as a LinkAnnotation
-            LinkAnnotation CreateNavButton(double llx, double lly, double urx, double ury, int targetPage)
-            {
-                // Define the clickable rectangle (coordinates are in points)
-                var rect = new Aspose.Pdf.Rectangle(llx, lly, urx, ury);
-
-                // Create the link annotation on page 12
-                var link = new LinkAnnotation(page12, rect)
-                {
-                    // Visual styling – background colour of the annotation
-                    Color = Aspose.Pdf.Color.LightGray
-                };
-
-                // Border must be created with the parent annotation
-                link.Border = new Border(link) { Width = 1 };
-
-                // Clamp target page to a valid range and use the page‑object constructor
-                int safePage = Math.Max(1, Math.Min(targetPage, doc.Pages.Count));
-                link.Action = new GoToAction(doc.Pages[safePage]);
-
-                return link;
-            }
-
-            // Define button positions (example layout)
             double btnWidth = 50;
             double btnHeight = 20;
             double startX = 50;   // left margin
-            double startY = 750;  // top margin (from bottom of page)
+            double startY = 750;  // top margin (Y grows upwards)
+
+            // Helper to create a navigation button
+            ButtonField CreateNavButton(string name, string caption, int targetPage)
+            {
+                string[] order = new[] { "First", "Prev", "Next", "Last" };
+                int idx = Array.IndexOf(order, caption);
+                double x1 = startX + (btnWidth + 10) * idx;
+                double y1 = startY;
+                double x2 = x1 + btnWidth;
+                double y2 = y1 + btnHeight;
+
+                // Use the fully‑qualified Aspose.Pdf.Rectangle to avoid ambiguity with System.Drawing.Rectangle
+                Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(x1, y1, x2, y2);
+
+                // Create the button field on the navigation page
+                ButtonField btn = new ButtonField(navPage, rect)
+                {
+                    PartialName = name
+                };
+
+                // Appearance (font, size, color) – DefaultAppearance expects a System.Drawing.Color
+                btn.DefaultAppearance = new DefaultAppearance("Helvetica", 10, System.Drawing.Color.Black);
+                btn.NormalCaption = caption;
+
+                // Border – the Border class lives in Aspose.Pdf.Annotations
+                btn.Border = new Border(btn) { Width = 1 };
+
+                // Assign the navigation action. ButtonField does not expose an "Action" property;
+                // the correct property is OnActivated (or Actions.OnMouseUp, etc.).
+                btn.OnActivated = new GoToAction(doc.Pages[targetPage]);
+
+                return btn;
+            }
 
             // First page button
-            page12.Annotations.Add(
-                CreateNavButton(startX, startY, startX + btnWidth, startY - btnHeight, 1));
-
-            // Previous page button (page 11)
-            page12.Annotations.Add(
-                CreateNavButton(startX + 60, startY, startX + 60 + btnWidth, startY - btnHeight, 11));
-
-            // Next page button (page 13, ensure it exists)
-            int nextPage = Math.Min(13, doc.Pages.Count);
-            page12.Annotations.Add(
-                CreateNavButton(startX + 120, startY, startX + 120 + btnWidth, startY - btnHeight, nextPage));
-
+            ButtonField btnFirst = CreateNavButton("btnFirst", "First", 1);
+            // Previous page button (navigate to page 11 or first page if already at start)
+            ButtonField btnPrev = CreateNavButton("btnPrev", "Prev", Math.Max(1, navigationPageNumber - 1));
+            // Next page button (navigate to page 13 if exists, otherwise last page)
+            int nextPage = Math.Min(doc.Pages.Count, navigationPageNumber + 1);
+            ButtonField btnNext = CreateNavButton("btnNext", "Next", nextPage);
             // Last page button
-            page12.Annotations.Add(
-                CreateNavButton(startX + 180, startY, startX + 180 + btnWidth, startY - btnHeight, doc.Pages.Count));
+            ButtonField btnLast = CreateNavButton("btnLast", "Last", doc.Pages.Count);
+
+            // Add buttons to the document's form collection
+            doc.Form.Add(btnFirst);
+            doc.Form.Add(btnPrev);
+            doc.Form.Add(btnNext);
+            doc.Form.Add(btnLast);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Navigation buttons added and saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with navigation buttons to '{outputPath}'.");
     }
 }

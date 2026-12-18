@@ -1,23 +1,24 @@
-// Add Summary of Embedded Media as FreeText Annotation
+// Add Media Summary FreeTextAnnotation to PDF
 //
-// The example loads a PDF, extracts the list of embedded files (media resources), builds a textual
-// summary, and adds it as a FreeTextAnnotation on the first page before saving the document.
+// Loads a PDF, extracts information about embedded media files, creates a textual summary, and adds
+// it as a FreeTextAnnotation on the first page before saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
-using System.Drawing; // for System.Drawing.Color used in DefaultAppearance
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Text;
+using System.Drawing; // for System.Drawing.Color used in DefaultAppearance
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_with_summary.pdf";
+        const string outputPath = "output_with_media_summary.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -25,50 +26,52 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Build a summary of all embedded files (media resources)
-            StringBuilder summaryBuilder = new StringBuilder();
-            summaryBuilder.AppendLine("Embedded Media Resources:");
-            summaryBuilder.AppendLine();
-
-            // Document.EmbeddedFiles holds the collection of embedded file specifications
-            if (doc.EmbeddedFiles.Count > 0)
+            // Build a summary of all embedded media (files) in the PDF
+            string summary;
+            if (doc.EmbeddedFiles != null && doc.EmbeddedFiles.Count > 0)
             {
-                foreach (FileSpecification ef in doc.EmbeddedFiles)
+                StringBuilder lines = new StringBuilder();
+                lines.AppendLine("Embedded Media Resources:");
+                foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
                 {
-                    // Name is the file name, Description may contain additional info
-                    summaryBuilder.AppendLine($"- {ef.Name}");
-                    if (!string.IsNullOrEmpty(ef.Description))
-                        summaryBuilder.AppendLine($"  Description: {ef.Description}");
+                    string name = fileSpec.Name ?? "(unnamed)";
+                    string desc = fileSpec.Description ?? "";
+                    lines.AppendLine($"- {name}{(string.IsNullOrWhiteSpace(desc) ? "" : $" : {desc}")}");
                 }
+                summary = lines.ToString();
             }
             else
             {
-                summaryBuilder.AppendLine("None");
+                summary = "No embedded media resources found in this document.";
             }
 
-            // Create a FreeTextAnnotation on the first page to display the summary
-            Page firstPage = doc.Pages[1]; // 1‑based indexing
+            // Ensure at least one page exists
+            if (doc.Pages.Count == 0)
+                doc.Pages.Add();
 
-            // Define a rectangle where the annotation will appear (coordinates in points)
-            // Here we place it near the top of the page with a reasonable size
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(50, 750, 550, 500);
+            Page firstPage = doc.Pages[1];
 
-            // DefaultAppearance requires a font name, size and a System.Drawing.Color for the text
-            var defaultAppearance = new DefaultAppearance("Helvetica", 10, System.Drawing.Color.Black);
+            // Rectangle for the annotation (lower‑left x,y and upper‑right x,y)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(50, 750, 550, 800);
 
-            // Construct the annotation (page, rectangle, default appearance)
-            FreeTextAnnotation freeText = new FreeTextAnnotation(firstPage, rect, defaultAppearance)
+            // Default appearance (font, size, color) required by FreeTextAnnotation
+            DefaultAppearance appearance = new DefaultAppearance("Helvetica", 10, System.Drawing.Color.Black);
+
+            // Create the FreeTextAnnotation
+            FreeTextAnnotation freeText = new FreeTextAnnotation(firstPage, rect, appearance)
             {
-                Contents = summaryBuilder.ToString(),
-                // Background colour of the annotation
-                Color = Aspose.Pdf.Color.LightYellow
+                Contents = summary,
+                Color = Aspose.Pdf.Color.LightGray // background colour
             };
 
-            // Border must be created with the annotation as its parent and cannot be set via object initializer
-            freeText.Border = new Border(freeText) { Width = 1 };
+            // Border – no visible border (width 0) and solid style
+            freeText.Border = new Border(freeText)
+            {
+                Width = 0,
+                Style = BorderStyle.Solid
+            };
 
             // Add the annotation to the page
             firstPage.Annotations.Add(freeText);
@@ -77,6 +80,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with summary annotation to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with media summary annotation to '{outputPath}'.");
     }
 }

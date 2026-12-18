@@ -1,23 +1,23 @@
-// Add StrikeOut Annotation to Specific Word in PDF
+// Add StrikeOut Annotation to a Specific Word in PDF
 //
-// Shows how to locate a specific word in a PDF using TextFragmentAbsorber and apply a strike‑out
-// annotation to each occurrence before saving the document.
+// Shows how to locate a target word with TextFragmentAbsorber, create a red strike‑out annotation
+// over its rectangle, and save the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output_strikeout.pdf";
-        const string wordToStrike = "targetWord"; // word to be struck out
+        const string targetWord = "Aspose";
 
         if (!File.Exists(inputPath))
         {
@@ -25,39 +25,44 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Search for the specific word using TextFragmentAbsorber
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber(wordToStrike);
-            // Accept the absorber on all pages
-            doc.Pages.Accept(absorber);
-
-            // Iterate over each found fragment and add a StrikeOutAnnotation
-            foreach (TextFragment fragment in absorber.TextFragments)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // The fragment provides its bounding rectangle (Aspose.Pdf.Rectangle)
-                Aspose.Pdf.Rectangle rect = fragment.Rectangle;
+                // Search for the target word and obtain its fragments (positions)
+                TextFragmentAbsorber absorber = new TextFragmentAbsorber(targetWord);
+                doc.Pages.Accept(absorber);
 
-                // Get the page that contains the fragment. "fragment.Page" returns a Page object.
-                Page page = fragment.Page;
+                // Iterate over all found fragments
+                foreach (TextFragment fragment in absorber.TextFragments)
+                {
+                    // The fragment provides the Page object directly
+                    Page page = fragment.Page;
 
-                // Create the strike‑out annotation for the page containing the fragment
-                StrikeOutAnnotation strike = new StrikeOutAnnotation(page, rect);
+                    // Rectangle of the fragment (coordinates are in PDF user space)
+                    Aspose.Pdf.Rectangle rect = fragment.Rectangle;
 
-                // Optional: set appearance properties
-                strike.Color = Aspose.Pdf.Color.Red; // strike colour
-                strike.Opacity = 0.5;                // semi‑transparent
-                strike.Title = "StrikeOut";        // tooltip title
+                    // Create a strike‑out annotation over the fragment rectangle
+                    StrikeOutAnnotation strike = new StrikeOutAnnotation(page, rect)
+                    {
+                        Color = Aspose.Pdf.Color.Red,
+                        Flags = AnnotationFlags.Print
+                    };
 
-                // Add the annotation to the page
-                page.Annotations.Add(strike);
+                    // Add the annotation to the page
+                    page.Annotations.Add(strike);
+                }
+
+                // Save the modified PDF
+                doc.Save(outputPath);
             }
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+            Console.WriteLine($"Strike‑out annotation added and saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Strike‑out annotation added and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

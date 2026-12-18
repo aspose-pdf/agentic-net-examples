@@ -1,130 +1,92 @@
-// Add Figure and Rich Media Annotation to a PDF
+// Add Figure and Multimedia Annotations to PDF Page
 //
-// Demonstrates how to load a PDF, insert a tagged Figure element for accessibility, and place a
-// Rich Media (multimedia) annotation on page 9, then save the updated document.
+// Demonstrates loading a PDF, placing a stamp (figure) annotation with an image, adding a
+// file‑attachment (multimedia) annotation on page 9, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.LogicalStructure;
-using Aspose.Pdf.Tagged; // needed for ITaggedContent
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
-        const string mediaPath = "sample.mp4"; // path to multimedia file
+        const string inputPdfPath = "input.pdf";
+        const string outputPdfPath = "output.pdf";
+        const string figureImagePath = "figure.jpg";      // image for the figure annotation
+        const string multimediaFilePath = "sample.mp4";   // multimedia file for the annotation
 
-        if (!File.Exists(inputPath))
+        // Verify required files exist
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
-
-        if (!File.Exists(mediaPath))
+        if (!File.Exists(figureImagePath))
         {
-            Console.Error.WriteLine($"Multimedia file not found: {mediaPath}");
+            Console.Error.WriteLine($"Figure image not found: {figureImagePath}");
+            return;
+        }
+        if (!File.Exists(multimediaFilePath))
+        {
+            Console.Error.WriteLine($"Multimedia file not found: {multimediaFilePath}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        using (Document doc = new Document(inputPdfPath))
         {
             // Ensure the document has at least 9 pages
             if (doc.Pages.Count < 9)
             {
-                Console.Error.WriteLine("The document has fewer than 9 pages.");
+                Console.Error.WriteLine("The document does not contain page 9.");
                 return;
             }
 
-            // ---------- Add a Figure element (tagged PDF) ----------
-            // Access the tagged content API
-            ITaggedContent taggedContent = doc.TaggedContent;
+            // Get page 9 (Aspose.Pdf uses 1‑based indexing)
+            Page page = doc.Pages[9];
 
-            // Set language and title for accessibility (optional)
-            taggedContent.SetLanguage("en-US");
-            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+            // ---------- Figure Annotation (implemented as StampAnnotation) ----------
+            // Define the rectangle where the figure will appear (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle figureRect = new Aspose.Pdf.Rectangle(100, 500, 300, 700);
 
-            // Get the root of the structure tree
-            var root = taggedContent.RootElement;
+            // Load the image into a MemoryStream – StampAnnotation.Image expects a Stream
+            MemoryStream imgStream = new MemoryStream(File.ReadAllBytes(figureImagePath));
 
-            // Create a Figure element, set its alternative text, and attach it to the root
-            var figure = taggedContent.CreateFigureElement();
-            figure.AlternativeText = "Sample figure describing the content on page 9.";
-            root.AppendChild(figure);
-
-            // ---------- Add a Rich Media (multimedia) annotation to page 9 ----------
-            Page page9 = doc.Pages[9]; // 1‑based indexing
-
-            // Define the annotation rectangle (coordinates in points)
-            // llx, lly, urx, ury = lower‑left x/y and upper‑right x/y
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 600);
-
-            // Create the RichMediaAnnotation
-            RichMediaAnnotation richMedia = new RichMediaAnnotation(page9, rect);
-
-            // Try to create and assign RichMediaContent via reflection (available in newer versions only)
-            // If the types are not present, the annotation will be added without embedded media.
-            try
+            // Create a stamp annotation that can hold an image
+            StampAnnotation figureAnn = new StampAnnotation(page, figureRect)
             {
-                // RichMediaContent type
-                Type richMediaContentType = Type.GetType("Aspose.Pdf.Annotations.RichMediaContent, Aspose.Pdf");
-                if (richMediaContentType != null)
-                {
-                    // Create instance of RichMediaContent
-                    object richMediaContent = Activator.CreateInstance(richMediaContentType);
+                Title = "Sample figure annotation",
+                Image = imgStream // assign the stream directly
+            };
 
-                    // Add the media file (method name is AddFile in the API)
-                    var addFileMethod = richMediaContentType.GetMethod("AddFile", new[] { typeof(string) });
-                    addFileMethod?.Invoke(richMediaContent, new object[] { mediaPath });
+            // Add the figure annotation to the page
+            page.Annotations.Add(figureAnn);
 
-                    // Create activation configuration (optional – play on page open)
-                    Type activationType = Type.GetType("Aspose.Pdf.Annotations.RichMediaActivation, Aspose.Pdf");
-                    Type activationEnum = Type.GetType("Aspose.Pdf.Annotations.RichMediaActivation+ActivationType, Aspose.Pdf");
-                    object activationInstance = null;
-                    if (activationType != null && activationEnum != null)
-                    {
-                        // Get enum value for PageOpen (0)
-                        var pageOpenValue = Enum.Parse(activationEnum, "PageOpen");
-                        activationInstance = Activator.CreateInstance(activationType, new object[] { pageOpenValue });
-                    }
+            // ---------- Multimedia Annotation (implemented as FileAttachmentAnnotation) ----------
+            // Define the rectangle for the multimedia annotation
+            Aspose.Pdf.Rectangle mediaRect = new Aspose.Pdf.Rectangle(320, 500, 520, 700);
 
-                    // Create configuration and add activation
-                    Type configType = Type.GetType("Aspose.Pdf.Annotations.RichMediaConfiguration, Aspose.Pdf");
-                    if (configType != null && activationInstance != null)
-                    {
-                        object configInstance = Activator.CreateInstance(configType);
-                        var addActivationMethod = configType.GetMethod("AddActivation");
-                        addActivationMethod?.Invoke(configInstance, new object[] { activationInstance });
-
-                        // Assign configuration to content
-                        var configProp = richMediaContentType.GetProperty("Configuration");
-                        configProp?.SetValue(richMediaContent, configInstance);
-                    }
-
-                    // Finally assign the content to the annotation
-                    var richMediaContentProp = typeof(RichMediaAnnotation).GetProperty("RichMediaContent");
-                    richMediaContentProp?.SetValue(richMedia, richMediaContent);
-                }
-            }
-            catch (Exception ex)
+            // Create a file‑attachment annotation that points to the multimedia file
+            FileSpecification fileSpec = new FileSpecification(multimediaFilePath);
+            FileAttachmentAnnotation mediaAnn = new FileAttachmentAnnotation(page, mediaRect, fileSpec)
             {
-                // If anything goes wrong, just continue without embedded media.
-                Console.Error.WriteLine($"Rich media setup failed: {ex.Message}");
-            }
+                Title = "Sample multimedia annotation"
+            };
 
-            // Add the annotation to the page
-            page9.Annotations.Add(richMedia);
+            // Add the multimedia annotation to the page
+            page.Annotations.Add(mediaAnn);
 
             // Save the modified PDF
-            doc.Save(outputPath);
+            doc.Save(outputPdfPath);
+
+            // Close the image stream after saving (the annotation holds a reference to it)
+            imgStream.Dispose();
         }
 
-        Console.WriteLine($"PDF saved with figure and multimedia annotation: {outputPath}");
+        Console.WriteLine($"PDF saved with annotations to '{outputPdfPath}'.");
     }
 }

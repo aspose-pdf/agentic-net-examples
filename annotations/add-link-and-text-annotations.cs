@@ -1,9 +1,9 @@
-// Add Link and Text Annotations and Retrieve Link Destination
+// Add Link and Text Annotations to a PDF and Retrieve the Link URI
 //
-// Demonstrates loading a PDF, adding a link annotation that navigates to another page, adding a
-// text annotation, reading the link's destination, and saving the modified document.
+// The example loads an existing PDF, adds a clickable link annotation and a text note annotation,
+// iterates the page annotations to read the link's URL, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -27,49 +27,40 @@ class Program
         using (Document doc = new Document(inputPath))
         {
             // Ensure the document has at least one page
+            if (doc.Pages.Count == 0)
+                doc.Pages.Add();
+
+            // Page indexing in Aspose.Pdf is 1‑based
             Page page = doc.Pages[1];
 
-            // ----- Add a Link Annotation -----
-            // Define the rectangle area for the link (coordinates in points)
-            Aspose.Pdf.Rectangle linkRect = new Aspose.Pdf.Rectangle(100, 700, 200, 750);
+            // ---------- Add a Link Annotation ----------
+            // Define the rectangle (llx, lly, urx, ury) in points
+            Aspose.Pdf.Rectangle linkRect = new Aspose.Pdf.Rectangle(100, 700, 300, 750);
 
-            // Create the link annotation on the page
+            // Create a link that points to an external URL
             LinkAnnotation link = new LinkAnnotation(page, linkRect);
-
-            // Example action: go to page 2 (if it exists)
-            if (doc.Pages.Count >= 2)
-                link.Action = new GoToAction(doc.Pages[2]);
-
-            // Add the link annotation to the page
+            link.Action = new GoToURIAction("https://example.com");
+            // LinkAnnotation has no Title property; use Contents for visible text if needed
+            link.Contents = "Example Link";
+            link.Border = new Border(link) { Width = 1 };
             page.Annotations.Add(link);
 
-            // ----- Add an extra Text Annotation -----
+            // ---------- Add an extra Text Annotation ----------
             Aspose.Pdf.Rectangle textRect = new Aspose.Pdf.Rectangle(100, 600, 300, 650);
-            TextAnnotation txtAnn = new TextAnnotation(page, textRect);
-            txtAnn.Title = "Note";
-            txtAnn.Contents = "This is an extra text annotation.";
-            txtAnn.Open = true;
-            txtAnn.Icon = TextIcon.Note;
-            page.Annotations.Add(txtAnn);
+            TextAnnotation textAnn = new TextAnnotation(page, textRect);
+            textAnn.Title    = "Note";
+            textAnn.Contents = "This is a text annotation.";
+            textAnn.Open     = true;
+            textAnn.Icon     = TextIcon.Note;
+            page.Annotations.Add(textAnn);
 
-            // ----- Retrieve contents of the Link Annotation -----
-            // For a GoToAction we can read the destination page number by casting to a concrete destination type
-            if (link.Action is GoToAction goTo)
+            // ---------- Retrieve contents of the Link Annotation ----------
+            foreach (Annotation ann in page.Annotations)
             {
-                // The Destination property is of type IAppointment; cast to a concrete explicit destination
-                var xyzDest = goTo.Destination as XYZExplicitDestination;
-                if (xyzDest != null)
+                if (ann is LinkAnnotation linkAnn && linkAnn.Action is GoToURIAction uriAct)
                 {
-                    Console.WriteLine($"Link annotation points to page {xyzDest.PageNumber}");
+                    Console.WriteLine($"Link annotation URI: {uriAct.URI}");
                 }
-                else
-                {
-                    Console.WriteLine("Link annotation uses a non‑XYZ destination type.");
-                }
-            }
-            else if (link.Action is GoToURIAction uri)
-            {
-                Console.WriteLine($"Link annotation points to URI: {uri.URI}");
             }
 
             // Save the modified PDF

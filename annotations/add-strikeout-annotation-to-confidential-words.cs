@@ -1,9 +1,9 @@
 // Add StrikeOut Annotations to Confidential Words in PDF
 //
-// Demonstrates how to locate the word 'confidential' in a PDF using TextFragmentAbsorber and apply
-// a strike‑out annotation to each occurrence, then save the modified document.
+// Shows how to use TextFragmentAbsorber to find each occurrence of a specific word and apply a
+// StrikeOutAnnotation to it, then save the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
         const string searchWord = "confidential";
 
@@ -25,32 +25,30 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Extract all text fragments from the whole document
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
-            doc.Pages.Accept(absorber);
+            // Extract text fragments to obtain position information
+            TextFragmentAbsorber fragmentAbsorber = new TextFragmentAbsorber();
+            doc.Pages.Accept(fragmentAbsorber);
 
-            foreach (TextFragment fragment in absorber.TextFragments)
+            // Iterate over all fragments and add a strike‑out annotation
+            // for each occurrence of the target word (case‑insensitive)
+            foreach (TextFragment fragment in fragmentAbsorber.TextFragments)
             {
-                // Case‑insensitive search for the target word
-                if (fragment.Text != null &&
-                    fragment.Text.IndexOf(searchWord, StringComparison.OrdinalIgnoreCase) >= 0)
+                if (string.Equals(fragment.Text, searchWord, StringComparison.OrdinalIgnoreCase))
                 {
-                    // The page that contains the fragment
-                    Page page = fragment.Page;
-
-                    // Bounding rectangle of the fragment
+                    // The fragment provides its bounding rectangle
+                    // Use fully qualified type to avoid ambiguity with System.Drawing.Rectangle
                     Aspose.Pdf.Rectangle rect = fragment.Rectangle;
 
-                    // Create a strike‑out annotation and attach it to the page
-                    StrikeOutAnnotation strike = new StrikeOutAnnotation(page, rect);
-                    page.Annotations.Add(strike);
+                    // Create the strike‑out annotation on the page where the fragment resides
+                    StrikeOutAnnotation strike = new StrikeOutAnnotation(fragment.Page, rect);
+                    fragment.Page.Annotations.Add(strike);
                 }
             }
 
-            // Save the modified PDF
+            // Save the modified PDF (no special SaveOptions needed for PDF output)
             doc.Save(outputPath);
         }
 

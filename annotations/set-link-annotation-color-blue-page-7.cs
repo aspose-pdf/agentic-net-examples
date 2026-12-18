@@ -1,9 +1,9 @@
 // Set Link Annotation Color to Blue on Page 7
 //
-// Loads a PDF, finds the first LinkAnnotation on page 7, changes its color to blue, and saves the
-// modified document.
+// The example loads a PDF, locates the first LinkAnnotation on page 7, changes its color to blue,
+// and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,19 +26,18 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 7 pages (Aspose.Pdf uses 1‑based indexing)
+            // Aspose.Pdf uses 1‑based page indexing; page 7 is accessed with index 7
             if (doc.Pages.Count < 7)
             {
-                Console.Error.WriteLine("Document does not contain page 7.");
+                Console.Error.WriteLine("The document has fewer than 7 pages.");
                 return;
             }
 
-            // Get page 7
-            Page page = doc.Pages[7];
+            Page page7 = doc.Pages[7];
 
-            // Find the first LinkAnnotation on the page
+            // Find the first LinkAnnotation on page 7
             LinkAnnotation linkAnno = null;
-            foreach (Annotation anno in page.Annotations)
+            foreach (Annotation anno in page7.Annotations)
             {
                 if (anno is LinkAnnotation la)
                 {
@@ -50,11 +49,12 @@ class Program
             if (linkAnno == null)
             {
                 Console.Error.WriteLine("No LinkAnnotation found on page 7.");
-                return;
             }
-
-            // Set the annotation color to blue using Aspose.Pdf.Color (cross‑platform)
-            linkAnno.Color = Aspose.Pdf.Color.Blue;
+            else
+            {
+                // Set the annotation color to blue using Aspose.Pdf.Color (cross‑platform)
+                linkAnno.Color = Aspose.Pdf.Color.Blue;
+            }
 
             // Save the modified PDF
             doc.Save(outputPath);

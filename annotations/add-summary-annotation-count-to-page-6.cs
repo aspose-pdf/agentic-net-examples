@@ -1,13 +1,13 @@
-// Add Summary FreeTextAnnotation with Annotation Count to Page 6
+// Add Summary FreeTextAnnotation to Page Six
 //
-// The example loads a PDF, counts the existing annotations on page six, creates a
-// FreeTextAnnotation summarizing that count, adds it to the page, and saves the document.
+// The example opens a PDF, retrieves page six, counts its existing annotations, adds a
+// FreeTextAnnotation summarizing that count, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Drawing;
+using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -24,54 +24,42 @@ class Program
             return;
         }
 
-        try
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Ensure the document has at least six pages (1‑based indexing)
+            if (doc.Pages.Count < 6)
             {
-                // Verify that the document has at least six pages (1‑based indexing)
-                if (doc.Pages.Count < 6)
-                {
-                    Console.Error.WriteLine("Document has fewer than 6 pages.");
-                    return;
-                }
-
-                // Retrieve page six
-                Page pageSix = doc.Pages[6];
-
-                // Count existing annotations on page six
-                int annotationCount = pageSix.Annotations.Count;
-
-                // Define the rectangle that will contain the summary FreeTextAnnotation
-                // (left, bottom, right, top)
-                Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 400, 550);
-
-                // Create a DefaultAppearance – this defines the font and the text colour
-                DefaultAppearance appearance = new DefaultAppearance("Arial", 12f, System.Drawing.Color.Black);
-
-                // Construct the FreeTextAnnotation with the required parameters
-                FreeTextAnnotation summary = new FreeTextAnnotation(pageSix, rect, appearance)
-                {
-                    Contents = $"Page 6 contains {annotationCount} annotation(s).",
-                    // Background colour of the annotation
-                    Color = Aspose.Pdf.Color.LightYellow
-                };
-
-                // Add a simple border (Width expects an int)
-                summary.Border = new Border(summary) { Width = 1 };
-
-                // Add the annotation to the page
-                pageSix.Annotations.Add(summary);
-
-                // Save the modified document
-                doc.Save(outputPath);
+                Console.Error.WriteLine("Document contains fewer than 6 pages.");
+                return;
             }
 
-            Console.WriteLine($"Document saved to '{outputPath}'.");
+            // Retrieve page six
+            Page pageSix = doc.Pages[6];
+
+            // Count existing annotations on page six
+            int annotationCount = pageSix.Annotations.Count;
+
+            // Define rectangle for the new FreeTextAnnotation (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+
+            // Create the DefaultAppearance required by FreeTextAnnotation
+            var appearance = new DefaultAppearance("Arial", 12, System.Drawing.Color.Black);
+
+            // Create the summary FreeTextAnnotation (page, rectangle, appearance)
+            FreeTextAnnotation summary = new FreeTextAnnotation(pageSix, rect, appearance)
+            {
+                Title = "Summary",
+                Contents = $"Total annotations on this page: {annotationCount}",
+                Color = Aspose.Pdf.Color.LightYellow // background colour of the annotation
+            };
+
+            // Add the annotation to the page
+            pageSix.Annotations.Add(summary);
+
+            // Save the modified document
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Document saved to '{outputPath}'.");
     }
 }

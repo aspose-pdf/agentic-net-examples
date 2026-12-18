@@ -1,13 +1,12 @@
-// Extract Embedded Media from RichMedia Annotations
+// Extract Embedded Media from RichMedia Annotations on a PDF Page
 //
-// Loads a PDF, locates RichMediaAnnotation objects on a specific page, and extracts each embedded
-// media stream to separate files on disk.
+// The example loads a PDF, accesses page 16, finds RichMediaAnnotation objects and extracts their
+// embedded media streams to separate files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
@@ -16,110 +15,99 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "ExtractedMedia";
+        const string inputPath = "input.pdf";
+        const string outputDir = "ExtractedMedia";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
         // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        using (Document doc = new Document(inputPath))
         {
-            // Page indexing in Aspose.Pdf is 1‑based
-            const int targetPageNumber = 16;
-            if (targetPageNumber > pdfDoc.Pages.Count)
+            // Pages are 1‑based; verify that page 16 exists
+            if (doc.Pages.Count < 16)
             {
-                Console.Error.WriteLine($"PDF has only {pdfDoc.Pages.Count} pages. Page {targetPageNumber} does not exist.");
+                Console.WriteLine("The PDF contains fewer than 16 pages.");
                 return;
             }
 
-            Page page = pdfDoc.Pages[targetPageNumber];
+            // Retrieve page 16
+            Page page = doc.Pages[16];
 
-            int annotationIndex = 0;
+            int mediaIndex = 0;
+
+            // Iterate over all annotations on the page
             foreach (Annotation annot in page.Annotations)
             {
-                // Filter only RichMediaAnnotation objects
+                // Process only RichMediaAnnotation objects
                 if (annot is RichMediaAnnotation richMedia)
                 {
-                    annotationIndex++;
+                    ExtractRichMediaAssets(richMedia, ref mediaIndex, outputDir);
+                }
+            }
 
-                    // Use reflection to obtain RichMediaContent (may not exist in older versions)
-                    PropertyInfo richMediaContentProp = typeof(RichMediaAnnotation).GetProperty("RichMediaContent", BindingFlags.Public | BindingFlags.Instance);
-                    if (richMediaContentProp == null)
+            if (mediaIndex == 0)
+                Console.WriteLine("No RichMediaAnnotation objects found on page 16.");
+        }
+    }
+
+    private static void ExtractRichMediaAssets(RichMediaAnnotation richMedia, ref int mediaIndex, string outputDir)
+    {
+        // Use reflection to avoid compile‑time dependency on RichMediaContent / RichMediaAsset types
+        PropertyInfo contentProp = typeof(RichMediaAnnotation).GetProperty("RichMediaContent");
+        if (contentProp == null)
+            return; // The current Aspose.Pdf version does not expose RichMediaContent
+
+        object richMediaContent = contentProp.GetValue(richMedia);
+        if (richMediaContent == null)
+            return;
+
+        // Get the Assets collection (IEnumerable) from RichMediaContent
+        PropertyInfo assetsProp = richMediaContent.GetType().GetProperty("Assets");
+        if (assetsProp == null)
+            return;
+
+        var assets = assetsProp.GetValue(richMediaContent) as System.Collections.IEnumerable;
+        if (assets == null)
+            return;
+
+        foreach (object asset in assets)
+        {
+            // Each asset should have a Data property (byte[]) and a File property (with FileName)
+            PropertyInfo dataProp = asset.GetType().GetProperty("Data");
+            PropertyInfo fileProp = asset.GetType().GetProperty("File");
+            if (dataProp == null)
+                continue;
+
+            byte[] data = dataProp.GetValue(asset) as byte[];
+            if (data == null || data.Length == 0)
+                continue;
+
+            string ext = ".bin";
+            if (fileProp != null)
+            {
+                object fileObj = fileProp.GetValue(asset);
+                if (fileObj != null)
+                {
+                    PropertyInfo fileNameProp = fileObj.GetType().GetProperty("FileName");
+                    if (fileNameProp != null)
                     {
-                        Console.WriteLine($"RichMediaAnnotation #{annotationIndex} does not expose RichMediaContent in this Aspose.Pdf version.");
-                        continue;
-                    }
-
-                    object richMediaContent = richMediaContentProp.GetValue(richMedia);
-                    if (richMediaContent == null)
-                    {
-                        Console.WriteLine($"RichMediaAnnotation #{annotationIndex} has no RichMediaContent instance.");
-                        continue;
-                    }
-
-                    // EmbeddedFiles property on RichMediaContent
-                    PropertyInfo embeddedFilesProp = richMediaContent.GetType().GetProperty("EmbeddedFiles", BindingFlags.Public | BindingFlags.Instance);
-                    if (embeddedFilesProp == null)
-                    {
-                        Console.WriteLine($"RichMediaAnnotation #{annotationIndex} RichMediaContent does not expose EmbeddedFiles.");
-                        continue;
-                    }
-
-                    var embeddedFiles = embeddedFilesProp.GetValue(richMediaContent) as System.Collections.IEnumerable;
-                    if (embeddedFiles == null)
-                    {
-                        Console.WriteLine($"RichMediaAnnotation #{annotationIndex} contains no embedded files.");
-                        continue;
-                    }
-
-                    int fileIndex = 0;
-                    foreach (var embeddedFileObj in embeddedFiles)
-                    {
-                        fileIndex++;
-
-                        // Retrieve Name and Data via reflection
-                        Type efType = embeddedFileObj.GetType();
-                        PropertyInfo nameProp = efType.GetProperty("Name", BindingFlags.Public | BindingFlags.Instance);
-                        PropertyInfo dataProp = efType.GetProperty("Data", BindingFlags.Public | BindingFlags.Instance);
-
-                        string name = nameProp?.GetValue(embeddedFileObj) as string;
-                        byte[] data = dataProp?.GetValue(embeddedFileObj) as byte[];
-
-                        // Determine a safe file name
-                        string baseName = !string.IsNullOrEmpty(name)
-                            ? name
-                            : $"annotation{annotationIndex}_file{fileIndex}";
-
-                        // Replace invalid characters
-                        string safeName = Path.GetInvalidFileNameChars()
-                                            .Aggregate(baseName, (current, c) => current.Replace(c, '_'));
-
-                        string outputPath = Path.Combine(outputFolder, safeName);
-
-                        if (data != null && data.Length > 0)
-                        {
-                            File.WriteAllBytes(outputPath, data);
-                            Console.WriteLine($"Saved embedded media to: {outputPath}");
-                        }
-                        else
-                        {
-                            Console.WriteLine($"Embedded file '{safeName}' has no data.");
-                        }
+                        string fileName = fileNameProp.GetValue(fileObj) as string;
+                        if (!string.IsNullOrEmpty(fileName))
+                            ext = Path.GetExtension(fileName);
                     }
                 }
             }
 
-            if (annotationIndex == 0)
-            {
-                Console.WriteLine($"No RichMediaAnnotation objects found on page {targetPageNumber}.");
-            }
+            string outPath = Path.Combine(outputDir, $"Page16_Media_{++mediaIndex}{ext}");
+            File.WriteAllBytes(outPath, data);
+            Console.WriteLine($"Extracted media to: {outPath}");
         }
     }
 }

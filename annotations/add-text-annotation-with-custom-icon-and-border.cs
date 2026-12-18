@@ -1,9 +1,9 @@
 // Add Text Annotation with Custom Icon and Border to PDF Page
 //
-// Demonstrates how to add a TextAnnotation to a specific PDF page, configure a custom icon, color,
-// and border style, and then save the modified document using Aspose.Pdf.
+// Demonstrates how to add a TextAnnotation with a custom icon and a custom border to the sixth page
+// of a PDF document and save the changes.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,17 +19,17 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Open the PDF inside a using block for deterministic disposal
+        // Wrap Document in a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
             // Ensure the document has at least six pages
             if (doc.Pages.Count < 6)
             {
-                Console.Error.WriteLine("The document does not contain a page 6.");
+                Console.Error.WriteLine("The document does not contain page 6.");
                 return;
             }
 
@@ -42,16 +42,18 @@ class Program
             // Create the TextAnnotation with the rectangle
             TextAnnotation annotation = new TextAnnotation(pageSix, rect)
             {
-                Title    = "Note Title",                     // optional title
+                Title    = "Note Title",
                 Contents = "This is a custom text annotation with a custom icon and border.",
-                Open     = true,                             // annotation window open by default
-                Icon     = TextIcon.Comment                  // custom icon (e.g., Comment)
+                Open     = true,
+                // Choose a built‑in icon (e.g., Comment, Key, Note, etc.)
+                Icon     = TextIcon.Comment,
+                // Set the border colour (the Border class does not expose a colour property)
+                Color    = Aspose.Pdf.Color.Black
             };
 
-            // Set the border color via the annotation's Color property
-            annotation.Color = Aspose.Pdf.Color.Red;
-            // Set custom border: solid style, width 2
-            annotation.Border = new Border(annotation) { Width = 2, Style = BorderStyle.Solid };
+            // Set custom border: solid black line, width 2
+            // Border requires the parent annotation in its constructor
+            annotation.Border = new Border(annotation) { Width = 2 };
 
             // Add the annotation to the page's annotation collection
             pageSix.Annotations.Add(annotation);

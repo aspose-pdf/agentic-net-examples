@@ -1,9 +1,9 @@
-// Add GoTo Link Annotation to PDF
+// Add Link Annotation with GoTo Action to PDF
 //
-// Demonstrates loading a PDF, creating an XYZ explicit destination on page 2, adding a
-// LinkAnnotation with a GoToAction on page 1, and saving the modified document.
+// Demonstrates loading a PDF, creating a link annotation on the first page that navigates to page 2
+// using an XYZ explicit destination, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,45 +26,32 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least two pages (Aspose.Pdf uses 1‑based indexing)
+            // Verify that the document has at least two pages (page 2 will be the target)
             if (doc.Pages.Count < 2)
             {
                 Console.Error.WriteLine("The document must contain at least two pages.");
                 return;
             }
 
-            // Page 2 will be the destination of the link
-            Page destinationPage = doc.Pages[2];
+            // Define the clickable rectangle on page 1 (coordinates: llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Create an XYZ explicit destination:
-            // left = NaN, top = NaN keep current position,
-            // zoom = 0 means default zoom level.
-            XYZExplicitDestination xyzDest = new XYZExplicitDestination(
-                destinationPage,
-                double.NaN,
-                double.NaN,
-                0);
+            // Create a link annotation that points to the rectangle area on page 1
+            // NOTE: LinkAnnotation requires the owning Page and the rectangle.
+            LinkAnnotation link = new LinkAnnotation(doc.Pages[1], rect);
 
-            // Use the constructor that accepts a destination (avoids obsolete parameterless ctor)
-            GoToAction goTo = new GoToAction(xyzDest);
+            // Destination: page 2, default zoom (zoom = 0), top‑left corner (0,0)
+            XYZExplicitDestination destination = new XYZExplicitDestination(2, 0, 0, 0);
+            GoToAction goTo = new GoToAction(destination);
+            link.Action = goTo;
 
-            // Define the rectangle area on the source page (page 1) where the link will appear
-            // Fully qualify Rectangle to avoid ambiguity with System.Drawing.Rectangle
-            Aspose.Pdf.Rectangle linkRect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-
-            // Create the link annotation (requires source page and rectangle) and assign the action
-            LinkAnnotation link = new LinkAnnotation(doc.Pages[1], linkRect)
-            {
-                Action = goTo
-            };
-
-            // Add the annotation to page 1
+            // Add the annotation to the first page
             doc.Pages[1].Annotations.Add(link);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with link annotation to '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

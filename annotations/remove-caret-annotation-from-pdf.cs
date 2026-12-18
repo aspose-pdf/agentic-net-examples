@@ -1,9 +1,9 @@
 // Remove Specific Caret Annotation from PDF
 //
-// Shows how to load a PDF, locate a CaretAnnotation titled "Obsolete" on a given page, delete it,
-// and save the modified document.
+// Demonstrates loading a PDF, locating a CaretAnnotation with a given title on a specific page,
+// removing it, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,28 +23,44 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load PDF with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Aspose.Pdf uses 1‑based page indexing
+            // Ensure the document has at least two pages (1‑based indexing)
+            if (doc.Pages.Count < 2)
+            {
+                Console.Error.WriteLine("Document has fewer than 2 pages.");
+                return;
+            }
+
             Page page = doc.Pages[2];
 
-            // Iterate through annotations to find the CaretAnnotation titled "Obsolete"
-            for (int i = 0; i < page.Annotations.Count; i++)
+            // Locate the CaretAnnotation titled "Obsolete"
+            Annotation toRemove = null;
+            foreach (Annotation annot in page.Annotations)
             {
-                Annotation annot = page.Annotations[i];
                 if (annot is CaretAnnotation caret && caret.Title == "Obsolete")
                 {
-                    // Remove the annotation from the collection
-                    page.Annotations.Delete(i);
-                    break; // Assuming only one such annotation exists
+                    toRemove = caret;
+                    break;
                 }
             }
 
-            // Save the modified document
+            // Remove the annotation if it was found
+            if (toRemove != null)
+            {
+                page.Annotations.Remove(toRemove);
+                Console.WriteLine("Obsolete caret annotation removed.");
+            }
+            else
+            {
+                Console.WriteLine("No matching caret annotation found on page 2.");
+            }
+
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Caret annotation removed and saved to '{outputPath}'.");
+        Console.WriteLine($"Document saved to '{outputPath}'.");
     }
 }

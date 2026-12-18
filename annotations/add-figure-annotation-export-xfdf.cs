@@ -1,9 +1,9 @@
-// Add Figure Annotation and Export to XFDF
+// Export Figure Annotation to XFDF and Save PDF
 //
-// Demonstrates loading a PDF, adding a square (figure) annotation, exporting all annotations to
-// XFDF via a MemoryStream, and saving the modified PDF.
+// Loads a PDF, adds a square figure annotation, exports all annotations to XFDF using a
+// MemoryStream, and saves the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,42 +24,38 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Add a simple figure annotation (Square) on the first page
+            Page page = doc.Pages[1]; // 1‑based indexing
+            // Define the annotation rectangle (llx, lly, urx, ury)
+            Rectangle rect = new Rectangle(100, 500, 300, 700);
+            SquareAnnotation squareAnno = new SquareAnnotation(page, rect)
             {
-                // Add a SquareAnnotation (used as a generic figure annotation) to the first page
-                Page page = doc.Pages[1];
-                // Fully qualified Rectangle to avoid ambiguity with System.Drawing
-                Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-                SquareAnnotation figure = new SquareAnnotation(page, rect)
-                {
-                    // Use Contents to store a description; AlternativeText does not exist on SquareAnnotation
-                    Contents = "Sample figure annotation"
-                };
-                page.Annotations.Add(figure);
+                Color = Color.Red,
+                InteriorColor = Color.FromRgb(1.0, 0.9, 0.9),
+                Contents = "Sample figure annotation"
+            };
+            // Optional: set border width/style
+            squareAnno.Border = new Border(squareAnno) { Width = 2, Style = BorderStyle.Solid };
+            page.Annotations.Add(squareAnno);
 
-                // Export all annotations (including the figure) to XFDF using a MemoryStream
-                using (MemoryStream xfdfStream = new MemoryStream())
-                {
-                    // Direct export to XFDF – no XfdfExportOptions class required
-                    doc.ExportAnnotationsToXfdf(xfdfStream);
+            // Export all annotations (including the figure) to XFDF using a MemoryStream
+            using (MemoryStream ms = new MemoryStream())
+            {
+                // ExportAnnotationsToXfdf writes XFDF content to the provided stream
+                doc.ExportAnnotationsToXfdf(ms);
 
-                    // Retrieve the XFDF content as a UTF‑8 string
-                    string xfdfContent = Encoding.UTF8.GetString(xfdfStream.ToArray());
-                    Console.WriteLine("XFDF export:");
-                    Console.WriteLine(xfdfContent);
-                }
-
-                // Save the modified PDF
-                doc.Save(outputPath);
-                Console.WriteLine($"PDF saved to '{outputPath}'.");
+                // Retrieve the XFDF content as a string
+                string xfdfContent = Encoding.UTF8.GetString(ms.ToArray());
+                Console.WriteLine("XFDF export:");
+                Console.WriteLine(xfdfContent);
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+
+            // Save the modified PDF
+            doc.Save(outputPath);
+            Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
         }
     }
 }

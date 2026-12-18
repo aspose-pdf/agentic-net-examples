@@ -1,52 +1,62 @@
-// Add FreeText Annotation with Default Appearance to PDF
+// Add FreeText Annotation with Custom Appearance to PDF
 //
-// Demonstrates how to create a FreeTextAnnotation, set its DefaultAppearance (font name, size,
-// color), add it to a PDF page, and save the document using Aspose.Pdf.
+// Demonstrates how to create a FreeTextAnnotation, set its DefaultAppearance (font, size, color),
+// configure border and background, add it to a page, and save the PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing; // for System.Drawing.Color used in DefaultAppearance
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";   // existing PDF or will be created if missing
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
 
-        // Ensure the input file exists; if not, create a simple one-page PDF
         if (!File.Exists(inputPath))
         {
-            using (Document tempDoc = new Document())
-            {
-                tempDoc.Pages.Add(); // add a blank page
-                tempDoc.Save(inputPath);
-            }
+            Console.Error.WriteLine($"File not found: {inputPath}");
+            return;
         }
 
-        // Open the PDF, add a FreeTextAnnotation, and save
+        // Open the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Choose the first page (pages are 1‑based)
+            // Ensure the document has at least one page
+            if (doc.Pages.Count == 0)
+            {
+                Console.Error.WriteLine("The document contains no pages.");
+                return;
+            }
+
+            // Get the first page (1‑based indexing)
             Page page = doc.Pages[1];
 
-            // Define the rectangle where the annotation will appear (llx, lly, urx, ury)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 600, 400, 650);
+            // Define the rectangle where the free‑text annotation will appear
+            // (lower‑left X, lower‑left Y, upper‑right X, upper‑right Y)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Build the DefaultAppearance (font name, size, color). Use System.Drawing.Color.
-            DefaultAppearance appearance = new DefaultAppearance("Helv", 12, System.Drawing.Color.Black);
+            // Build the DefaultAppearance object (font name, size, colour)
+            // DefaultAppearance expects System.Drawing.Color, so we fully qualify it.
+            DefaultAppearance appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Blue);
 
-            // Create the FreeTextAnnotation with the required appearance
-            FreeTextAnnotation freeText = new FreeTextAnnotation(page, rect, appearance);
+            // Create the FreeTextAnnotation with the required DefaultAppearance
+            FreeTextAnnotation freeText = new FreeTextAnnotation(page, rect, appearance)
+            {
+                Contents = "Sample free‑text annotation",
+                // Background fill colour – this property uses Aspose.Pdf.Color, so fully qualify.
+                Color = Aspose.Pdf.Color.LightGray
+            };
 
-            // Set the visible text of the annotation
-            freeText.Contents = "Sample free‑text annotation";
+            // Set the border – the Border constructor requires the parent annotation
+            freeText.Border = new Border(freeText) { Width = 1 };
 
-            // Add the annotation to the page
+            // Add the annotation to the page's annotation collection
             page.Annotations.Add(freeText);
 
             // Save the modified PDF

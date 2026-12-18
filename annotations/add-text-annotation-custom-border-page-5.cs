@@ -1,9 +1,9 @@
-// Add Text Annotation with Custom Border to Page 5
+// Add Text Annotation with Custom Border to PDF Page
 //
-// Loads a PDF, creates a TextAnnotation on page 5 with a red border of custom width, and saves the
-// updated document.
+// Demonstrates how to place a TextAnnotation on page five of a PDF, set a custom red border color
+// and width, and save the modified document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,48 +23,40 @@ class Program
             return;
         }
 
-        try
+        // Open the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Ensure the document has at least five pages
+            if (doc.Pages.Count < 5)
             {
-                if (doc.Pages.Count < 5)
-                {
-                    Console.Error.WriteLine("Document contains fewer than 5 pages.");
-                    return;
-                }
-
-                Page page = doc.Pages[5];
-
-                // Define annotation rectangle (lower‑left x/y, upper‑right x/y)
-                Rectangle rect = new Rectangle(100, 500, 300, 550);
-
-                // Create the TextAnnotation
-                TextAnnotation txtAnn = new TextAnnotation(page, rect)
-                {
-                    Title = "Note",
-                    Contents = "Custom border annotation on page 5.",
-                    Open = true,
-                    Icon = TextIcon.Note
-                };
-
-                // Set border colour via the annotation's Color property (Border has no Color property)
-                txtAnn.Color = Color.Red;
-
-                // Set custom border width – Border requires the parent annotation instance
-                txtAnn.Border = new Border(txtAnn) { Width = 2 };
-
-                // Add the annotation to the page's annotation collection
-                page.Annotations.Add(txtAnn);
-
-                // Save the modified PDF
-                doc.Save(outputPath);
+                Console.Error.WriteLine("The document does not contain a page 5.");
+                return;
             }
 
-            Console.WriteLine($"Annotation added and saved to '{outputPath}'.");
+            // Define the rectangle where the annotation will appear (llx, lly, urx, ury)
+            Rectangle rect = new Rectangle(100, 500, 300, 550);
+
+            // Create the TextAnnotation on page 5
+            TextAnnotation annotation = new TextAnnotation(doc.Pages[5], rect)
+            {
+                Title    = "Note Title",
+                Contents = "This is a custom text annotation with a red border.",
+                Open     = true,
+                Icon     = TextIcon.Note,
+                // Border (stroke) colour – the Border class itself has no Color property
+                Color    = Aspose.Pdf.Color.FromRgb(1.0, 0.0, 0.0) // red
+            };
+
+            // Set custom border width (the colour is taken from the annotation's Color property)
+            annotation.Border = new Border(annotation) { Width = 2 };
+
+            // Add the annotation to the page's annotation collection
+            doc.Pages[5].Annotations.Add(annotation);
+
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Text annotation added to page 5 and saved as '{outputPath}'.");
     }
 }

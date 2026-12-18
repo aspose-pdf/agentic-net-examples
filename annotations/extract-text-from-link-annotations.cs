@@ -1,13 +1,12 @@
 // Extract Text from Link Annotations in PDF
 //
-// Loads a PDF, iterates through each page's link annotations, extracts the text inside the
-// annotation rectangle using TextAbsorber, and saves the results to a text file.
+// Loads a PDF, iterates through its pages to find LinkAnnotation objects, extracts the text inside
+// each annotation's rectangle using TextAbsorber, and writes the results to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Text;
@@ -16,57 +15,55 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "extracted_links.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "extracted_links.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        StringBuilder sb = new StringBuilder();
-
-        using (Document doc = new Document(inputPath))
+        // Load PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Pages are 1‑based
-            for (int i = 1; i <= doc.Pages.Count; i++)
+            // Open a StreamWriter to write extracted texts
+            using (StreamWriter writer = new StreamWriter(outputTxt, false))
             {
-                Page page = doc.Pages[i];
-
-                // Iterate all annotations on the page
-                foreach (Annotation annot in page.Annotations)
+                // Pages are 1‑based in Aspose.Pdf
+                for (int i = 1; i <= doc.Pages.Count; i++)
                 {
-                    if (annot is LinkAnnotation link)
+                    Page page = doc.Pages[i];
+
+                    // Iterate all annotations on the page
+                    foreach (Annotation annot in page.Annotations)
                     {
-                        // Rectangle of the link annotation (fully qualified to avoid ambiguity)
-                        Aspose.Pdf.Rectangle rect = link.Rect;
-
-                        // TextAbsorber limited to the annotation rectangle
-                        TextAbsorber absorber = new TextAbsorber();
-                        // TextSearchOptions now requires a bool argument (e.g., search in annotations)
-                        absorber.TextSearchOptions = new TextSearchOptions(true)
+                        // Process only LinkAnnotation objects
+                        if (annot is LinkAnnotation link)
                         {
-                            Rectangle = rect
-                        };
+                            // The bounding rectangle of a link annotation is available via the Rect property
+                            Aspose.Pdf.Rectangle rect = link.Rect;
 
-                        // Extract text from the page region
-                        page.Accept(absorber);
-                        string extracted = absorber.Text?.Trim();
+                            // Configure TextAbsorber to extract text only inside the rectangle
+                            TextAbsorber absorber = new TextAbsorber();
+                            absorber.TextSearchOptions = new TextSearchOptions(rect);
 
-                        if (!string.IsNullOrEmpty(extracted))
-                        {
-                            sb.AppendLine($"Page {i}, Link at [{rect.LLX}, {rect.LLY}, {rect.URX}, {rect.URY}]:");
-                            sb.AppendLine(extracted);
-                            sb.AppendLine(); // separator
+                            // Apply absorber to the page
+                            page.Accept(absorber);
+
+                            string extracted = absorber.Text?.Trim();
+                            if (!string.IsNullOrEmpty(extracted))
+                            {
+                                writer.WriteLine($"Page {i}, Link at [{rect.LLX}, {rect.LLY}, {rect.URX}, {rect.URY}]:");
+                                writer.WriteLine(extracted);
+                                writer.WriteLine(); // separate entries
+                            }
                         }
                     }
                 }
             }
         }
 
-        // Save all extracted texts to a .txt file
-        File.WriteAllText(outputPath, sb.ToString());
-        Console.WriteLine($"Extracted link texts saved to '{outputPath}'.");
+        Console.WriteLine($"Link annotation texts saved to '{outputTxt}'.");
     }
 }

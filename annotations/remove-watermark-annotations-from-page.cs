@@ -1,13 +1,13 @@
 // Remove Watermark Annotations from a Specific PDF Page
 //
-// Shows how to load a PDF with Aspose.Pdf, locate WatermarkAnnotation objects on a given page,
-// delete them, and save the modified document.
+// Demonstrates how to load a PDF with Aspose.Pdf, locate all WatermarkAnnotation objects on page
+// 17, delete them, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -15,9 +15,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const int targetPage    = 17; // 1‑based page index
+        const int targetPageNumber = 17;
 
         if (!File.Exists(inputPath))
         {
@@ -25,37 +25,44 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Ensure the document has at least 17 pages
-            if (doc.Pages.Count >= targetPage)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                Page page = doc.Pages[targetPage];
-
-                // Collect all WatermarkAnnotation objects on the page
-                List<Annotation> watermarks = new List<Annotation>();
-                foreach (Annotation annot in page.Annotations)
+                // Verify the document has at least 17 pages (Aspose.Pdf uses 1‑based indexing)
+                if (doc.Pages.Count < targetPageNumber)
                 {
-                    if (annot is WatermarkAnnotation)
-                        watermarks.Add(annot);
+                    Console.Error.WriteLine($"Document contains only {doc.Pages.Count} pages; page {targetPageNumber} does not exist.");
+                    return;
                 }
 
-                // Remove the collected watermark annotations
-                foreach (Annotation wm in watermarks)
+                // Get page 17
+                Page page = doc.Pages[targetPageNumber];
+
+                // Collect all WatermarkAnnotation objects on the page
+                List<WatermarkAnnotation> watermarks = new List<WatermarkAnnotation>();
+                foreach (Annotation annot in page.Annotations)
+                {
+                    if (annot is WatermarkAnnotation wm)
+                        watermarks.Add(wm);
+                }
+
+                // Remove each collected watermark annotation
+                foreach (WatermarkAnnotation wm in watermarks)
                 {
                     page.Annotations.Delete(wm);
                 }
-            }
-            else
-            {
-                Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages; page {targetPage} does not exist.");
+
+                // Save the modified PDF
+                doc.Save(outputPath);
             }
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+            Console.WriteLine($"All WatermarkAnnotation objects removed from page {targetPageNumber}. Saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Watermarks removed (if any) and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

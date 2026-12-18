@@ -1,12 +1,13 @@
 // Add Sticky Note Annotation and Export to XFDF
 //
-// Demonstrates how to add a text (sticky note) annotation to a PDF, save the document, and then
-// export the annotations to XFDF using a memory stream.
+// Demonstrates loading a PDF, creating a sticky‑note (text) annotation on the first page, exporting
+// all annotations to XFDF using a MemoryStream, and saving the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -14,61 +15,51 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
-        // Ensure the input PDF exists – create a minimal placeholder if it does not.
         if (!File.Exists(inputPath))
         {
-            using (var placeholder = new Document())
-            {
-                placeholder.Pages.Add();
-                placeholder.Save(inputPath);
-            }
+            Console.Error.WriteLine($"File not found: {inputPath}");
+            return;
         }
 
-        // Load the PDF and add a sticky (text) annotation
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // First page (1‑based indexing)
-            Page page = doc.Pages[1];
-
-            // Define the annotation rectangle (llx, lly, urx, ury)
-            var rect = new Rectangle(100, 500, 200, 550);
-
-            // Create a TextAnnotation (sticky note) and set its properties
-            TextAnnotation sticky = new TextAnnotation(page, rect)
+            // Create a sticky note (text) annotation on the first page
+            // Rectangle(left, bottom, right, top) – coordinates are in points
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 600);
+            // Note: TextAnnotation constructor requires the page (or document) as the first argument
+            TextAnnotation sticky = new TextAnnotation(doc.Pages[1], rect)
             {
-                Title = "Note",
-                Contents = "This is a sticky note.",
-                Icon = TextIcon.Comment, // sticky‑note icon
-                Open = true
+                // Set the visible text of the sticky note
+                Contents = "This is a sticky annotation.",
+                // Icon type for a sticky note
+                Icon = TextIcon.Note,
+                // Author name
+                Title = "Author"
             };
 
-            // Add the annotation to the page
-            page.Annotations.Add(sticky);
+            // Add the annotation to the page's annotation collection
+            doc.Pages[1].Annotations.Add(sticky);
 
-            // Save the modified PDF
+            // Export all annotations (including the sticky) to XFDF using a MemoryStream
+            using (MemoryStream xfdfStream = new MemoryStream())
+            {
+                // ExportAnnotationsToXfdf writes XFDF to the provided stream
+                doc.ExportAnnotationsToXfdf(xfdfStream);
+
+                // Retrieve the XFDF content as a UTF‑8 string
+                string xfdfContent = Encoding.UTF8.GetString(xfdfStream.ToArray());
+                Console.WriteLine("Exported XFDF:");
+                Console.WriteLine(xfdfContent);
+            }
+
+            // Save the modified PDF back to disk
             doc.Save(outputPath);
         }
 
-        // Export sticky annotations to XFDF using a MemoryStream
-        using (Document docWithSticky = new Document(outputPath))
-        using (MemoryStream xfdfStream = new MemoryStream())
-        {
-            // Export annotations to XFDF stream
-            docWithSticky.ExportAnnotationsToXfdf(xfdfStream);
-
-            // Prepare the stream for reading
-            xfdfStream.Position = 0;
-
-            // Retrieve the XFDF content as a string
-            using (StreamReader reader = new StreamReader(xfdfStream))
-            {
-                string xfdfContent = reader.ReadToEnd();
-                Console.WriteLine("XFDF content:");
-                Console.WriteLine(xfdfContent);
-            }
-        }
+        Console.WriteLine($"PDF saved with sticky annotation to '{outputPath}'.");
     }
 }
