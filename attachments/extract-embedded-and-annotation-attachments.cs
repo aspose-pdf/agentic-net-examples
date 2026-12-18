@@ -1,111 +1,107 @@
-// Extract Embedded and Annotation Attachments from PDF
+// Extract Embedded Files and File Attachment Annotations from PDF
 //
-// Shows how to load a PDF containing EmbeddedFiles and FileAttachmentAnnotation objects and save
-// all extracted attachments into a single output directory.
+// Loads a PDF, extracts both EmbeddedFile streams and files attached via FileAttachmentAnnotations,
+// and saves them to a single output folder while handling name collisions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
-class ExtractAttachments
+class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputDir    = "ExtractedAttachments";
+        const string pdfPath   = "input.pdf";
+        const string outputDir = "ExtractedAttachments";
 
-        if (!File.Exists(inputPdfPath))
+        // Verify source PDF exists
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
         // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        try
         {
-            // -----------------------------------------------------------------
-            // 1. Extract EmbeddedFiles (files stored in the PDF's EmbeddedFiles collection)
-            // -----------------------------------------------------------------
-            foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(pdfPath))
             {
-                // Use the file name supplied in the specification; fall back to a generic name
-                string fileName = !string.IsNullOrEmpty(fileSpec.Name)
-                                  ? fileSpec.Name
-                                  : "EmbeddedFile";
-
-                string safeFilePath = GetUniqueFilePath(outputDir, fileName);
-
-                // Save the embedded file's content to disk
-                using (FileStream outStream = File.Create(safeFilePath))
-                using (Stream content = fileSpec.Contents)
+                // ---------- Extract EmbeddedFiles ----------
+                foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
                 {
-                    content.CopyTo(outStream);
+                    string fileName = fileSpec.Name;
+                    string destPath = Path.Combine(outputDir, fileName);
+
+                    // Resolve name collisions by appending a numeric suffix
+                    int copyIndex = 1;
+                    while (File.Exists(destPath))
+                    {
+                        string nameOnly = Path.GetFileNameWithoutExtension(fileName);
+                        string ext      = Path.GetExtension(fileName);
+                        destPath = Path.Combine(outputDir, $"{nameOnly}_{copyIndex}{ext}");
+                        copyIndex++;
+                    }
+
+                    // Write the embedded file's contents to disk
+                    using (FileStream outStream = new FileStream(destPath, FileMode.Create, FileAccess.Write))
+                    {
+                        if (fileSpec.Contents.CanSeek)
+                            fileSpec.Contents.Position = 0;
+                        fileSpec.Contents.CopyTo(outStream);
+                    }
                 }
 
-                Console.WriteLine($"Embedded file saved: {safeFilePath}");
-            }
-
-            // -----------------------------------------------------------------
-            // 2. Extract files attached via FileAttachmentAnnotation on any page
-            // -----------------------------------------------------------------
-            // Pages are 1‑based in Aspose.Pdf
-            for (int i = 1; i <= doc.Pages.Count; i++)
-            {
-                Page page = doc.Pages[i];
-
-                foreach (Annotation annot in page.Annotations)
+                // ---------- Extract FileAttachmentAnnotations ----------
+                // Pages are 1‑based; iterate accordingly
+                for (int i = 1; i <= doc.Pages.Count; i++)
                 {
-                    if (annot is FileAttachmentAnnotation fileAnnot && fileAnnot.File != null)
+                    Page page = doc.Pages[i];
+
+                    foreach (Annotation annot in page.Annotations)
                     {
-                        FileSpecification spec = fileAnnot.File;
-
-                        // Use the file name from the specification; otherwise generate a name
-                        string fileName = !string.IsNullOrEmpty(spec.Name)
-                                          ? spec.Name
-                                          : $"Page{i}_Attachment";
-
-                        string safeFilePath = GetUniqueFilePath(outputDir, fileName);
-
-                        using (FileStream outStream = File.Create(safeFilePath))
-                        using (Stream content = spec.Contents)
+                        // Identify FileAttachmentAnnotation instances
+                        if (annot is FileAttachmentAnnotation fileAnnot)
                         {
-                            content.CopyTo(outStream);
-                        }
+                            FileSpecification fileSpec = fileAnnot.File; // correct property
+                            if (fileSpec != null)
+                            {
+                                string fileName = fileSpec.Name;
+                                string destPath = Path.Combine(outputDir, fileName);
 
-                        Console.WriteLine($"Annotation attachment saved: {safeFilePath}");
+                                // Resolve name collisions similarly
+                                int copyIndex = 1;
+                                while (File.Exists(destPath))
+                                {
+                                    string nameOnly = Path.GetFileNameWithoutExtension(fileName);
+                                    string ext      = Path.GetExtension(fileName);
+                                    destPath = Path.Combine(outputDir, $"{nameOnly}_{copyIndex}{ext}");
+                                    copyIndex++;
+                                }
+
+                                // Write the attached file's contents to disk
+                                using (FileStream outStream = new FileStream(destPath, FileMode.Create, FileAccess.Write))
+                                {
+                                    if (fileSpec.Contents.CanSeek)
+                                        fileSpec.Contents.Position = 0;
+                                    fileSpec.Contents.CopyTo(outStream);
+                                }
+                            }
+                        }
                     }
                 }
             }
+
+            Console.WriteLine($"All attachments extracted to '{outputDir}'.");
         }
-
-        Console.WriteLine("All attachments have been extracted.");
-    }
-
-    // Helper: returns a file path that does not overwrite an existing file
-    private static string GetUniqueFilePath(string directory, string fileName)
-    {
-        // Remove any characters that are invalid in file names
-        char[] invalidChars = Path.GetInvalidFileNameChars();
-        string sanitized = string.Concat(Array.FindAll(fileName.ToCharArray(), c => Array.IndexOf(invalidChars, c) < 0));
-
-        string fullPath = Path.Combine(directory, sanitized);
-        string nameOnly = Path.GetFileNameWithoutExtension(sanitized);
-        string extension = Path.GetExtension(sanitized);
-        int counter = 1;
-
-        while (File.Exists(fullPath))
+        catch (Exception ex)
         {
-            string tempFileName = $"{nameOnly}_{counter}{extension}";
-            fullPath = Path.Combine(directory, tempFileName);
-            counter++;
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
-
-        return fullPath;
     }
 }

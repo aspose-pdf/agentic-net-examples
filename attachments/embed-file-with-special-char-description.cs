@@ -1,9 +1,9 @@
-// Embed File with Special-Character Description and Verify Integrity
+// Embed File with Special Characters in Description and Verify Integrity
 //
-// Shows how to create a FileSpecification whose description contains special characters, embed the
-// file into a PDF, and reload the PDF to confirm the description is preserved.
+// The example shows how to embed a file into a PDF using Aspose.Pdf, assign a description
+// containing special characters, and then read it back to confirm the description is preserved.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,67 +13,54 @@ class Program
 {
     static void Main()
     {
-        // Paths for the generated PDF and the temporary attachment file
-        const string pdfPath = "output.pdf";
+        const string inputPdf = "input.pdf";
+        const string outputPdf = "output.pdf";
         const string attachmentPath = "sample.txt";
 
-        // Description containing a variety of special characters
-        const string description = "Special chars: äöüß € © ™ ∑ ∞";
+        // Create a simple file to embed
+        File.WriteAllText(attachmentPath, "Sample content for attachment.");
 
-        // -----------------------------------------------------------------
-        // Step 1: Create a temporary attachment file
-        // -----------------------------------------------------------------
-        File.WriteAllText(attachmentPath, "This is a sample attachment.");
+        // Description containing special characters
+        const string description = "Description with special chars: äöüß € © ™ 😊";
 
-        // -----------------------------------------------------------------
-        // Step 2: Create a new PDF, add a page, and embed the file with
-        //         the special‑character description using EmbeddedFiles
-        // -----------------------------------------------------------------
-        using (Document doc = new Document())
+        // Ensure a base PDF exists; create a minimal one if missing
+        if (!File.Exists(inputPdf))
         {
-            // Add a blank page (required before adding embedded files)
-            doc.Pages.Add();
-
-            // Create a FileSpecification for the attachment
-            var fileSpec = new FileSpecification(Path.GetFileName(attachmentPath), description)
+            using (Document doc = new Document())
             {
-                // Load the file data into the specification
-                Contents = new MemoryStream(File.ReadAllBytes(attachmentPath))
-            };
-
-            // Add the file specification to the PDF's EmbeddedFiles collection
-            doc.EmbeddedFiles.Add(fileSpec);
-
-            // Save the PDF
-            doc.Save(pdfPath);
+                doc.Pages.Add(); // add a blank page
+                doc.Save(inputPdf);
+            }
         }
 
-        // -----------------------------------------------------------------
-        // Step 3: Reload the PDF and verify that the description was saved
-        // -----------------------------------------------------------------
-        using (Document loadedDoc = new Document(pdfPath))
+        // Load the PDF, add the FileSpecification, and save
+        using (Document doc = new Document(inputPdf))
         {
-            // There should be at least one embedded file
-            if (loadedDoc.EmbeddedFiles == null || loadedDoc.EmbeddedFiles.Count == 0)
+            // Use the constructor that accepts the file path and description
+            FileSpecification fileSpec = new FileSpecification(attachmentPath, description);
+            // Set MIME type (property name is MIMEType, not MimeType)
+            fileSpec.MIMEType = "text/plain";
+
+            doc.EmbeddedFiles.Add(fileSpec);
+            doc.Save(outputPdf);
+        }
+
+        // Reload the PDF and verify the description integrity
+        using (Document doc = new Document(outputPdf))
+        {
+            if (doc.EmbeddedFiles.Count > 0)
+            {
+                // Collections in Aspose.Pdf are 1‑based
+                FileSpecification extracted = doc.EmbeddedFiles[1];
+                Console.WriteLine("Extracted Description:");
+                Console.WriteLine(extracted.Description);
+                bool integrityOk = extracted.Description == description;
+                Console.WriteLine("Description integrity: " + (integrityOk ? "OK" : "MISMATCH"));
+            }
+            else
             {
                 Console.WriteLine("No embedded files found.");
-                return;
             }
-
-            // Retrieve the first embedded file (1‑based indexing)
-            FileSpecification loadedSpec = loadedDoc.EmbeddedFiles[1];
-
-            // Compare the stored description with the original
-            bool descriptionMatches = string.Equals(loadedSpec.Description, description, StringComparison.Ordinal);
-
-            Console.WriteLine($"Original description : {description}");
-            Console.WriteLine($"Extracted description: {loadedSpec.Description}");
-            Console.WriteLine($"Integrity check      : {(descriptionMatches ? "PASS" : "FAIL")}");
         }
-
-        // -----------------------------------------------------------------
-        // Cleanup temporary files (optional)
-        // -----------------------------------------------------------------
-        try { File.Delete(attachmentPath); } catch { /* ignore */ }
     }
 }

@@ -1,9 +1,9 @@
-// Add File Attachment to PDF and Export Metadata to CSV
+// Add File Attachment to PDF and Export Attachment Metadata to CSV
 //
-// Demonstrates how to embed a file into a PDF using Aspose.Pdf, retrieve its embedded file
-// metadata, and write the information to a CSV file.
+// The example opens an existing PDF, embeds a file as an attachment using Aspose.Pdf, then reads
+// the embedded file's metadata and writes it to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,13 +13,12 @@ class Program
 {
     static void Main()
     {
-        // Paths – adjust as needed
         const string inputPdfPath = "input.pdf";
         const string attachmentPath = "attachment.txt";
         const string outputPdfPath = "output_with_attachment.pdf";
-        const string metadataCsvPath = "attachment_metadata.csv";
+        const string csvOutputPath = "attachments_metadata.csv";
 
-        // Validate input files
+        // Verify required files exist
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
@@ -31,78 +30,60 @@ class Program
             return;
         }
 
-        // Open the PDF, add the attachment, and save
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Open the PDF, add the file attachment, and save the updated PDF
+        using (Document doc = new Document(inputPdfPath))
         {
             // Create a FileSpecification for the attachment
-            // The first argument is the file to embed, the second is a description (optional)
-            FileSpecification fileSpec = new FileSpecification(attachmentPath, Path.GetFileName(attachmentPath));
-            // Optionally set modification date via Params (CreationDate is also available if needed)
-            if (fileSpec.Params != null)
-            {
-                fileSpec.Params.ModDate = DateTime.UtcNow;
-            }
-            pdfDoc.EmbeddedFiles.Add(fileSpec);
+            var fileSpec = new FileSpecification(attachmentPath, "Embedded attachment");
+            // Optionally set modification date (or any other params)
+            fileSpec.Params.ModDate = DateTime.UtcNow;
 
-            // Save the modified PDF
-            pdfDoc.Save(outputPdfPath);
+            // Add the specification to the EmbeddedFiles collection
+            doc.EmbeddedFiles.Add(fileSpec);
+
+            // Save the PDF with the new attachment
+            doc.Save(outputPdfPath);
         }
 
-        // Re-open the saved PDF to read attachment metadata
-        using (Document pdfDoc = new Document(outputPdfPath))
+        // Re‑open the PDF to read attachment metadata and export to CSV
+        using (Document doc = new Document(outputPdfPath))
+        using (var csvWriter = new StreamWriter(csvOutputPath, false))
         {
-            // Prepare CSV writer
-            using (StreamWriter csvWriter = new StreamWriter(metadataCsvPath, false))
+            // Write CSV header
+            csvWriter.WriteLine("Name,Description,CreationDate,ModificationDate,Size");
+
+            // Iterate over all embedded files (FileSpecification objects)
+            foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
             {
-                // Write CSV header
-                csvWriter.WriteLine("Name,Description,CreationDate,ModificationDate,Size");
+                string name = fileSpec.Name ?? string.Empty;
+                string description = fileSpec.Description ?? string.Empty;
+                string creationDate = FormatDate(fileSpec.Params?.CreationDate);
+                string modificationDate = FormatDate(fileSpec.Params?.ModDate);
+                long size = fileSpec.Params?.Size ?? 0;
 
-                // Iterate over all embedded files
-                foreach (FileSpecification fileSpec in pdfDoc.EmbeddedFiles)
-                {
-                    // Extract metadata, handling possible nulls
-                    string name = fileSpec.Name ?? string.Empty;
-                    string description = fileSpec.Description ?? string.Empty;
+                // Escape commas in text fields
+                description = description.Replace(",", ";");
 
-                    var paramsObj = fileSpec.Params;
-                    string creationDate = string.Empty;
-                    string modificationDate = string.Empty;
-                    string size = string.Empty;
-
-                    if (paramsObj != null)
-                    {
-                        // CreationDate and ModDate are value types (DateTime). Use MinValue check.
-                        if (paramsObj.CreationDate != DateTime.MinValue)
-                            creationDate = paramsObj.CreationDate.ToString("o"); // ISO 8601
-
-                        if (paramsObj.ModDate != DateTime.MinValue)
-                            modificationDate = paramsObj.ModDate.ToString("o");
-
-                        // Size is an int value type.
-                        size = paramsObj.Size.ToString();
-                    }
-
-                    // Escape commas in text fields
-                    name = EscapeCsv(name);
-                    description = EscapeCsv(description);
-
-                    // Write CSV line
-                    csvWriter.WriteLine($"{name},{description},{creationDate},{modificationDate},{size}");
-                }
+                csvWriter.WriteLine($"{name},{description},{creationDate},{modificationDate},{size}");
             }
         }
 
-        Console.WriteLine($"Attachment added and metadata exported to '{metadataCsvPath}'.");
+        Console.WriteLine($"Attachment added and PDF saved to '{outputPdfPath}'.");
+        Console.WriteLine($"Metadata exported to CSV at '{csvOutputPath}'.");
     }
 
-    // Helper to escape CSV fields containing commas or quotes
-    static string EscapeCsv(string field)
+    /// <summary>
+    /// Formats a DateTime value to ISO‑8601 string if the value is valid.
+    /// Aspose.Pdf returns a non‑nullable DateTime, but the default value (DateTime.MinValue)
+    /// indicates that the date is not set. This helper returns an empty string for such cases.
+    /// </summary>
+    private static string FormatDate(DateTime? date)
     {
-        if (field.Contains(",") || field.Contains("\"") || field.Contains("\n"))
-        {
-            field = field.Replace("\"", "\"\"");
-            return $"\"{field}\"";
-        }
-        return field;
+        if (!date.HasValue)
+            return string.Empty;
+        // Aspose may return DateTime.MinValue when the date is not present.
+        if (date.Value == DateTime.MinValue)
+            return string.Empty;
+        return date.Value.ToString("o"); // ISO‑8601 format
     }
 }

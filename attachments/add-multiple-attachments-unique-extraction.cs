@@ -1,9 +1,9 @@
-// Add Multiple Attachments with Same Name and Extract with Unique Names
+// Add Multiple Identical Attachments and Extract with Unique Names
 //
-// Creates a PDF, embeds several files that share the same filename, then extracts each attachment
-// and saves them with distinct generated names.
+// Demonstrates how to embed the same file multiple times in a PDF using Aspose.Pdf and then extract
+// each attachment, saving them with distinct generated filenames.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,78 +13,76 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "attachments_demo.pdf";
-        const string attachmentContent = "This is the content of the attachment.";
-        const string attachmentFileName = "sample.txt";
-        const string extractDir = "ExtractedAttachments";
+        const string sourcePdf = "source.pdf";          // existing PDF (or will be created)
+        const string attachmentFile = "sample.txt";     // file to attach multiple times
+        const string outputDir = "ExtractedAttachments"; // folder for extracted files
 
-        // Ensure the extraction directory exists
-        Directory.CreateDirectory(extractDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputDir);
 
-        // -------------------------------------------------
-        // Create a simple PDF and add multiple embedded files
-        // with identical file names.
-        // -------------------------------------------------
-        using (Document doc = new Document())
+        // Ensure the attachment file exists – create a simple placeholder if it does not
+        if (!File.Exists(attachmentFile))
         {
-            // Add a blank page (required for a valid PDF)
-            doc.Pages.Add();
-
-            // Add three embedded files that all have the same name.
-            for (int i = 0; i < 3; i++)
-            {
-                // Create a stream containing the attachment data.
-                using (MemoryStream ms = new MemoryStream())
-                using (StreamWriter writer = new StreamWriter(ms))
-                {
-                    writer.Write($"{attachmentContent} Instance {i + 1}");
-                    writer.Flush();
-                    ms.Position = 0; // Reset stream position for reading
-
-                    // Create a FileSpecification with the duplicate name.
-                    var fileSpec = new FileSpecification(attachmentFileName, $"Sample attachment instance {i + 1}");
-                    fileSpec.Contents = ms; // Assign the stream as the file content
-
-                    // Add the specification to the EmbeddedFiles collection.
-                    doc.EmbeddedFiles.Add(fileSpec);
-                }
-            }
-
-            // Save the PDF containing the embedded files.
-            doc.Save(pdfPath);
+            File.WriteAllText(attachmentFile, "This is a sample attachment file used for testing.");
         }
 
-        // -------------------------------------------------
-        // Load the PDF, extract each embedded file, and save them
-        // with distinct generated file names.
-        // -------------------------------------------------
-        using (Document doc = new Document(pdfPath))
+        // Load the PDF if it exists; otherwise create a minimal PDF
+        using (Document doc = File.Exists(sourcePdf) ? new Document(sourcePdf) : CreateEmptyPdf())
         {
+            // Add the same file as an embedded file three times
+            for (int i = 0; i < 3; i++)
+            {
+                // Use the constructor that loads the file content automatically
+                var fileSpec = new FileSpecification(attachmentFile, Path.GetFileName(attachmentFile));
+                doc.EmbeddedFiles.Add(fileSpec);
+            }
+
+            // Save the PDF that now contains the embedded files
+            const string attachedPdf = "with_attachments.pdf";
+            doc.Save(attachedPdf);
+
+            // Extract each embedded file, giving each a distinct generated name
             int counter = 1;
             foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
             {
-                // Generate a unique file name for each extracted file.
-                // Example: sample_1.txt, sample_2.txt, etc.
-                string baseName = Path.GetFileNameWithoutExtension(fileSpec.Name);
-                string extension = Path.GetExtension(fileSpec.Name);
-                string uniqueName = $"{baseName}_{counter}{extension}";
-                string outputPath = Path.Combine(extractDir, uniqueName);
+                // Guard against a null content stream (should not happen with the corrected constructor)
+                if (fileSpec?.Contents == null)
+                {
+                    Console.WriteLine($"Embedded file #{counter} has no content – skipping.");
+                    counter++;
+                    continue;
+                }
 
-                // Ensure the content stream is positioned at the start.
+                // Original embedded file name (identical for all in this example)
+                string originalName = fileSpec.Name; // e.g., "sample.txt"
+                string ext = Path.GetExtension(originalName);
+                string baseName = Path.GetFileNameWithoutExtension(originalName);
+
+                // Generate a unique file name, e.g., sample_1.txt, sample_2.txt, ...
+                string uniqueName = $"{baseName}_{counter}{ext}";
+                string outputPath = Path.Combine(outputDir, uniqueName);
+
+                // Ensure the content stream is positioned at the beginning
                 if (fileSpec.Contents.CanSeek)
                     fileSpec.Contents.Position = 0;
 
-                // Write the embedded file to disk.
+                // Write the embedded content to disk
                 using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
                 {
                     fileSpec.Contents.CopyTo(outStream);
                 }
 
-                Console.WriteLine($"Extracted attachment saved as: {outputPath}");
+                Console.WriteLine($"Extracted embedded file #{counter} to '{outputPath}'");
                 counter++;
             }
         }
+    }
 
-        Console.WriteLine("All attachments have been extracted with distinct names.");
+    // Helper method to create a minimal PDF when no source file is present
+    private static Document CreateEmptyPdf()
+    {
+        Document doc = new Document();
+        doc.Pages.Add(); // add a blank page
+        return doc;
     }
 }

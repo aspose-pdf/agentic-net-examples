@@ -1,9 +1,9 @@
-// Add and Retrieve File Attachment in PDF
+// Add File Attachment to PDF and Extract It
 //
-// Shows how to load a PDF, attach a file using FileSpecification, save the document, and then
-// retrieve the attachment from the EmbeddedFiles collection.
+// Demonstrates loading a PDF, embedding a file as an attachment using FileSpecification, saving the
+// PDF, and extracting the attachment back to disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +14,47 @@ class Program
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
-        const string attachmentFilePath = "attachment.txt";
-        const string outputPdfPath = "output_with_attachment.pdf";
+        const string attachmentPath = "sample.txt";
+        const string outputPdfPath = "output.pdf";
 
-        // Verify that the source PDF and the file to attach exist
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Source PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
-        if (!File.Exists(attachmentFilePath))
+        if (!File.Exists(attachmentPath))
         {
-            Console.Error.WriteLine($"Attachment file not found: {attachmentFilePath}");
+            Console.Error.WriteLine($"Attachment file not found: {attachmentPath}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Create a FileSpecification representing the attachment
-            // First argument: path to the file on disk
-            // Second argument: name that will appear inside the PDF
-            FileSpecification fileSpec = new FileSpecification(attachmentFilePath, Path.GetFileName(attachmentFilePath));
+            // Create a FileSpecification for the attachment.
+            // The first argument is a description (commonly the file name),
+            // the second argument can be a file path or a stream.
+            FileSpecification fileSpec = new FileSpecification(
+                Path.GetFileName(attachmentPath),
+                attachmentPath);
 
             // Add the attachment to the PDF's EmbeddedFiles collection
-            pdfDoc.EmbeddedFiles.Add(fileSpec);
+            doc.EmbeddedFiles.Add(fileSpec);
 
-            // Save the PDF with the new attachment
-            pdfDoc.Save(outputPdfPath);
+            // Save the modified PDF
+            doc.Save(outputPdfPath);
 
-            // Retrieve the first attachment using index 0 as requested
-            FileSpecification retrievedAttachment = pdfDoc.EmbeddedFiles[0];
+            // Retrieve the first attachment using the indexer
+            FileSpecification retrieved = doc.EmbeddedFiles[0];
 
-            // Display basic information about the retrieved attachment
-            Console.WriteLine($"Retrieved attachment file name: {retrievedAttachment.Name}");
-            Console.WriteLine($"Description (if any): {retrievedAttachment.Description}");
+            // Write the retrieved attachment back to disk as a demonstration
+            string extractedPath = "extracted_" + Path.GetFileName(retrieved.Name);
+            using (Stream source = retrieved.Contents)
+            using (FileStream dest = File.Create(extractedPath))
+            {
+                source.CopyTo(dest);
+            }
+            Console.WriteLine($"Attachment '{retrieved.Name}' extracted to '{extractedPath}'.");
         }
     }
 }

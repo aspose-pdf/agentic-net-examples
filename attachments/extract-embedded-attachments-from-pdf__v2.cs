@@ -1,9 +1,9 @@
 // Extract Embedded Attachments from PDF
 //
-// Loads a PDF file, iterates its EmbeddedFiles collection, and saves each attached file to a
-// specified output folder.
+// Demonstrates how to iterate the Document.EmbeddedFiles collection, retrieve each
+// FileSpecification, and save the embedded attachment to a local folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,44 +13,39 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputFolder = "Attachments";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "ExtractedAttachments";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
         // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Document.EmbeddedFiles is a collection of FileSpecification objects
+            foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
             {
-                // Iterate over all embedded files (FileSpecification objects) in the PDF
-                foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
+                // Build a safe file name (avoid path traversal)
+                string safeFileName = Path.GetFileName(fileSpec.Name ?? "attachment.bin");
+                string outputPath = Path.Combine(outputFolder, safeFileName);
+
+                // Save the embedded file to disk using the Contents stream
+                using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                using (Stream content = fileSpec.Contents)
                 {
-                    // Use only the file name part to avoid path‑traversal issues
-                    string fileName = Path.GetFileName(fileSpec.Name);
-                    string outPath = Path.Combine(outputFolder, fileName);
-
-                    // Save the embedded file by copying its Contents stream to a file on disk
-                    using (FileStream outStream = File.Create(outPath))
-                    using (Stream content = fileSpec.Contents)
-                    {
-                        content.CopyTo(outStream);
-                    }
-
-                    Console.WriteLine($"Saved attachment: {outPath}");
+                    content.CopyTo(outStream);
                 }
+
+                Console.WriteLine($"Extracted: {safeFileName} -> {outputPath}");
             }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine("All attachments have been extracted.");
     }
 }

@@ -1,9 +1,9 @@
-// Add File Attachment to PDF with Aspose.Pdf
+// Add File Attachment to PDF
 //
-// Shows how to open an existing PDF, embed a file as an attachment with a description, and save the
-// updated document using Aspose.Pdf.
+// Demonstrates how to open an existing PDF, embed a file as an attachment with a description, and
+// save the updated document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,16 +14,15 @@ class Program
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
+        const string attachmentPath = "attachment.txt";
         const string outputPdfPath = "output.pdf";
-        const string attachmentPath = "attachment.txt"; // file to embed
-        const string attachmentDescription = "Sample attachment description";
 
-        // Verify files exist
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
+
         if (!File.Exists(attachmentPath))
         {
             Console.Error.WriteLine($"Attachment file not found: {attachmentPath}");
@@ -33,17 +32,12 @@ class Program
         // Open the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPdfPath))
         {
-            // Create a FileSpecification for the attachment
-            // The constructor (string path, string description) loads the file data automatically
-            FileSpecification fileSpec = new FileSpecification(attachmentPath, attachmentDescription)
-            {
-                // Optional: set a description that will appear in PDF viewers
-                Description = attachmentDescription,
-                // Optional: set modification date
-                Params = { ModDate = DateTime.UtcNow }
-            };
+            // Create a FileSpecification for the attachment (description passed via constructor)
+            var fileSpec = new FileSpecification(attachmentPath, "Sample attachment added via Aspose.Pdf");
+            // Optional: set the modification date of the embedded file
+            fileSpec.Params.ModDate = DateTime.UtcNow;
 
-            // Add the file specification to the document's embedded files collection
+            // Add the file specification to the document's EmbeddedFiles collection
             doc.EmbeddedFiles.Add(fileSpec);
 
             // Save the updated PDF

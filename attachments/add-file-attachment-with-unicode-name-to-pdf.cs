@@ -1,9 +1,9 @@
 // Add File Attachment with Unicode Name to PDF
 //
-// Demonstrates how to embed a file into a PDF using Aspose.Pdf, set its UnicodeName property,
-// retrieve it, and save the updated document.
+// Shows how to load an existing PDF, embed a file as an attachment with a Unicode name, read the
+// UnicodeName property, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,44 +13,52 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string attachmentPath = "attachment.txt";
-        const string outputPath = "output.pdf";
+        const string inputPdfPath = "input.pdf";
+        const string attachmentFilePath = "attachment.txt";
+        const string outputPdfPath = "output.pdf";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
-        if (!File.Exists(attachmentPath))
+        if (!File.Exists(attachmentFilePath))
         {
-            Console.Error.WriteLine($"Attachment file not found: {attachmentPath}");
+            Console.Error.WriteLine($"Attachment file not found: {attachmentFilePath}");
             return;
         }
 
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Create a FileSpecification for the attachment
-            var fileSpec = new FileSpecification(Path.GetFileName(attachmentPath))
+            // Load the existing PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdfPath))
             {
-                Description = "Sample attachment",
-                UnicodeName = Path.GetFileName(attachmentPath),
-                // Embed the file data via a stream
-                Contents = new MemoryStream(File.ReadAllBytes(attachmentPath))
-            };
+                // Create a FileSpecification representing the attachment
+                var fileSpec = new FileSpecification(Path.GetFileName(attachmentFilePath), "Sample attachment")
+                {
+                    UnicodeName = "附件.txt",
+                    // Embed the file data
+                    Contents = new MemoryStream(File.ReadAllBytes(attachmentFilePath))
+                };
 
-            // Add the file specification to the EmbeddedFiles collection
-            doc.EmbeddedFiles.Add(fileSpec);
+                // Add the attachment to the PDF document via the EmbeddedFiles collection
+                doc.EmbeddedFiles.Add(fileSpec);
 
-            // EmbeddedFiles collection uses 1‑based indexing
-            FileSpecification addedSpec = doc.EmbeddedFiles[1];
-            string unicodeName = addedSpec.UnicodeName;
-            Console.WriteLine($"UnicodeName of attachment: {unicodeName}");
+                // Retrieve the just‑added attachment (EmbeddedFiles collection is 1‑based)
+                FileSpecification addedSpec = doc.EmbeddedFiles[doc.EmbeddedFiles.Count];
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+                // Inspect the UnicodeName property
+                Console.WriteLine($"UnicodeName of attachment: {addedSpec.UnicodeName}");
+
+                // Save the modified PDF
+                doc.Save(outputPdfPath);
+            }
+
+            Console.WriteLine($"PDF with attachment saved to '{outputPdfPath}'.");
         }
-
-        Console.WriteLine($"PDF with attachment saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

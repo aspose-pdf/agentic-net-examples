@@ -1,73 +1,78 @@
 // Extract PDF Attachments and Generate Summary
 //
-// The example opens a PDF, extracts all embedded file attachments to a folder, and creates a
-// summary text file that maps each original file name to its extraction path.
+// Demonstrates how to extract embedded files (attachments) from a PDF using Aspose.Pdf, save them
+// to a folder, and create a summary text file that lists each original file name with its
+// extraction path.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
-using Aspose.Pdf;
+using Aspose.Pdf; // Core Aspose.Pdf namespace
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "Attachments";
-        const string summaryPath = "attachment_summary.txt";
+        const string inputPdf   = "input.pdf";          // PDF containing attachments
+        const string outputDir  = "Attachments";       // Folder to store extracted files
+        const string summaryPath = "attachment_summary.txt"; // Summary file
 
+        // Verify input PDF exists
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
 
-        // Ensure the directory for extracted attachments exists
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        // Wrap Document in a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        try
         {
-            // Access the collection of embedded files (attachments)
-            var embeddedFiles = doc.EmbeddedFiles;
-
-            // If there are no attachments, create an empty summary file and exit
-            if (embeddedFiles == null || embeddedFiles.Count == 0)
+            // Load PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdf))
             {
-                File.WriteAllText(summaryPath, "No attachments found.");
-                Console.WriteLine("No attachments found in the PDF.");
-                return;
-            }
-
-            // Build the summary content
-            StringBuilder summaryBuilder = new StringBuilder();
-
-            // Iterate over each attachment using FileSpecification (the correct type)
-            foreach (FileSpecification fileSpec in embeddedFiles)
-            {
-                // Original file name of the attachment
-                string originalName = fileSpec.Name;
-
-                // Destination path for the extracted file
-                string extractionPath = Path.Combine(outputDir, originalName);
-
-                // Save the attachment to the file system using its Contents stream
-                using (FileStream outStream = new FileStream(extractionPath, FileMode.Create, FileAccess.Write))
-                using (Stream content = fileSpec.Contents)
+                // If there are no embedded files, exit early
+                if (doc.EmbeddedFiles == null || doc.EmbeddedFiles.Count == 0)
                 {
-                    content.CopyTo(outStream);
+                    Console.WriteLine("No attachments (embedded files) found in the PDF.");
+                    return;
                 }
 
-                // Record the mapping in the summary
-                summaryBuilder.AppendLine($"{originalName} -> {extractionPath}");
+                // Open the summary file for writing (overwrites if it exists)
+                using (StreamWriter summaryWriter = new StreamWriter(summaryPath, false))
+                {
+                    // Iterate over each embedded file in the PDF
+                    foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
+                    {
+                        // Original file name of the attachment
+                        string originalName = fileSpec.Name;
+
+                        // Full path where the attachment will be saved
+                        string extractionPath = Path.Combine(outputDir, originalName);
+
+                        // Save the embedded file to disk
+                        using (FileStream outStream = new FileStream(extractionPath, FileMode.Create, FileAccess.Write))
+                        {
+                            // Reset stream position if possible
+                            if (fileSpec.Contents.CanSeek)
+                                fileSpec.Contents.Position = 0;
+                            fileSpec.Contents.CopyTo(outStream);
+                        }
+
+                        // Write a line to the summary: "<original name>\t<extraction path>"
+                        summaryWriter.WriteLine($"{originalName}\t{extractionPath}");
+                    }
+                }
+
+                Console.WriteLine($"All attachments extracted to '{outputDir}'.");
+                Console.WriteLine($"Summary file created at '{summaryPath}'.");
             }
-
-            // Write the summary file
-            File.WriteAllText(summaryPath, summaryBuilder.ToString());
         }
-
-        Console.WriteLine($"Attachments extracted to '{outputDir}'. Summary written to '{summaryPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during processing: {ex.Message}");
+        }
     }
 }

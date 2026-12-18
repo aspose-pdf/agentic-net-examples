@@ -1,9 +1,9 @@
-// Extract PDF Attachments and Write Report
+// Extract PDF Attachment Names and Generate Report
 //
-// Loads a PDF, enumerates all embedded file attachments, and writes each attachment's original file
-// name to a plain‑text report.
+// Loads a PDF using Aspose.Pdf, enumerates all embedded file attachments, collects their original
+// file names, and writes the list to a text report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,27 +23,19 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(pdfPath))
         {
-            // Retrieve the collection of embedded files (attachments)
-            var embeddedFiles = doc.EmbeddedFiles;
+            var attachmentNames = new List<string>();
 
-            // Prepare a list to store attachment file names
-            List<string> fileNames = new List<string>();
-
-            if (embeddedFiles != null && embeddedFiles.Count > 0)
+            // The EmbeddedFiles collection contains FileSpecification objects.
+            foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
             {
-                // Iterate through each embedded file (FileSpecification) and capture its name
-                foreach (FileSpecification spec in embeddedFiles)
-                {
-                    // The Name property holds the original file name of the attachment
-                    fileNames.Add(spec.Name);
-                }
+                // The Name property holds the original file name of the attachment.
+                attachmentNames.Add(fileSpec.Name);
             }
 
-            // Write the file names to a text report, one name per line
-            File.WriteAllLines(reportPath, fileNames);
+            // Write the file names to a text report (empty if no attachments).
+            File.WriteAllLines(reportPath, attachmentNames);
         }
 
         Console.WriteLine($"Attachment report written to '{reportPath}'.");

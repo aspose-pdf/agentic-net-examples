@@ -1,9 +1,9 @@
-// Count Embedded File Attachments in PDF
+// Count Embedded File Attachments in a PDF
 //
-// Loads a PDF, iterates through each page's annotations, identifies FileAttachmentAnnotation
-// objects, and reports the total number of embedded file attachments.
+// Loads a PDF, iterates through each page's annotations, and counts how many
+// FileAttachmentAnnotation objects are embedded.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,6 @@ class Program
 {
     static void Main()
     {
-        // Path to the PDF that contains FileAttachmentAnnotation objects
         const string inputPath = "input.pdf";
 
         if (!File.Exists(inputPath))
@@ -28,19 +27,17 @@ class Program
         {
             int attachmentCount = 0;
 
-            // Iterate over all pages (1‑based indexing)
+            // Iterate through all pages (1‑based indexing)
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
                 Page page = doc.Pages[i];
 
-                // Enumerate annotations on the current page
+                // Enumerate annotations on the page
                 foreach (Annotation annotation in page.Annotations)
                 {
-                    // Count only FileAttachmentAnnotation instances
+                    // Count only FileAttachmentAnnotation objects
                     if (annotation is FileAttachmentAnnotation)
-                    {
                         attachmentCount++;
-                    }
                 }
             }
 

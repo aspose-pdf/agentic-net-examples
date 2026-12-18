@@ -1,68 +1,108 @@
-// Add Attachments to PDF and Save Descriptions
+// Add Attachments to PDF and Export Their Descriptions
 //
-// Loads an existing PDF, embeds two files as attachments, saves the updated PDF, then extracts each
-// attachment's description and writes them to separate text files.
+// The example loads a PDF, embeds two files as attachments with descriptions, saves the modified
+// PDF, and then extracts each attachment's description to separate text files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string attachmentPath1 = "attach1.txt";
-        const string attachmentPath2 = "attach2.bin";
-        const string outputPdf = "output_with_attachments.pdf";
-        const string descOutput1 = "attachment1_desc.txt";
-        const string descOutput2 = "attachment2_desc.txt";
+        const string sourcePdfPath = "source.pdf";
+        const string outputPdfPath = "output_with_attachments.pdf";
+        const string attachmentPath1 = "attachment1.docx";
+        const string attachmentPath2 = "attachment2.png";
+        const string descriptionsDir = "AttachmentDescriptions";
 
-        // Verify required files exist
-        if (!File.Exists(inputPdf))
+        // Ensure the directory for description files exists
+        Directory.CreateDirectory(descriptionsDir);
+
+        // ---------------------------------------------------------------------
+        // 1. Ensure the source PDF exists – create a minimal placeholder if missing
+        // ---------------------------------------------------------------------
+        if (!File.Exists(sourcePdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
-            return;
+            using var placeholder = new Document();
+            var page = placeholder.Pages.Add();
+            page.Paragraphs.Add(new TextFragment("Placeholder PDF – generated because 'source.pdf' was missing."));
+            placeholder.Save(sourcePdfPath);
         }
-        if (!File.Exists(attachmentPath1) || !File.Exists(attachmentPath2))
+
+        // ---------------------------------------------------------------------
+        // 2. Ensure the attachment files exist – create simple placeholders when absent
+        // ---------------------------------------------------------------------
+        EnsureFileExists(attachmentPath1, "This is a placeholder DOCX file.");
+        EnsureFileExists(attachmentPath2, string.Empty); // creates a 1×1 PNG if missing
+
+        // ---------------------------------------------------------------------
+        // 3. Load the PDF, add the attachments, and save the modified document
+        // ---------------------------------------------------------------------
+        using var pdfDoc = new Document(sourcePdfPath);
+
+        var fileSpec1 = new FileSpecification(Path.GetFileName(attachmentPath1))
         {
-            Console.Error.WriteLine("One or both attachment files not found.");
-            return;
-        }
+            Description = "First attachment: document file",
+            Contents = new MemoryStream(File.ReadAllBytes(attachmentPath1))
+        };
+        pdfDoc.EmbeddedFiles.Add(fileSpec1);
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        var fileSpec2 = new FileSpecification(Path.GetFileName(attachmentPath2))
         {
-            // --- Add first attachment -------------------------------------------------
-            var attach1 = new FileSpecification(Path.GetFileName(attachmentPath1))
-            {
-                Description = "Description for first attachment",
-                Contents = new MemoryStream(File.ReadAllBytes(attachmentPath1))
-            };
-            doc.EmbeddedFiles.Add(attach1);
+            Description = "Second attachment: image file",
+            Contents = new MemoryStream(File.ReadAllBytes(attachmentPath2))
+        };
+        pdfDoc.EmbeddedFiles.Add(fileSpec2);
 
-            // --- Add second attachment ------------------------------------------------
-            var attach2 = new FileSpecification(Path.GetFileName(attachmentPath2))
-            {
-                Description = "Description for second attachment",
-                Contents = new MemoryStream(File.ReadAllBytes(attachmentPath2))
-            };
-            doc.EmbeddedFiles.Add(attach2);
+        pdfDoc.Save(outputPdfPath);
 
-            // Save the PDF that now contains the embedded files
-            doc.Save(outputPdf);
-
-            // Retrieve each attachment's description and write it to a separate text file
-            // (The order of EmbeddedFiles matches the order we added them.)
-            if (doc.EmbeddedFiles != null && doc.EmbeddedFiles.Count >= 2)
-            {
-                File.WriteAllText(descOutput1, doc.EmbeddedFiles[0].Description ?? string.Empty);
-                File.WriteAllText(descOutput2, doc.EmbeddedFiles[1].Description ?? string.Empty);
-            }
+        // ---------------------------------------------------------------------
+        // 4. Retrieve each attachment's description and write it to a text file
+        // ---------------------------------------------------------------------
+        int index = 1;
+        foreach (FileSpecification attachment in pdfDoc.EmbeddedFiles)
+        {
+            string description = attachment.Description ?? string.Empty;
+            string descriptionFile = Path.Combine(descriptionsDir, $"Attachment_{index}_Description.txt");
+            File.WriteAllText(descriptionFile, description);
+            index++;
         }
 
         Console.WriteLine("Attachments added and descriptions saved.");
+    }
+
+    /// <summary>
+    /// Guarantees that a file exists at <paramref name="path"/>. If the file is missing,
+    /// a minimal placeholder appropriate for the file extension is created.
+    /// </summary>
+    private static void EnsureFileExists(string path, string textContent)
+    {
+        if (File.Exists(path))
+            return;
+
+        string ext = Path.GetExtension(path).ToLowerInvariant();
+        if (ext == ".docx")
+        {
+            // A real DOCX is a zip archive; for the purpose of embedding we can store plain text.
+            // Aspose.Pdf treats the byte array as opaque, so a simple text file with a .docx extension works.
+            File.WriteAllText(path, textContent);
+        }
+        else if (ext == ".png")
+        {
+            // Create a 1×1 pixel transparent PNG (base64‑encoded).
+            byte[] pngBytes = Convert.FromBase64String(
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+XK6cAAAAASUVORK5CYII=");
+            File.WriteAllBytes(path, pngBytes);
+        }
+        else
+        {
+            // Fallback – write the supplied text content.
+            File.WriteAllText(path, textContent);
+        }
     }
 }

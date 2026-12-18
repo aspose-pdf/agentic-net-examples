@@ -1,9 +1,9 @@
-// Embed a Local File into a PDF
+// Embed a Local File into a PDF with Aspose.Pdf
 //
-// Demonstrates how to create a PDF, embed a local file as an attachment using FileSpecification,
-// and save the resulting document with Aspose.Pdf.
+// Demonstrates how to create a PDF, embed a local file using FileSpecification, add it to the
+// document's EmbeddedFiles collection, and save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,33 +13,37 @@ class Program
 {
     static void Main()
     {
-        const string sourceFilePath = "sample.txt";      // local file to embed
-        const string outputPdfPath = "output.pdf";       // resulting PDF
+        const string pdfPath = "output.pdf";      // PDF to create
+        const string fileToEmbed = "sample.txt";  // Local file to embed
+        const string embeddedName = "sample.txt"; // Name as it will appear in the PDF
 
-        if (!File.Exists(sourceFilePath))
+        if (!File.Exists(fileToEmbed))
         {
-            Console.Error.WriteLine($"Source file not found: {sourceFilePath}");
+            Console.Error.WriteLine($"File not found: {fileToEmbed}");
             return;
         }
 
-        // Create a new PDF document and ensure deterministic disposal
+        // Create a new PDF document (add a blank page so the file is not empty)
         using (Document doc = new Document())
         {
-            // Add a blank page so the PDF is not empty
             doc.Pages.Add();
 
-            // Create a FileSpecification using the constructor that accepts the file path and a description
-            FileSpecification fileSpec = new FileSpecification(sourceFilePath, "Embedded sample text file");
+            // Create a FileSpecification using the constructor that takes the file path
+            // and a description. Then set the display name and optional parameters.
+            var fileSpec = new FileSpecification(fileToEmbed, "Embedded file")
+            {
+                Name = embeddedName
+            };
             // Optional: set the modification date of the attachment
             fileSpec.Params.ModDate = DateTime.UtcNow;
 
-            // Add the FileSpecification to the document's EmbeddedFiles collection
+            // Add the specification to the document's EmbeddedFiles collection
             doc.EmbeddedFiles.Add(fileSpec);
 
-            // Save the PDF; the embedded file will be part of the output
-            doc.Save(outputPdfPath);
+            // Save the resulting PDF
+            doc.Save(pdfPath);
         }
 
-        Console.WriteLine($"PDF with embedded file saved to '{outputPdfPath}'.");
+        Console.WriteLine($"PDF with embedded file saved to '{pdfPath}'.");
     }
 }

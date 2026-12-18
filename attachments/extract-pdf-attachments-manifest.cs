@@ -1,9 +1,10 @@
-// Extract PDF File Attachments and Generate Manifest
+// Extract PDF File Attachments and Generate a Manifest
 //
-// The example iterates through all pages of a PDF, extracts each FileAttachmentAnnotation to a
-// local folder, and creates a JSON manifest that lists the extracted file names and their sizes.
+// The example iterates through all pages of a PDF, extracts each FileAttachmentAnnotation, saves
+// the attached files to disk, and creates a JSON manifest that lists the file names and their
+// sizes.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,7 +18,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputDir = "attachments";
+        const string outputDir = "Attachments";
         const string manifestPath = "manifest.json";
 
         if (!File.Exists(inputPath))
@@ -26,53 +27,69 @@ class Program
             return;
         }
 
+        // Ensure the folder for extracted files exists
         Directory.CreateDirectory(outputDir);
+
+        // List that will become the JSON manifest
         var manifest = new List<AttachmentInfo>();
 
-        // Load PDF and ensure deterministic disposal
+        // Wrap Document in a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based
+            // Aspose.Pdf uses 1‑based page indexing
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
-                var page = doc.Pages[i];
-                foreach (var annotation in page.Annotations)
+                Page page = doc.Pages[i];
+
+                // Iterate over all annotations on the page
+                foreach (Annotation annot in page.Annotations)
                 {
-                    if (annotation is FileAttachmentAnnotation fileAnno)
+                    // Process only FileAttachmentAnnotation objects
+                    if (annot is FileAttachmentAnnotation fileAnnot)
                     {
-                        // Extract attached file using FileSpecification.Name and Contents
-                        FileSpecification spec = fileAnno.File;
-                        string safeName = Path.GetFileName(spec.Name);
-                        string outPath = Path.Combine(outputDir, safeName);
-
-                        // Ensure the stream is at the beginning
-                        if (spec.Contents.CanSeek)
-                            spec.Contents.Position = 0;
-
-                        using (FileStream outStream = File.Create(outPath))
+                        // The attached file is stored in the File property
+                        var fileSpec = fileAnnot.File;
+                        if (fileSpec != null && fileSpec.Contents != null)
                         {
-                            spec.Contents.CopyTo(outStream);
-                        }
+                            // Use only the file name part to avoid path traversal
+                            string fileName = Path.GetFileName(fileSpec.Name);
+                            string outPath = Path.Combine(outputDir, fileName);
 
-                        // Record name and size
-                        long size = new FileInfo(outPath).Length;
-                        manifest.Add(new AttachmentInfo { Name = safeName, Size = size });
+                            // Read the attachment stream into a byte array
+                            byte[] fileBytes;
+                            using (var ms = new MemoryStream())
+                            {
+                                fileSpec.Contents.CopyTo(ms);
+                                fileBytes = ms.ToArray();
+                            }
+
+                            // Write the attached file to disk
+                            File.WriteAllBytes(outPath, fileBytes);
+
+                            // Record name and size for the manifest
+                            manifest.Add(new AttachmentInfo
+                            {
+                                FileName = fileName,
+                                Size = fileBytes.Length
+                            });
+                        }
                     }
                 }
             }
         }
 
-        // Write manifest JSON
+        // Serialize the manifest to pretty‑printed JSON
         JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
         string json = JsonSerializer.Serialize(manifest, jsonOptions);
         File.WriteAllText(manifestPath, json);
-        Console.WriteLine($"Extracted {manifest.Count} attachments. Manifest saved to {manifestPath}");
+
+        Console.WriteLine($"Extracted {manifest.Count} attachment(s). Manifest saved to '{manifestPath}'.");
     }
 
+    // Simple DTO for JSON entries
     private class AttachmentInfo
     {
-        // Initialise to avoid CS8618 warnings
-        public string Name { get; set; } = string.Empty;
+        public string FileName { get; set; }
         public long Size { get; set; }
     }
 }

@@ -1,12 +1,14 @@
-// Create PDF with Multiple Attachments and Descriptions
+// Create PDF with Multiple Attachments
 //
-// Demonstrates how to create a PDF, embed three different files each with a custom description, and
-// save the document using Aspose.Pdf.
+// Shows how to generate a PDF, embed three files each with its own description, and save the
+// document to disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -16,44 +18,49 @@ class Program
     {
         const string outputPath = "output.pdf";
 
-        // Create a new PDF document inside a using block for deterministic disposal
+        // Keep the memory streams alive until the document is saved
+        var attachmentStreams = new List<MemoryStream>();
+
         using (Document doc = new Document())
         {
-            // Add a single page with some sample text
+            // Add a simple page with some text
             Page page = doc.Pages.Add();
-            page.Paragraphs.Add(new TextFragment("Sample PDF with three attachments."));
+            page.Paragraphs.Add(new TextFragment("Sample PDF with three attachments"));
 
-            // Helper to embed a file with a description
-            void AddAttachment(string filePath, string description)
-            {
-                // Ensure the source file exists
-                if (!File.Exists(filePath))
-                {
-                    Console.WriteLine($"File not found: {filePath}");
-                    return;
-                }
+            // ----- Attachment 1 -----
+            byte[] data1 = Encoding.UTF8.GetBytes("This is the content of attachment 1.");
+            MemoryStream ms1 = new MemoryStream(data1);
+            attachmentStreams.Add(ms1);
+            var fs1 = new FileSpecification("attachment1.txt", "First attachment description");
+            fs1.Contents = ms1;
+            doc.EmbeddedFiles.Add(fs1);
 
-                // Create a FileSpecification using only the file name (the name that will appear in the PDF)
-                var fileSpec = new FileSpecification(Path.GetFileName(filePath), description);
-                // Load the file contents into a memory stream and assign it to the specification
-                fileSpec.Contents = new MemoryStream(File.ReadAllBytes(filePath));
-                // Add the specification to the document's EmbeddedFiles collection
-                doc.EmbeddedFiles.Add(fileSpec);
-            }
+            // ----- Attachment 2 -----
+            byte[] data2 = Encoding.UTF8.GetBytes("Attachment 2 contains different data.");
+            MemoryStream ms2 = new MemoryStream(data2);
+            attachmentStreams.Add(ms2);
+            var fs2 = new FileSpecification("attachment2.txt", "Second attachment description");
+            fs2.Contents = ms2;
+            doc.EmbeddedFiles.Add(fs2);
 
-            // Attachment 1 with a distinct description
-            AddAttachment("attachment1.txt", "First attachment description");
+            // ----- Attachment 3 -----
+            byte[] data3 = Encoding.UTF8.GetBytes("Third attachment payload.");
+            MemoryStream ms3 = new MemoryStream(data3);
+            attachmentStreams.Add(ms3);
+            var fs3 = new FileSpecification("attachment3.txt", "Third attachment description");
+            fs3.Contents = ms3;
+            doc.EmbeddedFiles.Add(fs3);
 
-            // Attachment 2 with a distinct description
-            AddAttachment("attachment2.jpg", "Second attachment description");
-
-            // Attachment 3 with a distinct description
-            AddAttachment("attachment3.pdf", "Third attachment description");
-
-            // Save the PDF document
+            // Save the PDF to disk
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        // Dispose the streams after the document has been saved
+        foreach (var ms in attachmentStreams)
+        {
+            ms.Dispose();
+        }
+
+        Console.WriteLine($"PDF created with attachments: {outputPath}");
     }
 }

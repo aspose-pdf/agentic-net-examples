@@ -1,9 +1,9 @@
 // Delete All Attachments and Add a New File Attachment to PDF
 //
-// Demonstrates loading a PDF, removing all embedded file attachments, adding a new file attachment,
-// and saving the updated document using Aspose.Pdf.
+// Demonstrates how to load a PDF, remove all existing embedded file attachments, add a new file
+// attachment, and save the updated document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,36 +17,34 @@ class Program
         const string outputPdfPath = "output.pdf";
         const string attachmentPath = "newAttachment.txt";
 
-        // Verify required files exist
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
+
         if (!File.Exists(attachmentPath))
         {
             Console.Error.WriteLine($"Attachment file not found: {attachmentPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        // Load the PDF document inside a using block for deterministic disposal.
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Delete all existing embedded file attachments
-            doc.EmbeddedFiles.Delete();
+            // Delete all existing embedded file attachments.
+            pdfDoc.EmbeddedFiles.Delete();
 
-            // Add a new file attachment
-            // The simplest constructor takes the file path directly.
-            // If you need to supply the content manually, assign a MemoryStream to Contents.
-            var fileSpec = new FileSpecification(attachmentPath);
-            // Example of explicit content assignment (optional):
-            // byte[] data = File.ReadAllBytes(attachmentPath);
-            // fileSpec.Contents = new MemoryStream(data);
+            // Add a new file attachment.
+            // The FileSpecification constructor that takes a Stream and a file name is required.
+            using (FileStream attachStream = File.OpenRead(attachmentPath))
+            {
+                var fileSpec = new FileSpecification(attachStream, Path.GetFileName(attachmentPath));
+                pdfDoc.EmbeddedFiles.Add(fileSpec);
+            }
 
-            doc.EmbeddedFiles.Add(fileSpec);
-
-            // Save the modified PDF
-            doc.Save(outputPdfPath);
+            // Save the modified PDF.
+            pdfDoc.Save(outputPdfPath);
         }
 
         Console.WriteLine($"Processed PDF saved to '{outputPdfPath}'.");

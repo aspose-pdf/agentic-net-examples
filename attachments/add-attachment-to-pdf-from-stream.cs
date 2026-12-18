@@ -1,13 +1,12 @@
-// Add Attachment to PDF from Stream
+// Add File Attachment to PDF from Stream
 //
-// Demonstrates loading a PDF, creating a file attachment from a memory stream, adding it to the
-// document's EmbeddedFiles collection, and saving the updated PDF.
+// Shows how to load a PDF, create a file attachment from a stream with a custom name and
+// description, add it to the document's EmbeddedFiles collection, and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 
 class Program
@@ -16,33 +15,38 @@ class Program
     {
         const string inputPdfPath = "input.pdf";
         const string outputPdfPath = "output.pdf";
-        const string attachmentName = "example.txt";
-        const string attachmentDescription = "Sample attachment added from a stream.";
+        const string attachmentFilePath = "attachment.txt"; // source file for the attachment
+        const string attachmentName = "MyAttachment.txt";   // name that will appear in the PDF
+        const string attachmentDescription = "This is an attached text file.";
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal.
-        using (Document doc = new Document(inputPdfPath))
+        if (!File.Exists(attachmentFilePath))
         {
-            // Prepare the attachment data as a memory stream.
-            byte[] attachmentData = Encoding.UTF8.GetBytes("This is the content of the attachment.");
-            using (MemoryStream attachmentStream = new MemoryStream(attachmentData))
-            {
-                // Create a FileSpecification from the stream, providing the file name.
-                FileSpecification fileSpec = new FileSpecification(attachmentStream, attachmentName);
-                // Set the description that will appear in the PDF attachment list.
-                fileSpec.Description = attachmentDescription;
+            Console.Error.WriteLine($"Attachment file not found: {attachmentFilePath}");
+            return;
+        }
 
-                // Add the file specification to the document's EmbeddedFiles collection.
-                doc.EmbeddedFiles.Add(fileSpec);
+        // Load the PDF document
+        using (Document pdfDoc = new Document(inputPdfPath))
+        {
+            // Open the attachment file as a stream
+            using (FileStream attStream = File.OpenRead(attachmentFilePath))
+            {
+                // Create a FileSpecification from the stream with the desired name
+                var fileSpec = new FileSpecification(attStream, attachmentName);
+                // Set the description that will be shown in the PDF viewer
+                fileSpec.Description = attachmentDescription;
+                // Add the attachment to the document via the EmbeddedFiles collection
+                pdfDoc.EmbeddedFiles.Add(fileSpec);
             }
 
-            // Save the modified PDF.
-            doc.Save(outputPdfPath);
+            // Save the modified PDF
+            pdfDoc.Save(outputPdfPath);
         }
 
         Console.WriteLine($"PDF saved with attachment to '{outputPdfPath}'.");

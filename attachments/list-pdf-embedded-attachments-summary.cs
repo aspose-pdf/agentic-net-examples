@@ -1,9 +1,9 @@
-// List PDF Embedded Attachments and Create Summary
+// List PDF Attachments and Write Size Summary
 //
-// Opens a PDF, enumerates all embedded file attachments, calculates their sizes, and writes a
-// concise summary to a text file.
+// The example opens a PDF using Aspose.Pdf, enumerates its embedded file attachments, calculates
+// each attachment's size and the total size, and writes a summary report to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,38 +23,44 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Ensure the Document is disposed properly
         using (Document doc = new Document(pdfPath))
         {
-            // Embedded files are stored in the EmbeddedFiles collection as FileSpecification objects
+            // Access the collection of embedded files (attachments)
             var embeddedFiles = doc.EmbeddedFiles;
 
-            // Prepare a summary using StringBuilder
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine($"Attachment summary for '{Path.GetFileName(pdfPath)}':");
+            var sb = new StringBuilder();
+            sb.AppendLine($"PDF: {Path.GetFileName(pdfPath)}");
             sb.AppendLine($"Total attachments: {embeddedFiles.Count}");
-            sb.AppendLine();
 
             long totalSize = 0;
 
-            // Enumerate each embedded file (FileSpecification)
+            // Enumerate each embedded file using FileSpecification
             foreach (FileSpecification fileSpec in embeddedFiles)
             {
-                // Guard against null values
-                string name = fileSpec.Name ?? "(unnamed)";
                 long size = 0;
                 if (fileSpec.Contents != null && fileSpec.Contents.CanSeek)
                 {
                     size = fileSpec.Contents.Length;
                 }
-                totalSize += size;
+                else if (fileSpec.Contents != null)
+                {
+                    // Fallback: copy to a MemoryStream to determine length
+                    using (var ms = new MemoryStream())
+                    {
+                        fileSpec.Contents.CopyTo(ms);
+                        size = ms.Length;
+                        // Reset position if possible for further use
+                        if (fileSpec.Contents.CanSeek)
+                            fileSpec.Contents.Position = 0;
+                    }
+                }
 
-                sb.AppendLine($"- Name: {name}");
-                sb.AppendLine($"  Size: {size} bytes");
-                sb.AppendLine();
+                totalSize += size;
+                sb.AppendLine($"{fileSpec.Name} - {size} bytes");
             }
 
-            sb.AppendLine($"Total size of all attachments: {totalSize} bytes");
+            sb.AppendLine($"Total size: {totalSize} bytes");
 
             // Write the summary to a text file
             File.WriteAllText(summaryPath, sb.ToString());

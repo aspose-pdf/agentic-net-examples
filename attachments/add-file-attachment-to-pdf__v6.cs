@@ -1,9 +1,9 @@
 // Add File Attachment to PDF using Aspose.Pdf
 //
-// Shows how to load a PDF, create a FileSpecification with a description, embed it in the
-// document's EmbeddedFiles collection, and save the updated PDF.
+// Demonstrates loading a PDF, creating a FileSpecification for an external file, adding it to the
+// document's EmbeddedFiles collection, and saving the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,31 +16,33 @@ class Program
         const string inputPdf = "input.pdf";
         const string attachmentPath = "attachment.txt";
         const string outputPdf = "output.pdf";
+        const string description = "Sample attachment description";
 
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
-
         if (!File.Exists(attachmentPath))
         {
             Console.Error.WriteLine($"Attachment file not found: {attachmentPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal.
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPdf))
         {
-            // Create a FileSpecification for the attachment, set its contents, and add it to the EmbeddedFiles collection.
-            var fileSpec = new FileSpecification(attachmentPath, "Sample attachment description");
-            fileSpec.Contents = new MemoryStream(File.ReadAllBytes(attachmentPath));
+            // Create a FileSpecification for the attachment, set its description
+            var fileSpec = new FileSpecification(attachmentPath);
+            fileSpec.Description = description;
+
+            // Add the file specification to the EmbeddedFiles collection
             doc.EmbeddedFiles.Add(fileSpec);
 
-            // Save the updated PDF.
+            // Save the updated PDF
             doc.Save(outputPdf);
         }
 
-        Console.WriteLine($"PDF saved with attachment to '{outputPdf}'.");
+        Console.WriteLine($"Attachment added and saved to '{outputPdf}'.");
     }
 }
