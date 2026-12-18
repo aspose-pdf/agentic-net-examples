@@ -1,9 +1,9 @@
-// Compare PDFs Text Within a Specified Area and Generate Markdown Diff
+// Compare PDF Text Within a Specified Area and Generate Markdown Diff
 //
-// The example loads two PDF files, defines a rectangular extraction area for text comparison,
-// compares the documents page by page, and saves the differences as a Markdown file.
+// The example loads two PDF documents, defines a rectangular extraction area, compares their text
+// page‑by‑page using Aspose.Pdf.Comparison, and writes the differences to a Markdown file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
@@ -15,36 +15,40 @@ class Program
 {
     static void Main()
     {
-        const string pdf1Path = "first.pdf";
-        const string pdf2Path = "second.pdf";
-        const string diffPath = "diff.md";
+        const string pdfPath1 = "first.pdf";
+        const string pdfPath2 = "second.pdf";
+        const string markdownDiffPath = "diff.md";
 
-        if (!File.Exists(pdf1Path) || !File.Exists(pdf2Path))
+        if (!File.Exists(pdfPath1))
         {
-            Console.Error.WriteLine("One or both input PDF files were not found.");
+            Console.Error.WriteLine($"File not found: {pdfPath1}");
+            return;
+        }
+        if (!File.Exists(pdfPath2))
+        {
+            Console.Error.WriteLine($"File not found: {pdfPath2}");
             return;
         }
 
-        // Load the PDF documents
-        using (Document doc1 = new Document(pdf1Path))
-        using (Document doc2 = new Document(pdf2Path))
+        using (Document doc1 = new Document(pdfPath1))
+        using (Document doc2 = new Document(pdfPath2))
         {
-            // Configure comparison options – set the extraction rectangle.
-            ComparisonOptions options = new ComparisonOptions
+            // Define the extraction area rectangle (coordinates in points)
+            var extractionArea = new Rectangle(0, 0, 500, 800);
+
+            var compareOptions = new ComparisonOptions
             {
-                // A4 page size in points (0,0 is lower‑left corner).
-                ExtractionArea = new Rectangle(0, 0, 595, 842)
+                ExtractionArea = extractionArea
             };
 
-            // Perform a page‑by‑page text comparison.
-            List<List<DiffOperation>> pageDiffs =
-                TextPdfComparer.CompareDocumentsPageByPage(doc1, doc2, options);
+            // Perform text comparison – returns a list of DiffOperation lists, one per page
+            List<List<DiffOperation>> pageDiffs = TextPdfComparer.CompareDocumentsPageByPage(doc1, doc2, compareOptions);
 
-            // Generate the diff in Markdown format.
-            MarkdownDiffOutputGenerator generator = new MarkdownDiffOutputGenerator();
-            generator.GenerateOutput(pageDiffs, diffPath);
+            // Generate Markdown diff
+            var mdGenerator = new MarkdownDiffOutputGenerator();
+            mdGenerator.GenerateOutput(pageDiffs, markdownDiffPath);
         }
 
-        Console.WriteLine($"Markdown diff saved to '{diffPath}'.");
+        Console.WriteLine($"Markdown diff saved to '{markdownDiffPath}'.");
     }
 }

@@ -1,13 +1,13 @@
-// Compare Two PDFs and Generate a Markdown Diff
+// Generate Markdown Diff for PDFs Using Flat Text Comparison
 //
-// Loads two PDF files, performs a flat‑text comparison using Aspose.Pdf's TextPdfComparer, and
+// Loads two PDF files, performs a flat‑text comparison page by page with Aspose.Pdf.Comparison, and
 // writes the differences to a Markdown file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Comparison;
 
@@ -15,46 +15,31 @@ class Program
 {
     static void Main()
     {
-        const string leftPdfPath  = "left.pdf";
-        const string rightPdfPath = "right.pdf";
-        const string diffMdPath   = "diff.md";
+        const string firstPdfPath = "first.pdf";
+        const string secondPdfPath = "second.pdf";
+        const string markdownPath = "diff.md";
 
-        if (!File.Exists(leftPdfPath))
+        if (!File.Exists(firstPdfPath) || !File.Exists(secondPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {leftPdfPath}");
-            return;
-        }
-        if (!File.Exists(rightPdfPath))
-        {
-            Console.Error.WriteLine($"File not found: {rightPdfPath}");
+            Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        try
-        {
-            // Load both PDFs inside using blocks for deterministic disposal
-            using (Document leftDoc = new Document(leftPdfPath))
-            using (Document rightDoc = new Document(rightPdfPath))
-            {
-                // ComparisonOptions can be customised if needed; default works for flat text diff
-                var options = new ComparisonOptions();
+        // Load the PDF documents
+        var firstDoc = new Document(firstPdfPath);
+        var secondDoc = new Document(secondPdfPath);
 
-                // Perform flat text comparison; result is a list of DiffOperation objects
-                var diffOperations = TextPdfComparer.CompareFlatDocuments(leftDoc, rightDoc, options);
+        // Comparison options – defaults are sufficient for flat‑text comparison
+        var compareOptions = new ComparisonOptions();
 
-                // Convert the list of DiffOperation objects into a Markdown‑formatted string.
-                // Each DiffOperation's ToString() provides a readable description; we join them with line breaks.
-                string markdownDiff = string.Join(Environment.NewLine, diffOperations.Select(op => op.ToString()));
+        // Perform flat‑text comparison; returns a list of diff operations per page
+        List<List<DiffOperation>> pageDiffs = TextPdfComparer.CompareDocumentsPageByPage(
+            firstDoc, secondDoc, compareOptions);
 
-                // Write the diff to a .md file
-                File.WriteAllText(diffMdPath, markdownDiff);
-            }
+        // Generate Markdown diff file
+        var markdownGenerator = new MarkdownDiffOutputGenerator();
+        markdownGenerator.GenerateOutput(pageDiffs, markdownPath);
 
-            Console.WriteLine($"Markdown diff saved to '{diffMdPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Markdown diff saved to '{markdownPath}'.");
     }
 }

@@ -1,53 +1,45 @@
-// Compare PDFs Ignoring Spaces with Side‑by‑Side Comparison
+// Compare Two PDFs Side‑by‑Side Ignoring Spaces
 //
-// Demonstrates creating two PDFs, setting ComparisonMode to IgnoreSpaces, performing a side‑by‑side
-// comparison, and saving the resulting PDF.
+// Demonstrates loading two PDF documents, configuring a side‑by‑side comparison to ignore
+// whitespace differences, and saving the visual diff as a new PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Comparison;
-using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        // Create temporary PDF files to guarantee they exist at runtime
-        string firstPdfPath = Path.Combine(Path.GetTempPath(), "first.pdf");
-        string secondPdfPath = Path.Combine(Path.GetTempPath(), "second.pdf");
-        string outputPath = Path.Combine(Path.GetTempPath(), "comparison_result.pdf");
+        const string pdf1Path = "first.pdf";
+        const string pdf2Path = "second.pdf";
+        const string resultPath = "comparison_result.pdf";
 
-        // First document – simple text
-        using (var doc = new Document())
+        // Verify source files exist
+        if (!File.Exists(pdf1Path) || !File.Exists(pdf2Path))
         {
-            Page page = doc.Pages.Add();
-            page.Paragraphs.Add(new TextFragment("Hello World"));
-            doc.Save(firstPdfPath);
+            Console.Error.WriteLine("One or both source PDF files were not found.");
+            return;
         }
 
-        // Second document – same text but with extra spaces (to be ignored)
-        using (var doc = new Document())
+        // Load the PDFs using the core Document API
+        using (Document doc1 = new Document(pdf1Path))
+        using (Document doc2 = new Document(pdf2Path))
         {
-            Page page = doc.Pages.Add();
-            page.Paragraphs.Add(new TextFragment("Hello   World"));
-            doc.Save(secondPdfPath);
-        }
-
-        // Load the PDFs and perform side‑by‑side comparison ignoring spaces
-        using (Document doc1 = new Document(firstPdfPath))
-        using (Document doc2 = new Document(secondPdfPath))
-        {
+            // Configure side‑by‑side comparison to ignore whitespace differences
             var options = new SideBySideComparisonOptions
             {
-                ComparisonMode = ComparisonMode.IgnoreSpaces
+                ComparisonMode = ComparisonMode.IgnoreSpaces,
+                AdditionalChangeMarks = true // optional visual aid
             };
 
-            SideBySidePdfComparer.Compare(doc1, doc2, outputPath, options);
+            // Perform the visual diff and save the result as a PDF
+            SideBySidePdfComparer.Compare(doc1, doc2, resultPath, options);
         }
 
-        Console.WriteLine($"Comparison PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Comparison PDF saved to '{resultPath}'.");
     }
 }

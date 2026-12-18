@@ -1,12 +1,13 @@
-// Side-by-side PDF Comparison with Excluded Areas
+// Side-by-Side PDF Comparison with Excluded Areas
 //
-// Demonstrates loading two PDFs, defining exclusion rectangles, and generating a side‑by‑side
-// comparison PDF using Aspose.Pdf's comparison API.
+// Demonstrates loading two PDFs, defining exclusion rectangles for the first document, and
+// performing a side‑by‑side text comparison using Aspose.Pdf, then saving the combined result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Comparison;
 
@@ -14,38 +15,46 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath1 = "first.pdf";
-        const string pdfPath2 = "second.pdf";
-        const string outputPath = "comparison_result.pdf";
+        const string pdfPath1 = "document1.pdf";
+        const string pdfPath2 = "document2.pdf";
+        const string outputPath = "side_by_side_comparison.pdf";
 
-        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2))
+        // Verify input files exist
+        if (!File.Exists(pdfPath1))
         {
-            Console.Error.WriteLine("One or both input files not found.");
+            Console.Error.WriteLine($"File not found: {pdfPath1}");
+            return;
+        }
+        if (!File.Exists(pdfPath2))
+        {
+            Console.Error.WriteLine($"File not found: {pdfPath2}");
             return;
         }
 
-        // Define exclusion rectangles (example coordinates)
-        Aspose.Pdf.Rectangle excludeRect1 = new Aspose.Pdf.Rectangle(50, 700, 550, 750);
-        Aspose.Pdf.Rectangle excludeRect2 = new Aspose.Pdf.Rectangle(100, 100, 400, 150);
+        // Define exclusion rectangles for the first PDF (coordinates: llx, lly, urx, ury)
+        var excludeAreas1 = new List<Aspose.Pdf.Rectangle>
+        {
+            new Aspose.Pdf.Rectangle(100, 500, 300, 550) // example area to ignore
+        };
 
-        // Configure side‑by‑side comparison options
+        // Configure comparison options – use default comparison mode (text is compared by default)
         var compareOptions = new SideBySideComparisonOptions
         {
-            // Text comparison is performed by default; no CompareText property exists.
-            ExcludeAreas1 = new[] { excludeRect1, excludeRect2 }
+            ExcludeAreas1 = excludeAreas1.ToArray()
+            // ExcludeAreas2 can be set similarly for the second document if required
         };
 
         try
         {
-            // Load the source documents
-            using (Document doc1 = new Document(pdfPath1))
-            using (Document doc2 = new Document(pdfPath2))
+            // Load the source PDFs
+            using (var doc1 = new Document(pdfPath1))
+            using (var doc2 = new Document(pdfPath2))
             {
-                // Perform comparison and save the side‑by‑side PDF directly
+                // Perform side‑by‑side comparison and save the result
                 SideBySidePdfComparer.Compare(doc1, doc2, outputPath, compareOptions);
             }
 
-            Console.WriteLine($"Comparison PDF saved to '{outputPath}'.");
+            Console.WriteLine($"Comparison completed. Output saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

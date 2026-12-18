@@ -1,11 +1,12 @@
-// Compare PDFs Excluding Tables and Save Diff as JSON
+// Compare PDFs Excluding Tables and Export Diff as JSON
 //
-// Shows how to load two PDF documents, set ComparisonOptions to exclude tables, run a page‑by‑page
-// text comparison, and write the differences to a JSON file.
+// Demonstrates loading two PDF files, configuring ComparisonOptions to exclude tables, performing a
+// page‑by‑page text comparison, and saving the differences to a JSON report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Comparison;
@@ -14,9 +15,9 @@ class Program
 {
     static void Main()
     {
-        const string firstPdfPath  = "first.pdf";
+        const string firstPdfPath = "first.pdf";
         const string secondPdfPath = "second.pdf";
-        const string diffJsonPath  = "diff.json";
+        const string diffJsonPath = "diff.json";
 
         // Verify input files exist
         if (!File.Exists(firstPdfPath))
@@ -30,24 +31,32 @@ class Program
             return;
         }
 
-        // Load the PDF documents
-        using (Document doc1 = new Document(firstPdfPath))
-        using (Document doc2 = new Document(secondPdfPath))
+        try
         {
-            // Configure comparison options: exclude tables from the diff
-            ComparisonOptions options = new ComparisonOptions
+            // Load the PDFs
+            using (Document doc1 = new Document(firstPdfPath))
+            using (Document doc2 = new Document(secondPdfPath))
             {
-                ExcludeTables = true
-            };
+                // Configure comparison options – exclude tables from the text diff
+                ComparisonOptions options = new ComparisonOptions
+                {
+                    ExcludeTables = true
+                };
 
-            // Perform a text‑based comparison. The method returns a list of diff
-            // operations for each page (IList<IList<DiffOperation>>).
-            var pageDiffs = TextPdfComparer.CompareDocumentsPageByPage(doc1, doc2, options);
+                // Perform a page‑by‑page text comparison
+                // Returns a list where each inner list contains DiffOperation objects for a page
+                List<List<DiffOperation>> pageDiffs = TextPdfComparer.CompareDocumentsPageByPage(
+                    doc1, doc2, options);
 
-            // Generate the JSON diff report.
-            new JsonDiffOutputGenerator().GenerateOutput(pageDiffs, diffJsonPath);
+                // Generate JSON diff report
+                new JsonDiffOutputGenerator().GenerateOutput(pageDiffs, diffJsonPath);
+            }
+
+            Console.WriteLine($"Comparison completed. Diff saved to '{diffJsonPath}'.");
         }
-
-        Console.WriteLine($"Comparison completed. Diff saved to '{diffJsonPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during comparison: {ex.Message}");
+        }
     }
 }

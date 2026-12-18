@@ -1,9 +1,9 @@
-// Side‑by‑Side PDF Comparison without Additional Change Marks
+// Side‑by‑Side PDF Comparison without Change Marks
 //
-// Loads two PDF files, disables the visual markers for additional changes, compares the documents
-// side‑by‑side, and saves the result as a new PDF.
+// Loads two PDF files, disables additional change‑mark annotations, compares them side‑by‑side, and
+// saves the resulting comparison PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,35 +14,29 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath1 = "first.pdf";
-        const string pdfPath2 = "second.pdf";
+        const string firstPdfPath = "first.pdf";
+        const string secondPdfPath = "second.pdf";
         const string outputPath = "comparison.pdf";
 
         // Verify input files exist
-        if (!File.Exists(pdfPath1))
+        if (!File.Exists(firstPdfPath) || !File.Exists(secondPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath1}");
-            return;
-        }
-        if (!File.Exists(pdfPath2))
-        {
-            Console.Error.WriteLine($"File not found: {pdfPath2}");
+            Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        // Load both PDFs (documents are disposed automatically)
-        using (Document doc1 = new Document(pdfPath1))
-        using (Document doc2 = new Document(pdfPath2))
+        // Load the two PDFs inside using blocks for deterministic disposal
+        using (Document doc1 = new Document(firstPdfPath))
+        using (Document doc2 = new Document(secondPdfPath))
         {
             // Configure side‑by‑side comparison options
-            SideBySideComparisonOptions options = new SideBySideComparisonOptions
+            var options = new SideBySideComparisonOptions
             {
-                // Disable the visual markers that indicate additional changes
+                // Disable the extra change‑mark annotations that can be added during comparison
                 AdditionalChangeMarks = false
-                // Other options keep their defaults (e.g., ShowDifferences = true)
             };
 
-            // Perform the comparison and save the result as a PDF
+            // Perform the side‑by‑side comparison (static class, static method)
             SideBySidePdfComparer.Compare(doc1, doc2, outputPath, options);
         }
 

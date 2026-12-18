@@ -1,12 +1,15 @@
-// Compare Two PDFs and Export Difference Statistics as JSON
+// Compare Two PDFs and Export Comparison Statistics to JSON
 //
-// Demonstrates how to load two PDF files, perform side‑by‑side visual comparison and text‑based
-// comparison, and save the resulting diff PDF and a JSON file containing comparison statistics.
+// Loads two PDF files, performs a page‑by‑page text comparison using Aspose.Pdf, gathers difference
+// statistics, and saves them as a formatted JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Comparison;
 
@@ -14,41 +17,48 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath1 = "doc1.pdf";
-        const string pdfPath2 = "doc2.pdf";
-        const string diffPdfPath = "diff.pdf";
-        const string statsJsonPath = "statistics.json";
+        const string firstPdfPath = "first.pdf";
+        const string secondPdfPath = "second.pdf";
+        const string statsJsonPath = "comparison_stats.json";
 
-        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2))
+        if (!File.Exists(firstPdfPath) || !File.Exists(secondPdfPath))
         {
             Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        // Load the PDFs – using blocks guarantee disposal.
-        using (Document doc1 = new Document(pdfPath1))
-        using (Document doc2 = new Document(pdfPath2))
+        // Load both PDFs inside using blocks for deterministic disposal
+        using (Document doc1 = new Document(firstPdfPath))
+        using (Document doc2 = new Document(secondPdfPath))
         {
-            // -----------------------------------------------------------------
-            // 1️⃣ Visual side‑by‑side comparison – creates a PDF that shows the
-            //    differences between the two documents.
-            // -----------------------------------------------------------------
-            var sideOptions = new SideBySideComparisonOptions(); // no OutputPath property
-            SideBySidePdfComparer.Compare(doc1, doc2, diffPdfPath, sideOptions);
+            // Perform a text‑based comparison. The API returns a list per page where each inner list
+            // contains DiffOperation objects describing the differences on that page.
+            List<List<DiffOperation>> pageDiffs = TextPdfComparer.CompareDocumentsPageByPage(
+                doc1,
+                doc2,
+                new ComparisonOptions()
+            );
 
-            // -----------------------------------------------------------------
-            // 2️⃣ Text‑based comparison – produces a JSON report that contains the
-            //    diff operations (acts as the "statistics" requested).
-            // -----------------------------------------------------------------
-            var textOptions = new ComparisonOptions(); // default options
-            var diffs = TextPdfComparer.CompareDocumentsPageByPage(doc1, doc2, textOptions);
+            // Build a simple statistics object – total pages compared, total differences, and a per‑page count.
+            var stats = new
+            {
+                TotalPages = pageDiffs.Count,
+                TotalDifferences = pageDiffs.Sum(p => p.Count),
+                DifferencesPerPage = pageDiffs
+                    .Select((diffs, index) => new { Page = index + 1, Count = diffs.Count })
+                    .ToArray()
+            };
 
-            // Write the diff information to a JSON file using Aspose's generator.
-            var jsonGenerator = new JsonDiffOutputGenerator();
-            jsonGenerator.GenerateOutput(diffs, statsJsonPath);
+            // Serialize the statistics to JSON with indentation for readability
+            string json = JsonSerializer.Serialize(
+                stats,
+                new JsonSerializerOptions { WriteIndented = true }
+            );
 
-            Console.WriteLine($"Diff PDF saved to: {diffPdfPath}");
-            Console.WriteLine($"Statistics JSON saved to: {statsJsonPath}");
+            // Save the JSON to the specified file
+            File.WriteAllText(statsJsonPath, json);
         }
+
+        Console.WriteLine($"Comparison statistics saved to '{statsJsonPath}'.");
     }
 }

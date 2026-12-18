@@ -1,52 +1,65 @@
-// Render PDF Page to PNG Image
+// Extract Destination Page Image from PDF Comparison
 //
-// Loads a PDF document, renders a specified page to a PNG image using Aspose.Pdf.Devices, and saves
-// the image file.
+// Loads two PDF files, compares a specific page using GraphicalPdfComparer, retrieves the
+// destination page image, and saves it as a PNG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Comparison;
+using System.Drawing;
+using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string sourcePdfPath = "source.pdf";          // kept for parity, not used in this example
-        const string destinationPdfPath = "destination.pdf";
-        const string outputImagePath = "destination_page.png";
-        const int pageNumber = 1; // 1‑based page index
+        const string pdfPath1 = "first.pdf";
+        const string pdfPath2 = "second.pdf";
+        const string outputPng = "destination.png";
 
-        // Verify input files exist
-        if (!File.Exists(sourcePdfPath) || !File.Exists(destinationPdfPath))
+        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2))
         {
-            Console.Error.WriteLine("Source or destination PDF not found.");
+            Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        // Load the destination PDF
-        Document destDoc = new Document(destinationPdfPath);
-
-        // Ensure the requested page exists
-        if (pageNumber < 1 || pageNumber > destDoc.Pages.Count)
+        // Load the two PDF documents inside using blocks for deterministic disposal
+        using (Document doc1 = new Document(pdfPath1))
+        using (Document doc2 = new Document(pdfPath2))
         {
-            Console.Error.WriteLine($"Page {pageNumber} does not exist in the destination PDF.");
-            return;
+            // GraphicalPdfComparer is the core API for graphical comparison (no Facades)
+            var comparer = new GraphicalPdfComparer
+            {
+                // Optional: set resolution, colour and threshold as needed
+                Resolution = new Aspose.Pdf.Devices.Resolution(150),
+                Threshold = 0,
+                Color = Aspose.Pdf.Color.Red
+            };
+
+            // Page numbers are 1‑based; pick the page you want to compare
+            int pageNumber = 1;
+
+            // Get the difference object for the selected pages
+            using (ImagesDifference diff = comparer.GetDifference(doc1.Pages[pageNumber], doc2.Pages[pageNumber]))
+            {
+                // Retrieve the destination page image (System.Drawing.Image)
+                using (System.Drawing.Image destImage = diff.GetDestinationImage())
+                {
+                    if (destImage != null)
+                    {
+                        // Save the image as PNG
+                        destImage.Save(outputPng, ImageFormat.Png);
+                        Console.WriteLine($"Destination image saved to '{outputPng}'.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("No destination image was returned for the specified page.");
+                    }
+                }
+            }
         }
-
-        // Render the specified page to a PNG image using the core Aspose.Pdf.Devices API
-        using (var imageStream = new MemoryStream())
-        {
-            // You can adjust the resolution (DPI) as needed; 300 DPI gives good quality
-            var pngDevice = new PngDevice(new Resolution(300));
-            pngDevice.Process(destDoc.Pages[pageNumber], imageStream);
-
-            // Write the PNG bytes to the output file
-            File.WriteAllBytes(outputImagePath, imageStream.ToArray());
-        }
-
-        Console.WriteLine($"Destination page {pageNumber} image saved to '{outputImagePath}'.");
     }
 }

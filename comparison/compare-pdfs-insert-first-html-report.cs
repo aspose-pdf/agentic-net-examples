@@ -1,9 +1,9 @@
 // Compare PDFs with Insert-First Priority and Generate HTML Report
 //
-// Loads two PDF files, sets the comparison to prioritize insert operations, performs a page‑by‑page
-// text comparison, and creates an HTML diff report.
+// Demonstrates loading two PDF files, configuring comparison to prioritize insert operations,
+// performing a text‑only comparison, and saving the differences as an HTML report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,34 +14,35 @@ class Program
 {
     static void Main()
     {
-        const string leftPdfPath = "left.pdf";
-        const string rightPdfPath = "right.pdf";
-        const string htmlReportPath = "comparison_report.html";
+        const string firstPdf = "first.pdf";
+        const string secondPdf = "second.pdf";
+        const string reportHtml = "comparison_report.html";
 
-        if (!File.Exists(leftPdfPath) || !File.Exists(rightPdfPath))
+        // Verify input files exist
+        if (!File.Exists(firstPdf) || !File.Exists(secondPdf))
         {
             Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        // Load both PDFs with deterministic disposal
-        using (Document leftDoc = new Document(leftPdfPath))
-        using (Document rightDoc = new Document(rightPdfPath))
+        // Load the two PDFs inside using blocks for deterministic disposal
+        using (Document doc1 = new Document(firstPdf))
+        using (Document doc2 = new Document(secondPdf))
         {
-            // Configure comparison to prioritize insert operations
-            ComparisonOptions compOptions = new ComparisonOptions
+            // Set up comparison options: prioritize insert operations for text diff
+            ComparisonOptions options = new ComparisonOptions
             {
                 EditOperationsOrder = EditOperationsOrder.InsertFirst
             };
 
-            // Perform text‑based comparison – returns a list of diff operations per page
-            var diffs = TextPdfComparer.CompareDocumentsPageByPage(leftDoc, rightDoc, compOptions);
+            // Perform a text‑only comparison (TextPdfComparer) – returns a list per page
+            var pageDiffs = TextPdfComparer.CompareDocumentsPageByPage(doc1, doc2, options);
 
-            // Generate an HTML report from the diff operations
+            // Generate an HTML diff report
             var htmlGenerator = new HtmlDiffOutputGenerator();
-            htmlGenerator.GenerateOutput(diffs, htmlReportPath);
+            htmlGenerator.GenerateOutput(pageDiffs, reportHtml);
         }
 
-        Console.WriteLine($"HTML comparison report saved to '{htmlReportPath}'.");
+        Console.WriteLine($"HTML comparison report saved to '{reportHtml}'.");
     }
 }

@@ -1,15 +1,16 @@
-// Create Visual PDF Diff and Export Pages as PNG
+// Create Visual Diff PNG Between Two PDFs
 //
-// The example loads two PDF files, uses Aspose.Pdf's GraphicalPdfComparer with a 0.1 threshold to
-// generate a diff PDF, and then renders each diff page to separate PNG images.
+// Loads two PDF files, configures GraphicalPdfComparer with a 0.1 threshold, and generates a PNG
+// image highlighting visual differences on the first page.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
 using Aspose.Pdf.Comparison;
+using Aspose.Pdf.Devices; // for Resolution
 
 class Program
 {
@@ -17,49 +18,38 @@ class Program
     {
         const string pdfPath1 = "first.pdf";
         const string pdfPath2 = "second.pdf";
-        const string diffPdfPath = "diff.pdf"; // temporary diff PDF
+        const string diffPath = "diff.png";
 
-        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2))
+        // Verify that both source PDFs exist
+        if (!File.Exists(pdfPath1))
         {
-            Console.Error.WriteLine("One or both input PDF files are missing.");
+            Console.Error.WriteLine($"File not found: {pdfPath1}");
+            return;
+        }
+        if (!File.Exists(pdfPath2))
+        {
+            Console.Error.WriteLine($"File not found: {pdfPath2}");
             return;
         }
 
-        // Load the two source PDFs inside using blocks for deterministic disposal.
+        // Load the documents inside using blocks to ensure proper disposal
         using (Document doc1 = new Document(pdfPath1))
         using (Document doc2 = new Document(pdfPath2))
         {
-            // Create the graphical comparer and set the visual similarity threshold.
+            // Initialise the graphical comparer and configure its options
             var comparer = new GraphicalPdfComparer
             {
-                Threshold = 0.1 // 0.0 (identical) to 1.0 (completely different)
+                Threshold = 0.1, // percent of changed pixels to ignore
+                // Convert System.Drawing.Color to Aspose.Pdf.Color via FromRgb
+                Color = Aspose.Pdf.Color.FromRgb(System.Drawing.Color.Red),
+                Resolution = new Resolution(150) // optional – higher resolution gives finer diff
             };
 
-            // Generate a PDF that contains the visual differences.
-            comparer.CompareDocumentsToPdf(doc1, doc2, diffPdfPath);
-
-            // Load the generated diff PDF.
-            using (Document diffDoc = new Document(diffPdfPath))
-            {
-                if (diffDoc.Pages.Count == 0)
-                {
-                    Console.WriteLine("No differences detected.");
-                    return;
-                }
-
-                // Export each diff page as a separate PNG image.
-                for (int i = 1; i <= diffDoc.Pages.Count; i++) // 1‑based indexing
-                {
-                    string pngPath = $"diff_page_{i}.png";
-                    using (FileStream pngStream = new FileStream(pngPath, FileMode.Create))
-                    {
-                        // PngDevice renders a PDF page to a PNG image.
-                        var pngDevice = new PngDevice();
-                        pngDevice.Process(diffDoc.Pages[i], pngStream);
-                    }
-                    Console.WriteLine($"Saved diff image: {pngPath}");
-                }
-            }
+            // Generate a PNG image that shows the visual differences between the first pages
+            // of the two PDFs. ComparePagesToImage writes the image directly to the supplied path.
+            comparer.ComparePagesToImage(doc1.Pages[1], doc2.Pages[1], diffPath);
         }
+
+        Console.WriteLine($"Diff image saved to '{diffPath}'.");
     }
 }

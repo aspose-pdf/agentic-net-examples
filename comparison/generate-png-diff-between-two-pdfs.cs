@@ -1,15 +1,14 @@
-// Generate PNG Diff Image Between Two PDFs
+// Create PNG Diff of Two PDFs Using GraphicalPdfComparer
 //
-// Loads two PDF files, configures a GraphicalPdfComparer to highlight differences in green, and
-// creates a PNG image showing the visual diff of the first pages.
+// Loads two PDF files, compares their first pages with Aspose.Pdf's GraphicalPdfComparer (using a
+// green highlight), and saves the visual difference as a PNG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Comparison;
-using Aspose.Pdf.Devices;
 
 class Program
 {
@@ -25,21 +24,18 @@ class Program
             return;
         }
 
-        // Load the PDF documents.
         using (Document doc1 = new Document(pdfPath1))
         using (Document doc2 = new Document(pdfPath2))
         {
-            // Configure the graphical comparer – highlight differences in green.
             var comparer = new GraphicalPdfComparer
             {
                 Color = Aspose.Pdf.Color.Green,
-                // Optional: adjust tolerance and resolution if needed.
-                Threshold = 0.0, // percent of changed pixels to ignore
-                Resolution = new Resolution(96) // DPI for rendering
+                // optional settings:
+                // Resolution = new Aspose.Pdf.Devices.Resolution(150),
+                // Threshold = 0
             };
 
-            // For simplicity, generate a PNG diff for the first page of each document.
-            // If you need diffs for all pages, loop over doc1.Pages.Count.
+            // Generate a visual pixel‑by‑pixel diff for the first page and save it as PNG
             comparer.ComparePagesToImage(doc1.Pages[1], doc2.Pages[1], diffImagePath);
         }
 
