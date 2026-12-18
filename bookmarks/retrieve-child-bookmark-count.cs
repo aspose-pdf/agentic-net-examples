@@ -1,10 +1,9 @@
-// Retrieve Child Bookmark Count from PDF
+// Count Child Bookmarks Under a Specific Outline
 //
-// Demonstrates loading a PDF with Aspose.Pdf, locating a top‑level bookmark named "Chapter One",
-// counting its direct child bookmarks, and writing the count to a text file while leaving the PDF
-// unchanged.
+// Loads a PDF, locates the bookmark titled "Chapter One", counts its child bookmarks, and writes
+// the count to a text file without modifying the PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,15 +18,14 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF without modifying it
         using (Document doc = new Document(pdfPath))
         {
-            // The top‑level bookmarks are in doc.Outlines (type OutlineCollection)
-            // Each bookmark node is an OutlineItemCollection
+            // Locate the bookmark titled "Chapter One"
             OutlineItemCollection chapterOne = null;
             foreach (OutlineItemCollection item in doc.Outlines)
             {
@@ -38,11 +36,13 @@ class Program
                 }
             }
 
-            int childCount = chapterOne?.Count ?? 0; // Count gives the number of direct child bookmarks
+            // Determine the number of child bookmarks
+            int childCount = chapterOne?.Count ?? 0;
 
             // Write the count to a text file
             File.WriteAllText(outputPath, childCount.ToString());
-            Console.WriteLine($"Child bookmark count under \"Chapter One\": {childCount}");
         }
+
+        Console.WriteLine($"Child bookmark count written to {outputPath}");
     }
 }

@@ -1,9 +1,9 @@
-// Add Top-Level Bookmark and Export Outline Hierarchy
+// Add Bookmark to PDF and Export Outline Hierarchy
 //
-// Demonstrates how to add a top‑level bookmark pointing to page 2, set it to open on document load,
-// and export the entire bookmark hierarchy to a text file.
+// The example loads a PDF, creates a top‑level bookmark titled "Abstract" on page 2, saves the
+// modified document, and writes the bookmark hierarchy to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,65 +15,55 @@ class Program
     static void Main()
     {
         const string inputPath = "sample.pdf";
-        const string outputPdf = "sample_with_bookmark.pdf";
+        const string outputPdfPath = "sample_bookmarked.pdf";
         const string hierarchyPath = "hierarchy_abstract.txt";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify that page 2 exists (Aspose.Pdf uses 1‑based indexing)
-            if (doc.Pages.Count < 2)
-            {
-                Console.Error.WriteLine("The document has fewer than 2 pages.");
-                return;
-            }
-
-            // Create a destination that points to the top of page 2.
-            // XYZExplicitDestination ctor requires page, x, y, zoom.
-            // y coordinate is measured from the bottom, so we use the page height.
-            var page2 = doc.Pages[2];
-            var destination = new XYZExplicitDestination(page2, 0, page2.Rect.Height, 1);
-
-            // Create a top‑level bookmark (OutlineItemCollection) and assign the destination
-            var bookmark = new OutlineItemCollection(doc.Outlines)
+            // Create a top‑level bookmark (outline) pointing to page 2
+            // Aspose.Pdf uses 1‑based page indexing
+            OutlineItemCollection abstractBookmark = new OutlineItemCollection(doc.Outlines)
             {
                 Title = "Abstract",
-                Destination = destination,
-                Open = true // Expanded when the PDF is opened
+                // Destination that fits the whole page
+                Destination = new FitExplicitDestination(doc.Pages[2]),
+                Open = true
             };
-
             // Add the bookmark to the document's root outline collection
-            doc.Outlines.Add(bookmark);
+            doc.Outlines.Add(abstractBookmark);
 
-            // Save the modified PDF (optional, can be omitted if not needed)
-            doc.Save(outputPdf);
+            // Save the modified PDF
+            doc.Save(outputPdfPath);
 
-            // Export the entire bookmark hierarchy to a text file
-            using (var writer = new StreamWriter(hierarchyPath))
+            // Export the bookmark hierarchy to a text file
+            using (StreamWriter writer = new StreamWriter(hierarchyPath))
             {
-                foreach (OutlineItemCollection topItem in doc.Outlines)
-                {
-                    WriteOutline(topItem, writer, 0);
-                }
+                WriteOutline(writer, doc.Outlines, 0);
             }
         }
 
-        Console.WriteLine("Bookmark added and hierarchy exported successfully.");
+        Console.WriteLine($"Bookmark added and hierarchy exported to '{hierarchyPath}'.");
     }
 
-    // Recursive helper to write outline items with indentation representing hierarchy depth
-    private static void WriteOutline(OutlineItemCollection item, StreamWriter writer, int level)
+    // Recursive helper to write outline hierarchy with indentation
+    static void WriteOutline(StreamWriter writer, IEnumerable<OutlineItemCollection> outlines, int level)
     {
         string indent = new string(' ', level * 2);
-        writer.WriteLine($"{indent}{item.Title}");
-        foreach (OutlineItemCollection child in item)
+        foreach (var item in outlines)
         {
-            WriteOutline(child, writer, level + 1);
+            writer.WriteLine($"{indent}{item.Title}");
+            // If the item has child outlines, recurse
+            if (item.Count > 0)
+            {
+                WriteOutline(writer, item, level + 1);
+            }
         }
     }
 }

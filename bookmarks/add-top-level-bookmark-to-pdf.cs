@@ -1,9 +1,9 @@
-// Add Top-Level Bookmark to PDF
+// Add Introduction Bookmark to PDF
 //
-// Loads a PDF, creates a top‑level bookmark named "Introduction" that points to the first page, and
-// saves the updated document as a new file.
+// Demonstrates how to load a PDF, create a top‑level bookmark titled "Introduction" that points to
+// the first page, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,18 +23,19 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Create a top‑level bookmark titled "Introduction" that links to page 1
+            // Create a top‑level bookmark (outline item) titled "Introduction"
+            // and point it to the first page.
             OutlineItemCollection intro = new OutlineItemCollection(doc.Outlines);
             intro.Title = "Introduction";
-            // Use a FitExplicitDestination to jump to the first page
+            // Use a Fit destination so the whole page is shown when the bookmark is activated.
             intro.Destination = new FitExplicitDestination(doc.Pages[1]);
-            // Add the bookmark to the document's outline collection
+            // Add the bookmark to the document's outline collection.
             doc.Outlines.Add(intro);
 
-            // Save the updated PDF as intro.pdf
+            // Save the updated document
             doc.Save(outputPath);
         }
 

@@ -1,18 +1,34 @@
-// Replace a Bookmark and Add a Child Bookmark in PDF
+// Replace Bookmark and Add Child Bookmark in PDF
 //
-// Loads a PDF, removes an existing bookmark, then creates a new child bookmark under a parent
-// outline that points to page 4, and saves the modified document.
+// Demonstrates how to locate and remove an existing PDF bookmark, create a parent bookmark if
+// needed, and add a new child bookmark with a page destination using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // needed for XYZExplicitDestination
 
 class Program
 {
+    // Recursively search for an outline item and return it.
+    static OutlineItemCollection FindOutlineItem(IEnumerable<OutlineItemCollection> collection, string title)
+    {
+        foreach (OutlineItemCollection item in collection)
+        {
+            if (item.Title == title)
+                return item;
+
+            // The item itself is enumerable – its children are iterated directly.
+            OutlineItemCollection found = FindOutlineItem(item, title);
+            if (found != null)
+                return found;
+        }
+        return null;
+    }
+
     static void Main()
     {
         const string inputPath = "sample.pdf";
@@ -24,62 +40,43 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal.
         using (Document doc = new Document(inputPath))
         {
-            // Locate the bookmark titled "Chapter One"
-            OutlineItemCollection chapterOne = FindBookmark(doc.Outlines, "Chapter One");
+            // 1. Remove the existing bookmark titled "Chapter One" if it exists.
+            OutlineItemCollection chapterOne = FindOutlineItem(doc.Outlines, "Chapter One");
             if (chapterOne != null)
             {
-                // Remove the existing bookmark
+                // "Chapter One" is assumed to be a top‑level outline; remove it from the root collection.
                 doc.Outlines.Remove(chapterOne);
             }
 
-            // Locate the parent bookmark titled "Introduction"
-            OutlineItemCollection introduction = FindBookmark(doc.Outlines, "Introduction");
-            if (introduction != null)
+            // 2. Locate (or create) the "Introduction" bookmark at the root level.
+            OutlineItemCollection introduction = FindOutlineItem(doc.Outlines, "Introduction");
+            if (introduction == null)
             {
-                // Create a new child bookmark that points to page 4 (1‑based indexing)
-                OutlineItemCollection newSection = new OutlineItemCollection(doc.Outlines)
+                introduction = new OutlineItemCollection(doc.Outlines)
                 {
-                    Title = "New Section",
-                    Action = new GoToAction(doc.Pages[4]) // page 4
+                    Title = "Introduction"
                 };
-
-                // Attach the new bookmark under "Introduction"
-                introduction.Add(newSection);
+                doc.Outlines.Add(introduction);
             }
-            else
+
+            // 3. Create the new child bookmark "New Section" pointing to page 4.
+            // Use XYZExplicitDestination (implements IAppointment) as the Destination.
+            OutlineItemCollection newSection = new OutlineItemCollection(doc.Outlines)
             {
-                Console.Error.WriteLine("Parent bookmark 'Introduction' not found.");
-            }
+                Title = "New Section",
+                Destination = new XYZExplicitDestination(doc.Pages[4], 0, 0, 1.0)
+            };
 
-            // Save the modified PDF
+            // 4. Attach the new bookmark as a child of "Introduction".
+            introduction.Add(newSection);
+
+            // 5. Save the modified PDF.
             doc.Save(outputPath);
         }
 
         Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
-    }
-
-    // Recursively searches an outline collection for a bookmark with the given title
-    static OutlineItemCollection FindBookmark(IEnumerable<OutlineItemCollection> collection, string title)
-    {
-        foreach (OutlineItemCollection item in collection)
-        {
-            if (item.Title == title)
-                return item;
-
-            // Search child outlines recursively
-            OutlineItemCollection found = FindBookmark(item, title);
-            if (found != null)
-                return found;
-        }
-        return null;
-    }
-
-    // Overload that accepts a single OutlineItemCollection (its children are enumerable)
-    static OutlineItemCollection FindBookmark(OutlineItemCollection parent, string title)
-    {
-        return FindBookmark((IEnumerable<OutlineItemCollection>)parent, title);
     }
 }

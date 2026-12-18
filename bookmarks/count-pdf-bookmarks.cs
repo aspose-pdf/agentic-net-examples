@@ -1,9 +1,9 @@
 // Count PDF Bookmarks and Save Total
 //
-// Loads a PDF, recursively counts all outline bookmarks, and writes the total number to a text file
-// while leaving the PDF unchanged.
+// Loads a PDF, recursively counts all bookmarks (outlines) and writes the total number to a text
+// file while leaving the PDF unchanged.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,31 +22,40 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block to ensure proper disposal.
+        // Load the PDF inside a using block for deterministic disposal.
         using (Document doc = new Document(pdfPath))
         {
-            // Count all bookmarks (outline items) recursively.
-            int totalBookmarks = 0;
-            foreach (OutlineItemCollection topItem in doc.Outlines)
-            {
-                totalBookmarks += CountBookmarks(topItem);
-            }
-
+            // The document's root outlines are stored in the OutlineCollection.
+            // Count them recursively because bookmarks can have child items.
+            int totalBookmarks = CountBookmarks(doc.Outlines);
+            
             // Write the count to a text file.
             File.WriteAllText(outputPath, totalBookmarks.ToString());
-
-            Console.WriteLine($"Total bookmarks: {totalBookmarks}");
-            Console.WriteLine($"Result written to '{outputPath}'.");
         }
+
+        Console.WriteLine($"Total bookmarks written to '{outputPath}'.");
     }
 
-    // Recursively counts a bookmark (OutlineItemCollection) and all of its children.
+    // Recursively counts all OutlineItemCollection objects in an OutlineCollection.
+    private static int CountBookmarks(OutlineCollection outlines)
+    {
+        int count = 0;
+        foreach (OutlineItemCollection item in outlines)
+        {
+            count++; // count the current bookmark
+            count += CountBookmarks(item); // count its children
+        }
+        return count;
+    }
+
+    // Recursively counts all child OutlineItemCollection objects of a single bookmark.
     private static int CountBookmarks(OutlineItemCollection item)
     {
-        int count = 1; // Count the current bookmark.
+        int count = 0;
         foreach (OutlineItemCollection child in item)
         {
-            count += CountBookmarks(child);
+            count++; // count the child bookmark
+            count += CountBookmarks(child); // deeper nesting
         }
         return count;
     }

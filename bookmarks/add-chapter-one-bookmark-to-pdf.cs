@@ -1,14 +1,14 @@
-// Add Chapter One Bookmark to PDF
+// Add Top-Level Bookmark to PDF
 //
-// Demonstrates loading a PDF, creating a top‑level bookmark that points to page 5, and saving the
-// updated document.
+// Demonstrates loading a PDF with Aspose.Pdf, creating a top‑level bookmark that links to a
+// specific page, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // for XYZExplicitDestination
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -23,24 +23,19 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify the document has at least 5 pages (Aspose.Pdf uses 1‑based indexing)
-            if (doc.Pages.Count < 5)
+            // Create a top‑level bookmark (outline item)
+            OutlineItemCollection bookmark = new OutlineItemCollection(doc.Outlines)
             {
-                Console.Error.WriteLine("The document contains fewer than 5 pages.");
-                return;
-            }
+                Title = "Chapter One",
+                Action = new GoToAction(doc.Pages[5])
+            };
 
-            // Create a top‑level bookmark titled "Chapter One" that links to page 5
-            OutlineItemCollection bookmark = new OutlineItemCollection(doc.Outlines);
-            bookmark.Title = "Chapter One";
-            // XYZExplicitDestination(page, left, top, zoom). 0 for left/top/zoom keeps defaults.
-            bookmark.Destination = new XYZExplicitDestination(doc.Pages[5], 0, 0, 0);
+            // Add the bookmark to the document's outline collection
             doc.Outlines.Add(bookmark);
 
-            // Save the updated PDF
+            // Save the modified document
             doc.Save(outputPath);
         }
 

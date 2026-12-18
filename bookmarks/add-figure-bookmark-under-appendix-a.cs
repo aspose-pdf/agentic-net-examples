@@ -1,14 +1,14 @@
-// Add Figure Bookmark under Appendix A
+// Add Figure Bookmark under Appendix A in PDF
 //
-// Loads a PDF, ensures a parent bookmark named "Appendix A" exists, adds a child bookmark "Figure
-// 1" that points to page 23, and saves the modified file.
+// Loads a PDF, ensures it has at least 23 pages, creates (or finds) a parent bookmark "Appendix A"
+// and adds a child bookmark "Figure 1" that points to page 23, then saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // for explicit destination types
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -23,56 +23,42 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the top‑level outline collection (root)
-            OutlineCollection rootOutlines = doc.Outlines;
+            // Ensure the document has at least 23 pages (1‑based indexing)
+            if (doc.Pages.Count < 23)
+            {
+                Console.Error.WriteLine("The document does not contain page 23.");
+                return;
+            }
 
-            // Try to find an existing parent bookmark titled "Appendix A"
-            OutlineItemCollection parent = null;
-            foreach (OutlineItemCollection item in rootOutlines)
+            // Find (or create) the parent bookmark "Appendix A"
+            OutlineItemCollection parentBookmark = null;
+            foreach (OutlineItemCollection item in doc.Outlines)
             {
                 if (item.Title == "Appendix A")
                 {
-                    parent = item;
+                    parentBookmark = item;
                     break;
                 }
             }
 
-            // If the parent does not exist, create it and add to the root outlines
-            if (parent == null)
+            if (parentBookmark == null)
             {
-                parent = new OutlineItemCollection(rootOutlines)
+                parentBookmark = new OutlineItemCollection(doc.Outlines)
                 {
-                    Title = "Appendix A",
-                    Open = true // expanded by default, adjust as needed
+                    Title = "Appendix A"
                 };
-                rootOutlines.Add(parent);
+                doc.Outlines.Add(parentBookmark);
             }
 
-            // Create the child bookmark "Figure 1"
-            OutlineItemCollection child = new OutlineItemCollection(rootOutlines)
+            // Create the child bookmark "Figure 1" that points to page 23
+            var child = new OutlineItemCollection(doc.Outlines)
             {
                 Title = "Figure 1",
-                Open = false // collapsed by default, adjust as needed
+                Destination = new XYZExplicitDestination(doc.Pages[23], 0, 0, 1) // left=0, top=0, zoom=1
             };
-
-            // Ensure the document has at least 23 pages (Aspose.Pdf uses 1‑based indexing)
-            if (doc.Pages.Count >= 23)
-            {
-                // Set the destination of the child bookmark to page 23.
-                // Using a FitExplicitDestination makes the page fill the view.
-                child.Destination = new FitExplicitDestination(doc.Pages[23]);
-            }
-            else
-            {
-                Console.Error.WriteLine("The document does not contain page 23.");
-                // Still add the bookmark without a valid destination to keep the flow.
-            }
-
-            // Attach the child bookmark under the parent
-            parent.Add(child);
+            parentBookmark.Add(child);
 
             // Save the modified PDF
             doc.Save(outputPath);

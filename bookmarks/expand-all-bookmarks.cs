@@ -1,55 +1,51 @@
-// Expand All Bookmarks in a PDF
+// Expand All PDF Bookmarks
 //
-// Loads a PDF, recursively sets the Open property of every bookmark (outline) to true, and saves
-// the result as a new file with all bookmarks expanded.
+// Loads a PDF file, sets the Open property of every bookmark (outline item) to true, and saves the
+// modified document as a new PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "sample.pdf";
+        const string inputPath = "sample.pdf";
         const string outputPath = "expanded.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF and ensure deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Recursively set the Open property of every bookmark (outline item) to true
-            ExpandAllOutlines(doc.Outlines);
+            // Set the Open property of every bookmark (outline item) to true
+            SetBookmarksOpen(doc.Outlines);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Bookmarks expanded and saved to '{outputPath}'.");
+        Console.WriteLine($"All bookmarks expanded and saved to '{outputPath}'.");
     }
 
-    // Helper method to traverse the outline tree. Both OutlineCollection (doc.Outlines)
-    // and OutlineItemCollection implement IEnumerable<OutlineItemCollection>, so we can
-    // accept any enumerable of OutlineItemCollection.
-    private static void ExpandAllOutlines(IEnumerable<OutlineItemCollection> outlines)
+    // Recursively traverse any outline collection (root or child) and set Open = true
+    static void SetBookmarksOpen(IEnumerable<OutlineItemCollection> collection)
     {
-        foreach (var item in outlines)
+        foreach (OutlineItemCollection item in collection)
         {
-            // Ensure the bookmark is expanded
             item.Open = true;
-
-            // If the bookmark has child items, process them recursively
+            // The item itself is also an IEnumerable of its child outlines
             if (item.Count > 0)
             {
-                ExpandAllOutlines(item);
+                SetBookmarksOpen(item);
             }
         }
     }
