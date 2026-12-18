@@ -1,39 +1,39 @@
 {
   "category": "attachments",
-  "nuget_version": "26.11.0",
-  "last_updated": "2026-11-23T10:37:26Z",
+  "nuget_version": "26.12.0",
+  "last_updated": "2026-12-18T09:50:04Z",
   "examples": {
     "add-file-attachment-to-pdf__v6": {
       "title": "Add File Attachment to PDF using Aspose.Pdf",
       "filename": "add-file-attachment-to-pdf__v6.cs",
-      "description": "Shows how to load a PDF, create a FileSpecification with a description, embed it in the document's EmbeddedFiles collection, and save the updated PDF.",
+      "description": "Demonstrates loading a PDF, creating a FileSpecification for an external file, adding it to the document's EmbeddedFiles collection, and saving the updated PDF.",
       "tags": [
         "attachment",
         "pdf",
-        "aspose",
+        "aspose-pdf",
         "file-specification",
         "embedded-files"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.FileSpecification.Contents",
-        "Aspose.Pdf.EmbeddedFilesCollection.Add",
+        "Aspose.Pdf.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFiles.Add",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74234"
     },
     "embed-local-file-into-pdf": {
-      "title": "Embed a Local File into a PDF",
+      "title": "Embed a Local File into a PDF with Aspose.Pdf",
       "filename": "embed-local-file-into-pdf.cs",
-      "description": "Demonstrates how to create a PDF, embed a local file as an attachment using FileSpecification, and save the resulting document with Aspose.Pdf.",
+      "description": "Demonstrates how to create a PDF, embed a local file using FileSpecification, add it to the document's EmbeddedFiles collection, and save the result.",
       "tags": [
         "attachments",
-        "file-specification",
         "embed",
+        "file-specification",
         "pdf",
         "aspose-pdf"
       ],
@@ -46,87 +46,87 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74235"
     },
     "add-multiple-file-attachments-to-pdf": {
       "title": "Add Multiple File Attachments to a PDF",
       "filename": "add-multiple-file-attachments-to-pdf.cs",
-      "description": "Demonstrates loading a PDF, embedding two files as attachments using FileSpecification, and saving the updated document with Aspose.Pdf.",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, attaching two files using FileSpecification, and saving the updated document.",
       "tags": [
+        "pdf",
         "attachments",
-        "embedded-files",
         "aspose-pdf",
-        "csharp",
-        "pdf-modification"
+        "file-specification",
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.FileSpecification.Contents"
+        "Aspose.Pdf.EmbeddedFilesCollection",
+        "Aspose.Pdf.EmbeddedFilesCollection.Add",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74236"
     },
     "add-unicode-attachment-to-pdf": {
       "title": "Add Unicode Attachment to PDF",
       "filename": "add-unicode-attachment-to-pdf.cs",
-      "description": "Demonstrates embedding a file with a Unicode name into a PDF using Aspose.Pdf's FileSpecification and saving the updated document.",
+      "description": "Shows how to embed a file with a Unicode filename into a PDF using Aspose.Pdf's FileSpecification and save the updated document.",
       "tags": [
         "attachment",
         "unicode",
-        "embedded-file",
+        "file-specification",
         "pdf",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFiles",
-        "Aspose.Pdf.FileSpecification.Params",
+        "Aspose.Pdf.Document.EmbeddedFiles",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74237"
     },
     "extract-pdf-attachments-report": {
-      "title": "Extract PDF Attachments and Write Report",
+      "title": "Extract PDF Attachment Names and Generate Report",
       "filename": "extract-pdf-attachments-report.cs",
-      "description": "Loads a PDF, enumerates all embedded file attachments, and writes each attachment's original file name to a plain‑text report.",
+      "description": "Loads a PDF using Aspose.Pdf, enumerates all embedded file attachments, collects their original file names, and writes the list to a text report.",
       "tags": [
         "pdf",
         "attachments",
-        "embedded-files",
+        "embeddedfiles",
         "report",
         "aspose"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.EmbeddedFiles",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFilesCollection"
+        "Aspose.Pdf.FileSpecification.Name"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74238"
     },
     "extract-embedded-attachments-from-pdf__v2": {
       "title": "Extract Embedded Attachments from PDF",
       "filename": "extract-embedded-attachments-from-pdf__v2.cs",
-      "description": "Loads a PDF file, iterates its EmbeddedFiles collection, and saves each attached file to a specified output folder.",
+      "description": "Demonstrates how to iterate the Document.EmbeddedFiles collection, retrieve each FileSpecification, and save the embedded attachment to a local folder.",
       "tags": [
         "pdf",
         "attachments",
         "extraction",
-        "aspose-pdf",
-        "csharp"
+        "aspose",
+        "filespecification"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -136,83 +136,83 @@
         "Aspose.Pdf.FileSpecification.Name"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74239"
     },
     "extract-embedded-file-by-index": {
-      "title": "Extract Embedded File from PDF by Index",
+      "title": "Extract Specific Embedded Attachment from PDF by Index",
       "filename": "extract-embedded-file-by-index.cs",
-      "description": "Shows how to retrieve an embedded file from a PDF using a 1‑based index, copy its contents, and save it to a specified folder with Aspose.Pdf.",
+      "description": "Loads a PDF, validates the requested 1‑based attachment index, and extracts the selected embedded file to a specified folder.",
       "tags": [
         "pdf",
         "attachments",
         "extraction",
         "aspose",
-        "c#"
+        "embedded-files"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.FileSpecification.Contents",
         "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.FileSpecification.Name",
-        "Aspose.Pdf.FileSpecification.Contents"
+        "Aspose.Pdf.EmbeddedFilesCollection"
       ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74240"
     },
     "extract-pdf-attachment-names-fallback": {
       "title": "Extract PDF Attachment Names with Fallback",
       "filename": "extract-pdf-attachment-names-fallback.cs",
-      "description": "Demonstrates how to read embedded file names from a PDF using Aspose.Pdf, generate fallback names when the Name property is empty, and save the list to a text file.",
+      "description": "Shows how to read embedded file specifications from a PDF, generate a fallback name when the Name property is empty, and save all attachment names to a text file.",
       "tags": [
         "pdf",
         "attachments",
+        "fallback",
         "aspose",
-        "csharp",
-        "fallback"
+        "file-extraction"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.FileSpecification.Name",
-        "Aspose.Pdf.Document.EmbeddedFiles.Count"
+        "Aspose.Pdf.EmbeddedFiles"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74241"
     },
     "extract-embedded-attachments-from-pdf__v3": {
-      "title": "Extract Embedded File Attachments from PDF",
+      "title": "Extract PDF Attachments Using FileSpecification.Name",
       "filename": "extract-embedded-attachments-from-pdf__v3.cs",
-      "description": "Shows how to iterate over a PDF's embedded file specifications, retrieve each attachment's original name, and save the attachment content to disk.",
+      "description": "Shows how to iterate over a PDF's embedded files, obtain each attachment's original name via FileSpecification.Name, and save the attachment content to disk.",
       "tags": [
         "pdf",
         "attachments",
-        "extract",
-        "aspose-pdf",
-        "csharp"
+        "extraction",
+        "aspose.pdf",
+        "file-specification"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.FileSpecification.Name",
         "Aspose.Pdf.FileSpecification.Contents"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74242"
     },
     "count-embedded-file-attachments": {
-      "title": "Count Embedded File Attachments in PDF",
+      "title": "Count Embedded File Attachments in a PDF",
       "filename": "count-embedded-file-attachments.cs",
-      "description": "Loads a PDF, iterates through each page's annotations, identifies FileAttachmentAnnotation objects, and reports the total number of embedded file attachments.",
+      "description": "Loads a PDF, iterates through each page's annotations, and counts how many FileAttachmentAnnotation objects are embedded.",
       "tags": [
         "pdf",
         "attachments",
@@ -222,25 +222,26 @@
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document..ctor(string)",
         "Aspose.Pdf.Page",
-        "Aspose.Pdf.Annotations.Annotation",
+        "Aspose.Pdf.Page.Annotations",
         "Aspose.Pdf.Annotations.FileAttachmentAnnotation",
-        "Aspose.Pdf.Document.Pages"
+        "Aspose.Pdf.Annotations.Annotation"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74243"
     },
     "extract-pdf-file-attachments": {
       "title": "Extract File Attachments from PDF",
       "filename": "extract-pdf-file-attachments.cs",
-      "description": "Shows how to locate FileAttachmentAnnotation objects in a PDF document and save their embedded files to a specified folder.",
+      "description": "Shows how to locate FileAttachmentAnnotation objects in a PDF document and save the embedded files to a specified folder.",
       "tags": [
         "pdf",
         "attachments",
-        "annotations",
         "extraction",
+        "annotations",
         "aspose"
       ],
       "apis_used": [
@@ -251,20 +252,20 @@
         "Aspose.Pdf.FileSpecification"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74244"
     },
     "create-pdf-with-multiple-attachments": {
-      "title": "Create PDF with Multiple Attachments and Descriptions",
+      "title": "Create PDF with Multiple Attachments",
       "filename": "create-pdf-with-multiple-attachments.cs",
-      "description": "Demonstrates how to create a PDF, embed three different files each with a custom description, and save the document using Aspose.Pdf.",
+      "description": "Shows how to generate a PDF, embed three files each with its own description, and save the document to disk.",
       "tags": [
         "pdf",
         "attachments",
-        "aspose-pdf",
+        "embedded-files",
         "csharp",
-        "embedded-files"
+        "aspose"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -275,130 +276,129 @@
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74245"
     },
     "add-attachments-and-export-descriptions-to-csv": {
-      "title": "Add Attachments to PDF and Export Descriptions to CSV",
+      "title": "Add Attachments to PDF and Export Attachment List to CSV",
       "filename": "add-attachments-and-export-descriptions-to-csv.cs",
-      "description": "The example adds file attachments to a PDF using Aspose.Pdf, saves the document, then reopens it to enumerate the embedded files and writes each attachment's filename and description to a CSV file.",
+      "description": "Demonstrates how to embed files into a PDF using Aspose.Pdf, enumerate the embedded attachments, and write each attachment's name, description, and size to a CSV file.",
       "tags": [
         "attachments",
         "csv",
-        "aspose-pdf",
         "embedded-files",
-        "file-specification"
+        "file-specification",
+        "aspdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.FileSpecification.Description"
+        "Aspose.Pdf.EmbeddedFilesCollection",
+        "Aspose.Pdf.FileSpecification.Params",
+        "Aspose.Pdf.FileSpecification.Contents",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74246"
     },
     "add-unicode-attachment-to-pdf__v2": {
       "title": "Add Unicode Attachment to PDF and Verify Name Preservation",
       "filename": "add-unicode-attachment-to-pdf__v2.cs",
-      "description": "Demonstrates how to embed a file with a Unicode name into a PDF using Aspose.Pdf, then reopen the document to confirm the name is preserved.",
+      "description": "Demonstrates how to attach a file with a Unicode filename to a PDF using Aspose.Pdf, save the document, and then read back the attachment to confirm the name is preserved.",
       "tags": [
         "attachments",
         "unicode",
-        "pdf",
         "file-specification",
+        "pdf",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.EmbeddedFiles",
         "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Document.EmbeddedFiles.Add",
-        "Aspose.Pdf.Document.EmbeddedFiles"
+        "Aspose.Pdf.Document.Pages.Add"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74247"
     },
     "list-pdf-attachment-names": {
       "title": "List PDF Attachment Names and Save to Text File",
       "filename": "list-pdf-attachment-names.cs",
-      "description": "Loads a PDF document, extracts the file names of all embedded attachments using FileSpecification.Name, and writes the list to a text file.",
+      "description": "Loads a PDF document, iterates over its embedded file attachments, extracts each attachment's name using FileSpecification.Name, and writes the names to a text file.",
       "tags": [
         "pdf",
         "attachments",
         "list",
-        "aspose-pdf",
+        "aspose.pdf",
         "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.EmbeddedFilesCollection",
         "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.FileSpecification.Name"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74248"
     },
     "embed-file-with-special-char-description": {
-      "title": "Embed File with Special-Character Description and Verify Integrity",
+      "title": "Embed File with Special Characters in Description and Verify Integrity",
       "filename": "embed-file-with-special-char-description.cs",
-      "description": "Shows how to create a FileSpecification whose description contains special characters, embed the file into a PDF, and reload the PDF to confirm the description is preserved.",
+      "description": "The example shows how to embed a file into a PDF using Aspose.Pdf, assign a description containing special characters, and then read it back to confirm the description is preserved.",
       "tags": [
         "embedding",
-        "file-specification",
+        "attachment",
+        "description",
         "special-characters",
-        "aspose-pdf",
-        "verification"
+        "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.EmbeddedFilesCollection",
         "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.Document.EmbeddedFiles.Add",
-        "Aspose.Pdf.FileSpecification.Contents"
+        "Aspose.Pdf.Document.Pages.Add"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74249"
     },
     "add-file-attachment-with-unicode-name-to-pdf": {
       "title": "Add File Attachment with Unicode Name to PDF",
       "filename": "add-file-attachment-with-unicode-name-to-pdf.cs",
-      "description": "Demonstrates how to embed a file into a PDF using Aspose.Pdf, set its UnicodeName property, retrieve it, and save the updated document.",
+      "description": "Shows how to load an existing PDF, embed a file as an attachment with a Unicode name, read the UnicodeName property, and save the modified document.",
       "tags": [
-        "attachment",
+        "attachments",
         "unicode",
-        "embeddedfiles",
-        "aspose-pdf",
-        "csharp"
+        "file-specification",
+        "aspdf",
+        "pdf-modification"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFilesCollection.Add",
-        "Aspose.Pdf.EmbeddedFilesCollection.Item",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification.UnicodeName",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74250"
     },
     "extract-pdf-attachments-manifest": {
-      "title": "Extract PDF File Attachments and Generate Manifest",
+      "title": "Extract PDF File Attachments and Generate a Manifest",
       "filename": "extract-pdf-attachments-manifest.cs",
-      "description": "The example iterates through all pages of a PDF, extracts each FileAttachmentAnnotation to a local folder, and creates a JSON manifest that lists the extracted file names and their sizes.",
+      "description": "The example iterates through all pages of a PDF, extracts each FileAttachmentAnnotation, saves the attached files to disk, and creates a JSON manifest that lists the file names and their sizes.",
       "tags": [
         "pdf",
         "attachments",
@@ -408,96 +408,100 @@
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.PageCollection",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Annotations.Annotation",
         "Aspose.Pdf.Annotations.FileAttachmentAnnotation",
-        "Aspose.Pdf.Annotations.FileSpecification",
-        "Aspose.Pdf.Annotations.AnnotationCollection"
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Page.Annotations"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74251"
     },
     "add-multiple-attachments-unique-extraction": {
-      "title": "Add Multiple Attachments with Same Name and Extract with Unique Names",
+      "title": "Add Multiple Identical Attachments and Extract with Unique Names",
       "filename": "add-multiple-attachments-unique-extraction.cs",
-      "description": "Creates a PDF, embeds several files that share the same filename, then extracts each attachment and saves them with distinct generated names.",
+      "description": "Demonstrates how to embed the same file multiple times in a PDF using Aspose.Pdf and then extract each attachment, saving them with distinct generated filenames.",
       "tags": [
         "attachments",
-        "embedded-files",
-        "duplicate-filenames",
+        "pdf",
         "extraction",
-        "pdf"
+        "aspose",
+        "file-specification"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Document.Pages.Add",
-        "Aspose.Pdf.Document.Save",
         "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.FileSpecification.Contents"
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.FileSpecification.Contents",
+        "Aspose.Pdf.Document.Pages.Add"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74252"
     },
     "extract-pdf-attachments-summary": {
       "title": "Extract PDF Attachments and Generate Summary",
       "filename": "extract-pdf-attachments-summary.cs",
-      "description": "The example opens a PDF, extracts all embedded file attachments to a folder, and creates a summary text file that maps each original file name to its extraction path.",
+      "description": "Demonstrates how to extract embedded files (attachments) from a PDF using Aspose.Pdf, save them to a folder, and create a summary text file that lists each original file name with its extraction path.",
       "tags": [
-        "pdf",
         "attachments",
         "extraction",
         "summary",
-        "aspose-pdf"
+        "aspose-pdf",
+        "embedded-files"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFilesCollection",
-        "Aspose.Pdf.FileSpecification.Contents",
-        "Aspose.Pdf.FileSpecification.Name"
+        "Aspose.Pdf.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification.Name",
+        "Aspose.Pdf.FileSpecification.Contents"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74253"
     },
     "add-and-retrieve-file-attachment": {
-      "title": "Add and Retrieve File Attachment in PDF",
+      "title": "Add File Attachment to PDF and Extract It",
       "filename": "add-and-retrieve-file-attachment.cs",
-      "description": "Shows how to load a PDF, attach a file using FileSpecification, save the document, and then retrieve the attachment from the EmbeddedFiles collection.",
+      "description": "Demonstrates loading a PDF, embedding a file as an attachment using FileSpecification, saving the PDF, and extracting the attachment back to disk.",
       "tags": [
         "attachment",
         "embeddedfiles",
-        "aspose.pdf",
+        "aspose-pdf",
         "filespecification",
-        "pdf-manipulation"
+        "extraction"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.Save",
         "Aspose.Pdf.Document.EmbeddedFiles",
         "Aspose.Pdf.EmbeddedFilesCollection.Add",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.EmbeddedFilesCollection.get_Item",
+        "Aspose.Pdf.FileSpecification.Contents"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74254"
     },
     "extract-embedded-and-annotation-attachments": {
-      "title": "Extract Embedded and Annotation Attachments from PDF",
+      "title": "Extract Embedded Files and File Attachment Annotations from PDF",
       "filename": "extract-embedded-and-annotation-attachments.cs",
-      "description": "Shows how to load a PDF containing EmbeddedFiles and FileAttachmentAnnotation objects and save all extracted attachments into a single output directory.",
+      "description": "Loads a PDF, extracts both EmbeddedFile streams and files attached via FileAttachmentAnnotations, and saves them to a single output folder while handling name collisions.",
       "tags": [
         "pdf",
         "attachments",
-        "embedded-files",
-        "file-attachment",
-        "extraction"
+        "extraction",
+        "aspose",
+        "fileattachment"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -507,19 +511,19 @@
         "Aspose.Pdf.Annotation"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74255"
     },
     "add-unicode-attachment-to-pdf__v3": {
       "title": "Add Unicode-Named Attachment to PDF and Verify",
       "filename": "add-unicode-attachment-to-pdf__v3.cs",
-      "description": "Demonstrates how to embed a file with a Unicode name into a PDF using Aspose.Pdf, save the document, and then read back the UnicodeName to confirm it was stored correctly.",
+      "description": "Demonstrates how to embed a file with a Unicode name into a PDF using Aspose.Pdf, save the document, and then read back the attachment to confirm the Unicode name is preserved.",
       "tags": [
         "attachment",
         "unicode",
         "pdf",
-        "file-specification",
+        "embedded-files",
         "aspose-pdf"
       ],
       "apis_used": [
@@ -527,69 +531,72 @@
         "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.Document.Pages.Add",
         "Aspose.Pdf.Document.EmbeddedFiles.Add",
+        "Aspose.Pdf.Document.Save",
         "Aspose.Pdf.FileSpecification.UnicodeName",
-        "Aspose.Pdf.FileSpecification.Contents",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.FileSpecification.Contents"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74256"
     },
     "remove-all-attachments-from-pdf__v2": {
-      "title": "Remove All Attachments from PDF",
+      "title": "Remove All Attachments from a PDF",
       "filename": "remove-all-attachments-from-pdf__v2.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, delete every embedded file attachment, and save the cleaned document.",
+      "description": "Shows how to load a PDF with Aspose.Pdf, enumerate and delete every embedded file attachment, and save the cleaned document.",
       "tags": [
         "pdf",
         "attachments",
         "delete",
         "aspose-pdf",
-        "csharp"
+        "cleanup"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save",
         "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.Document.EmbeddedFiles.Delete",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.EmbeddedFiles.Delete",
+        "Aspose.Pdf.EmbeddedFiles.Count",
+        "Aspose.Pdf.EmbeddedFiles.Item",
+        "Aspose.Pdf.EmbeddedFile.Name"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74257"
     },
     "add-file-attachment-to-pdf__v7": {
-      "title": "Add File Attachment to PDF with Aspose.Pdf",
+      "title": "Add File Attachment to PDF",
       "filename": "add-file-attachment-to-pdf__v7.cs",
-      "description": "Shows how to open an existing PDF, embed a file as an attachment with a description, and save the updated document using Aspose.Pdf.",
+      "description": "Demonstrates how to open an existing PDF, embed a file as an attachment with a description, and save the updated document using Aspose.Pdf.",
       "tags": [
-        "pdf",
         "attachment",
-        "embed",
-        "aspose.pdf",
+        "pdf",
+        "aspose",
+        "embedded-files",
         "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.FileSpecification.Params"
+        "Aspose.Pdf.FileSpecification.Params",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74258"
     },
     "add-attachment-to-pdf-from-stream": {
-      "title": "Add Attachment to PDF from Stream",
+      "title": "Add File Attachment to PDF from Stream",
       "filename": "add-attachment-to-pdf-from-stream.cs",
-      "description": "Demonstrates loading a PDF, creating a file attachment from a memory stream, adding it to the document's EmbeddedFiles collection, and saving the updated PDF.",
+      "description": "Shows how to load a PDF, create a file attachment from a stream with a custom name and description, add it to the document's EmbeddedFiles collection, and save the updated PDF.",
       "tags": [
-        "pdf",
         "attachment",
+        "pdf",
         "stream",
-        "aspose.pdf",
+        "aspose-pdf",
         "embedded-files"
       ],
       "apis_used": [
@@ -600,199 +607,198 @@
         "Aspose.Pdf.FileSpecification.Description"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74259"
     },
     "export-pdf-attachments-to-csv": {
       "title": "Export PDF Attachments to CSV",
       "filename": "export-pdf-attachments-to-csv.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, iterate over its EmbeddedFiles collection, and write each attachment's name and description to a CSV file.",
+      "description": "Demonstrates opening a PDF with Aspose.Pdf, iterating over its embedded file attachments, and writing each attachment's name and description to a CSV file.",
       "tags": [
         "pdf",
         "attachments",
         "csv",
-        "aspose.pdf",
+        "aspose",
         "enumeration"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.FileSpecification.Name",
         "Aspose.Pdf.FileSpecification.Description"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74260"
     },
     "add-file-attachments-to-pdf": {
-      "title": "Add File Attachments to a PDF Document",
+      "title": "Add Multiple File Attachments to a PDF",
       "filename": "add-file-attachments-to-pdf.cs",
-      "description": "Demonstrates how to load an existing PDF, embed multiple files with custom descriptions as attachments, and save the combined document using Aspose.Pdf.",
+      "description": "Demonstrates how to load an existing PDF with Aspose.Pdf, embed two different files as attachments with distinct descriptions, and save the resulting PDF.",
       "tags": [
         "attachments",
         "pdf",
-        "aspose-pdf",
-        "csharp",
+        "aspose.pdf",
+        "file-specification",
         "embedded-files"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.EmbeddedFilesCollection.Add",
+        "Aspose.Pdf.Document.EmbeddedFiles.Add",
         "Aspose.Pdf.Document.Save"
       ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74261"
     },
     "remove-attachments-add-new-file-to-pdf": {
-      "title": "Remove All Attachments and Add a New File Attachment to PDF",
+      "title": "Remove All PDF Attachments and Add a New File Attachment",
       "filename": "remove-attachments-add-new-file-to-pdf.cs",
-      "description": "The example loads a PDF, deletes any existing embedded file attachments, adds a new file as an attachment, and saves the updated document.",
+      "description": "The example loads a PDF, deletes every existing embedded file (attachment), adds a new file as an attachment, and saves the updated document.",
       "tags": [
-        "pdf",
         "attachments",
-        "aspose.pdf",
         "embedded-files",
+        "pdf",
+        "aspose-pdf",
         "file-specification"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
+        "Aspose.Pdf.EmbeddedFiles",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFileCollection",
-        "Aspose.Pdf.EmbeddedFileCollection.Delete",
-        "Aspose.Pdf.EmbeddedFileCollection.Add",
+        "Aspose.Pdf.EmbeddedFiles.Delete",
+        "Aspose.Pdf.EmbeddedFiles.Add",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74267"
     },
     "extract-pdf-attachments-metadata": {
-      "title": "Extract PDF Attachments Metadata to JSON",
+      "title": "Extract PDF Attachments Metadata to JSON Report",
       "filename": "extract-pdf-attachments-metadata.cs",
-      "description": "The example opens a PDF with Aspose.Pdf, reads all embedded file attachments, captures their names and sizes, and writes the information to a formatted JSON report.",
+      "description": "Opens a PDF, enumerates embedded file attachments, retrieves each attachment's name and size, and writes the information to a formatted JSON report.",
       "tags": [
         "pdf",
         "attachments",
         "metadata",
         "json",
-        "aspose"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.EmbeddedFilesCollection",
+        "Aspose.Pdf.Document.EmbeddedFiles",
         "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.FileSpecification.Name",
         "Aspose.Pdf.FileSpecification.Contents"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74268"
     },
     "count-pdf-attachments": {
       "title": "Count PDF Attachments and Save to Text File",
       "filename": "count-pdf-attachments.cs",
-      "description": "Loads a PDF, enumerates its embedded file attachments, counts them, and writes the attachment count to a text file.",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, enumerating its embedded file attachments, counting them, and writing the count to a text file.",
       "tags": [
         "pdf",
         "attachments",
         "count",
-        "aspose.pdf",
-        "file-io"
+        "aspose-pdf",
+        "file-output"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFilesCollection"
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFilesCollection",
+        "Aspose.Pdf.EmbeddedFile",
+        "Aspose.Pdf.Document.Dispose"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74269"
     },
     "add-file-attachment-annotation__v2": {
-      "title": "Add File Attachment Annotation with Long Description to PDF",
+      "title": "Add File Attachment with Long Description to PDF",
       "filename": "add-file-attachment-annotation__v2.cs",
-      "description": "Shows how to open a PDF, create a FileAttachmentAnnotation with a detailed description, embed a file, and save the PDF while preserving the attachment.",
+      "description": "Shows how to open an existing PDF, create a FileSpecification with an extensive description, embed it in the document's attachment collection, and save the PDF while preserving the attachment.",
       "tags": [
-        "pdf",
         "attachment",
-        "annotation",
+        "pdf",
+        "metadata",
         "aspose-pdf",
         "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Annotations.FileAttachmentAnnotation",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification.Params.ModDate",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74270"
     },
     "add-attachment-from-memory-stream-to-pdf": {
-      "title": "Add Attachment from Memory Stream to PDF",
+      "title": "Add Attachment to PDF from Memory Stream",
       "filename": "add-attachment-from-memory-stream-to-pdf.cs",
-      "description": "Shows how to load an existing PDF, create an attachment from a memory stream with a custom name, embed it as an embedded file, and save the updated document.",
+      "description": "Demonstrates loading a PDF, creating a file attachment from a memory stream, adding it to the document's EmbeddedFiles collection, and saving the updated PDF.",
       "tags": [
+        "pdf",
         "attachment",
         "memory-stream",
-        "embedded-file",
-        "pdf",
-        "aspose-pdf"
+        "aspose-pdf",
+        "embedded-files"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.Save",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.FileSpecification.MIMEType",
-        "Aspose.Pdf.EmbeddedFiles.Add"
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.FileSpecification.MIMEType"
       ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "difficulty": "beginner",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74271"
     },
     "delete-and-add-pdf-attachments": {
-      "title": "Delete All PDF Attachments and Add New File Attachments",
+      "title": "Remove Existing Attachments and Add New File Attachments to PDF",
       "filename": "delete-and-add-pdf-attachments.cs",
-      "description": "The example loads a PDF, removes any existing embedded file attachments, then adds three new attachments with distinct descriptions, and finally saves the updated document.",
+      "description": "Loads a PDF, deletes all embedded file attachments, adds three new attachments each with a unique description, and saves the updated document.",
       "tags": [
-        "pdf",
         "attachments",
-        "aspose.pdf",
+        "embedded-files",
+        "pdf",
         "file-specification",
-        "document-manipulation"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.EmbeddedFiles",
-        "Aspose.Pdf.EmbeddedFiles.Delete",
-        "Aspose.Pdf.EmbeddedFiles.Add",
         "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.EmbeddedFileCollection.Delete",
+        "Aspose.Pdf.EmbeddedFileCollection.Add",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74274"
     },
     "list-pdf-embedded-attachments-summary": {
-      "title": "List PDF Embedded Attachments and Create Summary",
+      "title": "List PDF Attachments and Write Size Summary",
       "filename": "list-pdf-embedded-attachments-summary.cs",
-      "description": "Opens a PDF, enumerates all embedded file attachments, calculates their sizes, and writes a concise summary to a text file.",
+      "description": "The example opens a PDF using Aspose.Pdf, enumerates its embedded file attachments, calculates each attachment's size and the total size, and writes a summary report to a text file.",
       "tags": [
         "pdf",
         "attachments",
@@ -802,26 +808,26 @@
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.FileSpecification.Contents",
-        "Aspose.Pdf.FileSpecification.Name"
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.FileSpecification.Name",
+        "Aspose.Pdf.FileSpecification.Contents"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74277"
     },
     "add-stream-attachment-with-description": {
-      "title": "Add Stream Attachment with Description to PDF and Export Descriptions",
+      "title": "Add Stream Attachment to PDF and Save Its Description",
       "filename": "add-stream-attachment-with-description.cs",
-      "description": "Demonstrates how to embed a file into a PDF from a memory stream, set a custom description for the attachment, save the updated PDF, and write all attachment descriptions to a text file.",
+      "description": "Shows how to load a PDF, embed a file as a stream attachment with a description, save the updated PDF, and write the attachment description to a text file.",
       "tags": [
-        "attachments",
-        "embedded-files",
         "pdf",
+        "attachment",
         "stream",
-        "description"
+        "aspose.pdf",
+        "file-specification"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -832,37 +838,38 @@
         "Aspose.Pdf.FileSpecification.Contents"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74278"
     },
     "remove-attachments-add-stream-attachment": {
-      "title": "Remove All Attachments and Add a Stream Attachment to PDF",
+      "title": "Remove Existing PDF Attachments and Add a New Stream Attachment",
       "filename": "remove-attachments-add-stream-attachment.cs",
-      "description": "Loads a PDF, deletes all embedded file attachments, creates a new attachment from a memory stream, and saves the updated document.",
+      "description": "The example loads a PDF, deletes all embedded file attachments, then adds a new attachment from a file stream and saves the updated document.",
       "tags": [
         "attachments",
         "embedded-files",
-        "stream",
-        "pdf-modification",
-        "Aspose.Pdf"
+        "pdf",
+        "aspose-pdf",
+        "stream"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.EmbeddedFilesCollection.Delete",
+        "Aspose.Pdf.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFiles.Delete()",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFilesCollection.Add"
+        "Aspose.Pdf.EmbeddedFiles.Add()",
+        "Aspose.Pdf.Document.Save()"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74280"
     },
     "add-file-attachment-and-export-metadata": {
-      "title": "Add File Attachment to PDF and Export Metadata to CSV",
+      "title": "Add File Attachment to PDF and Export Attachment Metadata to CSV",
       "filename": "add-file-attachment-and-export-metadata.cs",
-      "description": "Demonstrates how to embed a file into a PDF using Aspose.Pdf, retrieve its embedded file metadata, and write the information to a CSV file.",
+      "description": "The example opens an existing PDF, embeds a file as an attachment using Aspose.Pdf, then reads the embedded file's metadata and writes it to a CSV file.",
       "tags": [
         "attachment",
         "metadata",
@@ -873,142 +880,142 @@
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFiles",
         "Aspose.Pdf.FileSpecification.Params",
+        "Aspose.Pdf.Document.EmbeddedFiles",
         "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74281"
     },
     "calculate-total-attachment-size": {
       "title": "Calculate Total Size of PDF Attachments",
       "filename": "calculate-total-attachment-size.cs",
-      "description": "Loads a PDF, iterates through all embedded file attachments, sums their byte sizes, and writes the total size to a text file.",
+      "description": "Loads a PDF, iterates through all embedded file attachments, sums their sizes, and writes the total byte count to a text file.",
       "tags": [
         "pdf",
         "attachments",
         "size",
         "aspose",
-        "file-io"
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.FileSpecification.Params",
-        "Aspose.Pdf.FileSpecificationCollection",
-        "Aspose.Pdf.FileSpecification.Params.Size"
+        "Aspose.Pdf.FileSpecification.Contents",
+        "Aspose.Pdf.FileSpecificationCollection"
       ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74283"
     },
     "add-file-attachment-to-pdf-and-verify-embedded-files": {
-      "title": "Add File Attachment to PDF and Verify Embedded Files",
+      "title": "Add File Attachment to PDF and Verify Count",
       "filename": "add-file-attachment-to-pdf-and-verify-embedded-files.cs",
-      "description": "Loads an existing PDF, embeds a text file as an attachment using FileSpecification, saves the document, then reopens it to enumerate embedded files and confirm that exactly one attachment is present.",
-      "tags": [
-        "pdf",
-        "attachment",
-        "embedded-files",
-        "aspose-pdf",
-        "verification"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFiles",
-        "Aspose.Pdf.EmbeddedFiles.Add",
-        "Aspose.Pdf.EmbeddedFiles.Count",
-        "Aspose.Pdf.FileSpecification.Params.ModDate"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
-      "status": "verified",
-      "task_id": "74285"
-    },
-    "add-file-attachment-and-retrieve-name": {
-      "title": "Add File Attachment to PDF and Retrieve Its Name",
-      "filename": "add-file-attachment-and-retrieve-name.cs",
-      "description": "Demonstrates how to load a PDF, embed a file attachment with a description, retrieve the attachment's logical name via the EmbeddedFiles collection, and save that name to a text file.",
+      "description": "Demonstrates opening an existing PDF, attaching a file using FileSpecification, saving the document, and confirming the embedded file count.",
       "tags": [
         "attachment",
         "embedded-files",
         "pdf",
         "aspose-pdf",
         "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.EmbeddedFiles.Add",
-        "Aspose.Pdf.EmbeddedFiles.Count",
-        "Aspose.Pdf.EmbeddedFiles[ ]"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
-      "status": "verified",
-      "task_id": "74287"
-    },
-    "extract-pdf-attachment-names": {
-      "title": "Extract PDF Attachment Names to a Comma‑Separated List",
-      "filename": "extract-pdf-attachment-names.cs",
-      "description": "Loads a PDF, reads the names of all embedded file attachments, and writes them as a comma‑separated list to a text file.",
-      "tags": [
-        "pdf",
-        "attachments",
-        "embedded-files",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document(string)",
-        "Aspose.Pdf.EmbeddedFilesCollection",
-        "Aspose.Pdf.EmbeddedFilesCollection.Count",
-        "Aspose.Pdf.EmbeddedFilesCollection.get_Item",
-        "Aspose.Pdf.EmbeddedFile.Name"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
-      "status": "verified",
-      "task_id": "74291"
-    },
-    "add-attachment-to-pdf-from-stream__v2": {
-      "title": "Add Attachment to PDF from Stream and List Embedded Files",
-      "filename": "add-attachment-to-pdf-from-stream__v2.cs",
-      "description": "Demonstrates how to embed a file into a PDF using a memory stream, set a custom description and MIME type, save the document, and then enumerate the embedded files for verification.",
-      "tags": [
-        "attachment",
-        "embedded-files",
-        "pdf",
-        "stream",
-        "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
         "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.EmbeddedFiles.Add",
-        "Aspose.Pdf.EmbeddedFiles"
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFilesCollection.Add",
+        "Aspose.Pdf.EmbeddedFilesCollection.Count"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-18T09:50:04Z",
+      "status": "verified",
+      "task_id": "74285"
+    },
+    "add-file-attachment-and-retrieve-name": {
+      "title": "Add Embedded File Attachment and Retrieve Its Name from PDF",
+      "filename": "add-file-attachment-and-retrieve-name.cs",
+      "description": "Demonstrates loading a PDF, embedding a file as an attachment with a description, retrieving the attachment's stored name via the EmbeddedFiles collection, and saving both the modified PDF and the name to disk.",
+      "tags": [
+        "attachment",
+        "embedded-file",
+        "pdf",
+        "aspose-pdf",
+        "file-specification"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFilesCollection.Add",
+        "Aspose.Pdf.EmbeddedFilesCollection.Count",
+        "Aspose.Pdf.EmbeddedFilesCollection.Item",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
+      "status": "verified",
+      "task_id": "74287"
+    },
+    "extract-pdf-attachment-names": {
+      "title": "Extract PDF Attachment Names to CSV",
+      "filename": "extract-pdf-attachment-names.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, retrieving the names of embedded file attachments, and writing them as a comma‑separated list to a text file.",
+      "tags": [
+        "pdf",
+        "attachments",
+        "embeddedfiles",
+        "csv",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFile",
+        "Aspose.Pdf.EmbeddedFile.Name"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-18T09:50:04Z",
+      "status": "verified",
+      "task_id": "74291"
+    },
+    "add-attachment-to-pdf-from-stream__v2": {
+      "title": "Add Attachment to PDF from Stream and Verify Embedded Files",
+      "filename": "add-attachment-to-pdf-from-stream__v2.cs",
+      "description": "Demonstrates how to embed a file into a PDF using a memory stream, set a custom description, save the document, and then enumerate the embedded files to verify the attachment.",
+      "tags": [
+        "attachment",
+        "embedded-files",
+        "stream",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.FileSpecification.Params",
+        "Aspose.Pdf.FileSpecification.Description"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74292"
     },
     "delete-attachments-add-file-attachment": {
       "title": "Delete All Attachments and Add a New File Attachment to PDF",
       "filename": "delete-attachments-add-file-attachment.cs",
-      "description": "Demonstrates loading a PDF, removing all embedded file attachments, adding a new file attachment, and saving the updated document using Aspose.Pdf.",
+      "description": "Demonstrates how to load a PDF, remove all existing embedded file attachments, add a new file attachment, and save the updated document using Aspose.Pdf.",
       "tags": [
         "attachments",
         "embedded-files",
         "pdf",
-        "file-specification",
+        "file-attachment",
         "aspose-pdf"
       ],
       "apis_used": [
@@ -1019,85 +1026,40 @@
         "Aspose.Pdf.Document.EmbeddedFiles.Add",
         "Aspose.Pdf.Document.Save"
       ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74294"
     },
     "add-pdf-attachments-and-list": {
-      "title": "Add Attachments to a PDF and Export Their Names",
+      "title": "Add Embedded File Attachments to PDF from Streams",
       "filename": "add-pdf-attachments-and-list.cs",
-      "description": "Demonstrates loading a PDF, embedding multiple files as attachments using Aspose.Pdf, saving the updated document, and writing the attachment filenames to a text file.",
+      "description": "Demonstrates loading a PDF, embedding three files from in‑memory streams as attachments, saving the updated PDF, and writing the attachment names to a text file.",
       "tags": [
         "attachments",
-        "pdf",
-        "aspose-pdf",
         "embedded-files",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFiles",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.EmbeddedFiles.Add"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
-      "status": "verified",
-      "task_id": "74296"
-    },
-    "add-file-attachment-and-retrieve-description": {
-      "title": "Add File Attachment to PDF and Retrieve Its Description",
-      "filename": "add-file-attachment-and-retrieve-description.cs",
-      "description": "Demonstrates how to embed a file into a PDF using Aspose.Pdf, set a description for the attachment, and then read that description back and save it to a text file.",
-      "tags": [
-        "attachment",
-        "embedded-files",
+        "streams",
         "pdf",
-        "description",
         "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.EmbeddedFilesCollection.Add",
-        "Aspose.Pdf.EmbeddedFilesCollection.Count",
-        "Aspose.Pdf.EmbeddedFilesCollection.Item",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFiles.Add",
+        "Aspose.Pdf.FileSpecification"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
-      "task_id": "74299"
+      "task_id": "74296"
     },
-    "count-embedded-file-attachments__v2": {
-      "title": "Count Embedded File Attachments in a PDF",
-      "filename": "count-embedded-file-attachments__v2.cs",
-      "description": "Demonstrates loading a PDF with Aspose.Pdf, enumerating its embedded file specifications, counting them, and writing the total to a text report file.",
+    "add-file-attachment-and-retrieve-description": {
+      "title": "Add File Attachment to PDF and Extract Its Description",
+      "filename": "add-file-attachment-and-retrieve-description.cs",
+      "description": "Demonstrates how to embed a file into a PDF using Aspose.Pdf, retrieve the attachment's description via the EmbeddedFiles collection, and save that description to an external text file.",
       "tags": [
-        "pdf",
-        "attachments",
-        "embedded-files",
-        "count",
-        "report"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Document.EmbeddedFiles"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-23T10:37:26Z",
-      "status": "verified",
-      "task_id": "74300"
-    },
-    "add-pdf-attachments-and-save-descriptions": {
-      "title": "Add Attachments to PDF and Save Descriptions",
-      "filename": "add-pdf-attachments-and-save-descriptions.cs",
-      "description": "Loads an existing PDF, embeds two files as attachments, saves the updated PDF, then extracts each attachment's description and writes them to separate text files.",
-      "tags": [
-        "attachments",
+        "attachment",
         "embedded-files",
         "pdf",
         "aspose-pdf",
@@ -1106,12 +1068,58 @@
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.FileSpecification",
-        "Aspose.Pdf.Document.EmbeddedFiles",
-        "Aspose.Pdf.EmbeddedFilesCollection.Add",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Document.EmbeddedFiles.Add",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.FileSpecification.Description",
+        "Aspose.Pdf.FileSpecification.Contents"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-23T10:37:26Z",
+      "generated_at": "2026-12-18T09:50:04Z",
+      "status": "verified",
+      "task_id": "74299"
+    },
+    "count-embedded-file-attachments__v2": {
+      "title": "Count PDF Attachments and Generate Report",
+      "filename": "count-embedded-file-attachments__v2.cs",
+      "description": "Loads a PDF, enumerates its embedded file attachments, counts them, and writes the total number to a simple text report.",
+      "tags": [
+        "pdf",
+        "attachments",
+        "count",
+        "report",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.EmbeddedFiles",
+        "Aspose.Pdf.EmbeddedFileCollection",
+        "Aspose.Pdf.FileSpecification"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2026-12-18T09:50:04Z",
+      "status": "verified",
+      "task_id": "74300"
+    },
+    "add-pdf-attachments-and-save-descriptions": {
+      "title": "Add Attachments to PDF and Export Their Descriptions",
+      "filename": "add-pdf-attachments-and-save-descriptions.cs",
+      "description": "The example loads a PDF, embeds two files as attachments with descriptions, saves the modified PDF, and then extracts each attachment's description to separate text files.",
+      "tags": [
+        "attachments",
+        "pdf",
+        "file-specification",
+        "embedded-files",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.FileSpecification",
+        "Aspose.Pdf.EmbeddedFiles",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Text.TextFragment"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2026-12-18T09:50:04Z",
       "status": "verified",
       "task_id": "74301"
     }

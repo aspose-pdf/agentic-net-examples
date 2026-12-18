@@ -1,9 +1,9 @@
-// Extract Embedded File from PDF by Index
+// Extract Specific Embedded Attachment from PDF by Index
 //
-// Shows how to retrieve an embedded file from a PDF using a 1‑based index, copy its contents, and
-// save it to a specified folder with Aspose.Pdf.
+// Loads a PDF, validates the requested 1‑based attachment index, and extracts the selected embedded
+// file to a specified folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,56 +13,47 @@ class Program
 {
     static void Main()
     {
-        // Path to the source PDF containing embedded files
-        const string inputPdfPath = "input.pdf";
-
-        // Index of the attachment to extract (1‑based indexing)
-        const int attachmentIndex = 1;
-
-        // Directory where the extracted file will be saved
-        const string outputDirectory = "ExtractedAttachments";
+        const string inputPdfPath = "input.pdf";          // PDF containing attachments
+        const string outputFolder = "ExtractedAttachments"; // Folder to store extracted files
+        const int attachmentIndex = 1;                    // 1‑based index of the desired attachment
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Source PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
         // Ensure the output directory exists
-        Directory.CreateDirectory(outputDirectory);
+        Directory.CreateDirectory(outputFolder);
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Load the PDF document (wrapped in using for deterministic disposal)
-            using (Document doc = new Document(inputPdfPath))
+            // Verify that the requested index is within range
+            if (doc.EmbeddedFiles == null || doc.EmbeddedFiles.Count < attachmentIndex || attachmentIndex < 1)
             {
-                // Validate the requested index against the collection count
-                if (attachmentIndex < 1 || attachmentIndex > doc.EmbeddedFiles.Count)
-                {
-                    Console.Error.WriteLine($"Invalid attachment index. Available attachments: {doc.EmbeddedFiles.Count}");
-                    return;
-                }
-
-                // Retrieve the embedded file specification by index
-                FileSpecification fileSpec = doc.EmbeddedFiles[attachmentIndex];
-
-                // Determine the full path for the extracted file (preserve original name)
-                string outputFilePath = Path.Combine(outputDirectory, fileSpec.Name);
-
-                // Save the embedded file to disk using its Contents stream
-                using (FileStream outStream = File.Create(outputFilePath))
-                using (Stream content = fileSpec.Contents)
-                {
-                    content.CopyTo(outStream);
-                }
-
-                Console.WriteLine($"Attachment extracted: {fileSpec.Name}");
-                Console.WriteLine($"Saved to: {outputFilePath}");
+                Console.Error.WriteLine("Invalid attachment index or no embedded files present.");
+                return;
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error extracting attachment: {ex.Message}");
+
+            // Access the attachment by its 1‑based index (EmbeddedFiles stores FileSpecification objects)
+            FileSpecification fileSpec = doc.EmbeddedFiles[attachmentIndex];
+
+            // Determine a safe file name for the extracted attachment
+            string safeFileName = Path.GetFileName(fileSpec.Name);
+            if (string.IsNullOrWhiteSpace(safeFileName))
+                safeFileName = $"attachment_{attachmentIndex}";
+
+            string outputPath = Path.Combine(outputFolder, safeFileName);
+
+            // Save the attachment to disk using the Contents stream
+            using (FileStream outStream = File.Create(outputPath))
+            using (Stream content = fileSpec.Contents)
+            {
+                content?.CopyTo(outStream);
+            }
+
+            Console.WriteLine($"Attachment extracted to: {outputPath}");
         }
     }
 }

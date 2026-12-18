@@ -1,9 +1,9 @@
 // Add Unicode Attachment to PDF and Verify Name Preservation
 //
-// Demonstrates how to embed a file with a Unicode name into a PDF using Aspose.Pdf, then reopen the
-// document to confirm the name is preserved.
+// Demonstrates how to attach a file with a Unicode filename to a PDF using Aspose.Pdf, save the
+// document, and then read back the attachment to confirm the name is preserved.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,70 +13,64 @@ class Program
 {
     static void Main()
     {
-        // Paths for the source PDF, the temporary attachment file, and the output PDF
-        const string sourcePdfPath = "source.pdf";
-        const string attachmentFilePath = "temp.txt";
-        const string outputPdfPath = "output_with_attachment.pdf";
+        // Paths
+        const string inputPdfPath = "input.pdf";
+        const string outputPdfPath = "output.pdf";
 
-        // Ensure the source PDF exists; create a minimal one if not
-        if (!File.Exists(sourcePdfPath))
+        // Ensure a source PDF exists (create a simple one if missing)
+        if (!File.Exists(inputPdfPath))
         {
-            using (Document emptyDoc = new Document())
+            using (Document doc = new Document())
             {
-                emptyDoc.Pages.Add(); // add a blank page
-                emptyDoc.Save(sourcePdfPath);
+                doc.Pages.Add(); // add a blank page
+                doc.Save(inputPdfPath);
             }
         }
 
-        // Create a temporary file to be attached
-        File.WriteAllText(attachmentFilePath, "Sample attachment content.");
+        // Create a temporary file with a Unicode name to attach
+        string unicodeFileName = "测试文档.txt";
+        string attachmentPath = Path.Combine(Path.GetTempPath(), unicodeFileName);
+        File.WriteAllText(attachmentPath, "This is a test file with a Unicode name.");
 
-        // Unicode file name to be stored inside the PDF
-        const string unicodeFileName = "测试文档.txt";
-
-        // Load the PDF, add the attachment (as an embedded file), and save
-        using (Document doc = new Document(sourcePdfPath))
+        // Load the PDF, add the attachment (via EmbeddedFiles), and save
+        using (Document doc = new Document(inputPdfPath))
         {
             // Create a FileSpecification for the attachment
-            var fileSpec = new FileSpecification(attachmentFilePath);
-            // Override the name with the Unicode version
-            fileSpec.Name = unicodeFileName;
-            // Ensure the file data is stored in the specification (required for EmbeddedFiles)
-            fileSpec.Contents = new MemoryStream(File.ReadAllBytes(attachmentFilePath));
-
-            // Add the specification to the EmbeddedFiles collection
+            var fileSpec = new FileSpecification(unicodeFileName);
+            // Load the file bytes into a MemoryStream and assign to Contents
+            fileSpec.Contents = new MemoryStream(File.ReadAllBytes(attachmentPath));
+            // Add to the EmbeddedFiles collection (Attachments property does not exist)
             doc.EmbeddedFiles.Add(fileSpec);
 
             // Save the modified PDF
             doc.Save(outputPdfPath);
         }
 
-        // Re‑open the PDF and extract the attachment name to verify preservation
+        // Reload the saved PDF and verify the attachment name
         using (Document doc = new Document(outputPdfPath))
         {
-            // EmbeddedFiles collection is 1‑based; retrieve the first embedded file
-            FileSpecification extractedSpec = doc.EmbeddedFiles[1];
-
-            // Get the stored name (Unicode name should be preserved)
-            string extractedName = extractedSpec.Name;
-
-            // Verify that the Unicode name was preserved
-            if (extractedName == unicodeFileName)
+            bool namePreserved = false;
+            foreach (FileSpecification fs in doc.EmbeddedFiles)
             {
-                Console.WriteLine("Attachment name preserved: " + extractedName);
+                // FileSpecification.Name returns the original file name (Unicode preserved)
+                if (fs.Name == unicodeFileName)
+                {
+                    namePreserved = true;
+                    Console.WriteLine($"Attachment name preserved: {fs.Name}");
+                    break;
+                }
             }
-            else
+
+            if (!namePreserved)
             {
-                Console.WriteLine("Attachment name mismatch.");
-                Console.WriteLine("Expected: " + unicodeFileName);
-                Console.WriteLine("Actual:   " + extractedName);
+                Console.WriteLine("Unicode attachment name was not preserved.");
             }
         }
 
-        // Clean up the temporary attachment file
-        if (File.Exists(attachmentFilePath))
+        // Clean up temporary attachment file
+        if (File.Exists(attachmentPath))
         {
-            File.Delete(attachmentFilePath);
+            File.Delete(attachmentPath);
         }
     }
 }

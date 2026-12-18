@@ -1,9 +1,9 @@
-// Add Attachments to a PDF and Export Their Names
+// Add Embedded File Attachments to PDF from Streams
 //
-// Demonstrates loading a PDF, embedding multiple files as attachments using Aspose.Pdf, saving the
-// updated document, and writing the attachment filenames to a text file.
+// Demonstrates loading a PDF, embedding three files from in‑memory streams as attachments, saving
+// the updated PDF, and writing the attachment names to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,45 +13,65 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string inputPdfPath = "input.pdf";
+        const string outputPdfPath = "output.pdf";
         const string attachmentListPath = "attachments.txt";
 
-        if (!File.Exists(inputPath))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Example attachment data; replace with real streams as needed
-        byte[][] attachmentData = new byte[][]
+        // Create three in‑memory streams that will be used as attachment contents.
+        // They are kept alive until after the document is saved.
+        var streams = new[]
         {
-            System.Text.Encoding.UTF8.GetBytes("First attachment content"),
-            System.Text.Encoding.UTF8.GetBytes("Second attachment content"),
-            System.Text.Encoding.UTF8.GetBytes("Third attachment content")
+            CreateStream("Content of attachment 1"),
+            CreateStream("Content of attachment 2"),
+            CreateStream("Content of attachment 3")
         };
 
-        string[] attachmentNames = new string[] { "First.txt", "Second.txt", "Third.txt" };
-
-        // Load PDF, add attachments (as embedded files), and save
-        using (Document doc = new Document(inputPath))
+        // Load the PDF and embed the streams as files.
+        using (Document doc = new Document(inputPdfPath))
         {
-            for (int i = 0; i < attachmentData.Length; i++)
-            {
-                // Create a FileSpecification for each attachment
-                var fileSpec = new FileSpecification(attachmentNames[i]);
-                fileSpec.Contents = new MemoryStream(attachmentData[i]);
-                // Add the file specification to the EmbeddedFiles collection
-                doc.EmbeddedFiles.Add(fileSpec);
-            }
+            doc.EmbeddedFiles.Add(CreateFileSpec("AttachmentOne.txt", streams[0]));
+            doc.EmbeddedFiles.Add(CreateFileSpec("AttachmentTwo.txt", streams[1]));
+            doc.EmbeddedFiles.Add(CreateFileSpec("AttachmentThree.txt", streams[2]));
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+            // Save the modified PDF.
+            doc.Save(outputPdfPath);
         }
 
-        // Write the attachment names to a text file
+        // Dispose the temporary streams now that the PDF has been written.
+        foreach (var s in streams) s.Dispose();
+
+        // Write the list of attachment names to a text file.
+        string[] attachmentNames = { "AttachmentOne.txt", "AttachmentTwo.txt", "AttachmentThree.txt" };
         File.WriteAllLines(attachmentListPath, attachmentNames);
 
-        Console.WriteLine($"PDF saved to '{outputPath}'. Attachment list written to '{attachmentListPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPdfPath}'. Attachment list written to '{attachmentListPath}'.");
+    }
+
+    // Helper: creates a MemoryStream containing the supplied text.
+    private static MemoryStream CreateStream(string text)
+    {
+        var ms = new MemoryStream();
+        using (var writer = new StreamWriter(ms, leaveOpen: true))
+        {
+            writer.Write(text);
+            writer.Flush();
+        }
+        ms.Position = 0;
+        return ms;
+    }
+
+    // Helper: builds a FileSpecification whose Contents are supplied via a Stream.
+    private static FileSpecification CreateFileSpec(string name, Stream content)
+    {
+        var spec = new FileSpecification(name);
+        spec.Contents = content;
+        return spec;
     }
 }

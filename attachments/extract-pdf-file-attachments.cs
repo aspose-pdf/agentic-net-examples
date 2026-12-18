@@ -1,9 +1,9 @@
 // Extract File Attachments from PDF
 //
-// Shows how to locate FileAttachmentAnnotation objects in a PDF document and save their embedded
+// Shows how to locate FileAttachmentAnnotation objects in a PDF document and save the embedded
 // files to a specified folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,59 +14,70 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "ExtractedAttachments";
+        const string inputPath = "input.pdf";
+        const string outputFolder = "Attachments";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        try
         {
-            // Pages are 1‑based in Aspose.Pdf
-            for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                Page page = doc.Pages[pageIndex];
-
-                // Iterate over all annotations on the page
-                foreach (Annotation annot in page.Annotations)
+                // Aspose.Pdf uses 1‑based page indexing
+                for (int i = 1; i <= doc.Pages.Count; i++)
                 {
-                    // Identify FileAttachmentAnnotation objects
-                    if (annot is FileAttachmentAnnotation fileAnnot)
+                    Page page = doc.Pages[i];
+
+                    // Iterate over all annotations on the current page
+                    foreach (Annotation annot in page.Annotations)
                     {
-                        // The attached file is stored in the File property (FileSpecification)
-                        FileSpecification fileSpec = fileAnnot.File;
-                        if (fileSpec?.Contents != null)
+                        // Identify FileAttachmentAnnotation objects
+                        if (annot is FileAttachmentAnnotation fileAnnot)
                         {
-                            // Use the original file name if available; otherwise generate a unique name
-                            string fileName = !string.IsNullOrEmpty(fileSpec.Name)
-                                ? fileSpec.Name
-                                : $"attachment_page{pageIndex}_{Guid.NewGuid()}.bin";
-
-                            string outputPath = Path.Combine(outputFolder, fileName);
-
-                            // Save the embedded file to disk using the Contents stream
-                            using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                            // The attached file is stored in the File property (FileSpecification)
+                            var fileSpec = fileAnnot.File;
+                            if (fileSpec != null && fileSpec.Contents != null)
                             {
-                                // Ensure the stream is at the beginning
-                                if (fileSpec.Contents.CanSeek)
-                                    fileSpec.Contents.Position = 0;
-                                fileSpec.Contents.CopyTo(outStream);
-                            }
+                                // Use the Name property for the original file name
+                                string fileName = fileSpec.Name ?? "attachment.bin";
 
-                            Console.WriteLine($"Extracted: {outputPath}");
+                                // Resolve name collisions by appending a numeric suffix
+                                string destPath = Path.Combine(outputFolder, fileName);
+                                int copyIndex = 1;
+                                while (File.Exists(destPath))
+                                {
+                                    string nameOnly = Path.GetFileNameWithoutExtension(fileName);
+                                    string ext = Path.GetExtension(fileName);
+                                    destPath = Path.Combine(outputFolder, $"{nameOnly}_{copyIndex}{ext}");
+                                    copyIndex++;
+                                }
+
+                                // Write the embedded file bytes to disk using the Contents stream
+                                using (FileStream outStream = File.Create(destPath))
+                                {
+                                    fileSpec.Contents.CopyTo(outStream);
+                                }
+
+                                Console.WriteLine($"Extracted: {destPath} (page {i})");
+                            }
                         }
                     }
                 }
             }
-        }
 
-        Console.WriteLine("Extraction completed.");
+            Console.WriteLine("All attachments have been extracted.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,10 @@
-// Add File Attachment to PDF and Retrieve Its Name
+// Add Embedded File Attachment and Retrieve Its Name from PDF
 //
-// Demonstrates how to load a PDF, embed a file attachment with a description, retrieve the
-// attachment's logical name via the EmbeddedFiles collection, and save that name to a text file.
+// Demonstrates loading a PDF, embedding a file as an attachment with a description, retrieving the
+// attachment's stored name via the EmbeddedFiles collection, and saving both the modified PDF and
+// the name to disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,56 +14,58 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string attachmentFilePath = "attachment.txt";
-        const string outputPdfPath = "output_with_attachment.pdf";
-        const string outputNamePath = "attachment_name.txt";
+        const string inputPdfPath   = "input.pdf";
+        const string attachmentPath = "sample.txt";
+        const string outputPdfPath  = "output.pdf";
+        const string nameOutputPath = "attachment_name.txt";
 
+        // Verify files exist
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
-
-        if (!File.Exists(attachmentFilePath))
+        if (!File.Exists(attachmentPath))
         {
-            Console.Error.WriteLine($"Attachment file not found: {attachmentFilePath}");
+            Console.Error.WriteLine($"Attachment file not found: {attachmentPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF, add an embedded file, retrieve its name, and save the name
         using (Document doc = new Document(inputPdfPath))
         {
-            // Create a FileSpecification for the attachment and set its description
-            // The constructor (path, description) automatically sets the Name to the file name.
-            FileSpecification fileSpec = new FileSpecification(attachmentFilePath, "Sample attachment description");
-
-            // Add the file specification to the EmbeddedFiles collection.
-            // The collection stores FileSpecification objects; the logical name is taken from fileSpec.Name.
-            doc.EmbeddedFiles.Add(fileSpec);
-
-            // Save the PDF that now contains the attachment
-            doc.Save(outputPdfPath);
-
-            // Retrieve the name of the first embedded file (if any)
-            string retrievedName = null;
-            if (doc.EmbeddedFiles.Count > 0)
+            // Add the file as an embedded file with a description
+            using (FileStream attachStream = File.OpenRead(attachmentPath))
             {
-                // Each entry is a FileSpecification; its Name property holds the logical name.
-                FileSpecification firstSpec = doc.EmbeddedFiles[0];
-                retrievedName = firstSpec.Name;
+                // NOTE: FileSpecification constructor expects (Stream, string)
+                FileSpecification fileSpec = new FileSpecification(attachStream, Path.GetFileName(attachmentPath))
+                {
+                    Description = "Sample attachment added via Aspose.Pdf"
+                };
+
+                // Add to the EmbeddedFiles collection (1‑based indexing)
+                doc.EmbeddedFiles.Add(fileSpec.Name, fileSpec);
             }
 
-            // Write the retrieved name to a text file
-            if (retrievedName != null)
+            // Retrieve the embedded file specification – collection is 1‑based
+            if (doc.EmbeddedFiles != null && doc.EmbeddedFiles.Count > 0)
             {
-                File.WriteAllText(outputNamePath, retrievedName);
-                Console.WriteLine($"Embedded file name saved to '{outputNamePath}'.");
+                // Since we just added one file, it will be at index 1
+                FileSpecification retrievedSpec = doc.EmbeddedFiles[1];
+                string embeddedFileName = retrievedSpec.Name; // the stored name
+
+                // Save the retrieved name to a text file
+                File.WriteAllText(nameOutputPath, embeddedFileName);
+                Console.WriteLine($"Embedded file name saved to '{nameOutputPath}': {embeddedFileName}");
             }
             else
             {
-                Console.WriteLine("No embedded files found in the PDF.");
+                Console.Error.WriteLine("Embedded file not found after addition.");
             }
+
+            // Save the modified PDF
+            doc.Save(outputPdfPath);
+            Console.WriteLine($"Modified PDF saved to '{outputPdfPath}'.");
         }
     }
 }

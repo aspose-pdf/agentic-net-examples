@@ -1,10 +1,9 @@
-// Add Attachments to PDF and Export Descriptions to CSV
+// Add Attachments to PDF and Export Attachment List to CSV
 //
-// The example adds file attachments to a PDF using Aspose.Pdf, saves the document, then reopens it
-// to enumerate the embedded files and writes each attachment's filename and description to a CSV
-// file.
+// Demonstrates how to embed files into a PDF using Aspose.Pdf, enumerate the embedded attachments,
+// and write each attachment's name, description, and size to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,64 +13,85 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";      // PDF to which attachments will be added
-        const string outputPdfPath = "output_with_attachments.pdf";
-        const string csvPath = "attachments.csv";
+        const string pdfPath   = "input.pdf";
+        const string csvPath   = "attachments.csv";
+        const string outputPdf = "output_with_attachments.pdf";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        using (Document doc = new Document(pdfPath))
         {
-            // -----------------------------------------------------------------
-            // Add attachments (FileSpecification) to the document
-            // -----------------------------------------------------------------
-            // Example attachment 1
-            var attachment1 = new FileSpecification("attachment1.txt", "First attachment description");
-            // Description can also be set after construction if needed
-            attachment1.Description = "First attachment description";
-            doc.EmbeddedFiles.Add(attachment1);
+            // ----- Add attachments (example files) -----
+            // Adjust the file paths and descriptions as needed
+            string attachFile1 = "file1.txt";
+            string attachFile2 = "image.png";
 
-            // Example attachment 2
-            var attachment2 = new FileSpecification("attachment2.jpg", "Second attachment description");
-            attachment2.Description = "Second attachment description";
-            doc.EmbeddedFiles.Add(attachment2);
-
-            // Save the PDF with the new attachments
-            doc.Save(outputPdfPath);
-        }
-
-        // -----------------------------------------------------------------
-        // Re-open the PDF (now containing attachments) to enumerate them
-        // -----------------------------------------------------------------
-        using (Document doc = new Document(outputPdfPath))
-        {
-            // Open CSV for writing
-            using (StreamWriter writer = new StreamWriter(csvPath, false))
+            if (File.Exists(attachFile1))
             {
-                // Write CSV header
-                writer.WriteLine("FileName,Description");
+                var spec1 = new FileSpecification(attachFile1, "Sample text file");
+                // Optional: set description explicitly (same as the second argument)
+                spec1.Description = "Sample text file";
+                doc.EmbeddedFiles.Add(spec1);
+            }
 
-                // Enumerate each embedded file and write its description
+            if (File.Exists(attachFile2))
+            {
+                var spec2 = new FileSpecification(attachFile2, "Sample image file");
+                spec2.Description = "Sample image file";
+                doc.EmbeddedFiles.Add(spec2);
+            }
+
+            // ----- Enumerate EmbeddedFiles and write CSV -----
+            using (StreamWriter writer = new StreamWriter(csvPath))
+            {
+                // CSV header
+                writer.WriteLine("FileName,Description,Size");
+
                 foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
                 {
-                    // FileSpecification.Name contains the original file name
-                    string fileName = Path.GetFileName(fileSpec.Name);
-                    string description = fileSpec.Description ?? string.Empty;
+                    // File name stored in the attachment
+                    string fileName = fileSpec.Name ?? string.Empty;
 
-                    // Escape double quotes and wrap fields in quotes to handle commas
-                    fileName = $"\"{fileName.Replace("\"", "\"\"")}\"";
-                    description = $"\"{description.Replace("\"", "\"\"")}\"";
+                    // Description may be null; replace double quotes for CSV safety
+                    string description = (fileSpec.Description ?? string.Empty).Replace("\"", "\"\"");
 
-                    writer.WriteLine($"{fileName},{description}");
+                    // Size of the embedded file (in bytes). Prefer Params.Size if available, otherwise fallback to stream length.
+                    long size = 0;
+                    if (fileSpec.Params != null && fileSpec.Params.Size > 0)
+                    {
+                        size = fileSpec.Params.Size;
+                    }
+                    else if (fileSpec.Contents != null)
+                    {
+                        // If the stream supports Length, use it; otherwise copy to a MemoryStream to determine size.
+                        try
+                        {
+                            size = fileSpec.Contents.Length;
+                        }
+                        catch
+                        {
+                            using (var ms = new MemoryStream())
+                            {
+                                fileSpec.Contents.CopyTo(ms);
+                                size = ms.Length;
+                            }
+                        }
+                    }
+
+                    // Write a CSV line; description is quoted to handle commas
+                    writer.WriteLine($"{fileName},\"{description}\",{size}");
                 }
             }
+
+            // Save the PDF with the new attachments (optional)
+            doc.Save(outputPdf);
         }
 
-        Console.WriteLine($"Attachments enumerated and written to CSV: {csvPath}");
+        Console.WriteLine($"Attachment list written to '{csvPath}'.");
     }
 }

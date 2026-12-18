@@ -1,9 +1,9 @@
-// Remove All Attachments and Add a Stream Attachment to PDF
+// Remove Existing PDF Attachments and Add a New Stream Attachment
 //
-// Loads a PDF, deletes all embedded file attachments, creates a new attachment from a memory
-// stream, and saves the updated document.
+// The example loads a PDF, deletes all embedded file attachments, then adds a new attachment from a
+// file stream and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,38 +13,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
-        const string attachmentName = "sample.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputPdfPath = "output.pdf";
+        const string newAttachmentPath = "newAttachment.bin";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        if (!File.Exists(newAttachmentPath))
         {
-            // Remove all existing embedded file attachments
-            doc.EmbeddedFiles.Delete();
+            Console.Error.WriteLine($"Attachment file not found: {newAttachmentPath}");
+            return;
+        }
 
-            // Create a memory stream containing the new attachment data
-            byte[] attachmentData = System.Text.Encoding.UTF8.GetBytes("This is a sample attachment.");
-            using (MemoryStream stream = new MemoryStream(attachmentData))
+        // Load the PDF inside a using block for deterministic disposal.
+        using (Document doc = new Document(inputPdfPath))
+        {
+            // Remove all existing embedded files (attachments) if any.
+            if (doc.EmbeddedFiles != null && doc.EmbeddedFiles.Count > 0)
             {
-                // Build a FileSpecification and assign the stream as its contents
-                var fileSpec = new FileSpecification(attachmentName, "Sample attachment");
-                fileSpec.Contents = stream;
+                doc.EmbeddedFiles.Delete(); // deletes all attachments
+            }
 
-                // Add the specification to the document's embedded files collection
+            // Add a new attachment from a file stream.
+            using (FileStream attStream = File.OpenRead(newAttachmentPath))
+            {
+                // Create a FileSpecification using the stream and the file name.
+                var fileSpec = new FileSpecification(attStream, Path.GetFileName(newAttachmentPath));
                 doc.EmbeddedFiles.Add(fileSpec);
             }
 
-            // Save the updated PDF
-            doc.Save(outputPath);
+            // Save the modified PDF.
+            doc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"PDF saved with new attachment to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with new attachment to '{outputPdfPath}'.");
     }
 }

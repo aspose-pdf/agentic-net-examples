@@ -1,9 +1,9 @@
 // Extract PDF Attachment Names with Fallback
 //
-// Demonstrates how to read embedded file names from a PDF using Aspose.Pdf, generate fallback names
-// when the Name property is empty, and save the list to a text file.
+// Shows how to read embedded file specifications from a PDF, generate a fallback name when the Name
+// property is empty, and save all attachment names to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,42 +22,38 @@ class Program
             return;
         }
 
-        // Open the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(pdfPath))
+        try
         {
-            // Ensure the document actually contains embedded files
-            if (doc.EmbeddedFiles == null || doc.EmbeddedFiles.Count == 0)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(pdfPath))
             {
-                Console.WriteLine("No attachments found in the PDF.");
-                File.WriteAllText(outputTxt, string.Empty);
-                return;
-            }
+                // Access the collection of embedded files (attachments)
+                var embeddedFiles = doc.EmbeddedFiles;
 
-            // Prepare a StringWriter to collect attachment names
-            using (StringWriter writer = new StringWriter())
-            {
-                // Aspose.Pdf uses 1‑based indexing for collections
-                for (int i = 1; i <= doc.EmbeddedFiles.Count; i++)
+                // Write attachment names to a text file
+                using (StreamWriter writer = new StreamWriter(outputTxt, false))
                 {
-                    // Each item is a FileSpecification
-                    Aspose.Pdf.FileSpecification fileSpec = doc.EmbeddedFiles[i];
-
-                    // Use the Name property; if empty generate a fallback name
-                    string name = fileSpec.Name;
-                    if (string.IsNullOrEmpty(name))
+                    int index = 1;
+                    foreach (FileSpecification fileSpec in embeddedFiles)
                     {
-                        // Fallback format: "attachment_<index>"
-                        name = $"attachment_{i}";
+                        // Use the Name property; generate a fallback if it is empty or whitespace
+                        string name = fileSpec.Name;
+                        if (string.IsNullOrWhiteSpace(name))
+                        {
+                            name = $"attachment_{index}";
+                        }
+
+                        writer.WriteLine(name);
+                        index++;
                     }
-
-                    writer.WriteLine(name);
                 }
-
-                // Write all collected names to the output text file
-                File.WriteAllText(outputTxt, writer.ToString());
             }
 
             Console.WriteLine($"Attachment names saved to '{outputTxt}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

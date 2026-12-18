@@ -1,9 +1,9 @@
-// Delete All PDF Attachments and Add New File Attachments
+// Remove Existing Attachments and Add New File Attachments to PDF
 //
-// The example loads a PDF, removes any existing embedded file attachments, then adds three new
-// attachments with distinct descriptions, and finally saves the updated document.
+// Loads a PDF, deletes all embedded file attachments, adds three new attachments each with a unique
+// description, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,48 +22,46 @@ class Program
             return;
         }
 
-        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // Remove all existing attachments (embedded files)
+            // Remove all existing attachments – EmbeddedFileCollection has no Clear() method.
             if (doc.EmbeddedFiles != null && doc.EmbeddedFiles.Count > 0)
             {
-                // EmbeddedFileCollection uses 1‑based indexing and provides a Delete(string name) method.
                 for (int i = doc.EmbeddedFiles.Count; i >= 1; i--)
                 {
-                    FileSpecification spec = doc.EmbeddedFiles[i];
-                    if (spec != null && !string.IsNullOrEmpty(spec.Name))
+                    var fileSpec = doc.EmbeddedFiles[i];
+                    if (fileSpec != null && !string.IsNullOrEmpty(fileSpec.Name))
                     {
-                        doc.EmbeddedFiles.Delete(spec.Name);
+                        doc.EmbeddedFiles.Delete(fileSpec.Name);
                     }
                 }
             }
 
-            // Add three new attachments with unique descriptions
-            AddAttachment(doc, "file1.txt", "First attachment description");
-            AddAttachment(doc, "file2.jpg", "Second attachment description");
-            AddAttachment(doc, "file3.pdf", "Third attachment description");
+            // Add first attachment with a unique description
+            var attachment1 = new FileSpecification("attachment1.txt")
+            {
+                Description = "First attachment description"
+            };
+            doc.EmbeddedFiles.Add(attachment1);
 
-            // Save the updated PDF
+            // Add second attachment with a unique description
+            var attachment2 = new FileSpecification("attachment2.jpg")
+            {
+                Description = "Second attachment description"
+            };
+            doc.EmbeddedFiles.Add(attachment2);
+
+            // Add third attachment with a unique description
+            var attachment3 = new FileSpecification("attachment3.pdf")
+            {
+                Description = "Third attachment description"
+            };
+            doc.EmbeddedFiles.Add(attachment3);
+
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Processed PDF saved to '{outputPath}'.");
-    }
-
-    static void AddAttachment(Document doc, string filePath, string description)
-    {
-        if (!File.Exists(filePath))
-        {
-            Console.Error.WriteLine($"Attachment file not found: {filePath}");
-            return;
-        }
-
-        // Create a FileSpecification for the attachment
-        var fileSpec = new FileSpecification(Path.GetFileName(filePath), description);
-        // Load the file data into a stream and assign it to the specification
-        fileSpec.Contents = new MemoryStream(File.ReadAllBytes(filePath));
-        // Add the specification to the document's EmbeddedFiles collection
-        doc.EmbeddedFiles.Add(fileSpec);
+        Console.WriteLine($"PDF saved with new attachments to '{outputPath}'.");
     }
 }

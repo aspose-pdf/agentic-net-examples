@@ -1,9 +1,9 @@
-// Count Embedded File Attachments in a PDF
+// Count PDF Attachments and Generate Report
 //
-// Demonstrates loading a PDF with Aspose.Pdf, enumerating its embedded file specifications,
-// counting them, and writing the total to a text report file.
+// Loads a PDF, enumerates its embedded file attachments, counts them, and writes the total number
+// to a simple text report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,23 +22,30 @@ class Program
             return;
         }
 
-        // Load the PDF document within a using block for deterministic disposal
-        using (Document doc = new Document(pdfPath))
+        try
         {
-            // Count embedded file attachments using FileSpecification (EmbeddedFile does not exist)
-            int attachmentCount = 0;
-            if (doc.EmbeddedFiles != null)
+            // Load PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(pdfPath))
             {
-                foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
-                {
-                    attachmentCount++;
-                }
-            }
+                // Access the collection of embedded files (attachments)
+                var embeddedFiles = doc.EmbeddedFiles;
+                int attachmentCount = embeddedFiles.Count;
 
-            // Write the count to a report file
-            string reportContent = $"Total embedded file attachments: {attachmentCount}";
-            File.WriteAllText(reportPath, reportContent);
-            Console.WriteLine($"Report written to {reportPath}");
+                // Optional: iterate over each embedded file (e.g., to log names)
+                foreach (var fileSpec in embeddedFiles)
+                {
+                    // fileSpec is a FileSpecification; its Name property holds the attachment name
+                    // Console.WriteLine($"Attachment: {fileSpec.Name}");
+                }
+
+                // Write the total count to a simple text report
+                File.WriteAllText(reportPath, $"Total attachments: {attachmentCount}");
+                Console.WriteLine($"Report written to {reportPath}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

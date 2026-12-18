@@ -1,9 +1,9 @@
 // Add Multiple File Attachments to a PDF
 //
-// Demonstrates loading a PDF, embedding two files as attachments using FileSpecification, and
-// saving the updated document with Aspose.Pdf.
+// Demonstrates loading a PDF with Aspose.Pdf, attaching two files using FileSpecification, and
+// saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,51 +13,50 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "output.pdf";
-        const string attachmentPath1 = "attachment1.txt";
-        const string attachmentPath2 = "attachment2.jpg";
+        // Paths for the source PDF, output PDF and the two files to attach
+        const string inputPdfPath  = "input.pdf";
+        const string outputPdfPath = "output.pdf";
+        const string attachPath1   = "file1.txt";
+        const string attachPath2   = "image.png";
 
-        if (!File.Exists(inputPdf))
+        // Verify that all required files exist
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            return;
+        }
+        if (!File.Exists(attachPath1))
+        {
+            Console.Error.WriteLine($"Attachment 1 not found: {attachPath1}");
+            return;
+        }
+        if (!File.Exists(attachPath2))
+        {
+            Console.Error.WriteLine($"Attachment 2 not found: {attachPath2}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Add first attachment if the file exists
-            AddAttachmentIfExists(doc, attachmentPath1);
+            // First attachment
+            var attachment1 = new FileSpecification(attachPath1)
+            {
+                Description = "First attached file"
+            };
+            pdfDoc.EmbeddedFiles.Add(attachment1);
 
-            // Add second attachment if the file exists
-            AddAttachmentIfExists(doc, attachmentPath2);
+            // Second attachment
+            var attachment2 = new FileSpecification(attachPath2)
+            {
+                Description = "Second attached file"
+            };
+            pdfDoc.EmbeddedFiles.Add(attachment2);
 
-            // Save the modified PDF (extension is ignored, output is always PDF)
-            doc.Save(outputPdf);
+            // Save the updated PDF (still within the using block)
+            pdfDoc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"PDF saved with attachments to '{outputPdf}'.");
-    }
-
-    private static void AddAttachmentIfExists(Document doc, string filePath)
-    {
-        if (!File.Exists(filePath))
-        {
-            Console.Error.WriteLine($"Attachment not found: {filePath}");
-            return;
-        }
-
-        // Create a FileSpecification using only the file name (the name that will appear in the PDF)
-        var fileSpec = new FileSpecification(Path.GetFileName(filePath))
-        {
-            Description = $"Embedded file {Path.GetFileName(filePath)}"
-        };
-
-        // Load the file bytes into a MemoryStream and assign it to the Contents property
-        fileSpec.Contents = new MemoryStream(File.ReadAllBytes(filePath));
-
-        // Add the specification to the document's EmbeddedFiles collection
-        doc.EmbeddedFiles.Add(fileSpec);
+        Console.WriteLine($"PDF saved with attachments to '{outputPdfPath}'.");
     }
 }

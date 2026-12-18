@@ -1,9 +1,9 @@
-// Extract PDF Attachments Metadata to JSON
+// Extract PDF Attachments Metadata to JSON Report
 //
-// The example opens a PDF with Aspose.Pdf, reads all embedded file attachments, captures their
-// names and sizes, and writes the information to a formatted JSON report.
+// Opens a PDF, enumerates embedded file attachments, retrieves each attachment's name and size, and
+// writes the information to a formatted JSON report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,49 +15,67 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "attachments_report.json";
+        const string inputPdf = "input.pdf";
+        const string jsonReport = "attachments_report.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        var report = new List<AttachmentInfo>();
-
-        // Load PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // EmbeddedFiles may be null or empty
+            var attachments = new List<AttachmentInfo>();
+
+            // Retrieve embedded files (attachments) if any
             if (doc.EmbeddedFiles != null && doc.EmbeddedFiles.Count > 0)
             {
-                foreach (FileSpecification spec in doc.EmbeddedFiles)
+                foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
                 {
-                    // Determine the size of the embedded file by reading its content stream
-                    long size = 0;
-                    using (var temp = new MemoryStream())
-                    {
-                        spec.Contents.CopyTo(temp);
-                        size = temp.Length;
-                    }
+                    string name = fileSpec.Name ?? "Unnamed";
+                    long size = GetSpecificationSize(fileSpec);
 
-                    var info = new AttachmentInfo
-                    {
-                        Name = spec.Name ?? string.Empty,
-                        Size = size
-                    };
-                    report.Add(info);
+                    attachments.Add(new AttachmentInfo { Name = name, Size = size });
                 }
             }
+
+            // Serialize the list to JSON with indentation
+            JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+            string json = JsonSerializer.Serialize(attachments, jsonOptions);
+
+            // Write the JSON report to disk
+            File.WriteAllText(jsonReport, json);
         }
 
-        // Serialize the list to formatted JSON
-        var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-        string json = JsonSerializer.Serialize(report, jsonOptions);
-        File.WriteAllText(outputPath, json);
+        Console.WriteLine($"Attachment report written to '{jsonReport}'.");
+    }
 
-        Console.WriteLine($"Attachment report saved to '{outputPath}'.");
+    // Helper to obtain the size of an embedded file specification
+    private static long GetSpecificationSize(FileSpecification spec)
+    {
+        if (spec?.Contents == null)
+            return 0;
+
+        // If the underlying stream supports seeking, we can read Length directly
+        if (spec.Contents.CanSeek)
+        {
+            long length = spec.Contents.Length;
+            // Reset position to the beginning for potential further use
+            spec.Contents.Position = 0;
+            return length;
+        }
+
+        // Fallback: copy to a MemoryStream to determine length
+        using (var ms = new MemoryStream())
+        {
+            spec.Contents.CopyTo(ms);
+            // Reset original stream if possible
+            if (spec.Contents.CanSeek)
+                spec.Contents.Position = 0;
+            return ms.Length;
+        }
     }
 
     // DTO used for JSON serialization

@@ -1,9 +1,9 @@
 // Add Unicode-Named Attachment to PDF and Verify
 //
 // Demonstrates how to embed a file with a Unicode name into a PDF using Aspose.Pdf, save the
-// document, and then read back the UnicodeName to confirm it was stored correctly.
+// document, and then read back the attachment to confirm the Unicode name is preserved.
 //
-// Aspose.PDF for .NET 26.11.0 example (Attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,51 +13,53 @@ class Program
 {
     static void Main()
     {
-        // Paths for the PDF to create and a sample attachment file
         const string pdfPath = "unicode_attachment.pdf";
         const string attachmentPath = "sample.txt";
 
-        // Create a simple text file that will be attached to the PDF
-        File.WriteAllText(attachmentPath, "Sample attachment content");
+        // Ensure the attachment file exists
+        if (!File.Exists(attachmentPath))
+        {
+            File.WriteAllText(attachmentPath, "Sample attachment content");
+        }
 
-        // Unicode name to be stored for the attachment (e.g., Chinese characters)
-        const string unicodeName = "文件附件.txt";
-
-        // -------------------------------------------------
-        // Create a new PDF document and add the attachment
-        // -------------------------------------------------
+        // Create a new PDF and add an attachment with a Unicode name
         using (Document doc = new Document())
         {
             // Add a blank page (optional, ensures the PDF has at least one page)
             doc.Pages.Add();
 
-            // Prepare the file specification for the attachment
-            var fileSpec = new FileSpecification(Path.GetFileName(attachmentPath))
-            {
-                // Unicode name – this is the value we want to verify later
-                UnicodeName = unicodeName
-            };
-            // Set the file data (required when using EmbeddedFiles)
+            // Create a FileSpecification for the attachment
+            // Use the file name (without path) for the Name property
+            FileSpecification fileSpec = new FileSpecification(Path.GetFileName(attachmentPath));
+            // Provide the actual file data via a stream
             fileSpec.Contents = new MemoryStream(File.ReadAllBytes(attachmentPath));
+            // Set a Unicode name (e.g., Japanese characters)
+            fileSpec.UnicodeName = "サンプル.txt";
 
-            // Add the attachment to the document via the EmbeddedFiles collection
+            // Add the attachment to the PDF using the EmbeddedFiles collection
             doc.EmbeddedFiles.Add(fileSpec);
 
             // Save the PDF
             doc.Save(pdfPath);
         }
 
-        // -------------------------------------------------
-        // Load the PDF and verify that the Unicode name is stored
-        // -------------------------------------------------
+        // Load the PDF and extract the attachment name to verify Unicode handling
         using (Document loadedDoc = new Document(pdfPath))
         {
-            foreach (FileSpecification attachment in loadedDoc.EmbeddedFiles)
+            if (loadedDoc.EmbeddedFiles != null && loadedDoc.EmbeddedFiles.Count > 0)
             {
-                // The Name property returns the stored (ASCII) name.
-                // When UnicodeName is set, it is stored separately and can be read back.
-                Console.WriteLine("Attachment Name       : " + attachment.Name);
-                Console.WriteLine("Attachment UnicodeName: " + attachment.UnicodeName);
+                // EmbeddedFiles collection is 1‑based
+                FileSpecification attachedFile = loadedDoc.EmbeddedFiles[1];
+
+                // Name property reflects the original file name (ASCII)
+                Console.WriteLine("Attachment Name: " + attachedFile.Name);
+
+                // UnicodeName property should reflect the Unicode name set earlier
+                Console.WriteLine("Attachment UnicodeName: " + attachedFile.UnicodeName);
+            }
+            else
+            {
+                Console.WriteLine("No attachments found in the PDF.");
             }
         }
     }
