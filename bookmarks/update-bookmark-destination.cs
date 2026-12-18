@@ -1,14 +1,14 @@
-// Modify PDF Bookmark Destination
+// Update PDF Bookmark Destination to Specific Page
 //
-// Demonstrates loading a PDF, accessing a bookmark by its index, changing its destination to a
-// specific page using XYZExplicitDestination, and saving the updated document.
+// Demonstrates loading a PDF, locating a bookmark by its index, changing its destination to page
+// 10, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // for XYZExplicitDestination
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -19,33 +19,34 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 2 bookmarks and 10 pages
+            // Verify that the bookmark at index 2 exists (1‑based indexing)
             if (doc.Outlines.Count < 2)
             {
-                Console.Error.WriteLine("The PDF does not contain a bookmark at index 2.");
-                return;
-            }
-            if (doc.Pages.Count < 10)
-            {
-                Console.Error.WriteLine("The PDF does not contain page 10.");
+                Console.Error.WriteLine("Bookmark index 2 does not exist.");
                 return;
             }
 
-            // Access the bookmark at index 2 (OutlineCollection is 1‑based)
+            // Access the bookmark (OutlineItemCollection) at index 2
             OutlineItemCollection bookmark = doc.Outlines[2];
 
-            // Set its destination to page 10. Use XYZExplicitDestination (page, left, top, zoom).
-            // Left, Top set to 0 (origin) and zoom to 1 (100%). Adjust as needed.
+            // Ensure the document has at least 10 pages
+            if (doc.Pages.Count < 10)
+            {
+                Console.Error.WriteLine("Document has fewer than 10 pages.");
+                return;
+            }
+
+            // Set the bookmark's destination to page 10 (XYZExplicitDestination requires page, x, y, zoom)
+            // Using (0,0) as the coordinates and a zoom factor of 1 (100%).
             bookmark.Destination = new XYZExplicitDestination(doc.Pages[10], 0, 0, 1);
 
-            // Save the modified PDF
+            // Save the updated PDF
             doc.Save(outputPath);
         }
 

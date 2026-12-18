@@ -1,14 +1,14 @@
 // Add Top-Level Bookmarks to PDF
 //
-// The example loads an existing PDF, creates three top‑level outline items (bookmarks) that
-// navigate to pages 3, 15, and 27, and saves the modified document as a new file.
+// Demonstrates loading a PDF, creating top‑level bookmarks that navigate to specific pages, and
+// saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // for GoToAction
 
 class Program
 {
@@ -23,38 +23,34 @@ class Program
             return;
         }
 
+        // Load the source PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            if (doc.Pages.Count < 27)
-            {
-                Console.Error.WriteLine("The document does not contain enough pages for the requested bookmarks.");
-                return;
-            }
-
-            // Part A bookmark on page 3
-            OutlineItemCollection partA = new OutlineItemCollection(doc.Outlines)
+            // --- Part A bookmark on page 3 ---
+            var partA = new OutlineItemCollection(doc.Outlines)
             {
                 Title = "Part A",
                 Action = new GoToAction(doc.Pages[3])
             };
             doc.Outlines.Add(partA);
 
-            // Part B bookmark on page 15
-            OutlineItemCollection partB = new OutlineItemCollection(doc.Outlines)
+            // --- Part B bookmark on page 15 ---
+            var partB = new OutlineItemCollection(doc.Outlines)
             {
                 Title = "Part B",
                 Action = new GoToAction(doc.Pages[15])
             };
             doc.Outlines.Add(partB);
 
-            // Part C bookmark on page 27
-            OutlineItemCollection partC = new OutlineItemCollection(doc.Outlines)
+            // --- Part C bookmark on page 27 ---
+            var partC = new OutlineItemCollection(doc.Outlines)
             {
                 Title = "Part C",
                 Action = new GoToAction(doc.Pages[27])
             };
             doc.Outlines.Add(partC);
 
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

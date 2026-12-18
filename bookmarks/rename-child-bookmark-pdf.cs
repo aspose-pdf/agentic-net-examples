@@ -1,9 +1,9 @@
-// Rename a Child Bookmark in a PDF
+// Rename Child Bookmark in PDF
 //
-// Demonstrates how to load a PDF, locate a top‑level bookmark and its child, rename the child
-// bookmark, and save the updated document using Aspose.Pdf.
+// Demonstrates loading a PDF, locating a top‑level bookmark and its child, renaming the child
+// bookmark, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "sample.pdf";
+        const string inputPath  = "sample.pdf";
         const string outputPath = "childtitle.pdf";
 
         if (!File.Exists(inputPath))
@@ -29,44 +29,35 @@ class Program
             OutlineItemCollection chapterTwo = null;
             foreach (OutlineItemCollection topItem in doc.Outlines)
             {
-                if (string.Equals(topItem.Title, "Chapter Two", StringComparison.Ordinal))
+                if (topItem.Title == "Chapter Two")
                 {
                     chapterTwo = topItem;
                     break;
                 }
             }
 
-            if (chapterTwo == null)
+            if (chapterTwo != null)
             {
-                Console.Error.WriteLine("Bookmark 'Chapter Two' not found.");
-                return;
-            }
-
-            // Within "Chapter Two", find the child bookmark titled "Section 2.2"
-            OutlineItemCollection section = null;
-            // An OutlineItemCollection is its own collection of children, so iterate it directly
-            foreach (OutlineItemCollection child in chapterTwo)
-            {
-                if (string.Equals(child.Title, "Section 2.2", StringComparison.Ordinal))
+                // Within "Chapter Two", locate the child bookmark "Section 2.2"
+                foreach (OutlineItemCollection child in chapterTwo)
                 {
-                    section = child;
-                    break;
+                    if (child.Title == "Section 2.2")
+                    {
+                        // Rename the bookmark
+                        child.Title = "Section 2.2 Revised";
+                        break;
+                    }
                 }
             }
-
-            if (section == null)
+            else
             {
-                Console.Error.WriteLine("Child bookmark 'Section 2.2' not found under 'Chapter Two'.");
-                return;
+                Console.Error.WriteLine("Bookmark 'Chapter Two' not found.");
             }
-
-            // Rename the child bookmark
-            section.Title = "Section 2.2 Revised";
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Bookmark renamed and saved to '{outputPath}'.");
+        Console.WriteLine($"Saved updated PDF as '{outputPath}'.");
     }
 }

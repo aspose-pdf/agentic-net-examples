@@ -1,14 +1,14 @@
-// Add and Update a Top-Level Bookmark in a PDF
+// Add and Update Top-Level Bookmark in PDF
 //
-// Demonstrates how to create a top‑level bookmark (outline) on the first page of a PDF, modify its
-// title, and save the updated document using Aspose.Pdf.
+// Demonstrates loading a PDF, creating a top‑level bookmark that points to page 1, updating its
+// title, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // for destination types if needed (XYZExplicitDestination is in Aspose.Pdf)
 
 class Program
 {
@@ -23,16 +23,18 @@ class Program
             return;
         }
 
+        // Load the PDF document with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
             // Create a top‑level bookmark (OutlineItemCollection) pointing to page 1
             OutlineItemCollection bookmark = new OutlineItemCollection(doc.Outlines)
             {
                 Title = "Dedication",
-                Action = new GoToAction(doc.Pages[1])
+                // Use an explicit XYZ destination (page, left, top, zoom). 0,0 means default position.
+                Destination = new XYZExplicitDestination(doc.Pages[1], 0, 0, 1)
             };
 
-            // Add the bookmark to the document's outline collection
+            // Add the bookmark to the document's outline collection (root)
             doc.Outlines.Add(bookmark);
 
             // Update the bookmark's title
@@ -42,6 +44,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Saved updated PDF to '{outputPath}'.");
     }
 }

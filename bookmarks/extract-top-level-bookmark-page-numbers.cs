@@ -1,9 +1,9 @@
 // Extract Top-Level Bookmark Page Numbers from PDF
 //
-// Loads a PDF, reads the page number of each top‑level bookmark (outline) and writes those numbers
-// to a text file while leaving the PDF unchanged.
+// Loads a PDF, iterates its top‑level bookmarks, retrieves each bookmark's destination page number,
+// and writes the numbers to a text file without modifying the PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,37 +27,32 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(pdfPath))
         {
-            // Collect the page numbers of top‑level bookmark items (outlines)
+            // List to hold the page numbers of top‑level bookmarks
             List<string> lines = new List<string>();
 
-            // Document.Outlines is the collection of top‑level bookmark items
-            foreach (OutlineItemCollection bookmark in doc.Outlines)
+            // Document.Outlines contains the top‑level outline items (bookmarks)
+            foreach (OutlineItemCollection item in doc.Outlines)
             {
-                int pageNumber = 0; // default placeholder when destination is missing or unsupported
+                int pageNumber = -1;
 
-                if (bookmark.Destination != null)
+                // Destination may be null; when present it is an IAppointment implementation.
+                // The most common concrete type is XYZExplicitDestination which exposes PageNumber.
+                if (item.Destination is XYZExplicitDestination xyz)
                 {
-                    // Destination implements IAppointment; cast to a concrete explicit‑destination type
-                    if (bookmark.Destination is XYZExplicitDestination xyz)
-                        pageNumber = xyz.PageNumber;
-                    else if (bookmark.Destination is FitExplicitDestination fit)
-                        pageNumber = fit.PageNumber;
-                    else if (bookmark.Destination is FitHExplicitDestination fith)
-                        pageNumber = fith.PageNumber;
-                    else if (bookmark.Destination is FitVExplicitDestination fitv)
-                        pageNumber = fitv.PageNumber;
-                    else if (bookmark.Destination is FitRExplicitDestination fitr)
-                        pageNumber = fitr.PageNumber;
-                    // NOTE: Aspose.Pdf does not expose a Destination property on NamedDestination.
-                    // Named destinations are normally accessed via GoToAction, not via the Destination
-                    // property of a bookmark. Therefore we skip special handling for NamedDestination
-                    // and keep the default placeholder (0) when such a case occurs.
+                    pageNumber = xyz.PageNumber;
                 }
+                else if (item.Destination is FitExplicitDestination fit)
+                {
+                    // Fit destinations also have a PageNumber property.
+                    pageNumber = fit.PageNumber;
+                }
+                // Add more casts here if other destination types are expected.
 
-                lines.Add(pageNumber.ToString());
+                // Record the page number or a placeholder if not set
+                lines.Add(pageNumber > 0 ? pageNumber.ToString() : "NoPage");
             }
 
-            // Write the page numbers to the text file (one per line)
+            // Write the collected page numbers to a text file
             File.WriteAllLines(outputPath, lines);
         }
 

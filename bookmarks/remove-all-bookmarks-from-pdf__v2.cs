@@ -1,9 +1,9 @@
 // Remove All Bookmarks from a PDF
 //
-// Shows how to load a PDF with Aspose.Pdf, clear its outline collection to delete all bookmarks,
-// and save the modified document.
+// Shows how to load a PDF with Aspose.Pdf, iterate through its outline collection to delete every
+// bookmark, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,21 +18,26 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF and ensure deterministic disposal
+        // Load the PDF, delete all bookmarks, and save the result.
         using (Document doc = new Document(inputPath))
         {
-            // Delete all bookmarks (outlines). The Delete method expects a bookmark title (string),
-            // so to remove everything we clear the collection.
-            doc.Outlines.Clear();
+            // The Delete method that accepts an OutlineItemCollection is not available in
+            // all Aspose.Pdf versions. Use the string‑based overload: delete by title.
+            while (doc.Outlines.Count > 0)
+            {
+                // OutlineCollection is 1‑based.
+                string title = doc.Outlines[1].Title;
+                doc.Outlines.Delete(title);
+            }
 
-            // Save the modified PDF
+            // Save the modified document.
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"All bookmarks removed. Saved as '{outputPath}'.");
+        Console.WriteLine($"Bookmarks removed. Saved as '{outputPath}'.");
     }
 }

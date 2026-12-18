@@ -1,9 +1,9 @@
-// Count Top-Level Bookmarks in PDF
+// Count Top-Level Bookmarks in a PDF
 //
-// Loads a PDF file, retrieves the number of top‑level bookmarks (outlines) and writes that count to
+// Loads a PDF file, retrieves the number of top‑level bookmarks (outlines), and writes the count to
 // a text file while leaving the PDF unchanged.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
     static void Main()
     {
         const string pdfPath = "sample.pdf";
-        const string outputPath = "count.txt";
+        const string countPath = "count.txt";
 
         if (!File.Exists(pdfPath))
         {
@@ -22,16 +22,16 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal.
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(pdfPath))
         {
-            // The top‑level bookmarks are stored in the Outlines collection.
+            // The Outlines collection holds the top‑level bookmarks
             int topLevelBookmarkCount = doc.Outlines.Count;
 
-            // Write the count to a text file.
-            File.WriteAllText(outputPath, topLevelBookmarkCount.ToString());
+            // Write the count to a text file
+            File.WriteAllText(countPath, topLevelBookmarkCount.ToString());
         }
 
-        Console.WriteLine($"Top‑level bookmark count written to '{outputPath}'.");
+        Console.WriteLine($"Top‑level bookmark count written to '{countPath}'.");
     }
 }

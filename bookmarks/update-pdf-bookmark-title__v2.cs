@@ -1,9 +1,9 @@
 // Update PDF Bookmark Title
 //
-// Loads a PDF, retrieves the first top‑level bookmark, changes its title to "Preface", and saves
-// the modified document.
+// Loads a PDF file, retrieves the first bookmark, changes its title to "Preface", and saves the
+// updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,15 +22,16 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Aspose.Pdf collections are 1‑based.
-            // Retrieve the first top‑level bookmark (outline item).
+            // Ensure there is at least one bookmark (outline) in the document
             if (doc.Outlines.Count > 0)
             {
-                var bookmark = doc.Outlines[1]; // index 1 = first bookmark
-                bookmark.Title = "Preface";
+                // Retrieve the first bookmark (Aspose.Pdf collections are 1‑based)
+                OutlineItemCollection firstBookmark = doc.Outlines[1];
+                // Change its title
+                firstBookmark.Title = "Preface";
             }
             else
             {
@@ -41,6 +42,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Bookmark title updated and saved to '{outputPath}'.");
+        Console.WriteLine($"Updated PDF saved as '{outputPath}'.");
     }
 }

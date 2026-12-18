@@ -1,14 +1,14 @@
 // Reset PDF Bookmarks and Add a New Top-Level Bookmark
 //
-// The example loads a PDF, removes all existing bookmarks (outlines), creates a new top-level
-// bookmark pointing to page 1, and saves the result as a new file.
+// Loads a PDF, clears all existing bookmarks, creates a new top-level bookmark named "New Start" on
+// page 1, and saves the modified document as reset.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // for explicit destination types
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -23,21 +23,22 @@ class Program
             return;
         }
 
-        // Load the PDF document with deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Delete all existing bookmarks (outlines)
+            // Remove all existing bookmarks
             doc.Outlines.Clear();
 
-            // Create a new top‑level bookmark on page 1
+            // Create a new top‑level bookmark that points to the first page
             OutlineItemCollection newBookmark = new OutlineItemCollection(doc.Outlines);
             newBookmark.Title = "New Start";
-            // Use a FitExplicitDestination to jump to the whole page (page index is 1‑based)
+            // Use a simple Fit destination (the whole page is shown). You can also use XYZExplicitDestination for a specific view.
             newBookmark.Destination = new FitExplicitDestination(doc.Pages[1]);
+
             // Add the bookmark to the document's outline collection
             doc.Outlines.Add(newBookmark);
 
-            // Save the modified PDF
+            // Save the modified document
             doc.Save(outputPath);
         }
 

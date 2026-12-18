@@ -1,9 +1,9 @@
-// Delete and Add Top-Level Bookmark in PDF
+// Delete and Add Top-Level PDF Bookmark
 //
 // Demonstrates how to load a PDF, remove an existing bookmark, create a new top‑level bookmark that
-// points to the first page, and save the updated document using Aspose.Pdf.
+// points to page 1, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,32 +23,30 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Locate and remove the bookmark titled "Dedication Updated"
-            OutlineItemCollection itemToRemove = null;
+            // Find and remove the bookmark titled "Dedication Updated"
+            OutlineItemCollection bookmarkToRemove = null;
             foreach (OutlineItemCollection item in doc.Outlines)
             {
                 if (item.Title == "Dedication Updated")
                 {
-                    itemToRemove = item;
+                    bookmarkToRemove = item;
                     break;
                 }
             }
-            if (itemToRemove != null)
-                doc.Outlines.Remove(itemToRemove);
+            if (bookmarkToRemove != null)
+                doc.Outlines.Remove(bookmarkToRemove);
 
             // Add a new top‑level bookmark "Dedication" that points to page 1
             OutlineItemCollection newBookmark = new OutlineItemCollection(doc.Outlines)
             {
                 Title = "Dedication",
-                // Use a GoToAction to jump to the first page
-                Action = new GoToAction(doc.Pages[1])
+                Action = new GoToAction(doc.Pages[1]) // page numbers are 1‑based
             };
             doc.Outlines.Add(newBookmark);
 
-            // Save the modified document
+            // Save the updated PDF
             doc.Save(outputPath);
         }
 

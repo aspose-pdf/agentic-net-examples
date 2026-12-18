@@ -1,13 +1,14 @@
-// Add Expanded Child Bookmark under Introduction
+// Add Child Bookmark and Expand It in PDF
 //
-// Loads a PDF, finds the "Introduction" bookmark, adds a child bookmark named "Note" with the Open
-// property set to true, and saves the result as a new file.
+// Loads a PDF, finds the "Introduction" bookmark, adds a child bookmark named "Note" with a GoTo
+// action, sets it to be expanded on open, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -22,40 +23,64 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Locate the outline (bookmark) titled "Introduction"
-            OutlineItemCollection? introBookmark = null;
-            foreach (OutlineItemCollection item in doc.Outlines)
-            {
-                if (string.Equals(item.Title, "Introduction", StringComparison.OrdinalIgnoreCase))
-                {
-                    introBookmark = item;
-                    break;
-                }
-            }
+            // Locate the bookmark titled "Introduction"
+            OutlineItemCollection introBookmark = FindBookmarkByTitle(doc.Outlines, "Introduction");
 
-            if (introBookmark == null)
+            if (introBookmark != null)
+            {
+                // Create a child bookmark named "Note"
+                OutlineItemCollection noteBookmark = new OutlineItemCollection(doc.Outlines)
+                {
+                    Title = "Note",
+                    Action = new GoToAction(doc.Pages[1]), // link to first page (1‑based index)
+                    Open = true // Expanded when the PDF is opened
+                };
+
+                // Add the child to the "Introduction" bookmark
+                introBookmark.Add(noteBookmark);
+            }
+            else
             {
                 Console.Error.WriteLine("Bookmark 'Introduction' not found.");
-                return;
             }
-
-            // Create a child bookmark under "Introduction"
-            OutlineItemCollection noteBookmark = new OutlineItemCollection(doc.Outlines)
-            {
-                Title = "Note",
-                Open = true // Ensure the new bookmark is expanded when the PDF is opened
-            };
-
-            // Add the child to the parent outline collection
-            introBookmark.Add(noteBookmark);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
+        Console.WriteLine($"Saved expanded PDF to '{outputPath}'.");
+    }
+
+    // Recursive search for a bookmark with a specific title (root collection)
+    static OutlineItemCollection FindBookmarkByTitle(OutlineCollection collection, string title)
+    {
+        foreach (OutlineItemCollection item in collection)
+        {
+            if (string.Equals(item.Title, title, StringComparison.OrdinalIgnoreCase))
+                return item;
+
+            // Search in the item's children
+            OutlineItemCollection found = FindBookmarkByTitle(item, title);
+            if (found != null)
+                return found;
+        }
+        return null;
+    }
+
+    // Recursive search for a bookmark within a child outline (item acts as its own collection)
+    static OutlineItemCollection FindBookmarkByTitle(OutlineItemCollection parent, string title)
+    {
+        foreach (OutlineItemCollection child in parent)
+        {
+            if (string.Equals(child.Title, title, StringComparison.OrdinalIgnoreCase))
+                return child;
+
+            OutlineItemCollection deeper = FindBookmarkByTitle(child, title);
+            if (deeper != null)
+                return deeper;
+        }
+        return null;
     }
 }

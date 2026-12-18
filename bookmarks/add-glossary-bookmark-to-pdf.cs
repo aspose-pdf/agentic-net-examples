@@ -1,14 +1,14 @@
 // Add Glossary Bookmark to PDF
 //
-// Demonstrates loading a PDF, creating a top‑level bookmark that points to page 45, setting it to
-// open on launch, and saving the result.
+// Demonstrates how to load a PDF, create a top‑level bookmark that points to a specific page, set
+// it to open by default, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // GoToAction lives here
 
 class Program
 {
@@ -26,29 +26,19 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify the document has at least 45 pages (Aspose.Pdf uses 1‑based indexing)
-            if (doc.Pages.Count < 45)
-            {
-                Console.Error.WriteLine("The document contains fewer than 45 pages.");
-                return;
-            }
-
-            // Retrieve page 45
-            Page targetPage = doc.Pages[45];
-
-            // Create a top‑level bookmark (outline item) that points to page 45
+            // Create a top‑level bookmark (OutlineItemCollection is both the collection node and the item)
             OutlineItemCollection bookmark = new OutlineItemCollection(doc.Outlines)
             {
                 Title = "Glossary",
-                // Destination that jumps to the top of the page (XYZExplicitDestination)
-                Destination = new XYZExplicitDestination(targetPage, 0, targetPage.PageInfo.Height, 0),
-                Open = true // expanded when the PDF is opened
+                // Use the non‑obsolete constructor that takes a Page instance
+                Action = new GoToAction(doc.Pages[45]),
+                Open = true
             };
 
-            // Add the bookmark to the document's outline collection
+            // Add the bookmark to the document's root outline collection
             doc.Outlines.Add(bookmark);
 
-            // Save the modified PDF
+            // Save the modified document
             doc.Save(outputPath);
         }
 

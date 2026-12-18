@@ -1,12 +1,11 @@
-// Open Child Bookmarks Under a Specific Bookmark
+// Open Child Bookmarks Under a Specific Outline
 //
 // Loads a PDF, finds the bookmark titled "Chapter One", sets the Open property of all its direct
 // child bookmarks to true, and saves the result as a new file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
-using System.Collections;
 using System.IO;
 using Aspose.Pdf;
 
@@ -23,12 +22,10 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
             // Locate the bookmark titled "Chapter One"
-            OutlineItemCollection chapterOne = FindBookmark(doc.Outlines, "Chapter One");
-
+            OutlineItemCollection chapterOne = FindOutlineByTitle(doc.Outlines, "Chapter One");
             if (chapterOne != null)
             {
                 // Set Open = true for all direct child bookmarks
@@ -39,31 +36,43 @@ class Program
             }
             else
             {
-                Console.WriteLine("Bookmark \"Chapter One\" not found.");
+                Console.WriteLine("Bookmark 'Chapter One' not found.");
             }
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+        Console.WriteLine($"Saved file with child bookmarks opened: {outputPath}");
     }
 
-    // Recursively searches an OutlineCollection (or child collection) for a bookmark with the given title
-    static OutlineItemCollection FindBookmark(IEnumerable collection, string title)
+    // Recursively searches an OutlineCollection for an item with the specified title
+    static OutlineItemCollection FindOutlineByTitle(OutlineCollection outlines, string title)
     {
-        foreach (var obj in collection)
+        foreach (OutlineItemCollection item in outlines)
         {
-            if (obj is OutlineItemCollection item)
-            {
-                if (string.Equals(item.Title, title, StringComparison.OrdinalIgnoreCase))
-                    return item;
+            if (string.Equals(item.Title, title, StringComparison.OrdinalIgnoreCase))
+                return item;
 
-                // Search in child items recursively – an OutlineItemCollection *is* its own child collection
-                var foundInChildren = FindBookmark(item, title);
-                if (foundInChildren != null)
-                    return foundInChildren;
-            }
+            // Search children of this item
+            OutlineItemCollection found = FindOutlineByTitle(item, title);
+            if (found != null)
+                return found;
+        }
+        return null;
+    }
+
+    // Overload that searches within an OutlineItemCollection (i.e., its children)
+    static OutlineItemCollection FindOutlineByTitle(OutlineItemCollection parent, string title)
+    {
+        foreach (OutlineItemCollection child in parent)
+        {
+            if (string.Equals(child.Title, title, StringComparison.OrdinalIgnoreCase))
+                return child;
+
+            OutlineItemCollection deeper = FindOutlineByTitle(child, title);
+            if (deeper != null)
+                return deeper;
         }
         return null;
     }

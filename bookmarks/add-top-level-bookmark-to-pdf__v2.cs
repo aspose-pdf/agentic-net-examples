@@ -1,9 +1,10 @@
 // Add Top-Level Bookmark to PDF
 //
-// Loads a PDF, creates a top‑level bookmark named "Chapter Three" that points to page 60, and saves
-// the result as a new file.
+// Loads a PDF, verifies it has at least 60 pages, creates a top‑level bookmark titled "Chapter
+// Three" that points to page 60 using a FitExplicitDestination, adds it to the document outline,
+// and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +17,6 @@ class Program
     {
         const string inputPath = "sample.pdf";
         const string outputPath = "chapter3_parent.pdf";
-        const int targetPage = 60; // 1‑based page index
 
         if (!File.Exists(inputPath))
         {
@@ -24,21 +24,20 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document contains the requested page
-            if (targetPage > doc.Pages.Count)
+            // Ensure the document has at least 60 pages
+            if (doc.Pages.Count < 60)
             {
-                Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages; cannot add bookmark to page {targetPage}.");
+                Console.Error.WriteLine("The document has fewer than 60 pages.");
                 return;
             }
 
-            // Create a top‑level bookmark (outline item) that points to page 60
+            // Create a top‑level bookmark (outline) that points to page 60
             OutlineItemCollection chapter = new OutlineItemCollection(doc.Outlines);
             chapter.Title = "Chapter Three";
-            // XYZExplicitDestination(page, left, top, zoom). Using 0 for left/top keeps the current view.
-            chapter.Destination = new XYZExplicitDestination(doc.Pages[targetPage], 0, 0, 0);
+            // Use a FitExplicitDestination to jump to the whole page
+            chapter.Destination = new FitExplicitDestination(doc.Pages[60]);
             // Add the bookmark to the document's outline collection
             doc.Outlines.Add(chapter);
 

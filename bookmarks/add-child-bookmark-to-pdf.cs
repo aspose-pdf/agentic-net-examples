@@ -1,14 +1,15 @@
-// Add Child Bookmark to Existing PDF
+// Add Child Bookmark to PDF Outline
 //
-// Loads a PDF, finds the "Chapter One" outline item, creates a child bookmark "Section 1.1" that
-// jumps to page 6, and saves the result as a new file.
+// Demonstrates loading a PDF, locating an existing bookmark, and adding a new child bookmark that
+// points to a specific page, then saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // GoToAction lives here
+using Aspose.Pdf.Annotations; // for GoToAction
 
 class Program
 {
@@ -19,44 +20,51 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // Locate the parent bookmark titled "Chapter One"
-            OutlineItemCollection parentBookmark = null;
-            foreach (OutlineItemCollection item in doc.Outlines)
+            // Locate the existing bookmark titled "Chapter One"
+            OutlineItemCollection chapterOne = FindBookmark(doc.Outlines, "Chapter One");
+            if (chapterOne == null)
             {
-                if (item.Title == "Chapter One")
-                {
-                    parentBookmark = item;
-                    break;
-                }
-            }
-
-            if (parentBookmark == null)
-            {
-                Console.Error.WriteLine("Parent bookmark 'Chapter One' not found.");
+                Console.Error.WriteLine("Bookmark 'Chapter One' not found.");
                 return;
             }
 
-            // Create a child bookmark under the parent
-            OutlineItemCollection childBookmark = new OutlineItemCollection(doc.Outlines)
+            // Create a new child bookmark under "Chapter One"
+            OutlineItemCollection section = new OutlineItemCollection(doc.Outlines)
             {
                 Title = "Section 1.1",
-                Action = new GoToAction(doc.Pages[6]) // page index is 1‑based
+                // Destination set to page 6 (Aspose.Pdf uses 1‑based indexing)
+                Action = new GoToAction(doc.Pages[6])
             };
 
-            // Add the child to the parent outline collection
-            parentBookmark.Add(childBookmark);
+            // Attach the child bookmark to the parent
+            chapterOne.Add(section);
 
-            // Save the modified PDF
+            // Save the updated PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
+        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+    }
+
+    // Recursively searches an outline collection for a bookmark with the specified title
+    static OutlineItemCollection FindBookmark(IEnumerable<OutlineItemCollection> outlines, string title)
+    {
+        foreach (var item in outlines)
+        {
+            if (item.Title == title)
+                return item;
+
+            var found = FindBookmark(item, title);
+            if (found != null)
+                return found;
+        }
+        return null;
     }
 }

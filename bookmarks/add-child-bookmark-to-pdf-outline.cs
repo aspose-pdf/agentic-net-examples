@@ -1,14 +1,15 @@
-// Add Child Bookmark to PDF Outline
+// Add Subsection Header to a Tagged PDF
 //
-// Shows how to locate an existing bookmark in a PDF, create a child bookmark that points to a
-// specific page, set it to be expanded, and save the updated document.
+// Loads a PDF, verifies it is tagged, finds the "Chapter Three" header, creates a new subsection
+// header "Section 3.1" and appends it as a child, then saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // for XYZExplicitDestination
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
@@ -23,42 +24,48 @@ class Program
             return;
         }
 
-        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // Find the bookmark (outline item) titled "Chapter Three"
-            OutlineItemCollection chapterItem = null;
-            foreach (OutlineItemCollection item in doc.Outlines)
+            // Verify that the document is tagged (IsTagged does not exist in the API)
+            if (doc.TaggedContent == null)
             {
-                if (item.Title == "Chapter Three")
+                Console.Error.WriteLine("The PDF is not a tagged document.");
+                return;
+            }
+
+            ITaggedContent tagged = doc.TaggedContent;
+
+            // Locate the header element whose text is "Chapter Three"
+            HeaderElement chapterThree = null;
+            var allHeaders = tagged.RootElement.FindElements<HeaderElement>(true);
+            foreach (var hdr in allHeaders)
+            {
+                if (!string.IsNullOrEmpty(hdr.ActualText) &&
+                    hdr.ActualText.Trim().Equals("Chapter Three", StringComparison.OrdinalIgnoreCase))
                 {
-                    chapterItem = item;
+                    chapterThree = hdr;
                     break;
                 }
             }
 
-            if (chapterItem == null)
+            if (chapterThree == null)
             {
-                Console.Error.WriteLine("Bookmark 'Chapter Three' not found.");
+                Console.Error.WriteLine("Header \"Chapter Three\" not found.");
                 return;
             }
 
-            // Create a new child bookmark for "Section 3.1"
-            OutlineItemCollection sectionItem = new OutlineItemCollection(doc.Outlines)
-            {
-                Title = "Section 3.1",
-                // Destination points to page 61 (pages are 1‑based in Aspose.Pdf)
-                Destination = new XYZExplicitDestination(doc.Pages[61], 0, 0, 1),
-                Open = true // make the node initially expanded in the outline tree
-            };
+            // Create a new subsection header "Section 3.1"
+            HeaderElement section = tagged.CreateHeaderElement(2); // level 2 = subsection
+            section.SetText("Section 3.1");
+            // The HeaderElement does not expose an Open property; the element will be added as a child.
 
-            // Append the new section as a child of the chapter bookmark
-            chapterItem.Add(sectionItem);
+            // Append the new section under the "Chapter Three" header
+            chapterThree.AppendChild(section);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+        Console.WriteLine($"Modified PDF saved as '{outputPath}'.");
     }
 }

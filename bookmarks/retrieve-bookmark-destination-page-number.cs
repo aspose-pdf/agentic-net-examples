@@ -1,10 +1,9 @@
 // Retrieve Bookmark Destination Page Number and Save to Text File
 //
-// Loads a PDF, searches for the bookmark named "Chapter One", extracts its destination page number
-// (handling explicit and action‑based destinations), and writes the page number to a text file
-// without modifying the PDF.
+// Loads a PDF, finds the page number that a specific bookmark points to, and writes that number to
+// a text file while leaving the PDF unchanged.
 //
-// Aspose.PDF for .NET 26.11.0 example (Bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,75 +15,88 @@ class Program
     static void Main()
     {
         const string pdfPath = "sample.pdf";
-        const string outputPath = "page.txt";
+        const string txtPath = "page.txt";
+        const string bookmarkTitle = "Chapter One";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(pdfPath))
         {
-            // Root collection of bookmarks (OutlineCollection)
-            var outlines = doc.Outlines;
-            int pageNumber = -1;
-
-            // Recursive search because bookmarks can be nested
-            void FindBookmark(System.Collections.IEnumerable collection)
+            int pageNumber = GetBookmarkPageNumber(doc, bookmarkTitle);
+            if (pageNumber <= 0)
             {
-                foreach (OutlineItemCollection item in collection)
-                {
-                    if (!string.IsNullOrEmpty(item.Title) &&
-                        item.Title.Equals("Chapter One", StringComparison.OrdinalIgnoreCase))
-                    {
-                        // Direct destination (explicit destination types)
-                        if (item.Destination != null)
-                        {
-                            // Most common explicit destination is XYZExplicitDestination
-                            if (item.Destination is XYZExplicitDestination xyzDest)
-                            {
-                                pageNumber = xyzDest.PageNumber; // 1‑based indexing
-                            }
-                            else if (item.Destination is FitExplicitDestination fitDest)
-                            {
-                                pageNumber = fitDest.PageNumber;
-                            }
-                            // Add other explicit‑destination casts if needed
-                        }
-                        // Fallback for action‑based destinations
-                        else if (item.Action != null && item.Action is GoToAction goTo && goTo.Destination != null)
-                        {
-                            if (goTo.Destination is XYZExplicitDestination xyzDest)
-                                pageNumber = xyzDest.PageNumber;
-                            else if (goTo.Destination is FitExplicitDestination fitDest)
-                                pageNumber = fitDest.PageNumber;
-                        }
-                        return; // bookmark found – stop further search
-                    }
-
-                    // Recurse into child bookmarks (the item itself is a collection of its children)
-                    if (item.Count > 0)
-                    {
-                        FindBookmark(item);
-                        if (pageNumber != -1)
-                            return;
-                    }
-                }
-            }
-
-            FindBookmark(outlines);
-
-            if (pageNumber == -1)
-            {
-                Console.Error.WriteLine("Bookmark 'Chapter One' not found.");
+                Console.Error.WriteLine($"Bookmark '{bookmarkTitle}' not found or does not point to a page.");
                 return;
             }
 
-            // Save the page number to a plain text file
-            File.WriteAllText(outputPath, pageNumber.ToString());
-            Console.WriteLine($"Bookmark 'Chapter One' points to page {pageNumber}. Saved to {outputPath}.");
+            // Write the page number to a text file
+            File.WriteAllText(txtPath, pageNumber.ToString());
+        }
+
+        Console.WriteLine($"Bookmark page number saved to '{txtPath}'.");
+    }
+
+    /// <summary>
+    /// Searches the document outlines for a bookmark with the specified title and returns the
+    /// destination page number (1‑based). Returns -1 if not found or if the destination cannot be resolved.
+    /// </summary>
+    private static int GetBookmarkPageNumber(Document doc, string title)
+    {
+        // The root collection is doc.Outlines (type OutlineCollection). Each entry is an OutlineItemCollection.
+        foreach (OutlineItemCollection item in doc.Outlines)
+        {
+            if (string.Equals(item.Title, title, StringComparison.Ordinal))
+            {
+                // Try to resolve via Action (GoToAction) first.
+                if (item.Action is GoToAction goAction && goAction.Destination != null)
+                {
+                    int? page = ExtractPageNumberFromDestination(goAction.Destination);
+                    if (page.HasValue) return page.Value;
+                }
+
+                // Fallback: direct Destination on the outline item.
+                if (item.Destination != null)
+                {
+                    int? page = ExtractPageNumberFromDestination(item.Destination);
+                    if (page.HasValue) return page.Value;
+                }
+
+                // Destination exists but type is not one we handle.
+                return -1;
+            }
+        }
+        return -1; // not found
+    }
+
+    /// <summary>
+    /// Attempts to extract a page number from a concrete explicit destination.
+    /// Returns null if the destination type does not expose a page number.
+    /// </summary>
+    private static int? ExtractPageNumberFromDestination(IAppointment destination)
+    {
+        switch (destination)
+        {
+            case XYZExplicitDestination xyz:
+                return xyz.PageNumber; // 1‑based
+            case FitExplicitDestination fit:
+                return fit.PageNumber;
+            case FitHExplicitDestination fitH:
+                return fitH.PageNumber;
+            case FitVExplicitDestination fitV:
+                return fitV.PageNumber;
+            case FitRExplicitDestination fitR:
+                return fitR.PageNumber;
+            case NamedDestination named:
+                // Named destinations may reference a page; attempt to resolve via the document.
+                // Aspose.Pdf does not expose a direct page number, so we return null.
+                return null;
+            default:
+                return null;
         }
     }
 }
