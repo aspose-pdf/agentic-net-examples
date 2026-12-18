@@ -1,55 +1,66 @@
-// Add Background Image to First Page and Append Blank Page
+// Add Background Image to First Page and Insert Blank Page
 //
-// Loads an existing PDF (or creates a new one), applies a background image to the first page using
-// an ImageStamp, adds a blank page, and saves the modified document.
+// Creates a PDF, applies a background image to the first page using an ImageStamp, adds a second
+// blank page, and saves the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Annotations;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath   = "input.pdf";      // optional existing PDF
-        const string outputPath  = "output.pdf";
-        const string bgImagePath = "background.jpg"; // background image file
+        // Input and output file paths
+        const string backgroundImagePath = "background.jpg"; // ensure this file exists
+        const string outputPdfPath = "result.pdf";
 
-        if (!File.Exists(bgImagePath))
+        // Verify the background image exists
+        if (!File.Exists(backgroundImagePath))
         {
-            Console.Error.WriteLine($"Background image not found: {bgImagePath}");
+            Console.Error.WriteLine($"Background image not found: {backgroundImagePath}");
             return;
         }
 
-        // Load existing PDF if present; otherwise create a new document with one page
-        Document doc = File.Exists(inputPath) ? new Document(inputPath) : new Document();
-        using (doc)
+        // Create a new PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document())
         {
-            // Ensure at least one page exists
-            if (doc.Pages.Count == 0)
-                doc.Pages.Add();
+            // -------------------------------------------------
+            // Add the first page (page index 1) and set a background image
+            // -------------------------------------------------
+            Page firstPage = doc.Pages.Add(); // adds a new page at the end (page 1)
 
-            // Add background image to the first page
-            Page firstPage = doc.Pages[1]; // 1‑based indexing
-            ImageStamp bgStamp = new ImageStamp(bgImagePath)
+            // Create an ImageStamp for the background image
+            ImageStamp bgStamp = new ImageStamp(backgroundImagePath)
             {
+                // Set the stamp to appear behind existing page content
                 Background = true,
+
+                // Stretch the image to fill the entire page
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment   = VerticalAlignment.Center,
+                // Optionally, scale to page size
                 Width  = firstPage.PageInfo.Width,
                 Height = firstPage.PageInfo.Height
             };
+
+            // Add the background stamp to the first page
             firstPage.AddStamp(bgStamp);
 
-            // Add a blank page without any background
-            doc.Pages.Add();
+            // -------------------------------------------------
+            // Add a second blank page (no background)
+            // -------------------------------------------------
+            doc.Pages.Add(); // adds a new blank page (page 2)
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+            // -------------------------------------------------
+            // Save the resulting PDF
+            // -------------------------------------------------
+            doc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPdfPath}'.");
     }
 }

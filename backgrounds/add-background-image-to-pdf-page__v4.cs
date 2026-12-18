@@ -1,9 +1,9 @@
-// Add Background Image to PDF Page Using a Stream
+// Add Background Image to PDF Page Using Stream
 //
-// Demonstrates how to create a BackgroundArtifact, set its BackgroundImage from a file stream,
-// attach it to the third page of a PDF, and save the modified document.
+// Demonstrates creating a BackgroundArtifact, setting its BackgroundImage from a file stream,
+// attaching it to the third page of a PDF, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,47 +13,45 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string bgImagePath = "background.jpg";
+        const string inputPdf = "input.pdf";
+        const string outputPdf = "output.pdf";
+        const string imagePath = "background.png";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf) || !File.Exists(imagePath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine("Input PDF or background image not found.");
             return;
         }
 
-        if (!File.Exists(bgImagePath))
+        // Load the PDF document
+        using (Document doc = new Document(inputPdf))
         {
-            Console.Error.WriteLine($"Background image not found: {bgImagePath}");
-            return;
-        }
-
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
-        {
-            // Ensure the document has at least three pages (Aspose.Pdf uses 1‑based indexing)
+            // Verify that the document has at least three pages (1‑based indexing)
             if (doc.Pages.Count < 3)
             {
-                Console.Error.WriteLine("The PDF contains fewer than 3 pages.");
+                Console.Error.WriteLine("The PDF has fewer than three pages.");
                 return;
             }
 
-            // Open the image file as a stream; the using ensures it is closed after use
-            using (FileStream imgStream = File.OpenRead(bgImagePath))
+            // Open the image stream and create the background artifact
+            using (FileStream imgStream = File.OpenRead(imagePath))
             {
-                // Create a BackgroundArtifact and set its BackgroundImage from the stream
-                BackgroundArtifact bg = new BackgroundArtifact();
-                bg.BackgroundImage = imgStream; // assign the stream directly (property is writable)
+                BackgroundArtifact bgArtifact = new BackgroundArtifact();
+                // Assign the stream to the writable BackgroundImage property
+                bgArtifact.BackgroundImage = imgStream;
+                // Optionally set background color or other properties
+                // bgArtifact.BackgroundColor = Color.LightGray;
 
-                // Attach the background artifact to page three (index 3)
-                doc.Pages[3].Artifacts.Add(bg);
-            } // imgStream is closed here (the artifact keeps a reference until Save)
+                // Attach the artifact to page three
+                Page pageThree = doc.Pages[3];
+                pageThree.Artifacts.Add(bgArtifact);
+                // imgStream will be closed automatically when exiting the using block
+            }
 
             // Save the modified PDF
-            doc.Save(outputPdfPath);
+            doc.Save(outputPdf);
         }
 
-        Console.WriteLine($"PDF saved with background on page 3: {outputPdfPath}");
+        Console.WriteLine($"PDF saved with background on page 3: '{outputPdf}'.");
     }
 }

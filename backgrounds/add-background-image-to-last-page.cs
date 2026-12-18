@@ -1,9 +1,9 @@
 // Add Background Image to Last Page of PDF
 //
-// Demonstrates how to attach a background image to the final page of a six‑page PDF using
-// Aspose.Pdf and save the modified document.
+// Demonstrates how to attach a background image to the last page of a six‑page PDF using Aspose.Pdf
+// and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,51 +13,53 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
-        const string backgroundImagePath = "background.jpg";
+        const string inputPdfPath   = "input.pdf";
+        const string backgroundPath = "background.jpg";
+        const string outputPdfPath  = "output.pdf";
 
-        if (!File.Exists(inputPath))
+        // Verify input files exist
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
-        if (!File.Exists(backgroundImagePath))
+        if (!File.Exists(backgroundPath))
         {
-            Console.Error.WriteLine($"Background image not found: {backgroundImagePath}");
+            Console.Error.WriteLine($"Background image not found: {backgroundPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Verify the document has at least six pages
+            // Ensure the document has at least six pages
             if (doc.Pages.Count < 6)
             {
-                Console.Error.WriteLine("Document does not contain six pages.");
+                Console.Error.WriteLine("The document contains fewer than six pages.");
                 return;
             }
 
-            // Get the last page (pages are 1‑based)
-            Page lastPage = doc.Pages[doc.Pages.Count];
+            // Aspose.Pdf uses 1‑based page indexing; get the last (6th) page
+            Page lastPage = doc.Pages[6];
 
-            // Create an ImageStamp and set it as a background image
-            ImageStamp bgStamp = new ImageStamp(backgroundImagePath)
+            // Create an ImageStamp for the background image
+            ImageStamp bgStamp = new ImageStamp(backgroundPath)
             {
-                Background = true, // place behind existing page content
+                Background = true, // place behind existing content
                 HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-                Width = lastPage.PageInfo.Width,
+                VerticalAlignment   = VerticalAlignment.Center,
+                // Resize the stamp to cover the entire page
+                Width  = lastPage.PageInfo.Width,
                 Height = lastPage.PageInfo.Height
             };
 
-            // Add the background stamp to the last page
+            // Add the stamp to the page
             lastPage.AddStamp(bgStamp);
 
             // Save the modified PDF
-            doc.Save(outputPath);
+            doc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"Background image added to last page and saved as '{outputPath}'.");
+        Console.WriteLine($"Background image added to the last page and saved as '{outputPdfPath}'.");
     }
 }

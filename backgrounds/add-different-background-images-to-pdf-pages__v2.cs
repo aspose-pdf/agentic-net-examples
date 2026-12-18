@@ -1,9 +1,9 @@
 // Add Different Background Images to PDF Pages
 //
-// Shows how to load image files as BackgroundArtifact objects, assign each to a separate PDF page,
-// and save the document.
+// Demonstrates how to assign a background image to individual PDF pages using BackgroundArtifact
+// and image streams, then save the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,43 +13,44 @@ class Program
 {
     static void Main()
     {
-        const string outputPath = "output.pdf";
+        // Paths for input images and output PDF
+        const string bgImagePath1 = "background1.jpg";
+        const string bgImagePath2 = "background2.jpg";
+        const string outputPdfPath = "result.pdf";
 
-        using (Document doc = new Document())
+        // Verify image files exist
+        if (!File.Exists(bgImagePath1) || !File.Exists(bgImagePath2))
         {
-            // ---------- First page with background ----------
-            Page page1 = doc.Pages.Add();
-            const string bgPath1 = "background1.jpg";
-            if (File.Exists(bgPath1))
-            {
-                BackgroundArtifact bgArtifact1 = new BackgroundArtifact();
-                // Use SetImage which loads the image internally; no need to keep a stream alive.
-                bgArtifact1.SetImage(bgPath1);
-                page1.Artifacts.Add(bgArtifact1);
-            }
-            else
-            {
-                Console.WriteLine($"Warning: background image not found: {bgPath1}");
-            }
-
-            // ---------- Second page with a different background ----------
-            Page page2 = doc.Pages.Add();
-            const string bgPath2 = "background2.jpg";
-            if (File.Exists(bgPath2))
-            {
-                BackgroundArtifact bgArtifact2 = new BackgroundArtifact();
-                bgArtifact2.SetImage(bgPath2);
-                page2.Artifacts.Add(bgArtifact2);
-            }
-            else
-            {
-                Console.WriteLine($"Warning: background image not found: {bgPath2}");
-            }
-
-            // Save the PDF.
-            doc.Save(outputPath);
+            Console.Error.WriteLine("One or more background images not found.");
+            return;
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        // Create a new PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document())
+        {
+            // ---------- First page with first background ----------
+            Page page1 = doc.Pages.Add();
+            using (FileStream imgStream1 = File.OpenRead(bgImagePath1))
+            {
+                // BackgroundArtifact has a parameter‑less constructor. The image is supplied via the BackgroundImage property.
+                BackgroundArtifact bgArtifact1 = new BackgroundArtifact();
+                bgArtifact1.BackgroundImage = imgStream1; // stream is read when the document is saved
+                page1.Artifacts.Add(bgArtifact1);
+            }
+
+            // ---------- Second page with second background ----------
+            Page page2 = doc.Pages.Add();
+            using (FileStream imgStream2 = File.OpenRead(bgImagePath2))
+            {
+                BackgroundArtifact bgArtifact2 = new BackgroundArtifact();
+                bgArtifact2.BackgroundImage = imgStream2;
+                page2.Artifacts.Add(bgArtifact2);
+            }
+
+            // Save the PDF to the specified path
+            doc.Save(outputPdfPath);
+        }
+
+        Console.WriteLine($"PDF created successfully at '{outputPdfPath}'.");
     }
 }

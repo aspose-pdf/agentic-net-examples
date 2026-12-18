@@ -1,68 +1,68 @@
-// Add Background Image to Specific PDF Page
+// Add Background Image to Page 3 of a PDF
 //
-// Shows how to place a background image on the third page of an existing PDF while keeping all
-// other pages unchanged using Aspose.Pdf.
+// Demonstrates how to load an existing PDF, place a background image on the third page using an
+// ImageStamp, and save the modified document while leaving other pages unchanged.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Drawing;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
-        const string imagePath = "background.jpg";
+        const string inputPdfPath = "input.pdf";
+        const string outputPdfPath = "output.pdf";
+        const string backgroundImgPath = "background.jpg";
 
-        if (!File.Exists(inputPath))
+        // Verify that all required files exist
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
-
-        if (!File.Exists(imagePath))
+        if (!File.Exists(backgroundImgPath))
         {
-            Console.Error.WriteLine($"Background image not found: {imagePath}");
+            Console.Error.WriteLine($"Background image not found: {backgroundImgPath}");
             return;
         }
 
         // Load the existing PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Ensure the document has at least three pages
-            if (doc.Pages.Count < 3)
+            // Ensure the document has at least three pages (Aspose.Pdf uses 1‑based indexing)
+            if (pdfDoc.Pages.Count < 3)
             {
-                Console.Error.WriteLine("The PDF has fewer than three pages.");
+                Console.Error.WriteLine("The PDF does not contain a third page.");
                 return;
             }
 
-            // Retrieve page three (Aspose.Pdf uses 1‑based indexing)
-            Page pageThree = doc.Pages[3];
+            // Get dimensions of page three
+            var page = pdfDoc.Pages[3];
+            var pageWidth = page.PageInfo.Width;
+            var pageHeight = page.PageInfo.Height;
 
             // Create an ImageStamp that will be used as a background image
-            ImageStamp bgStamp = new ImageStamp(imagePath)
+            ImageStamp bgStamp = new ImageStamp(backgroundImgPath)
             {
-                // Position the stamp to cover the whole page
-                Width = pageThree.PageInfo.Width,
-                Height = pageThree.PageInfo.Height,
-                // Place the stamp behind existing page content
+                // Mark the stamp as a background so it appears behind existing content
                 Background = true,
-                // Align the stamp to the centre of the page
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center
+                // Stretch the image to fill the whole page
+                Width = pageWidth,
+                Height = pageHeight,
+                XIndent = 0,
+                YIndent = 0
             };
 
             // Add the background stamp to page three
-            pageThree.AddStamp(bgStamp);
+            page.AddStamp(bgStamp);
 
             // Save the modified PDF; other pages remain unchanged
-            doc.Save(outputPath);
+            pdfDoc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"Background image added to page 3 and saved as '{outputPath}'.");
+        Console.WriteLine($"Background image added to page 3. Saved as '{outputPdfPath}'.");
     }
 }

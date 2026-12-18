@@ -1,23 +1,23 @@
-// Add Background Image Watermark to PDF Pages
+// Add Image Watermark as Background to PDF
 //
-// Demonstrates how to apply a background image as a watermark to each page of a PDF using
-// Aspose.Pdf and save the modified document.
+// Shows how to load a PDF, create an ImageStamp set as a background watermark with opacity, add it
+// to a page, and save the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Drawing;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";          // source PDF
-        const string outputPath = "watermarked.pdf";    // result PDF
-        const string imagePath  = "watermark.png";      // watermark image
+        const string inputPath  = "input.pdf";
+        const string outputPath = "watermarked.pdf";
+        const string imagePath  = "watermark.png";
 
-        // Verify required files exist
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPath}");
@@ -29,36 +29,41 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Apply the background image to each page (or select a specific page)
-            foreach (Page page in doc.Pages)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Create an ImageStamp from the image file
+                // Select the page to which the watermark will be applied (first page in this example)
+                Page page = doc.Pages[1];
+
+                // Create an ImageStamp from the watermark image file
                 ImageStamp stamp = new ImageStamp(imagePath)
                 {
-                    // Place the image behind existing page content
+                    // Draw the stamp behind existing page content
                     Background = true,
-
-                    // Optional visual tweaks
-                    Opacity = 0.3,                                 // semi‑transparent
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment   = VerticalAlignment.Center,
-
-                    // Stretch the image to cover the whole page
+                    // Set opacity to make the image appear as a watermark (0 = fully transparent, 1 = opaque)
+                    Opacity = 0.2,
+                    // Resize the stamp to cover the entire page
                     Width  = page.PageInfo.Width,
-                    Height = page.PageInfo.Height
+                    Height = page.PageInfo.Height,
+                    // Position the stamp at the origin of the page (bottom‑left corner)
+                    XIndent = 0,
+                    YIndent = 0
                 };
 
-                // Add the stamp to the current page
+                // Add the stamp to the page
                 page.AddStamp(stamp);
+
+                // Save the modified PDF
+                doc.Save(outputPath);
             }
 
-            // Save the modified PDF; Document.Save(string) writes PDF regardless of extension
-            doc.Save(outputPath);
+            Console.WriteLine($"Watermarked PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Watermarked PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

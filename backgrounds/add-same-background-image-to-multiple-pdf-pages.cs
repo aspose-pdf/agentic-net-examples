@@ -1,9 +1,9 @@
 // Add Same Background Image to Multiple PDF Pages
 //
-// Demonstrates creating a three‑page PDF and attaching the same background image to each page using
-// a BackgroundArtifact.
+// Demonstrates how to attach a single background image to several pages of a PDF using Aspose.Pdf's
+// BackgroundArtifact and then save the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,8 +13,8 @@ class Program
 {
     static void Main()
     {
-        const string outputPath = "three_page_background.pdf";
-        const string backgroundImagePath = "background.png";
+        const string outputPath = "output.pdf";
+        const string backgroundImagePath = "background.jpg";
 
         if (!File.Exists(backgroundImagePath))
         {
@@ -25,29 +25,22 @@ class Program
         // Create a new PDF document inside a using block for deterministic disposal
         using (Document doc = new Document())
         {
-            // Add three blank pages
-            doc.Pages.Add();
-            doc.Pages.Add();
-            doc.Pages.Add();
-
-            // Attach the same background image to every page using a BackgroundArtifact
-            for (int i = 1; i <= doc.Pages.Count; i++)
+            // Add three pages, each with the same background image via a BackgroundArtifact
+            for (int i = 0; i < 3; i++)
             {
-                Page page = doc.Pages[i];
+                Page page = doc.Pages.Add();
 
-                // Create a BackgroundArtifact – parameterless constructor only
+                // Create a background artifact for the page
                 BackgroundArtifact bgArtifact = new BackgroundArtifact();
-
-                // Assign the image via the writable BackgroundImage property (the stream is copied internally)
+                // Assign the background image (stream) – BackgroundImage is writable
                 using (FileStream imgStream = File.OpenRead(backgroundImagePath))
                 {
                     bgArtifact.BackgroundImage = imgStream;
                 }
+                // Optional: set opacity or other visual properties
+                bgArtifact.Opacity = 1.0;
 
-                // Ensure the artifact is rendered behind page content
-                bgArtifact.IsBackground = true;
-
-                // Add the artifact to the current page
+                // Attach the artifact to the page
                 page.Artifacts.Add(bgArtifact);
             }
 
@@ -55,6 +48,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF with background image saved to '{outputPath}'.");
     }
 }

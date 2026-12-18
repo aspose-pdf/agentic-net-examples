@@ -1,9 +1,10 @@
 // Add Background Image to First PDF Page
 //
-// Demonstrates loading an image stream, creating a BackgroundArtifact, assigning it to the first
-// page of a PDF, and saving the document with only that page having a background.
+// Demonstrates loading an image into a MemoryStream, creating a BackgroundArtifact with that image,
+// attaching it to the first page of a PDF, adding a second page without a background, and saving
+// the document while the stream remains open.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +15,7 @@ class Program
     static void Main()
     {
         const string imagePath = "background.jpg";
-        const string outputPdf = "output.pdf";
+        const string outputPath = "result.pdf";
 
         if (!File.Exists(imagePath))
         {
@@ -22,31 +23,36 @@ class Program
             return;
         }
 
-        // Load the image bytes once and keep the stream alive until the document is saved.
-        byte[] imageBytes = File.ReadAllBytes(imagePath);
-        using (MemoryStream imageStream = new MemoryStream(imageBytes))
+        // Load the image bytes once – this avoids keeping a FileStream open for the whole PDF lifetime.
+        byte[] imgBytes = File.ReadAllBytes(imagePath);
+
+        // Create a new PDF document.
+        using (Document doc = new Document())
         {
-            // Create a new PDF document.
-            using (Document doc = new Document())
+            // ----- Page 1 – with background -----
+            Page firstPage = doc.Pages.Add();
+
+            // The image stream must stay alive until the document is saved, therefore we use a MemoryStream
+            // inside the same using block that performs the Save.
+            using (MemoryStream imgStream = new MemoryStream(imgBytes))
             {
-                // ---------- Page 1 with background ----------
-                Page page1 = doc.Pages.Add();
-
-                // BackgroundArtifact expects a Stream for the background image.
-                var bgArtifact = new BackgroundArtifact
+                // Attach the background artifact directly with the image stream.
+                BackgroundArtifact background = new BackgroundArtifact
                 {
-                    BackgroundImage = imageStream // assign the stream directly
+                    BackgroundImage = imgStream // BackgroundImage expects a System.IO.Stream
                 };
-                page1.Artifacts.Add(bgArtifact);
 
-                // ---------- Page 2 without background ----------
+                // Attach the artifact to the first page.
+                firstPage.Artifacts.Add(background);
+
+                // ----- Page 2 – without background -----
                 doc.Pages.Add();
 
-                // Save the PDF document.
-                doc.Save(outputPdf);
+                // Save while the image stream is still open.
+                doc.Save(outputPath);
             }
         }
 
-        Console.WriteLine($"PDF saved to '{outputPdf}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

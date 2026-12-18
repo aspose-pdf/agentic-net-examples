@@ -1,9 +1,9 @@
-// Set Page Background Image from Stream
+// Add Background Image to PDF Page from Stream
 //
-// Shows how to create a PDF document, add a page, load an image from a file stream and assign it as
-// the page's background, then save the PDF.
+// Demonstrates how to create a PDF, add a page, and set a background image using an image stream
+// with Aspose.Pdf. The image is applied as a background stamp that covers the entire page.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,11 +13,12 @@ class Program
 {
     static void Main()
     {
-        // Input image file (any supported format)
+        // Input image file (can be any supported format: jpg, png, etc.)
         const string imagePath = "background.jpg";
         // Output PDF file
         const string outputPath = "output.pdf";
 
+        // Verify that the image file exists
         if (!File.Exists(imagePath))
         {
             Console.Error.WriteLine($"Image file not found: {imagePath}");
@@ -25,22 +26,36 @@ class Program
         }
 
         // Create a new PDF document and ensure deterministic disposal
-        using (var doc = new Document())
+        using (Document doc = new Document())
         {
-            // Add a single page to the document
-            Page page = doc.Pages.Add();
+            // Add a single blank page (pages are 1‑based)
+            doc.Pages.Add();
+            // Retrieve the newly added page
+            Page page = doc.Pages[1];
 
-            // Load the background image from a file stream and assign it to the page
+            // Open the image as a stream and create an ImageStamp
             using (FileStream imgStream = File.OpenRead(imagePath))
             {
-                var bgImage = new Image { ImageStream = imgStream };
-                page.BackgroundImage = bgImage;
+                ImageStamp bgStamp = new ImageStamp(imgStream)
+                {
+                    // Mark the stamp as a background so it appears behind page content
+                    Background = true,
+                    // Resize the stamp to cover the whole page
+                    Width = page.PageInfo.Width,
+                    Height = page.PageInfo.Height,
+                    // Ensure the stamp starts at the page origin
+                    XIndent = 0,
+                    YIndent = 0
+                };
+
+                // Apply the background image to the page
+                page.AddStamp(bgStamp);
             }
 
-            // Save the document as a PDF
+            // Save the PDF to the specified output path
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF created with background image: {outputPath}");
     }
 }

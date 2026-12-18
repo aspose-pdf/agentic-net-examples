@@ -1,58 +1,49 @@
-// Add Background Image to PDF Page
+// Add Background Image to PDF Page Using BackgroundArtifact
 //
-// Demonstrates creating a BackgroundArtifact, assigning an image stream as its background,
-// attaching it to the second page of a PDF, and saving the document.
+// Shows how to create a BackgroundArtifact, set its BackgroundImage from an image stream, attach it
+// to a specific page, and save the resulting PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Backgrounds), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Backgrounds), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // required for BackgroundArtifact
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string imagePath = "background.png";
+        const string imagePath = "background.jpg";   // source image for the background
         const string outputPdf = "output.pdf";
 
-        if (!File.Exists(inputPdf))
-        {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
-            return;
-        }
         if (!File.Exists(imagePath))
         {
-            Console.Error.WriteLine($"Image file not found: {imagePath}");
+            Console.Error.WriteLine($"Image not found: {imagePath}");
             return;
         }
 
-        // Open the PDF document with deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // Create a new PDF document with two blank pages
+        using (Document doc = new Document())
         {
-            // Verify the document has at least two pages (1‑based indexing)
-            if (doc.Pages.Count < 2)
-            {
-                Console.Error.WriteLine("The document contains fewer than two pages.");
-                return;
-            }
+            // Page 1 (optional content)
+            doc.Pages.Add();
 
-            // Load the image stream and create a BackgroundArtifact
+            // Page 2 – the page that will receive the background artifact
+            Page pageTwo = doc.Pages.Add();
+
+            // Open the image stream – it must stay open until the document is saved
             using (FileStream imgStream = File.OpenRead(imagePath))
             {
-                // BackgroundImage expects a System.IO.Stream, so assign the stream directly.
+                // BackgroundArtifact expects a Stream for BackgroundImage, not an Aspose.Pdf.Image
                 BackgroundArtifact bgArtifact = new BackgroundArtifact
                 {
                     BackgroundImage = imgStream
                 };
 
-                // Attach the artifact to page 2 (1‑based index)
-                Page pageTwo = doc.Pages[2];
+                // Attach the artifact to page two
                 pageTwo.Artifacts.Add(bgArtifact);
 
-                // Save while the image stream is still open
+                // Save the resulting PDF while the stream is still alive
                 doc.Save(outputPdf);
             }
         }
