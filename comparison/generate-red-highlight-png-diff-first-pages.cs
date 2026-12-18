@@ -1,62 +1,45 @@
-// Generate Red-Highlight PNG Diff of First Pages of Two PDFs
+// Generate Red-Highlight Diff Image for PDF Pages
 //
-// Loads two PDF files, compares their first pages using Aspose.Pdf's GraphicalPdfComparer, and
-// saves a PNG image highlighting differences in red.
+// Loads two PDF files, compares their first pages using GraphicalPdfComparer, and saves a PNG image
+// that highlights differences in red.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Comparison;
-using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        // Input PDF files
         const string pdfPath1 = "first.pdf";
         const string pdfPath2 = "second.pdf";
-
-        // Output PNG diff image (first page comparison)
         const string diffImagePath = "diff.png";
 
-        // Verify input files exist
-        if (!File.Exists(pdfPath1))
+        // Verify that both source PDFs exist.
+        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath1}");
-            return;
-        }
-        if (!File.Exists(pdfPath2))
-        {
-            Console.Error.WriteLine($"File not found: {pdfPath2}");
+            Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        try
+        // Load the documents (they are disposed automatically by the using block).
+        using (Document doc1 = new Document(pdfPath1))
+        using (Document doc2 = new Document(pdfPath2))
         {
-            // Load the two PDFs inside using blocks for deterministic disposal
-            using (Document doc1 = new Document(pdfPath1))
-            using (Document doc2 = new Document(pdfPath2))
+            // Configure the graphical comparer – red colour for differences.
+            var comparer = new GraphicalPdfComparer
             {
-                // Configure the graphical comparer – highlight differences in red
-                var comparer = new GraphicalPdfComparer
-                {
-                    Color = Color.Red,                     // highlight colour
-                    Resolution = new Resolution(150),      // DPI for rendering
-                    Threshold = 0.0                        // 0% pixel change threshold (default)
-                };
+                Color = Color.Red // highlight colour
+                // You can also set Resolution, Threshold, etc., if needed.
+            };
 
-                // Compare only the first page of each document and output a PNG image
-                comparer.ComparePagesToImage(doc1.Pages[1], doc2.Pages[1], diffImagePath);
-            }
+            // Compare the first pages and write the diff as a PNG image.
+            comparer.ComparePagesToImage(doc1.Pages[1], doc2.Pages[1], diffImagePath);
+        }
 
-            Console.WriteLine($"Diff image saved to '{diffImagePath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during comparison: {ex.Message}");
-        }
+        Console.WriteLine($"Diff image created at '{diffImagePath}'.");
     }
 }

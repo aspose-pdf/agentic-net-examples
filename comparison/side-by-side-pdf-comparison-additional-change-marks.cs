@@ -1,9 +1,9 @@
-// Side-by-Side PDF Comparison with Additional Change Marks
+// Side‑by‑Side PDF Comparison with Change Marks
 //
-// Shows how to load two PDFs, enable additional change marks in side‑by‑side comparison options,
-// and generate a comparison PDF using Aspose.Pdf.
+// Loads two PDF files, configures side‑by‑side comparison options to include additional change
+// marks, and generates a visual comparison PDF using Aspose.Pdf's SideBySidePdfComparer.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,36 +16,30 @@ class Program
     {
         const string firstPdf = "first.pdf";
         const string secondPdf = "second.pdf";
-        const string outputPdf = "comparison_output.pdf";
+        const string outputPdf = "comparison.pdf";
 
-        if (!File.Exists(firstPdf))
+        if (!File.Exists(firstPdf) || !File.Exists(secondPdf))
         {
-            Console.Error.WriteLine($"File not found: {firstPdf}");
-            return;
-        }
-        if (!File.Exists(secondPdf))
-        {
-            Console.Error.WriteLine($"File not found: {secondPdf}");
+            Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
         try
         {
-            // Load both PDFs with deterministic disposal.
             using (Document doc1 = new Document(firstPdf))
             using (Document doc2 = new Document(secondPdf))
             {
-                // Configure comparison options to show additional change marks.
+                // Configure side‑by‑side comparison options
                 var options = new SideBySideComparisonOptions
                 {
                     AdditionalChangeMarks = true
                 };
 
-                // Perform side‑by‑side visual comparison (static class, static method).
+                // Perform the visual side‑by‑side comparison (static class)
                 SideBySidePdfComparer.Compare(doc1, doc2, outputPdf, options);
             }
 
-            Console.WriteLine($"Comparison PDF saved to '{outputPdf}'.");
+            Console.WriteLine($"Side‑by‑side comparison saved to '{outputPdf}'.");
         }
         catch (Exception ex)
         {

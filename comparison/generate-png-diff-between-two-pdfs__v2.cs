@@ -1,21 +1,17 @@
-// Generate PNG Diff Image Between Two PDFs at 150 DPI
+// Generate PNG Difference Image for Two PDFs
 //
-// Loads two PDF files, configures GraphicalPdfComparer to 150 DPI, creates a pixel-difference image
-// of the first pages, and saves it as a PNG.
+// Loads two PDF files, configures a GraphicalPdfComparer with 150 DPI resolution, compares the
+// first pages, and saves the visual differences as a PNG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
+using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Comparison;
 using Aspose.Pdf.Devices;
-
-// Alias to avoid ambiguity between System.Drawing.Color and Aspose.Pdf.Color
-using PdfColor = Aspose.Pdf.Color;
-using SysColor = System.Drawing.Color;
 
 class Program
 {
@@ -23,17 +19,17 @@ class Program
     {
         const string pdfPath1 = "first.pdf";
         const string pdfPath2 = "second.pdf";
-        const string diffPath = "diff.png";
+        const string diffImagePath = "diff.png";
 
-        // Verify source PDFs exist
+        // Ensure both source PDFs exist before proceeding
         if (!File.Exists(pdfPath1))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath1}");
+            Console.Error.WriteLine($"Source file not found: {pdfPath1}");
             return;
         }
         if (!File.Exists(pdfPath2))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath2}");
+            Console.Error.WriteLine($"Source file not found: {pdfPath2}");
             return;
         }
 
@@ -41,31 +37,29 @@ class Program
         using (Document doc1 = new Document(pdfPath1))
         using (Document doc2 = new Document(pdfPath2))
         {
-            // Configure the graphical comparer
+            // Configure the graphical comparer – Resolution expects a Resolution object
             var comparer = new GraphicalPdfComparer
             {
-                // 150 DPI resolution
-                Resolution = new Resolution(150),
-                // Highlight colour for differences (red) – convert System.Drawing.Color to Aspose.Pdf.Color
-                Color = PdfColor.FromRgb(SysColor.Red),
-                // No pixel‑percentage threshold – report all changes
-                Threshold = 0.0
+                Resolution = new Resolution(150), // DPI
+                Threshold = 0.0,                 // No pixel‑percentage tolerance
+                // Convert System.Drawing.Color to Aspose.Pdf.Color
+                Color = Aspose.Pdf.Color.FromRgb(System.Drawing.Color.Red)
             };
 
-            // Compare the first pages of both PDFs and obtain the pixel‑difference image
+            // For simplicity we compare the first page of each PDF.
+            // If the PDFs have multiple pages you could loop over doc1.Pages.Count.
             using (ImagesDifference diff = comparer.GetDifference(doc1.Pages[1], doc2.Pages[1]))
             {
-                // Render the difference to a bitmap (transparent background, red highlights)
+                // Render the pixel‑difference to a bitmap (diff colour on transparent background)
                 using (Bitmap bitmap = diff.DifferenceToImage(
-                    PdfColor.Transparent,          // background colour (transparent)
-                    PdfColor.FromRgb(SysColor.Red) // colour used to highlight differences
-                ))
+                    Aspose.Pdf.Color.FromRgb(System.Drawing.Color.Red),
+                    Aspose.Pdf.Color.FromRgb(System.Drawing.Color.Transparent)))
                 {
-                    bitmap.Save(diffPath, ImageFormat.Png);
+                    bitmap.Save(diffImagePath, ImageFormat.Png);
                 }
             }
         }
 
-        Console.WriteLine($"Diff image saved to '{diffPath}'.");
+        Console.WriteLine($"Difference image saved to '{diffImagePath}'.");
     }
 }

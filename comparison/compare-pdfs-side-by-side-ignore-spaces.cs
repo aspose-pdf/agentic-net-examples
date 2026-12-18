@@ -1,9 +1,10 @@
-// Compare Two PDFs Side-by-Side Ignoring Spaces
+// Side‑by‑Side PDF Comparison Ignoring Spaces
 //
-// Demonstrates loading two PDF documents, configuring side‑by‑side comparison options to show
-// change marks and ignore spaces, and saving the resulting comparison PDF.
+// Loads two PDF files, sets comparison options to show additional change marks and ignore
+// whitespace differences, performs a side‑by‑side visual comparison with Aspose.Pdf, and saves the
+// resulting PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,37 +15,32 @@ class Program
 {
     static void Main()
     {
-        const string firstPath = "first.pdf";
-        const string secondPath = "second.pdf";
-        const string outputPath = "comparison_result.pdf";
+        const string firstPdf = "first.pdf";
+        const string secondPdf = "second.pdf";
+        const string resultPdf = "comparison_result.pdf";
 
-        if (!File.Exists(firstPath))
+        // Verify that both input files exist
+        if (!File.Exists(firstPdf) || !File.Exists(secondPdf))
         {
-            Console.Error.WriteLine($"File not found: {firstPath}");
-            return;
-        }
-        if (!File.Exists(secondPath))
-        {
-            Console.Error.WriteLine($"File not found: {secondPath}");
+            Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        // Load both PDFs inside using blocks for deterministic disposal
-        using (Document doc1 = new Document(firstPath))
-        using (Document doc2 = new Document(secondPath))
+        // Load the PDFs into Document objects
+        using (Document doc1 = new Document(firstPdf))
+        using (Document doc2 = new Document(secondPdf))
         {
-            // Set comparison options: show change marks and ignore spaces
-            var options = new SideBySideComparisonOptions
+            // Set up comparison options: show change marks and ignore whitespace differences
+            var compareOptions = new SideBySideComparisonOptions
             {
                 AdditionalChangeMarks = true,
                 ComparisonMode = ComparisonMode.IgnoreSpaces
             };
 
-            // SideBySidePdfComparer is a static class – call its static Compare method.
-            // The overload requires the target PDF path (or a Stream) and the options.
-            SideBySidePdfComparer.Compare(doc1, doc2, outputPath, options);
+            // Perform side‑by‑side visual comparison and save the output PDF
+            SideBySidePdfComparer.Compare(doc1, doc2, resultPdf, compareOptions);
         }
 
-        Console.WriteLine($"Comparison PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Comparison PDF saved to '{resultPdf}'.");
     }
 }

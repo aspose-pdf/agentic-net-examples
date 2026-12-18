@@ -1,13 +1,13 @@
-// Compare PDF Text and Export Markdown Diff (Exclude Tables)
+// Generate Markdown Diff of PDFs Excluding Tables
 //
-// Loads two PDF files, performs a flat text comparison while ignoring tables, and writes the
-// differences to a Markdown file.
+// Loads two PDF files, compares their text as flat documents while ignoring tables, and saves the
+// differences as a Markdown file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Comparison;
 
@@ -25,32 +25,19 @@ class Program
             return;
         }
 
-        try
+        using (Document doc1 = new Document(pdfPath1))
+        using (Document doc2 = new Document(pdfPath2))
         {
-            using (Document doc1 = new Document(pdfPath1))
-            using (Document doc2 = new Document(pdfPath2))
-            {
-                // Configure comparison to ignore tables
-                ComparisonOptions options = new ComparisonOptions
-                {
-                    ExcludeTables = true
-                };
+            // Compare the two PDFs as flat documents, excluding tables.
+            List<DiffOperation> diffs = TextPdfComparer.CompareFlatDocuments(
+                doc1,
+                doc2,
+                new ComparisonOptions { ExcludeTables = true });
 
-                // Perform flat text comparison; result is a list of DiffOperation objects
-                var diffOperations = TextPdfComparer.CompareFlatDocuments(doc1, doc2, options);
-
-                // Convert the list of DiffOperation objects to a Markdown string
-                string markdownDiff = string.Join(Environment.NewLine, diffOperations.Select(op => op.ToString()));
-
-                // Write the Markdown diff to a file
-                File.WriteAllText(outputMd, markdownDiff);
-            }
-
-            Console.WriteLine($"Markdown diff saved to '{outputMd}'.");
+            // Generate Markdown diff and save it.
+            new MarkdownDiffOutputGenerator().GenerateOutput(diffs, outputMd);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Markdown diff saved to '{outputMd}'.");
     }
 }

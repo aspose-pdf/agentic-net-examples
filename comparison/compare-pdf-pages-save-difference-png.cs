@@ -1,9 +1,9 @@
-// Compare PDF Pages and Save Difference as PNG
+// Generate Difference Image Between PDF Pages
 //
-// Loads two PDF files, compares selected pages using Aspose.Pdf's graphical comparer, and saves the
-// visual difference as a PNG image.
+// Loads two PDF files, compares selected pages using Aspose.Pdf's GraphicalPdfComparer, and saves
+// the visual difference as a PNG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,12 +17,11 @@ class Program
 {
     static void Main()
     {
-        // Paths to the source PDF files and the output PNG image
         const string pdfPath1 = "first.pdf";
         const string pdfPath2 = "second.pdf";
         const string outputPng = "difference.png";
 
-        // Verify that the input files exist
+        // Validate input files
         if (!File.Exists(pdfPath1))
         {
             Console.Error.WriteLine($"File not found: {pdfPath1}");
@@ -34,46 +33,39 @@ class Program
             return;
         }
 
-        // Load both PDF documents inside using blocks for deterministic disposal
+        // Load both PDFs inside using blocks for deterministic disposal
         using (Document doc1 = new Document(pdfPath1))
         using (Document doc2 = new Document(pdfPath2))
         {
-            // Choose the pages to compare (1‑based indexing)
-            int pageNumber1 = 1; // first page of the first document
-            int pageNumber2 = 1; // first page of the second document
+            // Choose pages to compare (1‑based indexing)
+            int pageNumber1 = 1; // first page of first.pdf
+            int pageNumber2 = 1; // first page of second.pdf
 
             // Ensure the requested pages exist
-            if (pageNumber1 < 1 || pageNumber1 > doc1.Pages.Count)
+            if (pageNumber1 < 1 || pageNumber1 > doc1.Pages.Count ||
+                pageNumber2 < 1 || pageNumber2 > doc2.Pages.Count)
             {
-                Console.Error.WriteLine("Invalid page number for the first PDF.");
-                return;
-            }
-            if (pageNumber2 < 1 || pageNumber2 > doc2.Pages.Count)
-            {
-                Console.Error.WriteLine("Invalid page number for the second PDF.");
+                Console.Error.WriteLine("Requested page number is out of range.");
                 return;
             }
 
-            // Retrieve the actual Page objects (Aspose.Pdf uses 1‑based indexing for the Pages collection)
-            Page page1 = doc1.Pages[pageNumber1];
-            Page page2 = doc2.Pages[pageNumber2];
-
-            // Configure the graphical comparer – Resolution, Threshold and Color are properties, not method arguments
+            // Configure the graphical comparer
             var comparer = new GraphicalPdfComparer
             {
-                Resolution = new Resolution(150), // 150 DPI – adjust as needed
-                Threshold = 0,                    // No tolerance; change if you need fuzzy matching
-                Color = Aspose.Pdf.Color.Red      // Highlight colour for differences (fully qualified to avoid ambiguity)
+                Resolution = new Resolution(150), // DPI
+                Threshold = 0,                    // pixel difference threshold
+                // Aspose.Pdf.Color expects its own type; convert from System.Drawing.Color
+                Color = Aspose.Pdf.Color.FromRgb(System.Drawing.Color.Red)
             };
 
-            // Perform the comparison and obtain the image difference
-            using (ImagesDifference diff = comparer.GetDifference(page1, page2))
-            using (Bitmap destImage = diff.GetDestinationImage()) // System.Drawing.Bitmap
+            // Perform graphical comparison and generate a PNG image
+            using (ImagesDifference diff = comparer.GetDifference(doc1.Pages[pageNumber1], doc2.Pages[pageNumber2]))
+            using (Bitmap dest = diff.GetDestinationImage())
             {
-                destImage.Save(outputPng, ImageFormat.Png);
+                dest.Save(outputPng, ImageFormat.Png);
             }
-
-            Console.WriteLine($"Difference image saved to '{outputPng}'.");
         }
+
+        Console.WriteLine($"Difference image saved to '{outputPng}'.");
     }
 }

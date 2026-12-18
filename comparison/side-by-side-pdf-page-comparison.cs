@@ -1,9 +1,9 @@
-// Side‑by‑Side PDF Page Comparison
+// Compare First Pages of Two PDFs Side by Side
 //
-// Loads two PDF files, compares their first pages side‑by‑side using Aspose.Pdf's comparison API,
-// and saves the resulting comparison PDF.
+// Demonstrates loading two PDF documents, comparing their first pages side‑by‑side using
+// Aspose.Pdf.Comparison, and saving the result as a new PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,33 +19,41 @@ class Program
         const string outputPath = "comparison.pdf";
 
         // Verify input files exist
-        if (!File.Exists(pdfPath1))
+        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath1}");
-            return;
-        }
-        if (!File.Exists(pdfPath2))
-        {
-            Console.Error.WriteLine($"File not found: {pdfPath2}");
+            Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        // Load the PDFs in using blocks for deterministic disposal
-        using (Document doc1 = new Document(pdfPath1))
-        using (Document doc2 = new Document(pdfPath2))
+        try
         {
-            // Options for side‑by‑side visual comparison – use defaults or set desired flags
-            var options = new SideBySideComparisonOptions
+            // Load both PDFs inside using blocks for deterministic disposal
+            using (Document doc1 = new Document(pdfPath1))
+            using (Document doc2 = new Document(pdfPath2))
             {
-                // Example: highlight insert/delete changes
-                AdditionalChangeMarks = true,
-                ComparisonMode = ComparisonMode.IgnoreSpaces
-            };
+                // Ensure both documents contain at least one page
+                if (doc1.Pages.Count == 0 || doc2.Pages.Count == 0)
+                {
+                    Console.Error.WriteLine("One of the PDFs does not contain any pages.");
+                    return;
+                }
 
-            // Compare only the first page of each document using the Page overload
-            SideBySidePdfComparer.Compare(doc1.Pages[1], doc2.Pages[1], outputPath, options);
+                // Prepare side‑by‑side comparison options (default options are fine)
+                var options = new SideBySideComparisonOptions
+                {
+                    // Example of a useful option – uncomment if desired
+                    // AdditionalChangeMarks = true
+                };
+
+                // Compare only the first page of each document using the Page overload
+                SideBySidePdfComparer.Compare(doc1.Pages[1], doc2.Pages[1], outputPath, options);
+            }
+
+            Console.WriteLine($"Comparison PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Side‑by‑side comparison saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

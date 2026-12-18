@@ -1,9 +1,9 @@
-// Side-by-Side PDF Comparison
+// Create Side‑by‑Side PDF Comparison
 //
-// Loads two PDF files, compares them page‑by‑page using Aspose.Pdf's SideBySidePdfComparer, and
-// saves a combined PDF that highlights the differences.
+// Loads two PDF files, compares them page by page using Aspose.Pdf's side‑by‑side comparer, and
+// saves the combined comparison PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -12,49 +12,37 @@ using Aspose.Pdf.Comparison;
 
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
-        // Paths to the source PDFs and the output comparison PDF
-        const string firstPdfPath = "first.pdf";
-        const string secondPdfPath = "second.pdf";
-        const string outputPdfPath = "side_by_side_comparison.pdf";
+        const string pdf1Path = "first.pdf";
+        const string pdf2Path = "second.pdf";
+        const string outputPath = "side_by_side.pdf";
 
-        // Verify that both source files exist before proceeding
-        if (!File.Exists(firstPdfPath))
+        // Verify that both input files exist
+        if (!File.Exists(pdf1Path) || !File.Exists(pdf2Path))
         {
-            Console.WriteLine($"File not found: {firstPdfPath}");
-            return;
-        }
-        if (!File.Exists(secondPdfPath))
-        {
-            Console.WriteLine($"File not found: {secondPdfPath}");
+            Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
         try
         {
-            // Load the two PDF documents using the core Document class
-            Document firstDoc = new Document(firstPdfPath);
-            Document secondDoc = new Document(secondPdfPath);
-
-            // Configure side‑by‑side comparison options (optional)
-            var options = new SideBySideComparisonOptions
+            // Load the PDFs into Document objects
+            using (var doc1 = new Document(pdf1Path))
+            using (var doc2 = new Document(pdf2Path))
             {
-                // Example option – show change marks
-                AdditionalChangeMarks = true
-            };
+                // Configure comparison options (default settings are sufficient for a basic side‑by‑side view)
+                var options = new SideBySideComparisonOptions();
 
-            // Perform a side‑by‑side visual comparison.
-            // SideBySidePdfComparer is a static class; its Compare method is static,
-            // returns void and writes the result directly to the target file.
-            SideBySidePdfComparer.Compare(firstDoc, secondDoc, outputPdfPath, options);
+                // Perform the side‑by‑side comparison and save the resulting PDF
+                SideBySidePdfComparer.Compare(doc1, doc2, outputPath, options);
+            }
 
-            Console.WriteLine($"Side‑by‑side comparison saved to: {outputPdfPath}");
+            Console.WriteLine($"Side‑by‑side comparison PDF saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.WriteLine("An error occurred during PDF comparison:");
-            Console.WriteLine(ex.Message);
+            Console.Error.WriteLine($"Error during comparison: {ex.Message}");
         }
     }
 }

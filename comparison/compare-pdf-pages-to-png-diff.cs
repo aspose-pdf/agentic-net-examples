@@ -1,15 +1,17 @@
-// Compare PDF Pages and Generate PNG Diff with Custom Threshold and Color
+// Generate Visual PDF Difference Image with Custom Threshold and Color
 //
-// Loads two PDF files, sets a 5% pixel change threshold and a custom red highlight color, then
-// compares the first pages and saves the visual differences as a PNG image.
+// Loads two PDFs, configures a GraphicalPdfComparer with a 5% pixel change threshold, custom green
+// highlight color, and 150 DPI resolution, then creates a visual diff of the first page and saves
+// it as a PNG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // needed for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Comparison;
+using Aspose.Pdf.Devices; // for Resolution
+using System.Drawing.Imaging; // for ImageFormat
 
 class Program
 {
@@ -17,31 +19,40 @@ class Program
     {
         const string pdfPath1 = "first.pdf";
         const string pdfPath2 = "second.pdf";
-        const string diffPath = "diff.png";
+        const string diffImagePath = "diff.png";
 
-        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2))
+        // Verify input files exist
+        if (!File.Exists(pdfPath1))
         {
-            Console.Error.WriteLine("One or both input PDF files were not found.");
+            Console.Error.WriteLine($"File not found: {pdfPath1}");
+            return;
+        }
+        if (!File.Exists(pdfPath2))
+        {
+            Console.Error.WriteLine($"File not found: {pdfPath2}");
             return;
         }
 
+        // Load the PDFs inside using blocks for deterministic disposal
         using (Document doc1 = new Document(pdfPath1))
         using (Document doc2 = new Document(pdfPath2))
         {
+            // Create the graphical comparer and configure it
             var comparer = new GraphicalPdfComparer
             {
-                // Percent of changed pixels to ignore (0.0 – 1.0)
-                Threshold = 0.05,
-                // Convert System.Drawing.Color to Aspose.Pdf.Color (custom colour)
-                Color = Aspose.Pdf.Color.FromRgb(System.Drawing.Color.Red)
-                // Optional: increase resolution for finer diff (default is 96 DPI)
-                // Resolution = new Aspose.Pdf.Devices.Resolution(150)
+                Threshold = 0.05,                                   // percent of changed pixels to ignore
+                Color = Color.FromRgb(0.0, 1.0, 0.0),               // highlight colour (green)
+                Resolution = new Resolution(150)                    // DPI for rendering
             };
 
-            // Compare the first pages of each document and save the diff as a PNG image
-            comparer.ComparePagesToImage(doc1.Pages[1], doc2.Pages[1], diffPath);
+            // Generate a pixel‑level visual diff for the first page and save as PNG
+            using (ImagesDifference diff = comparer.GetDifference(doc1.Pages[1], doc2.Pages[1]))
+            using (var bitmap = diff.GetDestinationImage()) // System.Drawing.Bitmap
+            {
+                bitmap.Save(diffImagePath, ImageFormat.Png);
+            }
         }
 
-        Console.WriteLine($"Diff image saved to '{diffPath}'.");
+        Console.WriteLine($"Comparison image saved to '{diffImagePath}'.");
     }
 }

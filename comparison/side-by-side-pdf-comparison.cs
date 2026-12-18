@@ -1,9 +1,9 @@
-// Side‑by‑Side PDF Comparison with Change Marks
+// Side-by-Side PDF Comparison with Change Marks
 //
-// Loads two PDF files, enables additional change marks, performs a side‑by‑side visual comparison,
-// and saves the resulting comparison PDF.
+// Loads two PDF files, enables AdditionalChangeMarks, performs a side‑by‑side comparison, and saves
+// the resulting PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Comparison), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Comparison), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,38 +14,32 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath1 = "first.pdf";
-        const string pdfPath2 = "second.pdf";
-        const string outputPath = "comparison_result.pdf";
+        const string leftPath   = "left.pdf";
+        const string rightPath  = "right.pdf";
+        const string resultPath = "comparison.pdf";
 
-        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2))
+        if (!File.Exists(leftPath) || !File.Exists(rightPath))
         {
             Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        try
+        // Load the two PDFs to be compared
+        using (Document leftDoc  = new Document(leftPath))
+        using (Document rightDoc = new Document(rightPath))
         {
-            // Load the two source PDFs
-            using (Document doc1 = new Document(pdfPath1))
-            using (Document doc2 = new Document(pdfPath2))
+            // Set up side‑by‑side comparison options
+            var options = new SideBySideComparisonOptions
             {
-                // Configure side‑by‑side comparison options
-                var options = new SideBySideComparisonOptions
-                {
-                    AdditionalChangeMarks = true
-                };
+                // Enable visual markers for insertions, deletions, etc.
+                AdditionalChangeMarks = true
+            };
 
-                // Perform the visual comparison – SideBySidePdfComparer is static
-                // and its Compare method returns void and expects 4 arguments.
-                SideBySidePdfComparer.Compare(doc1, doc2, outputPath, options);
-            }
+            // Perform the comparison; SideBySidePdfComparer is a static class.
+            // Its Compare method is static and requires the output path (or stream) as the third argument.
+            SideBySidePdfComparer.Compare(leftDoc, rightDoc, resultPath, options);
 
-            Console.WriteLine($"Side‑by‑side comparison saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.WriteLine($"Side‑by‑side comparison saved to '{resultPath}'.");
         }
     }
 }
