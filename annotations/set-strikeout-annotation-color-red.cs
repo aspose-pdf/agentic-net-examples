@@ -1,9 +1,9 @@
-// Set StrikeOut Annotation Color to Red on a Specific PDF Page
+// Change StrikeOut Annotation Color to Red on Page 9
 //
-// Loads a PDF, finds all StrikeOut annotations on page 9, changes their color to red, and saves the
-// updated document.
+// Demonstrates loading a PDF, locating all StrikeOut annotations on the ninth page, changing their
+// color to red, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,9 +14,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "StrikesUpdated.pdf";
-        const int targetPageNumber = 9; // pages are 1‑based
 
         if (!File.Exists(inputPath))
         {
@@ -27,27 +26,27 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the requested page exists
-            if (targetPageNumber < 1 || targetPageNumber > doc.Pages.Count)
+            // Ensure the document has at least 9 pages (Aspose.Pdf uses 1‑based indexing)
+            if (doc.Pages.Count < 9)
             {
-                Console.Error.WriteLine($"Page {targetPageNumber} is out of range. Document has {doc.Pages.Count} pages.");
+                Console.Error.WriteLine("The document contains fewer than 9 pages.");
                 return;
             }
 
-            // Retrieve the page (1‑based indexing)
-            Page page = doc.Pages[targetPageNumber];
+            // Retrieve page 9
+            Page page = doc.Pages[9];
 
-            // Iterate over annotations and process only StrikeOutAnnotation instances
+            // Find all StrikeOutAnnotation objects on the page and set their color to red
             foreach (Annotation annot in page.Annotations)
             {
-                if (annot is StrikeOutAnnotation strikeOut)
+                if (annot is StrikeOutAnnotation strike)
                 {
-                    // Set the annotation color to red using Aspose.Pdf.Color (cross‑platform)
-                    strikeOut.Color = Aspose.Pdf.Color.Red;
+                    // Use Aspose.Pdf.Color to avoid System.Drawing dependency
+                    strike.Color = Aspose.Pdf.Color.Red;
                 }
             }
 
-            // Save the modified document
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

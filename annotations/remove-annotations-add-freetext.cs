@@ -1,15 +1,15 @@
 // Remove All Annotations and Add a FreeText Annotation
 //
-// Demonstrates how to clear all annotations from the first page of a PDF, create a
-// FreeTextAnnotation with custom appearance, add it to the page, and save the document.
+// The example loads a PDF, clears every annotation on the first page, creates a new
+// FreeTextAnnotation with custom appearance, adds it to the page, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // needed for System.Drawing.Color in DefaultAppearance
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Text; // for FontRepository, DefaultAppearance, Color
 
 class Program
 {
@@ -24,47 +24,36 @@ class Program
             return;
         }
 
-        // Open the PDF inside a using block for deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least one page
-            if (doc.Pages.Count < 1)
-            {
-                Console.Error.WriteLine("Document contains no pages.");
-                return;
-            }
-
-            // Get the first page (1‑based indexing)
+            // Get the first page (pages are 1‑based)
             Page firstPage = doc.Pages[1];
 
             // Remove all existing annotations from the first page
             firstPage.Annotations.Clear();
 
-            // Define the rectangle where the FreeTextAnnotation will appear
-            // Use Aspose.Pdf.Rectangle for annotation bounds
+            // Define the rectangle for the new FreeTextAnnotation
+            // (lower‑left X/Y, upper‑right X/Y) in points
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
             // Build the required DefaultAppearance (font name, size, color)
-            // The colour for DefaultAppearance must be a System.Drawing.Color
-            DefaultAppearance appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
+            // Note: the colour here is a System.Drawing.Color, not Aspose.Pdf.Color
+            DefaultAppearance appearance = new DefaultAppearance("Arial", 12, System.Drawing.Color.Black);
 
-            // Create a new FreeTextAnnotation with the page, rectangle and appearance
+            // Create the FreeTextAnnotation with the page, rectangle and appearance
             FreeTextAnnotation freeText = new FreeTextAnnotation(firstPage, rect, appearance)
             {
-                // Set the visible text of the annotation
-                Contents = "This is a new free‑text annotation."
+                Title    = "Note",
+                Contents = "This is a new free‑text annotation.",
+                // Background colour of the annotation
+                Color    = Color.Yellow
             };
 
-            // Set background colour (Annotation.Color) and border
-            freeText.Color = Aspose.Pdf.Color.LightYellow; // background colour
-            // Border must be created with the parent annotation and has no Color property
-            freeText.Border = new Border(freeText)
-            {
-                Width = 1
-            };
-            // Border colour is taken from the annotation's Color property (already set above)
+            // Optional: further customise the text style (font size only – font is set via DefaultAppearance)
+            freeText.TextStyle.FontSize = 12;
 
-            // Add the annotation to the page's annotation collection
+            // Add the annotation to the page
             firstPage.Annotations.Add(freeText);
 
             // Save the modified PDF

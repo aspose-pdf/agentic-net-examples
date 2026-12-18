@@ -1,13 +1,13 @@
 // Remove Link Annotations from a Specific PDF Page
 //
-// Demonstrates how to load a PDF, locate page 4, collect all LinkAnnotation objects on that page,
+// Demonstrates how to load a PDF with Aspose.Pdf, locate all LinkAnnotation objects on page 4,
 // delete them, and save the cleaned document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -30,29 +30,25 @@ class Program
             // Ensure the document has at least 4 pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count >= 4)
             {
-                // Get page 4
                 Page page = doc.Pages[4];
 
-                // Collect all LinkAnnotation objects on the page
-                List<LinkAnnotation> linksToRemove = new List<LinkAnnotation>();
-                foreach (Annotation annot in page.Annotations)
-                {
-                    if (annot is LinkAnnotation link)
-                        linksToRemove.Add(link);
-                }
+                // Find all LinkAnnotation objects on page 4
+                var linkAnnotations = page.Annotations
+                                          .OfType<LinkAnnotation>()
+                                          .ToList();
 
-                // Remove the collected link annotations
-                foreach (LinkAnnotation link in linksToRemove)
+                // Remove each link annotation from the page
+                foreach (var link in linkAnnotations)
                 {
                     page.Annotations.Delete(link);
                 }
             }
             else
             {
-                Console.WriteLine("The document has fewer than 4 pages; no annotations were removed.");
+                Console.WriteLine("Document has fewer than 4 pages; no annotations removed.");
             }
 
-            // Save the modified PDF
+            // Save the modified PDF (extension determines format; PDF is default)
             doc.Save(outputPath);
         }
 

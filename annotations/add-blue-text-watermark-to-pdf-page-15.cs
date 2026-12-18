@@ -1,22 +1,22 @@
-// Add Blue Text Watermark to PDF Page 15
+// Add Blue Text Watermark to Page 15 of a PDF
 //
-// The example loads a PDF, creates a WatermarkAnnotation with blue 24‑point text on page 15, and
-// saves the modified document.
+// Demonstrates loading a PDF, creating a WatermarkAnnotation with 24‑point blue text on page 15,
+// and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Text; // for TextState and Color
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string outputPath = "watermarked.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,39 +24,43 @@ class Program
             return;
         }
 
-        // Load the PDF with deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify that page 15 exists (Aspose.Pdf uses 1‑based indexing)
+            // Ensure the document has at least 15 pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 15)
             {
-                Console.Error.WriteLine("The document contains fewer than 15 pages.");
+                Console.Error.WriteLine("The document does not contain page 15.");
                 return;
             }
 
             // Get page 15
             Page page = doc.Pages[15];
 
-            // Define a rectangle that covers the whole page (lower‑left x,y = 0,0)
-            var rect = new Aspose.Pdf.Rectangle(0, 0, page.PageInfo.Width, page.PageInfo.Height);
+            // Define the rectangle where the watermark will be placed (centered on the page).
+            Rectangle rect = new Rectangle(
+                page.PageInfo.Width / 2 - 150,   // lower‑left X
+                page.PageInfo.Height / 2 - 50,   // lower‑left Y
+                page.PageInfo.Width / 2 + 150,   // upper‑right X
+                page.PageInfo.Height / 2 + 50); // upper‑right Y
 
-            // Create the WatermarkAnnotation – constructor requires page and rectangle
-            var watermark = new WatermarkAnnotation(page, rect)
+            // Create the watermark annotation. The annotation itself only exposes Opacity;
+            // text and its appearance are set via SetTextAndState.
+            WatermarkAnnotation watermark = new WatermarkAnnotation(page, rect)
             {
-                Opacity = 0.5 // optional – make the watermark semi‑transparent
+                Opacity = 1.0 // fully opaque; adjust if a translucent watermark is desired
             };
 
-            // Define the text appearance
-            var textState = new TextState
-            {
-                FontSize = 24,
-                ForegroundColor = Aspose.Pdf.Color.Blue
-            };
+            // Set the watermark text and its visual style.
+            watermark.SetTextAndState(
+                new[] { "Confidential" },
+                new TextState
+                {
+                    FontSize = 24,
+                    ForegroundColor = Color.Blue
+                });
 
-            // Set the watermark text and its style
-            watermark.SetTextAndState(new[] { "Confidential" }, textState);
-
-            // Add the annotation to page 15
+            // Add the annotation to the page
             page.Annotations.Add(watermark);
 
             // Save the modified PDF

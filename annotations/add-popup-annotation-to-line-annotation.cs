@@ -1,9 +1,9 @@
 // Add Popup Annotation to a Line Annotation
 //
-// Loads a PDF, creates a line annotation, attaches a popup annotation with custom contents, and
-// saves the updated document.
+// The example loads a PDF, creates a line annotation, attaches a popup annotation with custom
+// contents, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_with_popup.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,48 +23,42 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            if (doc.Pages.Count == 0)
-            {
-                Console.Error.WriteLine("The document has no pages.");
-                return;
-            }
-
+            // Ensure there is at least one page to work with
             Page page = doc.Pages[1];
 
-            // Rectangle that bounds the line annotation
-            Rectangle lineRect = new Rectangle(100, 500, 300, 500);
+            // Create a line annotation (coordinates are in points)
+            Rectangle lineRect = new Rectangle(100, 700, 300, 600);
+            // The constructor requires the start and end points as arguments
+            LineAnnotation line = new LineAnnotation(page, lineRect,
+                new Point(100, 700), new Point(300, 600));
+            line.Color = Color.Blue;
+            // Optional: explicitly set the start/end points (they are already set by the ctor)
+            line.Starting = new Point(100, 700);
+            line.Ending   = new Point(300, 600);
+            // Optional: define arrow styles if desired
+            line.StartingStyle = LineEnding.None;
+            line.EndingStyle   = LineEnding.None;
 
-            // Create a line annotation with explicit start/end points
-            LineAnnotation lineAnno = new LineAnnotation(page, lineRect,
-                new Point(100, 500), new Point(300, 500))
+            // Create a popup annotation that will appear when the line is selected
+            Rectangle popupRect = new Rectangle(320, 620, 520, 720);
+            PopupAnnotation popup = new PopupAnnotation(page, popupRect)
             {
-                Color = Color.FromRgb(0, 0, 1), // blue line
-                StartingStyle = LineEnding.None,
-                EndingStyle = LineEnding.None
-            };
-            // Set line thickness via Border.Width
-            lineAnno.Border = new Border(lineAnno) { Width = 2 };
-
-            // Rectangle for the popup annotation (where the popup will appear)
-            Rectangle popupRect = new Rectangle(320, 500, 520, 600);
-            PopupAnnotation popupAnno = new PopupAnnotation(page, popupRect)
-            {
-                Contents = "This is a popup attached to the line annotation.",
-                Open = false
+                Contents = "This is a popup attached to the line annotation."
             };
 
             // Associate the popup with the line annotation
-            lineAnno.Popup = popupAnno;
+            line.Popup = popup;
 
             // Add the line annotation (which now contains the popup) to the page
-            page.Annotations.Add(lineAnno);
+            page.Annotations.Add(line);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with popup annotation: '{outputPath}'.");
+        Console.WriteLine($"PDF saved with popup annotation to '{outputPath}'.");
     }
 }

@@ -3,7 +3,7 @@
 // Demonstrates how to create a LineAnnotation, attach a PopupAnnotation to it, add both to a PDF
 // page, and save the document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,44 +23,51 @@ class Program
             return;
         }
 
-        // Wrap Document in a using block for deterministic disposal
+        // Open the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least one page
+            // Get the first page (pages are 1‑based)
             Page page = doc.Pages[1];
 
             // Define the rectangle that bounds the line annotation
-            Rectangle lineRect = new Rectangle(100, 500, 300, 500);
+            // Fully qualified to avoid ambiguity with System.Drawing.Rectangle
+            Aspose.Pdf.Rectangle lineRect = new Aspose.Pdf.Rectangle(100, 500, 300, 500);
 
-            // Create the line annotation – use the constructor that includes start/end points
-            LineAnnotation lineAnn = new LineAnnotation(page, lineRect,
-                new Point(100, 500), new Point(300, 500))
+            // Create the line annotation – the constructor expects the start and end points
+            LineAnnotation lineAnno = new LineAnnotation(
+                page,
+                lineRect,
+                new Aspose.Pdf.Point(100, 500),
+                new Aspose.Pdf.Point(300, 500))
             {
-                Color = Color.Blue,
-                Contents = "Sample line annotation",
-                StartingStyle = LineEnding.None,
-                EndingStyle = LineEnding.ClosedArrow
+                // Visual properties
+                Color = Aspose.Pdf.Color.Blue,
+                Width = 2,
+                // Arrow head at the end of the line
+                EndingStyle = LineEnding.ClosedArrow,
+                StartingStyle = LineEnding.None
             };
 
-            // Create a popup annotation that will be shown when the line is selected
-            Rectangle popupRect = new Rectangle(320, 520, 520, 420);
-            PopupAnnotation popup = new PopupAnnotation(page, popupRect)
+            // Create a popup annotation that will appear when the line is selected
+            // The popup rectangle defines where the popup window will be shown
+            Aspose.Pdf.Rectangle popupRect = new Aspose.Pdf.Rectangle(320, 500, 520, 600);
+            PopupAnnotation popupAnno = new PopupAnnotation(page, popupRect)
             {
-                Contents = "Details about the line annotation"
-                // Title property is not available in older versions – omitted intentionally
+                // Set the popup's contents (Title property is not available in this version)
+                Contents = "This is a line annotation with a popup."
             };
 
             // Associate the popup with the line annotation
-            lineAnn.Popup = popup;
+            lineAnno.Popup = popupAnno;
 
-            // Add both annotations to the page
-            page.Annotations.Add(lineAnn);
-            page.Annotations.Add(popup);
+            // Add both annotations to the page's annotation collection
+            page.Annotations.Add(lineAnno);
+            page.Annotations.Add(popupAnno);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Document saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with line and popup annotations to '{outputPath}'.");
     }
 }

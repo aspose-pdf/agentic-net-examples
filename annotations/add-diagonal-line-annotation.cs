@@ -3,7 +3,7 @@
 // Loads an existing PDF, creates a line annotation from (50,50) to (400,400) with an open arrow at
 // the end, and saves the result as DiagonalLine.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,43 +14,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";          // source PDF
-        const string outputPath = "DiagonalLine.pdf";   // result PDF
+        const string inputPath = "input.pdf";
+        const string outputPath = "DiagonalLine.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Get the first page
+            // Get the first page (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[1];
 
-            // Rectangle that defines the annotation's bounding box (required by API)
-            var rect = new Rectangle(50, 50, 400, 400);
+            // Bounding rectangle for the annotation (required by the API)
+            Rectangle rect = new Rectangle(50, 50, 400, 400);
 
-            // Create a line annotation from (50,50) to (400,400)
-            var line = new LineAnnotation(page, rect,
-                new Point(50, 50), new Point(400, 400))
-            {
-                Color = Color.Black,               // line colour
-                StartingStyle = LineEnding.None,   // no arrow at start
-                EndingStyle = LineEnding.OpenArrow // open arrow at end
-            };
+            // Create a line annotation – the constructor requires start and end points
+            LineAnnotation line = new LineAnnotation(page, rect,
+                new Point(50, 50),   // start point
+                new Point(400, 400)  // end point
+            );
 
-            // Set line width via the Border object
-            line.Border = new Border(line) { Width = 2 };
+            // Arrowhead at the end of the line
+            line.EndingStyle = LineEnding.OpenArrow;   // use EndingStyle, not EndLineEnding
+            line.StartingStyle = LineEnding.None;      // optional – no arrow at the start
+
+            // Optional: set line colour
+            line.Color = Color.Blue;
 
             // Add the annotation to the page
             page.Annotations.Add(line);
 
-            // Save the modified document
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Line annotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
     }
 }

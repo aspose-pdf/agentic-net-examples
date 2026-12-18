@@ -1,15 +1,14 @@
 // Add Sound Annotation with Popup to PDF Page
 //
-// Shows how to load a PDF, embed a WAV file as a SoundAnnotation on page 2, set a custom color and
-// title, attach a PopupAnnotation, and save the updated document.
+// Demonstrates how to load a PDF, place a SoundAnnotation with a custom color, title, and linked
+// PopupAnnotation on page 2, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text; // for Color
 
 class Program
 {
@@ -17,7 +16,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const string soundPath = "sound.wav"; // audio file to embed
+        const string soundPath = "sound.wav";
 
         if (!File.Exists(inputPath))
         {
@@ -30,47 +29,47 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
             // Ensure the document has at least two pages
             if (doc.Pages.Count < 2)
             {
-                Console.Error.WriteLine("The document does not contain a page 2.");
+                Console.Error.WriteLine("Document has less than 2 pages.");
                 return;
             }
 
-            // Get page 2 (Aspose.Pdf uses 1‑based indexing)
-            Page page = doc.Pages[2];
+            Page page = doc.Pages[2]; // 1‑based indexing
 
-            // Define the annotation rectangle (lower‑left X/Y, upper‑right X/Y)
-            var rect = new Aspose.Pdf.Rectangle(100, 500, 200, 600);
+            // Define the rectangle for the sound annotation (llx, lly, urx, ury)
+            Rectangle rect = new Rectangle(100, 500, 200, 600);
 
-            // Create the SoundAnnotation – the sound file is supplied via the constructor
-            var soundAnno = new SoundAnnotation(page, rect, soundPath)
+            // Create the sound annotation – constructor requires the sound file path
+            SoundAnnotation soundAnno = new SoundAnnotation(page, rect, soundPath)
             {
-                // Set a custom color (RGB values are 0‑1)
-                Color = Color.FromRgb(0.2, 0.5, 0.8),
-
-                // Title displayed in the annotation UI
-                Title = "Sample Sound",
-
-                // Optional contents (tooltip)
-                Contents = "Click to play the embedded sound."
+                // Set a custom color (light blue)
+                Color = Color.FromRgb(0.4f, 0.6f, 1.0f),
+                // Optional icon – Speaker is the most common
+                Icon = SoundIcon.Speaker,
+                // Title shown in the popup (markup annotation property)
+                Title = "Audio Note",
+                // Text displayed in the popup when the annotation is opened
+                Contents = "Click to play the attached sound."
             };
 
-            // Create a PopupAnnotation that will appear when the sound annotation is activated
-            var popup = new PopupAnnotation(page, rect)
+            // Create a popup annotation linked to the sound annotation
+            Rectangle popupRect = new Rectangle(210, 500, 350, 600);
+            PopupAnnotation popup = new PopupAnnotation(page, popupRect)
             {
-                // Text shown inside the popup window
-                Contents = "This is a popup for the sound annotation."
-                // Title property is not available in the current Aspose.Pdf version, so it is omitted.
+                // The Title property does not exist on PopupAnnotation in this version – omit it
+                Contents = "This is an audio annotation with a custom sound.",
+                // Open = false keeps the popup closed until the user clicks the sound icon
+                Open = false
             };
 
             // Associate the popup with the sound annotation
             soundAnno.Popup = popup;
 
-            // Add both annotations to the page
+            // Add annotations to the page (order does not matter)
             page.Annotations.Add(soundAnno);
             page.Annotations.Add(popup);
 
@@ -78,6 +77,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF with SoundAnnotation saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with sound annotation to '{outputPath}'.");
     }
 }

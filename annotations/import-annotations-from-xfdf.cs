@@ -1,53 +1,57 @@
-// Import Annotations from XFDF into a PDF
+// Import XFDF Annotations into PDF
 //
-// Demonstrates how to load a PDF, import annotations from an XFDF string via a memory stream, and
-// save the updated document using Aspose.Pdf.
+// Shows how to load a PDF, read XFDF annotation data from a stream, import the annotations into the
+// document, and save the updated PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        // Paths for the source PDF and the output PDF
-        const string pdfPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        // Paths to the source PDF, the XFDF data, and the output PDF
+        const string inputPdfPath = "input.pdf";
+        const string xfdfPath = "annotations.xfdf";
+        const string outputPdfPath = "output.pdf";
 
-        // XFDF data as a string (replace with actual XFDF content)
-        const string xfdfString = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
-                                 "<xfdf xmlns=\"http://ns.adobe.com/xfdf/\">\n" +
-                                 "  <annots>\n" +
-                                 "    <text page=\"1\" rect=\"100,500,200,550\" name=\"Annot1\" flags=\"0\" title=\"Note\" subject=\"Comment\" state=\"Marked\">\n" +
-                                 "      <contents>Sample annotation text.</contents>\n" +
-                                 "    </text>\n" +
-                                 "  </annots>\n" +
-                                 "</xfdf>";
-
-        // Verify that the source PDF exists
-        if (!File.Exists(pdfPath))
+        // Verify that the required files exist
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {inputPdfPath}");
+            return;
+        }
+        if (!File.Exists(xfdfPath))
+        {
+            Console.Error.WriteLine($"XFDF not found: {xfdfPath}");
             return;
         }
 
-        // Load the PDF document
-        using (Document pdfDoc = new Document(pdfPath))
+        try
         {
-            // Convert the XFDF string to a UTF‑8 stream and import the annotations
-            using (MemoryStream xfdfStream = new MemoryStream(Encoding.UTF8.GetBytes(xfdfString)))
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdfPath))
             {
-                pdfDoc.ImportAnnotationsFromXfdf(xfdfStream);
+                // Read the XFDF content into a memory stream
+                byte[] xfdfBytes = File.ReadAllBytes(xfdfPath);
+                using (MemoryStream xfdfStream = new MemoryStream(xfdfBytes))
+                {
+                    // Import the XFDF annotations into the PDF
+                    pdfDoc.ImportAnnotationsFromXfdf(xfdfStream);
+                }
+
+                // Save the updated PDF
+                pdfDoc.Save(outputPdfPath);
             }
 
-            // Save the updated PDF (default format is PDF)
-            pdfDoc.Save(outputPath);
+            Console.WriteLine($"Annotations imported and PDF saved to '{outputPdfPath}'.");
         }
-
-        Console.WriteLine($"Annotations imported and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
-// Add Polyline Annotation to PDF
+// Add Orange Polyline Annotation to PDF
 //
-// Demonstrates loading a PDF, creating an orange polyline annotation titled "Route" with 70%
-// opacity, adding it to the first page, and saving the result as a new file.
+// Loads an existing PDF, creates a polyline annotation titled "Route" with orange color and 0.7
+// opacity, adds it to the first page, and saves the result as PolylineRoute.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,45 +19,36 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure there is at least one page
-            if (doc.Pages.Count == 0)
-            {
-                Console.Error.WriteLine("The document has no pages.");
-                return;
-            }
-
-            // Choose the first page (pages are 1‑based)
+            // Get the first page (1‑based index)
             Page page = doc.Pages[1];
 
-            // Define a rectangle that roughly bounds the polyline (left, bottom, right, top)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 200, 400, 500);
+            // Rectangle that defines the annotation's clickable area (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 100, 500, 500);
 
-            // Define the vertices of the polyline
+            // Vertices that make up the polyline shape
             Point[] vertices = new Point[]
             {
-                new Point(120, 480),
-                new Point(200, 420),
-                new Point(280, 350),
-                new Point(360, 300)
+                new Point(100, 100),
+                new Point(200, 300),
+                new Point(400, 200),
+                new Point(500, 400)
             };
 
-            // Create the polyline annotation with the required vertices parameter
+            // Create the polyline annotation – the constructor requires the vertices array
             PolylineAnnotation polyline = new PolylineAnnotation(page, rect, vertices)
             {
                 Title   = "Route",
-                // Orange color (RGB: 255,165,0)
-                Color   = Aspose.Pdf.Color.FromRgb(255, 165, 0),
+                Color   = Aspose.Pdf.Color.FromRgb(1.0f, 0.5f, 0.0f), // orange
                 Opacity = 0.7f
             };
 
-            // Add the annotation to the page
+            // Attach the annotation to the page
             page.Annotations.Add(polyline);
 
             // Save the modified PDF

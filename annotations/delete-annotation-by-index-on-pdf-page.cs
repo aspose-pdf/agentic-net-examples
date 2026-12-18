@@ -1,9 +1,10 @@
-// Delete Annotation by Index on PDF Page
+// Delete Annotation at Index 2 from Page 4
 //
-// The example loads a PDF, verifies that page 4 exists, removes the annotation at zero‑based index
-// 2 from that page, and saves the modified document.
+// Demonstrates loading a PDF, verifying the page count, accessing page 4, checking the annotation
+// collection, deleting the annotation at zero‑based index 2, and saving the updated document using
+// Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -22,37 +23,34 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Aspose.Pdf uses 1‑based page indexing
-            const int pageNumber = 4;
-            const int annotationIndex = 2; // zero‑based index within the Annotations collection
-
-            if (doc.Pages.Count < pageNumber)
+            // Verify that the document has at least four pages (Aspose.Pdf uses 1‑based page indexing)
+            if (doc.Pages.Count < 4)
             {
-                Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages; cannot access page {pageNumber}.");
+                Console.Error.WriteLine("The document contains fewer than 4 pages.");
                 return;
             }
 
-            Page page = doc.Pages[pageNumber];
+            // Get page 4
+            Page page = doc.Pages[4];
 
-            // Ensure the requested annotation exists
-            if (page.Annotations.Count > annotationIndex)
+            // Ensure the annotation collection has an element at index 2 (zero‑based)
+            if (page.Annotations.Count > 2)
             {
-                // Remove the annotation at the specified index (AnnotationCollection uses 1‑based indexing for Delete)
-                page.Annotations.Delete(annotationIndex + 1);
-                Console.WriteLine($"Removed annotation at index {annotationIndex} on page {pageNumber}.");
+                // Delete the annotation at index 2
+                page.Annotations.Delete(2);
             }
             else
             {
-                Console.Error.WriteLine($"Page {pageNumber} has only {page.Annotations.Count} annotations; cannot remove index {annotationIndex}.");
+                Console.Error.WriteLine("Annotation index 2 does not exist on page 4.");
             }
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Annotation removed and PDF saved to '{outputPath}'.");
     }
 }

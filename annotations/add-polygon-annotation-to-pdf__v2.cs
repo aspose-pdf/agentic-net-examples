@@ -1,13 +1,12 @@
-// Add Polygon Annotation to PDF
+// Add Polygon Annotation with Styling to PDF
 //
 // Demonstrates loading a PDF, creating a polygon annotation with a title, border and fill colors,
-// opacity, and saving the result as a new file.
+// opacity, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -27,32 +26,29 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Choose the page to place the annotation (first page)
+            // Work with the first page (pages are 1‑based)
             Page page = doc.Pages[1];
 
-            // Define the polygon vertices (example rectangle shape)
-            var vertices = new List<Point>
+            // Define the polygon vertices as an array (required by the constructor)
+            Point[] vertices = new Point[]
             {
                 new Point(100, 500),
                 new Point(200, 500),
-                new Point(200, 600),
-                new Point(100, 600)
+                new Point(200, 400),
+                new Point(100, 400)
             };
 
-            // Bounding rectangle for the polygon annotation
-            var rect = new Rectangle(100, 500, 200, 600);
-
-            // PolygonAnnotation does not expose a PageNumber property. Use the constructor that
-            // receives the target Page and a bounding Rectangle.
-            PolygonAnnotation polygon = new PolygonAnnotation(page, rect, vertices.ToArray())
+            // Create the polygon annotation. In this version of Aspose.PDF the constructor
+            // expects a Document as the first argument, not a Page.
+            PolygonAnnotation polygon = new PolygonAnnotation(doc, vertices)
             {
                 Title = "Region",
-                Color = Color.FromRgb(0.0, 0.5, 0.5),          // teal border
-                InteriorColor = Color.FromRgb(0.0, 1.0, 1.0), // cyan fill
-                Opacity = 0.5
+                Color = Color.Teal,          // border color
+                InteriorColor = Color.Cyan,  // fill color
+                Opacity = 0.5f
             };
 
-            // Add the annotation to the page's annotation collection
+            // Add the annotation to the desired page
             page.Annotations.Add(polygon);
 
             // Save the modified PDF

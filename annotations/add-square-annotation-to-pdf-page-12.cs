@@ -1,9 +1,9 @@
-// Add Square Annotation to PDF Page 12
+// Add Square Annotation with Title and Subject to PDF Page
 //
-// Demonstrates loading a PDF, verifying it has at least twelve pages, and adding a navy‑colored
-// square annotation with a title and subject to page 12 before saving the result.
+// Demonstrates loading a PDF, verifying page 12, creating a navy‑colored square annotation with a
+// title and subject, adding it to the page, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "SquareLabeled.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,30 +23,29 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 12 pages (1‑based indexing)
+            // Verify that page 12 exists (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 12)
             {
                 Console.Error.WriteLine("The document does not contain page 12.");
                 return;
             }
 
-            // Get page 12
+            // Retrieve page 12
             Page page = doc.Pages[12];
 
-            // Define the rectangle for the square annotation (llx, lly, urx, ury)
-            // Example coordinates: 100,100 to 200,200
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 100, 200, 200);
+            // Define the annotation rectangle (lower‑left x/y, upper‑right x/y)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 600);
 
-            // Create the square annotation
+            // Create a square annotation with title, subject and navy color
             SquareAnnotation square = new SquareAnnotation(page, rect)
             {
                 Title   = "Important",
                 Subject = "Review",
-                // Navy color (RGB 0,0,0.5)
-                Color   = Aspose.Pdf.Color.FromRgb(0, 0, 0.5)
+                // Navy color (RGB 0,0,128) – normalized to 0‑1 range
+                Color   = Aspose.Pdf.Color.FromRgb(0, 0, 0.502)
             };
 
             // Add the annotation to the page
@@ -56,6 +55,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Square annotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
     }
 }

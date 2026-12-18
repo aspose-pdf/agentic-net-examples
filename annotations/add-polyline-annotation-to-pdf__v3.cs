@@ -1,15 +1,15 @@
-// Add Polyline Annotation to PDF
+// Add Brown Polyline Annotation (Boundary) to PDF
 //
-// Loads an existing PDF, creates a brown polyline annotation titled "Boundary" with a custom line
-// width, adds it to the first page, and saves the result as a new PDF.
+// Demonstrates loading a PDF, creating a polyline annotation titled "Boundary" with a brown color
+// and a 2‑point border, adding it to the first page, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text; // for Point
 
 class Program
 {
@@ -27,38 +27,42 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure there is at least one page
+            // Ensure the document has at least one page
             if (doc.Pages.Count == 0)
             {
-                Console.Error.WriteLine("The document has no pages.");
+                Console.Error.WriteLine("The PDF has no pages.");
                 return;
             }
 
-            // Work with the first page (adjust index as needed)
+            // Work with the first page (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[1];
 
-            // Define the rectangle that bounds the polyline annotation
-            // (coordinates are in points; lower‑left (llx,lly) to upper‑right (urx,ury))
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 400, 400, 600);
+            // Define the annotation rectangle (full page size in this example)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(
+                page.MediaBox.LLX,
+                page.MediaBox.LLY,
+                page.MediaBox.URX,
+                page.MediaBox.URY);
 
-            // Define the polyline vertices
+            // Define the polyline vertices (example rectangle shape)
             Point[] vertices = new Point[]
             {
-                new Point(120, 450),
-                new Point(250, 550),
-                new Point(380, 450)
+                new Point(100, 100),
+                new Point(400, 100),
+                new Point(400, 300),
+                new Point(100, 300),
+                new Point(100, 100) // close the shape
             };
 
             // Create the polyline annotation – the constructor requires the vertices array
             PolylineAnnotation polyline = new PolylineAnnotation(page, rect, vertices)
             {
                 Title = "Boundary",
-                // Stroke color of the polyline
+                // Brown color (RGB values approx. 0.6, 0.4, 0.2)
                 Color = Aspose.Pdf.Color.FromRgb(0.6, 0.4, 0.2)
             };
 
-            // Set the line width (border thickness) via the Border property.
-            // Border requires the parent annotation in its constructor and does not expose a Color property.
+            // Set the border width (BorderWidth property does not exist; use Border object)
             polyline.Border = new Border(polyline) { Width = 2 };
 
             // Add the annotation to the page

@@ -1,9 +1,9 @@
-// Add SWF Screen Annotation to PDF
+// Add Screen Annotation with SWF to PDF Page
 //
-// Demonstrates how to load an existing PDF, create a ScreenAnnotation that references a local SWF
-// file, place it on the first page, and save the updated document.
+// Demonstrates loading a PDF, creating a ScreenAnnotation that references a local SWF file, placing
+// it on the first page, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -30,34 +30,34 @@ class Program
             return;
         }
 
+        // Load the PDF document inside a using block for deterministic disposal.
         using (Document doc = new Document(inputPdfPath))
         {
-            // Page indexing in Aspose.Pdf is 1‑based.
+            // Ensure the document has at least one page.
+            if (doc.Pages.Count < 1)
+            {
+                Console.Error.WriteLine("The PDF does not contain any pages.");
+                return;
+            }
+
+            // Get the first page (1‑based indexing).
             Page page = doc.Pages[1];
 
             // Define the rectangle where the annotation will appear.
-            // (left, bottom, right, top)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 700);
+            // Fully qualified to avoid ambiguity with System.Drawing.Rectangle.
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 600);
 
-            // ScreenAnnotation requires the media file path in its constructor.
-            ScreenAnnotation screenAnno = new ScreenAnnotation(page, rect, swfFilePath)
-            {
-                Name = "SampleSWF",
-                Title = "SWF Animation",
-                // Border colour is set via the annotation's Color property.
-                Color = Color.Black
-            };
-
-            // Border must be created with the parent annotation; it has no Color property.
-            screenAnno.Border = new Border(screenAnno) { Width = 1 };
+            // Create the ScreenAnnotation and associate the SWF file.
+            // The constructor requires the media file path.
+            ScreenAnnotation screen = new ScreenAnnotation(page, rect, swfFilePath);
 
             // Add the annotation to the page.
-            page.Annotations.Add(screenAnno);
+            page.Annotations.Add(screen);
 
             // Save the modified PDF.
             doc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"Screen annotation added and PDF saved to '{outputPdfPath}'.");
+        Console.WriteLine($"Screen annotation added and saved to '{outputPdfPath}'.");
     }
 }

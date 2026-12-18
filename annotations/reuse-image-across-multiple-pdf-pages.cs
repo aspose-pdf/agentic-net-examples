@@ -1,26 +1,25 @@
 // Reuse Image Across Multiple PDF Pages
 //
-// Demonstrates loading a PDF, adding an image to the document's resources once, and reusing that
-// shared image on five pages before saving the result.
+// Shows how to load a PDF, add an image to the document resources once, and reuse that image on
+// five pages before saving the file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Drawing;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string imagePath = "sharedImage.jpg";
+        const string inputPdf = "input.pdf";
+        const string outputPdf = "output.pdf";
+        const string imagePath = "logo.png";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
 
@@ -30,39 +29,39 @@ class Program
             return;
         }
 
-        using (Document doc = new Document(inputPdfPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Ensure there is at least one page to host the shared image resource
-            if (doc.Pages.Count == 0)
+            // Ensure the document has at least five pages (Aspose.Pdf uses 1‑based indexing)
+            while (doc.Pages.Count < 5)
+            {
                 doc.Pages.Add();
+            }
 
-            // Add the image to the resources of the first page and keep the resource name
-            string sharedImageName;
+            // Add the image once to the resources of the first page and keep the resource name.
+            string imageResourceName;
             using (FileStream imgStream = File.OpenRead(imagePath))
             {
-                sharedImageName = doc.Pages[1].Resources.Images.Add(imgStream);
+                // The overload that returns the resource name (string) is required for Page.AddImage(string, Rectangle).
+                imageResourceName = doc.Pages[1].Resources.Images.Add(imgStream);
             }
 
-            // Reuse the same image on five pages (existing or newly added)
+            // Define a rectangle where the image will be placed on each page.
+            // Use Aspose.Pdf.Rectangle to avoid ambiguity with System.Drawing.Rectangle.
+            var imageRect = new Aspose.Pdf.Rectangle(50, 750, 150, 850);
+
+            // Reuse the same image on the first five pages.
             for (int i = 1; i <= 5; i++)
             {
-                // Add new pages if the document has fewer than five pages
-                if (i > doc.Pages.Count)
-                    doc.Pages.Add();
-
                 Page page = doc.Pages[i];
-
-                // Define a rectangle that covers the whole page (adjust as needed)
-                var rect = new Aspose.Pdf.Rectangle(0, 0, page.PageInfo.Width, page.PageInfo.Height);
-
-                // Add the shared image to the page using the resource name
-                page.AddImage(sharedImageName, rect);
+                // Add the image to the current page using the shared resource name.
+                page.AddImage(imageResourceName, imageRect);
             }
 
-            // Save the modified PDF
-            doc.Save(outputPdfPath);
+            // Save the modified PDF.
+            doc.Save(outputPdf);
         }
 
-        Console.WriteLine($"PDF saved with reused image: {outputPdfPath}");
+        Console.WriteLine($"PDF saved to '{outputPdf}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Create FreeText Callout Annotation on PDF Page
+// Add FreeText Callout Annotation to PDF Page 3
 //
-// Demonstrates how to add a FreeText annotation with a callout line, custom font, color, and border
-// to the third page of a PDF using Aspose.Pdf, then saves the document.
+// Loads an existing PDF, creates a FreeText annotation with a callout line, sets its font and
+// colors, places it on the third page, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,52 +25,50 @@ class Program
             return;
         }
 
-        // Load the PDF and ensure resources are disposed properly
         using (Document doc = new Document(inputPath))
         {
-            // Verify that the document has at least three pages
+            // Ensure at least three pages exist
             if (doc.Pages.Count < 3)
             {
-                Console.Error.WriteLine("The document does not contain a third page.");
+                Console.Error.WriteLine("The document must contain at least three pages.");
                 return;
             }
 
-            // Page indexing in Aspose.Pdf is 1‑based
+            // Page 3 (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[3];
 
-            // Define the rectangle where the free‑text annotation will appear
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 600);
+            // Rectangle that will contain the free‑text annotation (fully qualified)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Build the default appearance (font, size, text colour)
+            // DefaultAppearance defines the font, size and the *text* colour (System.Drawing.Color required)
             var appearance = new DefaultAppearance("Arial", 12, System.Drawing.Color.Blue);
 
-            // Create the FreeTextAnnotation with the required DefaultAppearance
-            FreeTextAnnotation freeText = new FreeTextAnnotation(page, rect, appearance)
+            // Create the FreeTextAnnotation – note the constructor requires the page, rectangle and DefaultAppearance
+            var freeText = new FreeTextAnnotation(page, rect, appearance)
             {
-                Contents = "Important note",
-                // Background colour of the annotation (optional)
-                Color = Aspose.Pdf.Color.Yellow,
-                // Set the annotation as a callout
-                Intent = FreeTextIntent.FreeTextCallout,
-                Callout = new[]
-                {
-                    new Aspose.Pdf.Point(80, 520),   // target point (where the leader line points to)
-                    new Aspose.Pdf.Point(100, 520),  // knee point (where the line bends)
-                    new Aspose.Pdf.Point(120, 540)   // point on the annotation rectangle edge
-                },
-                EndingStyle = LineEnding.OpenArrow
+                Contents = "This is a FreeText annotation with a callout line."
             };
 
-            // Set a simple border for the annotation
-            freeText.Border = new Border(freeText) { Width = 1 };
+            // Optional background colour of the annotation box
+            freeText.Color = Aspose.Pdf.Color.Yellow;
 
-            // Add the annotation to the page's annotation collection
+            // Configure the callout line
+            freeText.Intent = FreeTextIntent.FreeTextCallout;
+            freeText.Callout = new[]
+            {
+                new Aspose.Pdf.Point(150, 500), // target point (where the line points to)
+                new Aspose.Pdf.Point(200, 470), // knee point (break of the line)
+                new Aspose.Pdf.Point(250, 470)  // point on the annotation rectangle edge
+            };
+            freeText.EndingStyle = LineEnding.OpenArrow; // arrow head at the end of the callout line
+
+            // Add the annotation to the page
             page.Annotations.Add(freeText);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"FreeTextAnnotation with callout saved to '{outputPath}'.");
+        Console.WriteLine($"FreeText annotation added and saved to '{outputPath}'.");
     }
 }

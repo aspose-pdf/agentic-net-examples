@@ -1,9 +1,9 @@
 // Add Link Annotation and Export Annotations to XFDF
 //
-// Demonstrates loading a PDF, adding a clickable link annotation to the first page, exporting all
-// link annotations to XFDF using a MemoryStream, and saving the modified PDF.
+// Demonstrates loading a PDF, adding a link annotation to the first page, exporting the annotation
+// data to XFDF using a MemoryStream, and saving the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -31,11 +31,11 @@ class Program
             // -------------------------------------------------
             Page page = doc.Pages[1]; // 1‑based indexing
 
-            // Define the clickable rectangle (llx, lly, urx, ury)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+            // Define the rectangle where the link will appear (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle linkRect = new Aspose.Pdf.Rectangle(100, 700, 300, 720);
 
-            // Create a link annotation that opens an external URL
-            LinkAnnotation link = new LinkAnnotation(page, rect)
+            // Create the link annotation and set its action (open a URL)
+            LinkAnnotation link = new LinkAnnotation(page, linkRect)
             {
                 Action = new GoToURIAction("https://example.com")
             };
@@ -48,14 +48,14 @@ class Program
             // -------------------------------------------------
             using (MemoryStream xfdfStream = new MemoryStream())
             {
-                // Export annotations to XFDF. The method directly writes XFDF data to the stream.
+                // Export only the annotations to the memory stream as XFDF XML
                 doc.ExportAnnotationsToXfdf(xfdfStream);
 
-                // Reset stream position if you need to read the XFDF data
+                // (Optional) Reset stream position if you need to read the XFDF content
                 xfdfStream.Position = 0;
-
-                // Example: write XFDF to a file for verification
-                File.WriteAllBytes("annotations.xfdf", xfdfStream.ToArray());
+                // Example: display XFDF as string (for debugging)
+                // string xfdfXml = new StreamReader(xfdfStream).ReadToEnd();
+                // Console.WriteLine(xfdfXml);
             }
 
             // -------------------------------------------------
@@ -64,6 +64,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}' and annotations exported to 'annotations.xfdf'.");
+        Console.WriteLine($"PDF saved to '{outputPath}' with link annotation added.");
     }
 }

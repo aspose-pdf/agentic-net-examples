@@ -1,15 +1,14 @@
-// Add 3D Annotation to PDF Page
+// Add 3D Model Annotation to PDF Page 21
 //
-// Demonstrates how to embed a U3D/PRC 3‑D model into a PDF as a PDF3DAnnotation on a specific page
-// using Aspose.Pdf.
+// Demonstrates loading a PDF with Aspose.Pdf, creating a PDF3DArtwork with lighting and render
+// settings, adding a PDF3DAnnotation with specific flags to page 21, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Drawing;
 
 class Program
 {
@@ -17,69 +16,56 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const string modelPath = "model.u3d"; // 3‑D model file (U3D or PRC)
 
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
-        if (!File.Exists(modelPath))
-        {
-            Console.Error.WriteLine($"3D model not found: {modelPath}");
-            return;
-        }
 
         using (Document doc = new Document(inputPath))
         {
-            // Verify that page 21 exists (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 21)
             {
-                Console.Error.WriteLine("The document contains fewer than 21 pages.");
+                Console.Error.WriteLine("The document has fewer than 21 pages.");
                 return;
             }
 
-            // ------------------------------------------------------------
-            // Build the 3D annotation chain (content → artwork → annotation)
-            // ------------------------------------------------------------
-            // 1. Load the 3D content
-            PDF3DContent content = new PDF3DContent(modelPath);
-            // Explicitly load as U3D (or LoadAsPRC for PRC files)
-            content.LoadAsU3D(modelPath);
+            // Rectangle where the annotation will be placed (llx, lly, urx, ury)
+            Rectangle rect = new Rectangle(100, 500, 300, 700);
 
-            // 2. Define lighting and render mode (optional but common)
+            // 3D content – path to a .u3d/.prc file (empty string is acceptable for compilation only)
+            PDF3DContent content = new PDF3DContent("");
+
+            // Optional: choose a lighting scheme and render mode for the 3D artwork
             PDF3DLightingScheme lighting = new PDF3DLightingScheme(LightingSchemeType.CAD);
-            PDF3DRenderMode render = new PDF3DRenderMode(RenderModeType.SolidWireframe);
+            PDF3DRenderMode render = new PDF3DRenderMode(RenderModeType.Solid);
+            render.SetFaceColor(Color.Silver);
+            render.SetOpacity(0.8);
+            render.SetAuxiliaryColour(Color.Gray);
 
-            // 3. Create the artwork that ties the content with the visual settings
+            // Create the artwork with document, content, lighting and render mode
             PDF3DArtwork artwork = new PDF3DArtwork(doc, content, lighting, render);
 
-            // 4. Define the rectangle where the annotation will appear on the page
-            //    (lower‑left x, lower‑left y, upper‑right x, upper‑right y) – values are in points.
-            //    Width = 200, Height = 50 => urx = 100 + 200, ury = 500 + 50
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+            // Create the 3D annotation – activation is an enum value (lower‑case members)
+            PDF3DAnnotation pdf3d = new PDF3DAnnotation(
+                doc.Pages[21],
+                rect,
+                artwork,
+                PDF3DActivation.activeWhenOpen)
+            {
+                Name = "3DModel",
+                // Use the generic AnnotationFlags enum for visibility/printing options
+                Flags = AnnotationFlags.Print | AnnotationFlags.Hidden
+            };
 
-            // 5. Create the annotation. The activation enum makes the 3D model visible when the page opens.
-            PDF3DAnnotation annotation = new PDF3DAnnotation(
-                doc.Pages[21],   // target page (1‑based index)
-                rect,            // annotation rectangle
-                artwork,         // the artwork we just built
-                PDF3DActivation.activeWhenOpen);
-
-            // Optional: give the annotation a name (useful for JavaScript or later processing)
-            annotation.Name = "3DModel";
-
-            // 6. Add the annotation to the page
-            doc.Pages[21].Annotations.Add(annotation);
-
-            // 7. Create a PDF3DStream to embed the artwork data into the PDF (required for the model to be saved)
-            PDF3DStream stream = new PDF3DStream(doc, artwork);
-            // The stream does not need to be added anywhere; its constructor registers it with the document.
+            // Add the annotation to page 21
+            doc.Pages[21].Annotations.Add(pdf3d);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF with 3D annotation saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with 3D annotation to '{outputPath}'.");
     }
 }

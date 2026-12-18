@@ -1,9 +1,9 @@
 // Add Popup Annotation Linked to Text Annotation
 //
-// The example opens an existing PDF, creates a TextAnnotation on page 2, adds a PopupAnnotation
-// linked to it, and saves the modified document.
+// The example opens an existing PDF, creates a TextAnnotation on page two, adds a PopupAnnotation,
+// links the popup to the text annotation, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,27 +26,41 @@ class Program
         // Open the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Page indexing in Aspose.Pdf is 1‑based; get page 2
+            // Ensure the document has at least two pages
+            if (doc.Pages.Count < 2)
+            {
+                Console.Error.WriteLine("The document does not contain a second page.");
+                return;
+            }
+
+            // Get page 2 (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[2];
 
-            // Create a TextAnnotation on page 2
+            // Define the rectangle for the TextAnnotation (coordinates: llx, lly, urx, ury)
             Aspose.Pdf.Rectangle textRect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-            TextAnnotation textAnn = new TextAnnotation(page, textRect)
+
+            // Create the TextAnnotation and set its properties
+            TextAnnotation textAnno = new TextAnnotation(page, textRect)
             {
-                Title    = "Sample Note",
-                Contents = "This is a linked text annotation."
+                Title    = "Note Title",
+                Contents = "This is the linked text annotation.",
+                Open     = true,
+                Icon     = TextIcon.Comment
             };
 
-            // Create a PopupAnnotation that will be linked to the TextAnnotation
-            Aspose.Pdf.Rectangle popupRect = new Aspose.Pdf.Rectangle(120, 480, 280, 460);
-            PopupAnnotation popupAnn = new PopupAnnotation(page, popupRect);
+            // Define the rectangle for the PopupAnnotation (where the popup will appear)
+            Aspose.Pdf.Rectangle popupRect = new Aspose.Pdf.Rectangle(120, 560, 380, 720);
+
+            // Create the PopupAnnotation
+            PopupAnnotation popupAnno = new PopupAnnotation(page, popupRect);
 
             // Link the popup to the text annotation
-            textAnn.Popup = popupAnn;
+            textAnno.Popup = popupAnno;          // establishes the parent/child relationship
+            popupAnno.Parent = textAnno;         // optional, reinforces the link
 
             // Add both annotations to the page's annotation collection
-            page.Annotations.Add(textAnn);
-            page.Annotations.Add(popupAnn);
+            page.Annotations.Add(textAnno);
+            page.Annotations.Add(popupAnno);
 
             // Save the modified PDF
             doc.Save(outputPath);

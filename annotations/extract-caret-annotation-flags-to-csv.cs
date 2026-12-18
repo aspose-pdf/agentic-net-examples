@@ -1,9 +1,9 @@
-// Extract Caret Annotation Flags to CSV
+// Generate CSV Report of Caret Annotations in PDF
 //
-// Loads a PDF, iterates through all pages, extracts every CaretAnnotation, reads its Flags bitmask,
-// and writes the page number, annotation index and flag value to a CSV report.
+// The example loads a PDF, extracts all CaretAnnotation objects, records their flag values, and
+// writes the information to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,48 +19,41 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        try
+        // Open the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            // Prepare CSV writer
+            using (StreamWriter writer = new StreamWriter(csvReportPath))
             {
-                // Prepare CSV writer
-                using (StreamWriter csvWriter = new StreamWriter(csvReportPath, false))
+                // Write CSV header
+                writer.WriteLine("PageNumber,AnnotationIndex,Flags");
+
+                // Pages are 1‑based in Aspose.Pdf
+                for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
                 {
-                    // CSV header
-                    csvWriter.WriteLine("PageNumber,AnnotationIndex,Flags");
+                    Page page = doc.Pages[pageNum];
+                    int caretIndex = 0; // Counter for caret annotations on this page
 
-                    // Pages are 1‑based in Aspose.Pdf
-                    for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
+                    // Iterate over all annotations on the page
+                    foreach (Annotation annot in page.Annotations)
                     {
-                        Page page = pdfDoc.Pages[pageNum];
-                        int annotIndex = 0;
-
-                        // Iterate all annotations on the page
-                        foreach (Annotation annotation in page.Annotations)
+                        // Filter only CaretAnnotation instances
+                        if (annot is CaretAnnotation caretAnnot)
                         {
-                            // Filter only CaretAnnotations
-                            if (annotation is CaretAnnotation caretAnnot)
-                            {
-                                // Flags is a bitmask; output its integer value
-                                int flagsValue = (int)caretAnnot.Flags;
-                                csvWriter.WriteLine($"{pageNum},{annotIndex},{flagsValue}");
-                            }
-                            annotIndex++;
+                            caretIndex++;
+                            // Flags is an enum; output its string representation
+                            string flags = caretAnnot.Flags.ToString();
+                            writer.WriteLine($"{pageNum},{caretIndex},\"{flags}\"");
                         }
                     }
                 }
             }
+        }
 
-            Console.WriteLine($"Caret annotation report generated at '{csvReportPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Caret annotation report generated at '{csvReportPath}'.");
     }
 }

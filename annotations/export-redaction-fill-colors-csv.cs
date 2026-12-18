@@ -1,13 +1,12 @@
 // Export Redaction Annotation Fill Colors to CSV
 //
 // Loads a PDF, extracts all RedactionAnnotation objects, reads their FillColor values, and writes a
-// CSV report with page number, annotation index, and RGB components.
+// CSV report containing page number, annotation index, and RGB color.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Globalization;
 using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
@@ -16,31 +15,31 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string csvReportPath = "redaction_report.csv";
+        const string pdfPath = "input.pdf";
+        const string csvPath = "redaction_report.csv";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Open the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Open the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // Prepare the CSV file (overwrite if it exists)
-            using (StreamWriter writer = new StreamWriter(csvReportPath, false, System.Text.Encoding.UTF8))
+            // Prepare CSV file for writing
+            using (StreamWriter writer = new StreamWriter(csvPath, false))
             {
                 // Write CSV header
-                writer.WriteLine("PageNumber,AnnotationIndex,FillColorR,FillColorG,FillColorB");
+                writer.WriteLine("PageNumber,AnnotationIndex,FillColor");
 
-                // Pages are 1‑based in Aspose.Pdf
-                for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
+                // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
+                for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
                 {
-                    Page page = pdfDoc.Pages[pageNum];
+                    Page page = doc.Pages[pageNum];
                     int annotationIdx = 0;
 
-                    // Iterate through all annotations on the page
+                    // Examine each annotation on the page
                     foreach (Annotation annot in page.Annotations)
                     {
                         // Process only RedactionAnnotation instances
@@ -48,28 +47,32 @@ class Program
                         {
                             annotationIdx++;
 
-                            // FillColor is of type Aspose.Pdf.Color – convert to System.Drawing.Color to read components
-                            Aspose.Pdf.Color pdfFillColor = redaction.FillColor;
-                            System.Drawing.Color rgb = pdfFillColor != null ? pdfFillColor.ToRgb() : System.Drawing.Color.Empty;
+                            // Retrieve the FillColor (Aspose.Pdf.Color) – may be null
+                            Aspose.Pdf.Color fill = redaction.FillColor;
 
-                            double r = rgb.R; // 0‑255
-                            double g = rgb.G;
-                            double b = rgb.B;
+                            string colorString;
+                            if (fill != null)
+                            {
+                                // Convert Aspose.Pdf.Color to System.Drawing.Color to access RGB components
+                                System.Drawing.Color rgb = fill.ToRgb();
+                                int r = rgb.R;
+                                int g = rgb.G;
+                                int b = rgb.B;
+                                colorString = $"{r},{g},{b}";
+                            }
+                            else
+                            {
+                                colorString = "";
+                            }
 
-                            // Write a CSV line for this annotation
-                            writer.WriteLine(string.Format(CultureInfo.InvariantCulture,
-                                "{0},{1},{2:F3},{3:F3},{4:F3}",
-                                pageNum,
-                                annotationIdx,
-                                r,
-                                g,
-                                b));
+                            // Write CSV line for this redaction annotation
+                            writer.WriteLine($"{pageNum},{annotationIdx},{colorString}");
                         }
                     }
                 }
             }
         }
 
-        Console.WriteLine($"Redaction annotation report generated: {csvReportPath}");
+        Console.WriteLine($"Redaction annotation report saved to '{csvPath}'.");
     }
 }

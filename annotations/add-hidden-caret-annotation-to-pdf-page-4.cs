@@ -1,9 +1,9 @@
-// Add Hidden Caret Annotation to PDF Page 4
+// Add Hidden Caret Annotation to PDF Page
 //
-// Demonstrates loading a PDF with Aspose.Pdf, creating a CaretAnnotation with a subject and the
-// Hidden flag on page 4, and saving the modified document.
+// Shows how to load a PDF, create a hidden caret annotation with a subject on page 4, add it to the
+// page, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,30 +23,30 @@ class Program
             return;
         }
 
-        // Load the PDF with deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify the document has at least 4 pages (Aspose.Pdf uses 1‑based indexing)
+            // Ensure the document has at least 4 pages
             if (doc.Pages.Count < 4)
             {
-                Console.Error.WriteLine("The document contains fewer than 4 pages.");
+                Console.Error.WriteLine("The document has fewer than 4 pages.");
                 return;
             }
 
-            // Retrieve page 4
+            // Page indexing in Aspose.Pdf is 1‑based
             Page page = doc.Pages[4];
 
-            // Define the annotation rectangle (coordinates are in points)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 120, 520);
+            // Define the annotation rectangle (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 600);
 
-            // Create a CaretAnnotation with Subject and Hidden flag
+            // Create the CaretAnnotation on the specified page
             CaretAnnotation caret = new CaretAnnotation(page, rect)
             {
                 Subject = "Comment",
-                Flags   = AnnotationFlags.Hidden
+                Flags   = AnnotationFlags.Hidden   // Mark the annotation as hidden
             };
 
-            // Add the annotation to the page
+            // Add the annotation to the page's annotation collection
             page.Annotations.Add(caret);
 
             // Save the modified PDF

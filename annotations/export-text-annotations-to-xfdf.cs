@@ -1,9 +1,9 @@
-// Export Text Annotations to XFDF and Remove Them
+// Export PDF Annotations to XFDF and Delete Annotation
 //
-// The example loads a PDF, adds a text annotation, exports all text annotations to XFDF using a
-// MemoryStream, deletes the added annotation, and saves the modified PDF.
+// Loads a PDF, adds a text annotation, exports all annotations to XFDF via a MemoryStream, then
+// removes the added annotation and saves the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,26 +23,28 @@ class Program
             return;
         }
 
-        // Load the PDF document
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Add a text annotation on the first page
+            // Add a text annotation to the first page
             Page page = doc.Pages[1];
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-            TextAnnotation txtAnnot = new TextAnnotation(page, rect)
+            TextAnnotation txtAnn = new TextAnnotation(page, rect)
             {
-                Title = "Note",
-                Contents = "This is a sample annotation.",
-                Open = true,
-                Icon = TextIcon.Note
+                Title    = "Note",
+                Contents = "This is a sample text annotation.",
+                Open     = true,
+                Icon     = TextIcon.Note
             };
-            page.Annotations.Add(txtAnnot);
+            page.Annotations.Add(txtAnn);
 
-            // Export all text annotations to XFDF using a MemoryStream
+            // Export all annotations (including the one just added) to XFDF via a MemoryStream
             using (MemoryStream xfdfStream = new MemoryStream())
             {
-                // The correct API is ExportAnnotationsToXfdf; no XfdfSaveOptions class exists.
+                // Use the core API ExportAnnotationsToXfdf – no XfdfSaveOptions class exists.
                 doc.ExportAnnotationsToXfdf(xfdfStream);
+
+                // For demonstration, reset the stream position and output the XFDF as text
                 xfdfStream.Position = 0;
                 using (StreamReader reader = new StreamReader(xfdfStream))
                 {
@@ -53,13 +55,12 @@ class Program
             }
 
             // Delete the previously added annotation
-            // Use Delete(annotation) – Remove() does not guarantee removal.
-            page.Annotations.Delete(txtAnnot);
+            page.Annotations.Delete(txtAnn);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Processed PDF saved to '{outputPath}'.");
     }
 }

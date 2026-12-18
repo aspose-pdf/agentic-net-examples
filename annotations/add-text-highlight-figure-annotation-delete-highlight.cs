@@ -1,15 +1,16 @@
-// Add Text, Highlight and Figure Annotations and Delete Highlight in PDF
+// Add Text, Highlight and Figure Annotations, Then Delete Highlight
 //
-// The example loads a PDF, adds a text fragment, a highlight annotation and a square (figure)
-// annotation, then removes the highlight by its index and saves the modified document.
+// The example loads a PDF, adds accessible text, a highlight annotation and a figure element to the
+// tagged structure, then removes the highlight annotation by index and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Text;
+using Aspose.Pdf.Tagged;
 
 class Program
 {
@@ -24,49 +25,60 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Work with the first page (pages are 1‑based)
-            Page page = doc.Pages[1];
-
-            // ---------- Add a text fragment ----------
-            TextFragment tf = new TextFragment("Added accessible text");
-            tf.Position = new Position(100, 700); // coordinates in points
-            tf.TextState.FontSize = 12;
-            tf.TextState.ForegroundColor = Aspose.Pdf.Color.Black;
-            page.Paragraphs.Add(tf);
-
-            // ---------- Add a highlight annotation ----------
-            // Define the rectangle that the highlight will cover
-            Aspose.Pdf.Rectangle highlightRect = new Aspose.Pdf.Rectangle(100, 650, 300, 670);
-            HighlightAnnotation highlight = new HighlightAnnotation(page, highlightRect);
-            highlight.Color = Aspose.Pdf.Color.Yellow; // highlight color
-            page.Annotations.Add(highlight);
-
-            // Store the 1‑based index of the newly added highlight (last annotation)
-            int highlightIndex = page.Annotations.Count; // AnnotationCollection is 1‑based
-
-            // ---------- Add a figure‑like annotation (using SquareAnnotation) ----------
-            // Rectangle for the figure (image placeholder)
-            Aspose.Pdf.Rectangle figureRect = new Aspose.Pdf.Rectangle(100, 500, 300, 620);
-            SquareAnnotation figure = new SquareAnnotation(page, figureRect);
-            // Use Contents to store the description (alternative text) for the figure annotation
-            figure.Contents = "Description of the figure annotation";
-            page.Annotations.Add(figure);
-
-            // ---------- Delete the highlight annotation by its index ----------
-            // Ensure the index is within bounds and the annotation is a HighlightAnnotation
-            if (highlightIndex >= 1 && highlightIndex <= page.Annotations.Count &&
-                page.Annotations[highlightIndex] is HighlightAnnotation)
+            using (Document doc = new Document(inputPath))
             {
-                page.Annotations.Delete(highlightIndex);
+                // Add text to the first page
+                Page page = doc.Pages[1];
+                TextFragment tf = new TextFragment("Added accessible text.");
+                tf.Position = new Position(100, 700);
+                page.Paragraphs.Add(tf);
+
+                // Add a highlight annotation
+                Aspose.Pdf.Rectangle highlightRect = new Aspose.Pdf.Rectangle(100, 650, 300, 670);
+                HighlightAnnotation highlight = new HighlightAnnotation(page, highlightRect)
+                {
+                    Color = Aspose.Pdf.Color.Yellow
+                };
+                page.Annotations.Add(highlight);
+
+                // Add a figure element to the tagged structure (if the PDF is tagged)
+                if (doc.TaggedContent != null)
+                {
+                    ITaggedContent tagged = doc.TaggedContent;
+                    // Use dynamic to avoid compile‑time dependency on StructureElement / FigureElement types
+                    dynamic root = tagged.RootElement;
+                    dynamic figure = tagged.CreateFigureElement();
+                    figure.AlternativeText = "Sample figure description.";
+                    root.AppendChild(figure);
+                }
+
+                // Delete the first highlight annotation by index
+                int highlightIndex = -1;
+                for (int i = 0; i < page.Annotations.Count; i++)
+                {
+                    if (page.Annotations[i] is HighlightAnnotation)
+                    {
+                        highlightIndex = i;
+                        break;
+                    }
+                }
+                if (highlightIndex >= 0)
+                {
+                    var annToRemove = page.Annotations[highlightIndex];
+                    page.Annotations.Remove(annToRemove);
+                }
+
+                // Save the modified PDF
+                doc.Save(outputPath);
             }
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+            Console.WriteLine($"PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF processed and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

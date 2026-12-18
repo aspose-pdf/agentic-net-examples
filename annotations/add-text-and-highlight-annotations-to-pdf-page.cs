@@ -1,9 +1,9 @@
 // Add Text and Highlight Annotations to a PDF Page
 //
-// Shows how to load a PDF with Aspose.Pdf, add a text annotation and a highlight annotation to page
-// 8, and save the modified document.
+// Demonstrates loading a PDF, adding a text annotation and a highlight annotation to page 8, and
+// saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string outputPath = "output_annotated.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -26,41 +26,52 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify that page 8 exists (Aspose.Pdf uses 1‑based indexing)
+            // Ensure the document has at least 8 pages
             if (doc.Pages.Count < 8)
             {
                 Console.Error.WriteLine("The document has fewer than 8 pages.");
                 return;
             }
 
+            // Get page 8 (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[8];
 
-            // ----- Add a Text Annotation -----
-            // Rectangle coordinates: lower‑left x, lower‑left y, upper‑right x, upper‑right y
-            Aspose.Pdf.Rectangle textRect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-            TextAnnotation textAnn = new TextAnnotation(page, textRect)
+            // ---------- Add a Text Annotation ----------
+            // Define the rectangle where the annotation will appear
+            Rectangle textRect = new Rectangle(100, 500, 300, 550);
+            TextAnnotation textAnno = new TextAnnotation(page, textRect)
             {
                 Title = "Note",
-                Contents = "This is a text annotation.",
+                Contents = "This is a text annotation added by Aspose.Pdf.",
                 Open = true,
-                Icon = TextIcon.Note
+                Icon = TextIcon.Note,
+                // Use Aspose.Pdf.Color for cross‑platform compatibility
+                Color = Color.Yellow
             };
-            page.Annotations.Add(textAnn);
+            page.Annotations.Add(textAnno);
 
-            // ----- Add a Highlight Annotation -----
-            // Define the area to be highlighted
-            Aspose.Pdf.Rectangle highlightRect = new Aspose.Pdf.Rectangle(100, 400, 300, 420);
-            HighlightAnnotation highlightAnn = new HighlightAnnotation(page, highlightRect)
+            // ---------- Add a Highlight Annotation ----------
+            // Define the rectangle covering the text to be highlighted
+            Rectangle highlightRect = new Rectangle(100, 400, 300, 420);
+            HighlightAnnotation highlightAnno = new HighlightAnnotation(page, highlightRect)
             {
-                // Set the highlight color (using Aspose.Pdf.Color)
-                Color = Aspose.Pdf.Color.Yellow
+                // Set the highlight color (solid yellow)
+                Color = Color.Yellow
             };
-            page.Annotations.Add(highlightAnn);
+            // Define the quad points for the highlighted area (required for proper rendering)
+            highlightAnno.QuadPoints = new Point[]
+            {
+                new Point(100, 420), // top‑left
+                new Point(300, 420), // top‑right
+                new Point(300, 400), // bottom‑right
+                new Point(100, 400)  // bottom‑left
+            };
+            page.Annotations.Add(highlightAnno);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Annotations added and saved to '{outputPath}'.");
+        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
     }
 }

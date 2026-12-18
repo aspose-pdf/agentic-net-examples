@@ -1,14 +1,14 @@
-// Summarize Annotation Titles on Page 3
+// Summarize Annotation Titles on Page Three
 //
-// Loads a PDF, extracts the Title property from all markup annotations on the third page, creates a
-// FreeTextAnnotation containing those titles, and saves the updated document.
+// The example extracts the Title property from all TextAnnotation objects on page three of a PDF,
+// concatenates them, and adds the result as a FreeTextAnnotation summary on the same page.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
-using System.Drawing;
+using System.Drawing; // for System.Drawing.Color used in DefaultAppearance
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -25,52 +25,64 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least three pages (1‑based indexing)
-            if (doc.Pages.Count < 3)
+            // Page indexing in Aspose.Pdf is 1‑based
+            const int targetPageNumber = 3;
+            if (doc.Pages.Count < targetPageNumber)
             {
-                Console.Error.WriteLine("Document contains fewer than 3 pages.");
+                Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages.");
                 return;
             }
 
-            // Get page three
-            Page pageThree = doc.Pages[3];
+            Page pageThree = doc.Pages[targetPageNumber];
 
-            // Gather titles from all markup annotations on page three
-            StringBuilder titles = new StringBuilder();
-            foreach (Annotation annot in pageThree.Annotations)
+            // Collect titles from all TextAnnotation objects on page three
+            StringBuilder titlesBuilder = new StringBuilder();
+            foreach (Annotation annotation in pageThree.Annotations)
             {
-                if (annot is MarkupAnnotation markup && !string.IsNullOrEmpty(markup.Title))
+                if (annotation is TextAnnotation textAnno)
                 {
-                    if (titles.Length > 0) titles.AppendLine();
-                    titles.Append(markup.Title);
+                    // Title may be null; skip empty titles
+                    if (!string.IsNullOrEmpty(textAnno.Title))
+                    {
+                        titlesBuilder.AppendLine(textAnno.Title);
+                    }
                 }
             }
 
-            // Create a FreeTextAnnotation summarising the collected titles
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(50, 750, 550, 800);
-            // DefaultAppearance expects System.Drawing.Color
+            // Prepare the summary text
+            string summaryText = titlesBuilder.Length > 0
+                ? titlesBuilder.ToString().TrimEnd()
+                : "No annotation titles found on page 3.";
+
+            // Define a rectangle for the FreeTextAnnotation (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(50, 700, 550, 800);
+
+            // Build the required DefaultAppearance (font name, size, System.Drawing.Color)
             DefaultAppearance appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
 
-            FreeTextAnnotation summary = new FreeTextAnnotation(pageThree, rect, appearance)
+            // Create the FreeTextAnnotation with the correct constructor
+            FreeTextAnnotation summaryAnno = new FreeTextAnnotation(pageThree, rect, appearance)
             {
-                Title = "Summary of Annotation Titles",
-                Contents = titles.ToString(),
-                Justification = Justification.Left,
-                Color = Aspose.Pdf.Color.LightGray
+                Contents = summaryText,
+                // Background colour is the inherited Color property
+                Color = Aspose.Pdf.Color.LightGray,
+                // Make the annotation visible when the document is opened
+                Flags = AnnotationFlags.Print
             };
 
-            // Border.Width is an integer; set it after the annotation is created
-            summary.Border = new Border(summary) { Width = 1 };
+            // Set the border – Border requires the parent annotation in its ctor and has no Color property
+            summaryAnno.Border = new Border(summaryAnno) { Width = 1 };
 
-            // Add the summary annotation to page three
-            pageThree.Annotations.Add(summary);
+            // Add the new annotation to page three
+            pageThree.Annotations.Add(summaryAnno);
 
-            // Save the modified PDF
+            // Save the modified document
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Annotations summary saved to '{outputPath}'.");
     }
 }

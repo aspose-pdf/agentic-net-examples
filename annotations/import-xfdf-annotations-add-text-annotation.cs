@@ -1,63 +1,77 @@
-// Import XFDF Annotations and Add Text Annotation to PDF
+// Add and Import PDF Annotations Using XFDF
 //
-// The example loads a PDF, adds a manual text annotation, imports additional annotations from an
-// XFDF string via a MemoryStream, and saves the updated document.
+// Demonstrates how to programmatically add a text annotation to a PDF, import additional
+// annotations from an XFDF string via a MemoryStream, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "output.pdf";
+        const string inputPdfPath  = "input.pdf";
+        const string outputPdfPath = "output.pdf";
 
-        // Example XFDF content (could be loaded from a file or other source)
-        string xfdfContent = @"<?xml version='1.0' encoding='UTF-8'?>
-<xfdf xmlns='http://ns.adobe.com/xfdf/' xml:space='preserve'>
+        // Example XFDF content (normally this would come from elsewhere)
+        const string xfdfContent = @"<?xml version=""1.0"" encoding=""UTF-8""?>
+<xfdf xmlns=""http://ns.adobe.com/xfdf/"" xml:space=""preserve"">
   <annots>
-    <text page='1' rect='100,500,200,550' contents='XFDF imported note' />
+    <text page=""1"" rect=""100,500,300,550"" title=""XFDF Note"" contents=""Imported via XFDF""/>
   </annots>
 </xfdf>";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Add a manual text annotation to the first page
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 550);
-            TextAnnotation manualAnnotation = new TextAnnotation(doc.Pages[1], rect)
-            {
-                Title = "Manual Note",
-                Contents = "This annotation was added programmatically.",
-                Open = true,
-                Icon = TextIcon.Note
-            };
-            doc.Pages[1].Annotations.Add(manualAnnotation);
+            // -------------------------------------------------
+            // 1. Add an extra annotation programmatically
+            // -------------------------------------------------
+            // Choose the first page (pages are 1‑based)
+            Page page = doc.Pages[1];
 
-            // Import additional annotations from XFDF via a MemoryStream
+            // Define the annotation rectangle (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+
+            // Create a text annotation
+            TextAnnotation extraAnnotation = new TextAnnotation(page, rect)
+            {
+                Title    = "Extra Note",
+                Contents = "This annotation was added by code.",
+                Open     = true,
+                Icon     = TextIcon.Note
+            };
+
+            // Add the annotation to the page
+            page.Annotations.Add(extraAnnotation);
+
+            // -------------------------------------------------
+            // 2. Import additional annotations from XFDF via MemoryStream
+            // -------------------------------------------------
+            // Convert the XFDF string to a UTF‑8 byte array and wrap it in a MemoryStream
             using (MemoryStream xfdfStream = new MemoryStream(Encoding.UTF8.GetBytes(xfdfContent)))
             {
-                // Core API method to import XFDF annotations
+                // ImportAnnotationsFromXfdf reads XFDF from the provided stream and merges the annotations
                 doc.ImportAnnotationsFromXfdf(xfdfStream);
             }
 
-            // Save the updated PDF
-            doc.Save(outputPdf);
+            // -------------------------------------------------
+            // 3. Save the modified PDF
+            // -------------------------------------------------
+            doc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"PDF saved with annotations to '{outputPdf}'.");
+        Console.WriteLine($"PDF saved with annotations to '{outputPdfPath}'.");
     }
 }

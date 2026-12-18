@@ -1,9 +1,9 @@
 // Add, Retrieve, and Delete Sticky Note Annotation in PDF
 //
-// Shows how to load a PDF, add a text (sticky note) annotation, read its contents, remove it, and
-// save the updated document.
+// Demonstrates loading a PDF, adding a TextAnnotation (sticky note), reading its contents, removing
+// it, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,38 +23,46 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Work with the first page (pages are 1‑based)
-            Page page = doc.Pages[1];
-
-            // Define the annotation rectangle (lower‑left x/y, upper‑right x/y)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 550);
-
-            // Create a sticky note (text annotation)
-            TextAnnotation sticky = new TextAnnotation(page, rect)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                Title    = "Note",
-                Contents = "This is a sticky annotation.",
-                Open     = true,
-                Icon     = TextIcon.Comment   // visual icon for the sticky note
-            };
+                // Choose the first page (pages are 1‑based)
+                Page page = doc.Pages[1];
 
-            // Add the annotation to the page
-            page.Annotations.Add(sticky);
+                // Define the rectangle where the sticky note will appear
+                // Fully qualified to avoid ambiguity with System.Drawing.Rectangle
+                Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 700, 200, 750);
 
-            // Retrieve the annotation we just added (first annotation, collection is 1‑based)
-            Annotation retrieved = page.Annotations[1];
-            Console.WriteLine($"Retrieved annotation contents: {retrieved.Contents}");
+                // Create a TextAnnotation (sticky note) and set its properties
+                TextAnnotation sticky = new TextAnnotation(page, rect)
+                {
+                    Title    = "Note Title",
+                    Contents = "This is the sticky annotation content.",
+                    Open     = true,                     // show the note open by default
+                    Icon     = TextIcon.Comment          // typical sticky note icon
+                };
 
-            // Delete the annotation (by its index)
-            page.Annotations.Delete(1);
+                // Add the annotation to the page
+                page.Annotations.Add(sticky);
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+                // Retrieve the annotation we just added (first annotation on the page)
+                Annotation retrieved = page.Annotations[1]; // collection is 1‑based
+                Console.WriteLine($"Retrieved annotation contents: {retrieved.Contents}");
+
+                // Delete the annotation from the page
+                page.Annotations.Delete(1); // remove the first annotation
+
+                // Save the modified PDF
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"Processed PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Processed PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

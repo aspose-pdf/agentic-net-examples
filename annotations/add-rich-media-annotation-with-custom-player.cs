@@ -1,13 +1,12 @@
 // Add Rich Media Annotation with Custom Player to PDF
 //
-// Shows how to place a RichMediaAnnotation on a specific PDF page and attach a custom SWF player,
-// using reflection to handle version differences.
+// Demonstrates loading a PDF, creating a RichMediaAnnotation on page 3, assigning a custom SWF
+// player stream, updating the annotation, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Reflection;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -15,103 +14,59 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
-        const string playerPath = "customPlayer.swf";
+        const string inputPdfPath  = "input.pdf";
+        const string outputPdfPath = "output.pdf";
+        const string playerPath    = "customPlayer.swf"; // path to the custom player file
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
+
         if (!File.Exists(playerPath))
         {
             Console.Error.WriteLine($"Custom player file not found: {playerPath}");
             return;
         }
 
-        using (Document doc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Ensure the document has at least three pages (1‑based indexing)
+            // Ensure the document has at least 3 pages
             if (doc.Pages.Count < 3)
             {
-                Console.Error.WriteLine("Document contains fewer than 3 pages.");
+                Console.Error.WriteLine("The PDF does not contain a third page.");
                 return;
             }
 
-            // Get page 3
+            // Page indexing in Aspose.Pdf is 1‑based
             Page page = doc.Pages[3];
 
-            // Define the annotation rectangle (llx, lly, urx, ury)
-            var rect = new Aspose.Pdf.Rectangle(100, 500, 400, 800);
+            // Define the rectangle where the RichMedia annotation will appear
+            // Fully qualified to avoid ambiguity with System.Drawing.Rectangle
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 400, 800);
 
-            // Create the RichMediaAnnotation
-            var richMedia = new RichMediaAnnotation(page, rect);
+            // Create the RichMedia annotation
+            RichMediaAnnotation richMedia = new RichMediaAnnotation(page, rect);
 
-            // -----------------------------------------------------------------
-            // The RichMediaContent, RichMediaConfiguration and related types are
-            // only available in newer Aspose.Pdf releases. To keep the code
-            // compilable with older versions we use reflection to access them at
-            // runtime. If the types are not present we simply add the annotation
-            // without attaching a custom player.
-            // -----------------------------------------------------------------
-            try
+            // Assign the custom player stream (e.g., a SWF file)
+            using (FileStream playerStream = File.OpenRead(playerPath))
             {
-                // Load the RichMediaContent type
-                Type richMediaContentType = Type.GetType("Aspose.Pdf.Annotations.RichMediaContent, Aspose.Pdf");
-                Type richMediaConfigType = Type.GetType("Aspose.Pdf.Annotations.RichMediaConfiguration, Aspose.Pdf");
-                Type configEnumType = Type.GetType("Aspose.Pdf.Annotations.RichMediaConfigurationType, Aspose.Pdf");
+                // The CustomPlayer property expects a Stream
+                richMedia.CustomPlayer = playerStream;
 
-                if (richMediaContentType != null && richMediaConfigType != null && configEnumType != null)
-                {
-                    // Create instances
-                    object richMediaContent = Activator.CreateInstance(richMediaContentType);
-                    object config = Activator.CreateInstance(richMediaConfigType);
+                // Update the annotation to apply the changes
+                richMedia.Update();
 
-                    // Set configuration type to Custom
-                    PropertyInfo typeProp = richMediaConfigType.GetProperty("Type");
-                    if (typeProp != null)
-                    {
-                        object customEnum = Enum.Parse(configEnumType, "Custom");
-                        typeProp.SetValue(config, customEnum);
-                    }
-
-                    // Assign the custom player stream
-                    PropertyInfo playerProp = richMediaConfigType.GetProperty("CustomPlayer");
-                    if (playerProp != null)
-                    {
-                        using (FileStream playerStream = File.OpenRead(playerPath))
-                        {
-                            playerProp.SetValue(config, playerStream);
-                        }
-                    }
-
-                    // Add the configuration to the content's Configurations collection
-                    PropertyInfo configsProp = richMediaContentType.GetProperty("Configurations");
-                    var configsList = configsProp?.GetValue(richMediaContent) as System.Collections.IList;
-                    configsList?.Add(config);
-
-                    // Attach the content to the annotation
-                    PropertyInfo contentProp = typeof(RichMediaAnnotation).GetProperty("RichMediaContent");
-                    contentProp?.SetValue(richMedia, richMediaContent);
-                }
+                // Add the annotation to the page's annotation collection
+                page.Annotations.Add(richMedia);
             }
-            catch (Exception ex)
-            {
-                // If anything goes wrong we fall back to a plain annotation.
-                Console.Error.WriteLine($"Rich media setup failed: {ex.Message}");
-            }
-
-            // Update the annotation (required before adding to the page)
-            richMedia.Update();
-
-            // Add the annotation to the page
-            page.Annotations.Add(richMedia);
 
             // Save the modified PDF
-            doc.Save(outputPath);
+            doc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"RichMediaAnnotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"RichMedia annotation added and PDF saved to '{outputPdfPath}'.");
     }
 }

@@ -1,14 +1,14 @@
-// Enumerate Annotations on a PDF Page
+// Set Default View Index for PDF3D Annotation
 //
-// Loads a PDF, verifies it has at least 14 pages, accesses page 14, iterates over any annotations
-// on that page, and saves the (unchanged) document.
+// Loads a PDF, finds a PDF3DAnnotation on page 14, sets its DefaultViewIndex to 2, and saves the
+// updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // Annotation base class lives here
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -26,24 +26,28 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Page indices are 1‑based; page 14 is accessed via Pages[14]
-            if (doc.Pages.Count < 14)
+            // Aspose.Pdf uses 1‑based page indexing
+            const int targetPageNumber = 14;
+            if (targetPageNumber > doc.Pages.Count)
             {
-                Console.Error.WriteLine("The document has fewer than 14 pages.");
+                Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages.");
                 return;
             }
 
-            Page page = doc.Pages[14];
+            Page page = doc.Pages[targetPageNumber];
 
-            // Aspose.Pdf does not provide a Pdf3DAnnotation class – 3D annotations are not supported.
-            // Therefore we cannot set a DefaultViewIndex. The code below simply demonstrates how to
-            // enumerate existing annotations on the page (if any) using the common Annotation base class.
+            // Find the first PDF3DAnnotation on the page and set its DefaultViewIndex
             foreach (Annotation annot in page.Annotations)
             {
-                Console.WriteLine($"Found annotation of type {annot.AnnotationType}");
+                if (annot is PDF3DAnnotation pdf3DAnnot)
+                {
+                    // Set the default view index to 2 (zero‑based index as per API)
+                    pdf3DAnnot.SetDefaultViewIndex(2);
+                    break; // Assuming only one such annotation needs to be modified
+                }
             }
 
-            // Save the (unchanged) PDF
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

@@ -1,9 +1,9 @@
-// Copy Annotation from Page 3 to Page 6
+// Duplicate PDF Annotation by Index to Another Page
 //
-// The example loads a PDF, retrieves an annotation by its index on page three, duplicates its
-// contents onto page six (handling TextAnnotation specially), and saves the modified document.
+// Loads a PDF, retrieves an annotation from a specified page by its zero‑based index, creates a
+// copy on a different page, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,6 +16,9 @@ class Program
     {
         const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
+        const int sourcePageNumber = 3;   // page to read annotation from (1‑based)
+        const int targetPageNumber = 6;   // page to duplicate annotation onto (1‑based)
+        const int annotationIndex   = 0;  // zero‑based index within the source page's Annotations collection
 
         if (!File.Exists(inputPath))
         {
@@ -23,66 +26,78 @@ class Program
             return;
         }
 
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Ensure the document has at least six pages.
-            if (doc.Pages.Count < 6)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine("Document must contain at least 6 pages.");
-                return;
+                // Validate page numbers
+                if (doc.Pages.Count < Math.Max(sourcePageNumber, targetPageNumber))
+                {
+                    Console.Error.WriteLine("Document does not contain the required pages.");
+                    return;
+                }
+
+                Page sourcePage = doc.Pages[sourcePageNumber];
+                Page targetPage = doc.Pages[targetPageNumber];
+
+                // Ensure the source page has enough annotations
+                if (sourcePage.Annotations.Count <= annotationIndex)
+                {
+                    Console.Error.WriteLine($"Annotation index {annotationIndex} out of range on page {sourcePageNumber}.");
+                    return;
+                }
+
+                // Retrieve the annotation from the source page
+                Annotation srcAnnotation = sourcePage.Annotations[annotationIndex];
+
+                // Duplicate based on the concrete annotation type.
+                // Here we handle TextAnnotation explicitly; other types can be added similarly.
+                if (srcAnnotation is TextAnnotation textAnno)
+                {
+                    // Create a new TextAnnotation on the target page with the same rectangle
+                    TextAnnotation dup = new TextAnnotation(targetPage, new Rectangle(
+                        textAnno.Rect.LLX, textAnno.Rect.LLY,
+                        textAnno.Rect.URX, textAnno.Rect.URY));
+
+                    // Copy common properties
+                    dup.Title    = textAnno.Title;
+                    dup.Contents = textAnno.Contents;
+                    dup.Open     = textAnno.Open;
+                    dup.Icon     = textAnno.Icon;
+                    dup.Color    = textAnno.Color;
+                    dup.Border   = textAnno.Border;
+
+                    // Add the duplicated annotation to the target page
+                    targetPage.Annotations.Add(dup);
+                }
+                else
+                {
+                    // For other annotation types, create a generic copy using the base class constructor
+                    // Most annotation types have a constructor (Page, Rectangle). We reuse the rectangle.
+                    Annotation dup = (Annotation)Activator.CreateInstance(
+                        srcAnnotation.GetType(),
+                        targetPage,
+                        new Rectangle(
+                            srcAnnotation.Rect.LLX, srcAnnotation.Rect.LLY,
+                            srcAnnotation.Rect.URX, srcAnnotation.Rect.URY));
+
+                    // Copy properties that exist on the base Annotation class
+                    dup.Color  = srcAnnotation.Color;
+                    dup.Border = srcAnnotation.Border;
+
+                    // Add the duplicated annotation
+                    targetPage.Annotations.Add(dup);
+                }
+
+                // Save the modified PDF
+                doc.Save(outputPath);
+                Console.WriteLine($"Annotation duplicated and saved to '{outputPath}'.");
             }
-
-            // Page 3 (Aspose.Pdf uses 1‑based indexing).
-            Page sourcePage = doc.Pages[3];
-
-            // Index of the annotation to copy (1‑based). Adjust as needed.
-            int annotationIndex = 1;
-
-            if (sourcePage.Annotations.Count < annotationIndex)
-            {
-                Console.Error.WriteLine("Annotation index out of range on page 3.");
-                return;
-            }
-
-            // Retrieve the annotation.
-            Annotation srcAnno = sourcePage.Annotations[annotationIndex];
-
-            // Page 6 – where the annotation will be duplicated.
-            Page targetPage = doc.Pages[6];
-
-            // Handle TextAnnotation explicitly; other types fall back to adding the same instance.
-            if (srcAnno is TextAnnotation textAnno)
-            {
-                // Create a new TextAnnotation with the same rectangle.
-                TextAnnotation copy = new TextAnnotation(
-                    targetPage,
-                    new Aspose.Pdf.Rectangle(
-                        textAnno.Rect.LLX,
-                        textAnno.Rect.LLY,
-                        textAnno.Rect.URX,
-                        textAnno.Rect.URY));
-
-                // Copy common properties.
-                copy.Title    = textAnno.Title;
-                copy.Contents = textAnno.Contents;
-                copy.Open     = textAnno.Open;
-                copy.Icon     = textAnno.Icon;
-                copy.Color    = textAnno.Color;
-
-                // Add the duplicated annotation to page 6.
-                targetPage.Annotations.Add(copy);
-            }
-            else
-            {
-                // For other annotation types, add the original instance to the target page.
-                // This is a simple fallback; for full cloning a specific type handler would be needed.
-                targetPage.Annotations.Add(srcAnno);
-            }
-
-            // Save the modified PDF.
-            doc.Save(outputPath);
         }
-
-        Console.WriteLine($"Duplicated annotation saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

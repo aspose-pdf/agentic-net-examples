@@ -1,9 +1,9 @@
 // Add Rich Media Annotation with Poster Image to PDF
 //
-// Demonstrates loading a PDF, creating a RichMediaAnnotation on page 3, assigning a poster image,
-// updating the annotation, and saving the modified document.
+// Demonstrates how to load a PDF, create a RichMediaAnnotation on page 3, set a poster image using
+// SetPoster, update the annotation, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,13 +14,13 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string posterPath = "poster.jpg";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
+        const string posterPath = "poster.jpg"; // image to use as poster
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
@@ -30,42 +30,42 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal.
-        using (Document doc = new Document(pdfPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 3 pages.
+            // Ensure the document has at least 3 pages
             if (doc.Pages.Count < 3)
             {
-                Console.Error.WriteLine("Document does not contain page 3.");
+                Console.Error.WriteLine("The document does not contain a third page.");
                 return;
             }
 
-            // Get page 3 (Aspose.Pdf uses 1‑based indexing).
+            // Page indexing in Aspose.Pdf is 1‑based
             Page page = doc.Pages[3];
 
-            // Define the annotation rectangle (llx, lly, urx, ury) in points.
-            // Adjust coordinates as needed.
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 700);
+            // Define the rectangle where the annotation will appear (llx, lly, urx, ury)
+            // Adjust coordinates as needed; here we place a 200x150 box at (100,500)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 650);
 
-            // Create the RichMediaAnnotation on page 3.
+            // Create the RichMediaAnnotation on the specified page and rectangle
             RichMediaAnnotation richMedia = new RichMediaAnnotation(page, rect);
 
-            // Set the poster image for the annotation. The SetPoster overload expects a Stream.
+            // Set the poster image that will be displayed before activation.
+            // SetPoster expects a Stream, so open the image file as a FileStream.
             using (FileStream posterStream = File.OpenRead(posterPath))
             {
                 richMedia.SetPoster(posterStream);
+                // Apply changes to the annotation after setting the poster.
+                richMedia.Update();
             }
 
-            // Add the annotation to the page's annotation collection.
+            // Add the annotation to the page's annotation collection
             page.Annotations.Add(richMedia);
 
-            // Update the annotation to apply changes.
-            richMedia.Update();
-
-            // Save the modified PDF.
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"RichMediaAnnotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"RichMediaAnnotation added and PDF saved to '{outputPath}'.");
     }
 }

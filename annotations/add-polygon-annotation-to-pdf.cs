@@ -1,14 +1,15 @@
 // Add Polygon Annotation to PDF
 //
-// Shows how to load a PDF, create a polygon annotation with specific vertices, set its title and
-// border color, and save the modified document.
+// Demonstrates loading a PDF, creating a polygon annotation with specified vertices, setting its
+// title, color, opacity and bounding rectangle, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Drawing; // for Point
 
 class Program
 {
@@ -23,10 +24,10 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Work with the first page (adjust if needed)
+            // Get the first page (pages are 1‑based)
             Page page = doc.Pages[1];
 
             // Define the vertices of the polygon
@@ -40,17 +41,18 @@ class Program
             // Create the polygon annotation – the constructor expects the Document and the vertices array
             PolygonAnnotation polygon = new PolygonAnnotation(doc, vertices)
             {
-                Title = "Area",
-                Color = Color.Green // Border color of the annotation
+                Title = "Area",                     // Annotation title
+                Color = Aspose.Pdf.Color.Green,      // Border color
+                Opacity = 0.5f                       // Optional: semi‑transparent fill
             };
 
-            // Set the bounding rectangle that encloses the polygon points
-            polygon.Rect = new Rectangle(100, 100, 200, 200);
+            // Set the rectangle that bounds the annotation (required for positioning)
+            polygon.Rect = new Aspose.Pdf.Rectangle(90, 90, 210, 210);
 
             // Attach the annotation to the page
             page.Annotations.Add(polygon);
 
-            // Save the modified PDF
+            // Save the modified document
             doc.Save(outputPath);
         }
 

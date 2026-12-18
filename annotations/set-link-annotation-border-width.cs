@@ -1,9 +1,9 @@
 // Set Link Annotation Border Width on Page 5
 //
-// Loads a PDF, finds the first LinkAnnotation on page 5, changes its border width to 2 points, and
-// saves the updated document.
+// Loads a PDF, finds the first LinkAnnotation on page 5, sets its border width to two points, and
+// saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,37 +23,43 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 5 pages
+            // Verify the document has at least 5 pages (pages are 1‑based)
             if (doc.Pages.Count < 5)
             {
-                Console.Error.WriteLine("The document has fewer than 5 pages.");
+                Console.Error.WriteLine("Document contains fewer than 5 pages.");
                 return;
             }
 
-            // Page indexing in Aspose.Pdf is 1‑based
             Page page5 = doc.Pages[5];
 
-            // Iterate over annotations on page 5 and find the first LinkAnnotation
+            // Locate the first LinkAnnotation on page 5
+            LinkAnnotation link = null;
             foreach (Annotation annot in page5.Annotations)
             {
-                if (annot is LinkAnnotation link)
+                if (annot is LinkAnnotation la)
                 {
-                    // Border for annotations requires the parent annotation in its constructor.
-                    // Set the border width to 2 points (solid style).
-                    link.Border = new Border(link) { Width = 2 };
-                    // Optional: set border color via the annotation's Color property.
-                    // link.Color = Color.Black;
-                    break; // Border updated; exit the loop
+                    link = la;
+                    break;
                 }
+            }
+
+            if (link == null)
+            {
+                Console.Error.WriteLine("No LinkAnnotation found on page 5.");
+            }
+            else
+            {
+                // Set the border width to 2 points. Border requires the parent annotation in its constructor.
+                link.Border = new Border(link) { Width = 2 };
             }
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved updated PDF to '{outputPath}'.");
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
 // Highlight Text on PDF Page
 //
-// Loads a PDF, searches for a specific text string on page 2, creates a yellow highlight annotation
-// over the found text, and saves the modified document.
+// Loads a PDF, searches for a specific word on page 2, adds a yellow highlight annotation to each
+// found occurrence, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,7 +17,7 @@ class Program
     {
         const string inputPath  = "input.pdf";
         const string outputPath = "highlighted.pdf";
-        const string searchText = "sample text to highlight"; // text to find on page 2
+        const string textToHighlight = "sample"; // text that should be highlighted
 
         if (!File.Exists(inputPath))
         {
@@ -35,30 +35,22 @@ class Program
                 return;
             }
 
-            // Search for the desired text on page 2
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber(searchText);
-            doc.Pages[2].Accept(absorber);
+            // Page indexing is 1‑based
+            Page page = doc.Pages[2];
 
-            // If the text is not found, exit gracefully
-            if (absorber.TextFragments.Count == 0)
+            // Search for the target text on page 2
+            TextFragmentAbsorber absorber = new TextFragmentAbsorber(textToHighlight);
+            absorber.TextSearchOptions = new TextSearchOptions(true); // case‑insensitive
+            page.Accept(absorber);
+
+            // Add a highlight annotation for each found fragment
+            foreach (TextFragment fragment in absorber.TextFragments)
             {
-                Console.Error.WriteLine($"Text \"{searchText}\" not found on page 2.");
-                return;
+                // The fragment's rectangle defines the area to highlight
+                HighlightAnnotation highlight = new HighlightAnnotation(page, fragment.Rectangle);
+                highlight.Color = Aspose.Pdf.Color.Yellow; // cross‑platform color
+                page.Annotations.Add(highlight);
             }
-
-            // Use the first occurrence's rectangle for the highlight annotation
-            TextFragment fragment = absorber.TextFragments[1];
-            Aspose.Pdf.Rectangle rect = fragment.Rectangle;
-
-            // Create a highlight annotation with the found rectangle
-            HighlightAnnotation highlight = new HighlightAnnotation(doc.Pages[2], rect)
-            {
-                // Set the highlight color (yellow is typical)
-                Color = Aspose.Pdf.Color.Yellow
-            };
-
-            // Add the annotation to the page
-            doc.Pages[2].Annotations.Add(highlight);
 
             // Save the modified PDF
             doc.Save(outputPath);

@@ -1,14 +1,14 @@
 // Add HTTPS Link Annotation to PDF
 //
-// Demonstrates loading a PDF, creating a LinkAnnotation with a GoToURIAction that points to a
-// secure HTTPS URL, and saving the updated document.
+// Shows how to load a PDF, create a LinkAnnotation with a GoToURIAction that points to a secure
+// HTTPS URL, add it to a page, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // Actions and annotation types live here
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -24,20 +24,20 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Use the first page; change index if needed
+            // Choose the page to place the annotation (first page in this example)
             Page page = doc.Pages[1];
 
-            // Define the clickable area (lower-left x, lower-left y, upper-right x, upper-right y)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+            // Define the rectangle area for the link annotation (coordinates in points)
+            Rectangle rect = new Rectangle(100, 700, 300, 720);
 
-            // Create the link annotation first
-            LinkAnnotation link = new LinkAnnotation(page, rect);
-            // Assign its properties after construction
-            link.Action = new GoToURIAction(uri);
-            link.Color = Aspose.Pdf.Color.Blue;
-            link.Border = new Border(link) { Width = 1 };
+            // Create a LinkAnnotation with a GoToURIAction pointing to the HTTPS site
+            LinkAnnotation link = new LinkAnnotation(page, rect)
+            {
+                Action = new GoToURIAction(uri)
+            };
 
             // Add the annotation to the page's annotation collection
             page.Annotations.Add(link);

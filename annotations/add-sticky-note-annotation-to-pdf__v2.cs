@@ -3,7 +3,7 @@
 // Demonstrates loading a PDF, creating a sticky‑note (text) annotation on a specific page, and
 // saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,9 @@ class Program
     {
         const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
-        const int    pageNumber = 5; // 1‑based page index
+        const int    pageNumber = 5;               // 1‑based page index
+        const string noteTitle   = "Review Note";
+        const string noteText    = "Please check this section.";
 
         if (!File.Exists(inputPath))
         {
@@ -30,22 +32,23 @@ class Program
             // Ensure the requested page exists
             if (pageNumber < 1 || pageNumber > doc.Pages.Count)
             {
-                Console.Error.WriteLine($"Page {pageNumber} does not exist. Document has {doc.Pages.Count} pages.");
+                Console.Error.WriteLine($"Page {pageNumber} is out of range. Document has {doc.Pages.Count} pages.");
                 return;
             }
 
-            // Create a sticky note (text annotation) on the specified page
             Page page = doc.Pages[pageNumber];
 
-            // Define the annotation rectangle (llx, lly, urx, ury)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 550);
+            // Define the rectangle where the sticky note will appear (coordinates in points)
+            // Fully qualified to avoid ambiguity with System.Drawing.Rectangle
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 700, 150, 750);
 
+            // Create a text (sticky) annotation
             TextAnnotation sticky = new TextAnnotation(page, rect)
             {
-                Title    = "Note",
-                Contents = "This is a sticky annotation added on page 5.",
-                Open     = true,                     // open by default
-                Icon     = TextIcon.Note               // sticky‑note icon
+                Title    = noteTitle,
+                Contents = noteText,
+                Open     = true,                     // open by default when the PDF is opened
+                Icon     = TextIcon.Note               // standard sticky‑note icon
             };
 
             // Add the annotation to the page
@@ -55,6 +58,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Sticky annotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"Sticky annotation added on page {pageNumber} and saved to '{outputPath}'.");
     }
 }

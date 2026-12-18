@@ -1,13 +1,13 @@
 // Add Rich Media Annotation to PDF Page
 //
-// Shows how to load a PDF, create a RichMediaAnnotation on page 16, attach a SWF media file and a
-// poster image using reflection for version‑agnostic support, and save the modified document.
+// Shows how to load a PDF, create a RichMediaAnnotation on page 16, embed a media file and poster
+// image (using reflection for version compatibility), update the annotation, and save the modified
+// document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Reflection;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -17,8 +17,8 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const string mediaPath = "media.swf";   // Rich media file
-        const string posterPath = "poster.jpg"; // Poster image
+        const string mediaPath = "media.swf";   // path to the rich media file (e.g., SWF, MP4)
+        const string posterPath = "poster.png"; // path to the poster image
 
         if (!File.Exists(inputPath))
         {
@@ -39,116 +39,59 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 16 pages (1‑based indexing)
+            // Ensure the document has at least 16 pages
             if (doc.Pages.Count < 16)
             {
-                Console.Error.WriteLine("The PDF does not contain page 16.");
+                Console.Error.WriteLine("The document does not contain page 16.");
                 return;
             }
 
-            // Get page 16
-            Page page = doc.Pages[16];
+            // Define the rectangle where the annotation will appear (llx, lly, urx, ury)
+            var rect = new Aspose.Pdf.Rectangle(100, 500, 300, 700);
 
-            // Define the annotation rectangle (fully qualified to avoid ambiguity)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 600);
+            // Create a RichMediaAnnotation on page 16
+            var richMedia = new RichMediaAnnotation(doc.Pages[16], rect);
 
-            // Create the RichMediaAnnotation on the specified page
-            RichMediaAnnotation richMedia = new RichMediaAnnotation(page, rect);
-
-            // -----------------------------------------------------------------
-            // Attach rich‑media content using reflection.
-            // The RichMediaContent, RichMediaConfiguration and RichMediaAsset
-            // classes are not present in older Aspose.Pdf versions.  By using
-            // reflection we keep the code compilable on all supported versions
-            // while still taking advantage of the feature when it is available.
-            // -----------------------------------------------------------------
-            try
+            // ---------- Attach rich‑media content (if the API version supports it) ----------
+            var richMediaContentType = Type.GetType("Aspose.Pdf.Annotations.RichMediaContent, Aspose.Pdf");
+            if (richMediaContentType != null)
             {
-                // Look for the RichMediaContent type
-                Type richMediaContentType = Type.GetType("Aspose.Pdf.Annotations.RichMediaContent, Aspose.Pdf");
-                if (richMediaContentType != null)
-                {
-                    // Create an instance of RichMediaContent
-                    object richMediaContent = Activator.CreateInstance(richMediaContentType);
-
-                    // The newer API uses a RichMediaConfiguration that holds assets.
-                    // We try to locate the configuration type and the AddAsset method.
-                    Type configType = Type.GetType("Aspose.Pdf.Annotations.RichMediaConfiguration, Aspose.Pdf");
-                    if (configType != null)
-                    {
-                        object configInstance = Activator.CreateInstance(configType);
-
-                        // Locate the RichMediaAsset type and its constructor that accepts a file path.
-                        Type assetType = Type.GetType("Aspose.Pdf.Annotations.RichMediaAsset, Aspose.Pdf");
-                        if (assetType != null)
-                        {
-                            // Create the asset (media file)
-                            object assetInstance = Activator.CreateInstance(assetType, mediaPath);
-
-                            // Call config.AddAsset(assetInstance)
-                            MethodInfo addAssetMethod = configType.GetMethod("AddAsset", new[] { assetType });
-                            addAssetMethod?.Invoke(configInstance, new[] { assetInstance });
-                        }
-                        else
-                        {
-                            // Fallback: older versions expose a simple AddFile(string) method on RichMediaContent.
-                            MethodInfo addFileMethod = richMediaContentType.GetMethod("AddFile", new[] { typeof(string) });
-                            addFileMethod?.Invoke(richMediaContent, new object[] { mediaPath });
-                        }
-
-                        // Assign the configuration to the content (property "Configuration")
-                        PropertyInfo configProp = richMediaContentType.GetProperty("Configuration");
-                        configProp?.SetValue(richMediaContent, configInstance);
-                    }
-                    else
-                    {
-                        // Very old versions: just add the file directly.
-                        MethodInfo addFileMethod = richMediaContentType.GetMethod("AddFile", new[] { typeof(string) });
-                        addFileMethod?.Invoke(richMediaContent, new object[] { mediaPath });
-                    }
-
-                    // Finally, set the RichMediaContent property on the annotation.
-                    PropertyInfo contentProp = typeof(RichMediaAnnotation).GetProperty("RichMediaContent");
-                    contentProp?.SetValue(richMedia, richMediaContent);
-                }
-                else
-                {
-                    Console.Error.WriteLine("RichMediaContent type not found – media will not be attached, but annotation will be created.");
-                }
+                // Create an instance of RichMediaContent
+                var richMediaContent = Activator.CreateInstance(richMediaContentType);
+                // Call AddFile(string) to embed the media file
+                var addFileMethod = richMediaContentType.GetMethod("AddFile", new[] { typeof(string) });
+                addFileMethod?.Invoke(richMediaContent, new object[] { mediaPath });
+                // Assign the content to the annotation via the RichMediaContent property (if present)
+                var contentProp = typeof(RichMediaAnnotation).GetProperty("RichMediaContent");
+                contentProp?.SetValue(richMedia, richMediaContent);
             }
-            catch (Exception ex)
+            else
             {
-                Console.Error.WriteLine($"Error while configuring rich media via reflection: {ex.Message}");
+                // Fallback: the current Aspose.Pdf version does not expose RichMediaContent.
+                // The annotation will be created without embedded media, which is still a valid PDF.
+                Console.Error.WriteLine("RichMediaContent type not found – skipping media attachment.");
             }
 
-            // -----------------------------------------------------------------
-            // Set the poster image using reflection – the RichMediaPoster class
-            // and the Poster property may be missing in older releases.
-            // -----------------------------------------------------------------
-            try
+            // ---------- Set poster image (if the API version supports it) ----------
+            var richMediaPosterType = Type.GetType("Aspose.Pdf.Annotations.RichMediaPoster, Aspose.Pdf");
+            if (richMediaPosterType != null)
             {
-                Type posterType = Type.GetType("Aspose.Pdf.Annotations.RichMediaPoster, Aspose.Pdf");
-                PropertyInfo posterProp = typeof(RichMediaAnnotation).GetProperty("Poster");
-                if (posterType != null && posterProp != null && posterProp.CanWrite)
-                {
-                    object posterInstance = Activator.CreateInstance(posterType, posterPath);
-                    posterProp.SetValue(richMedia, posterInstance);
-                }
-                else
-                {
-                    Console.Error.WriteLine("RichMediaPoster type or Poster property not found – poster will not be set.");
-                }
+                var posterInstance = Activator.CreateInstance(richMediaPosterType);
+                var setFileMethod = richMediaPosterType.GetMethod("SetFile", new[] { typeof(string) });
+                setFileMethod?.Invoke(posterInstance, new object[] { posterPath });
+                var posterProp = typeof(RichMediaAnnotation).GetProperty("Poster");
+                posterProp?.SetValue(richMedia, posterInstance);
             }
-            catch (Exception ex)
+            else
             {
-                Console.Error.WriteLine($"Error while setting poster via reflection: {ex.Message}");
+                Console.Error.WriteLine("RichMediaPoster type not found – skipping poster assignment.");
             }
 
-            // Apply changes to the annotation
+            // Update the annotation to apply changes (Update exists in all versions)
             richMedia.Update();
 
             // Add the annotation to the page's annotation collection
-            page.Annotations.Add(richMedia);
+            doc.Pages[16].Annotations.Add(richMedia);
 
             // Save the modified PDF
             doc.Save(outputPath);

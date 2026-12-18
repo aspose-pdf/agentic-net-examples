@@ -1,9 +1,9 @@
-// Add and Delete Link Annotation in PDF
+// Add and Remove Link Annotation in PDF
 //
-// Shows how to load a PDF, add a link annotation to a page, remove it by its index, and save the
-// modified document.
+// Shows how to load a PDF, create a link annotation that opens a URL, add it to a page, delete it
+// by reference, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,28 +23,25 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Work with the first page (pages are 1‑based)
+            // Work with the first page (1‑based indexing)
             Page page = doc.Pages[1];
 
             // Define the rectangle area for the link annotation
-            // Fully qualified to avoid ambiguity with System.Drawing.Rectangle
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 700, 300, 750);
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 550);
 
-            // Create a link annotation that points to an external URL
+            // Create a link annotation that opens a URL
             LinkAnnotation link = new LinkAnnotation(page, rect);
+            // Correct action class for opening a URI
             link.Action = new GoToURIAction("https://example.com");
-            // The LinkAnnotation class does not have a Title property; use Contents for visible text
-            link.Contents = "Example Link";
 
             // Add the annotation to the page
             page.Annotations.Add(link);
 
-            // Delete the annotation we just added by its index.
-            // AnnotationCollection uses 1‑based indexing and provides Delete(index).
-            page.Annotations.Delete(1);
+            // Delete the annotation we just added (use Remove, not RemoveAt)
+            page.Annotations.Remove(link);
 
             // Save the modified PDF
             doc.Save(outputPath);

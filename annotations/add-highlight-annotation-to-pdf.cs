@@ -1,9 +1,9 @@
-// Add Highlight Annotation to PDF
+// Add Highlight Annotation with Custom Color to PDF
 //
-// Loads a PDF, creates a HighlightAnnotation with a custom title and color on the first page, and
-// saves the modified document as HighlightedInvoice.pdf.
+// Demonstrates loading a PDF, creating a HighlightAnnotation with a title and custom orange color,
+// adding it to a page, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "Invoice.pdf";
+        const string inputPath  = "Invoice.pdf";
         const string outputPath = "HighlightedInvoice.pdf";
 
         if (!File.Exists(inputPath))
@@ -26,29 +26,27 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Work with the first page (Aspose.Pdf uses 1‑based indexing)
+            // Use the first page (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[1];
 
-            // Define the rectangle area to be highlighted (llx, lly, urx, ury)
-            // Adjust coordinates as needed for the target content
+            // Define the rectangle area to be highlighted (coordinates in points)
+            // Fully qualified to avoid ambiguity with System.Drawing.Rectangle
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 520);
 
-            // Create a HighlightAnnotation with the rectangle
+            // Create a HighlightAnnotation, set its title and custom color
             HighlightAnnotation highlight = new HighlightAnnotation(page, rect)
             {
-                // Set a title that appears in the annotation popup
-                Title = "Important",
-
-                // Set a custom color (e.g., light orange)
-                // Use Aspose.Pdf.Color to stay cross‑platform
-                Color = Aspose.Pdf.Color.FromRgb(1.0, 0.6, 0.0)
-                // Note: HighlightAnnotation does not expose an Open property; it is always closed by default.
+                Title    = "Important",
+                // Custom orange color (RGB values are 0‑1)
+                Color    = Aspose.Pdf.Color.FromRgb(1.0, 0.6, 0.0),
+                // Optional: add a tooltip text
+                Contents = "Please review this section."
             };
 
             // Add the annotation to the page's annotation collection
             page.Annotations.Add(highlight);
 
-            // Save the modified PDF; the using block ensures the document stays alive until Save completes
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

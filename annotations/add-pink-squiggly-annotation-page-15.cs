@@ -1,9 +1,9 @@
-// Add Pink Squiggly Annotation to Page 15
+// Add Pink Squiggly Annotation to PDF Page 15
 //
-// Shows how to load a PDF, create a pink squiggly underline annotation with 0.6 opacity on page 15,
-// and save the modified document as SquigglyStyled.pdf.
+// Shows how to load a PDF, create a pink squiggly annotation with 60% opacity on page 15, and save
+// the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -33,22 +33,20 @@ class Program
                 return;
             }
 
-            // Get page 15 (Aspose.Pdf uses 1‑based indexing)
-            Page page = doc.Pages[15];
-
-            // Define the annotation rectangle (llx, lly, urx, ury)
+            // Define the annotation rectangle (coordinates in points)
+            // Here we place it at (100,500) lower‑left and (300,550) upper‑right
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Create a SquigglyAnnotation with the rectangle
-            SquigglyAnnotation squiggly = new SquigglyAnnotation(page, rect)
+            // Create a pink squiggly annotation with 60% opacity
+            SquigglyAnnotation squiggly = new SquigglyAnnotation(doc.Pages[15], rect)
             {
-                // Set pink color using Aspose.Pdf.Color (cross‑platform)
+                // Use Aspose.Pdf.Color to stay cross‑platform
                 Color   = Aspose.Pdf.Color.FromRgb(1.0, 0.75, 0.8), // pink
                 Opacity = 0.6
             };
 
-            // Add the annotation to the page
-            page.Annotations.Add(squiggly);
+            // Add the annotation to the page's annotation collection
+            doc.Pages[15].Annotations.Add(squiggly);
 
             // Save the modified PDF
             doc.Save(outputPath);

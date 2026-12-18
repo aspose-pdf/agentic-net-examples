@@ -1,9 +1,9 @@
-// Add Text Annotation to PDF Page 3
+// Add Text Annotation to Third PDF Page
 //
-// Demonstrates how to load a PDF, create a TextAnnotation with title, subject, and contents, place
-// it on page three, and save the modified document using Aspose.Pdf.
+// The example opens an existing PDF, creates a TextAnnotation with title, subject, and contents,
+// adds it to page three, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,8 +14,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "annotated.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,34 +23,37 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Open the PDF with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least three pages
+            // Verify the document has at least three pages (1‑based indexing)
             if (doc.Pages.Count < 3)
             {
-                Console.Error.WriteLine("The document has fewer than 3 pages.");
+                Console.Error.WriteLine("The document contains fewer than 3 pages.");
                 return;
             }
 
-            // Define the rectangle where the annotation will appear (llx, lly, urx, ury)
+            // Retrieve page three
+            Page page = doc.Pages[3];
+
+            // Define the annotation rectangle (fully qualified to avoid ambiguity)
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Create a TextAnnotation on page 3
-            TextAnnotation annotation = new TextAnnotation(doc.Pages[3], rect)
+            // Create the TextAnnotation and set its properties
+            TextAnnotation annotation = new TextAnnotation(page, rect)
             {
-                Title    = "Note Title",
-                Subject  = "Note Subject",
+                Title    = "Sample Title",
+                Subject  = "Sample Subject",
                 Contents = "This is the annotation contents."
             };
 
-            // Add the annotation to the page's annotation collection
-            doc.Pages[3].Annotations.Add(annotation);
+            // Add the annotation to the page
+            page.Annotations.Add(annotation);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Text annotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

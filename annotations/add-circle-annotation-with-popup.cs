@@ -1,9 +1,9 @@
-// Add Circle Annotation with Popup to PDF
+// Add Circle Annotation with Popup Note to PDF
 //
-// Demonstrates loading a PDF, creating a circle annotation with a light‑gray interior,
-// semi‑transparent fill, and a popup note, then saving the modified document.
+// Demonstrates how to load a PDF, create a circle annotation with a light gray interior and 40%
+// opacity, attach a popup note, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,44 +19,44 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure there is at least one page
-            if (doc.Pages.Count == 0)
-            {
-                Console.Error.WriteLine("The document contains no pages.");
-                return;
-            }
-
-            // Get the first page (1‑based indexing)
+            // Ensure we work with the first page (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[1];
 
             // Define the rectangle that bounds the circle annotation
-            // (llx, lly, urx, ury) – lower‑left and upper‑right corners
+            // (llx, lly, urx, ury) – adjust as needed
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 700);
 
             // Create the circle annotation
             CircleAnnotation circle = new CircleAnnotation(page, rect)
             {
-                // Light gray interior fill
+                // Light gray interior color (cross‑platform Aspose.Pdf.Color)
                 InteriorColor = Aspose.Pdf.Color.LightGray,
-                // Semi‑transparent fill
-                Opacity = 0.4,
-                // Popup title (appears in the note window)
-                Title = "Circle note",
-                // Popup contents (text shown in the note window)
+                // Opacity value between 0 (transparent) and 1 (opaque)
+                Opacity = 0.4f
+            };
+
+            // Create a popup annotation linked to the circle
+            PopupAnnotation popup = new PopupAnnotation(page, rect)
+            {
+                // Title is not available on PopupAnnotation in older Aspose.Pdf versions, so it is omitted.
+                // Text displayed inside the popup
                 Contents = "Circle note"
             };
 
-            // Add the annotation to the page
+            // Associate the popup with the circle annotation
+            circle.Popup = popup;
+
+            // Add the circle (which now contains the popup) to the page's annotations collection
             page.Annotations.Add(circle);
 
-            // Save the modified PDF
+            // Save the modified document
             doc.Save(outputPath);
         }
 

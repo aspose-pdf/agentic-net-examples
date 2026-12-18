@@ -1,14 +1,15 @@
-// Redact Multiple PDF Pages Using Annotations
+// Add Redaction Annotations to Multiple PDF Pages
 //
-// Loads a PDF, adds redaction annotations on different pages, invokes Redact() for each annotation,
-// and saves the redacted document.
+// Shows how to load a PDF, place redaction annotations on several pages, apply the redactions, and
+// save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Text; // for TextState and FontStyles
 
 class Program
 {
@@ -26,31 +27,55 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // ---- Add a redaction on page 1 ----
-            // Pages are 1‑based in Aspose.Pdf
+            // === Page 1: add a redaction rectangle ===
+            // Aspose.Pdf uses 1‑based page indexing
             Page page1 = doc.Pages[1];
-            // Define the area to be redacted (coordinates in points)
-            Aspose.Pdf.Rectangle rect1 = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-            // Create the annotation, set fill color (optional) and add to the page
+            // Define the area to be redacted (llx, lly, urx, ury)
+            Rectangle rect1 = new Rectangle(100, 500, 300, 550);
             RedactionAnnotation redaction1 = new RedactionAnnotation(page1, rect1)
             {
-                FillColor = Aspose.Pdf.Color.Red
+                // Optional: set the fill color of the redacted area
+                FillColor = Color.Black,
+                // Optional: overlay text that will appear after redaction
+                OverlayText = "CONFIDENTIAL"
+                // Note: OverlayTextState is not available in older versions; omitted.
             };
             page1.Annotations.Add(redaction1);
 
-            // ---- Add a redaction on page 2 (if it exists) ----
-            if (doc.Pages.Count >= 2)
+            // === Page 2: add two separate redaction rectangles ===
+            Page page2 = doc.Pages[2];
+
+            Rectangle rect2a = new Rectangle(50, 700, 250, 750);
+            RedactionAnnotation redaction2a = new RedactionAnnotation(page2, rect2a)
             {
-                Page page2 = doc.Pages[2];
-                Aspose.Pdf.Rectangle rect2 = new Aspose.Pdf.Rectangle(50, 400, 250, 450);
-                RedactionAnnotation redaction2 = new RedactionAnnotation(page2, rect2)
+                FillColor = Color.Black,
+                OverlayText = "REDACTED"
+            };
+            page2.Annotations.Add(redaction2a);
+
+            Rectangle rect2b = new Rectangle(300, 400, 500, 450);
+            RedactionAnnotation redaction2b = new RedactionAnnotation(page2, rect2b)
+            {
+                FillColor = Color.Black,
+                OverlayText = "REDACTED"
+            };
+            page2.Annotations.Add(redaction2b);
+
+            // === Page 3 (if it exists): add a redaction ===
+            if (doc.Pages.Count >= 3)
+            {
+                Page page3 = doc.Pages[3];
+                Rectangle rect3 = new Rectangle(150, 200, 350, 250);
+                RedactionAnnotation redaction3 = new RedactionAnnotation(page3, rect3)
                 {
-                    FillColor = Aspose.Pdf.Color.Black
+                    FillColor = Color.Black,
+                    OverlayText = "REMOVED"
                 };
-                page2.Annotations.Add(redaction2);
+                page3.Annotations.Add(redaction3);
             }
 
-            // Apply all redaction annotations manually (Document.Redact() is not available in this version)
+            // Apply all redaction annotations. Older versions of Aspose.Pdf do not expose Document.Redact().
+            // Instead, invoke Redact() on each RedactionAnnotation.
             foreach (Page page in doc.Pages)
             {
                 foreach (Annotation annot in page.Annotations)
@@ -62,7 +87,7 @@ class Program
                 }
             }
 
-            // Save the modified PDF
+            // Save the redacted PDF. Save is called inside the using block.
             doc.Save(outputPath);
         }
 

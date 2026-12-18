@@ -1,14 +1,14 @@
 // Add Named Destination and Link Annotation to PDF
 //
-// Demonstrates how to create a named destination on a specific page, attach a GoToAction link
-// annotation to it, and save the updated PDF using Aspose.Pdf.
+// Demonstrates how to create a named destination on a specific page and link to it using a
+// LinkAnnotation with a GoToAction, then save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // GoToAction, LinkAnnotation, HighlightingMode, etc.
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -29,40 +29,30 @@ class Program
             // Ensure the document has at least 6 pages
             if (doc.Pages.Count < 6)
             {
-                Console.Error.WriteLine("The document does not contain page 6.");
+                Console.Error.WriteLine("Document does not contain page 6.");
                 return;
             }
 
-            // Page indexing in Aspose.Pdf is 1‑based
-            Page page6 = doc.Pages[6];
-
-            // -------------------------------------------------
-            // 1. Create a named destination "Section2" on page 6
-            // -------------------------------------------------
-            // Use an explicit XYZ destination (fit page) – coordinates (0,0) and zoom 1
-            var xyzDest = new XYZExplicitDestination(page6, 0, 0, 1);
+            // Create a named destination "Section2" that points to page 6 (top‑left corner)
+            Page targetPage = doc.Pages[6]; // 1‑based indexing
+            // XYZExplicitDestination expects coordinates: left, top, zoom.
+            // Use (0, page height) for top‑left corner and a zoom of 1.
+            var xyzDest = new XYZExplicitDestination(targetPage, 0, targetPage.PageInfo.Height, 1);
             doc.NamedDestinations.Add("Section2", xyzDest);
 
-            // -------------------------------------------------
-            // 2. Create a LinkAnnotation on page 6 that points to the named destination
-            // -------------------------------------------------
-            // Define the clickable rectangle (llx, lly, urx, ury) in user space units
-            Aspose.Pdf.Rectangle linkRect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-
-            // Create the annotation and assign a GoToAction referencing the named destination
-            LinkAnnotation link = new LinkAnnotation(page6, linkRect)
+            // Create a link annotation on page 6 that points to the named destination
+            // Define the rectangle area for the clickable link (example coordinates)
+            var linkRect = new Rectangle(100, 500, 300, 550);
+            var link = new LinkAnnotation(targetPage, linkRect)
             {
-                Action = new GoToAction(doc, "Section2"),
-                // Optional: visual feedback when the link is clicked
-                Highlighting = HighlightingMode.Push
+                // GoToAction that references the named destination
+                Action = new GoToAction(doc, "Section2")
             };
 
-            // Add the annotation to the page's annotation collection
-            page6.Annotations.Add(link);
+            // Add the annotation to the page
+            targetPage.Annotations.Add(link);
 
-            // -------------------------------------------------
-            // 3. Save the modified PDF
-            // -------------------------------------------------
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

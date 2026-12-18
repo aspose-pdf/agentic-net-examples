@@ -1,9 +1,9 @@
 // Add Styled Square Annotation to PDF
 //
-// Shows how to load a PDF, create a square annotation with a yellow interior and black border, set
-// the border width, and save the modified document as SquareStyled.pdf.
+// Demonstrates loading a PDF, creating a yellow-filled square annotation with a 1‑point black
+// border, and saving the result as a new PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,31 +19,29 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
         using (Document doc = new Document(inputPath))
         {
-            // Use the first page (pages are 1‑based)
+            // Get the first page where the annotation will be placed
             Page page = doc.Pages[1];
 
             // Define the rectangle for the annotation (llx, lly, urx, ury)
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 100, 200, 200);
 
-            // Create the square annotation with colour and interior colour
+            // Create the square annotation using the page and rectangle
             SquareAnnotation square = new SquareAnnotation(page, rect)
             {
-                Color = Aspose.Pdf.Color.Black,          // border colour
-                InteriorColor = Aspose.Pdf.Color.Yellow   // fill colour
+                // Yellow fill color
+                InteriorColor = Aspose.Pdf.Color.Yellow,
+                // Optional outline colour (default is black)
+                Color = Aspose.Pdf.Color.Black
             };
 
-            // Border must be created with the parent annotation and then configured
-            square.Border = new Border(square)
-            {
-                Width = 1,
-                Style = BorderStyle.Solid
-            };
+            // Set border width to 1 point (use Border constructor that takes the parent annotation)
+            square.Border = new Border(square) { Width = 1 };
 
             // Add the annotation to the page
             page.Annotations.Add(square);
@@ -52,6 +50,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved annotated PDF to '{outputPath}'.");
+        Console.WriteLine($"Saved styled PDF to '{outputPath}'.");
     }
 }

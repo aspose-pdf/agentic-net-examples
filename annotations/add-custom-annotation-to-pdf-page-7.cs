@@ -1,12 +1,13 @@
-// Add Custom Text Annotation to PDF Page 7
+// Add Custom FreeText Annotation to Page 7
 //
-// Demonstrates loading a PDF with Aspose.Pdf, adding a custom text annotation to page 7, and saving
-// the modified document.
+// Demonstrates loading a PDF, creating a FreeText annotation with custom appearance and border,
+// attaching it to page 7, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing; // for System.Drawing.Color used in DefaultAppearance
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -26,35 +27,41 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify the document has at least 7 pages (Aspose.Pdf uses 1‑based indexing)
+            // Verify that page 7 exists (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 7)
             {
-                Console.Error.WriteLine("Document contains fewer than 7 pages.");
+                Console.Error.WriteLine("The document has fewer than 7 pages.");
                 return;
             }
-
-            // Retrieve page 7
-            Page page = doc.Pages[7];
 
             // Define the annotation rectangle (lower‑left x/y, upper‑right x/y)
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Create a text annotation (custom note) and set its properties
-            TextAnnotation annotation = new TextAnnotation(page, rect)
+            // Build the default appearance (font name, size, text colour)
+            DefaultAppearance appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
+
+            // Create a FreeTextAnnotation with the page, rectangle and appearance
+            FreeTextAnnotation annotation = new FreeTextAnnotation(doc.Pages[7], rect, appearance)
             {
-                Title = "Custom Note",
-                Contents = "This is an extra custom annotation on page 7.",
-                Open = true,
-                Icon = TextIcon.Note
+                Contents = "Custom annotation added on page 7.",
+                // Background colour of the annotation
+                Color = Aspose.Pdf.Color.Yellow
             };
 
-            // Add the annotation to the page's annotation collection
-            page.Annotations.Add(annotation);
+            // Optional border styling – Border requires the parent annotation in its ctor
+            annotation.Border = new Border(annotation)
+            {
+                Width = 1,
+                Style = BorderStyle.Solid
+            };
+
+            // Attach the annotation to page 7
+            doc.Pages[7].Annotations.Add(annotation);
 
             // Save the modified PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with custom annotation to '{outputPath}'.");
+        Console.WriteLine($"Annotation added and saved to '{outputPath}'.");
     }
 }

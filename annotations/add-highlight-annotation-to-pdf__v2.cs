@@ -1,10 +1,10 @@
-// Add Highlight Annotation to PDF Text
+// Add Highlight Annotation to Specific Text in PDF
 //
-// The example loads a PDF, searches for the phrase "Terms and Conditions" using a
-// TextFragmentAbsorber, creates a HighlightAnnotation over the found text, sets author and opacity,
-// and saves the result as HighlightedTerms.pdf.
+// Demonstrates loading a PDF, locating the phrase "Terms and Conditions" with TextFragmentAbsorber,
+// creating a yellow HighlightAnnotation with 0.9 opacity and a legal author, and saving the updated
+// document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,29 +26,37 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Locate the phrase in the document
+            // Find the first occurrence of the target phrase
             TextFragmentAbsorber absorber = new TextFragmentAbsorber(searchText);
             doc.Pages.Accept(absorber);
 
             if (absorber.TextFragments.Count == 0)
             {
-                Console.WriteLine($"Phrase \"{searchText}\" not found.");
-                doc.Save(outputPath); // Save unchanged
+                Console.WriteLine($"Text \"{searchText}\" not found in the document.");
+                doc.Save(outputPath); // Save unchanged PDF
                 return;
             }
 
-            // Use the first occurrence (TextFragmentCollection is 1‑based)
+            // Get the first matching fragment (collections are 1‑based)
             TextFragment fragment = absorber.TextFragments[1];
-            int pageNumber = fragment.Page.Number; // corrected property access
-            Page page = doc.Pages[pageNumber];
 
-            // Create a highlight annotation over the found rectangle
-            HighlightAnnotation highlight = new HighlightAnnotation(page, fragment.Rectangle);
-            highlight.Title = "Legal";                     // author
-            highlight.Opacity = 0.9;                       // opacity
-            highlight.Color = Aspose.Pdf.Color.Yellow;    // typical highlight color
+            // The page that contains the fragment
+            Page page = fragment.Page;
+
+            // The rectangle of the fragment defines the area to highlight
+            Aspose.Pdf.Rectangle rect = fragment.Rectangle;
+
+            // Create a highlight annotation on the page where the fragment resides
+            HighlightAnnotation highlight = new HighlightAnnotation(page, rect)
+            {
+                Opacity = 0.9,
+                Color   = Aspose.Pdf.Color.Yellow,
+                // MarkupAnnotation does not expose an Author property; use Subject instead
+                Subject = "Legal"
+            };
 
             // Attach the annotation to the page
             page.Annotations.Add(highlight);
@@ -57,6 +65,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved highlighted PDF to '{outputPath}'.");
+        Console.WriteLine($"Highlighted PDF saved to '{outputPath}'.");
     }
 }

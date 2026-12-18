@@ -1,9 +1,9 @@
-// Add Redaction Annotation with Red Border to PDF Page 11
+// Add Redaction Annotation with Border Color to PDF Page
 //
-// The example loads a PDF, creates a RedactionAnnotation on page 11 with only the border color set
-// to red, adds it to the page, and saves the modified document.
+// Demonstrates loading a PDF, creating a redaction annotation with only the border color set to
+// red, adding it to page 11, and saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,27 +26,24 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify the document has at least 11 pages (pages are 1‑based)
+            // Ensure the document has at least 11 pages (1‑based indexing)
             if (doc.Pages.Count < 11)
             {
-                Console.Error.WriteLine("The document contains fewer than 11 pages.");
+                Console.Error.WriteLine("The document does not contain page 11.");
                 return;
             }
 
-            // Retrieve page 11
-            Page page = doc.Pages[11];
-
-            // Define the rectangle area for the redaction (example coordinates)
+            // Define the rectangle for the redaction annotation (lower‑left x,y and upper‑right x,y)
             Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Create the redaction annotation on the specified page and rectangle
-            RedactionAnnotation redaction = new RedactionAnnotation(page, rect);
+            // Create the redaction annotation – the constructor requires the target Page (or Document) as the first argument
+            RedactionAnnotation redaction = new RedactionAnnotation(doc.Pages[11], rect)
+            {
+                BorderColor = Aspose.Pdf.Color.Red // Only the border colour is set
+            };
 
-            // Set only the border color to red (use Aspose.Pdf.Color, not System.Drawing)
-            redaction.BorderColor = Aspose.Pdf.Color.Red;
-
-            // Add the annotation to the page's annotation collection
-            page.Annotations.Add(redaction);
+            // Add the annotation to page 11
+            doc.Pages[11].Annotations.Add(redaction);
 
             // Save the modified PDF
             doc.Save(outputPath);

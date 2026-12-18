@@ -1,9 +1,9 @@
-// Add Popup Note to a Square Annotation in a PDF
+// Add Square Annotation with Popup Note to PDF
 //
-// Demonstrates how to create a square annotation, attach a popup note to it, and save the modified
-// PDF using Aspose.Pdf.
+// Demonstrates how to create a red square annotation, attach a popup annotation containing detailed
+// information, and save the modified PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,38 +26,31 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least one page
-            if (doc.Pages.Count == 0)
-            {
-                Console.Error.WriteLine("The PDF has no pages.");
-                return;
-            }
-
-            // Work with the first page (adjust index as needed)
+            // Access the first page (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[1];
 
-            // Define the rectangle for the square annotation (llx, lly, urx, ury)
-            Aspose.Pdf.Rectangle squareRect = new Aspose.Pdf.Rectangle(100, 500, 200, 600);
+            // Define the rectangle for the square annotation (lower‑left x,y and upper‑right x,y)
+            Rectangle squareRect = new Rectangle(100, 500, 200, 600);
 
-            // Create the square annotation
-            SquareAnnotation square = new SquareAnnotation(page, squareRect);
-            square.Color = Aspose.Pdf.Color.Red;
-            // Optional: set border width
-            square.Border = new Border(square) { Width = 2 };
-
-            // Define the rectangle for the popup annotation (position of the note window)
-            Aspose.Pdf.Rectangle popupRect = new Aspose.Pdf.Rectangle(210, 500, 410, 650);
-
-            // Create the popup annotation (the note)
-            PopupAnnotation popup = new PopupAnnotation(page, popupRect)
+            // Create a SquareAnnotation and set its visual properties
+            SquareAnnotation square = new SquareAnnotation(page, squareRect)
             {
-                // Title property is not available in older Aspose.Pdf versions; omit it.
-                Contents = "This is a popup note attached to the square annotation.",
-                Open = false // optional: start closed
+                Color    = Color.Red,          // Border color
+                Title    = "Square Annotation",            // Tooltip title
+                Contents = "This is a square annotation." // Visible text when opened
             };
 
-            // Link the popup to the square annotation
-            square.Popup = popup;
+            // Define a rectangle for the popup note (positioned near the square)
+            Rectangle popupRect = new Rectangle(210, 500, 350, 650);
+
+            // Create a PopupAnnotation and attach it to the square annotation
+            PopupAnnotation popup = new PopupAnnotation(page, popupRect)
+            {
+                // The Title property is not available on PopupAnnotation in older Aspose.Pdf versions.
+                // Omit it to keep the code compatible.
+                Contents = "Detailed information about the square annotation."
+            };
+            popup.Parent = square; // Link the popup to its parent markup annotation
 
             // Add both annotations to the page's annotation collection
             page.Annotations.Add(square);
@@ -67,6 +60,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved PDF with Square and Popup annotations to '{outputPath}'.");
+        Console.WriteLine($"PDF with Square and Popup annotations saved to '{outputPath}'.");
     }
 }
