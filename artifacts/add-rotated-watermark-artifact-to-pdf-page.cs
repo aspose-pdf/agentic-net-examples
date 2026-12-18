@@ -1,22 +1,21 @@
 // Add Rotated Watermark Artifact to PDF Page
 //
-// Demonstrates loading a PDF, creating a WatermarkArtifact with a 45° rotation, adding it to the
-// third page, and saving the updated document.
+// Shows how to load a PDF, create a WatermarkArtifact with a specific rotation angle, add it to the
+// third page, and save the modified document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
-        const double rotationAngle = 45.0; // degrees
+        const string outputPath = "watermarked.pdf";
+        const double rotationAngle = 45.0; // rotation in degrees
 
         if (!File.Exists(inputPath))
         {
@@ -26,34 +25,27 @@ class Program
 
         using (Document doc = new Document(inputPath))
         {
+            // Verify the document has at least three pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 3)
             {
-                Console.Error.WriteLine("The document does not contain a third page.");
+                Console.Error.WriteLine("The PDF contains fewer than three pages.");
                 return;
             }
 
+            // Access the third page
             Page page = doc.Pages[3];
 
-            // Create a watermark artifact. WatermarkArtifact has a parameter‑less constructor; its visual
-            // appearance is defined through Text, TextState, Rotation, Opacity, and alignment properties.
-            var watermark = new WatermarkArtifact
+            // Create a watermark artifact and set its rotation
+            WatermarkArtifact watermark = new WatermarkArtifact
             {
                 Text = "Sample Watermark",
-                TextState = new TextState
-                {
-                    Font = FontRepository.FindFont("Arial"),
-                    FontSize = 48,
-                    // Use ForegroundColor (not a non‑existent Color property) to set the text colour.
-                    ForegroundColor = Color.FromRgb(0.5, 0.5, 0.5)
-                },
-                Rotation = rotationAngle,
-                Opacity = 0.3,
-                // Center the watermark on the page.
-                ArtifactHorizontalAlignment = HorizontalAlignment.Center,
-                ArtifactVerticalAlignment = VerticalAlignment.Center
+                Rotation = rotationAngle
             };
 
+            // Add the watermark to the page's artifacts collection
             page.Artifacts.Add(watermark);
+
+            // Save the modified PDF
             doc.Save(outputPath);
         }
 

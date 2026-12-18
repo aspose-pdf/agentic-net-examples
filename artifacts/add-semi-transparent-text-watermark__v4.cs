@@ -1,9 +1,9 @@
 // Add Semi-Transparent Text Watermark to All PDF Pages
 //
-// Shows how to load a PDF, create a WatermarkArtifact with styled, semi‑transparent text, attach it
-// to every page, and save the watermarked document.
+// Shows how to load a PDF, create a semi‑transparent text watermark with WatermarkArtifact, apply
+// it to every page, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,34 +23,38 @@ class Program
             return;
         }
 
-        // Load the PDF using the core Document API
-        Document doc = new Document(inputPath);
-
-        // Configure the watermark artifact (core API – no Facades)
-        foreach (Page page in doc.Pages)
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
+            // Configure a semi‑transparent watermark artifact
             var watermark = new WatermarkArtifact
             {
                 Text = "CONFIDENTIAL",
-                // Text styling is provided via TextState
+                // Font size, colour and optional font are set via TextState
                 TextState = new TextState
                 {
                     FontSize = 72,
-                    // Gray color (0.5,0.5,0.5) – values are doubles in the range 0..1
-                    ForegroundColor = Color.FromRgb(0.5, 0.5, 0.5),
-                    // Choose a font that exists on the system or embed one
+                    ForegroundColor = Color.Gray,
+                    // Font is optional; you can specify a font if desired
                     Font = FontRepository.FindFont("Arial")
                 },
-                Rotation = 45,          // diagonal orientation
-                Opacity = 0.3f,         // 30% opacity (semi‑transparent)
-                IsBackground = true    // render as background artifact
+                Opacity = 0.5,               // 50 % transparency
+                Rotation = 45,                // diagonal appearance
+                // Center the watermark on each page
+                ArtifactHorizontalAlignment = HorizontalAlignment.Center,
+                ArtifactVerticalAlignment = VerticalAlignment.Center,
+                IsBackground = true           // render behind page content
             };
 
-            page.Artifacts.Add(watermark);
-        }
+            // Add the watermark to every page (Aspose.Pdf uses 1‑based indexing)
+            for (int i = 1; i <= doc.Pages.Count; i++)
+            {
+                doc.Pages[i].Artifacts.Add(watermark);
+            }
 
-        // Save the watermarked PDF
-        doc.Save(outputPath);
+            // Save the modified PDF
+            doc.Save(outputPath);
+        }
 
         Console.WriteLine($"Watermarked PDF saved to '{outputPath}'.");
     }

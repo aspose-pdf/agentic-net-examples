@@ -1,9 +1,9 @@
-// Extract Artifact Subtypes from PDF Page 9 to CSV
+// Extract Artifact Subtypes from Page 9 to CSV
 //
-// Loads a PDF, accesses the ninth page, iterates through its artifacts, and writes each artifact's
-// Subtype to a CSV file.
+// Loads a PDF, accesses page 9, iterates over its artifacts, retrieves each artifact's Subtype, and
+// writes the index‑Subtype pairs to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,38 +22,38 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block (document-disposal-with-using rule)
         using (Document doc = new Document(inputPdfPath))
         {
-            // Ensure the document has at least 9 pages (Aspose.Pdf uses 1‑based indexing)
+            // Ensure the document has at least 9 pages (page-indexing-one-based rule)
             if (doc.Pages.Count < 9)
             {
                 Console.Error.WriteLine("The document has fewer than 9 pages.");
                 return;
             }
 
-            // Retrieve the 9th page
-            Page pageNine = doc.Pages[9];
+            // Retrieve page 9 (1‑based index)
+            Page page = doc.Pages[9];
 
-            // Open a CSV writer
-            using (StreamWriter writer = new StreamWriter(outputCsvPath))
+            // Open the CSV file for writing (also inside a using block)
+            using (StreamWriter writer = new StreamWriter(outputCsvPath, false))
             {
                 // Write CSV header
                 writer.WriteLine("ArtifactIndex,Subtype");
 
-                // Iterate over artifacts on the page
-                // ArtifactCollection implements IEnumerable, so we can use a simple foreach
-                int index = 1;
-                foreach (Artifact artifact in pageNine.Artifacts)
+                // Iterate over all artifacts on the page
+                int index = 0;
+                foreach (Artifact artifact in page.Artifacts)
                 {
-                    // Artifact.Subtype returns an enum; convert to string for CSV
-                    string subtype = artifact.Subtype.ToString();
-                    writer.WriteLine($"{index},{subtype}");
                     index++;
+                    // Subtype is an enum; use its string representation.
+                    // This avoids the null‑conditional operator on a non‑nullable enum.
+                    string subtype = artifact.Subtype != null ? artifact.Subtype.ToString() : string.Empty;
+                    writer.WriteLine($"{index},{subtype}");
                 }
             }
-
-            Console.WriteLine($"Artifact mapping for page 9 written to '{outputCsvPath}'.");
         }
+
+        Console.WriteLine($"Artifact subtype mapping saved to '{outputCsvPath}'.");
     }
 }

@@ -1,61 +1,62 @@
-// List Watermark Artifact Rectangles on PDF Page 2
+// List Watermark Artifact Coordinates on PDF Page 2
 //
-// The example loads a PDF, verifies that a second page exists, enumerates WatermarkArtifact objects
-// on that page, and writes each artifact's rectangle coordinates to a text file.
+// Loads a PDF, extracts the rectangle coordinates of all WatermarkArtifact objects on the second
+// page, and writes them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Facades; // WatermarkArtifact resides in this namespace
+using System.Collections.Generic;
+using Aspose.Pdf;               // Document, Page, Artifact, WatermarkArtifact, Rectangle
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "watermarks_page2.txt";
+        const string inputPdf  = "input.pdf";
+        const string outputTxt = "watermarks_page2.txt";
 
-        if (!File.Exists(inputPath))
+        // Verify input file exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Verify that the document has at least two pages (1‑based indexing)
+            // Ensure the PDF has at least two pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 2)
             {
-                Console.Error.WriteLine("The document contains fewer than 2 pages.");
+                Console.Error.WriteLine("The PDF contains fewer than 2 pages.");
                 return;
             }
 
-            // Access page 2 (Aspose.Pdf uses 1‑based page indexing)
+            // Get page 2
             Page page = doc.Pages[2];
 
-            // Open the output text file
-            using (StreamWriter writer = new StreamWriter(outputPath, false))
-            {
-                // Iterate over all artifacts on the page
-                foreach (var artifact in page.Artifacts)
-                {
-                    // Filter only WatermarkArtifact instances
-                    if (artifact is WatermarkArtifact watermark)
-                    {
-                        // Retrieve the rectangle defining the watermark's bounds
-                        Aspose.Pdf.Rectangle rect = watermark.Rectangle;
+            // Collect rectangle info of all WatermarkArtifact objects on this page
+            List<string> lines = new List<string>();
 
-                        // Write the rectangle coordinates to the text file
-                        writer.WriteLine(
-                            $"WatermarkArtifact: LLX={rect.LLX}, LLY={rect.LLY}, URX={rect.URX}, URY={rect.URY}");
-                    }
+            foreach (Artifact artifact in page.Artifacts)
+            {
+                if (artifact is WatermarkArtifact watermark)
+                {
+                    // Fully qualified Rectangle to avoid ambiguity with System.Drawing.Rectangle
+                    Aspose.Pdf.Rectangle rect = watermark.Rectangle;
+
+                    // Format: llx, lly, urx, ury
+                    string line = $"WatermarkArtifact: llx={rect.LLX}, lly={rect.LLY}, urx={rect.URX}, ury={rect.URY}";
+                    lines.Add(line);
                 }
             }
+
+            // Write the collected coordinates to a text file
+            File.WriteAllLines(outputTxt, lines);
         }
 
-        Console.WriteLine($"Watermark coordinates have been written to '{outputPath}'.");
+        Console.WriteLine($"Watermark coordinates have been written to '{outputTxt}'.");
     }
 }

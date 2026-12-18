@@ -1,60 +1,73 @@
-// Export Background Artifact Image Names from Page 7 to CSV
+// Extract Background Image File Names from Page 7 to CSV
 //
-// Loads a PDF, extracts BackgroundArtifact objects from the seventh page, and writes their internal
-// image names to a CSV file.
+// Loads a PDF, accesses page 7, extracts the file names of background images from
+// BackgroundArtifact objects, and writes them to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;   // Artifact types are defined here
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputCsvPath = "page7_background_artifacts.csv";
+        const string inputPath = "input.pdf";
+        const string csvPath   = "background_images_page7.csv";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF and ensure deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        // Wrap Document in a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Page indexing in Aspose.Pdf is 1‑based; page 7 is the seventh page
+            // Ensure the document has at least 7 pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 7)
             {
-                Console.Error.WriteLine("The document has fewer than 7 pages.");
+                Console.Error.WriteLine("The document contains fewer than 7 pages.");
                 return;
             }
 
+            // Get page 7
             Page page = doc.Pages[7];
 
-            // Filter artifacts to only BackgroundArtifact instances
-            var backgroundArtifacts = page.Artifacts
-                                          .OfType<BackgroundArtifact>()
-                                          .Where(a => a.Image != null);
-
-            // Write the image names to a CSV file
-            using (StreamWriter writer = new StreamWriter(outputCsvPath))
+            // Open a CSV writer
+            using (StreamWriter writer = new StreamWriter(csvPath, false))
             {
-                writer.WriteLine("ImageFileName"); // CSV header
+                // Write CSV header
+                writer.WriteLine("ImageFileName");
 
-                foreach (BackgroundArtifact artifact in backgroundArtifacts)
+                // Iterate over all artifacts on the page
+                foreach (Artifact artifact in page.Artifacts)
                 {
-                    // XImage.Name holds the internal PDF image name (e.g., Im1, Im2)
-                    string imageName = artifact.Image.Name ?? string.Empty;
-                    writer.WriteLine(imageName);
+                    // Filter only BackgroundArtifact objects
+                    if (artifact is BackgroundArtifact bgArtifact)
+                    {
+                        // Try to obtain the image file name. BackgroundArtifact does not expose a direct
+                        // file‑name property; the image (if any) is stored in the read‑only Image property.
+                        // The XImage.Name property contains the internal name which, when the image was
+                        // set via SetImage(string path), is the file name.
+                        string fileName = null;
+                        if (bgArtifact.Image != null)
+                        {
+                            fileName = bgArtifact.Image.Name;
+                        }
+
+                        // Write non‑empty file names to CSV, escaping quotes
+                        if (!string.IsNullOrEmpty(fileName))
+                        {
+                            string escaped = fileName.Replace("\"", "\"\"");
+                            writer.WriteLine($"\"{escaped}\"");
+                        }
+                    }
                 }
             }
-
-            Console.WriteLine($"CSV file created: {outputCsvPath}");
         }
+
+        Console.WriteLine($"CSV file created at '{csvPath}'.");
     }
 }

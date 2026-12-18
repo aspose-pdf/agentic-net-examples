@@ -1,13 +1,12 @@
-// Extract Watermark Texts from PDF Page to CSV
+// Extract Watermark Texts from First PDF Page to CSV
 //
-// Loads a PDF, reads all WatermarkArtifact texts from the first page, and writes them into a CSV
-// file.
+// Loads a PDF, reads all WatermarkArtifact texts on the first page, and writes them to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Pdf;
 
 class Program
@@ -29,23 +28,22 @@ class Program
             using (Document doc = new Document(inputPdfPath))
             {
                 // Aspose.Pdf uses 1‑based page indexing
-                Aspose.Pdf.Page page = doc.Pages[1];
+                Page firstPage = doc.Pages[1];
 
                 // Collect all watermark texts from the first page
                 List<string> watermarkTexts = new List<string>();
-                foreach (Aspose.Pdf.Artifact artifact in page.Artifacts)
+                foreach (Artifact artifact in firstPage.Artifacts)
                 {
-                    if (artifact is Aspose.Pdf.WatermarkArtifact wm)
+                    if (artifact is WatermarkArtifact watermark && !string.IsNullOrEmpty(watermark.Text))
                     {
-                        // WatermarkArtifact.Text holds the watermark string
-                        watermarkTexts.Add(wm.Text ?? string.Empty);
+                        watermarkTexts.Add(watermark.Text);
                     }
                 }
 
                 // Write the collected texts to a CSV file
-                using (StreamWriter writer = new StreamWriter(outputCsvPath, false))
+                using (StreamWriter writer = new StreamWriter(outputCsvPath, false, System.Text.Encoding.UTF8))
                 {
-                    // CSV header
+                    // Optional header row
                     writer.WriteLine("WatermarkText");
 
                     foreach (string text in watermarkTexts)

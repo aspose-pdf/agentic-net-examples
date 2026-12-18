@@ -1,13 +1,14 @@
 // Set Watermark Opacity on First PDF Page
 //
 // Loads a PDF, iterates over WatermarkArtifact objects on the first page, sets their opacity to
-// 0.5, and saves the modified document.
+// 50%, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades; // WatermarkArtifact resides in this namespace
 
 class Program
 {
@@ -22,20 +23,19 @@ class Program
             return;
         }
 
-        // Load the PDF and ensure deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the first page (1‑based indexing)
-            Page page = doc.Pages[1];
+            // Aspose.Pdf uses 1‑based page indexing
+            Page pageOne = doc.Pages[1];
 
-            // Iterate over all artifacts on the page
-            foreach (Artifact artifact in page.Artifacts)
+            // Iterate over all artifacts on the first page
+            foreach (Artifact artifact in pageOne.Artifacts)
             {
-                // Process only WatermarkArtifact instances
+                // Identify WatermarkArtifact instances and set their opacity
                 if (artifact is WatermarkArtifact watermark)
                 {
-                    // Set opacity to 50%
-                    watermark.Opacity = 0.5;
+                    watermark.Opacity = 0.5f; // 50% opacity
                 }
             }
 
@@ -43,6 +43,6 @@ class Program
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+        Console.WriteLine($"Watermark opacity updated and saved to '{outputPath}'.");
     }
 }

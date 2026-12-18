@@ -1,13 +1,15 @@
-// Remove Bates Numbering Artifacts from PDF
+// Remove Bates Numbering from PDF
 //
-// Demonstrates how to load a PDF with Aspose.Pdf, iterate through each page's artifact collection,
-// delete any Bates numbering artifacts, and save the cleaned document.
+// Loads a PDF, finds stamp annotations used for Bates numbering on each page, removes them, and
+// saves the cleaned document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Pdf;
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -16,35 +18,48 @@ class Program
         const string inputPath = "input.pdf";
         const string outputPath = "output_no_bates.pdf";
 
-        // Verify input file exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF, remove Bates numbering artifacts, and save
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Iterate through each page because artifacts are attached to pages, not the document.
-            foreach (Page page in doc.Pages)
+            // Load the PDF document
+            using (Aspose.Pdf.Document doc = new Aspose.Pdf.Document(inputPath))
             {
-                // ArtifactCollection uses 1‑based indexing and provides a Delete method.
-                // Iterate backwards to safely remove items while enumerating.
-                for (int i = page.Artifacts.Count; i >= 1; i--)
+                // Pages are 1‑based in Aspose.Pdf
+                for (int i = 1; i <= doc.Pages.Count; i++)
                 {
-                    Artifact artifact = page.Artifacts[i];
-                    if (artifact is BatesNArtifact)
+                    Aspose.Pdf.Page page = doc.Pages[i];
+
+                    // Collect all stamp annotations (e.g., TextStamp used for Bates numbering)
+                    List<Aspose.Pdf.Annotations.Annotation> stampsToRemove = new List<Aspose.Pdf.Annotations.Annotation>();
+                    foreach (Aspose.Pdf.Annotations.Annotation annot in page.Annotations)
                     {
-                        page.Artifacts.Delete(i);
+                        if (annot is Aspose.Pdf.Annotations.StampAnnotation)
+                        {
+                            stampsToRemove.Add(annot);
+                        }
+                    }
+
+                    // Remove the collected stamp annotations from the page
+                    foreach (Aspose.Pdf.Annotations.Annotation stamp in stampsToRemove)
+                    {
+                        page.Annotations.Delete(stamp);
                     }
                 }
+
+                // Save the cleaned PDF
+                doc.Save(outputPath);
             }
 
-            // Save the cleaned PDF
-            doc.Save(outputPath);
+            Console.WriteLine($"Bates numbering removed. Saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Bates numbering removed. Saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

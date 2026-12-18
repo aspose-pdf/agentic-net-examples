@@ -1,12 +1,13 @@
 // Count Background Artifacts per PDF Page
 //
-// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages, counting
-// BackgroundArtifact objects on each page, and writing a summary to a text file.
+// Loads a PDF with Aspose.Pdf, iterates each page to count BackgroundArtifact objects, and writes a
+// summary text file with the counts.
 //
-// Aspose.PDF for .NET 26.11.0 example (Artifacts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Artifacts), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Pdf;
 
 class Program
@@ -18,29 +19,36 @@ class Program
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPdf))
         {
-            // Create or overwrite the summary text file
-            using (StreamWriter writer = new StreamWriter(summaryPath, false))
+            var summaryLines = new List<string>();
+
+            // Pages are 1‑based in Aspose.Pdf
+            for (int i = 1; i <= doc.Pages.Count; i++)
             {
-                // Pages are 1‑based in Aspose.Pdf
-                for (int i = 1; i <= doc.Pages.Count; i++)
+                Page page = doc.Pages[i];
+
+                // Count BackgroundArtifact objects on the page by iterating the ArtifactCollection
+                int bgCount = 0;
+                if (page.Artifacts != null)
                 {
-                    var page = doc.Pages[i];
-                    int artifactCount = 0;
                     foreach (var artifact in page.Artifacts)
                     {
                         if (artifact is BackgroundArtifact)
-                            artifactCount++;
+                            bgCount++;
                     }
-                    writer.WriteLine($"Page {i}: {artifactCount} background artifact(s)");
                 }
+
+                summaryLines.Add($"Page {i}: {bgCount} background artifact(s)");
             }
+
+            // Write the summary to a text file
+            File.WriteAllLines(summaryPath, summaryLines);
         }
 
         Console.WriteLine($"Summary written to '{summaryPath}'.");
