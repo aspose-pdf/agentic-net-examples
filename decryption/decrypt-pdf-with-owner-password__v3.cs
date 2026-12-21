@@ -1,9 +1,9 @@
 // Decrypt PDF with Owner Password
 //
-// Shows how to open an encrypted PDF using the owner password, remove its security restrictions,
-// and save an unprotected copy with Aspose.Pdf for .NET.
+// Demonstrates opening an encrypted PDF using the owner password, removing its encryption, and
+// saving the result as an unprotected PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Decryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Decryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,10 +25,10 @@ class Program
 
         try
         {
-            // Open the encrypted PDF using the owner password.
+            // Open the encrypted PDF, supplying the owner password.
             using (Document doc = new Document(encryptedPath, ownerPassword))
             {
-                // Decrypt removes all security restrictions.
+                // Remove all encryption.
                 doc.Decrypt();
 
                 // Save the unprotected PDF.
@@ -36,6 +36,10 @@ class Program
             }
 
             Console.WriteLine($"Decrypted PDF saved to '{outputPath}'.");
+        }
+        catch (InvalidPasswordException ex)
+        {
+            Console.Error.WriteLine($"Invalid password: {ex.Message}");
         }
         catch (Exception ex)
         {

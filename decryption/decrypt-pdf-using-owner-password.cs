@@ -1,9 +1,9 @@
 // Decrypt PDF Using Owner Password with Aspose.Pdf
 //
 // Shows how to open an encrypted PDF with the owner password, remove its encryption using
-// Document.Decrypt, and save the resulting unprotected PDF.
+// Document.Decrypt, and save the unencrypted file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Decryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Decryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,8 +14,8 @@ class Program
     static void Main()
     {
         const string encryptedPath = "encrypted.pdf";
-        const string ownerPassword  = "owner123";
-        const string decryptedPath = "decrypted.pdf";
+        const string ownerPassword = "owner123";
+        const string outputPath    = "decrypted.pdf";
 
         if (!File.Exists(encryptedPath))
         {
@@ -23,27 +23,17 @@ class Program
             return;
         }
 
-        try
+        // Open the encrypted PDF using the owner password.
+        // The password argument works for both user and owner passwords.
+        using (Document doc = new Document(encryptedPath, ownerPassword))
         {
-            // Open the encrypted PDF using the owner password
-            using (Document doc = new Document(encryptedPath, ownerPassword))
-            {
-                // Remove encryption from the document
-                doc.Decrypt();
+            // Remove encryption. Decrypt() takes no parameters.
+            doc.Decrypt();
 
-                // Save the decrypted PDF
-                doc.Save(decryptedPath);
-            }
+            // Save the now‑unencrypted PDF.
+            doc.Save(outputPath);
+        }
 
-            Console.WriteLine($"Decrypted PDF saved to '{decryptedPath}'.");
-        }
-        catch (InvalidPasswordException ex)
-        {
-            Console.Error.WriteLine($"Invalid password: {ex.Message}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Decrypted PDF saved to '{outputPath}'.");
     }
 }
