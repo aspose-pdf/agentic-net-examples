@@ -1,50 +1,53 @@
 // Convert Multiple PDFs to DOCX
 //
-// Shows how to load several PDF files and save each as a DOCX document using Aspose.Pdf's
+// Shows how to load several PDF files and save each one as a DOCX document using Aspose.Pdf's
 // DocSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // DocSaveOptions and Document are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        // Input PDF files to be converted
-        string[] pdfFiles = { "first.pdf", "second.pdf", "third.pdf" };
-
-        // Ensure output directory exists
-        string outputDir = "DocxOutputs";
-        Directory.CreateDirectory(outputDir);
-
-        // Configure DocSaveOptions to produce DOCX format
-        DocSaveOptions docxOptions = new DocSaveOptions
-        {
-            Format = DocSaveOptions.DocFormat.DocX
-        };
+        // List of PDF files to convert
+        string[] pdfFiles = { "file1.pdf", "file2.pdf", "file3.pdf" };
 
         foreach (string pdfPath in pdfFiles)
         {
             if (!File.Exists(pdfPath))
             {
-                Console.Error.WriteLine($"File not found: {pdfPath}");
+                Console.Error.WriteLine($"Input file not found: {pdfPath}");
                 continue;
             }
 
-            // Build output DOCX file path
-            string outputPath = Path.Combine(outputDir,
-                Path.GetFileNameWithoutExtension(pdfPath) + ".docx");
+            // Output DOCX file name (same base name, .docx extension)
+            string docxPath = Path.ChangeExtension(pdfPath, ".docx");
 
-            // Load PDF and save as DOCX using the prepared options
-            using (Document pdfDoc = new Document(pdfPath))
+            try
             {
-                pdfDoc.Save(outputPath, docxOptions);
-            }
+                // Load PDF inside a using block for deterministic disposal
+                using (Document pdfDoc = new Document(pdfPath))
+                {
+                    // Set up DocSaveOptions to produce DOCX format
+                    DocSaveOptions saveOptions = new DocSaveOptions
+                    {
+                        Format = DocSaveOptions.DocFormat.DocX
+                    };
 
-            Console.WriteLine($"Converted '{pdfPath}' to '{outputPath}'.");
+                    // Save the document as DOCX using the specified options
+                    pdfDoc.Save(docxPath, saveOptions);
+                }
+
+                Console.WriteLine($"Converted '{pdfPath}' to '{docxPath}'.");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error converting '{pdfPath}': {ex.Message}");
+            }
         }
     }
 }

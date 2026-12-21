@@ -1,9 +1,9 @@
-// Convert PDF Pages to TIFF Images with 150 DPI
+// Convert PDF Pages to TIFF Images at 150 DPI
 //
-// Shows how to load a PDF, iterate through each page, and save every page as an individual TIFF
-// file at 150 DPI using Aspose.Pdf's TiffDevice.
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and render each page to a
+// separate TIFF file using TiffDevice with a resolution of 150 DPI.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,38 +14,41 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "TiffPages";
+        const string inputPdf = "input.pdf";
+        const string outputFolder = "TiffPages";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
         // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
         // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // Create a TiffDevice with the required resolution (150 DPI)
-            TiffDevice tiffDevice = new TiffDevice(new Resolution(150));
+            // Create a TiffDevice with the required DPI (150)
+            // TiffDevice does NOT implement IDisposable, so we do NOT wrap it in a using statement.
+            var tiffDevice = new TiffDevice(new Resolution(150));
 
-            // Aspose.Pdf uses 1‑based page indexing
-            for (int i = 1; i <= pdfDoc.Pages.Count; i++)
+            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
+            for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
             {
-                string outPath = Path.Combine(outputDir, $"Page_{i}.tiff");
+                // Build the output TIFF file name for the current page
+                string tiffPath = Path.Combine(outputFolder, $"Page_{pageNum}.tiff");
 
-                // Create a file stream for the TIFF output
-                using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                // Create a file stream for the TIFF output and let the device render the page into it
+                using (FileStream fs = new FileStream(tiffPath, FileMode.Create, FileAccess.Write))
                 {
-                    // Process the current page and write the TIFF image to the stream
-                    tiffDevice.Process(pdfDoc.Pages[i], outStream);
+                    tiffDevice.Process(pdfDoc.Pages[pageNum], fs);
                 }
 
-                Console.WriteLine($"Saved page {i} as TIFF → {outPath}");
+                Console.WriteLine($"Saved page {pageNum} as TIFF: {tiffPath}");
             }
         }
+
+        Console.WriteLine("PDF to TIFF conversion completed.");
     }
 }

@@ -1,19 +1,19 @@
-// Convert PDF to XLSX with ExcelSaveOptions
+// Convert PDF to XLSX with Aspose.Pdf
 //
-// Demonstrates how to load a PDF document using Aspose.Pdf and save it as an XLSX workbook by
-// configuring ExcelSaveOptions. Includes basic file existence checking and error handling.
+// Demonstrates how to load a PDF document and save it as an Excel XLSX workbook using Aspose.Pdf's
+// ExcelSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // All SaveOptions are in this namespace
+using Aspose.Pdf;               // Core Aspose.Pdf namespace (contains Document, ExcelSaveOptions)
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "summary.pdf";
+        const string inputPath  = "summary.pdf";
         const string outputPath = "summary.xlsx";
 
         // Verify the source PDF exists
@@ -23,26 +23,20 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Configure ExcelSaveOptions to produce an XLSX file
+            ExcelSaveOptions excelOpts = new ExcelSaveOptions
             {
-                // Configure ExcelSaveOptions to produce an XLSX file
-                ExcelSaveOptions excelOpts = new ExcelSaveOptions
-                {
-                    Format = ExcelSaveOptions.ExcelFormat.XLSX
-                };
+                // Explicitly set the desired Excel format (XLSX)
+                Format = ExcelSaveOptions.ExcelFormat.XLSX
+            };
 
-                // Save the document as XLSX using the explicit SaveOptions
-                doc.Save(outputPath, excelOpts);
-            }
+            // Save the PDF as an Excel workbook using the options above
+            pdfDoc.Save(outputPath, excelOpts);
+        }
 
-            Console.WriteLine($"Conversion successful: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
-        }
+        Console.WriteLine($"Conversion completed: '{outputPath}'");
     }
 }

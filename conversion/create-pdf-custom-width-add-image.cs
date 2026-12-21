@@ -1,9 +1,9 @@
-// Create PDF with Custom Page Width and Add Image
+// Create PDF with Custom Page Width and Image
 //
-// Shows how to create a new PDF document, set the page width to 500 points, insert an image, and
-// save the file.
+// Demonstrates how to create a new PDF, set the page width to 500 points, insert an image, and save
+// the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,30 +22,23 @@ class Program
             return;
         }
 
-        // Create a new PDF document.
-        using (Document doc = new Document())
+        // Create a new PDF document and ensure proper disposal
+        using (var doc = new Document())
         {
-            // Add a blank page.
+            // Add a new page to the document
             Page page = doc.Pages.Add();
 
-            // Set the page width to 500 points (height remains default).
+            // Set the page width to 500 points (height remains default)
             page.PageInfo.Width = 500;
 
-            // Load the image via a stream and add it to the page.
-            Image img = new Image();
-            using (FileStream fs = new FileStream(imagePath, FileMode.Open, FileAccess.Read))
-            {
-                img.ImageStream = fs;
-                // Optional: fit the image to the page width.
-                img.FixWidth = page.PageInfo.Width;
-                // Add the image paragraph to the page.
-                page.Paragraphs.Add(img);
+            // Insert the image onto the page using the core Image API (File or ImageStream)
+            var img = new Image { File = imagePath };
+            page.Paragraphs.Add(img);
 
-                // Save the PDF while the stream is still open.
-                doc.Save(outputPath);
-            }
+            // Save the PDF to the specified file
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF created and saved as '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

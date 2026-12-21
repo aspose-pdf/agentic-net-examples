@@ -1,9 +1,9 @@
 // Convert HTML to PDF Using Print Media Type
 //
-// Demonstrates how to convert an HTML file to PDF while applying CSS @media print rules by setting
-// HtmlLoadOptions.HtmlMediaType to Print.
+// Demonstrates loading an HTML file with the Print media type via HtmlLoadOptions and saving it as
+// a PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,26 +22,27 @@ class Program
             return;
         }
 
+        // Configure HTML loading to use the Print media type.
+        HtmlLoadOptions loadOptions = new HtmlLoadOptions
+        {
+            HtmlMediaType = HtmlMediaType.Print
+        };
+
         try
         {
-            // Load options: use the print media type for CSS @media print rules
-            HtmlLoadOptions loadOptions = new HtmlLoadOptions
-            {
-                HtmlMediaType = HtmlMediaType.Print
-            };
-
-            // Load the HTML document with the specified options and save as PDF
+            // Load the HTML document with the specified options.
             using (Document doc = new Document(htmlPath, loadOptions))
             {
+                // Saving without a SaveOptions argument always produces PDF.
                 doc.Save(pdfPath);
             }
 
-            Console.WriteLine($"HTML successfully converted to PDF: '{pdfPath}'");
+            Console.WriteLine($"HTML successfully converted to PDF: '{pdfPath}'.");
         }
         catch (TypeInitializationException)
         {
-            // HTML‑to‑PDF conversion relies on GDI+ and is Windows‑only
-            Console.WriteLine("HTML to PDF conversion requires GDI+ and is only supported on Windows platforms.");
+            // HTML conversion requires GDI+ (Windows only).
+            Console.WriteLine("HTML-to-PDF conversion requires Windows (GDI+). Skipped on this platform.");
         }
         catch (Exception ex)
         {

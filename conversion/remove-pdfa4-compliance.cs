@@ -1,9 +1,9 @@
-// Remove PDF/A‑4 Compliance and Save as Regular PDF
+// Convert PDF/A‑4 to Regular PDF
 //
-// Shows how to load a PDF/A‑4 document, strip its PDF/A compliance using the Convert method, and
-// save the result as a standard PDF file.
+// Loads a PDF/A‑4 document, strips its PDF/A compliance by saving it as a standard PDF, and writes
+// the result to a new file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     {
         const string inputPath = "input_pdfa4.pdf";
         const string outputPath = "output_regular.pdf";
-        const string logPath = "conversion_log.xml";
+        const string logPath = "conversion_log.xml"; // retained for possible future use
 
         if (!File.Exists(inputPath))
         {
@@ -28,15 +28,14 @@ class Program
             // Load the PDF/A‑4 document
             using (Document doc = new Document(inputPath))
             {
-                // Convert to a regular PDF (removes PDF/A compliance) by converting to a standard PDF version
-                // PdfFormat enum does not contain a "Pdf" member; use a version enum such as v_2_0 (PDF 2.0) or v_1_7.
-                doc.Convert(logPath, PdfFormat.v_2_0, ConvertErrorAction.Delete);
-
-                // Save as a regular PDF
-                doc.Save(outputPath);
+                // Aspose.Pdf core API does not expose a PdfFormat.PDF enum value.
+                // To strip PDF/A conformance, simply save the document as a regular PDF
+                // using the SaveFormat enum. This produces a standard PDF without the
+                // PDF/A tags.
+                doc.Save(outputPath, SaveFormat.Pdf);
             }
 
-            Console.WriteLine($"Conversion completed: {outputPath}");
+            Console.WriteLine($"Converted PDF/A‑4 to regular PDF: '{outputPath}'");
         }
         catch (Exception ex)
         {

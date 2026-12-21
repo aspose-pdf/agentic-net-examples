@@ -1,13 +1,12 @@
 // Convert RTF to PDF using Aspose.Pdf
 //
-// Demonstrates loading an RTF file with RtfLoadOptions and converting it to a PDF document saved to
-// disk.
+// Shows how to load an RTF document with RtfLoadOptions and save it as a PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // Core Aspose.Pdf namespace – load‑option classes (e.g., RtfLoadOptions) are defined here
+using Aspose.Pdf;
 
 class Program
 {
@@ -16,20 +15,21 @@ class Program
         const string rtfPath = "input.rtf";
         const string pdfPath = "output.pdf";
 
+        // Verify the RTF source file exists
         if (!File.Exists(rtfPath))
         {
             Console.Error.WriteLine($"RTF file not found: {rtfPath}");
             return;
         }
 
-        // Configure RTF loading options (default options are sufficient for most cases)
+        // Load the RTF document using RtfLoadOptions
         RtfLoadOptions loadOptions = new RtfLoadOptions();
 
-        // Load the RTF document and automatically convert it to PDF in memory
-        using (Document pdfDoc = new Document(rtfPath, loadOptions))
+        // Wrap the Document in a using block for deterministic disposal
+        using (Document doc = new Document(rtfPath, loadOptions))
         {
-            // Save the in‑memory PDF representation to a file
-            pdfDoc.Save(pdfPath);
+            // Save the loaded document as PDF (default format)
+            doc.Save(pdfPath);
         }
 
         Console.WriteLine($"RTF successfully converted to PDF: {pdfPath}");

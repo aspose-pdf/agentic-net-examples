@@ -1,45 +1,50 @@
 // Convert First PDF Page to SVG
 //
 // Shows how to load a PDF, extract its first page into a new document, and save that page as a
-// single SVG image using SvgSaveOptions.
+// single SVG image using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // All SaveOptions classes are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputSvgPath = "first_page.svg";
+        const string inputPdf = "input.pdf";
+        const string outputSvg = "first_page.svg";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         try
         {
             // Load the source PDF
-            using (Document srcDoc = new Document(inputPdfPath))
+            using (Document srcDoc = new Document(inputPdf))
             {
-                // Create a new PDF containing only the first page
-                using (Document singlePageDoc = new Document())
-                {
-                    // Aspose.Pdf uses 1‑based page indexing
-                    singlePageDoc.Pages.Add(srcDoc.Pages[1]);
+                // Create a new document that will contain only the first page
+                Document firstPageDoc = new Document();
+                // Add a copy of the first page (pages are 1‑based in Aspose.Pdf)
+                firstPageDoc.Pages.Add(srcDoc.Pages[1]);
 
-                    // Save the single‑page PDF as SVG
-                    SvgSaveOptions svgOptions = new SvgSaveOptions();
-                    singlePageDoc.Save(outputSvgPath, svgOptions);
-                }
+                // Configure SVG save options (no page range properties exist on SvgSaveOptions)
+                SvgSaveOptions svgOptions = new SvgSaveOptions();
+
+                // Save the single‑page document as SVG
+                firstPageDoc.Save(outputSvg, svgOptions);
             }
 
-            Console.WriteLine($"First page saved as SVG to '{outputSvgPath}'.");
+            Console.WriteLine($"First page saved as SVG to '{outputSvg}'.");
+        }
+        catch (TypeInitializationException)
+        {
+            // SVG conversion relies on GDI+ and is Windows‑only
+            Console.WriteLine("SVG conversion requires Windows (GDI+). Skipped on this platform.");
         }
         catch (Exception ex)
         {

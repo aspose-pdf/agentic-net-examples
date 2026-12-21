@@ -1,9 +1,9 @@
 // Convert PNG Image to PDF with Zero Margins
 //
-// Demonstrates loading a PNG from a stream, adding it to a PDF page, and setting all page margins
-// to zero before saving the document.
+// Demonstrates loading a PNG image from a stream, creating a PDF document with zero page margins,
+// and embedding the image to fill the entire page using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,50 +13,41 @@ class Program
 {
     static void Main()
     {
-        const string pngPath = "image.png";
-        const string pdfPath = "output.pdf";
+        const string inputImagePath = "image.png";
+        const string outputPdfPath = "output.pdf";
 
-        if (!File.Exists(pngPath))
+        if (!File.Exists(inputImagePath))
         {
-            Console.Error.WriteLine($"Input PNG not found: {pngPath}");
+            Console.Error.WriteLine($"Image file not found: {inputImagePath}");
             return;
         }
 
-        // Load the PNG image into a memory stream
-        using (FileStream fileStream = File.OpenRead(pngPath))
-        using (MemoryStream pngStream = new MemoryStream())
+        // Load PNG image from a stream and create a PDF with zero margins
+        using (FileStream imgStream = File.OpenRead(inputImagePath))
+        using (Document pdfDoc = new Document())
         {
-            fileStream.CopyTo(pngStream);
-            pngStream.Position = 0; // reset for reading
+            // Add a new page to the document
+            Page page = pdfDoc.Pages.Add();
 
-            // Create a new PDF document
-            using (Document pdfDoc = new Document())
+            // Set all page margins to zero (MarginInfo is the correct type)
+            page.PageInfo.Margin = new MarginInfo(0, 0, 0, 0);
+
+            // Create an Image paragraph that reads the PNG from the stream
+            Image pdfImage = new Image
             {
-                // Add a new page (pages are 1‑based)
-                Page page = pdfDoc.Pages.Add();
+                ImageStream = imgStream,
+                // Stretch the image to fill the whole page area
+                FixWidth = page.PageInfo.Width,
+                FixHeight = page.PageInfo.Height
+            };
 
-                // Set all page margins to zero
-                page.PageInfo.Margin = new MarginInfo
-                {
-                    Top = 0,
-                    Bottom = 0,
-                    Left = 0,
-                    Right = 0
-                };
+            // Add the image to the page content
+            page.Paragraphs.Add(pdfImage);
 
-                // Create an Aspose.Pdf.Image paragraph and feed it the stream
-                Image img = new Image();
-                img.ImageStream = pngStream; // keep the stream open until the document is saved
-                // Optionally stretch the image to fill the whole page
-                img.FixWidth = page.PageInfo.Width;
-                img.FixHeight = page.PageInfo.Height;
-                page.Paragraphs.Add(img);
-
-                // Save the PDF
-                pdfDoc.Save(pdfPath);
-            }
+            // Save the resulting PDF
+            pdfDoc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"PNG converted to PDF: {pdfPath}");
+        Console.WriteLine($"PNG successfully converted to PDF: {outputPdfPath}");
     }
 }

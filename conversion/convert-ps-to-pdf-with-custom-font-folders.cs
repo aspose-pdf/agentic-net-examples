@@ -1,53 +1,42 @@
 // Convert PostScript to PDF with Custom Font Folders
 //
-// Demonstrates loading a PostScript file using PsLoadOptions, specifying custom font directories,
-// and converting it to a PDF document.
+// Demonstrates loading a PostScript file using PsLoadOptions with specified font directories,
+// converting it to a PDF document, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
-using Aspose.Pdf;
+using Aspose.Pdf; // Load option classes (e.g., PsLoadOptions) are in this namespace
 
 class Program
 {
     static void Main()
     {
-        const string inputPs = "input.ps";
-        const string outputPdf = "output.pdf";
+        const string inputPsPath = "input.ps";
+        const string outputPdfPath = "output.pdf";
 
-        // Define custom font directories (adjust paths as needed)
-        string[] customFontFolders = new string[]
+        // Verify the source PostScript file exists
+        if (!File.Exists(inputPsPath))
         {
-            @"C:\MyFonts",
-            @"D:\OtherFonts"
-        };
-
-        if (!File.Exists(inputPs))
-        {
-            Console.Error.WriteLine($"Input file not found: {inputPs}");
+            Console.Error.WriteLine($"File not found: {inputPsPath}");
             return;
         }
 
-        // Filter only the directories that actually exist
-        string[] existingFolders = customFontFolders
-                                    .Where(Directory.Exists)
-                                    .ToArray();
-
-        // Set up PS load options with the custom font folders
-        PsLoadOptions loadOptions = new PsLoadOptions
+        // Configure loading options for PostScript, including custom font folders
+        var psLoadOptions = new PsLoadOptions
         {
-            FontsFolders = existingFolders
+            // Add one or more directories that contain the fonts required by the PS file
+            FontsFolders = new[] { @"C:\MyFonts", @"D:\SharedFonts" }
         };
 
-        // Load the PostScript file and convert it to PDF
-        using (Document doc = new Document(inputPs, loadOptions))
+        // Load the PostScript file into a Document using the configured options
+        using (var pdfDoc = new Document(inputPsPath, psLoadOptions))
         {
-            // Save the document as PDF (default format)
-            doc.Save(outputPdf);
+            // Save the resulting PDF; default format is PDF
+            pdfDoc.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"PostScript file converted and saved as PDF: {outputPdf}");
+        Console.WriteLine($"PostScript converted and saved as PDF: {outputPdfPath}");
     }
 }

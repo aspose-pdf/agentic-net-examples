@@ -1,13 +1,14 @@
 // Convert PDF to PDF/A-1b with Error Handling
 //
-// Demonstrates converting a PDF to PDF/A‑1b using Aspose.Pdf, generating a conversion log and
-// skipping problematic objects via ConvertErrorAction.
+// Demonstrates converting a PDF to PDF/A‑1b using Aspose.Pdf, setting a generic font substitution,
+// handling conversion errors, and saving the output.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -19,31 +20,24 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        try
-        {
-            // Load the source PDF
-            using (Document doc = new Document(inputPath))
-            {
-                // Convert the document to PDF/A‑1b. Use ConvertErrorAction.Convert when available;
-                // otherwise fall back to Delete (the older enum value) to skip problematic objects.
-#if CONVERT_ERROR_ACTION_CONVERT_AVAILABLE
-                doc.Convert(logPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Convert);
-#else
-                doc.Convert(logPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
-#endif
-                // Save the converted PDF/A document
-                doc.Save(outputPath);
-            }
+        // Register a generic font substitution to avoid missing‑font errors during conversion
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
 
-            Console.WriteLine($"PDF successfully converted to PDF/A-1b and saved as '{outputPath}'.");
-        }
-        catch (Exception ex)
+        // Load the source PDF
+        using (Document doc = new Document(inputPath))
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Convert to PDF/A‑1b using the overload that accepts a log file and error‑handling action.
+            // ConvertErrorAction.Skip does not exist in older versions; Delete is the closest fallback.
+            doc.Convert(logPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
+
+            // Save the converted PDF/A‑1b document
+            doc.Save(outputPath);
         }
+
+        Console.WriteLine($"PDF converted to PDF/A-1b and saved as '{outputPath}'.");
     }
 }

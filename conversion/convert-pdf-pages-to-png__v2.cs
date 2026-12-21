@@ -1,9 +1,9 @@
-// Convert PDF Pages to PNG Images
+// Convert PDF Pages to PNG Images at 300 DPI
 //
-// Shows how to load a PDF document and export each page as a separate PNG image at 300 DPI using
-// Aspose.Pdf's PngDevice.
+// Shows how to load a PDF and export each page as a separate PNG file using Aspose.Pdf's PngDevice
+// with a 300 DPI resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
-        const string outputFolder = "Pages";
+        const string outputFolder = "PagesPng";
 
         if (!File.Exists(inputPdfPath))
         {
@@ -23,30 +23,48 @@ class Program
             return;
         }
 
-        // Ensure the output directory exists
+        // Ensure output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // Create a PNG device with the desired resolution (300 DPI).
-            // Devices do NOT implement IDisposable, so do NOT wrap them in a using statement.
-            var pngDevice = new PngDevice(new Resolution(300));
-
-            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
-            for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdfPath))
             {
-                // Build the output file name for the current page
-                string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.png");
+                // Set the desired resolution (300 DPI)
+                Resolution resolution = new Resolution(300);
 
-                // Save the page as a PNG image. Only the stream needs to be disposed.
-                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
+                // Iterate using 1‑based page indexing (Aspose.Pdf requirement)
+                for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
                 {
-                    pngDevice.Process(pdfDoc.Pages[pageNumber], imageStream);
-                }
+                    // Create a PNG device with the specified resolution (devices are not IDisposable)
+                    PngDevice pngDevice = new PngDevice(resolution)
+                    {
+                        // Optional: make background transparent
+                        TransparentBackground = true
+                    };
 
-                Console.WriteLine($"Saved page {pageNumber} as PNG: {outputPath}");
+                    // Prepare output file path for the current page
+                    string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
+
+                    // Convert the page to PNG and write to file
+                    using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
+                    {
+                        pngDevice.Process(pdfDoc.Pages[pageNumber], imageStream);
+                    }
+
+                    Console.WriteLine($"Saved page {pageNumber} as PNG → {outputPath}");
+                }
             }
+        }
+        catch (TypeInitializationException)
+        {
+            // PNG conversion relies on GDI+ which is Windows‑only
+            Console.WriteLine("PNG conversion requires GDI+ and is only supported on Windows platforms.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }
 }

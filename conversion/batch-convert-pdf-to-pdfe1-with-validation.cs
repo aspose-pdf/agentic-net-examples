@@ -1,73 +1,58 @@
-// Batch Convert PDFs to PDF/E-1 with Validation Reports
+// Convert PDFs to PDF/E‑1 and Generate Validation Reports
 //
-// Demonstrates how to convert all PDF files in a folder to PDF/E‑1, generate XML validation
-// reports, and save both the converted PDFs and the reports using Aspose.Pdf.
+// Converts all PDF files in a folder to PDF/E‑1 compliance using Aspose.Pdf, saves the converted
+// PDFs, and creates XML validation reports for each file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 
-class PdfE1BatchConverter
+class Program
 {
     static void Main()
     {
-        // ---------------------------------------------------------------------
-        // Resolve input and output folders. If the expected folders are missing,
-        // fall back to the current working directory so the sample can run out‑
-        // of‑the‑box without throwing a DirectoryNotFoundException.
-        // ---------------------------------------------------------------------
-        string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-        string sourceFolder = Path.Combine(baseDir, "sourceFolderC");
+        // Folder containing the source PDFs
+        const string sourceFolder = @"C:\sourceFolderC";
+        // Folder where converted PDFs and validation reports will be saved
+        const string outputFolder = @"C:\outputFolder";
+
         if (!Directory.Exists(sourceFolder))
         {
-            Console.WriteLine($"Source folder '{sourceFolder}' not found. Using current directory as fallback.");
-            sourceFolder = Directory.GetCurrentDirectory();
+            Console.Error.WriteLine($"Source folder not found: {sourceFolder}");
+            return;
         }
 
-        string outputFolder = Path.Combine(baseDir, "outputFolder");
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
-        string reportsFolder = Path.Combine(outputFolder, "Reports");
-        Directory.CreateDirectory(reportsFolder);
 
-        // ---------------------------------------------------------------------
-        // Process each PDF file found in the source folder.
-        // ---------------------------------------------------------------------
-        foreach (string inputPath in Directory.GetFiles(sourceFolder, "*.pdf"))
+        // Get all PDF files in the source folder (non‑recursive)
+        string[] pdfFiles = Directory.GetFiles(sourceFolder, "*.pdf", SearchOption.TopDirectoryOnly);
+
+        foreach (string pdfPath in pdfFiles)
         {
-            if (!File.Exists(inputPath))
+            string baseName = Path.GetFileNameWithoutExtension(pdfPath);
+            string convertedPdfPath = Path.Combine(outputFolder, $"{baseName}_PDFE1.pdf");
+            string validationReportPath = Path.Combine(outputFolder, $"{baseName}_validation.xml");
+            string conversionLogPath = Path.Combine(outputFolder, $"{baseName}_convert_log.xml");
+
+            // ---------- Convert to PDF/E‑1 ----------
+            using (Document doc = new Document(pdfPath))
             {
-                Console.Error.WriteLine($"File not found: {inputPath}");
-                continue;
+                // Convert the document to PDF/E‑1 compliance. The conversion log is written to a temporary XML file.
+                doc.Convert(conversionLogPath, PdfFormat.PDF_E_1, ConvertErrorAction.Delete);
+                doc.Save(convertedPdfPath);
             }
 
-            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(inputPath);
-            string convertedPath = Path.Combine(outputFolder, fileNameWithoutExt + "_PDFE1.pdf");
-            string reportPath = Path.Combine(reportsFolder, fileNameWithoutExt + "_validation.xml");
-
-            try
+            // ---------- Validate the converted PDF/E‑1 ----------
+            using (Document convertedDoc = new Document(convertedPdfPath))
             {
-                // Load the source PDF. The using block guarantees deterministic disposal.
-                using (Document doc = new Document(inputPath))
-                {
-                    // Convert to PDF/E‑1. The conversion log is written to the same report file.
-                    doc.Convert(reportPath, PdfFormat.PDF_E_1, ConvertErrorAction.Delete);
-
-                    // Save the converted PDF/E‑1 document.
-                    doc.Save(convertedPath);
-
-                    // Validate the saved PDF/E‑1 file and write a detailed XML report.
-                    bool isValid = doc.Validate(reportPath, PdfFormat.PDF_E_1);
-                    Console.WriteLine($"{fileNameWithoutExt}: Validation {(isValid ? "passed" : "failed")} – report saved to '{reportPath}'.");
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine($"Error processing '{inputPath}': {ex.Message}");
+                // Generate an XML validation report. The method returns a bool indicating compliance, which we ignore here.
+                convertedDoc.Validate(validationReportPath, PdfFormat.PDF_E_1);
             }
         }
 
-        Console.WriteLine("Batch conversion and validation completed.");
+        Console.WriteLine("All PDFs have been converted to PDF/E‑1 and validated.");
     }
 }

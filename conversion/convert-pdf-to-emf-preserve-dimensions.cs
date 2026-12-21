@@ -1,9 +1,9 @@
 // Convert PDF Pages to EMF Images Preserving Original Dimensions
 //
-// Shows how to export each PDF page to an EMF file while keeping the original page size by
-// calculating pixel dimensions from the page's width and height and using Aspose.Pdf's EmfDevice.
+// Demonstrates how to convert each page of a PDF document to an EMF image while keeping the
+// original page size by configuring the resolution to 72 DPI.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputDir = "EMF_Output";
+        const string outputFolder = "EMF_Output";
 
         if (!File.Exists(inputPdf))
         {
@@ -23,31 +23,32 @@ class Program
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document pdfDoc = new Document(inputPdf))
         {
-            // Pages are 1‑based in Aspose.Pdf
+            // Use a resolution that matches PDF points (1 point = 1/72 inch)
+            // This keeps the EMF size identical to the original page dimensions.
+            Resolution resolution = new Resolution(72);
+
+            // EmfDevice is a concrete device but does NOT implement IDisposable, so no using block.
+            EmfDevice emfDevice = new EmfDevice(resolution);
+
+            // Iterate over pages using 1‑based indexing (Aspose.Pdf requirement)
             for (int i = 1; i <= pdfDoc.Pages.Count; i++)
             {
                 Page page = pdfDoc.Pages[i];
 
-                // Convert page size from points (1/72 inch) to pixels.
-                // Using a DPI of 96 (screen DPI) keeps the visual size identical.
-                const int dpi = 96;
-                int width = (int)Math.Round(page.PageInfo.Width * dpi / 72);
-                int height = (int)Math.Round(page.PageInfo.Height * dpi / 72);
+                // Build the EMF file name for the current page
+                string emfPath = Path.Combine(outputFolder, $"Page_{i}.emf");
 
-                // EmfDevice does NOT implement IDisposable, so instantiate it directly.
-                EmfDevice emfDevice = new EmfDevice(width, height);
-                // Optional: set a higher resolution if required, e.g. emfDevice.Resolution = new Resolution(300);
-
-                string outPath = Path.Combine(outputDir, $"Page_{i}.emf");
-                emfDevice.Process(page, outPath);
+                // Convert the single page to EMF using the configured device
+                emfDevice.Process(page, emfPath);
             }
         }
 
-        Console.WriteLine($"PDF pages have been exported to EMF files in '{outputDir}'.");
+        Console.WriteLine("PDF successfully converted to EMF images.");
     }
 }

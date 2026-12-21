@@ -1,56 +1,64 @@
-// Render PDF Page to PNG with Font Fallback
+// Render Sixth PDF Page to PNG with Times New Roman Fallback
 //
-// Loads a PDF, registers a Times New Roman fallback for missing fonts, and renders the sixth page
-// to a 300 DPI PNG image.
+// Loads a PDF, registers a fallback to Times New Roman for missing fonts, and renders the sixth
+// page to a 300 DPI PNG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text; // FontRepository and SimpleFontSubstitution
+using Aspose.Pdf.Text; // For FontRepository and SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPngPath = "page6.png";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page6.png";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Register a fallback to Times New Roman for any missing font.
+        // The asterisk "*" matches all font names that are not found.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Times New Roman"));
+
+        try
         {
-            // Register a fallback substitution so that any missing font is rendered with Times New Roman
-            // The asterisk (*) matches any font name that cannot be found.
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Times New Roman"));
-
-            // Page indexing in Aspose.Pdf is 1‑based; page 6 is accessed via index 6
-            if (pdfDoc.Pages.Count < 6)
+            // Load the PDF inside a using block for deterministic disposal.
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine("The document has fewer than 6 pages.");
-                return;
+                // Ensure the document has at least six pages (1‑based indexing).
+                if (doc.Pages.Count < 6)
+                {
+                    Console.Error.WriteLine("The PDF does not contain a sixth page.");
+                    return;
+                }
+
+                // Retrieve the sixth page.
+                Page page = doc.Pages[6];
+
+                // Create a PNG device with a resolution of 300 DPI.
+                Resolution resolution = new Resolution(300);
+                PngDevice pngDevice = new PngDevice(resolution);
+
+                // Render the page to a PNG file.
+                using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                {
+                    pngDevice.Process(page, outStream);
+                }
+
+                Console.WriteLine($"Page 6 rendered to PNG at '{outputPath}'.");
             }
-
-            Page page = pdfDoc.Pages[6];
-
-            // Set rendering resolution to 300 DPI
-            Resolution resolution = new Resolution(300);
-            PngDevice pngDevice = new PngDevice(resolution);
-
-            // Render the page to a PNG file
-            using (FileStream imageStream = new FileStream(outputPngPath, FileMode.Create))
-            {
-                pngDevice.Process(page, imageStream);
-            }
-
-            Console.WriteLine($"Page 6 rendered to PNG at 300 DPI: {outputPngPath}");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

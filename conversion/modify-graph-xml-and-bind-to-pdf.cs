@@ -1,81 +1,76 @@
-// Modify Graph XML and Bind to PDF
+// Modify Graph Element in PDF Loaded from XML
 //
-// Shows how to load an XML file, update a Graph element's properties, bind the modified XML to a
-// PDF template using Aspose.Pdf, and save the resulting PDF.
+// Demonstrates loading a PDF from its XML representation, locating a Graph by its Id, updating the
+// graph title and visual styling, and saving the result as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
-using System.Xml.Linq;
-using Aspose.Pdf;               // Core PDF API (Document, BindXml, etc.)
+using Aspose.Pdf;
+using Aspose.Pdf.Drawing;   // Graph, GraphInfo, Rectangle, etc.
+using Aspose.Pdf.Text;      // TextFragment for Graph.Title
 
 class Program
 {
     static void Main()
     {
-        // Paths – adjust as needed
-        const string xmlPath          = "data.xml";          // Source XML file
-        const string pdfTemplatePath  = "template.pdf";      // PDF containing a Graph element
-        const string outputPdfPath    = "result.pdf";        // Destination PDF
-        const string targetGraphId    = "graph1";            // Id of the Graph element to modify
+        const string xmlPath   = "input.xml";
+        const string outputPdf = "output.pdf";
+        const string targetId  = "graph1"; // the Id attribute used in the XML representation
 
-        // -----------------------------------------------------------------
-        // 1. Load and modify the XML
-        // -----------------------------------------------------------------
         if (!File.Exists(xmlPath))
         {
             Console.Error.WriteLine($"XML file not found: {xmlPath}");
             return;
         }
 
-        XDocument xmlDoc = XDocument.Load(xmlPath);
-
-        // Locate the <Graph> element with the specified Id attribute
-        XElement graphElement = xmlDoc
-            .Descendants("Graph")
-            .FirstOrDefault(e => (string)e.Attribute("Id") == targetGraphId);
-
-        if (graphElement == null)
+        // Load the XML representation of a PDF document
+        XmlLoadOptions loadOptions = new XmlLoadOptions();
+        using (Document doc = new Document(xmlPath, loadOptions))
         {
-            Console.Error.WriteLine($"Graph element with Id='{targetGraphId}' not found in XML.");
-            return;
+            Graph targetGraph = null;
+
+            // Search all pages for a Graph element with the specified Id.
+            // In the XML format the identifier is stored in the Graph's "Name" attribute.
+            // Aspose.Pdf.Graph does not expose a Name property, but the value is mapped to the Title.Text when the document is saved as XML.
+            // Therefore we compare the Title text to the desired Id.
+            for (int i = 1; i <= doc.Pages.Count; i++)
+            {
+                Page page = doc.Pages[i];
+                foreach (var paragraph in page.Paragraphs)
+                {
+                    if (paragraph is Graph graph)
+                    {
+                        // Guard against a null Title (graph may not have a title defined).
+                        string graphId = graph.Title?.Text;
+                        if (graphId == targetId)
+                        {
+                            targetGraph = graph;
+                            break;
+                        }
+                    }
+                }
+                if (targetGraph != null) break;
+            }
+
+            if (targetGraph == null)
+            {
+                Console.Error.WriteLine($"Graph with Id '{targetId}' not found.");
+                return;
+            }
+
+            // Modify the GraphInfo / Graph properties as needed
+            // Example: change the graph title and set a border colour
+            targetGraph.Title = new TextFragment("Updated Chart Title");
+            // GraphInfo is used for visual styling (stroke colour, line width, etc.)
+            targetGraph.GraphInfo.Color = Color.Blue;          // stroke colour
+            targetGraph.GraphInfo.LineWidth = 1.5f;            // line width
+
+            // Save the modified document as PDF
+            doc.Save(outputPdf);
         }
 
-        // Modify GraphInfo properties – represented as child elements in the XML
-        // Adjust the element names according to your XML schema if they differ.
-        graphElement.SetElementValue("Title", "Updated Graph Title");
-        graphElement.SetElementValue("XAxisLabel", "New X‑Axis");
-        graphElement.SetElementValue("YAxisLabel", "New Y‑Axis");
-        graphElement.SetElementValue("Data", "10,20,30,40");   // Example data series
-
-        // Save the modified XML to a temporary file for binding
-        string modifiedXmlPath = Path.Combine(Path.GetTempPath(), $"modified_{Guid.NewGuid()}.xml");
-        xmlDoc.Save(modifiedXmlPath);
-
-        // -----------------------------------------------------------------
-        // 2. Load the PDF template, bind the modified XML, and save the result
-        // -----------------------------------------------------------------
-        if (!File.Exists(pdfTemplatePath))
-        {
-            Console.Error.WriteLine($"PDF template not found: {pdfTemplatePath}");
-            return;
-        }
-
-        // Document disposal is handled via a using block (lifecycle rule)
-        using (Document pdfDoc = new Document(pdfTemplatePath))
-        {
-            // Bind the XML data to the PDF. This populates form fields and Graph elements.
-            pdfDoc.BindXml(modifiedXmlPath);
-
-            // Save the final PDF. No SaveOptions needed because the target format is PDF.
-            pdfDoc.Save(outputPdfPath);
-        }
-
-        // Clean up the temporary XML file
-        try { File.Delete(modifiedXmlPath); } catch { /* ignore cleanup errors */ }
-
-        Console.WriteLine($"PDF generated successfully: {outputPdfPath}");
+        Console.WriteLine($"PDF saved to '{outputPdf}'.");
     }
 }

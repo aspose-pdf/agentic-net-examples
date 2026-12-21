@@ -1,9 +1,9 @@
 // Convert First PDF Page to BMP Image
 //
-// Demonstrates how to load a PDF document with Aspose.Pdf, extract the first page, and render it as
-// a BMP image using BmpDevice.
+// Demonstrates how to load a PDF with Aspose.Pdf, extract the first page, and render it as a BMP
+// file using BmpDevice at a specified resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,43 +14,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "first_page.bmp";
+        const string inputPdf = "input.pdf";
+        const string outputBmp = "page1.bmp";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPath))
+            // Verify that the document contains at least one page
+            if (pdfDoc.Pages.Count < 1)
             {
-                // Verify that the document has at least one page (pages are 1‑based)
-                if (pdfDoc.Pages.Count < 1)
-                {
-                    Console.Error.WriteLine("PDF contains no pages.");
-                    return;
-                }
-
-                // Create the output BMP file stream inside a using block
-                using (FileStream bmpStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-                {
-                    // BmpDevice renders a PDF page to BMP format
-                    BmpDevice bmpDevice = new BmpDevice();
-
-                    // Process the first page (index 1) and write the BMP data to the stream
-                    bmpDevice.Process(pdfDoc.Pages[1], bmpStream);
-                }
+                Console.Error.WriteLine("The PDF does not contain any pages.");
+                return;
             }
 
-            Console.WriteLine($"First page saved as BMP to '{outputPath}'.");
+            // Retrieve the first page (Aspose.Pdf uses 1‑based page indexing)
+            Page firstPage = pdfDoc.Pages[1];
+
+            // Create a BmpDevice with a desired resolution (e.g., 300 DPI)
+            BmpDevice bmpDevice = new BmpDevice(new Resolution(300));
+
+            // Render the first page into the BMP file (device does not need a using block)
+            bmpDevice.Process(firstPage, outputBmp);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"First page saved as BMP to '{outputBmp}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Convert PDF to XLSX with Blank First Column
+// Convert PDF to XLSX with Blank Column
 //
 // Demonstrates how to convert a PDF document to an XLSX workbook using Aspose.Pdf while inserting
-// an empty column at the beginning of the sheet.
+// an empty column as the first column of the worksheet.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,20 +22,27 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            // Configure Excel save options: XLSX format and insert a blank column at the first position
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPath))
             {
-                Format = ExcelSaveOptions.ExcelFormat.XLSX,
-                InsertBlankColumnAtFirst = true
-            };
+                // Configure Excel save options: insert a blank column at the start and set format to XLSX
+                ExcelSaveOptions excelOpts = new ExcelSaveOptions
+                {
+                    InsertBlankColumnAtFirst = true,
+                    Format = ExcelSaveOptions.ExcelFormat.XLSX
+                };
 
-            // Save the PDF as an XLSX file using the specified options
-            pdfDoc.Save(outputPath, excelOpts);
+                // Save the PDF as an XLSX file using the specified options
+                pdfDoc.Save(outputPath, excelOpts);
+            }
+
+            Console.WriteLine($"Conversion successful: {outputPath}");
         }
-
-        Console.WriteLine($"Conversion completed: {outputPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
     }
 }

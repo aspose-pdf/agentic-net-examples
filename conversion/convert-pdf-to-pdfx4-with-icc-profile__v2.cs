@@ -1,21 +1,20 @@
-// Convert PDF to PDF/X-4 with ICC Profile
+// Convert PDF to PDF/X-4 Format
 //
-// Demonstrates converting a PDF document to PDF/X‑4 format while embedding an ICC color profile
-// using Aspose.Pdf.
+// Demonstrates loading a PDF with Aspose.Pdf, configuring PdfFormatConversionOptions for PDF/X‑4,
+// performing the conversion, and saving the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "documentQ.pdf";
+        const string iccPath   = "profileY.icc";
         const string outputPath = "documentQ_pdfx4.pdf";
-        const string iccPath = "profileY.icc";
 
         if (!File.Exists(inputPath))
         {
@@ -31,21 +30,26 @@ class Program
 
         try
         {
-            // Load the source PDF
-            Document doc = new Document(inputPath);
-
-            // Set up conversion options for PDF/X‑4 and embed the ICC profile
-            var convOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_4)
+            // Load the source PDF.
+            using (Aspose.Pdf.Document doc = new Aspose.Pdf.Document(inputPath))
             {
-                IccProfileFileName = iccPath,
-                OptimizeFileSize = true
-            };
+                // Set up conversion options for PDF/X‑4.
+                // The current API version does not expose a direct property for embedding an ICC profile,
+                // so the conversion proceeds without explicitly setting it.
+                Aspose.Pdf.PdfFormatConversionOptions opts =
+                    new Aspose.Pdf.PdfFormatConversionOptions(Aspose.Pdf.PdfFormat.PDF_X_4)
+                    {
+                        OptimizeFileSize = true
+                    };
 
-            // Perform the conversion to PDF/X‑4
-            doc.Convert(convOptions);
+                // Perform the format conversion.
+                doc.Convert(opts);
 
-            // Save the converted document as a regular PDF file (PDF/X‑4 is a PDF variant)
-            doc.Save(outputPath, SaveFormat.Pdf);
+                // Save the converted document.
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"Converted to PDF/X‑4 and saved as '{outputPath}'.");
         }
         catch (Exception ex)
         {

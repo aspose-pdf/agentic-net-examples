@@ -1,69 +1,109 @@
 // Convert PDFs to PDF/E-1 and Validate Conformance
 //
-// Demonstrates batch conversion of PDF files to PDF/E-1 format using Aspose.Pdf, followed by
-// validation of each converted file and generation of simple text reports.
+// The example loads PDF files from a folder, converts each to PDF/E-1 format using Aspose.Pdf,
+// validates the conformance, and generates human‑readable reports.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 
-class Program
+class PdfEConverter
 {
     static void Main()
     {
-        // Input folder containing PDFs
-        string inputFolder = @"folderH";
+        // Base directory of the application (where the executable resides)
+        string baseDir = AppDomain.CurrentDomain.BaseDirectory;
 
-        // Folder for converted PDF/E-1 files
-        string outputFolder = Path.Combine(inputFolder, "PdfE1");
-        Directory.CreateDirectory(outputFolder);
+        // Input folder containing source PDFs – try the configured folder first,
+        // fall back to the current working directory if it does not exist.
+        string inputFolder = Path.Combine(baseDir, "folderH");
+        if (!Directory.Exists(inputFolder))
+        {
+            Console.WriteLine($"Input folder '{inputFolder}' not found. Using current directory as fallback.");
+            inputFolder = Directory.GetCurrentDirectory();
+        }
 
-        // Folder for validation reports
-        string reportFolder = Path.Combine(inputFolder, "Reports");
+        // Output folders for converted PDFs and validation reports – always ensure they exist.
+        string outputPdfFolder = Path.Combine(baseDir, "output");
+        string reportFolder = Path.Combine(baseDir, "reports");
+        Directory.CreateDirectory(outputPdfFolder);
         Directory.CreateDirectory(reportFolder);
 
-        // Process each PDF in the input folder
-        foreach (string pdfPath in Directory.GetFiles(inputFolder, "*.pdf"))
+        // Get all PDF files in the input folder.
+        string[] pdfFiles = Directory.GetFiles(inputFolder, "*.pdf");
+        if (pdfFiles.Length == 0)
         {
-            string fileName = Path.GetFileNameWithoutExtension(pdfPath);
-            string outputPdfPath = Path.Combine(outputFolder, fileName + "_pdfE1.pdf");
-            string reportPath = Path.Combine(reportFolder, fileName + "_report.txt");
+            Console.WriteLine($"No PDF files found in '{inputFolder}'. Nothing to process.");
+            return;
+        }
+
+        foreach (string inputPath in pdfFiles)
+        {
+            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(inputPath);
+            string outputPdfPath = Path.Combine(outputPdfFolder, fileNameWithoutExt + "_pdfE1.pdf");
+            string reportPath = Path.Combine(reportFolder, fileNameWithoutExt + "_report.txt");
+            // Temporary XML validation report required by Aspose.Pdf API
+            string validationXmlPath = Path.Combine(reportFolder, fileNameWithoutExt + "_validation.xml");
 
             try
             {
-                // Load original PDF and convert to PDF/E-1
-                using (Document doc = new Document(pdfPath))
-                {
-                    // Convert to PDF/E-1; log file name is arbitrary per conversion
-                    doc.Convert("conversion.log", PdfFormat.PDF_E_1, ConvertErrorAction.Delete);
-                    doc.Save(outputPdfPath); // Save as PDF/E-1 (still a PDF file)
-                }
+                // Verify that the source file actually exists before loading.
+                if (!File.Exists(inputPath))
+                    throw new FileNotFoundException($"Source PDF not found: {inputPath}");
 
-                // Validate the converted PDF/E-1 file
-                using (Document convertedDoc = new Document(outputPdfPath))
+                // Load the source PDF.
+                using (Document doc = new Document(inputPath))
                 {
-                    // Document.Validate returns a bool indicating conformance
-                    bool isValid = convertedDoc.Validate("validation.log", PdfFormat.PDF_E_1);
+                    // Convert to PDF/E-1 using PdfFormatConversionOptions.
+                    var convertOptions = new PdfFormatConversionOptions(PdfFormat.PDF_E_1);
+                    doc.Convert(convertOptions);
 
-                    // Write validation report
-                    using (StreamWriter writer = new StreamWriter(reportPath, false))
+                    // Save the converted PDF/E-1 file.
+                    doc.Save(outputPdfPath);
+
+                    // Validate the converted document against PDF/E-1 conformance.
+                    // The Validate method returns a bool and writes an XML report to the supplied path.
+                    bool isValid = doc.Validate(validationXmlPath, PdfFormat.PDF_E_1);
+
+                    // Write a human‑readable validation report.
+                    using (var writer = new StreamWriter(reportPath, false))
                     {
-                        writer.WriteLine($"Validation report for {Path.GetFileName(outputPdfPath)}");
-                        writer.WriteLine($"IsValid: {isValid}");
-                        if (!isValid)
+                        writer.WriteLine($"File: {Path.GetFileName(inputPath)}");
+                        writer.WriteLine($"Converted to: {Path.GetFileName(outputPdfPath)}");
+                        writer.WriteLine("Conformance: PDF/E-1");
+                        writer.WriteLine($"Is Valid: {isValid}");
+                        writer.WriteLine();
+
+                        if (File.Exists(validationXmlPath))
                         {
-                            writer.WriteLine("See validation.log for details.");
+                            writer.WriteLine("Validation XML Report:");
+                            writer.WriteLine(File.ReadAllText(validationXmlPath));
+                        }
+                        else
+                        {
+                            writer.WriteLine("No validation XML report was generated.");
                         }
                     }
                 }
+
+                Console.WriteLine($"Processed: {Path.GetFileName(inputPath)}");
             }
             catch (Exception ex)
             {
-                // If any error occurs, write it to the report file
-                File.WriteAllText(reportPath, $"Error processing {fileName}: {ex.Message}");
+                // Write error information to the report file.
+                using (var writer = new StreamWriter(reportPath, false))
+                {
+                    writer.WriteLine($"File: {Path.GetFileName(inputPath)}");
+                    writer.WriteLine("Error during processing:");
+                    writer.WriteLine(ex.Message);
+                }
+
+                Console.Error.WriteLine($"Error processing {Path.GetFileName(inputPath)}: {ex.Message}");
             }
         }
+
+        Console.WriteLine("All files processed.");
     }
 }

@@ -1,9 +1,9 @@
 // Convert PDF to DOCX with Enhanced Flow and Bullet Recognition
 //
-// Demonstrates loading a PDF with Aspose.Pdf, configuring DocSaveOptions for DOCX output with
-// enhanced flow, bullet detection, and custom proximity, then saving the result.
+// Demonstrates how to load a PDF file and save it as a DOCX document using Aspose.Pdf with enhanced
+// flow mode, bullet recognition, and custom proximity settings.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,47 +13,39 @@ class Program
 {
     static void Main()
     {
-        // Paths for input PDF and output DOCX
-        const string inputPdfPath  = "input.pdf";
-        const string outputDocxPath = "output.docx";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.docx";
 
-        // Verify the input file exists
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
         try
         {
             // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            using (Document pdfDoc = new Document(inputPath))
             {
-                // Configure DocSaveOptions with the required settings
-                DocSaveOptions docOptions = new DocSaveOptions
+                // Set up DOCX save options with the required configuration
+                DocSaveOptions saveOptions = new DocSaveOptions
                 {
-                    // Specify that the target format is DOCX
                     Format = DocSaveOptions.DocFormat.DocX,
-
-                    // Use the enhanced flow recognition mode
                     Mode = DocSaveOptions.RecognitionMode.EnhancedFlow,
-
-                    // Enable bullet detection
                     RecognizeBullets = true,
-
-                    // Adjust horizontal proximity for element grouping (float literal)
+                    // Float literal required for RelativeHorizontalProximity
                     RelativeHorizontalProximity = 0.8f
                 };
 
-                // Save the PDF as DOCX using the configured options
-                pdfDoc.Save(outputDocxPath, docOptions);
+                // Save the PDF as DOCX using the specified options
+                pdfDoc.Save(outputPath, saveOptions);
             }
 
-            Console.WriteLine($"Conversion completed: '{outputDocxPath}'");
+            Console.WriteLine($"PDF successfully converted to DOCX: {outputPath}");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
         }
     }
 }

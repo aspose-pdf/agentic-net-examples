@@ -1,9 +1,9 @@
 // Convert PDF to PDF/UA-1 with Automatic Tagging
 //
 // Demonstrates how to enable Aspose.Pdf automatic tagging, configure conversion options for
-// PDF/UA‑1, convert a PDF document, and save the tagged PDF/UA‑1 output.
+// PDF/UA‑1 compliance, convert the document, and save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,25 +25,25 @@ class Program
         // Enable automatic tagging globally
         AutoTaggingSettings.Default.EnableAutoTagging = true;
 
-        // Set up conversion options for PDF/UA‑1 and attach the auto‑tagging settings
-        PdfFormatConversionOptions conversionOptions = new PdfFormatConversionOptions(PdfFormat.PDF_UA_1)
-        {
-            AutoTaggingSettings = AutoTaggingSettings.Default
-        };
-
         try
         {
             // Load the source PDF
             using (Document doc = new Document(inputPath))
             {
-                // Convert to PDF/UA‑1 using the prepared options
-                doc.Convert(conversionOptions);
+                // Configure conversion to PDF/UA-1 with auto‑tagging settings
+                PdfFormatConversionOptions convOpts = new PdfFormatConversionOptions(PdfFormat.PDF_UA_1)
+                {
+                    AutoTaggingSettings = AutoTaggingSettings.Default
+                };
 
-                // Save the converted PDF/UA‑1 document
+                // Perform the conversion
+                doc.Convert(convOpts);
+
+                // Save the converted PDF/UA-1 document
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Successfully converted to PDF/UA‑1 and saved as '{outputPath}'.");
+            Console.WriteLine($"PDF/UA-1 saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

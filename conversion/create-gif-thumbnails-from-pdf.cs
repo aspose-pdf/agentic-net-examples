@@ -1,9 +1,9 @@
 // Create GIF Thumbnails from PDF Pages
 //
-// Shows how to generate GIF thumbnail images for each page of a PDF with a fixed height of 80
-// pixels using Aspose.Pdf.
+// Generates GIF thumbnail images for each page of a PDF, scaling them to a target height of 80
+// pixels.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,33 +14,43 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputFolder = "Thumbnails";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "Thumbnails";
+        const int desiredHeightPx = 80; // target thumbnail height in pixels
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(pdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Create a concrete GIF device. Width = 0 preserves aspect ratio, Height = 80 limits the image height.
-            var gifDevice = new GifDevice(0, 80);
-
-            // Aspose.Pdf uses 1‑based page indexing
-            for (int i = 1; i <= pdfDoc.Pages.Count; i++)
+            // Iterate over each page (1‑based indexing)
+            for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber++)
             {
-                string outPath = Path.Combine(outputFolder, $"thumb_page_{i}.gif");
+                Page page = doc.Pages[pageNumber];
 
-                // Convert the current page to a GIF and write it to a file stream
-                using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                // Page height is expressed in points (1 point = 1/72 inch).
+                // Compute a resolution that will render the page to the desired pixel height.
+                double pageHeightPoints = page.Rect.Height;
+                // resolution (dpi) = desiredPixels * 72 / pageHeightPoints
+                int dpi = (int)Math.Round(desiredHeightPx * 72.0 / pageHeightPoints);
+                var resolution = new Resolution(dpi);
+
+                // GifDevice is a concrete, non‑disposable type – instantiate it directly.
+                var gifDevice = new GifDevice(resolution);
+
+                // Build the output file path.
+                string outputPath = Path.Combine(outputDir, $"page_{pageNumber}.gif");
+
+                // Process the page directly into a file stream.
+                using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
                 {
-                    gifDevice.Process(pdfDoc.Pages[i], outStream);
+                    gifDevice.Process(page, fs);
                 }
             }
         }

@@ -1,9 +1,9 @@
 // Convert PDF Cover Page to High-Quality JPEG
 //
-// Loads a PDF, verifies it has pages, and renders the first (cover) page to a JPEG image using
-// Aspose.Pdf with 300 DPI and maximum quality (100).
+// Demonstrates how to load a PDF, extract its first page, and render it as a JPEG image with
+// maximum quality (100) using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,36 +14,39 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputJpegPath = "cover.jpg";
+        const string inputPdf = "input.pdf";
+        const string outputJpeg = "cover.jpg";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdf))
             {
-                // Verify that the document has at least one page
-                if (pdfDoc.Pages.Count < 1)
+                // Verify the document has at least one page
+                if (doc.Pages.Count < 1)
                 {
-                    Console.Error.WriteLine("The PDF does not contain any pages.");
+                    Console.Error.WriteLine("PDF contains no pages.");
                     return;
                 }
 
-                // Create a JPEG device with desired resolution and maximum quality (100)
-                // JpegDevice does NOT implement IDisposable, so do NOT wrap it in a using statement.
+                // Create a JPEG device with maximum quality (100) and a reasonable resolution
+                // Quality is supplied via the constructor, not via a property.
                 var jpegDevice = new JpegDevice(new Resolution(300), 100);
 
-                // Render the first (cover) page to a JPEG file
-                jpegDevice.Process(pdfDoc.Pages[1], outputJpegPath);
+                // Render the first page to a file stream
+                using (FileStream outStream = new FileStream(outputJpeg, FileMode.Create, FileAccess.Write))
+                {
+                    jpegDevice.Process(doc.Pages[1], outStream);
+                }
             }
 
-            Console.WriteLine($"Cover page saved as high‑quality JPEG: {outputJpegPath}");
+            Console.WriteLine($"Cover page saved as JPEG to '{outputJpeg}'.");
         }
         catch (Exception ex)
         {

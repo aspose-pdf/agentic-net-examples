@@ -1,9 +1,9 @@
 // Convert PDF to PDF/A‑4 with Simple Font Substitution
 //
-// Demonstrates how to register a fallback font using SimpleFontSubstitution, convert a PDF to
-// PDF/A‑4 compliance, and save the result while handling conversion errors.
+// Demonstrates how to register a simple font substitution for missing fonts, convert a PDF to
+// PDF/A‑4 format, and save the result while generating a conversion log.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output_pdfa4.pdf";
-        const string conversionLog = "conversion_log.xml";
+        const string logPath = "conversion_log.xml";
 
         if (!File.Exists(inputPath))
         {
@@ -24,19 +24,19 @@ class Program
             return;
         }
 
-        // Register a simple font substitution for any missing font (fallback to Arial)
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
-
         try
         {
+            // Register a simple font substitution for any missing font (wildcard "*")
+            // The substitution font must be available on the system (e.g., Arial).
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial", false));
+
             // Load the source PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Convert the document to PDF/A‑4 (PDF/A‑4B is the default compliance level)
-                // The Convert method writes a log file and changes the document in‑place
-                doc.Convert(conversionLog, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
+                // Convert the document to PDF/A‑4. The conversion log is written to logPath.
+                doc.Convert(logPath, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
 
-                // Save the converted PDF/A‑4 document
+                // Save the converted PDF/A‑4 document.
                 doc.Save(outputPath);
             }
 
@@ -44,7 +44,7 @@ class Program
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

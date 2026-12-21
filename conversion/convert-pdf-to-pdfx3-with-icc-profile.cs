@@ -1,9 +1,9 @@
-// Convert PDF to PDF/X-3 with Embedded ICC Profile
+// Convert PDF to PDF/X-3 with ICC Profile
 //
-// Demonstrates loading a PDF, configuring PDF/X-3:2003 conversion options, embedding an external
-// ICC profile, and saving the resulting PDF/X-3 compliant document using Aspose.Pdf.
+// Demonstrates converting a PDF to PDF/X‑3:2003 compliance, embedding an external ICC profile via
+// OutputIntent, and saving the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,45 +13,48 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "documentD.pdf";
-        const string iccProfilePath = "profileG.icc";
-        const string outputPdfPath = "documentD_PDFX3.pdf";
+        const string inputPath = "documentD.pdf";
+        const string iccPath   = "profileG.icc";
+        const string outputPath = "documentD_pdfx3.pdf";
+        const string logPath   = "conversion_log.xml";
 
-        // Verify input files exist
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPath}");
             return;
         }
-        if (!File.Exists(iccProfilePath))
+        if (!File.Exists(iccPath))
         {
-            Console.Error.WriteLine($"ICC profile not found: {iccProfilePath}");
+            Console.Error.WriteLine($"ICC profile not found: {iccPath}");
             return;
         }
 
         try
         {
-            // Load the source PDF
-            using (Document doc = new Document(inputPdfPath))
+            using (Document doc = new Document(inputPath))
             {
-                // Prepare conversion options for PDF/X-3:2003 compliance
-                PdfFormatConversionOptions convOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_3);
+                // In recent Aspose.Pdf versions OutputIntent has a single‑parameter constructor.
+                // The additional properties are set separately.
+                var intent = new OutputIntent(iccPath)
+                {
+                    OutputConditionIdentifier = "Custom",   // short identifier for the condition
+                    RegistryName = "Custom Registry",      // name of the registry that defines the condition
+                    Info = "Custom ICC Profile"            // human‑readable description
+                };
+                doc.OutputIntents.Add(intent);
 
-                // Embed the external ICC profile – use IccProfileFileName (or OutputIntent) property
-                convOptions.IccProfileFileName = iccProfilePath;
+                // Convert to PDF/X‑3:2003, logging any conversion issues.
+                doc.Convert(logPath, PdfFormat.PDF_X_3, ConvertErrorAction.Delete);
 
-                // Perform the conversion
-                doc.Convert(convOptions);
-
-                // Save the converted PDF
-                doc.Save(outputPdfPath);
+                // Save the resulting PDF/X‑3 compliant document.
+                doc.Save(outputPath);
             }
 
-            Console.WriteLine($"PDF/X-3 compliant file saved to '{outputPdfPath}'.");
+            Console.WriteLine($"PDF/X-3 compliant file saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

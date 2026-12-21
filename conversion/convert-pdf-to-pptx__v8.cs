@@ -1,22 +1,22 @@
 // Convert PDF to PPTX using Aspose.Pdf
 //
-// Demonstrates loading a PDF document and saving it as a PowerPoint (PPTX) file using Aspose.Pdf
-// with the default PptxSaveOptions.
+// Shows how to load a PDF document and save it as a PowerPoint PPTX file using the default
+// PptxSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // All SaveOptions, including PptxSaveOptions, are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "minutes.pdf";
+        const string inputPath = "minutes.pdf";
         const string outputPath = "minutes.pptx";
 
-        // Verify source file exists
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
@@ -26,20 +26,20 @@ class Program
         try
         {
             // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPath))
+            using (Document doc = new Document(inputPath))
             {
-                // Use the default PPTX save options; passing the options ensures non‑PDF output
+                // Create default PPTX save options (no custom settings needed)
                 PptxSaveOptions pptxOptions = new PptxSaveOptions();
 
-                // Save the document as PPTX
-                pdfDoc.Save(outputPath, pptxOptions);
+                // Save the document as PPTX using the explicit save options
+                doc.Save(outputPath, pptxOptions);
             }
 
-            Console.WriteLine($"Conversion completed: '{outputPath}'");
+            Console.WriteLine($"PDF successfully converted to PPTX: {outputPath}");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
         }
     }
 }

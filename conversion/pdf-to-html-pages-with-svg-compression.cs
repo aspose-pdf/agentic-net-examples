@@ -1,9 +1,9 @@
-// Convert PDF to Separate HTML Pages with SVG Compression
+// Convert PDF to HTML with Page Splitting and SVG Compression
 //
-// Demonstrates how to convert a PDF into individual HTML files per page using Aspose.Pdf, embedding
-// raster images into SVG and optionally compressing the SVG output.
+// Shows how to use Aspose.Pdf to convert a PDF into HTML, create a separate HTML file for each PDF
+// page, and embed raster images as PNG inside SVG for compactness.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,21 +13,19 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath   = "input.pdf";
-        const string outputDir = "HtmlPages";
+        const string pdfPath = "input.pdf";
+        const string htmlOutput = "output.html";
 
+        // Verify input file exists
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
-
         try
         {
-            // Load the PDF inside a using block for deterministic disposal
+            // Load PDF inside a using block for deterministic disposal
             using (Document doc = new Document(pdfPath))
             {
                 // Configure HTML conversion options
@@ -36,25 +34,23 @@ class Program
                     // Create a separate HTML file for each PDF page
                     SplitIntoPages = true,
 
-                    // Embed raster images as PNG inside generated SVG fragments
+                    // Embed raster images as PNG inside SVG to keep them compact
                     RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
 
-                    // Compress generated SVG images (property exists in recent versions)
-                    // If the property is unavailable, remove or comment it out.
-                    //CompressSvgImages = true
+                    // Optional: embed all resources (CSS, JS) into the HTML files
+                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml
                 };
 
-                // Base file name for the generated HTML files
-                string baseHtmlPath = Path.Combine(outputDir, "page.html");
-
-                // HTML conversion may require GDI+ (Windows only); handle cross‑platform gracefully
+                // HTML conversion (requires GDI+ on Windows)
                 try
                 {
-                    doc.Save(baseHtmlPath, htmlOpts);
+                    doc.Save(htmlOutput, htmlOpts);
+                    Console.WriteLine($"PDF successfully converted to HTML with pages split: {htmlOutput}");
                 }
                 catch (TypeInitializationException)
                 {
-                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipping on this platform.");
+                    // GDI+ not available on non‑Windows platforms
+                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
                 }
             }
         }

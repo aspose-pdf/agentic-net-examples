@@ -1,9 +1,9 @@
-// Convert PDF to HTML with Layers Preserved
+// Convert PDF to HTML with Layers Preservation
 //
-// Shows how to convert a PDF document to HTML using Aspose.Pdf while preserving marked‑content
-// layers as separate HTML layers.
+// Demonstrates converting a PDF document to HTML while preserving optional content groups (layers)
+// as separate HTML layers using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,43 +13,50 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string inputPdf  = "input.pdf";
         const string outputHtml = "output.html";
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
         try
         {
-            using (Document doc = new Document(inputPdf))
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdf))
             {
+                // Configure HTML conversion options
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
-                    // Preserve PDF marked-content layers as separate HTML layers
+                    // Preserve PDF optional content groups (layers) as separate HTML layers
                     ConvertMarkedContentToLayers = true,
-                    // Optional settings for embedding resources
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
+
+                    // Embed images directly into the HTML (optional, but common)
+                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
+
+                    // Optional: embed all resources into a single HTML file
+                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml
                 };
 
-                // HTML conversion requires GDI+ (Windows only)
-                try
-                {
-                    doc.Save(outputHtml, htmlOpts);
-                    Console.WriteLine($"HTML saved to '{outputHtml}' with layers preserved.");
-                }
-                catch (TypeInitializationException)
-                {
-                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
-                }
+                // Perform the conversion. On non‑Windows platforms this may throw
+                // TypeInitializationException or DllNotFoundException because GDI+ is required.
+                pdfDoc.Save(outputHtml, htmlOpts);
+                Console.WriteLine($"PDF successfully converted to HTML with layers: {outputHtml}");
             }
+        }
+        catch (TypeInitializationException)
+        {
+            Console.WriteLine("HTML conversion requires GDI+ and is only supported on Windows. Skipping conversion.");
+        }
+        catch (DllNotFoundException)
+        {
+            Console.WriteLine("GDI+ library not found. HTML conversion is Windows‑only.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }
 }

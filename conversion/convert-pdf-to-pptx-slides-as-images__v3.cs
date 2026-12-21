@@ -1,13 +1,13 @@
 // Convert PDF to PPTX with Slides as Images
 //
-// Demonstrates converting a PDF file to a PPTX presentation using Aspose.Pdf while enabling the
-// SlidesAsImages option so each slide is rendered as an image.
+// Demonstrates loading a PDF with Aspose.Pdf and saving it as a PPTX where each slide is rendered
+// as an image using PptxSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // Core PDF API and SaveOptions classes
+using Aspose.Pdf;
 
 class Program
 {
@@ -16,26 +16,32 @@ class Program
         const string inputPath  = "brochure.pdf";
         const string outputPath = "brochure_images.pptx";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            // Configure PPTX save options – enable SlidesAsImages to render each slide as an image
-            PptxSaveOptions pptxOptions = new PptxSaveOptions
+            // Load the PDF document inside a using block for deterministic disposal.
+            using (Document doc = new Document(inputPath))
             {
-                SlidesAsImages = true
-            };
+                // Configure PPTX save options to render each slide as an image.
+                PptxSaveOptions pptxOptions = new PptxSaveOptions
+                {
+                    SlidesAsImages = true
+                };
 
-            // Save the PDF as a PPTX file using the configured options
-            pdfDoc.Save(outputPath, pptxOptions);
+                // Save the PDF as a PPTX using the specified options.
+                doc.Save(outputPath, pptxOptions);
+            }
+
+            Console.WriteLine($"Conversion completed: {outputPath}");
         }
-
-        Console.WriteLine($"Conversion completed: '{outputPath}'");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

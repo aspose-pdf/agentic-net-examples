@@ -1,43 +1,41 @@
-// Set Custom Page Margins in PDF
+// Create PDF with Custom Page Margins
 //
-// Creates a PDF, adds a page, applies 1‑inch margins using MarginInfo, and writes a sample
-// paragraph to demonstrate the margin settings.
+// Demonstrates how to set custom page margins in a PDF using Aspose.Pdf by configuring
+// PageInfo.Margin and adding text fragments.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // required for TextFragment
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        // Define custom margins (in points) for the page.
-        // 1 inch = 72 points. Example: 1 inch margins on all sides.
-        const double leftMargin   = 72;   // 1 inch
-        const double rightMargin  = 72;   // 1 inch
-        const double topMargin    = 72;   // 1 inch
-        const double bottomMargin = 72;   // 1 inch
+        const string pdfPath = "output.pdf";
 
-        // Create a new PDF document.
+        // Create a new PDF document
         using (Document doc = new Document())
         {
-            // Add a page.
+            // Add a page with custom margins (1 inch left/right, 0.5 inch top/bottom)
             Page page = doc.Pages.Add();
+            // MarginInfo(left, bottom, right, top) – values are in points (1 inch = 72 points)
+            page.PageInfo.Margin = new MarginInfo(72, 36, 72, 36);
 
-            // Set the page margins. MarginInfo constructor order is (left, bottom, right, top).
-            page.PageInfo.Margin = new MarginInfo(leftMargin, bottomMargin, rightMargin, topMargin);
-
-            // Add a simple paragraph to demonstrate the margins.
+            // Add a paragraph that respects the custom margins
             page.Paragraphs.Add(new TextFragment("Sample page with custom margins."));
 
-            // Save the resulting PDF to disk.
-            const string outputPath = "CustomMargins.pdf";
-            doc.Save(outputPath);
-            Console.WriteLine($"PDF created with custom margins: {outputPath}");
+            // Add additional text programmatically
+            TextFragment tf = new TextFragment("Additional text added programmatically.");
+            tf.Position = new Position(100, 700); // coordinates are relative to the page origin (bottom‑left)
+            page.Paragraphs.Add(tf);
+
+            // Save the resulting PDF
+            doc.Save(pdfPath);
         }
+
+        Console.WriteLine($"PDF with custom margins saved to '{pdfPath}'.");
     }
 }

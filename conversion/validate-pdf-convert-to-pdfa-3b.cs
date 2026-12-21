@@ -1,9 +1,9 @@
-// Validate PDF and Convert to PDF/A‑3b
+// Validate and Convert PDF to PDF/A-3b
 //
-// Loads a PDF file, validates it against PDF/A‑1b, then converts the document to PDF/A‑3b format
-// and saves the output, writing a validation log.
+// Loads a PDF, validates it for PDF/A-3b compliance, converts it to PDF/A-3b when valid, and saves
+// the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,44 +13,34 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output_pdfa3b.pdf";
-        const string logPath    = "validation_log.xml";
+        const string validationLog = "validation_log.xml";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document once and use it for validation and conversion
-        try
+        // Load the PDF, validate it against PDF/A‑3b compliance, then convert and save.
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Validate the source PDF. The method returns true if the document conforms to the specified format.
+            bool isValid = doc.Validate(validationLog, PdfFormat.PDF_A_3B);
+            if (!isValid)
             {
-                // Validate the source PDF (generic validation – using PDF/A‑1b as a baseline)
-                // The Validate method writes a detailed XML report to logPath and returns a bool.
-                bool isValid = doc.Validate(logPath, PdfFormat.PDF_A_1B);
-
-                if (!isValid)
-                {
-                    Console.Error.WriteLine("PDF validation failed. See the log for details.");
-                }
-                else
-                {
-                    Console.WriteLine("PDF validation succeeded.");
-                }
-
-                // Convert to PDF/A‑3b and save the result
-                doc.Convert(logPath, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
-                doc.Save(outputPath);
-
-                Console.WriteLine($"PDF/A‑3b file saved to '{outputPath}'.");
+                Console.Error.WriteLine("PDF validation failed. See the validation log for details.");
+                return;
             }
+
+            // Convert to PDF/A‑3b; any conversion errors are written to the same log file.
+            doc.Convert(validationLog, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
+
+            // Save the PDF/A‑3b file.
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during validation or conversion: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF/A‑3b file saved to '{outputPath}'.");
     }
 }

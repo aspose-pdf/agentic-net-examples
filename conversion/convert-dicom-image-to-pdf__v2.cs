@@ -1,23 +1,20 @@
 // Convert DICOM Image to PDF from Stream
 //
-// Demonstrates loading a DICOM image from any Stream, assigning it to an Aspose.Pdf.Drawing.Image,
-// and embedding the image into a PDF document which is then saved.
+// Demonstrates loading a DICOM file via a FileStream, creating an Aspose.Pdf Image from the stream,
+// and embedding it into a PDF document which is then saved.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Drawing; // Image
 
 class Program
 {
     static void Main()
     {
-        // Input DICOM file path (could be any stream source)
-        const string dicomPath = "image.dcm";
-        // Output PDF file path
-        const string pdfPath = "output.pdf";
+        const string dicomPath = "input.dcm";   // path to the DICOM file
+        const string outputPdf = "output.pdf";  // resulting PDF file
 
         if (!File.Exists(dicomPath))
         {
@@ -25,31 +22,30 @@ class Program
             return;
         }
 
-        // Load the DICOM image from a FileStream (any Stream works)
+        // Open the DICOM file as a stream and keep it open until the document is saved
         using (FileStream dicomStream = File.OpenRead(dicomPath))
+        using (Document pdfDoc = new Document())
         {
-            // Create an Image object using the parameter‑less constructor
-            // Assign the stream to the Image. No ImageInfo is required – Aspose.Pdf
-            // detects the format from the stream.
+            // Add a blank page (pages are 1‑based)
+            Page page = pdfDoc.Pages.Add();
+
+            // Load the image from the stream. No ImageInfo assignment is required –
+            // Aspose.Pdf will detect the DICOM format from the stream automatically.
             Image dicomImage = new Image
             {
-                ImageStream = dicomStream
+                ImageStream = dicomStream,
+                // Optionally scale the image to fit the page
+                FixWidth = page.PageInfo.Width,
+                FixHeight = page.PageInfo.Height
             };
 
-            // Create a new PDF document
-            using (Document pdfDoc = new Document())
-            {
-                // Add a blank page (Pages are 1‑based)
-                Page page = pdfDoc.Pages.Add();
+            // Add the image to the page's paragraphs collection
+            page.Paragraphs.Add(dicomImage);
 
-                // Add the image to the page's content
-                page.Paragraphs.Add(dicomImage);
-
-                // Save the PDF
-                pdfDoc.Save(pdfPath);
-            }
+            // Save the PDF
+            pdfDoc.Save(outputPdf);
         }
 
-        Console.WriteLine($"DICOM image converted and saved to '{pdfPath}'.");
+        Console.WriteLine($"DICOM image converted to PDF: {outputPdf}");
     }
 }

@@ -1,13 +1,13 @@
 // Convert PDF to Markdown with Aspose.Pdf
 //
-// Demonstrates how to open a PDF file and save it as a Markdown document using Aspose.Pdf's default
+// Demonstrates opening a PDF file and saving it as a Markdown document using Aspose.Pdf's default
 // MarkdownSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // All SaveOptions (including MarkdownSaveOptions) are in this namespace
+using Aspose.Pdf; // All SaveOptions subclasses, including MarkdownSaveOptions, are in this namespace
 
 class Program
 {
@@ -19,20 +19,20 @@ class Program
         // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Error: File not found – {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPath}");
             return;
         }
 
-        // Open the PDF and save it as Markdown using the default options
+        // Open the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Default MarkdownSaveOptions – no custom settings required
+            // Create default MarkdownSaveOptions (no custom settings required)
             MarkdownSaveOptions mdOptions = new MarkdownSaveOptions();
 
-            // Save the document; the explicit options ensure Markdown output
+            // Save the document as Markdown using the options
             doc.Save(outputPath, mdOptions);
         }
 
-        Console.WriteLine($"PDF successfully converted to Markdown: {outputPath}");
+        Console.WriteLine($"PDF successfully saved as Markdown to '{outputPath}'.");
     }
 }

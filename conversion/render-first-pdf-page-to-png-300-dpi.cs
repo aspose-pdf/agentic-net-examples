@@ -1,9 +1,9 @@
-// Render First PDF Page to PNG at 300 DPI
+// Render First PDF Page to PNG with 300 DPI
 //
-// Shows how to load a PDF with Aspose.Pdf, create a PngDevice with 300 DPI resolution, and render
-// the first page to a PNG file.
+// Shows how to load a PDF using Aspose.Pdf, configure a PngDevice at 300 DPI, and render the first
+// page to a PNG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,24 +23,27 @@ class Program
             return;
         }
 
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
+            // Verify that the document contains at least one page
             if (doc.Pages.Count < 1)
             {
-                Console.Error.WriteLine("PDF contains no pages.");
+                Console.Error.WriteLine("The PDF contains no pages.");
                 return;
             }
 
-            // Create PNG device with 300 DPI resolution
+            // PngDevice does NOT implement IDisposable, so do NOT wrap it in a using statement.
+            // Set the desired DPI via the constructor and optionally enable a transparent background.
             var pngDevice = new PngDevice(new Resolution(300))
             {
-                TransparentBackground = true // optional, makes background transparent
+                TransparentBackground = true
             };
 
-            // Render the first page to PNG file
+            // Render the first page (index 1) to the specified PNG file
             pngDevice.Process(doc.Pages[1], outputPath);
         }
 
-        Console.WriteLine($"First page rendered to PNG at 300 DPI: {outputPath}");
+        Console.WriteLine($"First page rendered to PNG at '{outputPath}'.");
     }
 }

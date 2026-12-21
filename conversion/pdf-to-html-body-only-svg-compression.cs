@@ -1,10 +1,9 @@
-// Convert PDF to HTML with Body‑Only Content and SVG Compression
+// Convert PDF to HTML with Body-Only Markup and Embedded Resources
 //
-// Demonstrates loading a PDF with Aspose.Pdf, configuring HtmlSaveOptions to generate only the
-// <body> fragment, embed raster images as PNG inside SVG, and save the result as a single HTML
-// file. Includes platform‑specific exception handling for GDI+ dependencies.
+// Demonstrates converting a PDF file to a single HTML document using Aspose.Pdf, generating only
+// the <body> markup and embedding all CSS, fonts, and other resources directly into the HTML.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,37 +24,30 @@ class Program
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(pdfPath))
-            {
-                // Configure HTML conversion options compatible with all supported Aspose.Pdf versions
-                var htmlOpts = new HtmlSaveOptions
-                {
-                    // Generate only the <body> fragment (no <html>/<head> tags)
-                    HtmlMarkupGenerationMode = HtmlSaveOptions.HtmlMarkupGenerationModes.WriteOnlyBodyContent,
-                    // Embed raster images as PNG inside SVG to keep the output self‑contained
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
-                    // Do not embed external parts – keeps the markup minimal
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.NoEmbedding,
-                    // Produce a single HTML file rather than splitting into pages
-                    SplitIntoPages = false
-                };
+            // Load the PDF document
+            Document doc = new Document(pdfPath);
 
-                // HTML conversion relies on GDI+ (Windows only); handle platform limitations
-                try
-                {
-                    doc.Save(htmlPath, htmlOpts);
-                    Console.WriteLine($"HTML saved to '{htmlPath}'.");
-                }
-                catch (TypeInitializationException)
-                {
-                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
-                }
-                catch (DllNotFoundException)
-                {
-                    Console.WriteLine("GDI+ library not found. HTML conversion is unavailable on this platform.");
-                }
-            }
+            // Configure HTML conversion options
+            HtmlSaveOptions htmlOpts = new HtmlSaveOptions
+            {
+                // Produce only the <body> markup (no <html>, <head>, etc.)
+                HtmlMarkupGenerationMode = HtmlSaveOptions.HtmlMarkupGenerationModes.WriteOnlyBodyContent,
+                // Keep the output in a single HTML file
+                SplitIntoPages = false,
+                // Embed CSS, fonts and other resources directly into the HTML
+                PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml
+                // The property "CompressSvgGraphics" does not exist in the referenced Aspose.Pdf version;
+                // default SVG handling is used.
+            };
+
+            // Save the PDF as HTML using the configured options
+            doc.Save(htmlPath, htmlOpts);
+            Console.WriteLine($"HTML saved to '{htmlPath}'.");
+        }
+        catch (TypeInitializationException)
+        {
+            // HTML conversion uses GDI+ and is only supported on Windows
+            Console.WriteLine("HTML conversion requires Windows (GDI+). Operation skipped.");
         }
         catch (Exception ex)
         {

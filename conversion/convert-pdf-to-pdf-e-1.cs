@@ -1,9 +1,9 @@
-// Convert PDF to PDF/E-1 with Aspose.Pdf
+// Convert PDF to PDF/E-1 using Aspose.Pdf
 //
-// Demonstrates loading a PDF, converting it to PDF/E‑1 format with error logging, and saving the
-// compliant document using Aspose.Pdf.
+// Demonstrates loading a PDF, converting it to PDF/E-1 format, and saving the compliant file using
+// Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,21 +25,21 @@ class Program
 
         try
         {
-            // Load the source PDF
+            // Load the source PDF inside a using block for deterministic disposal.
             using (Document doc = new Document(inputPath))
             {
-                // Convert to PDF/E‑1 format; log any conversion issues
+                // Convert the document to PDF/E‑1. The conversion log is written to logPath.
                 doc.Convert(logPath, PdfFormat.PDF_E_1, ConvertErrorAction.Delete);
 
-                // Save the PDF/E‑1 compliant document
+                // Save the converted PDF/E‑1 document.
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Successfully converted to PDF/E‑1: {outputPath}");
+            Console.WriteLine($"PDF/E‑1 file saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

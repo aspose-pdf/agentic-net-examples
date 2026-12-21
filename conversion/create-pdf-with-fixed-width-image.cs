@@ -1,9 +1,9 @@
-// Create PDF with Fixed-Width Image
+// Add Fixed-Width Image to PDF
 //
-// Shows how to create a PDF, add a page, insert an image with a fixed width of 150 points, and save
-// the document.
+// Demonstrates creating a new PDF, adding a page, inserting an image with a fixed width of 150
+// points, and saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,33 +16,38 @@ class Program
         const string imagePath = "photo.jpg";
         const string outputPath = "width150.pdf";
 
+        // Verify that the source image exists
         if (!File.Exists(imagePath))
         {
             Console.Error.WriteLine($"Image file not found: {imagePath}");
             return;
         }
 
-        // Create a new PDF document and ensure proper disposal
+        // Create a new PDF document and ensure it is disposed properly
         using (Document doc = new Document())
         {
             // Add a blank page to the document
             Page page = doc.Pages.Add();
 
-            // Load the image via a stream, set its fixed width, and add it to the page
-            using (FileStream fs = new FileStream(imagePath, FileMode.Open, FileAccess.Read))
+            // Open the image file stream; keep it open until the document is saved
+            using (FileStream imgStream = File.OpenRead(imagePath))
             {
+                // Instantiate an Aspose.Pdf.Image and configure its properties
                 Image img = new Image
                 {
-                    ImageStream = fs,
-                    FixWidth = 150
+                    // Set the fixed width to 150 points (1 point = 1/72 inch)
+                    FixWidth = 150,
+                    ImageStream = imgStream
                 };
-                page.Paragraphs.Add(img);
 
-                // Save the PDF while the image stream is still open
-                doc.Save(outputPath);
+                // Add the image to the page's paragraph collection
+                page.Paragraphs.Add(img);
             }
+
+            // Save the PDF to the specified file
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved as '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

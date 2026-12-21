@@ -1,9 +1,9 @@
-// Validate and Convert PDF to PDF/A-1b
+// Validate PDF and Convert to PDF/A‑1b
 //
-// Loads a PDF, validates it against PDF/A‑1b (producing an XML report), converts the document to
-// PDF/A‑1b, and saves the converted file.
+// The example loads a PDF, generates a validation XML report, converts the document to PDF/A‑1b
+// format while logging conversion errors, and saves the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,42 +14,40 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string validationReport = "validation.xml"; // will hold validation report
-        const string conversionLog = "conversion_log.xml"; // log for PDF/A conversion
-        const string outputPdf = "output_pdfa1b.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output_pdfa.pdf";
+        const string validationXmlPath = "validation.xml";
+        const string conversionLogPath = "conversion_log.xml";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
             // -----------------------------------------------------------------
-            // 1. Validate the source PDF. The Validate method writes an XML report
-            //    to the supplied path and returns a boolean indicating conformance.
-            //    We use PdfFormat.PDF_A_1B as the validation format because the
-            //    task is about converting to PDF/A‑1b.
+            // Validate the PDF and write the validation report to an XML file
             // -----------------------------------------------------------------
-            bool conforms = doc.Validate(validationReport, PdfFormat.PDF_A_1B);
-            Console.WriteLine($"Document conforms to PDF/A‑1b: {conforms}");
+            // Document.Validate writes an XML report and returns a bool indicating
+            // conformance. The return value is ignored because we only need the XML.
+            doc.Validate(validationXmlPath, PdfFormat.PDF_A_1B);
 
-            // -----------------------------------------------------------------
-            // 2. Convert the document to PDF/A‑1b. The overload that accepts a log
-            //    file path, the target format and an error‑handling action is the
-            //    recommended way (see the "use-fontrepository‑substitutions‑and‑document‑convert‑for‑pdfa" fix).
-            // -----------------------------------------------------------------
-            doc.Convert(conversionLog, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
+            // ---------------------------------------------------------------
+            // Convert the document to PDF/A‑1b
+            // ---------------------------------------------------------------
+            // The PdfFormatConversionOptions class does not expose a
+            // ValidationXmlPath property in the supported Aspose.Pdf version.
+            // Instead, use the Document.Convert overload that accepts a log file,
+            // the target format and an error‑handling action.
+            doc.Convert(conversionLogPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
 
-            // -----------------------------------------------------------------
-            // 3. Save the converted PDF/A‑1b file.
-            // -----------------------------------------------------------------
-            doc.Save(outputPdf);
+            // Save the converted PDF/A‑1b document
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF/A‑1b file saved to '{outputPdf}'.");
+        Console.WriteLine($"PDF/A‑1b file saved to '{outputPath}'.");
     }
 }

@@ -1,10 +1,9 @@
-// Embed Factur‑X XML and Convert PDF to PDF/A‑3B
+// Embed ZUGFeRD XML and Convert PDF to PDF/A‑3B
 //
-// The example loads an existing PDF, embeds a Factur‑X (ZUGFeRD) XML file as an associated file,
-// converts the document to PDF/A‑3B while automatically deleting non‑compliant elements, and saves
-// the cleaned PDF.
+// Demonstrates how to embed a ZUGFeRD (Factur‑X) XML file as an associated file in a PDF, then
+// convert the document to PDF/A‑3B while automatically removing non‑compliant elements.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,15 +15,14 @@ class Program
     {
         const string pdfPath = "Invoice.pdf";
         const string xmlPath = "factur-x.xml";
-        const string outputPdf = "CleanedInvoice.pdf";
-        const string conversionLog = "conversion_log.xml";
+        const string outputPath = "CleanedInvoice.pdf";
+        const string logPath = "conversion_log.xml";
 
         if (!File.Exists(pdfPath))
         {
             Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
-
         if (!File.Exists(xmlPath))
         {
             Console.Error.WriteLine($"XML not found: {xmlPath}");
@@ -33,31 +31,27 @@ class Program
 
         try
         {
-            // Load the source PDF
             using (Document doc = new Document(pdfPath))
             {
-                // Embed the ZUGFeRD XML as an embedded file (AFRelationship.Data)
+                // Embed ZUGFeRD XML as an associated file (AF) with MIME type text/xml
                 using (FileStream xmlStream = File.OpenRead(xmlPath))
                 {
-                    var xmlSpec = new FileSpecification(xmlStream, Path.GetFileName(xmlPath), "ZUGFeRD invoice (Factur‑X)")
+                    var fileSpec = new FileSpecification(xmlStream, "factur-x.xml", "ZUGFeRD invoice data")
                     {
                         MIMEType = "text/xml",
                         AFRelationship = AFRelationship.Data
                     };
-                    doc.EmbeddedFiles.Add(xmlSpec);
+                    doc.EmbeddedFiles.Add(fileSpec);
                 }
 
-                // Convert to PDF/A‑3B, automatically deleting non‑compliant elements
-                using (FileStream logStream = File.Create(conversionLog))
-                {
-                    doc.Convert(logStream, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
-                }
+                // Convert to PDF/A‑3B, automatically removing non‑compliant elements
+                doc.Convert(logPath, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
 
                 // Save the cleaned PDF/A‑3B document
-                doc.Save(outputPdf);
+                doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Cleaned PDF/A‑3B saved to '{outputPdf}'.");
+            Console.WriteLine($"Cleaned PDF/A‑3B saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

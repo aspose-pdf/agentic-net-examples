@@ -1,9 +1,9 @@
 // Convert PDF to ODS using Aspose.Pdf
 //
-// Demonstrates loading a PDF file with Aspose.Pdf and saving it as an OpenDocument Spreadsheet
-// (ODS) by configuring ExcelSaveOptions.
+// Demonstrates how to load a PDF document with Aspose.Pdf and save it as an OpenDocument
+// Spreadsheet (ODS) by configuring ExcelSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,6 +16,7 @@ class Program
         const string inputPath = "summary.pdf";
         const string outputPath = "summary.ods";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
@@ -24,20 +25,20 @@ class Program
 
         try
         {
-            // Load the PDF document
+            // Load the PDF document inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Configure ExcelSaveOptions to produce ODS format
-                ExcelSaveOptions excelOpts = new ExcelSaveOptions
+                // Configure ExcelSaveOptions to produce an ODS file
+                ExcelSaveOptions saveOptions = new ExcelSaveOptions
                 {
                     Format = ExcelSaveOptions.ExcelFormat.ODS
                 };
 
-                // Save the document as ODS using the explicit options
-                doc.Save(outputPath, excelOpts);
+                // Save the PDF as ODS using the specified options
+                doc.Save(outputPath, saveOptions);
             }
 
-            Console.WriteLine($"Conversion successful: {outputPath}");
+            Console.WriteLine($"Conversion completed: {outputPath}");
         }
         catch (Exception ex)
         {

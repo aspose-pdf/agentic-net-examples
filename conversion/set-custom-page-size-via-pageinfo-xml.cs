@@ -1,10 +1,9 @@
-// Set Custom Page Size via PageInfo XML in PDF
+// Set Custom Page Size via XML Binding in PDF
 //
-// Exports a PDF to its XML representation, modifies the Width and Height attributes of each
-// PageInfo element, binds the updated XML back to the document, and saves the PDF with the new page
-// dimensions.
+// Shows how to export a PDF to XML, change the PageInfo Height and Width attributes, and bind the
+// modified XML back to generate a PDF with custom page dimensions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,52 +14,46 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf  = "input.pdf";
-        const string outputPdf = "output_custom_pageinfo.pdf";
+        const string inputPdfPath  = "input.pdf";
+        const string tempXmlPath   = "temp.xml";
+        const string outputPdfPath = "output.pdf";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the source PDF
-        using (Document doc = new Document(inputPdf))
+        // Load the original PDF and export its structure to XML
+        using (Document srcDoc = new Document(inputPdfPath))
         {
-            // Export the PDF to its XML representation (in memory)
-            using (MemoryStream xmlStream = new MemoryStream())
-            {
-                doc.Save(xmlStream, new XmlSaveOptions());
-                xmlStream.Position = 0;
-
-                // Load the XML for manipulation
-                XDocument xDoc = XDocument.Load(xmlStream);
-                XNamespace ns = xDoc.Root.GetDefaultNamespace();
-
-                // Set custom Width and Height on each PageInfo element
-                foreach (XElement pageInfo in xDoc.Descendants(ns + "PageInfo"))
-                {
-                    // Example dimensions (A4 size in points)
-                    pageInfo.SetAttributeValue("Width",  "595"); // 8.27 in * 72
-                    pageInfo.SetAttributeValue("Height", "842"); // 11.69 in * 72
-                }
-
-                // Convert the modified XML back to a string
-                string modifiedXml;
-                using (StringWriter writer = new StringWriter())
-                {
-                    xDoc.Save(writer);
-                    modifiedXml = writer.ToString();
-                }
-
-                // Bind the modified XML back to the PDF document
-                doc.BindXml(modifiedXml);
-            }
-
-            // Save the updated PDF with the new page dimensions
-            doc.Save(outputPdf);
+            srcDoc.Save(tempXmlPath, new XmlSaveOptions());
         }
 
-        Console.WriteLine($"PDF saved with custom PageInfo to '{outputPdf}'.");
+        // Load the XML, modify PageInfo Height and Width, then bind back to a PDF
+        XDocument xmlDoc = XDocument.Load(tempXmlPath);
+
+        // Find all PageInfo elements (there may be one per page) and set custom dimensions
+        foreach (XElement pageInfo in xmlDoc.Descendants("PageInfo"))
+        {
+            // Set desired dimensions (values are in points; 1 inch = 72 points)
+            pageInfo.SetAttributeValue("Height", "842"); // e.g., A4 height in points
+            pageInfo.SetAttributeValue("Width",  "595"); // e.g., A4 width in points
+        }
+
+        // Convert the modified XML back to a string
+        string modifiedXml = xmlDoc.Declaration + xmlDoc.ToString();
+
+        // Bind the modified XML to a new PDF document and save it
+        using (Document newDoc = new Document())
+        {
+            newDoc.BindXml(modifiedXml);
+            newDoc.Save(outputPdfPath);
+        }
+
+        // Clean up temporary XML file
+        try { File.Delete(tempXmlPath); } catch { /* ignore cleanup errors */ }
+
+        Console.WriteLine($"PDF saved with custom page size to '{outputPdfPath}'.");
     }
 }

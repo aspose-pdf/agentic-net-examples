@@ -1,9 +1,9 @@
 // Convert PDF to EPUB with Automatic Content Recognition
 //
-// Demonstrates loading a PDF using Aspose.Pdf, configuring EpubSaveOptions for automatic content
-// recognition, and saving the document as an EPUB file.
+// Shows how to open a PDF using Aspose.Pdf and save it as an EPUB with ContentRecognitionMode set
+// to Flow for automatic layout detection.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.epub";
 
         if (!File.Exists(inputPath))
@@ -22,19 +22,27 @@ class Program
             return;
         }
 
-        // Load the PDF document; using ensures proper disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Set EPUB save options with automatic content recognition
-            EpubSaveOptions epubOptions = new EpubSaveOptions
+            // Open the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                ContentRecognitionMode = EpubSaveOptions.RecognitionMode.Flow
-            };
+                // Configure EPUB save options with automatic content recognition
+                EpubSaveOptions epubOptions = new EpubSaveOptions
+                {
+                    // Use the nested enum; Flow mode provides automatic layout detection
+                    ContentRecognitionMode = EpubSaveOptions.RecognitionMode.Flow
+                };
 
-            // Save the document as EPUB using the specified options
-            doc.Save(outputPath, epubOptions);
+                // Save the document as EPUB using the specified options
+                doc.Save(outputPath, epubOptions);
+            }
+
+            Console.WriteLine($"EPUB saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF successfully converted to EPUB: {outputPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

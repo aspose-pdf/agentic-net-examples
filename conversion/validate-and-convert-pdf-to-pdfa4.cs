@@ -1,9 +1,9 @@
-// Validate and Convert PDF to PDF/A-4
+// Validate and Convert PDF to PDF/A‑4
 //
-// Loads a PDF, validates it against the PDF/A‑4 standard, logs the validation outcome, converts the
-// document to PDF/A‑4, and saves the resulting file.
+// Loads a PDF file, validates it for PDF/A‑4 compliance, converts it to PDF/A‑4 format, and saves
+// the resulting PDF/A‑4 document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,8 +15,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output_pdfa4.pdf";
-        const string validationLogPath = "validation_log.txt";
-        const string conversionLogPath = "conversion_log.txt";
+        const string logPath = "validation_log.xml";
 
         if (!File.Exists(inputPath))
         {
@@ -26,17 +25,18 @@ class Program
 
         try
         {
-            // Load the PDF document
+            // Load the PDF document inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Validate the PDF against PDF/A‑4 and write a validation report
-                bool conforms = doc.Validate(validationLogPath, PdfFormat.PDF_A_4);
-                Console.WriteLine($"Validation completed. Conforms to PDF/A‑4: {conforms}");
+                // Validate the PDF against PDF/A‑4 compliance. The method writes a validation report to logPath
+                // and returns a boolean indicating whether the document conforms.
+                bool isValid = doc.Validate(logPath, PdfFormat.PDF_A_4);
+                Console.WriteLine($"Validation completed. Conforms to PDF/A‑4: {isValid}");
 
-                // Convert the document to PDF/A‑4, writing a conversion log
-                doc.Convert(conversionLogPath, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
+                // Convert the document to PDF/A‑4. The conversion log is written to the same log file.
+                doc.Convert(logPath, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
 
-                // Save the PDF/A‑4 compliant file
+                // Save the converted PDF/A‑4 file
                 doc.Save(outputPath);
             }
 

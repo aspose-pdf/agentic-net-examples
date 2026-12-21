@@ -1,61 +1,58 @@
-// Render PDF Page 28 to PNG with Impact Font at 300 DPI
+// Render PDF Page 28 to PNG with Impact Font Substitution
 //
-// Demonstrates how to render the 28th page of a PDF to a PNG image at 300 DPI while substituting
-// the Impact font using Aspose.Pdf.
+// The example loads a PDF, registers a global font substitution to replace missing fonts with
+// Impact, and renders the 28th page to a PNG image at 300 DPI using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Text;               // FontRepository, SimpleFontSubstitution
+using Aspose.Pdf.Devices;           // PngDevice, Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPngPath = "page28.png";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page28.png";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Register Impact font via substitution (AddFont was removed in newer versions)
-        string fontsFolder = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
-        string impactFontPath = Path.Combine(fontsFolder, "impact.ttf");
-        if (File.Exists(impactFontPath))
-        {
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Impact", impactFontPath));
-        }
-        else
-        {
-            Console.WriteLine("Impact font not found; rendering will use fallback fonts.");
-        }
+        // Register a global substitution so that any missing font is replaced with Impact.
+        // SimpleFontSubstitution maps a source font name to a target font.
+        // Adding a few common source fonts covers most cases where the original font is unavailable.
+        FontRepository.Substitutions.Clear();
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Impact"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Impact"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Impact"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Calibri", "Impact"));
+        // If the exact missing font name is known, add a substitution for it as well.
 
-        using (Document pdfDoc = new Document(inputPdfPath))
+        using (Document doc = new Document(inputPath))
         {
-            if (pdfDoc.Pages.Count < 28)
+            // Verify that page 28 exists (pages are 1‑based, collection is 0‑based index)
+            if (doc.Pages.Count < 28)
             {
-                Console.Error.WriteLine($"Document contains only {pdfDoc.Pages.Count} pages. Page 28 is unavailable.");
+                Console.Error.WriteLine("The document contains fewer than 28 pages.");
                 return;
             }
 
-            Page page = pdfDoc.Pages[28];
+            // Render page 28 (index 27) to PNG at 300 DPI using core Aspose.Pdf APIs
+            var resolution = new Resolution(300);
+            var pngDevice = new PngDevice(resolution);
 
-            // Create a PNG device with 300 DPI. Devices are not IDisposable, so no using block.
-            var pngDevice = new PngDevice(new Resolution(300))
+            using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
             {
-                TransparentBackground = true // optional, keeps transparency if present
-            };
-
-            // Render the selected page to a PNG file.
-            pngDevice.Process(page, outputPngPath);
+                pngDevice.Process(doc.Pages[27], outStream);
+            }
         }
 
-        Console.WriteLine($"Page 28 rendered to PNG at 300 DPI: {outputPngPath}");
+        Console.WriteLine($"Page 28 rendered to PNG at '{outputPath}'.");
     }
 }

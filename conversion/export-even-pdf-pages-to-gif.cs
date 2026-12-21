@@ -1,9 +1,9 @@
-// Export Even PDF Pages to GIF Images
+// Convert Even PDF Pages to GIF Images
 //
-// Shows how to extract every even-numbered page from a PDF and save it as a 300 DPI GIF using
+// Demonstrates how to generate GIF images for every even-numbered page of a PDF at 300 DPI using
 // Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,43 +14,54 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "EvenPageGifs";
+        const string inputPath = "input.pdf";
+        const string outputDir = "EvenPageGifs";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // GifDevice is a concrete image device; it does NOT implement IDisposable.
-            var gifDevice = new GifDevice(new Resolution(300));
-
-            // Aspose.Pdf uses 1‑based page indexing
-            for (int pageNumber = 2; pageNumber <= pdfDoc.Pages.Count; pageNumber += 2)
+            // Load PDF with deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Retrieve the even‑numbered page
-                Page page = pdfDoc.Pages[pageNumber];
+                // Create a single GifDevice (devices are not IDisposable)
+                Resolution resolution = new Resolution(300);
+                GifDevice gifDevice = new GifDevice(resolution);
 
-                // Build the output file name
-                string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.gif");
-
-                // Render the page to a GIF using a FileStream
-                using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                // Pages are 1‑based; process only even pages
+                for (int i = 2; i <= doc.Pages.Count; i += 2)
                 {
-                    gifDevice.Process(page, fs);
+                    Page page = doc.Pages[i];
+                    string outputPath = Path.Combine(outputDir, $"page_{i}.gif");
+
+                    // Dispose only the stream; the device does not need disposal
+                    using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                    {
+                        gifDevice.Process(page, outStream);
+                    }
                 }
-
-                Console.WriteLine($"Saved even page {pageNumber} as GIF: {outputPath}");
             }
-        }
 
-        Console.WriteLine("All even‑numbered pages have been exported as GIF images.");
+            Console.WriteLine("GIF images for even pages saved successfully.");
+        }
+        // GIF conversion relies on GDI+, which is Windows‑only
+        catch (TypeInitializationException)
+        {
+            Console.WriteLine("GIF conversion requires Windows (GDI+). Skipped on this platform.");
+        }
+        catch (DllNotFoundException)
+        {
+            Console.WriteLine("GDI+ library not found. GIF conversion is Windows‑only.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

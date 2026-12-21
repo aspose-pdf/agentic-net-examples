@@ -1,72 +1,63 @@
 // Attach File and Convert PDF to PDF/A‑3a with Font Substitution
 //
-// Demonstrates embedding an external file into a PDF, configuring simple font substitution,
-// converting the document to PDF/A‑3a compliance, and saving the result.
+// Demonstrates attaching a file to a PDF page, configuring a simple font substitution, and
+// converting the document to PDF/A‑3a format using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // for SimpleFontSubstitution and FontRepository
+using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Text; // needed for FontRepository and SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string attachmentPath = "attachment.txt";
-        const string outputPdf = "output_pdfa3a.pdf";
+        const string inputPdfPath = "input.pdf";
+        const string attachmentFilePath = "attachment.txt";
+        const string outputPdfPath = "output_pdfa3a.pdf";
+        const string conversionLogPath = "conversion_log.xml";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
-            return;
-        }
-        if (!File.Exists(attachmentPath))
-        {
-            Console.Error.WriteLine($"Attachment file not found: {attachmentPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        try
+        if (!File.Exists(attachmentFilePath))
         {
-            using (Document doc = new Document(inputPdf))
+            Console.Error.WriteLine($"Attachment file not found: {attachmentFilePath}");
+            return;
+        }
+
+        // Register a simple font substitution (fallback to Arial for any missing font)
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
+
+        // Load the source PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
+        {
+            // Attach a file to the first page
+            Page page = doc.Pages[1];
+            var rect = new Aspose.Pdf.Rectangle(100, 700, 120, 720);
+
+            FileSpecification fileSpec = new FileSpecification(attachmentFilePath)
             {
-                // ------------------------------------------------------------
-                // 1. Embed the external file as an embedded file (PDF portfolio)
-                // ------------------------------------------------------------
-                var fileSpec = new FileSpecification(attachmentPath, Path.GetFileName(attachmentPath))
-                {
-                    // The Contents stream must be supplied explicitly; otherwise the file
-                    // is only referenced by path which is not allowed for PDF/A.
-                    Contents = new MemoryStream(File.ReadAllBytes(attachmentPath))
-                };
-                doc.EmbeddedFiles.Add(fileSpec);
+                Description = "Attached file"
+            };
 
-                // ------------------------------------------------------------
-                // 2. Configure simple font substitution (global repository)
-                // ------------------------------------------------------------
-                // Replace any missing font with Arial.
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("MissingFont", "Arial"));
+            FileAttachmentAnnotation fileAnnot = new FileAttachmentAnnotation(page, rect, fileSpec);
+            page.Annotations.Add(fileAnnot);
 
-                // ------------------------------------------------------------
-                // 3. Convert the document to PDF/A‑3a
-                // ------------------------------------------------------------
-                var convOptions = new PdfFormatConversionOptions(PdfFormat.PDF_A_3A);
-                doc.Convert(convOptions);
+            // Convert to PDF/A‑3a using the Document.Convert overload.
+            // The Convert method writes a log file and allows us to specify error‑handling behaviour.
+            doc.Convert(conversionLogPath, PdfFormat.PDF_A_3A, ConvertErrorAction.Delete);
 
-                // ------------------------------------------------------------
-                // 4. Save the converted PDF/A‑3a document
-                // ------------------------------------------------------------
-                doc.Save(outputPdf);
-            }
-
-            Console.WriteLine($"PDF/A-3a file saved to '{outputPdf}'.");
+            // Save the resulting PDF/A‑3a document
+            doc.Save(outputPdfPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF/A‑3a file saved to '{outputPdfPath}'.");
     }
 }

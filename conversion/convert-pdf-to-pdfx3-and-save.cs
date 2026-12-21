@@ -1,10 +1,9 @@
-// Convert PDF to PDF/X-3 and Save via Stream
+// Convert PDF to PDF/X-3 and Save via MemoryStream
 //
-// Demonstrates loading a PDF with Aspose.Pdf, converting it to PDF/X‑3 using
-// PdfFormatConversionOptions, and persisting the converted document from a MemoryStream to a local
-// file.
+// Shows how to load a PDF with Aspose.Pdf, convert it to PDF/X-3 using PdfFormatConversionOptions,
+// and persist the converted document from a MemoryStream to a file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
+        const string inputPdfPath  = "input.pdf";
         const string outputPdfPath = "output_pdfx3.pdf";
 
         if (!File.Exists(inputPdfPath))
@@ -23,43 +22,29 @@ class Program
             return;
         }
 
-        try
+        // Load the source PDF
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Load the source PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdfPath))
+            // Set up conversion options for PDF/X-3
+            PdfFormatConversionOptions conversionOpts = new PdfFormatConversionOptions(PdfFormat.PDF_X_3)
             {
-                // Set up conversion options for PDF/X-3
-                PdfFormatConversionOptions conversionOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_3)
-                {
-                    // Optional: enable file size optimization
-                    OptimizeFileSize = true
-                    // Note: PuaSymbolsProcessingStrategy can be set here if needed
-                };
+                OptimizeFileSize = true
+                // PuaSymbolsProcessingStrategy can be set here if needed
+            };
 
-                // Perform the conversion to PDF/X-3
-                doc.Convert(conversionOptions);
+            // Perform the conversion
+            doc.Convert(conversionOpts);
 
-                // Save the converted PDF to a memory stream
-                using (MemoryStream pdfStream = new MemoryStream())
-                {
-                    doc.Save(pdfStream);
+            // Save the converted PDF/X-3 document to a memory stream
+            using (MemoryStream pdfStream = new MemoryStream())
+            {
+                doc.Save(pdfStream); // Save as PDF (default format)
 
-                    // Ensure the stream position is at the beginning before writing to file
-                    pdfStream.Position = 0;
-
-                    // Persist the stream contents to a local file
-                    using (FileStream file = new FileStream(outputPdfPath, FileMode.Create, FileAccess.Write))
-                    {
-                        pdfStream.CopyTo(file);
-                    }
-                }
+                // Persist the stream to a file
+                File.WriteAllBytes(outputPdfPath, pdfStream.ToArray());
             }
+        }
 
-            Console.WriteLine($"PDF/X-3 file saved to '{outputPdfPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"PDF/X-3 file saved to '{outputPdfPath}'.");
     }
 }

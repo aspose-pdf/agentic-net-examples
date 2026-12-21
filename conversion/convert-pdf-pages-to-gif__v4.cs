@@ -1,9 +1,9 @@
 // Convert PDF Pages to GIF Images
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through each page, and save each page as an
-// individual GIF image using the default 96 DPI resolution.
+// Loads a PDF file, iterates through each page, and saves each page as an individual GIF image
+// using Aspose.Pdf's GifDevice with default settings.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +14,37 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "GifPages";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "GifPages";
 
-        // Verify the source PDF exists
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
         // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document
-        using (Document pdfDoc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Define the resolution for the output GIF images (default 96 DPI)
-            Resolution resolution = new Resolution(96);
-
-            // GifDevice does NOT implement IDisposable, so do NOT wrap it in a using block
-            GifDevice gifDevice = new GifDevice(resolution);
-
-            // Aspose.Pdf uses 1‑based page indexing
-            for (int i = 1; i <= pdfDoc.Pages.Count; i++)
+            // Pages are 1‑based in Aspose.Pdf
+            for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
             {
-                string outputPath = Path.Combine(outputDir, $"page_{i}.gif");
+                // Build the output file name (e.g., Page_1.gif, Page_2.gif, ...)
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.gif");
 
-                // Create a FileStream for the output GIF and dispose it after processing
-                using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                // Create a GIF device with default settings
+                GifDevice gifDevice = new GifDevice();
+
+                // Convert the current page to GIF and write directly to a file stream
+                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
                 {
-                    // Render the current page to a GIF file via the device
-                    gifDevice.Process(pdfDoc.Pages[i], fs);
+                    gifDevice.Process(pdfDoc.Pages[pageNumber], imageStream);
                 }
 
-                Console.WriteLine($"Saved page {i} as GIF: {outputPath}");
+                Console.WriteLine($"Saved page {pageNumber} as GIF to '{outputPath}'.");
             }
         }
 

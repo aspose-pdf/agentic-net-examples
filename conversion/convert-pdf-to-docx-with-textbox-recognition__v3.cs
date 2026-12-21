@@ -1,10 +1,9 @@
-// Convert PDF to DOCX with Textbox Recognition and Bullet Detection
+// Convert PDF to DOCX with Textbox Recognition
 //
-// Loads a PDF file and saves it as a DOCX document using Aspose.Pdf's DocSaveOptions. Demonstrates
-// setting DOCX format, textbox recognition mode, bullet detection, and relative horizontal
-// proximity.
+// Shows how to convert a local PDF file to a DOCX document using Aspose.Pdf's DocSaveOptions with
+// textbox recognition, bullet detection, and a custom horizontal proximity setting.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,35 +13,29 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.docx";
 
-        // Verify that the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Load the PDF inside a using block for deterministic disposal
             using (Document pdfDoc = new Document(inputPath))
             {
-                // Set up DOCX conversion options as required
+                // Configure DOCX conversion options
                 DocSaveOptions saveOptions = new DocSaveOptions
                 {
-                    // Output format: DOCX
-                    Format = DocSaveOptions.DocFormat.DocX,
-                    // Use textbox recognition mode
-                    Mode = DocSaveOptions.RecognitionMode.Textbox,
-                    // Enable bullet detection
-                    RecognizeBullets = true,
-                    // Adjust horizontal proximity for layout analysis (float literal)
-                    RelativeHorizontalProximity = 0.8f
+                    Format                     = DocSaveOptions.DocFormat.DocX,
+                    Mode                       = DocSaveOptions.RecognitionMode.Textbox,
+                    RecognizeBullets           = true,
+                    RelativeHorizontalProximity = 0.8f // float literal required
                 };
 
-                // Save the PDF as a DOCX file using the configured options
+                // Save as DOCX using the specified options
                 pdfDoc.Save(outputPath, saveOptions);
             }
 
@@ -50,7 +43,7 @@ class Program
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }
 }

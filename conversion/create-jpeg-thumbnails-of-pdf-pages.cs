@@ -1,9 +1,9 @@
-// Create JPEG Thumbnails of PDF Pages
+// Create JPEG Thumbnails of PDF Pages (80 px Height)
 //
-// Shows how to generate a JPEG thumbnail for each page of a PDF document, scaling the image to a
-// fixed 80‑pixel height using Aspose.Pdf.
+// The example loads a PDF, calculates the DPI needed to render each page at an 80‑pixel height, and
+// saves each page as a separate JPEG thumbnail using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,55 +14,50 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "Thumbnails";
-        const int targetHeightPx = 80; // desired thumbnail height in pixels
-        const int jpegQuality = 90;    // JPEG quality (0‑100)
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "Thumbnails";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
         // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Load the PDF document – Document implements IDisposable
-            using (Document doc = new Document(inputPath))
+            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
+            for (int pageIndex = 1; pageIndex <= pdfDoc.Pages.Count; pageIndex++)
             {
-                // Aspose.Pdf uses 1‑based page indexing
-                for (int i = 1; i <= doc.Pages.Count; i++)
+                Page page = pdfDoc.Pages[pageIndex];
+
+                // Page height is in points (1 point = 1/72 inch)
+                double pageHeightPoints = page.PageInfo.Height;
+
+                // Desired pixel height = 80. Compute resolution (dpi) to achieve this height.
+                // pixels = points * (dpi / 72)  =>  dpi = pixels * 72 / points
+                double resolutionDpiDouble = 80.0 * 72.0 / pageHeightPoints;
+                // Resolution constructor expects an int, so cast/round appropriately.
+                int resolutionDpi = (int)Math.Ceiling(resolutionDpiDouble);
+
+                // Create a JPEG device with the calculated resolution and a quality setting.
+                // JpegDevice does NOT implement IDisposable, so do NOT wrap it in a using block.
+                Resolution resolution = new Resolution(resolutionDpi);
+                JpegDevice jpegDevice = new JpegDevice(resolution, 90);
+
+                string outputPath = Path.Combine(outputFolder, $"page_{pageIndex}.jpg");
+
+                // Save each page as a separate JPEG file
+                using (FileStream outStream = File.Create(outputPath))
                 {
-                    // Page height is expressed in points (1 point = 1/72 inch)
-                    double pageHeightPoints = doc.Pages[i].PageInfo.Height;
-
-                    // Compute a resolution that will render the page with the required pixel height.
-                    // heightPx = (resolution * pageHeightPoints) / 72  =>  resolution = heightPx * 72 / pageHeightPoints
-                    double resolutionValue = targetHeightPx * 72.0 / pageHeightPoints;
-                    // Resolution constructor expects an integer DPI; round to nearest whole number.
-                    var resolution = new Resolution((int)Math.Round(resolutionValue));
-
-                    // Create a concrete JPEG device – it does NOT implement IDisposable, so no using block.
-                    var jpegDevice = new JpegDevice(resolution, jpegQuality);
-
-                    string outputPath = Path.Combine(outputDir, $"page_{i}.jpg");
-
-                    // Render the page to a JPEG file
-                    using (FileStream imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-                    {
-                        jpegDevice.Process(doc.Pages[i], imageStream);
-                    }
+                    jpegDevice.Process(page, outStream);
                 }
-            }
 
-            Console.WriteLine("JPEG thumbnails created successfully.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+                Console.WriteLine($"Saved thumbnail for page {pageIndex} to '{outputFolder}\\page_{pageIndex}.jpg'");
+            }
         }
     }
 }

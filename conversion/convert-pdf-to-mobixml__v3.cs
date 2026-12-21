@@ -1,13 +1,13 @@
 // Convert PDF to MobiXml with Aspose.Pdf
 //
-// Shows how to load a PDF file and save it as a MobiXml (MOBI) document using Aspose.Pdf's Document
-// and MobiXmlSaveOptions classes.
+// Shows how to load a PDF document using Aspose.Pdf and save it as a MobiXml file by specifying
+// SaveFormat.MobiXml.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // Document, MobiXmlSaveOptions are in this namespace
+using Aspose.Pdf; // Document, SaveFormat, etc.
 
 class Program
 {
@@ -16,22 +16,29 @@ class Program
         const string inputPdfPath  = "input.pdf";
         const string outputMobiPath = "output.mobi";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // Explicitly specify the MobiXml save options; otherwise Save() would produce a PDF
-            MobiXmlSaveOptions mobiOptions = new MobiXmlSaveOptions();
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdfPath))
+            {
+                // Save as MobiXml by specifying the non‑PDF SaveFormat enum.
+                // Using the overload with SaveFormat ensures the output is not a PDF.
+                pdfDoc.Save(outputMobiPath, SaveFormat.MobiXml);
+            }
 
-            // Save the document as a MobiXml file
-            pdfDoc.Save(outputMobiPath, mobiOptions);
+            Console.WriteLine($"MobiXml file created at '{outputMobiPath}'.");
         }
-
-        Console.WriteLine($"MobiXml file generated at '{outputMobiPath}'.");
+        catch (Exception ex)
+        {
+            // Handle any errors (e.g., corrupted PDF, permission issues)
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

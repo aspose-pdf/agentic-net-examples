@@ -1,9 +1,9 @@
 // Convert MHTML to PDF with Custom Page Setup
 //
-// Demonstrates loading an MHTML file using MhtLoadOptions, configuring page size and margins, and
-// saving the result as a PDF.
+// Demonstrates loading an MHTML file using MhtLoadOptions to configure page size and margins, then
+// saving the document as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,27 +13,34 @@ class Program
 {
     static void Main()
     {
-        const string inputMht = "input.mht";
-        const string outputPdf = "output.pdf";
+        const string inputMhtml = "input.mht";
+        const string outputPdf  = "output.pdf";
 
-        if (!File.Exists(inputMht))
+        if (!File.Exists(inputMhtml))
         {
-            Console.Error.WriteLine($"Input file not found: {inputMht}");
+            Console.Error.WriteLine($"File not found: {inputMhtml}");
             return;
         }
 
-        // Load the MHTML file with default options
-        var loadOptions = new MhtLoadOptions();
-        using var doc = new Document(inputMht, loadOptions);
+        // Configure page setup via MhtLoadOptions
+        MhtLoadOptions loadOptions = new MhtLoadOptions();
+        // PageInfo is read‑only, but its members can be modified.
+        loadOptions.PageInfo.Width = 595;   // A4 width in points
+        loadOptions.PageInfo.Height = 842;  // A4 height in points
+        loadOptions.PageInfo.Margin = new MarginInfo
+        {
+            Top    = 36, // 0.5 inch = 36 points
+            Bottom = 36,
+            Left   = 36,
+            Right  = 36
+        };
 
-        // Configure page size and margins after the document is loaded
-        doc.PageInfo.Width = 595f;   // A4 width in points (≈210 mm)
-        doc.PageInfo.Height = 842f;  // A4 height in points (≈297 mm)
-        doc.PageInfo.Margin = new MarginInfo(10, 10, 10, 10);
+        // Load the MHTML file with the specified options and save as PDF
+        using (Document doc = new Document(inputMhtml, loadOptions))
+        {
+            doc.Save(outputPdf);
+        }
 
-        // Save as PDF
-        doc.Save(outputPdf);
-
-        Console.WriteLine($"MHTML converted to PDF: {outputPdf}");
+        Console.WriteLine($"MHTML successfully converted to PDF: {outputPdf}");
     }
 }

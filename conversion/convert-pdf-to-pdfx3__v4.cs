@@ -1,9 +1,9 @@
 // Convert PDF to PDF/X-3 Format
 //
-// Shows how to load a PDF with Aspose.Pdf, convert it to PDF/X‑3 using PdfFormatConversionOptions,
-// and save the converted file.
+// Loads a PDF file, converts it to the PDF/X-3 standard using PdfFormatConversionOptions, and saves
+// the converted file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -30,6 +30,7 @@ class Program
                 PdfFormatConversionOptions conversionOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_3)
                 {
                     OptimizeFileSize = true
+                    // PuaSymbolsProcessingStrategy can be set here if needed
                 };
 
                 // Convert the document
@@ -39,7 +40,7 @@ class Program
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"PDF successfully converted to PDF/X-3 and saved as '{outputPath}'.");
+            Console.WriteLine($"PDF/X-3 file saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

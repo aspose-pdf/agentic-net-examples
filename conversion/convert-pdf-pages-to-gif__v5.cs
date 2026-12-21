@@ -1,9 +1,9 @@
 // Convert PDF Pages to GIF Images
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through each page, and save every page as an
-// individual GIF image at 72 DPI.
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, and save every page as a 72
+// DPI GIF file while handling platform‑specific GDI+ limitations.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +14,50 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "GifPages";
+        const string inputPath = "input.pdf";
+        const string outputDir = "GifPages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // GifDevice is a concrete image device but does NOT implement IDisposable.
-            // Create a single instance and reuse it for all pages.
-            GifDevice gifDevice = new GifDevice(new Resolution(72));
-
-            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
-            for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Prepare the output file path for the current page
-                string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.gif");
-
-                // Only the stream needs to be disposed; the device does not.
-                using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                // Pages are 1‑based in Aspose.Pdf
+                for (int i = 1; i <= doc.Pages.Count; i++)
                 {
-                    gifDevice.Process(pdfDoc.Pages[pageNumber], outStream);
-                }
+                    Page page = doc.Pages[i];
+                    string outPath = Path.Combine(outputDir, $"Page_{i}.gif");
 
-                Console.WriteLine($"Saved page {pageNumber} as GIF: {outputPath}");
+                    try
+                    {
+                        // Image devices are concrete and not disposable. Use Process(page, stream).
+                        var gifDevice = new GifDevice(new Resolution(72));
+                        using (FileStream fs = File.Create(outPath))
+                        {
+                            gifDevice.Process(page, fs);
+                        }
+                        Console.WriteLine($"Saved: {outPath}");
+                    }
+                    catch (TypeInitializationException)
+                    {
+                        // GDI+ not available on non‑Windows platforms
+                        Console.WriteLine($"GIF conversion requires Windows. Skipping page {i}.");
+                        // Continue with next pages instead of breaking the whole loop
+                    }
+                }
             }
         }
-
-        Console.WriteLine("All pages have been converted to GIF images.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

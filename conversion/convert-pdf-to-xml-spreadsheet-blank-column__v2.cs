@@ -1,19 +1,19 @@
-// Convert PDF to XML Spreadsheet 2003 with Blank Column
+// Convert PDF to XML Spreadsheet with Blank Column
 //
-// Loads a PDF document and saves it as an XML Spreadsheet 2003 file while inserting a blank column
-// at the beginning of each sheet.
+// Demonstrates converting a PDF file to XML Spreadsheet 2003 format using Aspose.Pdf while
+// inserting a blank column at the first position of the worksheet.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // All SaveOptions classes are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "report.pdf";
+        const string inputPath = "report.pdf";
         const string outputPath = "report_blank.xml";
 
         if (!File.Exists(inputPath))
@@ -22,22 +22,24 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Configure ExcelSaveOptions for XML Spreadsheet 2003
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            using (Document doc = new Document(inputPath))
             {
-                // Set the output format to XML Spreadsheet 2003
-                Format = ExcelSaveOptions.ExcelFormat.XMLSpreadSheet2003,
-                // Insert a blank column at the beginning of each sheet
-                InsertBlankColumnAtFirst = true
-            };
+                ExcelSaveOptions excelOpts = new ExcelSaveOptions
+                {
+                    Format = ExcelSaveOptions.ExcelFormat.XMLSpreadSheet2003,
+                    InsertBlankColumnAtFirst = true
+                };
 
-            // Save the document as XML Spreadsheet using the configured options
-            doc.Save(outputPath, excelOpts);
+                doc.Save(outputPath, excelOpts);
+            }
+
+            Console.WriteLine($"Converted PDF to XML Spreadsheet: {outputPath}");
         }
-
-        Console.WriteLine($"Conversion completed: {outputPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

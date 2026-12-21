@@ -1,9 +1,10 @@
-// Convert HTML to PDF with Default Options
+// HTML to PDF Conversion with Default Options
 //
-// Demonstrates loading an HTML file using Aspose.Pdf's default HtmlLoadOptions and saving it as a
-// PDF document.
+// Demonstrates loading an HTML file using the default HtmlLoadOptions and saving it as a PDF
+// document with Aspose.Pdf. Includes basic error handling for missing files and platform
+// limitations.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -31,21 +32,16 @@ class Program
                 doc.Save(pdfPath);
             }
 
-            Console.WriteLine($"Conversion successful: {pdfPath}");
+            Console.WriteLine($"HTML successfully converted to PDF: {pdfPath}");
         }
         catch (TypeInitializationException)
         {
-            // GDI+ (required for HTML conversion) is unavailable on non‑Windows platforms
-            Console.WriteLine("HTML to PDF conversion requires Windows (GDI+). Skipped.");
-        }
-        catch (DllNotFoundException)
-        {
-            // GDI+ DLL missing
-            Console.WriteLine("GDI+ library not found. HTML conversion is Windows‑only.");
+            // GDI+ is required for HTML conversion; handle non‑Windows platforms gracefully
+            Console.WriteLine("HTML to PDF conversion requires Windows (GDI+). Skipped on this platform.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Conversion error: {ex.Message}");
         }
     }
 }

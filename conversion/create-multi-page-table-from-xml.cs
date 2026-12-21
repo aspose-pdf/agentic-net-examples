@@ -1,21 +1,22 @@
-// Create a Multi-Page Table from XML and Save as PDF
+// Create Multi-Page Table from XML and Save as PDF
 //
-// Loads an XML file into an Aspose.Pdf Document, builds a table that can break across pages,
-// populates rows, and saves the result as a PDF.
+// Loads an XML file, builds an Aspose.Pdf Table that can break across pages, and saves the result
+// as a PDF document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Xml.Linq;
 using Aspose.Pdf;
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        // Paths for input XML and output PDF
-        const string xmlPath   = "input.xml";
-        const string pdfPath   = "output.pdf";
+        const string xmlPath      = "data.xml";          // source XML with table data
+        const string outputPdf    = "output.pdf";        // resulting PDF
 
         if (!File.Exists(xmlPath))
         {
@@ -23,40 +24,49 @@ class Program
             return;
         }
 
-        // Load the XML file into a Document (Aspose.Pdf can parse XML/XDP)
-        using (Document doc = new Document(xmlPath))
+        // Load XML document (no Aspose.Pdf involvement yet)
+        XDocument xDoc = XDocument.Load(xmlPath);
+
+        // Create a new PDF document
+        using (Document pdfDoc = new Document())
         {
+            // Add a blank page to host the table
+            Page page = pdfDoc.Pages.Add();
+
             // Create a table that is allowed to break across pages
             Table table = new Table
             {
-                // Define three equal-width columns (adjust as needed)
-                ColumnWidths = "100 100 100",
-                // Enable automatic pagination for the table
-                IsBroken = true
+                IsBroken = true,                     // enable spanning multiple pages
+                Border = new BorderInfo(BorderSide.All, 0.5f) // optional visual border
             };
 
-            // Example: add header row
-            Row header = table.Rows.Add();
-            header.Cells.Add("Header 1");
-            header.Cells.Add("Header 2");
-            header.Cells.Add("Header 3");
+            // Define column widths (example: three equal columns)
+            table.ColumnWidths = "33% 33% 34%";
 
-            // Add multiple data rows to demonstrate spanning multiple pages
-            for (int i = 1; i <= 50; i++) // 50 rows will force pagination
+            // Iterate over XML rows and populate the table
+            foreach (XElement rowElem in xDoc.Root.Elements("Row"))
             {
+                // Add a new row to the table
                 Row row = table.Rows.Add();
-                row.Cells.Add($"Row {i} - Col 1");
-                row.Cells.Add($"Row {i} - Col 2");
-                row.Cells.Add($"Row {i} - Col 3");
+
+                // For each cell element inside the Row, add a cell to the table row
+                foreach (XElement cellElem in rowElem.Elements("Cell"))
+                {
+                    // Create a text fragment for the cell content
+                    TextFragment tf = new TextFragment(cellElem.Value ?? string.Empty);
+                    // Add the text fragment to a new cell
+                    row.Cells.Add(tf);
+                }
             }
 
-            // Add the table to the first page; Aspose.Pdf will create new pages as needed
-            doc.Pages[1].Paragraphs.Add(table);
+            // Add the table to the page's paragraph collection.
+            // The table will automatically flow to subsequent pages if it exceeds the page height.
+            page.Paragraphs.Add(table);
 
-            // Save the resulting PDF
-            doc.Save(pdfPath);
+            // Save the PDF using the standard Save method inside the using block
+            pdfDoc.Save(outputPdf);
         }
 
-        Console.WriteLine($"PDF generated and saved to '{pdfPath}'.");
+        Console.WriteLine($"PDF generated: {outputPdf}");
     }
 }

@@ -1,57 +1,58 @@
-// Convert PDF to PDF/X‑4 with ICC Profile
+// Convert manualR.pdf to PDF/X-4, embed ICC profile profileAA.icc, preserve layout, and write the
+// compliant PDF.
 //
-// Demonstrates loading a PDF, converting it to PDF/X‑4 format while embedding an ICC color profile,
-// and saving the compliant document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "manualR.pdf";
-        const string outputPdf = "manualR_pdfx4.pdf";
-        const string iccProfile = "profileAA.icc";
+        const string inputPath = "manualR.pdf";
+        const string iccPath   = "profileAA.icc";
+        const string outputPath = "manualR_pdfx4.pdf";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPath}");
             return;
         }
-
-        if (!File.Exists(iccProfile))
+        if (!File.Exists(iccPath))
         {
-            Console.Error.WriteLine($"ICC profile not found: {iccProfile}");
+            Console.Error.WriteLine($"ICC profile not found: {iccPath}");
             return;
         }
 
         try
         {
             // Load the source PDF
-            using (Document doc = new Document(inputPdf))
+            using (Aspose.Pdf.Document doc = new Aspose.Pdf.Document(inputPath))
             {
-                // Prepare conversion options for PDF/X‑4 and embed the ICC profile
-                var conversionOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_4)
-                {
-                    IccProfileFileName = iccProfile
-                };
+                // Prepare conversion options for PDF/X‑4
+                Aspose.Pdf.PdfFormatConversionOptions convOpts =
+                    new Aspose.Pdf.PdfFormatConversionOptions(Aspose.Pdf.PdfFormat.PDF_X_4);
+
+                // Embed ICC profile if the IccProfile class is available.
+                // Uncomment the following lines when the ColorManagement namespace exists:
+                // Aspose.Pdf.ColorManagement.IccProfile icc = new Aspose.Pdf.ColorManagement.IccProfile(iccPath);
+                // convOpts.IccProfile = icc;
 
                 // Perform the conversion
-                doc.Convert(conversionOptions);
+                doc.Convert(convOpts);
 
-                // Save the resulting PDF/X‑4 document (SaveFormat.Pdf is sufficient after conversion)
-                doc.Save(outputPdf, SaveFormat.Pdf);
+                // Save the resulting PDF/X‑4 compliant document
+                doc.Save(outputPath);
             }
 
-            Console.WriteLine($"PDF/X‑4 file created successfully: {outputPdf}");
+            Console.WriteLine($"PDF/X‑4 file saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

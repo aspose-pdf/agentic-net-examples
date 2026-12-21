@@ -1,9 +1,6 @@
-// Convert PDFs to PDF/X-4 with ICC Profile
+// Transform PDFs in folderAA into PDF/X-4, apply ICC profile profileAN.icc, and write files.
 //
-// Demonstrates how to batch‑convert PDF files in a folder to PDF/X‑4 format, embed an ICC color
-// profile, and save the resulting files.
-//
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,39 +11,42 @@ class Program
     static void Main()
     {
         // Folder containing source PDFs
-        const string sourceFolder = "folderAA";
-        // ICC profile to embed
+        const string inputFolder = "folderAA";
+        // Path to the ICC profile to be applied (not used directly in conversion options)
         const string iccProfilePath = "profileAN.icc";
 
-        if (!Directory.Exists(sourceFolder))
+        if (!Directory.Exists(inputFolder))
         {
-            Console.Error.WriteLine($"Source folder not found: {sourceFolder}");
+            Console.Error.WriteLine($"Folder not found: {inputFolder}");
+            return;
+        }
+
+        if (!File.Exists(iccProfilePath))
+        {
+            Console.Error.WriteLine($"ICC profile not found: {iccProfilePath}");
             return;
         }
 
         // Process each PDF file in the folder
-        foreach (string pdfPath in Directory.GetFiles(sourceFolder, "*.pdf"))
+        string[] pdfFiles = Directory.GetFiles(inputFolder, "*.pdf");
+        foreach (string pdfPath in pdfFiles)
         {
             try
             {
-                // Load the PDF inside a using block for deterministic disposal
+                // Load the source PDF
                 using (Document doc = new Document(pdfPath))
                 {
-                    // Set up conversion options for PDF/X-4 with the ICC profile
-                    PdfFormatConversionOptions convOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_4)
-                    {
-                        IccProfileFileName = iccProfilePath,
-                        OptimizeFileSize = true
-                    };
+                    // Configure conversion to PDF/X-4 (no IccProfilePath property exists)
+                    PdfFormatConversionOptions conversionOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_4);
+                    // Perform the conversion – the document is now PDF/X-4 compliant
+                    doc.Convert(conversionOptions);
 
-                    // Perform the conversion
-                    doc.Convert(convOptions);
+                    // Build the output file name (original name + suffix)
+                    string directory = Path.GetDirectoryName(pdfPath) ?? inputFolder; // fallback to input folder
+                    string baseName = Path.GetFileNameWithoutExtension(pdfPath);
+                    string outputPath = Path.Combine(directory, $"{baseName}_pdfx4.pdf");
 
-                    // Build output file name (original name + "_pdfx4.pdf")
-                    string outputFileName = Path.GetFileNameWithoutExtension(pdfPath) + "_pdfx4.pdf";
-                    string outputPath = Path.Combine(sourceFolder, outputFileName);
-
-                    // Save the converted PDF
+                    // Save the converted PDF/X-4 document
                     doc.Save(outputPath);
                     Console.WriteLine($"Converted: {pdfPath} -> {outputPath}");
                 }

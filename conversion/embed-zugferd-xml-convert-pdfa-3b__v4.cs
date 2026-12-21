@@ -1,9 +1,9 @@
 // Embed ZUGFeRD XML and Convert PDF to PDF/A-3B
 //
-// Demonstrates loading a PDF, embedding a ZUGFeRD XML file as an alternative attachment, converting
-// the document to PDF/A‑3B conformance, and saving the resulting file.
+// The example loads an existing PDF, embeds a ZUGFeRD (Factur‑X) XML file as an associated file,
+// converts the document to PDF/A‑3B compliance, and saves the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -32,19 +32,19 @@ class Program
         // Load the source PDF
         using (Document doc = new Document(pdfPath))
         {
-            // Create a FileSpecification for the ZUGFeRD XML attachment
-            var xmlSpec = new FileSpecification(xmlPath, "ZUGFeRD invoice data")
+            // Create a file specification for the ZUGFeRD XML and add it to the EmbeddedFiles collection
+            var fileSpec = new FileSpecification(xmlPath, "ZUGFeRD invoice data")
             {
                 MIMEType = "text/xml",
-                // For ZUGFeRD the relationship is typically "Alternative"
-                AFRelationship = AFRelationship.Alternative
+                AFRelationship = AFRelationship.Data
             };
+            doc.EmbeddedFiles.Add(fileSpec);
 
-            // Add the file to the EmbeddedFiles collection (this also registers it for PDF/A‑3B)
-            doc.EmbeddedFiles.Add(xmlSpec);
-
-            // Convert the document to PDF/A‑3B (the conversion automatically sets the conformance level)
-            doc.Convert(logPath, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
+            // Convert the document to PDF/A‑3B (this also registers the embedded file for PDF/A‑3 compliance)
+            using (var logStream = new FileStream(logPath, FileMode.Create, FileAccess.Write))
+            {
+                doc.Convert(logStream, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
+            }
 
             // Save the resulting PDF/A‑3B file
             doc.Save(outputPath);

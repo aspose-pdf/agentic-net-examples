@@ -1,9 +1,9 @@
-// Create PDF with Custom Page Height and Add Image Banner
+// Create PDF with Custom Page Height and Image Banner
 //
-// Demonstrates how to create a new PDF, set a custom page height of 700 points, insert an image
-// banner, and save the document using Aspose.Pdf.
+// Demonstrates how to create a new PDF, set the page height to 700 points, insert a JPEG banner
+// image, and save the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,11 +18,11 @@ class Program
 
         if (!File.Exists(imagePath))
         {
-            Console.Error.WriteLine($"Image not found: {imagePath}");
+            Console.Error.WriteLine($"Image file not found: {imagePath}");
             return;
         }
 
-        // Create a new PDF document and ensure proper disposal
+        // Wrap Document in a using block for deterministic disposal
         using (Document doc = new Document())
         {
             // Add a new page to the document
@@ -34,12 +34,14 @@ class Program
             // Add the banner image to the page
             using (FileStream imgStream = File.OpenRead(imagePath))
             {
-                // The Image class does not have an ImageInfo property; set the stream directly.
-                Image img = new Image { ImageStream = imgStream };
+                Image img = new Image
+                {
+                    ImageStream = imgStream
+                };
                 page.Paragraphs.Add(img);
             }
 
-            // Save the PDF file
+            // Save the PDF to the specified file
             doc.Save(outputPath);
         }
 

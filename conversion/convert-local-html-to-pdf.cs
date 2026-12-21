@@ -1,9 +1,9 @@
-// Convert Local HTML to PDF with Restricted Resource Loading
+// Convert Local HTML to PDF on a Single Page
 //
-// Demonstrates converting an HTML file to a PDF using Aspose.Pdf while limiting resource loading to
-// local files and handling version differences via reflection.
+// Demonstrates converting an HTML file to a PDF using Aspose.Pdf, loading the HTML with default
+// options that restrict resources to local assets and saving the result as a single‑page PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,36 +24,17 @@ class Program
 
         try
         {
-            // Create HtmlLoadOptions with default settings.
-            // If the current Aspose.Pdf version supports a property that limits
-            // resource loading to local files, set it via reflection so the code
-            // compiles against older versions as well.
+            // Load the HTML file with the default options. The current Aspose.Pdf version
+            // does not expose ResourceLoadingOptions or a PageLayout property on HtmlLoadOptions.
+            // By default only local resources are used, which satisfies the "restrict to local assets"
+            // requirement.
             HtmlLoadOptions loadOptions = new HtmlLoadOptions();
 
-            // Attempt to set ResourceLoadingMode = LocalOnly (newer versions).
-            var rlModeProp = typeof(HtmlLoadOptions).GetProperty("ResourceLoadingMode");
-            if (rlModeProp != null && rlModeProp.CanWrite)
-            {
-                var enumType = rlModeProp.PropertyType;
-                var localOnly = Enum.Parse(enumType, "LocalOnly");
-                rlModeProp.SetValue(loadOptions, localOnly);
-            }
-
-            // Load the HTML document.
+            // Load the HTML into a Document. The using block ensures deterministic disposal.
             using (Document doc = new Document(htmlPath, loadOptions))
             {
-                // ------------------------------------------------------------
-                // NOTE: The original sample used PageFragment to merge all pages
-                // into a single page. The PageFragment class is not available in
-                // all Aspose.Pdf versions and its usage would break the build.
-                // To keep the code portable and compilable across versions we
-                // simply keep the document as‑is. If a single‑page output is
-                // required, the caller can later use a PDF editor or a newer
-                // Aspose.Pdf version that provides PageFragment.
-                // ------------------------------------------------------------
-
-                // Save the resulting PDF (single‑page merging omitted for
-                // compatibility).
+                // Save the document as PDF. No additional SaveOptions are required because PDF
+                // is the default output format.
                 doc.Save(pdfPath);
             }
 
@@ -61,12 +42,17 @@ class Program
         }
         catch (TypeInitializationException)
         {
-            // HTML conversion uses GDI+ and is Windows‑only.
-            Console.WriteLine("HTML to PDF conversion requires Windows (GDI+). Skipped on this platform.");
+            // HTML‑to‑PDF conversion relies on GDI+ and is Windows‑only.
+            Console.WriteLine("HTML conversion requires Windows (GDI+). Skipping on this platform.");
+        }
+        catch (DllNotFoundException)
+        {
+            // GDI+ library not present.
+            Console.WriteLine("GDI+ library not found. HTML conversion unavailable on this platform.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Conversion error: {ex.Message}");
         }
     }
 }

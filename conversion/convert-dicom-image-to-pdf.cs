@@ -1,15 +1,15 @@
 // Convert DICOM Image to PDF
 //
-// Demonstrates how to load a DICOM image, set its file type explicitly, and embed it into a PDF
-// document using Aspose.Pdf.
+// Demonstrates loading a DICOM file as an Aspose.Pdf.Image, setting its FileType to Dicom, placing
+// it on a PDF page, and saving the result as a PDF document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 
-class Program
+class DicomToPdf
 {
     static void Main()
     {
@@ -22,31 +22,30 @@ class Program
             return;
         }
 
-        try
+        // Create a new PDF document and ensure deterministic disposal
+        using (Document pdfDoc = new Document())
         {
-            // Document must be disposed deterministically
-            using (Document doc = new Document())
+            // Add a single page to the document
+            Page page = pdfDoc.Pages.Add();
+
+            // Create an Aspose.Pdf.Image and specify the source file type as DICOM
+            Aspose.Pdf.Image dicomImage = new Aspose.Pdf.Image
             {
-                // Add a new page to the document
-                Page page = doc.Pages.Add();
+                File = dicomPath,
+                FileType = ImageFileType.Dicom
+            };
 
-                // Create an Aspose.Pdf.Image and specify the DICOM file type
-                Aspose.Pdf.Image img = new Aspose.Pdf.Image();
-                img.File = dicomPath;
-                img.FileType = ImageFileType.Dicom; // important: set the file type explicitly
+            // Optionally scale the image to fit the page dimensions
+            dicomImage.FixWidth = page.PageInfo.Width;
+            dicomImage.FixHeight = page.PageInfo.Height;
 
-                // Add the image to the page's paragraph collection
-                page.Paragraphs.Add(img);
+            // Add the image to the page's content
+            page.Paragraphs.Add(dicomImage);
 
-                // Save the document as PDF (default format)
-                doc.Save(outputPdf);
-            }
-
-            Console.WriteLine($"DICOM image successfully converted to PDF: {outputPdf}");
+            // Save the document as PDF (default format)
+            pdfDoc.Save(outputPdf);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
-        }
+
+        Console.WriteLine($"DICOM image successfully converted to PDF: {outputPdf}");
     }
 }

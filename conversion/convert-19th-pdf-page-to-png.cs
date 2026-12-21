@@ -1,15 +1,15 @@
-// Convert 19th PDF Page to PNG with Courier New Font
+// Convert PDF Page to PNG with Courier New Font Substitution
 //
-// Demonstrates loading a PDF, substituting missing fonts with Courier New, and rendering the 19th
-// page to a 300 DPI PNG image using Aspose.Pdf.
+// Demonstrates how to render a specific PDF page (page 19) to a PNG image at 300 DPI while
+// substituting missing fonts with Courier New using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text; // for FontRepository and SimpleFontSubstitution
+using Aspose.Pdf.Text; // for SimpleFontSubstitution
 
 class Program
 {
@@ -17,6 +17,8 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "page19.png";
+        const int pageNumber = 19;      // 1‑based page index
+        const int resolutionDpi = 300;  // DPI
 
         if (!File.Exists(inputPath))
         {
@@ -24,31 +26,30 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Register a font substitution so that any missing glyphs fall back to Courier New.
+        // SimpleFontSubstitution replaces a specific missing font; using a common font name
+        // (e.g., "Helvetica") covers typical cases where the source PDF does not embed a font.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Courier New"));
+
         using (Document doc = new Document(inputPath))
         {
-            // Verify the document has at least 19 pages (Pages are 1‑based)
-            if (doc.Pages.Count < 19)
+            // Verify that the requested page exists
+            if (pageNumber < 1 || pageNumber > doc.Pages.Count)
             {
-                Console.Error.WriteLine("The document contains fewer than 19 pages.");
+                Console.Error.WriteLine($"Page {pageNumber} is out of range. Document has {doc.Pages.Count} pages.");
                 return;
             }
 
-            // Register a fallback substitution so that any missing font is replaced with Courier New.
-            // FontRepository.AddFont was removed in recent versions; use Substitutions instead.
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Courier New"));
+            // Create a PNG device with the desired DPI (Resolution object required)
+            var pngDevice = new PngDevice(new Resolution(resolutionDpi));
 
-            // Create a PNG device with 300 DPI resolution
-            Resolution resolution = new Resolution(300);
-            PngDevice pngDevice = new PngDevice(resolution);
-
-            // Render the 19th page (Pages collection is 1‑based) to a PNG file
-            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
+            // Convert the specified page to PNG and write to the output file
+            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
             {
-                pngDevice.Process(doc.Pages[19], imageStream);
+                pngDevice.Process(doc.Pages[pageNumber], imageStream);
             }
         }
 
-        Console.WriteLine($"Page 19 has been saved as PNG to '{outputPath}'.");
+        Console.WriteLine($"Page {pageNumber} saved as PNG to '{outputPath}'.");
     }
 }

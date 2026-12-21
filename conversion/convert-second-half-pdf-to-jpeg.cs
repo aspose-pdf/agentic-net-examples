@@ -1,9 +1,9 @@
 // Convert Second Half of PDF to JPEG Images at 350 DPI
 //
-// Loads a PDF, selects the pages belonging to the second half, and renders each page as a 350 DPI
-// JPEG image saved locally using Aspose.Pdf.
+// Loads a PDF, selects the pages in its second half, and saves each page as a high‑resolution (350
+// DPI) JPEG image using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,41 +15,57 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputFolder = "OutputImages";
+        const string outputDir = "SecondHalfImages";
 
+        // Verify input file exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            int totalPages = pdfDoc.Pages.Count;
-
-            // Determine the first page of the second half (1‑based indexing)
-            int startPage = totalPages / 2 + 1; // If odd, the middle page belongs to the first half
-
-            // Create a JPEG device with 350 DPI resolution
-            JpegDevice jpegDevice = new JpegDevice(350);
-
-            // Iterate over the second half of the pages
-            for (int pageNum = startPage; pageNum <= totalPages; pageNum++)
+            // Load PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                string outPath = Path.Combine(outputFolder, $"page_{pageNum}.jpg");
+                int totalPages = doc.Pages.Count;
 
-                // Save each page as a JPEG image
-                using (FileStream imageStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                // Determine the first page of the second half (1‑based indexing)
+                int startPage = totalPages / 2 + 1;
+
+                // Set resolution to 350 DPI
+                Resolution resolution = new Resolution(350);
+
+                // JPEG device with max quality (100)
+                JpegDevice jpegDevice = new JpegDevice(resolution, 100);
+
+                // Iterate over the second half of the document
+                for (int i = startPage; i <= totalPages; i++)
                 {
-                    jpegDevice.Process(pdfDoc.Pages[pageNum], imageStream);
-                }
+                    string outPath = Path.Combine(outputDir, $"page_{i}.jpg");
 
-                Console.WriteLine($"Saved page {pageNum} as JPEG to {outPath}");
+                    // Convert each page to JPEG and write directly to file
+                    using (FileStream imageStream = new FileStream(outPath, FileMode.Create))
+                    {
+                        jpegDevice.Process(doc.Pages[i], imageStream);
+                    }
+                }
             }
+
+            Console.WriteLine("JPEG images for the second half of the PDF have been saved.");
+        }
+        // Image conversion may require GDI+ (Windows only)
+        catch (TypeInitializationException)
+        {
+            Console.WriteLine("Image conversion requires Windows (GDI+). Operation skipped on this platform.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

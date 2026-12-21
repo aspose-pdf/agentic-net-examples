@@ -1,87 +1,95 @@
-// Add Image Path to XML for PDF Data Binding
+// Add Image to PDF via XML Element and ImageStamp
 //
-// Demonstrates how to insert an image file path into an XML document at runtime and bind the
-// modified XML to a PDF template using Aspose.Pdf, resulting in a PDF with the image placeholder
-// populated.
+// Demonstrates how to insert a runtime image path into an XML document and then place that image
+// onto a PDF page using Aspose.Pdf's ImageStamp.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Xml.Linq;
 using Aspose.Pdf;
+using Aspose.Pdf.Annotations; // ImageStamp resides here
 
 class Program
 {
     static void Main()
     {
-        // Paths – adjust as needed
-        const string pdfPath      = "template.pdf";      // PDF with data‑binding placeholders
-        const string xmlPath      = "data.xml";          // Original XML data file
-        const string imagePath    = "picture.jpg";       // Image to insert (runtime path)
-        const string tempXmlPath  = "data_with_image.xml";
-        const string outputPdf    = "output.pdf";
+        // Paths – replace with your actual file locations or obtain them at runtime
+        const string pdfTemplatePath = "template.pdf";      // PDF that will receive the XML data
+        const string xmlTemplatePath  = "data.xml";        // Existing XML file used for binding (kept for illustration)
+        const string imageFilePath    = "picture.jpg";     // Image to be added to the XML and PDF
+        const string outputPdfPath    = "result.pdf";      // Final PDF after processing
 
-        // Verify files exist
-        if (!File.Exists(pdfPath))
+        // Verify that required files exist
+        if (!File.Exists(pdfTemplatePath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfTemplatePath}");
             return;
         }
-        if (!File.Exists(xmlPath))
+        if (!File.Exists(xmlTemplatePath))
         {
-            Console.Error.WriteLine($"XML not found: {xmlPath}");
+            Console.Error.WriteLine($"XML not found: {xmlTemplatePath}");
             return;
         }
-        if (!File.Exists(imagePath))
+        if (!File.Exists(imageFilePath))
         {
-            Console.Error.WriteLine($"Image not found: {imagePath}");
+            Console.Error.WriteLine($"Image not found: {imageFilePath}");
             return;
         }
 
-        try
+        // Load the XML document
+        XDocument xmlDoc = XDocument.Load(xmlTemplatePath);
+
+        // Create a new <Image> element with the runtime file path
+        // The element name and attribute can be adjusted to match the PDF's data binding schema
+        XElement imageElement = new XElement("Image",
+            new XAttribute("src", imageFilePath)   // attribute holding the file path
+        );
+
+        // Add the new element to the root (or any specific parent as required)
+        xmlDoc.Root?.Add(imageElement);
+
+        // Save the modified XML to a temporary location (optional – kept for completeness)
+        string tempXmlPath = Path.Combine(Path.GetDirectoryName(xmlTemplatePath) ?? "", "temp_data.xml");
+        xmlDoc.Save(tempXmlPath);
+
+        // Load the PDF document
+        using (Document pdfDoc = new Document(pdfTemplatePath))
         {
-            // Load the original XML
-            XDocument xmlDoc = XDocument.Load(xmlPath);
-
-            // Create a new element that will hold the image file path.
-            // The element name must match the placeholder used in the PDF template.
-            // For example, if the PDF contains a field like ${ImageField},
-            // the XML should contain <ImageField>...</ImageField>.
-            XElement imageElement = new XElement("ImageField", imagePath);
-
-            // Insert the new element into the root (or appropriate parent).
-            // Adjust the location according to your XML schema.
-            xmlDoc.Root?.Add(imageElement);
-
-            // Save the modified XML to a temporary file.
-            xmlDoc.Save(tempXmlPath);
-
-            // Load the PDF document.
-            using (Aspose.Pdf.Document pdfDoc = new Aspose.Pdf.Document(pdfPath))
+            // -----------------------------------------------------------------
+            // Place the image on the first page using ImageStamp. The ImageStamp
+            // class does not expose Top/Left/StampAlignment – positioning is done
+            // via XIndent/YIndent together with HorizontalAlignment and
+            // VerticalAlignment (or via the margin properties). This complies with
+            // the hard rule of not using any Facades namespaces.
+            // -----------------------------------------------------------------
+            ImageStamp imgStamp = new ImageStamp(imageFilePath)
             {
-                // Bind the modified XML to the PDF.
-                // This replaces placeholders in the PDF with values from the XML,
-                // including the image path we just added.
-                pdfDoc.BindXml(tempXmlPath);
+                // Size of the image on the page
+                Width = 200,
+                Height = 200,
 
-                // Save the resulting PDF.
-                pdfDoc.Save(outputPdf);
-            }
+                // Positioning – align left/top and then offset with indents
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment   = VerticalAlignment.Top,
+                XIndent = 100,   // distance from the left edge of the page
+                YIndent = 500,   // distance from the top edge of the page
 
-            Console.WriteLine($"PDF generated successfully: {outputPdf}");
+                // Keep the image on top of existing content
+                Background = false
+            };
+
+            // Add the stamp to the first page (or iterate pages as required)
+            pdfDoc.Pages[1].AddStamp(imgStamp);
+
+            // Save the resulting PDF
+            pdfDoc.Save(outputPdfPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
-        finally
-        {
-            // Clean up the temporary XML file.
-            if (File.Exists(tempXmlPath))
-            {
-                try { File.Delete(tempXmlPath); } catch { /* ignore */ }
-            }
-        }
+
+        // Clean up the temporary XML file
+        try { File.Delete(tempXmlPath); } catch { /* ignore cleanup errors */ }
+
+        Console.WriteLine($"PDF generated successfully: {outputPdfPath}");
     }
 }

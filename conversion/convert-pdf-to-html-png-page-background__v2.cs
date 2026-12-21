@@ -1,9 +1,9 @@
-// Convert PDF to HTML with PNG Page Backgrounds
+// Convert PDF to HTML with Embedded PNG Page Backgrounds
 //
-// Demonstrates converting a PDF file to HTML using Aspose.Pdf and configuring HtmlSaveOptions to
-// embed raster images as PNG page backgrounds.
+// Loads a PDF document and converts it to HTML while embedding each page's background as a PNG
+// image using HtmlSaveOptions.RasterImagesSavingMode.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,42 +13,45 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output.html";
+        const string inputPdfPath  = "input.pdf";
+        const string outputHtmlPath = "output.html";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdfPath))
             {
-                // Configure HTML conversion options
+                // Configure HTML conversion options.
+                // RasterImagesSavingMode set to embed PNG page backgrounds.
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
-                    // Save raster images as embedded PNG page backgrounds
                     RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsEmbeddedPartsOfPngPageBackground
                 };
 
-                // HTML conversion requires GDI+ (Windows only)
-                try
-                {
-                    doc.Save(outputPath, htmlOpts);
-                    Console.WriteLine($"HTML saved to '{outputPath}'.");
-                }
-                catch (TypeInitializationException)
-                {
-                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
-                }
+                // Save as HTML using the explicit options (required to get HTML output)
+                pdfDoc.Save(outputHtmlPath, htmlOpts);
+                Console.WriteLine($"PDF successfully converted to HTML: {outputHtmlPath}");
             }
+        }
+        catch (TypeInitializationException)
+        {
+            // HTML conversion relies on GDI+ which is Windows‑only.
+            Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
+        }
+        catch (DllNotFoundException)
+        {
+            // GDI+ library not present.
+            Console.WriteLine("GDI+ (gdiplus.dll) not found. HTML conversion is unavailable on this platform.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }
 }

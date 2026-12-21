@@ -1,9 +1,9 @@
-// Convert PDF to PDF/X-4 with Aspose.Pdf
+// Convert PDF to PDF/X-4 with Default Output Intent
 //
-// Shows how to load a PDF, convert it to PDF/X‑4 using the default output‑intent profile, and save
-// the converted file.
+// Demonstrates loading a PDF, converting it to PDF/X‑4 using the default output‑intent profile, and
+// saving the converted file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;

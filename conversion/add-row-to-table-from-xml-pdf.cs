@@ -1,20 +1,21 @@
-// Add Row with Cells to a Table Loaded from XML and Save as PDF
+// Add Table Row to PDF from XML
 //
-// Demonstrates loading a PDF structure from an XML file, locating a table on the first page, adding
-// a new row with two cells containing text, and saving the modified document as a PDF.
+// The example loads an XML file as a PDF document, accesses the tagged structure, creates or finds
+// a table, adds a new row with two cells, and saves the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
     static void Main()
     {
-        const string xmlPath   = "input.xml";
+        const string xmlPath = "input.xml";
         const string outputPdf = "output.pdf";
 
         if (!File.Exists(xmlPath))
@@ -23,51 +24,66 @@ class Program
             return;
         }
 
-        // Load the PDF structure from an XML file
-        XmlLoadOptions loadOptions = new XmlLoadOptions();
-        using (Document doc = new Document(xmlPath, loadOptions))
+        try
         {
-            // Ensure the document has at least one page (1‑based indexing)
-            if (doc.Pages.Count == 0)
+            // Load the XML file as a PDF document
+            XmlLoadOptions loadOptions = new XmlLoadOptions();
+            using (Document doc = new Document(xmlPath, loadOptions))
             {
-                Console.Error.WriteLine("The document contains no pages.");
-                return;
-            }
+                // Access the tagged content (structure tree)
+                ITaggedContent tagged = doc.TaggedContent;
 
-            Page page = doc.Pages[1];
-
-            // Locate the first Table object on the page
-            Table table = null;
-            foreach (var paragraph in page.Paragraphs)
-            {
-                if (paragraph is Table tbl)
+                // Locate an existing TableElement; if none, create a new one at the root
+                TableElement table = null;
+                var tables = tagged.RootElement.FindElements<TableElement>(true);
+                if (tables.Count > 0)
                 {
-                    table = tbl;
-                    break;
+                    table = tables[0];
                 }
+                else
+                {
+                    table = tagged.CreateTableElement();
+                    tagged.RootElement.AppendChild(table);
+                }
+
+                // Ensure the table has a TBody; create one if missing
+                TableTBodyElement tbody = null;
+                var bodies = table.FindElements<TableTBodyElement>(true);
+                if (bodies.Count > 0)
+                {
+                    tbody = bodies[0];
+                }
+                else
+                {
+                    tbody = tagged.CreateTableTBodyElement();
+                    table.AppendChild(tbody);
+                }
+
+                // Create a new row (TableTRElement)
+                TableTRElement newRow = tagged.CreateTableTRElement();
+
+                // Create first cell and set its text
+                TableTDElement cell1 = tagged.CreateTableTDElement();
+                cell1.SetText("Cell 1");
+                newRow.AppendChild(cell1);
+
+                // Create second cell and set its text
+                TableTDElement cell2 = tagged.CreateTableTDElement();
+                cell2.SetText("Cell 2");
+                newRow.AppendChild(cell2);
+
+                // Append the new row to the table body
+                tbody.AppendChild(newRow);
+
+                // Save the modified PDF
+                doc.Save(outputPdf);
             }
 
-            if (table == null)
-            {
-                Console.Error.WriteLine("No Table found on the first page.");
-                return;
-            }
-
-            // Add a new row to the table
-            Row newRow = table.Rows.Add();
-
-            // Add first cell with text
-            Cell cell1 = newRow.Cells.Add();
-            cell1.Paragraphs.Add(new TextFragment("Cell 1"));
-
-            // Add second cell with text
-            Cell cell2 = newRow.Cells.Add();
-            cell2.Paragraphs.Add(new TextFragment("Cell 2"));
-
-            // Save the modified document as PDF
-            doc.Save(outputPdf);
+            Console.WriteLine($"PDF saved to '{outputPdf}'.");
         }
-
-        Console.WriteLine($"PDF successfully saved to '{outputPdf}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

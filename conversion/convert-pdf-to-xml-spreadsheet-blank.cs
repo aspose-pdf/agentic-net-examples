@@ -1,13 +1,13 @@
-// Convert PDF to XML Spreadsheet 2003 with Blank Column
+// Convert PDF to XML Spreadsheet 2003 with Leading Blank Column
 //
-// Demonstrates how to convert a PDF file to an XML Spreadsheet 2003 format using Aspose.Pdf, with
-// the option to insert a blank column at the first position.
+// Demonstrates how to convert a PDF file to the XML Spreadsheet 2003 format using Aspose.Pdf while
+// inserting a blank column at the beginning of the sheet.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // All SaveOptions subclasses are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
@@ -16,7 +16,6 @@ class Program
         const string inputPath  = "summary.pdf";
         const string outputPath = "summary_blank.xml";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
@@ -25,27 +24,23 @@ class Program
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPath))
+            using (Document doc = new Document(inputPath))
             {
-                // Configure ExcelSaveOptions for XML Spreadsheet 2003 output
+                // Configure ExcelSaveOptions for XML Spreadsheet 2003 with a leading blank column
                 ExcelSaveOptions excelOpts = new ExcelSaveOptions
                 {
-                    // Set the target format
                     Format = ExcelSaveOptions.ExcelFormat.XMLSpreadSheet2003,
-                    // Insert a blank column at the first position as required
                     InsertBlankColumnAtFirst = true
                 };
 
-                // Save the document using the options; this writes an XML Spreadsheet file
-                pdfDoc.Save(outputPath, excelOpts);
+                // Save the PDF as XML Spreadsheet using the specified options
+                doc.Save(outputPath, excelOpts);
             }
 
-            Console.WriteLine($"Conversion successful: {outputPath}");
+            Console.WriteLine($"Conversion completed: {outputPath}");
         }
         catch (Exception ex)
         {
-            // Report any errors that occur during loading or saving
             Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }

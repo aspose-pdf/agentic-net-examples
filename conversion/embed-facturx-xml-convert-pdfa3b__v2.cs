@@ -1,16 +1,13 @@
-// Embed Factur‑X XML and Convert PDF to PDF/A‑3B with Naming Check
+// Embed ZUGFeRD XML into PDF and Convert to PDF/A‑3B
 //
-// Demonstrates loading a PDF, embedding a Factur‑X (ZUGFeRD) XML file as an alternative file
-// attachment, converting the document to PDF/A‑3B for compliance, and verifying the output file
-// name.
+// Demonstrates loading a PDF, attaching a ZUGFeRD XML file as an embedded alternative
+// representation, converting the document to PDF/A‑3B, and saving it with a validated .pdf name.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text;
 
 class Program
 {
@@ -20,53 +17,48 @@ class Program
         const string xmlPath = "factur-x.xml";
         const string outputPdfPath = "NamingChecked.pdf";
 
-        // Verify that the output file name follows the required convention
-        if (!Path.GetFileName(outputPdfPath).Equals("NamingChecked.pdf", StringComparison.OrdinalIgnoreCase))
-        {
-            Console.Error.WriteLine("Output file name does not match the required naming convention.");
-            return;
-        }
-
+        // Verify input files exist
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
-
         if (!File.Exists(xmlPath))
         {
-            Console.Error.WriteLine($"Factur‑X XML not found: {xmlPath}");
+            Console.Error.WriteLine($"ZUGFeRD XML not found: {xmlPath}");
             return;
         }
 
-        try
+        // Simple naming convention check: output must end with .pdf (case‑insensitive)
+        if (!outputPdfPath.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
         {
-            // Load the source PDF
-            using (Document doc = new Document(inputPdfPath))
+            Console.Error.WriteLine("Output file name does not follow the required .pdf naming convention.");
+            return;
+        }
+
+        // Load the PDF
+        using (Document doc = new Document(inputPdfPath))
+        {
+            // Create a file specification for the XML attachment
+            FileSpecification xmlSpec = new FileSpecification(xmlPath)
             {
-                // Create a FileSpecification for the Factur‑X XML and embed it
-                var xmlSpec = new FileSpecification("factur-x.xml", "ZUGFeRD Factur‑X invoice")
-                {
-                    MIMEType = "text/xml",
-                    AFRelationship = AFRelationship.Alternative,
-                    // Load the XML content into the specification
-                    Contents = new MemoryStream(File.ReadAllBytes(xmlPath))
-                };
-                doc.EmbeddedFiles.Add(xmlSpec);
+                Description = "ZUGFeRD invoice data",
+                MIMEType = "text/xml",
+                AFRelationship = AFRelationship.Alternative // Alternative representation for ZUGFeRD
+            };
 
-                // Convert the document to PDF/A‑3B (required for ZUGFeRD compliance)
-                // The Convert method creates a conversion log; we can discard it or keep it.
-                doc.Convert("conversion_log.xml", PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
+            // Add the XML as an embedded file (AF entry) – required for PDF/A‑3
+            doc.EmbeddedFiles.Add(xmlSpec);
 
-                // Save the resulting PDF/A‑3B file
-                doc.Save(outputPdfPath);
+            // Convert the document to PDF/A‑3B (the format that supports embedded files)
+            using (MemoryStream pdfAStream = new MemoryStream())
+            {
+                doc.Convert(pdfAStream, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
+                pdfAStream.Position = 0;
+                File.WriteAllBytes(outputPdfPath, pdfAStream.ToArray());
             }
+        }
 
-            Console.WriteLine($"PDF/A‑3B file saved as '{outputPdfPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"PDF/A‑3B file saved as '{outputPdfPath}'.");
     }
 }

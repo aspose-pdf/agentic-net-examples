@@ -1,13 +1,14 @@
 // Render PDF Page 18 to PNG with Times New Roman at 300 DPI
 //
-// Loads a PDF, ensures Times New Roman is used for missing fonts, and renders the 18th page to a
-// PNG image at 300 DPI.
+// Shows how to load a PDF, apply a Times New Roman fallback font, and render the 18th page to a PNG
+// image at 300 DPI using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Devices;
 using Aspose.Pdf.Text;
 
 class Program
@@ -23,38 +24,29 @@ class Program
             return;
         }
 
-        // Load the PDF document
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Verify that the document has at least 18 pages (1‑based indexing)
+            // Ensure Times New Roman is used for any missing fonts by adding a substitution.
+            // This does not affect already embedded fonts but guarantees a fallback.
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Times New Roman"));
+
+            // Verify the document contains at least 18 pages (pages are 1‑based)
             if (doc.Pages.Count < 18)
             {
-                Console.Error.WriteLine("The document contains fewer than 18 pages.");
+                Console.Error.WriteLine("The document has fewer than 18 pages.");
                 return;
             }
 
-            // Optional: ensure Times New Roman is used for missing fonts via substitution
-            // This does not rely on a non‑existent DefaultFont property.
-            var timesFont = FontRepository.FindFont("Times New Roman");
-            if (timesFont != null)
-            {
-                // Substitute any missing font with Times New Roman
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Times New Roman"));
-            }
-
-            // Retrieve the 18th page
+            // Retrieve the 18th page (1‑based indexing)
             Page page = doc.Pages[18];
 
             // Create a PNG device with a resolution of 300 DPI
-            var pngDevice = new Aspose.Pdf.Devices.PngDevice(new Aspose.Pdf.Devices.Resolution(300));
-
-            // Render the page to a PNG file
-            using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
-            {
-                pngDevice.Process(page, outStream);
-            }
+            // PngDevice does not implement IDisposable, so we do not use a using statement.
+            var pngDevice = new PngDevice(new Resolution(300));
+            pngDevice.Process(page, outputPath);
         }
 
-        Console.WriteLine($"Page 18 has been rendered to PNG at '{outputPath}'.");
+        Console.WriteLine($"Page 18 rendered to PNG at 300 DPI: {outputPath}");
     }
 }

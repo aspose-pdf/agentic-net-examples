@@ -1,9 +1,9 @@
-// Add Circle Shape to a Graph in a PDF Loaded from XML
+// Add Circle Shape to PDF from XML
 //
-// Demonstrates loading a PDF from its XML representation, locating the first Graph object, adding a
-// styled Circle shape to it, and saving the updated PDF.
+// Loads a PDF document from an XML representation, finds or creates a Graph on the first page, adds
+// a styled Circle shape, and saves the modified document as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string xmlPath = "input.xml";
-        const string outputPdf = "output.pdf";
+        const string pdfPath = "output.pdf";
 
         if (!File.Exists(xmlPath))
         {
@@ -23,48 +23,66 @@ class Program
             return;
         }
 
-        // Load the PDF from an XML representation
-        XmlLoadOptions loadOptions = new XmlLoadOptions();
-        using (Document doc = new Document(xmlPath, loadOptions))
+        // Load the PDF content from the XML representation
+        using (Document doc = new Document(xmlPath, new XmlLoadOptions()))
         {
-            // Locate the first Graph object in the document
-            Graph targetGraph = null;
-            foreach (Page page in doc.Pages)
+            // Ensure there is at least one page
+            if (doc.Pages.Count == 0)
+                doc.Pages.Add();
+
+            // Use the first page for simplicity
+            Page page = doc.Pages[1];
+
+            // Try to find an existing Graph on the page
+            Graph graph = null;
+            foreach (var paragraph in page.Paragraphs)
             {
-                foreach (var paragraph in page.Paragraphs)
+                if (paragraph is Graph existingGraph)
                 {
-                    if (paragraph is Graph graph)
-                    {
-                        targetGraph = graph;
-                        break;
-                    }
+                    graph = existingGraph;
+                    break;
                 }
-                if (targetGraph != null) break;
             }
 
-            if (targetGraph == null)
+            // If no Graph exists, create a new one and add it to the page
+            if (graph == null)
             {
-                Console.Error.WriteLine("No Graph object found in the document.");
-                return;
+                // Create a Graph sized to the page (width, height)
+                graph = new Graph(page.PageInfo.Width, page.PageInfo.Height)
+                {
+                    Left = 0,
+                    Top = 0
+                };
+                page.Paragraphs.Add(graph);
             }
 
-            // Create a new Circle shape (center at (100,100), radius 50)
-            Circle newCircle = new Circle(100, 100, 50);
-            // Styling for the circle – use GraphInfo.Color for stroke and LineWidth for border width
-            newCircle.GraphInfo = new GraphInfo
-            {
-                FillColor = Color.LightGray,
-                Color = Color.DarkGray,   // stroke color
-                LineWidth = 1             // border width
-            };
+            // Define the bounding rectangle for the circle (left, bottom, width, height)
+            // Here we use the same values as the original example (100,100)-(200,200)
+            float left = 100f;
+            float bottom = 100f;
+            float width = 100f;   // 200 - 100
+            float height = 100f;  // 200 - 100
 
-            // Add the circle to the existing Graph
-            targetGraph.Shapes.Add(newCircle);
+            // Compute centre and radius for the Circle constructor
+            float centerX = left + width / 2f;
+            float centerY = bottom + height / 2f;
+            float radius = Math.Min(width, height) / 2f;
 
-            // Save the modified PDF
-            doc.Save(outputPdf);
+            // Create the circle shape (posX, posY, radius)
+            Circle circle = new Circle(centerX, centerY, radius);
+
+            // Styling is done via GraphInfo on the shape
+            circle.GraphInfo.FillColor = Color.FromRgb(0.2f, 0.6f, 0.9f);
+            circle.GraphInfo.Color = Color.Black;          // stroke colour
+            circle.GraphInfo.LineWidth = 2f;               // border width
+
+            // Add the circle to the graph's shape collection
+            graph.Shapes.Add(circle);
+
+            // Save the modified document as PDF
+            doc.Save(pdfPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPdf}'.");
+        Console.WriteLine($"PDF saved to '{pdfPath}'.");
     }
 }

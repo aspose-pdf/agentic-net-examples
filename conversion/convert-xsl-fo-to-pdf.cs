@@ -1,9 +1,9 @@
-// Convert XSL‑FO to PDF using Aspose.Pdf
+// Convert XSL‑FO XML to PDF using Aspose.Pdf
 //
-// Demonstrates loading an XSL‑FO document with default XslFoLoadOptions and saving it as a PDF file
-// using Aspose.Pdf.
+// Demonstrates loading an XSL‑FO file with default XslFoLoadOptions and saving it as a PDF using
+// Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,8 +13,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.fo";   // XSL‑FO XML file
-        const string outputPath = "output.pdf"; // Resulting PDF file
+        const string inputPath  = "input.xml";   // XSL‑FO source file
+        const string outputPath = "output.pdf";  // Resulting PDF file
 
         if (!File.Exists(inputPath))
         {
@@ -22,16 +22,13 @@ class Program
             return;
         }
 
-        // Load the XSL‑FO document with default settings
-        XslFoLoadOptions loadOptions = new XslFoLoadOptions(); // defaults
-
-        // Ensure the Document is disposed properly
-        using (Document doc = new Document(inputPath, loadOptions))
+        // Load the XSL‑FO XML using default XslFoLoadOptions and convert to PDF
+        using (Document doc = new Document(inputPath, new XslFoLoadOptions()))
         {
-            // Save as PDF (default format)
+            // Save the document as PDF (default format)
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF successfully saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

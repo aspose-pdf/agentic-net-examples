@@ -1,9 +1,9 @@
 // Convert PDF to PDF/X-1a:2003 Format
 //
-// Demonstrates loading a PDF with Aspose.Pdf, converting it to the PDF/X‑1a:2003 standard using
-// Document.Convert, logging conversion issues, and saving the resulting file.
+// Shows how to load a PDF with Aspose.Pdf, convert it to PDF/X-1a:2003 compliance, and save the
+// resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,22 +25,21 @@ class Program
 
         try
         {
-            // Load the source PDF inside a using block for deterministic disposal
+            // Load the source PDF.
             using (Document doc = new Document(inputPath))
             {
-                // Convert to PDF/X‑1a:2003. The enum value PDF_X_1A represents this profile.
-                // The log file records any conversion issues; Delete removes problematic objects.
+                // Convert to PDF/X-1a:2003 format.
                 doc.Convert(logPath, PdfFormat.PDF_X_1A, ConvertErrorAction.Delete);
 
-                // Save the converted document
+                // Save the converted document.
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Conversion completed. Output saved to '{outputPath}'.");
+            Console.WriteLine($"Conversion successful. Output saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
         }
     }
 }

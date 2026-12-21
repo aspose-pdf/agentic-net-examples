@@ -1,9 +1,9 @@
-// Convert TIFF Image to PDF Using MemoryStream
+// Convert TIFF Image to PDF from MemoryStream
 //
-// Demonstrates loading a TIFF image from a MemoryStream and embedding it into a PDF page with
-// Aspose.Pdf.
+// Demonstrates loading a TIFF image into a MemoryStream and embedding it into a PDF page using
+// Aspose.Pdf, then saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,42 +13,40 @@ class Program
 {
     static void Main()
     {
-        // Path to the source TIFF image
-        const string tiffPath   = "source.tif";
-        // Path for the resulting PDF
-        const string pdfPath    = "output.pdf";
+        const string tiffPath = "image.tif";
+        const string pdfPath = "output.pdf";
 
-        // Verify the TIFF file exists
         if (!File.Exists(tiffPath))
         {
             Console.Error.WriteLine($"TIFF file not found: {tiffPath}");
             return;
         }
 
-        // Read the TIFF bytes and wrap them in a MemoryStream
+        // Load the TIFF image into a byte array (simulating any source that provides a MemoryStream)
         byte[] tiffBytes = File.ReadAllBytes(tiffPath);
-        using (MemoryStream tiffStream = new MemoryStream(tiffBytes))
+
+        // Create the PDF document and add the image from the MemoryStream
+        using (MemoryStream imgStream = new MemoryStream(tiffBytes))
+        using (Document pdfDoc = new Document())
         {
-            // Create a new PDF document
-            using (Document pdfDoc = new Document())
+            // Add a new page to the document
+            Page page = pdfDoc.Pages.Add();
+
+            // Create a paragraph‑level Image and feed the stream.
+            // The Image class has a parameter‑less constructor; the image data is supplied via ImageStream.
+            Image pdfImage = new Image
             {
-                // Add a blank page to the document
-                Page page = pdfDoc.Pages.Add();
+                ImageStream = imgStream,
+                // Optional: scale the image to fill the page (or set any desired size)
+                FixWidth = page.PageInfo.Width,
+                FixHeight = page.PageInfo.Height
+            };
+            page.Paragraphs.Add(pdfImage);
 
-                // Create an Image object and assign the MemoryStream as its source
-                Image pdfImage = new Image
-                {
-                    ImageStream = tiffStream
-                };
-
-                // Add the image to the page's paragraph collection
-                page.Paragraphs.Add(pdfImage);
-
-                // Save the PDF to disk
-                pdfDoc.Save(pdfPath);
-            }
+            // Save the PDF
+            pdfDoc.Save(pdfPath);
         }
 
-        Console.WriteLine($"TIFF converted to PDF successfully: {pdfPath}");
+        Console.WriteLine($"TIFF successfully converted to PDF: {pdfPath}");
     }
 }

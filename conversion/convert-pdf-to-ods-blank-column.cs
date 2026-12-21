@@ -1,9 +1,9 @@
-// Convert PDF to ODS with Blank Column
+// Convert PDF to ODS with Blank First Column
 //
-// Demonstrates how to convert a PDF file to an ODS spreadsheet using Aspose.Pdf, enabling the
-// InsertBlankColumnAtFirst option and specifying the ODS format.
+// Demonstrates how to convert a PDF document to an ODS spreadsheet using Aspose.Pdf, enabling the
+// InsertBlankColumnAtFirst option to add an empty column at the beginning of each sheet.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "report.pdf";
+        const string inputPath  = "report.pdf";
         const string outputPath = "report_blank.ods";
 
         if (!File.Exists(inputPath))
@@ -22,27 +22,22 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
+            // Configure ExcelSaveOptions to produce ODS and insert a blank column at the start
+            ExcelSaveOptions excelOpts = new ExcelSaveOptions
             {
-                // Configure Excel save options for ODS output
-                ExcelSaveOptions excelOpts = new ExcelSaveOptions
-                {
-                    InsertBlankColumnAtFirst = true,                     // Enable blank column at the start
-                    Format = ExcelSaveOptions.ExcelFormat.ODS           // Set output format to ODS
-                };
+                // Set the target format to ODS
+                Format = ExcelSaveOptions.ExcelFormat.ODS,
+                // Enable insertion of a blank column as the first column in each sheet
+                InsertBlankColumnAtFirst = true
+            };
 
-                // Save as ODS using the specified options
-                doc.Save(outputPath, excelOpts);
-            }
+            // Save the PDF as ODS using the configured options
+            pdfDoc.Save(outputPath, excelOpts);
+        }
 
-            Console.WriteLine($"Converted PDF to ODS: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Conversion completed: {outputPath}");
     }
 }

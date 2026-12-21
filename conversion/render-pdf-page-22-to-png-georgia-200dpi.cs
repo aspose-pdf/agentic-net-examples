@@ -1,15 +1,15 @@
 // Render PDF Page 22 to PNG with Georgia Font at 200 DPI
 //
-// Loads a PDF, registers Georgia as a substitution font, and renders the 22nd page to a PNG image
-// using a 200 DPI resolution.
+// Loads a PDF, substitutes missing fonts with Georgia, and renders the 22nd page to a PNG image at
+// 200 DPI using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text; // FontRepository, SimpleFontSubstitution
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -24,42 +24,32 @@ class Program
             return;
         }
 
-        // Load PDF with deterministic disposal
+        // Load the PDF document with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Register Georgia as a substitution font. This will be used whenever a font
-            // referenced in the PDF cannot be resolved, effectively making Georgia the
-            // default visual font for the rendered page.
-            try
-            {
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("Georgia", "Georgia"));
-            }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine($"Warning: could not register Georgia font – {ex.Message}");
-            }
+            // Substitute missing fonts with Georgia (default font for any missing reference)
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Georgia"));
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times-Roman", "Georgia"));
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Courier", "Georgia"));
 
-            // Ensure the document contains at least 22 pages (1‑based indexing)
+            // Verify the document contains at least 22 pages (1‑based indexing)
             if (doc.Pages.Count < 22)
             {
-                Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages; cannot render page 22.");
+                Console.Error.WriteLine("The document has fewer than 22 pages.");
                 return;
             }
 
-            // Create a PNG device with 200 DPI resolution
+            // Retrieve the 22nd page (Aspose.Pdf uses 1‑based page indices)
+            Page page = doc.Pages[22];
+
+            // Create a PNG device with a resolution of 200 DPI
             Resolution resolution = new Resolution(200);
             PngDevice pngDevice = new PngDevice(resolution);
 
-            // Retrieve the 22nd page (Aspose.Pdf uses 1‑based page indexing)
-            Page page = doc.Pages[22];
-
             // Render the page to a PNG file
-            using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-            {
-                pngDevice.Process(page, outStream);
-            }
-
-            Console.WriteLine($"Page 22 rendered to PNG at '{outputPath}'.");
+            pngDevice.Process(page, outputPath);
         }
+
+        Console.WriteLine($"Page 22 rendered to PNG at 200 DPI: {outputPath}");
     }
 }

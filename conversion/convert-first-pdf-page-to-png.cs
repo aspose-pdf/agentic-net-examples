@@ -1,9 +1,9 @@
 // Convert First PDF Page to PNG
 //
-// Shows how to load a PDF with Aspose.Pdf, verify it contains pages, and use PngDevice to render
-// the first page as a PNG image.
+// Shows how to load a PDF with Aspose.Pdf, verify it has pages, and render the first page as a PNG
+// image using PngDevice.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,39 +19,26 @@ class Program
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdf))
+            // Verify that the document contains at least one page
+            if (pdfDoc.Pages.Count < 1)
             {
-                // Verify that the document has at least one page (pages are 1‑based)
-                if (pdfDoc.Pages.Count < 1)
-                {
-                    Console.Error.WriteLine("The PDF contains no pages.");
-                    return;
-                }
-
-                // PngDevice renders PDF pages to PNG images.
-                // Devices are concrete but do NOT implement IDisposable, so do NOT wrap them in a using block.
-                // Resolution can be set via the constructor; TransparentBackground is optional.
-                var pngDevice = new PngDevice(new Resolution(300))
-                {
-                    TransparentBackground = true
-                };
-
-                // Process the first page and save it as a PNG file
-                pngDevice.Process(pdfDoc.Pages[1], outputPng);
+                Console.Error.WriteLine("The PDF does not contain any pages.");
+                return;
             }
 
-            Console.WriteLine($"First page saved as PNG: {outputPng}");
+            // PngDevice does NOT implement IDisposable, so do NOT wrap it in a using statement.
+            // You can optionally specify a resolution, e.g., new PngDevice(new Resolution(300)).
+            var pngDevice = new PngDevice();
+            pngDevice.Process(pdfDoc.Pages[1], outputPng);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"First page saved as PNG to '{outputPng}'.");
     }
 }

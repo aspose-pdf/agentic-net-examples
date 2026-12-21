@@ -1,10 +1,9 @@
-// Convert HTML to PDF Using a MemoryStream
+// HTML to PDF Conversion Using MemoryStream
 //
-// Demonstrates loading an HTML file with Aspose.Pdf.Document, converting it to PDF, saving the PDF
-// into a MemoryStream, and then persisting the bytes to a file, with platform‑specific exception
-// handling.
+// Demonstrates loading an HTML file with Aspose.Pdf, converting it to PDF, saving the PDF into a
+// MemoryStream, extracting the byte array, and writing the result to a local file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,8 +13,8 @@ class Program
 {
     static void Main()
     {
-        const string htmlPath = "input.html";   // source HTML file
-        const string outputPdf = "output.pdf"; // final PDF file on disk
+        const string htmlPath = "input.html";
+        const string outputPdfPath = "output.pdf";
 
         if (!File.Exists(htmlPath))
         {
@@ -25,24 +24,25 @@ class Program
 
         try
         {
-            // Load the HTML document
-            using (Document doc = new Document(htmlPath))
+            // Load the HTML file. HtmlLoadOptions is optional but explicit.
+            using (Document pdfDoc = new Document(htmlPath, new HtmlLoadOptions()))
             {
-                // Save PDF into a memory stream (default format is PDF)
+                // Save the PDF to a memory stream.
                 using (MemoryStream pdfStream = new MemoryStream())
                 {
-                    doc.Save(pdfStream);
+                    pdfDoc.Save(pdfStream);               // saves as PDF by default
+                    byte[] pdfBytes = pdfStream.ToArray(); // get the PDF bytes
 
-                    // Persist the PDF bytes to a file
-                    File.WriteAllBytes(outputPdf, pdfStream.ToArray());
+                    // Persist the PDF bytes to a local file.
+                    File.WriteAllBytes(outputPdfPath, pdfBytes);
                 }
             }
 
-            Console.WriteLine($"HTML converted to PDF and saved as '{outputPdf}'.");
+            Console.WriteLine($"HTML converted to PDF and saved to '{outputPdfPath}'.");
         }
         catch (TypeInitializationException)
         {
-            // HTML conversion relies on GDI+ and is Windows‑only
+            // HTML conversion requires GDI+ and is Windows‑only.
             Console.WriteLine("HTML to PDF conversion requires Windows (GDI+). Operation skipped on this platform.");
         }
         catch (Exception ex)

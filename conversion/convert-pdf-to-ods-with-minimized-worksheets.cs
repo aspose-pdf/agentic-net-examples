@@ -1,13 +1,13 @@
 // Convert PDF to ODS with Minimized Worksheets
 //
-// Demonstrates how to convert a PDF file to an ODS spreadsheet while enabling the
-// MinimizeTheNumberOfWorksheets option using Aspose.Pdf.
+// Shows how to convert a PDF document to an ODS spreadsheet while minimizing the number of
+// worksheets using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // All SaveOptions classes are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
@@ -23,17 +23,17 @@ class Program
         }
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        using (Document doc = new Document(inputPath))
         {
             // Configure ExcelSaveOptions to produce ODS and minimize worksheets
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            ExcelSaveOptions saveOptions = new ExcelSaveOptions
             {
                 Format = ExcelSaveOptions.ExcelFormat.ODS,
                 MinimizeTheNumberOfWorksheets = true
             };
 
-            // Save the document as ODS using the explicit options (required for non‑PDF formats)
-            pdfDoc.Save(outputPath, excelOpts);
+            // Save the document as ODS using the configured options
+            doc.Save(outputPath, saveOptions);
         }
 
         Console.WriteLine($"Conversion completed: {outputPath}");

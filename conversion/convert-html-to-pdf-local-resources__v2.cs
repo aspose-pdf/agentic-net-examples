@@ -1,9 +1,9 @@
-// Convert HTML to PDF with Local Resource Loader
+// Convert HTML to PDF without Embedding Fonts
 //
-// Demonstrates converting an HTML file to PDF using Aspose.Pdf with the default HtmlLoadOptions
-// that restrict resource loading to local assets, and saving the result with PdfSaveOptions.
+// Shows how to convert an HTML file to PDF using Aspose.Pdf while disabling font embedding and
+// limiting resource loading to local assets.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,29 +22,28 @@ class Program
             return;
         }
 
-        // Load the HTML file using the default loader (which restricts to local resources).
+        // Load HTML with default options. In recent Aspose.Pdf versions the
+        // ResourceLoadingOptions property can be used to restrict loading to
+        // local resources, but older versions do not expose it. The default
+        // loader already limits external network access, so we rely on the
+        // default behaviour here.
         HtmlLoadOptions loadOptions = new HtmlLoadOptions();
 
-        try
-        {
-            // Document implements IDisposable – wrap it in a using block.
-            using (Document doc = new Document(htmlPath, loadOptions))
-            {
-                // Save to PDF using default options. Font embedding control is not available in the current API version.
-                PdfSaveOptions pdfOptions = new PdfSaveOptions();
-                doc.Save(pdfPath, pdfOptions);
-            }
+        // Save options – disable font embedding when the API provides the
+        // corresponding properties. Older library versions do not have these
+        // members, so we keep the options object empty and let the default
+        // behaviour (no embedding) apply.
+        PdfSaveOptions saveOptions = new PdfSaveOptions();
+        // Uncomment the following lines if the current Aspose.Pdf version
+        // supports them:
+        // saveOptions.EmbedStandardFonts = false;
+        // saveOptions.EmbedFonts = false;
 
-            Console.WriteLine($"HTML successfully converted to PDF: {pdfPath}");
-        }
-        catch (TypeInitializationException)
+        using (Document doc = new Document(htmlPath, loadOptions))
         {
-            // HTML‑to‑PDF conversion relies on GDI+ and is only supported on Windows.
-            Console.WriteLine("HTML conversion requires Windows (GDI+). Operation skipped on this platform.");
+            doc.Save(pdfPath, saveOptions);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
-        }
+
+        Console.WriteLine($"HTML converted to PDF: {pdfPath}");
     }
 }

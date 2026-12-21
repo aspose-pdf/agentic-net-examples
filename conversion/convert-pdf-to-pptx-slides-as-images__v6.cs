@@ -1,13 +1,13 @@
 // Convert PDF to PPTX with Slides as Images
 //
-// Demonstrates how to convert a PDF file to a PPTX presentation where each slide is rendered as a
-// raster image using Aspose.Pdf.
+// Shows how to convert a PDF document to a PPTX presentation where each slide is rendered as an
+// image by using Aspose.Pdf's PptxSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // All SaveOptions subclasses are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
@@ -16,26 +16,32 @@ class Program
         const string inputPath  = "minutes.pdf";
         const string outputPath = "minutes_images.pptx";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF and convert it to PPTX with each slide rendered as an image
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Configure PPTX save options
-            PptxSaveOptions pptxOptions = new PptxSaveOptions
+            // Load the source PDF inside a using block for deterministic disposal.
+            using (Document doc = new Document(inputPath))
             {
-                SlidesAsImages = true   // Render each slide as a raster image
-            };
+                // Set up PPTX save options to render each slide as an image.
+                PptxSaveOptions pptxOptions = new PptxSaveOptions
+                {
+                    SlidesAsImages = true
+                };
 
-            // Save the document as PPTX using the specified options
-            doc.Save(outputPath, pptxOptions);
+                // Save the document as PPTX using the specified options.
+                doc.Save(outputPath, pptxOptions);
+            }
+
+            Console.WriteLine($"Conversion succeeded: {outputPath}");
         }
-
-        Console.WriteLine($"Conversion completed: '{outputPath}'");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
     }
 }

@@ -1,23 +1,21 @@
-// Modify XML PageInfo and Bind to PDF
+// Set Page Orientation to Landscape via XML and Save PDF
 //
-// Shows how to load an XML file, set the PageInfo IsLandscape attribute to true, bind the modified
-// XML to a PDF template using Aspose.Pdf, and save the resulting PDF.
+// Loads a PDF represented as XML, updates the <PageInfo> element to landscape mode, binds the
+// modified XML to a PDF document, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml;
+using System.Xml.Linq;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string xmlPath = "data.xml";
-        const string pdfTemplatePath = "template.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string tempXmlPath = "temp_modified.xml"; // temporary file for the modified XML
+        const string xmlPath   = "input.xml";   // XML representation of a PDF
+        const string pdfPath   = "output.pdf";  // Resulting PDF file
 
         if (!File.Exists(xmlPath))
         {
@@ -25,54 +23,39 @@ class Program
             return;
         }
 
-        if (!File.Exists(pdfTemplatePath))
-        {
-            Console.Error.WriteLine($"PDF template not found: {pdfTemplatePath}");
-            return;
-        }
-
         // Load the XML document
-        XmlDocument xmlDoc = new XmlDocument();
-        xmlDoc.Load(xmlPath);
+        XDocument xDoc = XDocument.Load(xmlPath);
 
-        // Locate the PageInfo element and set IsLandscape to true
-        XmlNode pageInfoNode = xmlDoc.SelectSingleNode("//PageInfo");
-        if (pageInfoNode?.Attributes != null)
+        // Locate the first <PageInfo> element and set IsLandscape="true"
+        XElement pageInfo = xDoc.Root?.Descendants("PageInfo").FirstOrDefault();
+        if (pageInfo == null)
         {
-            XmlAttribute isLandscapeAttr = pageInfoNode.Attributes["IsLandscape"];
-            if (isLandscapeAttr == null)
-            {
-                isLandscapeAttr = xmlDoc.CreateAttribute("IsLandscape");
-                pageInfoNode.Attributes.Append(isLandscapeAttr);
-            }
-            isLandscapeAttr.Value = "true";
-        }
-        else
-        {
-            Console.Error.WriteLine("PageInfo element not found in XML.");
+            Console.Error.WriteLine("No <PageInfo> element found in the XML.");
             return;
         }
 
-        // Save the modified XML to a temporary file – BindXml expects a file path (string)
-        xmlDoc.Save(tempXmlPath);
+        // Ensure the attribute exists; if not, add it
+        XAttribute landscapeAttr = pageInfo.Attribute("IsLandscape");
+        if (landscapeAttr != null)
+            landscapeAttr.Value = "true";
+        else
+            pageInfo.Add(new XAttribute("IsLandscape", "true"));
 
-        // Load the PDF, bind the modified XML, and save the result
-        using (Document pdfDoc = new Document(pdfTemplatePath))
+        // Save the modified XML into a memory stream for binding
+        using (MemoryStream xmlStream = new MemoryStream())
         {
-            pdfDoc.BindXml(tempXmlPath); // Bind the XML to the PDF using the temporary file path
-            pdfDoc.Save(outputPdfPath);   // Save as PDF
+            xDoc.Save(xmlStream);
+            xmlStream.Position = 0; // Reset stream position for reading
+
+            // Load the PDF from the modified XML using XmlLoadOptions
+            XmlLoadOptions loadOptions = new XmlLoadOptions();
+            using (Document pdfDoc = new Document(xmlStream, loadOptions))
+            {
+                // Save the bound PDF
+                pdfDoc.Save(pdfPath);
+            }
         }
 
-        // Clean up the temporary XML file
-        try
-        {
-            File.Delete(tempXmlPath);
-        }
-        catch
-        {
-            // If deletion fails, ignore – the file is harmless.
-        }
-
-        Console.WriteLine($"PDF saved to '{outputPdfPath}'.");
+        Console.WriteLine($"PDF saved to '{pdfPath}'.");
     }
 }

@@ -1,13 +1,13 @@
-// Convert PDF to DOCX with Enhanced Flow Recognition
+// Convert PDF to DOCX with Enhanced Flow and Bullet Recognition
 //
-// Demonstrates how to convert a local PDF file to DOCX using Aspose.Pdf with enhanced flow mode,
-// bullet detection, and custom horizontal proximity settings.
+// Shows how to load a PDF file and save it as a DOCX using Aspose.Pdf's DocSaveOptions with
+// EnhancedFlow mode, bullet detection, and a custom horizontal proximity setting.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // Document, DocSaveOptions, etc.
+using Aspose.Pdf;
 
 class Program
 {
@@ -23,10 +23,10 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF and convert it to DOCX using DocSaveOptions
         using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Configure DOCX conversion options
+            // Configure DocSaveOptions with the required settings
             DocSaveOptions docOptions = new DocSaveOptions
             {
                 // Specify DOCX output format
@@ -42,10 +42,10 @@ class Program
                 RelativeHorizontalProximity = 0.3f
             };
 
-            // Save the PDF as DOCX using the configured options
+            // Save the document as DOCX using the configured options
             pdfDoc.Save(outputDocxPath, docOptions);
         }
 
-        Console.WriteLine($"Conversion completed: '{outputDocxPath}'");
+        Console.WriteLine($"PDF successfully converted to DOCX: {outputDocxPath}");
     }
 }

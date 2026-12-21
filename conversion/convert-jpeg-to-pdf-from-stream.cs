@@ -1,9 +1,9 @@
-// Convert JPEG Image to PDF from Stream
+// Convert JPG Image to PDF Using Stream
 //
-// Shows how to load a JPEG file via a FileStream and embed it into a new PDF document using
-// Aspose.Pdf.
+// Demonstrates loading a JPG file from a FileStream, embedding it as an Image object on a new PDF
+// page, and saving the result as a PDF document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,38 +13,35 @@ class Program
 {
     static void Main()
     {
-        const string jpgPath   = "input.jpg";   // path to the source JPEG image
-        const string pdfPath   = "output.pdf";  // path for the generated PDF
+        const string jpgPath   = "image.jpg";   // source JPG file
+        const string pdfPath   = "output.pdf";  // destination PDF file
 
         if (!File.Exists(jpgPath))
         {
-            Console.Error.WriteLine($"Image file not found: {jpgPath}");
+            Console.Error.WriteLine($"File not found: {jpgPath}");
             return;
         }
 
-        // Load the JPEG image from a stream and embed it into a new PDF document
+        // Load the JPG image from a stream and embed it into a new PDF document
+        using (FileStream imgStream = File.OpenRead(jpgPath))
         using (Document pdfDoc = new Document())
         {
-            // Add a blank page to the document
+            // Add a new page to the PDF
             Page page = pdfDoc.Pages.Add();
 
-            // Open the JPEG file as a stream
-            using (FileStream imgStream = File.OpenRead(jpgPath))
+            // Create an Image object and assign the stream
+            Image pdfImage = new Image
             {
-                // Create an Image object and assign the stream
-                Image img = new Image
-                {
-                    ImageStream = imgStream
-                };
+                ImageStream = imgStream
+            };
 
-                // Add the image to the page's paragraph collection
-                page.Paragraphs.Add(img);
-            }
+            // Add the image to the page's content
+            page.Paragraphs.Add(pdfImage);
 
-            // Save the PDF; Document.Save(string) writes PDF regardless of extension
+            // Save the resulting PDF
             pdfDoc.Save(pdfPath);
         }
 
-        Console.WriteLine($"JPEG image converted to PDF: {pdfPath}");
+        Console.WriteLine($"JPG converted to PDF: {pdfPath}");
     }
 }

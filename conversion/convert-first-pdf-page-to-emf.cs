@@ -1,9 +1,9 @@
 // Convert First PDF Page to EMF Image
 //
-// Shows how to load a PDF with Aspose.Pdf, create an EMF device, and convert the first page into a
-// single EMF image file.
+// Shows how to load a PDF, ensure it has pages, and render the first page as a single EMF file
+// using Aspose.Pdf's EmfDevice.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +14,33 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputEmf = "page1.emf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page1.emf";
 
-        // Verify input file exists
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        try
+        // Load the PDF document with deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdf))
+            // Verify that the PDF contains at least one page
+            if (pdfDoc.Pages.Count < 1)
             {
-                // Ensure the document has at least one page (Aspose.Pdf uses 1‑based indexing)
-                if (pdfDoc.Pages.Count < 1)
-                {
-                    Console.Error.WriteLine("The PDF contains no pages.");
-                    return;
-                }
-
-                // Create an EMF device with a desired resolution (e.g., 300 DPI)
-                Resolution resolution = new Resolution(300);
-                EmfDevice emfDevice = new EmfDevice(resolution);
-
-                // Convert the first page (index 1) to EMF using the device
-                emfDevice.Process(pdfDoc.Pages[1], outputEmf);
-
-                Console.WriteLine($"First page saved as EMF image: {outputEmf}");
+                Console.Error.WriteLine("The PDF document has no pages.");
+                return;
             }
+
+            // Create an EMF device with a specific resolution (e.g., 300 DPI)
+            Resolution resolution = new Resolution(300);
+            EmfDevice emfDevice = new EmfDevice(resolution);
+
+            // Render the first page of the PDF to the EMF device and save to file
+            emfDevice.Process(pdfDoc.Pages[1], outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"First page saved as EMF to '{outputPath}'.");
     }
 }

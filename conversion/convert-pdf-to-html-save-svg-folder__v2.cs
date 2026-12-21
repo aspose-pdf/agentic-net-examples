@@ -1,9 +1,9 @@
-// Convert PDF to HTML and Save SVG Images to a Folder
+// Convert PDF to HTML and Save SVG Images to Folder
 //
-// Shows how to convert a PDF document to HTML using Aspose.Pdf and configure HtmlSaveOptions to
-// store generated SVG images in a specified folder.
+// Demonstrates converting a PDF document to HTML using Aspose.Pdf while configuring HtmlSaveOptions
+// to store generated SVG images in a specified folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,37 +24,39 @@ class Program
             return;
         }
 
-        // Ensure the folder for SVG images exists
+        // Ensure the folder for generated SVG images exists
         Directory.CreateDirectory(svgFolder);
 
-        // HTML conversion (Windows only) – wrap in try‑catch for GDI+ limitation
+        // Configure HTML save options
+        HtmlSaveOptions htmlOptions = new HtmlSaveOptions
+        {
+            // Store SVG images in the specified folder
+            SpecialFolderForSvgImages = svgFolder,
+            // Embed raster images as PNG inside the generated SVG
+            RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
+            // Embed all resources into the HTML file
+            PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml
+        };
+
         try
         {
             // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdf))
+            using (Document pdfDoc = new Document(inputPdf))
             {
-                // Configure HTML save options, including the folder for generated SVG images
-                HtmlSaveOptions htmlOpts = new HtmlSaveOptions
-                {
-                    // Store SVG images in the specified folder
-                    SpecialFolderForSvgImages = svgFolder,
-                    // Optional: embed raster images as PNGs inside the generated SVGs
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
-                };
-
-                // Save as HTML using the explicit HtmlSaveOptions (required to get HTML output)
-                doc.Save(outputHtml, htmlOpts);
-                Console.WriteLine($"PDF converted to HTML. SVG images saved in '{svgFolder}'.");
+                // Save as HTML using the configured options
+                pdfDoc.Save(outputHtml, htmlOptions);
             }
+
+            Console.WriteLine($"PDF successfully converted to HTML. SVG images saved in '{svgFolder}'.");
         }
         catch (TypeInitializationException)
         {
-            // GDI+ not available on non‑Windows platforms
+            // HTML conversion relies on GDI+ and is Windows‑only
             Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Conversion error: {ex.Message}");
         }
     }
 }

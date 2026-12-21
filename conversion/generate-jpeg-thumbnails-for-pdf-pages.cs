@@ -1,9 +1,9 @@
 // Generate JPEG Thumbnails for PDF Pages
 //
-// Creates 120‑pixel‑wide JPEG thumbnails for each page of a PDF document using Aspose.Pdf,
-// calculating the required DPI and saving the images to a folder.
+// Loads a PDF document, computes the DPI needed to render each page at a 120‑pixel width, and saves
+// each page as a JPEG thumbnail.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,65 +14,50 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "Thumbnails";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "Thumbnails";
 
-        // Verify input file exists
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Load PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
+            for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
             {
-                // Iterate using 1‑based page indexing (Aspose.Pdf rule)
-                for (int i = 1; i <= doc.Pages.Count; i++)
+                Page page = pdfDoc.Pages[pageNum];
+
+                // Page width is in points (1 point = 1/72 inch)
+                double pageWidthPoints = page.PageInfo.Width;
+
+                // Desired thumbnail width in pixels
+                const int thumbWidthPx = 120;
+
+                // Compute DPI so that the rendered image width equals thumbWidthPx
+                // DPI = (desiredPixels * 72) / pageWidthPoints
+                double dpiDouble = (thumbWidthPx * 72.0) / pageWidthPoints;
+                int dpi = (int)Math.Round(dpiDouble);
+
+                // Create a JPEG device with the calculated resolution (horizontal & vertical DPI are the same)
+                JpegDevice jpegDevice = new JpegDevice(new Resolution(dpi, dpi));
+
+                // Prepare output file path
+                string thumbPath = Path.Combine(outputFolder, $"page_{pageNum}.jpg");
+
+                // Render the page to JPEG and write to file
+                using (FileStream outStream = new FileStream(thumbPath, FileMode.Create, FileAccess.Write))
                 {
-                    Page page = doc.Pages[i];
-
-                    // Page dimensions are in points (1 point = 1/72 inch)
-                    double pageWidthPoints = page.PageInfo.Width;
-                    double pageHeightPoints = page.PageInfo.Height;
-
-                    const int targetPixelWidth = 120; // Desired thumbnail width in pixels
-
-                    // Compute DPI needed to obtain the target pixel width
-                    // DPI = pixels / (points / 72)
-                    double dpi = targetPixelWidth * 72.0 / pageWidthPoints;
-                    int dpiInt = (int)Math.Round(dpi);
-
-                    // Create a JpegDevice with the calculated DPI and maximum quality (0‑100)
-                    Resolution resolution = new Resolution(dpiInt);
-                    JpegDevice jpegDevice = new JpegDevice(resolution, 100);
-
-                    // Determine the output file path
-                    string outPath = Path.Combine(outputDir, $"page_{i}.jpg");
-
-                    // Render the page directly to a file stream (devices are not IDisposable)
-                    using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
-                    {
-                        jpegDevice.Process(page, outStream);
-                    }
+                    jpegDevice.Process(page, outStream);
                 }
-            }
 
-            Console.WriteLine("Thumbnails generated successfully.");
-        }
-        // Image conversion may require GDI+ (Windows only)
-        catch (TypeInitializationException)
-        {
-            Console.WriteLine("Image conversion requires Windows (GDI+). Skipped on this platform.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+                Console.WriteLine($"Thumbnail saved: {thumbPath}");
+            }
         }
     }
 }

@@ -1,9 +1,9 @@
-// Convert Text File to PDF with Aspose.Pdf
+// Convert Text File to PDF
 //
-// Demonstrates loading a plain‑text file, wrapping its content in a TextFragment, adding it to a
-// new PDF page, and saving the result as a PDF document.
+// Loads a plain‑text file, creates a TextFragment, adds it to a new PDF page, and saves the
+// document as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,35 +14,34 @@ class Program
 {
     static void Main()
     {
-        const string txtPath = "input.txt";
-        const string pdfPath = "output.pdf";
+        const string inputPath = "input.txt";
+        const string outputPath = "output.pdf";
 
-        // Verify the input text file exists
-        if (!File.Exists(txtPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Text file not found: {txtPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the entire plain‑text file into a string
-        string content = File.ReadAllText(txtPath);
+        // Load the plain‑text file content
+        string text = File.ReadAllText(inputPath);
 
-        // Create a new PDF document inside a using block for deterministic disposal
+        // Create a new PDF document and ensure deterministic disposal
         using (Document doc = new Document())
         {
-            // Add a new blank page to the document
+            // Add a new page to the document
             Page page = doc.Pages.Add();
 
-            // Create a TextFragment containing the loaded text
-            TextFragment fragment = new TextFragment(content);
+            // Create a TextFragment from the loaded text
+            TextFragment fragment = new TextFragment(text);
 
-            // Add the TextFragment to the page's paragraph collection
+            // Add the fragment to the page's paragraph collection
             page.Paragraphs.Add(fragment);
 
-            // Save the document as a PDF file
-            doc.Save(pdfPath);
+            // Save the document as PDF
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{pdfPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
 // Convert PDF Pages to JPEG Images at 250 DPI
 //
-// Loads a PDF, converts the first up to five pages to JPEG images at 250 DPI, and saves each image
-// to an output folder.
+// Demonstrates loading a PDF with Aspose.Pdf, converting the first five pages to JPEG images at 250
+// DPI, and saving each image to a folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,34 +14,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "Images";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "Images";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
         // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        // Load PDF with deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        // Load PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Determine how many pages to process (max 5)
-            int pagesToConvert = Math.Min(5, pdfDoc.Pages.Count);
-
-            // Create a JPEG device with 250 DPI resolution
-            JpegDevice jpegDevice = new JpegDevice(250);
-
-            // Iterate using 1‑based page indexing
-            for (int i = 1; i <= pagesToConvert; i++)
+            // Pages are 1‑based; iterate from 1 to 5 (or up to the last page if fewer)
+            int lastPage = Math.Min(5, pdfDoc.Pages.Count);
+            for (int pageNumber = 1; pageNumber <= lastPage; pageNumber++)
             {
-                string outputPath = Path.Combine(outputDir, $"page_{i}.jpg");
-                // Convert the page to JPEG and save
-                jpegDevice.Process(pdfDoc.Pages[i], outputPath);
-                Console.WriteLine($"Saved page {i} as {outputPath}");
+                // Create a JPEG device with 250 DPI resolution and maximum quality (100)
+                JpegDevice jpegDevice = new JpegDevice(new Resolution(250), 100);
+
+                // Build output file name
+                string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.jpg");
+
+                // Convert the page to JPEG and save directly to file
+                jpegDevice.Process(pdfDoc.Pages[pageNumber], outputPath);
+
+                Console.WriteLine($"Saved page {pageNumber} as JPEG to '{outputPath}'.");
             }
         }
     }

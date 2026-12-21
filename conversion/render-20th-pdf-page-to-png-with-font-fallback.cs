@@ -1,54 +1,53 @@
 // Render 20th PDF Page to PNG with Font Fallback
 //
-// Demonstrates how to render the 20th page of a PDF document to a PNG image at 300 DPI while
-// registering a fallback to Times New Roman for any missing fonts.
+// Demonstrates how to render the 20th page of a PDF to a PNG image at 300 DPI while substituting
+// missing fonts with Times New Roman using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Text; // for SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPng = "page20.png";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page20.png";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Register a fallback to Times New Roman for any missing font.
-        // The asterisk (*) means "any font name"; the second argument is the fallback font name.
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Times New Roman"));
+        // Register a font substitution so that missing fonts fall back to Times New Roman.
+        // Aspose.Pdf does not expose a DefaultFontName property; the recommended way is to
+        // add a SimpleFontSubstitution to the global FontRepository.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Times New Roman"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Times New Roman"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Courier", "Times New Roman"));
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 20 pages (Aspose.Pdf uses 1‑based indexing)
+            // Verify that the document has at least 20 pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 20)
             {
                 Console.Error.WriteLine("The document contains fewer than 20 pages.");
                 return;
             }
 
-            // Retrieve the 20th page
-            Page page = doc.Pages[20];
+            // Create a PNG device with 300 DPI resolution
+            var resolution = new Resolution(300);
+            var pngDevice = new PngDevice(resolution);
 
-            // Create a PNG device with a resolution of 300 DPI
-            Resolution resolution = new Resolution(300);
-            PngDevice pngDevice = new PngDevice(resolution);
-
-            // Render the page to a PNG file
-            pngDevice.Process(page, outputPng);
+            // Render the 20th page to a PNG file
+            pngDevice.Process(doc.Pages[20], outputPath);
         }
 
-        Console.WriteLine($"Page 20 rendered to PNG at 300 DPI: {outputPng}");
+        Console.WriteLine($"Page 20 rendered to PNG at 300 DPI: {outputPath}");
     }
 }

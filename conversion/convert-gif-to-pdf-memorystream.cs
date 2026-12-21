@@ -1,18 +1,20 @@
-// Convert GIF Image to PDF Using MemoryStream
+// Convert GIF Image to PDF from MemoryStream
 //
-// Demonstrates loading a GIF from a MemoryStream and embedding it into a PDF page with Aspose.Pdf,
-// then saving the result.
+// Demonstrates loading a GIF image from a MemoryStream and embedding it into a PDF page using
+// Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Text; // not required here but kept for completeness
 
 class Program
 {
     static void Main()
     {
+        // Path to the GIF file (could be any source, here we read it into a byte array)
         const string gifPath = "image.gif";
         const string pdfPath = "output.pdf";
 
@@ -22,35 +24,32 @@ class Program
             return;
         }
 
-        // Load the GIF file into a byte array (in-memory)
+        // Read GIF bytes (simulating any source that provides a MemoryStream)
         byte[] gifBytes = File.ReadAllBytes(gifPath);
 
-        // Create a new PDF document and ensure proper disposal
-        using (Document doc = new Document())
+        // Create a new PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document())
         {
-            // Add a blank page to the document
-            Page page = doc.Pages.Add();
+            // Add a new page to the document
+            Page page = pdfDoc.Pages.Add();
 
-            // Load the GIF from a MemoryStream and add it to the page
+            // Load the GIF image from a MemoryStream and add it to the page
             using (MemoryStream ms = new MemoryStream(gifBytes))
             {
-                // Create an Image object that reads from the stream
+                // Create an Image object and assign the stream
                 Image img = new Image
                 {
-                    ImageStream = ms,
-                    // Optional: set width (height will preserve aspect ratio)
-                    FixWidth = 500,
-                    FixHeight = 0
+                    ImageStream = ms
                 };
 
-                // Insert the image into the page content
+                // Add the image to the page's paragraph collection
                 page.Paragraphs.Add(img);
             }
 
-            // Save the resulting PDF
-            doc.Save(pdfPath);
+            // Save the PDF to disk
+            pdfDoc.Save(pdfPath);
         }
 
-        Console.WriteLine($"GIF successfully converted to PDF: {pdfPath}");
+        Console.WriteLine($"GIF has been converted to PDF: {pdfPath}");
     }
 }

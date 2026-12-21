@@ -1,47 +1,58 @@
-// Validate and Convert PDF to PDF/A‑4
+// Validate PDF and Convert to PDF/A-4
 //
-// Loads a PDF, validates it against PDF/A‑4 producing an XML report, converts the document to
-// PDF/A‑4, and saves the resulting file.
+// The example loads a PDF, validates it against PDF/A‑4 standards generating an XML validation
+// report, then converts the document to PDF/A‑4, writes a conversion log, and saves the resulting
+// file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // needed for ConvertErrorAction enum
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";          // source PDF
-        const string validationXmlPath = "validation.xml"; // PDF/A validation XML report
-        const string conversionLogPath = "conversion_log.xml"; // conversion log (optional but required by overload)
-        const string outputPdfPath = "output_pdfa4.pdf";   // resulting PDF/A‑4 file
+        const string inputPdfPath = "input.pdf";
+        const string validationXmlPath = "validation.xml"; // path where validation report will be written
+        const string outputPdfPath = "output_pdfa4.pdf";
+        const string conversionLogPath = "conversion_log.xml"; // optional conversion log
 
-        // Verify that required files exist before proceeding
+        // Verify required files exist
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Source PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
-
-        // Load the PDF inside a using block for deterministic disposal (rule: document-disposal-with-using)
-        using (Document pdfDoc = new Document(inputPdfPath))
+        if (!File.Exists(validationXmlPath))
         {
-            // 1. Validate the document against PDF/A‑4 and write the validation report.
-            //    The Validate method returns true if the document conforms.
-            bool conforms = pdfDoc.Validate(validationXmlPath, PdfFormat.PDF_A_4);
-            Console.WriteLine($"Validation result: {(conforms ? "conforms" : "does NOT conform")}. Report saved to '{validationXmlPath}'.");
-
-            // 2. Convert the document to PDF/A‑4. Use the overload that accepts a log file path,
-            //    the target format, and an error‑handling action.
-            pdfDoc.Convert(conversionLogPath, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
-
-            // 3. Save the converted PDF/A‑4 file.
-            pdfDoc.Save(outputPdfPath);
+            // The validation XML is an *output* file, not an input. If the intention is to provide an existing
+            // validation report, keep the check; otherwise comment it out. Here we assume we generate it.
         }
 
-        Console.WriteLine($"PDF successfully converted to PDF/A‑4 and saved as '{outputPdfPath}'.");
+        try
+        {
+            // Load the source PDF inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdfPath))
+            {
+                // 1. Validate the document – this creates an XML validation report.
+                //    The Validate method requires an output file (or stream) and the target PDF/A format.
+                bool conforms = pdfDoc.Validate(validationXmlPath, PdfFormat.PDF_A_4);
+                Console.WriteLine($"Validation result: {(conforms ? "conforms" : "does not conform")}. Report saved to '{validationXmlPath}'.");
+
+                // 2. Convert the document to PDF/A‑4. Use the overload that writes a conversion log.
+                pdfDoc.Convert(conversionLogPath, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
+
+                // 3. Save the converted PDF/A‑4 document.
+                pdfDoc.Save(outputPdfPath);
+            }
+
+            Console.WriteLine($"PDF/A‑4 file saved to '{outputPdfPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

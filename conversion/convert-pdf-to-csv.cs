@@ -1,9 +1,9 @@
 // Convert PDF to CSV using Aspose.Pdf
 //
-// Demonstrates loading a PDF document with Aspose.Pdf and saving it as a CSV file by configuring
-// ExcelSaveOptions.
+// Demonstrates how to load a PDF document with Aspose.Pdf and export its contents to a CSV file
+// using ExcelSaveOptions with the CSV format.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,26 +22,19 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Set up ExcelSaveOptions to export as CSV
+            ExcelSaveOptions saveOptions = new ExcelSaveOptions
             {
-                // Set up ExcelSaveOptions to produce CSV output
-                ExcelSaveOptions excelOpts = new ExcelSaveOptions
-                {
-                    Format = ExcelSaveOptions.ExcelFormat.CSV
-                };
+                Format = ExcelSaveOptions.ExcelFormat.CSV
+            };
 
-                // Save the PDF as CSV using the specified options
-                doc.Save(outputPath, excelOpts);
-            }
+            // Save the PDF content as a CSV file
+            doc.Save(outputPath, saveOptions);
+        }
 
-            Console.WriteLine($"PDF successfully converted to CSV: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
-        }
+        Console.WriteLine($"PDF successfully converted to CSV: {outputPath}");
     }
 }

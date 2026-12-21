@@ -1,9 +1,9 @@
 // Convert PDF to PDF/X-4 without ICC Profile
 //
-// Demonstrates loading a PDF with Aspose.Pdf, converting it to PDF/X‑4 compliance without supplying
-// an external ICC profile, and saving the resulting file.
+// Demonstrates loading a PDF with Aspose.Pdf, converting it to PDF/X‑4 compliance using the default
+// ICC profile, and saving the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -28,11 +28,11 @@ class Program
             // Load the source PDF inside a using block for deterministic disposal.
             using (Document doc = new Document(inputPath))
             {
-                // Convert the document to PDF/X‑4. No external ICC profile is supplied,
-                // so the conversion uses the default color management behavior.
+                // Convert the document to PDF/X‑4 compliance.
+                // No external ICC profile is supplied; Aspose.Pdf uses the default profile.
                 doc.Convert(logPath, PdfFormat.PDF_X_4, ConvertErrorAction.Delete);
 
-                // Save the converted PDF/X‑4 document.
+                // Save the converted PDF/X‑4 file.
                 doc.Save(outputPath);
             }
 
@@ -40,7 +40,7 @@ class Program
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

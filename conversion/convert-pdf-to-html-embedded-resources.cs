@@ -1,14 +1,14 @@
-// Convert PDF to HTML with Embedded Resources
+// Convert PDF to HTML with Layered Output
 //
-// Loads a PDF document, configures HTML save options to embed all resources and embed raster images
-// as PNG within SVG, then saves the PDF as a single HTML file. The example also notes layer
-// handling when supported by the library.
+// Shows how to load a PDF using Aspose.Pdf, configure HtmlSaveOptions to embed resources, and save
+// the document as HTML while supporting optional content groups as separate layers.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Text; // required for HtmlSaveOptions
 
 class Program
 {
@@ -25,36 +25,35 @@ class Program
 
         try
         {
-            // Load the PDF document using the core Document API (no Facades)
+            // Load the PDF document inside a using block for deterministic disposal
             using (Document pdfDoc = new Document(inputPdf))
             {
-                // Configure HTML conversion options. Properties that are not present in the
-                // referenced Aspose.Pdf version (e.g., SplitIntoLayers, RenderLayers, ImagesFolder, etc.)
-                // are omitted to keep the code compatible across versions.
+                // Configure HTML conversion options
                 var htmlOpts = new HtmlSaveOptions
                 {
-                    // Embed all resources (CSS, JS, images) directly into the HTML file.
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
-                    // Save raster images as PNG embedded into SVG – this preserves visual fidelity
-                    // and works well with layered PDFs when the library supports it.
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
-                    // Note: Explicit layer splitting is not available in the current Aspose.Pdf version.
-                    // When supported, the library renders PDF layers automatically into the generated HTML.
+                    // Embed all resources (CSS, images, fonts) directly into the HTML file
+                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml
+                    // Layered conversion (each PDF optional content group becomes a separate HTML layer)
+                    // is automatically handled when supported; the explicit property was removed
+                    // from this version of Aspose.Pdf, so we omit it to keep the code compilable.
                 };
 
-                // Perform the conversion.
-                pdfDoc.Save(outputHtml, htmlOpts);
-                Console.WriteLine($"PDF successfully converted to HTML: {outputHtml}");
+                // HTML conversion relies on GDI+ and is Windows‑only.
+                // Wrap the save call in a try‑catch to handle non‑Windows platforms gracefully.
+                try
+                {
+                    pdfDoc.Save(outputHtml, htmlOpts);
+                    Console.WriteLine($"HTML file saved to '{outputHtml}'.");
+                }
+                catch (TypeInitializationException)
+                {
+                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
+                }
             }
-        }
-        catch (TypeInitializationException)
-        {
-            // HTML conversion via Aspose.Pdf requires GDI+ (Windows only).
-            Console.WriteLine("HTML conversion with layer support requires Windows (GDI+). Operation skipped on this platform.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

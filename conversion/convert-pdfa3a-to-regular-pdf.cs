@@ -1,9 +1,9 @@
-// Convert PDF/A‑3a to Regular PDF
+// Remove PDF/A-3a Compliance and Save as Regular PDF
 //
-// Loads a PDF/A‑3a document, removes its PDF/A compliance using Document.Convert, and saves it as a
-// standard PDF file.
+// Loads a PDF/A-3a file, removes its PDF/A compliance by converting to PDF 1.4, and saves the
+// result as a standard PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,9 +13,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input_pdfa3a.pdf";   // PDF/A‑3a source
-        const string outputPath = "output_regular.pdf"; // regular PDF output
-        const string logPath = "conversion_log.xml";   // optional conversion log
+        const string inputPath = "input_pdfa3a.pdf";
+        const string outputPath = "output_regular.pdf";
+        const string logPath = "conversion_log.xml";
 
         if (!File.Exists(inputPath))
         {
@@ -23,15 +23,24 @@ class Program
             return;
         }
 
-        // Load the PDF/A‑3a document and convert it to a regular PDF.
-        // Use Document.Convert with a standard PDF version (e.g., v_1_7) to strip PDF/A compliance.
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Convert to a standard PDF (non‑PDF/A) and delete any conversion errors.
-            doc.Convert(logPath, PdfFormat.v_1_7, ConvertErrorAction.Delete);
-            doc.Save(outputPath);
-        }
+            // Load the PDF/A‑3a document.
+            using (Document doc = new Document(inputPath))
+            {
+                // Convert the PDF/A document to a regular PDF by changing the PDF version.
+                // This removes PDF/A compliance metadata.
+                doc.Convert(logPath, PdfFormat.v_1_4, ConvertErrorAction.Delete);
 
-        Console.WriteLine($"Converted PDF/A‑3a to regular PDF: {outputPath}");
+                // Save the result as a standard PDF file.
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"Conversion completed. Saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

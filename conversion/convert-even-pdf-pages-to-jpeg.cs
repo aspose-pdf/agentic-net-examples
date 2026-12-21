@@ -1,9 +1,9 @@
 // Convert Even PDF Pages to JPEG Images
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate over even-numbered pages, and convert each page
-// to a 300 DPI JPEG using JpegDevice, saving the images to a folder.
+// Loads a PDF document, iterates over its even‑numbered pages, and saves each page as a 300 DPI
+// JPEG file using Aspose.Pdf's JpegDevice.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputFolder = "OutputImages";
+        const string outputDir = "EvenPagesJpeg";
 
         if (!File.Exists(inputPath))
         {
@@ -23,32 +23,31 @@ class Program
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            // JpegDevice with 300 DPI (devices are not IDisposable, so no using block)
-            JpegDevice jpegDevice = new JpegDevice(300);
-
-            // Aspose.Pdf uses 1‑based page indexing.
-            // Iterate over even‑numbered pages: 2, 4, 6, ...
-            for (int pageNum = 2; pageNum <= pdfDoc.Pages.Count; pageNum += 2)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPath))
             {
-                Page page = pdfDoc.Pages[pageNum];
+                // JpegDevice with 300 DPI (devices are not IDisposable, so no using block)
+                JpegDevice jpegDevice = new JpegDevice(300);
 
-                // Build the output JPEG file name
-                string outputPath = Path.Combine(outputFolder, $"page_{pageNum}.jpg");
-
-                // Write the page image to a file stream
-                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                // Aspose.Pdf uses 1‑based page indexing
+                for (int i = 2; i <= pdfDoc.Pages.Count; i += 2) // iterate over even pages
                 {
-                    jpegDevice.Process(page, imageStream);
-                }
+                    Page page = pdfDoc.Pages[i];
+                    string outPath = Path.Combine(outputDir, $"page_{i}.jpg");
 
-                Console.WriteLine($"Saved even page {pageNum} as JPEG to '{outputPath}'.");
+                    jpegDevice.Process(page, outPath);
+
+                    Console.WriteLine($"Saved even page {i} as JPEG to '{outPath}'.");
+                }
             }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

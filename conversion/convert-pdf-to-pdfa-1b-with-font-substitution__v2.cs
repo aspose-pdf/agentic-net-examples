@@ -1,9 +1,9 @@
-// Convert PDF to PDF/A-1b with Font Substitution and Auto-Tagging
+// Convert PDF to PDF/A-1b with Font Substitution and Auto‑Tagging
 //
-// Loads a PDF, applies a simple font substitution, enables auto‑tagging, converts the document to
-// PDF/A‑1b format while logging conversion issues, and saves the result.
+// Shows how to load a PDF, register a global SimpleFontSubstitution, enable auto‑tagging for
+// accessibility, convert the document to PDF/A‑1b, and save the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,23 +24,23 @@ class Program
             return;
         }
 
-        // Load the PDF document with deterministic disposal
+        // Register a global font substitution: any missing font will be replaced with Arial.
+        // The wildcard "*" matches all fonts that are not available.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
+
+        // Load the PDF document.
         using (Document doc = new Document(inputPath))
         {
-            // Apply simple font substitution to replace missing fonts.
-            // Substitute any missing "Helvetica" font with "Arial" (non‑bold).
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Arial", false));
-
-            // Enable auto‑tagging globally (static default instance)
+            // Enable auto‑tagging for accessibility.
             AutoTaggingSettings.Default.EnableAutoTagging = true;
 
-            // Convert the document to PDF/A‑1b, logging any conversion issues
+            // Convert the document to PDF/A‑1b. A conversion log is written to logPath.
             doc.Convert(logPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
 
-            // Save the PDF/A‑1b compliant document
+            // Save the PDF/A‑1b compliant file.
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF/A‑1b file saved to '{outputPath}'.");
+        Console.WriteLine($"PDF/A-1b file saved to '{outputPath}'.");
     }
 }

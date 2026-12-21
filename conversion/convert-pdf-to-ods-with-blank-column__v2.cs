@@ -1,13 +1,13 @@
 // Convert PDF to ODS with Blank Column Insertion
 //
-// Demonstrates how to convert a PDF document to an ODS spreadsheet using Aspose.Pdf while inserting
-// a blank column at the beginning of each sheet.
+// Demonstrates loading a PDF document and saving it as an ODS spreadsheet while inserting a blank
+// column at the beginning of each sheet using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // All SaveOptions are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
@@ -24,23 +24,23 @@ class Program
 
         try
         {
-            // Load the source PDF
-            using (Document pdfDoc = new Document(inputPath))
+            // Load the PDF document
+            using (Document doc = new Document(inputPath))
             {
-                // Configure ExcelSaveOptions for ODS output
-                ExcelSaveOptions excelOpts = new ExcelSaveOptions
+                // Configure Excel save options for ODS output
+                ExcelSaveOptions saveOptions = new ExcelSaveOptions
                 {
-                    // Set the target format to ODS
+                    // Set the output format to ODS
                     Format = ExcelSaveOptions.ExcelFormat.ODS,
                     // Insert a blank column at the beginning of each sheet
                     InsertBlankColumnAtFirst = true
                 };
 
-                // Save the PDF as ODS using the configured options
-                pdfDoc.Save(outputPath, excelOpts);
+                // Save the document as ODS using the specified options
+                doc.Save(outputPath, saveOptions);
             }
 
-            Console.WriteLine($"Conversion completed: {outputPath}");
+            Console.WriteLine($"Conversion successful: '{outputPath}'");
         }
         catch (Exception ex)
         {

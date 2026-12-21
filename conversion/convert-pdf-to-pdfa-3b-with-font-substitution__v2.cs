@@ -1,9 +1,10 @@
-// Convert PDF to PDF/A-3b with Font Substitution and Auto-Tagging
+// Convert PDF to PDF/A‑3b with Auto‑Tagging and Font Substitution
 //
-// Demonstrates loading a PDF, applying a simple font substitution, enabling automatic tagging,
-// converting the document to PDF/A‑3b, and saving the result.
+// The example loads a PDF, enables global auto‑tagging, registers a fallback font substitution,
+// converts the document to PDF/A‑3b format while generating a conversion log, and saves the
+// resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,31 +17,30 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output_pdfa3b.pdf";
-        const string conversionLog = "conversion_log.xml";
+        const string logPath = "conversion_log.xml";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Enable auto‑tagging globally
+        AutoTaggingSettings.Default.EnableAutoTagging = true;
+
+        // Register a simple font substitution that will be used for any missing font.
+        // "*" means any font that cannot be found will be replaced with the specified fallback (e.g., Arial).
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
+
         using (Document doc = new Document(inputPath))
         {
-            // Apply a simple font substitution (replace missing "Helvetica" with "Arial")
-            // FontRepository.Substitutions is the correct API for font substitution.
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Arial"));
+            // Convert to PDF/A‑3b. The conversion log will be written to logPath.
+            doc.Convert(logPath, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
 
-            // Enable automatic tagging for accessibility
-            AutoTaggingSettings.Default.EnableAutoTagging = true;
-
-            // Convert the document to PDF/A-3b. The first argument is the path for the conversion log file.
-            doc.Convert(conversionLog, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
-
-            // Save the resulting PDF/A-3b file
+            // Save the resulting PDF/A‑3b file
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF/A-3b file saved to '{outputPath}'.");
+        Console.WriteLine($"PDF/A‑3b saved to '{outputPath}'.");
     }
 }

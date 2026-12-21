@@ -1,51 +1,47 @@
 // Convert PDF to DOCX with Enhanced Flow Recognition
 //
-// Shows how to load a PDF and save it as a DOCX file using Aspose.Pdf's DocSaveOptions with DocX
-// format, EnhancedFlow recognition mode, and a custom relative horizontal proximity setting.
+// Demonstrates how to load a PDF with Aspose.Pdf, configure DocSaveOptions for DOCX output using
+// EnhancedFlow recognition mode and a custom horizontal proximity, and save the result as a DOCX
+// file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf; // DocSaveOptions resides in the Aspose.Pdf namespace
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.docx";
+        const string inputPdfPath = "input.pdf";
+        const string outputDocxPath = "output.docx";
 
         // Verify the source PDF exists
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPdfPath}");
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPath))
+            // Configure DocSaveOptions for DOCX output with the required settings
+            DocSaveOptions docOptions = new DocSaveOptions
             {
-                // Configure DOCX save options as required
-                var saveOptions = new DocSaveOptions();
-                // Output format: DOCX
-                saveOptions.Format = DocSaveOptions.DocFormat.DocX;
-                // Use the enhanced flow recognition mode (property name is "Mode")
-                saveOptions.Mode = DocSaveOptions.RecognitionMode.EnhancedFlow;
+                // Specify the target format as DOCX
+                Format = DocSaveOptions.DocFormat.DocX,
+                // Use the enhanced flow recognition mode
+                Mode = DocSaveOptions.RecognitionMode.EnhancedFlow,
                 // Set the relative horizontal proximity threshold (float literal)
-                saveOptions.RelativeHorizontalProximity = 0.3F;
+                RelativeHorizontalProximity = 0.3f
+            };
 
-                // Save the PDF as DOCX using the specified options
-                pdfDoc.Save(outputPath, saveOptions);
-            }
+            // Save the PDF as a DOCX file using the configured options
+            pdfDoc.Save(outputDocxPath, docOptions);
+        }
 
-            Console.WriteLine($"PDF successfully converted to DOCX: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
-        }
+        Console.WriteLine($"Conversion completed: '{outputDocxPath}'");
     }
 }

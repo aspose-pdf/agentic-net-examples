@@ -1,9 +1,9 @@
-// Convert PDF to PDF/A-4 with Auto Tagging
+// Convert PDF to PDF/A-4 with Auto-Tagging
 //
-// Demonstrates enabling automatic tagging, converting a PDF to PDF/A‑4 format, and saving the
-// result using Aspose.Pdf with basic error handling.
+// Shows how to enable Aspose.Pdf auto‑tagging, convert a PDF to PDF/A‑4 format, and save the result
+// while logging conversion issues.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,7 +23,7 @@ class Program
             return;
         }
 
-        // Enable automatic tagging for all documents processed in this application
+        // Enable auto‑tagging globally for all documents
         AutoTaggingSettings.Default.EnableAutoTagging = true;
 
         try
@@ -31,10 +31,10 @@ class Program
             // Load the source PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Convert the document to PDF/A‑4, logging any conversion issues
+                // Convert the document to PDF/A‑4; log any conversion issues
                 doc.Convert(logPath, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
 
-                // Save the PDF/A‑4 compliant document
+                // Save the converted PDF/A‑4 document
                 doc.Save(outputPath);
             }
 

@@ -1,9 +1,9 @@
 // Convert PDF to Split HTML Pages
 //
-// Shows how to load a PDF with Aspose.Pdf, convert it to HTML with each PDF page saved as a
-// separate HTML file, and handle platform‑specific GDI+ requirements.
+// Demonstrates loading a PDF with Aspose.Pdf, configuring HtmlSaveOptions to split the output into
+// separate HTML files per page, and saving the result while handling platform-specific limitations.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,9 +13,10 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath   = "input.pdf";
-        const string htmlBase  = "output.html";   // base name for split HTML files
+        const string pdfPath = "input.pdf";
+        const string htmlBasePath = "output.html";
 
+        // Verify input PDF exists
         if (!File.Exists(pdfPath))
         {
             Console.Error.WriteLine($"File not found: {pdfPath}");
@@ -24,26 +25,25 @@ class Program
 
         try
         {
-            // Load the PDF inside a using block for deterministic disposal
+            // Load PDF inside a using block for deterministic disposal
             using (Document doc = new Document(pdfPath))
             {
-                // Configure HTML conversion – split each PDF page into its own HTML file
-                HtmlSaveOptions htmlOpts = new HtmlSaveOptions
+                // Configure HTML conversion with page splitting
+                HtmlSaveOptions htmlOptions = new HtmlSaveOptions
                 {
-                    SplitIntoPages        = true,
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
-                    PartsEmbeddingMode    = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml
+                    SplitIntoPages = true, // creates one HTML file per PDF page
+                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
                 };
 
-                // HTML conversion requires GDI+ (Windows only). Wrap in try‑catch to handle non‑Windows platforms.
+                // HTML conversion relies on GDI+ (Windows only); handle platform limitation
                 try
                 {
-                    doc.Save(htmlBase, htmlOpts);
-                    Console.WriteLine($"PDF successfully converted to split HTML files starting with '{htmlBase}'.");
+                    doc.Save(htmlBasePath, htmlOptions);
+                    Console.WriteLine("HTML pages saved successfully.");
                 }
                 catch (TypeInitializationException)
                 {
-                    Console.WriteLine("HTML conversion requires Windows (GDI+). Operation skipped on this platform.");
+                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
                 }
             }
         }

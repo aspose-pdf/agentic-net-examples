@@ -1,9 +1,9 @@
-// Convert 9th PDF Page to PNG at 250 DPI Using Tahoma Font
+// Convert PDF Page 9 to PNG with Tahoma Font
 //
-// Loads a PDF, substitutes missing fonts with Tahoma, and renders the ninth page to a PNG image at
-// 250 DPI using Aspose.Pdf.
+// Loads a PDF, registers Tahoma as a fallback font, and renders the ninth page to a PNG image at
+// 250 DPI.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,45 +24,31 @@ class Program
             return;
         }
 
-        // Load the PDF document
+        // Load the PDF document with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Register Tahoma font if it exists on the system
-            string tahomaPath = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.Fonts),
-                "tahoma.ttf");
+            // Register Tahoma as a fallback for any missing fonts.
+            // The wildcard "*" matches any font that cannot be resolved.
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Tahoma"));
 
-            if (File.Exists(tahomaPath))
-            {
-                // Substitute common missing fonts with Tahoma using the FontRepository API
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", tahomaPath));
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", tahomaPath));
-                // Add more substitutions here if required
-            }
-
-            // Create a PNG device with a resolution of 250 DPI
-            Resolution resolution = new Resolution(250);
-            PngDevice pngDevice = new PngDevice(resolution)
-            {
-                // Use the CropBox coordinate type to match the visible page area
-                CoordinateType = PageCoordinateType.CropBox
-            };
-
-            // Ensure the document has at least 9 pages
+            // Verify that the document has at least 9 pages (1‑based indexing)
             if (doc.Pages.Count < 9)
             {
-                Console.Error.WriteLine("The document does not contain a 9th page.");
+                Console.Error.WriteLine("The PDF does not contain a ninth page.");
                 return;
             }
 
-            // Convert the 9th page (1‑based index) to PNG using the two‑argument overload.
-            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-            {
-                Page page9 = doc.Pages[9];
-                pngDevice.Process(page9, imageStream);
-            }
+            // Retrieve the ninth page
+            Page page = doc.Pages[9];
+
+            // Create a PNG device with a resolution of 250 DPI
+            Resolution resolution = new Resolution(250);
+            PngDevice pngDevice = new PngDevice(resolution);
+
+            // Render and save the page as a PNG image
+            pngDevice.Process(page, outputPath);
         }
 
-        Console.WriteLine($"Page 9 saved as PNG to '{outputPath}'.");
+        Console.WriteLine($"Page 9 has been saved as PNG to '{outputPath}'.");
     }
 }

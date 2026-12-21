@@ -1,9 +1,9 @@
 // Convert PDF to XLSM with Blank Column
 //
-// Demonstrates how to convert a PDF file to an XLSM workbook using Aspose.Pdf, inserting a blank
-// column at the beginning of the sheet.
+// Demonstrates how to convert a PDF file to a macro‑enabled Excel workbook (XLSM) while inserting a
+// blank column at the first position using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "invoice.pdf";
+        const string inputPath  = "invoice.pdf";
         const string outputPath = "invoice_blank.xlsm";
 
         if (!File.Exists(inputPath))
@@ -24,17 +24,23 @@ class Program
 
         try
         {
+            // Load the PDF document
             using (Document doc = new Document(inputPath))
             {
+                // Configure Excel save options
                 ExcelSaveOptions excelOpts = new ExcelSaveOptions
                 {
+                    // Enable insertion of a blank column at the first position
                     InsertBlankColumnAtFirst = true,
+                    // Set the output format to XLSM (macro-enabled workbook)
                     Format = ExcelSaveOptions.ExcelFormat.XLSM
                 };
+
+                // Save the document as XLSM using the configured options
                 doc.Save(outputPath, excelOpts);
             }
 
-            Console.WriteLine($"PDF successfully converted to XLSM with a blank column: {outputPath}");
+            Console.WriteLine($"PDF successfully converted to XLSM: {outputPath}");
         }
         catch (Exception ex)
         {

@@ -1,9 +1,9 @@
-// Batch Convert PDFs to PDF/X‑1a:2003 without ICC Profile
+// Batch Convert PDFs to PDF/X-1a:2003
 //
-// Shows how to iterate over PDF files in a folder, convert each to PDF/X‑1a:2003 using Aspose.Pdf
-// (with the default ICC profile), log the conversion, and save the output files.
+// Shows how to load all PDF files from a folder, convert each to PDF/X-1a:2003 format without an
+// external ICC profile, and save the converted files to a separate output directory.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,50 +13,47 @@ class Program
 {
     static void Main()
     {
-        // Base directory of the application (works for both console and other hosts)
-        string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+        // Folder containing source PDFs
+        const string inputFolder = "folderF";
+        // Folder where converted PDFs will be saved
+        const string outputFolder = "folderF_Converted";
 
-        // Resolve input and output folders – fall back to the current working directory if the expected folders are missing.
-        string inputFolder = Path.Combine(baseDir, "folderF");
         if (!Directory.Exists(inputFolder))
         {
-            Console.WriteLine($"[Warning] Input folder '{inputFolder}' not found. Falling back to current directory.");
-            inputFolder = Directory.GetCurrentDirectory();
+            Console.Error.WriteLine($"Input folder not found: {inputFolder}");
+            return;
         }
 
-        string outputFolder = Path.Combine(baseDir, "folderF_PDFX");
-        Directory.CreateDirectory(outputFolder); // Guarantees the folder exists.
+        Directory.CreateDirectory(outputFolder);
 
-        // Process each PDF file in the resolved input folder.
-        foreach (string pdfPath in Directory.GetFiles(inputFolder, "*.pdf"))
+        // Get all PDF files in the source folder
+        string[] pdfFiles = Directory.GetFiles(inputFolder, "*.pdf");
+
+        foreach (string pdfPath in pdfFiles)
         {
-            if (!File.Exists(pdfPath))
-            {
-                Console.WriteLine($"[Warning] File not found (skipped): {pdfPath}");
-                continue;
-            }
-
-            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(pdfPath);
-            string outputPath = Path.Combine(outputFolder, fileNameWithoutExt + "_pdfx.pdf");
-            string logPath = Path.Combine(outputFolder, fileNameWithoutExt + "_conversion.log");
+            string fileName = Path.GetFileNameWithoutExtension(pdfPath);
+            string outPath = Path.Combine(outputFolder, $"{fileName}_PDFX1a.pdf");
 
             try
             {
-                // Load the source PDF. The using statement ensures deterministic disposal.
+                // Load each PDF inside a using block for deterministic disposal
                 using (Document doc = new Document(pdfPath))
                 {
-                    // Convert to PDF/X‑1a:2003. No external ICC profile is supplied – the API uses the default profile.
-                    doc.Convert(logPath, PdfFormat.PDF_X_1A, ConvertErrorAction.Delete);
+                    // Convert to PDF/X-1a:2003. The Convert method writes a conversion log and
+                    // performs the conversion without requiring non‑existent properties such as
+                    // EmbedICCProfile.
+                    string conversionLog = Path.Combine(outputFolder, $"{fileName}_conversion_log.xml");
+                    doc.Convert(conversionLog, PdfFormat.PDF_X_1A, ConvertErrorAction.Delete);
 
-                    // Save the converted document.
-                    doc.Save(outputPath);
+                    // Save the converted PDF
+                    doc.Save(outPath);
                 }
 
-                Console.WriteLine($"Converted '{pdfPath}' → '{outputPath}'");
+                Console.WriteLine($"Converted: {pdfPath} -> {outPath}");
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[Error] Failed to convert '{pdfPath}'. Reason: {ex.Message}");
+                Console.Error.WriteLine($"Error processing '{pdfPath}': {ex.Message}");
             }
         }
     }

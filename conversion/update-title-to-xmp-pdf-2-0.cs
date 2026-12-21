@@ -1,9 +1,9 @@
-// Update PDF Title and Convert to PDF 2.0 (move deprecated fields to XMP)
+// Move Deprecated Title to XMP and Save as PDF 2.0
 //
-// The example loads a PDF, updates its document title, converts the file to PDF 2.0 which
-// automatically migrates deprecated Info dictionary entries to XMP metadata, and saves the result.
+// The example updates the document's Title metadata, moves the deprecated Title field into XMP
+// using the Dublin Core namespace, converts the file to PDF 2.0, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,6 +15,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "TitleDeprecatedToXmp.pdf";
+        const string logPath = "conversion_log.xml"; // temporary conversion log
 
         if (!File.Exists(inputPath))
         {
@@ -22,29 +23,26 @@ class Program
             return;
         }
 
-        try
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
-            {
-                // Update the document title metadata
-                doc.Info.Title = "New Title";
+            // Update the title metadata (deprecated field)
+            doc.Info.Title = "Updated Title";
 
-                // Convert the document to PDF 2.0. The conversion process moves
-                // deprecated Info dictionary entries to XMP metadata automatically.
-                // A conversion log file is required by the API; it can be a temporary file.
-                string conversionLog = Path.GetTempFileName();
-                doc.Convert(conversionLog, PdfFormat.v_2_0, ConvertErrorAction.Delete);
+            // Move the deprecated Title field to XMP metadata
+            // Register the Dublin Core namespace and set the XMP title property
+            doc.Metadata.RegisterNamespaceUri("dc", "http://purl.org/dc/elements/1.1/");
+            doc.Metadata["dc:title"] = "Updated Title";
 
-                // Save the updated PDF
-                doc.Save(outputPath);
-            }
+            // Optionally clear the deprecated field after moving it to XMP
+            doc.Info.Title = null;
 
-            Console.WriteLine($"Saved updated PDF to '{outputPath}'.");
+            // Convert the document to PDF 2.0 (the only way to set the version in the core API)
+            doc.Convert(logPath, PdfFormat.v_2_0, ConvertErrorAction.Delete);
+
+            // Save the updated document
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Saved PDF with updated title and XMP metadata to '{outputPath}'.");
     }
 }

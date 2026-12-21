@@ -1,13 +1,13 @@
-// Convert SVG to PDF with Adjusted Page Size
+// Convert SVG to PDF with AdjustPageSize
 //
-// Demonstrates loading an SVG file with page‑size adjustment enabled and saving it directly as a
-// PDF using Aspose.Pdf.
+// Shows how to load an SVG using SvgLoadOptions with AdjustPageSize enabled and save it directly as
+// a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // Document, SvgLoadOptions, etc.
+using Aspose.Pdf;               // All SaveOptions and LoadOptions are in this namespace
 
 class Program
 {
@@ -22,18 +22,19 @@ class Program
             return;
         }
 
-        // Load the SVG with page size adjustment enabled
-        SvgLoadOptions loadOptions = new SvgLoadOptions {
+        // Configure SVG loading options: adjust the PDF page size to match the SVG dimensions
+        SvgLoadOptions loadOptions = new SvgLoadOptions
+        {
             AdjustPageSize = true
         };
 
-        // Wrap Document in a using block for deterministic disposal
+        // Load the SVG into a Document using the configured options
         using (Document doc = new Document(svgPath, loadOptions))
         {
-            // Save the loaded SVG as a PDF
+            // Save the document as PDF (no special SaveOptions needed for PDF output)
             doc.Save(pdfPath);
         }
 
-        Console.WriteLine($"SVG converted to PDF: {pdfPath}");
+        Console.WriteLine($"SVG has been converted to PDF: {pdfPath}");
     }
 }

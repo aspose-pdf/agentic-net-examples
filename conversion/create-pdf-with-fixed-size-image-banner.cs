@@ -1,10 +1,9 @@
 // Create PDF with Fixed-Size Image Banner
 //
-// The example creates a new PDF document, adds a single page with a fixed width of 120 points and
-// height of 180 points, places a bitmap image (banner.bmp) that fills the page, and saves the
-// result as banner120x180.pdf.
+// The example creates a new PDF document, sets a fixed page size of 120 × 180 points, places a
+// bitmap image that fills the entire page, and saves the result as banner120x180.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,8 +13,8 @@ class Program
 {
     static void Main()
     {
-        const string imagePath = "banner.bmp";
         const string outputPath = "banner120x180.pdf";
+        const string imagePath  = "banner.bmp";
 
         if (!File.Exists(imagePath))
         {
@@ -23,35 +22,36 @@ class Program
             return;
         }
 
-        // Create a new PDF document
+        // Create a new PDF document inside a using block for deterministic disposal
         using (Document doc = new Document())
         {
-            // Add a new page
+            // Add a single page
             Page page = doc.Pages.Add();
 
             // Set fixed page dimensions (points)
-            page.PageInfo.Width = 120;
-            page.PageInfo.Height = 180;
-            page.PageInfo.Margin = new MarginInfo(0, 0, 0, 0);
+            page.PageInfo.Width  = 120; // points
+            page.PageInfo.Height = 180; // points
 
-            // Load the bitmap and place it on the page
-            Image img = new Image
+            // Load the bitmap and add it to the page
+            using (FileStream imgStream = File.OpenRead(imagePath))
             {
-                File = imagePath,
-                FixWidth = page.PageInfo.Width,
-                FixHeight = page.PageInfo.Height,
-                IsInLineParagraph = false,
-                HorizontalAlignment = HorizontalAlignment.Left,
-                VerticalAlignment = VerticalAlignment.Bottom,
-                Margin = new MarginInfo(0, 0, 0, 0)
-            };
+                // Create an Image object that references the stream directly
+                Aspose.Pdf.Image pdfImg = new Aspose.Pdf.Image
+                {
+                    ImageStream = imgStream,
+                    // Make the image fill the entire page
+                    FixWidth  = page.PageInfo.Width,
+                    FixHeight = page.PageInfo.Height
+                };
 
-            page.Paragraphs.Add(img);
+                // Add the image to the page content
+                page.Paragraphs.Add(pdfImg);
+            }
 
-            // Save the PDF
+            // Save the PDF; no SaveOptions needed because the target is a PDF file
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to {outputPath}");
+        Console.WriteLine($"PDF created: {outputPath}");
     }
 }

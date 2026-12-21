@@ -1,9 +1,9 @@
-// Render PDF Page 8 to PNG with Georgia Font
+// Render 8th PDF Page to PNG with Georgia Font at 300 DPI
 //
-// Demonstrates how to substitute missing fonts with Georgia, load a PDF, and render its eighth page
-// to a 300 DPI PNG image using Aspose.Pdf.
+// Loads a PDF, substitutes missing fonts with Georgia, and renders the eighth page to a PNG image
+// at 300 DPI using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -11,46 +11,47 @@ using Aspose.Pdf;
 using Aspose.Pdf.Devices;
 using Aspose.Pdf.Text;
 
-class RenderPdfPageToPng
+class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string pngPath = "page8.png";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page8.png";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Substitute any missing font with Georgia (acts as the default font)
+        // Register Georgia as a fallback for any missing font.
+        // SimpleFontSubstitution maps a font name (or wildcard) to a font file or system font.
+        // Using "*" ensures that any font not found will be substituted with Georgia.
         FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Georgia"));
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(pdfPath))
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 8 pages (Aspose.Pdf uses 1‑based indexing)
+            // Verify that the document has at least 8 pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 8)
             {
-                Console.Error.WriteLine("The PDF does not contain 8 pages.");
+                Console.Error.WriteLine("The document contains fewer than 8 pages.");
                 return;
             }
 
-            // Get the 8th page
+            // Retrieve the 8th page
             Page page = doc.Pages[8];
 
-            // Create a resolution of 300 DPI
+            // Define a 300 DPI resolution
             Resolution resolution = new Resolution(300);
 
-            // Render the page directly to a PNG file using PngDevice
-            using (FileStream outStream = File.Create(pngPath))
-            {
-                PngDevice pngDevice = new PngDevice(resolution);
-                pngDevice.Process(page, outStream);
-            }
+            // Create a PNG device with the specified resolution
+            PngDevice pngDevice = new PngDevice(resolution);
+
+            // Render the page to a PNG file
+            pngDevice.Process(page, outputPath);
         }
 
-        Console.WriteLine($"Page 8 rendered to PNG at 300 DPI: {pngPath}");
+        Console.WriteLine($"Page 8 has been rendered to PNG at 300 DPI: {outputPath}");
     }
 }

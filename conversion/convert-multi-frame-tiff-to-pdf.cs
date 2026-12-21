@@ -1,21 +1,21 @@
 // Convert Multi‑frame TIFF to Multi‑page PDF
 //
-// Shows how to load a multi‑frame TIFF, extract each frame as PNG, and add each frame as an image
-// on separate pages of an Aspose.Pdf document.
+// Shows how to iterate through each frame of a multi‑page TIFF, encode each frame to a memory
+// stream, add it as an Aspose.Pdf.Image to a new PDF page, and save the resulting multi‑page PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;                 // For loading TIFF frames (Windows GDI+)
-using System.Drawing.Imaging;        // For FrameDimension
-using Aspose.Pdf;                    // Core Aspose.Pdf types
+using System.Drawing; // for System.Drawing.Image
+using System.Drawing.Imaging;
+using Aspose.Pdf;
 
 // Alias ambiguous types to avoid CS0104 errors
 using SysImage = System.Drawing.Image;
 using PdfImage = Aspose.Pdf.Image;
 
-class TiffToPdfConverter
+class Program
 {
     static void Main()
     {
@@ -24,50 +24,53 @@ class TiffToPdfConverter
 
         if (!File.Exists(tiffPath))
         {
-            Console.Error.WriteLine($"TIFF file not found: {tiffPath}");
+            Console.Error.WriteLine($"File not found: {tiffPath}");
             return;
         }
 
-        // Load the multi‑frame TIFF using System.Drawing.Image (aliased as SysImage)
+        // Load the multi‑frame TIFF using the System.Drawing.Image alias
         using (SysImage tiffImage = SysImage.FromFile(tiffPath))
         {
-            // Determine how many frames/pages the TIFF contains
-            int frameCount = tiffImage.GetFrameCount(FrameDimension.Page);
+            // Determine the frame dimension (usually Page)
+            FrameDimension dimension = new FrameDimension(tiffImage.FrameDimensionsList[0]);
+            int frameCount = tiffImage.GetFrameCount(dimension);
 
             // Create a new PDF document
             using (Document pdfDoc = new Document())
             {
-                // Iterate over each frame and add it as a separate PDF page
                 for (int i = 0; i < frameCount; i++)
                 {
                     // Select the current frame
-                    tiffImage.SelectActiveFrame(FrameDimension.Page, i);
+                    tiffImage.SelectActiveFrame(dimension, i);
 
-                    // Save the frame to a memory stream in a format supported by Aspose.Pdf (PNG works well)
-                    using (MemoryStream imgStream = new MemoryStream())
+                    // Encode the frame to a memory stream (PNG keeps lossless quality)
+                    using (MemoryStream ms = new MemoryStream())
                     {
-                        tiffImage.Save(imgStream, ImageFormat.Png);
-                        imgStream.Position = 0; // Reset stream position for reading
+                        tiffImage.Save(ms, ImageFormat.Png);
+                        ms.Position = 0; // Reset stream position for reading
 
-                        // Add a new page to the PDF
+                        // Add a new page for this frame
                         Page page = pdfDoc.Pages.Add();
 
-                        // Create an Aspose.Pdf.Image (aliased as PdfImage) and assign the stream
-                        PdfImage pdfImage = new PdfImage
+                        // Create an Aspose.Pdf.Image (aliased as PdfImage) and attach the stream
+                        PdfImage pdfImg = new PdfImage
                         {
-                            ImageStream = imgStream
+                            ImageStream = ms,
+                            // Scale the image to fill the page (optional)
+                            FixWidth    = page.PageInfo.Width,
+                            FixHeight   = page.PageInfo.Height
                         };
 
-                        // Add the image to the page's paragraph collection
-                        page.Paragraphs.Add(pdfImage);
+                        // Add the image to the page content
+                        page.Paragraphs.Add(pdfImg);
                     }
                 }
 
-                // Save the assembled PDF (no SaveOptions needed – default is PDF)
+                // Save the assembled PDF
                 pdfDoc.Save(pdfPath);
             }
         }
 
-        Console.WriteLine($"TIFF converted to PDF successfully: {pdfPath}");
+        Console.WriteLine($"TIFF successfully converted to PDF: {pdfPath}");
     }
 }

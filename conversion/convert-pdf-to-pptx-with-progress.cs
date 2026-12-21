@@ -1,9 +1,9 @@
 // Convert PDF to PPTX with Progress Reporting
 //
-// Demonstrates converting a PDF file to PPTX using Aspose.Pdf while reporting conversion progress
-// via a custom progress handler.
+// Demonstrates how to convert a PDF file to PPTX using Aspose.Pdf while reporting conversion
+// progress via a custom progress handler.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,32 +22,25 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF and convert it to PPTX while reporting progress.
+        using (Document pdfDoc = new Document(inputPath))
         {
-            using (Document pdfDoc = new Document(inputPath))
+            var pptxOptions = new PptxSaveOptions
             {
-                // Configure PPTX save options with a custom progress handler
-                var pptxOptions = new PptxSaveOptions();
-
-                // The CustomProgressHandler delegate receives a ProgressEventHandlerInfo object.
-                // Use it to report conversion progress (e.g., TotalProgress events).
-                pptxOptions.CustomProgressHandler = info =>
+                // The CustomProgressHandler receives a ProgressEventHandlerInfo object.
+                CustomProgressHandler = info =>
                 {
+                    // Show progress for the total conversion percentage.
                     if (info.EventType == ProgressEventType.TotalProgress)
                     {
                         Console.WriteLine($"Conversion progress: {info.Value}%");
                     }
-                };
+                }
+            };
 
-                // Save the PDF as PPTX while reporting progress
-                pdfDoc.Save(outputPath, pptxOptions);
-            }
+            pdfDoc.Save(outputPath, pptxOptions);
+        }
 
-            Console.WriteLine($"Conversion completed: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Conversion completed: {outputPath}");
     }
 }

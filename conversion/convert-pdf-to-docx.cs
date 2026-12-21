@@ -1,9 +1,8 @@
-// Convert PDF to DOCX using Aspose.Pdf
+// Convert PDF to DOCX with Aspose.Pdf
 //
-// Shows how to load a PDF file with Aspose.Pdf and save it as a DOCX document by using
-// DocSaveOptions with the DocX format.
+// Shows how to load a PDF file and save it as a DOCX document using Aspose.Pdf's DocSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,37 +12,28 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.docx";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Explicitly specify DOCX format via DocSaveOptions
+            DocSaveOptions docOptions = new DocSaveOptions
             {
-                // For non‑PDF output you must supply a SaveOptions subclass.
-                // DocSaveOptions with Format = DocX tells Aspose.Pdf to write a DOCX file.
-                DocSaveOptions saveOpts = new DocSaveOptions
-                {
-                    Format = DocSaveOptions.DocFormat.DocX
-                };
+                Format = DocSaveOptions.DocFormat.DocX
+            };
 
-                // Save the document as DOCX
-                doc.Save(outputPath, saveOpts);
-            }
+            // Save the PDF as a DOCX file
+            pdfDoc.Save(outputPath, docOptions);
+        }
 
-            Console.WriteLine($"PDF successfully saved as DOCX to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"PDF successfully saved as DOCX to '{outputPath}'.");
     }
 }

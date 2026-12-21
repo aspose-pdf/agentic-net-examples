@@ -1,36 +1,33 @@
-// Convert XPS to PDF using Aspose.Pdf
+// Convert XPS Document to PDF
 //
-// Shows how to load an XPS document with XpsLoadOptions and save it as a PDF file using Aspose.Pdf.
+// Demonstrates loading an XPS file with XpsLoadOptions and saving it as a PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // Core Aspose.Pdf namespace (load‑option classes are here)
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string xpsPath = "input.xps";
-        const string pdfPath = "output.pdf";
+        const string inputPath = "input.xps";
+        const string outputPath = "output.pdf";
 
-        if (!File.Exists(xpsPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"XPS file not found: {xpsPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the XPS document using XpsLoadOptions (no extra using needed)
-        XpsLoadOptions loadOptions = new XpsLoadOptions();
-
-        // Wrap the Document in a using block for deterministic disposal
-        using (Document doc = new Document(xpsPath, loadOptions))
+        // Load the XPS file with XpsLoadOptions
+        using (Document doc = new Document(inputPath, new XpsLoadOptions()))
         {
-            // Save the loaded document as PDF (default format)
-            doc.Save(pdfPath);
+            // Save the document as PDF (default format)
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"XPS converted to PDF successfully: {pdfPath}");
+        Console.WriteLine($"XPS successfully converted to PDF: '{outputPath}'");
     }
 }

@@ -1,56 +1,51 @@
-// Convert PDF Page 25 to PNG with Arial Font at 180 DPI
+// Convert PDF Page 25 to PNG with Arial Font and 180 DPI
 //
-// The example loads a PDF, substitutes missing fonts with Arial, extracts the 25th page, and
-// renders it as a 180 DPI PNG image.
+// Shows how to extract the 25th page of a PDF and render it as a PNG image at 180 DPI, using Arial
+// as a fallback font.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
 using Aspose.Pdf.Text;
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPngPath = "page25.png";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page25.png";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Register Arial as a fallback for any missing fonts during rendering
+        // Register Arial as a fallback for any missing fonts
         FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        // Create a PNG device with 180 DPI resolution
+        var pngDevice = new PngDevice(new Resolution(180));
+
+        using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 25 pages (Aspose.Pdf uses 1‑based indexing)
+            // Verify the document contains at least 25 pages (1‑based indexing)
             if (doc.Pages.Count < 25)
             {
-                Console.Error.WriteLine("The document contains fewer than 25 pages.");
+                Console.Error.WriteLine("The PDF has fewer than 25 pages.");
                 return;
             }
 
-            // Retrieve the 25th page (1‑based index)
+            // Retrieve the 25th page
             Page page = doc.Pages[25];
 
-            // Create a PNG device with 180 DPI resolution
-            Resolution resolution = new Resolution(180); // both horizontal and vertical DPI are 180
-            PngDevice pngDevice = new PngDevice(resolution);
-
-            // Save the page as a PNG image
-            using (FileStream imageStream = new FileStream(outputPngPath, FileMode.Create))
-            {
-                pngDevice.Process(page, imageStream);
-            }
+            // Export the page to PNG using the device
+            pngDevice.Process(page, outputPath);
         }
 
-        Console.WriteLine($"Page 25 has been saved as PNG to '{outputPngPath}'.");
+        Console.WriteLine($"Page 25 saved as PNG to '{outputPath}'.");
     }
 }

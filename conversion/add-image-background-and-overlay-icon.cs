@@ -1,23 +1,24 @@
-// Add Image Background and Overlay Icon to PDF
+// Create PDF with Background and Overlay Image
 //
-// Creates a new PDF, adds a page, places a TIFF image as a fixed-width background, then overlays a
-// PNG icon on top before saving the document.
+// Demonstrates how to create a new PDF, add a page, place a background TIFF image with a fixed
+// width, overlay a PNG icon, and save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        // Input image files – ensure they exist in the working directory
         const string backgroundPath = "background.tif";
-        const string iconPath       = "icon.png";
-        const string outputPath     = "overlay.pdf";
+        const string iconPath = "icon.png";
+        const string outputPath = "overlay.pdf";
 
+        // Verify that the source images exist
         if (!File.Exists(backgroundPath))
         {
             Console.Error.WriteLine($"Background image not found: {backgroundPath}");
@@ -32,43 +33,38 @@ class Program
         // Create a new PDF document
         using (Document doc = new Document())
         {
-            // Add a single page
+            // Add a blank page (1‑based indexing)
             Page page = doc.Pages.Add();
 
-            // -----------------------------------------------------------------
-            // Add the background image using ImageStamp (absolute positioning)
-            // -----------------------------------------------------------------
-            ImageStamp backgroundStamp = new ImageStamp(backgroundPath)
+            // ----- Add background image -----
+            // Use Image (paragraph) with absolute positioning via Margin and alignment
+            Image bgImage = new Image
             {
-                // Set the desired width; height will be scaled proportionally
-                Width   = 500,
-                // Position at the top‑left corner of the page
-                XIndent = 0,
-                YIndent = 0,
-                // Ensure the image is not treated as a watermark (no background fill)
-                Background = false
+                File = backgroundPath,
+                FixWidth = 500,               // width in points
+                IsInLineParagraph = false,
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Top,
+                Margin = new MarginInfo { Left = 0, Top = 0 }
             };
-            page.AddStamp(backgroundStamp);
+            page.Paragraphs.Add(bgImage);
 
-            // -----------------------------------------------------------------
-            // Add the overlay icon image on top of the background
-            // -----------------------------------------------------------------
-            ImageStamp iconStamp = new ImageStamp(iconPath)
+            // ----- Add overlay icon image -----
+            Image iconImage = new Image
             {
-                // Example positioning – adjust as needed
-                XIndent = 50,
-                YIndent = 50,
-                // Optional: set a fixed size for the icon
-                // Width  = 100,
-                // Height = 100,
-                Background = false
+                File = iconPath,
+                FixWidth = 100,               // arbitrary width for the icon
+                IsInLineParagraph = false,
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Top,
+                Margin = new MarginInfo { Left = 0, Top = 0 }
             };
-            page.AddStamp(iconStamp);
+            page.Paragraphs.Add(iconImage);
 
-            // Save the resulting PDF
+            // Save the composed PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF created and saved to '{outputPath}'.");
+        Console.WriteLine($"Overlay PDF saved to '{outputPath}'.");
     }
 }

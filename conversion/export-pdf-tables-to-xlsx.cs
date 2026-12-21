@@ -1,9 +1,9 @@
 // Export PDF Tables to XLSX Workbook
 //
-// Shows how to configure ExcelSaveOptions to export tables from a PDF document into an XLSX
-// workbook using Aspose.Pdf.
+// Shows how to configure ExcelSaveOptions and save a PDF document so that its tables are exported
+// to an XLSX workbook.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,24 +18,31 @@ class Program
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document
-        using (Document pdfDoc = new Document(inputPdf))
+        try
         {
-            // Configure ExcelSaveOptions to export as XLSX
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            using (Document doc = new Document(inputPdf))
             {
-                // Explicitly set the output format to XLSX
-                Format = ExcelSaveOptions.ExcelFormat.XLSX
-            };
+                // ExcelSaveOptions defaults to XLSX format. The current Aspose.Pdf API does not expose
+                // an ExportTableOnly property; tables are exported when the option is used.
+                // If a newer version provides a TableExtractionMode property, it can be set to
+                // extract tables only. For maximum compatibility we keep the options object empty.
+                ExcelSaveOptions excelOpts = new ExcelSaveOptions();
 
-            // Save the PDF (including tables) to an XLSX workbook
-            pdfDoc.Save(outputXlsx, excelOpts);
+                // Example for newer versions (uncomment if supported):
+                // excelOpts.TableExtractionMode = ExcelSaveOptions.TableExtractionMode.ExtractTablesOnly;
+
+                doc.Save(outputXlsx, excelOpts);
+            }
+
+            Console.WriteLine($"Tables exported to XLSX workbook: {outputXlsx}");
         }
-
-        Console.WriteLine($"PDF tables exported to XLSX workbook: {outputXlsx}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

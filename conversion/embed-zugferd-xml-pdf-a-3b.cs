@@ -1,77 +1,61 @@
-// Embed ZUGFeRD XML into PDF and Convert to PDF/A-3B
+// Embed ZUGFeRD XML and Convert PDF to PDF/A-3B
 //
-// Demonstrates loading a PDF, embedding a ZUGFeRD (Factur‑X) XML file as an attached file,
-// converting the document to PDF/A‑3B compliance, and saving the resulting file.
+// The example loads an existing PDF, embeds a Factur‑X XML file as an associated file (ZUGFeRD)
+// with the proper MIME type, converts the document to PDF/A‑3B compliance, and saves the resulting
+// file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "Invoice.pdf";
+        const string pdfPath = "Invoice.pdf";
         const string xmlPath = "factur-x.xml";
-        const string outputDir = "output";
-        const string outputPdfPath = "output/Invoice_ZUGFeRD.pdf";
+        const string outputPath = "output/Invoice_ZUGFeRD.pdf";
         const string conversionLog = "conversion_log.xml";
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
-
-        // ---------------------------------------------------------------------
-        // 1. Make sure the source PDF exists – if it does not, create a minimal one
-        // ---------------------------------------------------------------------
-        if (!File.Exists(inputPdfPath))
+        // Verify input files exist
+        if (!File.Exists(pdfPath))
         {
-            using (var placeholder = new Document())
-            {
-                var page = placeholder.Pages.Add();
-                page.Paragraphs.Add(new TextFragment("Placeholder invoice – generated because 'Invoice.pdf' was missing."));
-                placeholder.Save(inputPdfPath);
-            }
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            return;
         }
-
-        // ---------------------------------------------------------------------
-        // 2. Make sure the ZUGFeRD XML exists – if it does not, create a tiny example
-        // ---------------------------------------------------------------------
         if (!File.Exists(xmlPath))
         {
-            const string sampleXml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Invoice><ID>INV-001</ID></Invoice>";
-            File.WriteAllText(xmlPath, sampleXml, Encoding.UTF8);
+            Console.Error.WriteLine($"XML not found: {xmlPath}");
+            return;
         }
 
-        // ---------------------------------------------------------------------
-        // 3. Load the PDF, embed the XML, convert to PDF/A‑3B and save the result
-        // ---------------------------------------------------------------------
-        using (Document doc = new Document(inputPdfPath))
+        // Ensure output directory exists
+        Directory.CreateDirectory(Path.GetDirectoryName(outputPath) ?? string.Empty);
+
+        // Load the source PDF
+        using (Document doc = new Document(pdfPath))
         {
-            // Embed the ZUGFeRD XML as an attached file (AFRelationship.Data)
-            using (var xmlStream = new MemoryStream(File.ReadAllBytes(xmlPath)))
+            // Embed the Factur‑X XML as an associated file (AF) with MIME type text/xml
+            using (FileStream xmlStream = File.OpenRead(xmlPath))
             {
-                var fileSpec = new FileSpecification(xmlStream, Path.GetFileName(xmlPath), "ZUGFeRD invoice data")
+                // FileSpecification(Stream, name, description) constructor
+                var xmlSpec = new FileSpecification(xmlStream, Path.GetFileName(xmlPath), "ZUGFeRD invoice data")
                 {
                     MIMEType = "text/xml",
                     AFRelationship = AFRelationship.Data
                 };
-                doc.EmbeddedFiles.Add(fileSpec);
+                doc.EmbeddedFiles.Add(xmlSpec);
             }
 
-            // Convert the document to PDF/A‑3B (required for ZUGFeRD compliance)
-            using (var logStream = new FileStream(conversionLog, FileMode.Create, FileAccess.Write))
-            {
-                doc.Convert(logStream, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
-            }
+            // Convert the document to PDF/A‑3B (PDF/A‑3 with B conformance)
+            doc.Convert(conversionLog, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
 
-            // Save the PDF/A‑3B file with the embedded XML
-            doc.Save(outputPdfPath);
+            // Save the resulting PDF/A‑3B file
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF/A‑3B file with embedded ZUGFeRD XML saved to '{outputPdfPath}'.");
+        Console.WriteLine($"PDF/A‑3B with embedded ZUGFeRD XML saved to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Convert PDF to Macro-Enabled Excel (XLSM)
+// Convert PDF to Macro‑Enabled Excel (XLSM)
 //
-// Demonstrates how to load a PDF document and save it as a macro‑enabled XLSM workbook using
-// Aspose.Pdf's ExcelSaveOptions.
+// Shows how to load a PDF document with Aspose.Pdf and save it as a macro‑enabled Excel workbook
+// (XLSM) using ExcelSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "specifications.pdf";
+        const string inputPath  = "specifications.pdf";
         const string outputPath = "specifications.xlsm";
 
         if (!File.Exists(inputPath))
@@ -22,26 +22,19 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Load the PDF document
-            using (Document pdfDoc = new Document(inputPath))
+            // Set up Excel save options for XLSM (macro‑enabled workbook)
+            ExcelSaveOptions excelOpts = new ExcelSaveOptions
             {
-                // Set up ExcelSaveOptions to produce a macro‑enabled XLSM workbook
-                ExcelSaveOptions excelOpts = new ExcelSaveOptions
-                {
-                    Format = ExcelSaveOptions.ExcelFormat.XLSM
-                };
+                Format = ExcelSaveOptions.ExcelFormat.XLSM
+            };
 
-                // Save the PDF as XLSM using the specified options
-                pdfDoc.Save(outputPath, excelOpts);
-            }
+            // Save the PDF as an XLSM file using the explicit save options
+            pdfDoc.Save(outputPath, excelOpts);
+        }
 
-            Console.WriteLine($"Conversion succeeded: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
-        }
+        Console.WriteLine($"Conversion completed: '{outputPath}'.");
     }
 }

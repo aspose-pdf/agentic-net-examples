@@ -1,13 +1,14 @@
 // Validate and Convert PDF to PDF/A-1b with Auto-Tagging
 //
-// The example loads a PDF, validates it against PDF/A-1b, enables auto‑tagging, converts the
-// document to PDF/A-1b while generating a conversion log, and saves the resulting file.
+// The example loads a PDF, validates it against a PDF/A‑1b XML schema, enables auto‑tagging for
+// accessibility, converts the document to PDF/A‑1b while logging errors, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -20,7 +21,7 @@ class Program
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
         if (!File.Exists(validationXml))
@@ -29,28 +30,21 @@ class Program
             return;
         }
 
-        // Enable auto‑tagging globally for all documents
-        AutoTaggingSettings.Default.EnableAutoTagging = true;
-
         try
         {
             using (Document doc = new Document(inputPdf))
             {
-                // Validate the PDF against PDF/A‑1b. The overload writes an XML report and returns the result.
-                bool conforms = doc.Validate(validationXml, PdfFormat.PDF_A_1B);
-                if (!conforms)
-                {
-                    Console.WriteLine("Document does not conform to PDF/A‑1b. See validation report for details.");
-                }
-                else
-                {
-                    Console.WriteLine("Document already conforms to PDF/A‑1b.");
-                }
+                // Validate the PDF against the provided XML schema and PDF/A‑1b conformance
+                bool isValid = doc.Validate(validationXml, PdfFormat.PDF_A_1B);
+                Console.WriteLine($"Validation result: {(isValid ? "Valid" : "Invalid")}");
 
-                // Convert to PDF/A‑1b, providing a conversion log and specifying error handling.
+                // Enable auto‑tagging for accessibility
+                AutoTaggingSettings.Default.EnableAutoTagging = true;
+
+                // Convert to PDF/A‑1b using the overload that accepts a log file and error‑handling action
                 doc.Convert(logFile, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
 
-                // Save the resulting PDF/A‑1b document.
+                // Save the PDF/A‑1b document
                 doc.Save(outputPdf);
             }
 

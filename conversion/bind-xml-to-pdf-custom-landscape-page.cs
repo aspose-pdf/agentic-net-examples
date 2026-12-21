@@ -1,9 +1,9 @@
-// Bind XML Data to PDF with Custom Landscape Page Size
+// Convert XML to PDF with Custom Landscape Page Size
 //
-// Shows how to load an XML file, bind it to an Aspose.Pdf Document, set a custom landscape
-// PageInfo, and save the resulting PDF.
+// Demonstrates loading an XML file into an Aspose.Pdf Document, adding a new page with landscape
+// orientation and custom dimensions, and saving the result as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,38 +13,29 @@ class Program
 {
     static void Main()
     {
-        // Paths – adjust as needed
-        const string xmlPath   = "data.xml";
-        const string outputPdf = "result.pdf";
+        const string xmlPath = "input.xml";
+        const string pdfPath = "output.pdf";
 
-        // Verify the XML file exists
         if (!File.Exists(xmlPath))
         {
             Console.Error.WriteLine($"XML file not found: {xmlPath}");
             return;
         }
 
-        // Load an empty PDF document, bind the XML data, set custom page size, and save
-        using (Document doc = new Document())
+        // Load the XML file into a PDF document.
+        // XmlLoadOptions is used to tell Aspose.Pdf that the source is XML.
+        using (Document doc = new Document(xmlPath, new XmlLoadOptions()))
         {
-            // Bind the XML data to the document (fills form fields, etc.)
-            doc.BindXml(xmlPath);
+            // Add a new page and then set its custom size and landscape orientation.
+            Page page = doc.Pages.Add();
+            page.PageInfo.IsLandscape = true;
+            page.PageInfo.Width = 800;   // width in points
+            page.PageInfo.Height = 600;  // height in points
 
-            // Define custom page dimensions and landscape orientation
-            PageInfo pageInfo = new PageInfo
-            {
-                IsLandscape = true,
-                // Example dimensions in points (1 point = 1/72 inch)
-                // Adjust Width and Height to the desired size
-                Width  = 842, // Landscape A4 width
-                Height = 595  // Landscape A4 height
-            };
-            doc.PageInfo = pageInfo;
-
-            // Save the resulting PDF
-            doc.Save(outputPdf);
+            // Save the resulting document as PDF.
+            doc.Save(pdfPath);
         }
 
-        Console.WriteLine($"PDF generated and saved to '{outputPdf}'.");
+        Console.WriteLine($"PDF saved to '{pdfPath}'.");
     }
 }

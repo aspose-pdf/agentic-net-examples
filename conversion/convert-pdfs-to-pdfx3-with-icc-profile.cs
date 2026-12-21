@@ -1,9 +1,9 @@
 // Convert PDFs to PDF/X-3 with ICC Profile Embedding
 //
-// Demonstrates how to batch‑convert PDF files to the PDF/X‑3:2003 standard, embed an ICC color
-// profile as an OutputIntent, and generate a conversion log using Aspose.Pdf.
+// Demonstrates how to batch convert PDF files to PDF/X-3:2003 compliance using Aspose.Pdf, embed an
+// ICC profile via an OutputIntent, and save the converted documents.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,43 +13,52 @@ class Program
 {
     static void Main()
     {
-        // Input directory containing the source PDFs
-        const string inputDirectory = "directoryG";
-
-        // Output directory for the converted PDF/X‑3 files
-        string outputDirectory = Path.Combine(inputDirectory, "ConvertedPDFX3");
-        Directory.CreateDirectory(outputDirectory);
-
-        // Path to the ICC profile that will be embedded
+        const string inputDir = "directoryG";
+        const string outputDir = "output";
         const string iccProfilePath = "profileM.icc";
 
-        // Iterate over all PDF files in the input directory
-        foreach (string pdfPath in Directory.GetFiles(inputDirectory, "*.pdf"))
+        if (!Directory.Exists(inputDir))
         {
-            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(pdfPath);
-            string outputPdfPath = Path.Combine(outputDirectory, fileNameWithoutExt + "_PDFX3.pdf");
-            string conversionLogPath = Path.Combine(outputDirectory, fileNameWithoutExt + "_conversion_log.xml");
+            Console.Error.WriteLine($"Input directory not found: {inputDir}");
+            return;
+        }
 
-            // Load each PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(pdfPath))
+        Directory.CreateDirectory(outputDir);
+
+        foreach (string pdfPath in Directory.GetFiles(inputDir, "*.pdf"))
+        {
+            string fileName = Path.GetFileNameWithoutExtension(pdfPath);
+            string outPath = Path.Combine(outputDir, $"{fileName}_pdfx3.pdf");
+
+            try
             {
-                // Embed the ICC profile as an OutputIntent (required for PDF/X‑3)
-                if (File.Exists(iccProfilePath))
+                using (Document doc = new Document(pdfPath))
                 {
-                    // Remove any existing intents and add the new one
-                    doc.OutputIntents.Clear();
-                    doc.OutputIntents.Add(new OutputIntent(iccProfilePath));
+                    // Convert the document to PDF/X‑3 compliance.
+                    doc.Convert("conversion.log", PdfFormat.PDF_X_3, ConvertErrorAction.Delete);
+
+                    // Embed the ICC profile required for PDF/X‑3 via an OutputIntent.
+                    if (File.Exists(iccProfilePath))
+                    {
+                        // OutputIntent expects a file path, not a byte array.
+                        var intent = new OutputIntent(iccProfilePath);
+                        doc.OutputIntents.Add(intent);
+                    }
+                    else
+                    {
+                        Console.Error.WriteLine($"ICC profile not found: {iccProfilePath}. Saving without embedded profile.");
+                    }
+
+                    // Save the converted document.
+                    doc.Save(outPath);
                 }
 
-                // Convert the document to PDF/X‑3:2003.
-                // The Convert method writes a conversion log and changes the document format.
-                doc.Convert(conversionLogPath, PdfFormat.PDF_X_3, ConvertErrorAction.Delete);
-
-                // Save the converted PDF/X‑3 file
-                doc.Save(outputPdfPath);
+                Console.WriteLine($"Converted: {pdfPath} -> {outPath}");
             }
-
-            Console.WriteLine($"Converted '{pdfPath}' → '{outputPdfPath}'");
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error processing {pdfPath}: {ex.Message}");
+            }
         }
     }
 }

@@ -1,9 +1,9 @@
 // Convert PDF to PDF/A‑1B and Save
 //
-// Loads a PDF file, converts it to PDF/A‑1B format using Aspose.Pdf.Document.Convert, and saves the
-// resulting PDF/A document to a specified output directory.
+// Demonstrates loading a PDF with Aspose.Pdf, converting it to PDF/A‑1B format while generating a
+// conversion log, and saving the resulting PDF/A document to a file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,40 +14,35 @@ class Program
     static void Main()
     {
         // Paths – adjust as needed
-        const string inputPdfPath  = "input.pdf";
-        const string outputDir     = "OutputPdfA";
-        const string outputFile    = "document_pdfa.pdf";
-        const string conversionLog = "conversion_log.xml";
+        const string inputPdf  = "input.pdf";
+        const string outputPdf = "output_pdfa.pdf";
+        const string logFile   = "conversion_log.xml";
 
-        // Ensure the input file exists
-        if (!File.Exists(inputPdfPath))
+        // Verify the source file exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPdf}");
             return;
         }
 
-        // Create output directory if it does not exist
-        Directory.CreateDirectory(outputDir);
-        string outputPdfPath = Path.Combine(outputDir, outputFile);
-
         try
         {
-            // Load the source PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdfPath))
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdf))
             {
                 // Convert the document to PDF/A‑1B.
-                // The first argument is a log file that records conversion details.
-                doc.Convert(conversionLog, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
+                // The overload writes a conversion log and applies the PDF/A profile.
+                doc.Convert(logFile, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
 
-                // Save the converted PDF/A document to the designated output path.
-                doc.Save(outputPdfPath);
+                // Save the resulting PDF/A document.
+                doc.Save(outputPdf);
             }
 
-            Console.WriteLine($"PDF/A saved successfully to: {outputPdfPath}");
+            Console.WriteLine($"PDF/A document saved to '{outputPdf}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

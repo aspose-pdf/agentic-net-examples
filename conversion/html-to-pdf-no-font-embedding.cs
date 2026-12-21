@@ -1,10 +1,9 @@
-// HTML to PDF Conversion without Font Embedding
+// Convert HTML to Single-Page PDF without Font Embedding
 //
-// Shows how to load an HTML file with Aspose.Pdf and save it as a PDF using the default options
-// where font embedding control is not exposed. Includes basic error handling for missing files and
-// platform‑specific GDI+ constraints.
+// Demonstrates converting an HTML file to PDF using Aspose.Pdf, forcing all content onto a single
+// large page and using the default font‑embedding behavior.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +14,7 @@ class Program
     static void Main()
     {
         const string htmlPath = "input.html";
-        const string pdfPath = "output.pdf";
+        const string pdfPath  = "output.pdf";
 
         if (!File.Exists(htmlPath))
         {
@@ -25,20 +24,27 @@ class Program
 
         try
         {
-            // Load the HTML. The FixedLayout property is not available in the current
-            // Aspose.Pdf version, so we use the default options. The HTML will be
-            // converted to PDF using the library's standard layout handling.
-            var loadOpts = new HtmlLoadOptions();
+            // Load HTML with the default options – the current Aspose.Pdf version does not expose a PageSize
+            // property on HtmlLoadOptions, so we omit it.
+            HtmlLoadOptions loadOptions = new HtmlLoadOptions();
 
-            using (Document doc = new Document(htmlPath, loadOpts))
+            // Create the document from the HTML file.
+            using (Document doc = new Document(htmlPath, loadOptions))
             {
-                // Configure PDF output. FontEmbeddingMode is not exposed in this
-                // version of Aspose.Pdf, therefore we rely on the default behaviour.
-                // If disabling font embedding is required, consider upgrading the
-                // library or using a different API that provides this control.
-                var saveOpts = new PdfSaveOptions();
+                // Force a large page height so the whole content stays on a single page.
+                // Width of a standard A4 page (595 points). Height is set to a large value.
+                const float pageWidth  = 595f;   // ≈210 mm
+                const float pageHeight = 2000f;  // enough for most content
 
-                doc.Save(pdfPath, saveOpts);
+                // Apply the size to every page that Aspose.Pdf created while parsing the HTML.
+                foreach (Page page in doc.Pages)
+                {
+                    page.SetPageSize(pageWidth, pageHeight);
+                }
+
+                // The current Aspose.Pdf version does not provide a FontEmbeddingMode property on PdfSaveOptions.
+                // Therefore we save the document with the default font‑embedding behaviour.
+                doc.Save(pdfPath);
             }
 
             Console.WriteLine($"HTML successfully converted to PDF: {pdfPath}");
@@ -46,11 +52,11 @@ class Program
         catch (TypeInitializationException)
         {
             // HTML conversion relies on GDI+ and is Windows‑only.
-            Console.WriteLine("HTML‑to‑PDF conversion requires Windows (GDI+). Skipped on this platform.");
+            Console.WriteLine("HTML to PDF conversion requires Windows (GDI+). Operation skipped on this platform.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }
 }

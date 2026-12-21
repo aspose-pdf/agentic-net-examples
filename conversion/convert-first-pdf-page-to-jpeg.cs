@@ -1,9 +1,9 @@
-// Convert First PDF Page to JPEG Image
+// Convert First PDF Page to JPEG
 //
-// Shows how to load a PDF with Aspose.Pdf, retrieve the first page, and render it as a JPEG image
-// using JpegDevice.
+// Shows how to load a PDF with Aspose.Pdf, create a JpegDevice with a specific resolution and
+// quality, and convert the first page of the document to a JPEG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,39 +14,34 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string jpegPath = "first_page.jpg";
+        const string inputPdf = "input.pdf";
+        const string outputJpeg = "page1.jpg";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(pdfPath))
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // Ensure the document has at least one page
+            // Verify that the document has at least one page
             if (pdfDoc.Pages.Count < 1)
             {
-                Console.Error.WriteLine("The PDF does not contain any pages.");
+                Console.Error.WriteLine("The PDF contains no pages.");
                 return;
             }
 
-            // Aspose.Pdf uses 1‑based page indexing; get the first page
-            Page firstPage = pdfDoc.Pages[1];
+            // Create a JPEG device with 300 DPI and quality 90.
+            // JpegDevice constructor expects a Resolution object and a quality value (0‑100).
+            var resolution = new Resolution(300);
+            JpegDevice jpegDevice = new JpegDevice(resolution, 90);
 
-            // Create the JPEG device (devices are not IDisposable, so do NOT use a using statement)
-            // You can specify a resolution, quality, etc. here if desired.
-            JpegDevice jpegDevice = new JpegDevice(new Resolution(300));
-
-            // Create the output file stream and render the page
-            using (FileStream outStream = new FileStream(jpegPath, FileMode.Create, FileAccess.Write))
-            {
-                jpegDevice.Process(firstPage, outStream);
-            }
+            // Convert the first page to JPEG and save to the specified file
+            jpegDevice.Process(pdfDoc.Pages[1], outputJpeg);
         }
 
-        Console.WriteLine($"First page saved as JPEG to '{jpegPath}'.");
+        Console.WriteLine($"First page saved as JPEG to '{outputJpeg}'.");
     }
 }

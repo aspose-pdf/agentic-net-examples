@@ -1,9 +1,10 @@
-// Load XSL‑FO and Convert to PDF (Ignore Parsing Errors)
+// Convert XSL‑FO to PDF (Ignore Parsing Errors)
 //
-// Demonstrates loading an XSL‑FO file (treated as a PDF when the XSL‑FO package is unavailable) and
-// saving it as a PDF document using Aspose.Pdf.
+// Shows how to load an XSL‑FO (or PDF) file with Aspose.Pdf and save it directly as a PDF document.
+// The example uses default loading behavior, which effectively ignores parsing errors when the
+// XSL‑FO package is not referenced.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,22 +14,24 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.fo"; // Path to the source file (PDF or XSL‑FO). Without the Aspose.Pdf.XslFo package we load it as a regular PDF.
-        const string outputPdfPath = "output.pdf";
+        const string inputPath = "input.fo"; // Path to the source file (PDF or XSL‑FO if the XslFo package is added later)
+        const string outputPdf = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the document. When the XslFo package is unavailable, the Document constructor
-        // treats the file as a normal PDF. This removes the dependency on Aspose.Pdf.XslFo.
-        Document doc = new Document(inputPath);
+        // Load the document directly. The XslFoLoadOptions class belongs to the separate
+        // Aspose.Pdf.XslFo package; when that package is not referenced we load the file
+        // as a regular PDF document.
+        using (Document doc = new Document(inputPath))
+        {
+            // Save the document as PDF (default format).
+            doc.Save(outputPdf);
+        }
 
-        // Save the resulting PDF.
-        doc.Save(outputPdfPath);
-
-        Console.WriteLine($"Document converted and saved to '{outputPdfPath}'.");
+        Console.WriteLine($"File successfully converted to PDF: {outputPdf}");
     }
 }

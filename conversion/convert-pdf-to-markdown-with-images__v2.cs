@@ -1,13 +1,13 @@
 // Convert PDF to Markdown with Embedded Images
 //
-// Demonstrates loading a PDF file and saving it as a Markdown document while extracting images into
-// a separate folder using Aspose.Pdf.
+// Demonstrates loading a PDF file, configuring Markdown export options to use HTML <img> tags and
+// store images in a subfolder, and saving the result as a Markdown document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // All SaveOptions subclasses are in this namespace
+using Aspose.Pdf;               // Core Aspose.Pdf namespace (contains Document and MarkdownSaveOptions)
 
 class Program
 {
@@ -19,23 +19,26 @@ class Program
         // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Error: File not found – {inputPath}");
             return;
         }
 
-        // Load the PDF and save it as Markdown with the required options
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // MarkdownSaveOptions is a non‑PDF SaveOptions subclass; it must be passed explicitly
+            // Configure Markdown export options
             MarkdownSaveOptions mdOptions = new MarkdownSaveOptions
             {
-                UseImageHtmlTag        = true,      // Emit <img> tags for images
-                ResourcesDirectoryName = "images"   // Store extracted images in the "images" folder
+                // Use <img> HTML tags for embedded images
+                UseImageHtmlTag = true,
+                // Store extracted images in a subfolder named "images"
+                ResourcesDirectoryName = "images"
             };
 
+            // Save the document as Markdown with the specified options
             doc.Save(outputPath, mdOptions);
         }
 
-        Console.WriteLine($"Markdown file saved to '{outputPath}'.");
+        Console.WriteLine($"PDF successfully converted to Markdown: {outputPath}");
     }
 }

@@ -1,9 +1,10 @@
-// Convert PDF to Multi-Page HTML with SVG Compression
+// Convert PDF to Multi-Page HTML with Embedded Resources
 //
-// Shows how to use Aspose.Pdf to convert a PDF into HTML, split each PDF page into separate HTML
-// files, and embed raster images as PNGs within SVG (which are compressed by default).
+// Demonstrates loading a PDF with Aspose.Pdf, configuring HtmlSaveOptions to split each page into
+// separate HTML files, embed images and resources, and save the result, including basic error
+// handling.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,49 +14,51 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputHtml = "output.html";
+        const string inputPdfPath = "input.pdf";
+        const string outputHtmlPath = "output.html";
 
-        // Verify the source PDF exists
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
         try
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdf))
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdfPath))
             {
-                // Configure HTML conversion:
-                // - SplitIntoPages creates a separate HTML file per PDF page
-                // - RasterImagesSavingMode ensures raster images are embedded as PNGs within SVG
-                // - The property CompressSvgGraphics does not exist in the referenced Aspose.Pdf version;
-                //   the SDK compresses SVGs by default, so we simply omit the unsupported member.
+                // Configure HTML conversion options
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
+                    // Split each PDF page into a separate HTML file
                     SplitIntoPages = true,
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
+
+                    // NOTE: CompressSvgGraphics property is not available in the referenced Aspose.Pdf version
+                    // and has been removed. SVG graphics will be generated using the default handling.
+
+                    // Embed raster images as PNG inside SVG (recommended for Windows GDI+ conversion)
+                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
+
+                    // Embed all resources (fonts, CSS, etc.) into the HTML files
+                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml
                 };
 
-                // Save as HTML using the explicit options (required to get HTML output)
-                doc.Save(outputHtml, htmlOpts);
-                Console.WriteLine($"HTML saved to '{outputHtml}' (pages split).");
+                // Perform the conversion; on non‑Windows platforms this may throw TypeInitializationException
+                try
+                {
+                    pdfDoc.Save(outputHtmlPath, htmlOpts);
+                    Console.WriteLine($"HTML conversion completed: {outputHtmlPath}");
+                }
+                catch (TypeInitializationException)
+                {
+                    Console.WriteLine("HTML conversion requires GDI+ and is only supported on Windows. Skipping conversion.");
+                }
             }
-        }
-        // HTML conversion relies on GDI+ and is Windows‑only
-        catch (TypeInitializationException)
-        {
-            Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
-        }
-        catch (DllNotFoundException)
-        {
-            Console.WriteLine("GDI+ library not found. HTML conversion is Windows‑only.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

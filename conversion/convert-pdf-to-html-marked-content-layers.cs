@@ -1,49 +1,47 @@
 // Convert PDF to HTML with Marked Content Layers
 //
-// Shows how to convert a PDF document to HTML using Aspose.Pdf while preserving PDF marked content
-// as separate HTML layers by enabling ConvertMarkedContentToLayers.
+// Demonstrates converting a PDF to HTML while preserving PDF marked content as separate HTML layers
+// using Aspose.Pdf's HtmlSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // for completeness, not strictly required
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputHtml = "output.html";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output.html";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdf))
+            using (Document doc = new Document(inputPath))
             {
-                // Configure HTML save options to preserve marked content as separate layers
+                // Enable conversion of PDF marked content into separate HTML layers
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
                     ConvertMarkedContentToLayers = true,
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
+                    // Optional: embed images as PNGs within SVG for better fidelity
                     RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
                 };
 
-                // HTML conversion relies on GDI+ and is Windows‑only; handle possible platform exceptions
                 try
                 {
-                    doc.Save(outputHtml, htmlOpts);
-                    Console.WriteLine($"HTML saved to '{outputHtml}' with marked content layers.");
+                    doc.Save(outputPath, htmlOpts);
+                    Console.WriteLine($"HTML saved to '{outputPath}' with marked content layers.");
                 }
                 catch (TypeInitializationException)
                 {
+                    // HTML conversion relies on GDI+ and is Windows‑only
                     Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
                 }
                 catch (DllNotFoundException)

@@ -1,9 +1,9 @@
 // Convert PDF Pages to JPEG Images
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through each page, and save the pages as JPEG
-// files using JpegDevice with the default resolution.
+// Demonstrates how to convert each page of a PDF document into separate JPEG files using
+// Aspose.Pdf's JpegDevice with default resolution and quality.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,34 +14,40 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "OutputImages";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "JpegPages";
 
-        // Verify input file exists
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdf))
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // JpegDevice does NOT implement IDisposable, so instantiate it directly
-            JpegDevice jpegDevice = new JpegDevice(); // default resolution (72 DPI) and default quality
+            // JpegDevice does NOT implement IDisposable – instantiate it once
+            var jpegDevice = new JpegDevice(); // default resolution and quality
 
-            // Aspose.Pdf uses 1‑based page indexing
+            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
             for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
             {
-                string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
-                // Convert the current page to a JPEG image
-                jpegDevice.Process(pdfDoc.Pages[pageNumber], outPath);
+                // Build the output JPEG file name
+                string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.jpg");
+
+                // Create a FileStream for the output image and let JpegDevice render the page
+                using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                {
+                    jpegDevice.Process(pdfDoc.Pages[pageNumber], outStream);
+                }
+
+                Console.WriteLine($"Saved page {pageNumber} as JPEG: {outputPath}");
             }
         }
 
-        Console.WriteLine($"PDF pages have been converted to JPEG images in '{outputDir}'.");
+        Console.WriteLine("PDF to JPEG conversion completed.");
     }
 }

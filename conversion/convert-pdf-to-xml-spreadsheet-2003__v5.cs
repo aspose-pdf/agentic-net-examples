@@ -1,9 +1,9 @@
 // Convert PDF to XML Spreadsheet 2003
 //
-// Demonstrates how to load a PDF document with Aspose.Pdf and save it as an XML Spreadsheet 2003
-// file using ExcelSaveOptions.
+// Demonstrates loading a PDF with Aspose.Pdf and saving it as an XML Spreadsheet 2003 file using
+// ExcelSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,24 +24,21 @@ class Program
 
         try
         {
-            // Load the PDF document
             using (Document doc = new Document(inputPath))
             {
-                // Configure ExcelSaveOptions to produce XML Spreadsheet 2003 format
+                // Specify Excel save options with XML Spreadsheet 2003 format
                 ExcelSaveOptions excelOpts = new ExcelSaveOptions
                 {
                     Format = ExcelSaveOptions.ExcelFormat.XMLSpreadSheet2003
                 };
-
-                // Save the document as XML Spreadsheet
                 doc.Save(outputPath, excelOpts);
             }
 
-            Console.WriteLine($"Conversion completed: {outputPath}");
+            Console.WriteLine($"PDF successfully converted to XML Spreadsheet: {outputPath}");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }
 }

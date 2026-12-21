@@ -1,14 +1,13 @@
 // Convert PDF to DOCX with Textbox Recognition and Bullet Detection
 //
-// This example loads a PDF file and saves it as a DOCX document using Aspose.Pdf's DocSaveOptions.
-// It demonstrates setting the format to DOCX, using textbox recognition mode, enabling bullet
-// detection, and adjusting horizontal proximity.
+// Demonstrates how to convert a local PDF file to DOCX using Aspose.Pdf with DocSaveOptions
+// configured for textbox recognition, bullet detection, and custom horizontal proximity.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf; // All SaveOptions, including DocSaveOptions, are in this namespace
 
 class Program
 {
@@ -24,36 +23,28 @@ class Program
             return;
         }
 
-        try
+        // Configure DOCX conversion options
+        DocSaveOptions docOptions = new DocSaveOptions
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
-            {
-                // Configure DOCX save options as required
-                DocSaveOptions docOptions = new DocSaveOptions
-                {
-                    // Set the output format to DOCX
-                    Format = DocSaveOptions.DocFormat.DocX,
+            // Specify DOCX output format
+            Format = DocSaveOptions.DocFormat.DocX,
 
-                    // Use textbox recognition mode
-                    Mode = DocSaveOptions.RecognitionMode.Textbox,
+            // Use textbox recognition mode
+            Mode = DocSaveOptions.RecognitionMode.Textbox,
 
-                    // Enable bullet detection
-                    RecognizeBullets = true,
+            // Enable bullet detection
+            RecognizeBullets = true,
 
-                    // Adjust horizontal proximity for element grouping (float literal)
-                    RelativeHorizontalProximity = 0.3f
-                };
+            // Adjust horizontal proximity for element grouping (float literal)
+            RelativeHorizontalProximity = 0.3f
+        };
 
-                // Save the PDF as DOCX using the configured options
-                pdfDoc.Save(outputDocxPath, docOptions);
-            }
-
-            Console.WriteLine($"Conversion completed: '{outputDocxPath}'");
-        }
-        catch (Exception ex)
+        // Load the PDF and save as DOCX using the configured options
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            pdfDoc.Save(outputDocxPath, docOptions);
         }
+
+        Console.WriteLine($"PDF successfully converted to DOCX: {outputDocxPath}");
     }
 }

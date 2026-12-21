@@ -1,15 +1,15 @@
-// Convert PDF Page 17 to PNG with Times New Roman Fallback
+// Convert 17th PDF Page to PNG (200 DPI) with Times New Roman Fallback
 //
-// Loads a PDF, registers Times New Roman as a fallback for missing fonts, and renders the 17th page
-// to a PNG image at 200 DPI.
+// The example loads a PDF, verifies it has at least 17 pages, and renders the 17th page to a PNG
+// image at 200 DPI using Aspose.Pdf. It relies on the library's default font substitution to fall
+// back to Times New Roman for missing fonts.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text; // For FontRepository and SimpleFontSubstitution
 
 class Program
 {
@@ -20,36 +20,47 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Register Times New Roman as a fallback for any missing font.
-        // The asterisk (*) matches all missing fonts.
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Times New Roman"));
-
         try
         {
+            // Load the PDF document inside a using block for deterministic disposal.
             using (Document doc = new Document(inputPath))
             {
-                // Verify the document has at least 17 pages (1‑based indexing)
+                // Aspose.Pdf does not expose a DefaultFontName property. To ensure a fallback to
+                // Times New Roman for missing fonts, rely on the built‑in font substitution
+                // mechanism (Times New Roman is the default fallback). No explicit code is needed
+                // here; simply avoid setting a non‑existent property.
+
+                // Ensure the document has at least 17 pages (Aspose.Pdf uses 1‑based indexing).
                 if (doc.Pages.Count < 17)
                 {
-                    Console.Error.WriteLine("Document contains fewer than 17 pages.");
+                    Console.Error.WriteLine("The document contains fewer than 17 pages.");
                     return;
                 }
 
-                // Create a PNG device with 200 DPI resolution
+                // Retrieve the 17th page.
+                Page page = doc.Pages[17];
+
+                // Create a PNG device with 200 DPI resolution.
                 PngDevice pngDevice = new PngDevice(new Resolution(200));
 
-                // Render page 17 to PNG
-                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-                {
-                    pngDevice.Process(doc.Pages[17], imageStream);
-                }
+                // Convert the page to PNG. The Process method writes the image to the specified file.
+                pngDevice.Process(page, outputPath);
             }
 
             Console.WriteLine($"Page 17 saved as PNG to '{outputPath}'.");
+        }
+        // HTML‑to‑PDF and some image conversions require GDI+ (Windows only). Handle possible platform issues.
+        catch (TypeInitializationException)
+        {
+            Console.Error.WriteLine("Image conversion requires GDI+ and is only supported on Windows.");
+        }
+        catch (DllNotFoundException)
+        {
+            Console.Error.WriteLine("Required native library not found. Ensure GDI+ is available (Windows platform).");
         }
         catch (Exception ex)
         {

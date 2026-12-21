@@ -1,9 +1,9 @@
-// Convert PDF Pages 5-7 to PNG at 250 DPI
+// Convert PDF Pages 5-7 to PNG Images at 250 DPI
 //
-// Demonstrates loading a PDF with Aspose.Pdf, selecting a specific page range, and rendering each
-// page to a PNG image at 250 DPI, saving the results to a folder.
+// Demonstrates loading a PDF with Aspose.Pdf, rendering pages 5 through 7 to PNG images at 250 DPI,
+// and saving the images to a specified folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputFolder = "Pages";
+        const string outputFolder = "PagesPNG";
 
         if (!File.Exists(inputPath))
         {
@@ -25,35 +25,39 @@ class Program
 
         Directory.CreateDirectory(outputFolder);
 
-        // Load PDF with deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            int startPage = 5;
-            int endPage = 7;
-
-            // Adjust range if document has fewer pages
-            if (endPage > pdfDoc.Pages.Count)
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine($"Document has only {pdfDoc.Pages.Count} pages. Adjusting range.");
-                endPage = pdfDoc.Pages.Count;
-            }
-
-            // PNG device at 250 DPI – use Resolution object as required by the API
-            var pngDevice = new PngDevice(new Resolution(250));
-
-            for (int i = startPage; i <= endPage; i++)
-            {
-                // Pages are 1‑based
-                Page page = pdfDoc.Pages[i];
-
-                string outPath = Path.Combine(outputFolder, $"Page_{i}.png");
-                using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                if (doc.Pages.Count < 7)
                 {
-                    pngDevice.Process(page, outStream);
+                    Console.Error.WriteLine("Document has fewer than 7 pages.");
+                    return;
                 }
 
-                Console.WriteLine($"Saved page {i} as PNG → {outPath}");
+                // Devices (e.g., PngDevice) are concrete but do NOT implement IDisposable.
+                // Instantiate them directly and dispose only the streams you open.
+                var pngDevice = new PngDevice(new Resolution(250));
+
+                for (int i = 5; i <= 7; i++)
+                {
+                    Page page = doc.Pages[i];
+                    string outPath = Path.Combine(outputFolder, $"Page_{i}.png");
+                    using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                    {
+                        pngDevice.Process(page, outStream);
+                    }
+                    Console.WriteLine($"Saved page {i} as {outPath}");
+                }
             }
+        }
+        catch (TypeInitializationException)
+        {
+            Console.WriteLine("PNG conversion requires GDI+ and is only supported on Windows.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

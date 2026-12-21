@@ -1,9 +1,7 @@
-// Convert PDF to PDF/X-4 with ICC Profile
+// Convert documentB.pdf to PDF/X-4 format employing the ICC profile profileA.icc and write the
+// output file.
 //
-// Demonstrates how to convert an existing PDF file to PDF/X-4 format using a specified ICC color
-// profile and save the resulting document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,16 +11,15 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "documentB.pdf";
-        const string iccPath    = "profileA.icc";
+        const string inputPath = "documentB.pdf";
+        const string iccPath   = "profileA.icc";
         const string outputPath = "documentB_pdfx4.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPath}");
             return;
         }
-
         if (!File.Exists(iccPath))
         {
             Console.Error.WriteLine($"ICC profile not found: {iccPath}");
@@ -33,24 +30,22 @@ class Program
         {
             using (Document doc = new Document(inputPath))
             {
-                // Configure conversion to PDF/X-4 with the specified ICC profile
-                var options = new PdfFormatConversionOptions(PdfFormat.PDF_X_4)
-                {
-                    IccProfileFileName = iccPath
-                };
+                // Attach the ICC profile as an OutputIntent – required for PDF/X‑4 compliance.
+                doc.OutputIntents.Add(new OutputIntent(iccPath));
 
-                // Perform the conversion
+                // Convert the document to PDF/X‑4 format.
+                PdfFormatConversionOptions options = new PdfFormatConversionOptions(PdfFormat.PDF_X_4);
                 doc.Convert(options);
 
-                // Save the resulting PDF/X-4 document
+                // Save the converted PDF/X‑4 file.
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Conversion successful: {outputPath}");
+            Console.WriteLine($"Conversion successful. Output saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
         }
     }
 }

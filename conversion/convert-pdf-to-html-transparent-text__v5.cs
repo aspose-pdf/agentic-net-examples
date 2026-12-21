@@ -1,55 +1,56 @@
-// Convert PDF to HTML with Transparent and Shadowed Text Rendering
+// Convert PDF to HTML with Transparent and Shadowed Texts
 //
-// Shows how to convert a PDF to HTML using Aspose.Pdf while embedding all resources, saving images
-// as PNGs inside SVG, and preserving transparent and shadowed texts as transparent for better
-// accessibility.
+// Shows how to convert a PDF document to HTML while preserving transparent text and rendering
+// shadowed text as transparent for improved accessibility.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // HtmlSaveOptions lives in this namespace
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf  = "input.pdf";
-        const string outputHtml = "output.html";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output.html";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document
-            using (Document pdfDoc = new Document(inputPdf))
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
                 // Configure HTML conversion options
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
-                    // Embed all resources into the HTML file
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
-                    // Render images as PNGs embedded in SVG (preserves quality)
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
-                    // Enable transparent text rendering
+                    // Preserve transparent text rendering
                     SaveTransparentTexts = true,
                     // Render shadowed text as transparent text for better accessibility
-                    SaveShadowedTextsAsTransparentTexts = true
+                    SaveShadowedTextsAsTransparentTexts = true,
+                    // Optional: embed images as PNGs within SVG for consistent appearance
+                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
                 };
 
-                // HTML conversion requires GDI+; wrap in try‑catch for non‑Windows platforms
+                // HTML conversion relies on GDI+ (Windows only); handle platform limitations gracefully
                 try
                 {
-                    pdfDoc.Save(outputHtml, htmlOpts);
-                    Console.WriteLine($"HTML saved to '{outputHtml}'.");
+                    doc.Save(outputPath, htmlOpts);
+                    Console.WriteLine($"HTML saved to '{outputPath}'.");
                 }
                 catch (TypeInitializationException)
                 {
                     Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
+                }
+                catch (DllNotFoundException)
+                {
+                    Console.WriteLine("GDI+ (gdiplus.dll) not found. HTML conversion unavailable on this platform.");
                 }
             }
         }

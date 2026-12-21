@@ -1,9 +1,9 @@
-// Render PDF Page 10 to PNG with Font Fallback
+// Render 10th PDF Page to PNG with Times New Roman Fallback
 //
-// Demonstrates loading a PDF, configuring a global Times New Roman font substitution, and rendering
-// the 10th page to a PNG image at 300 DPI.
+// Demonstrates rendering the 10th page of a PDF to a PNG image at 300 DPI while providing a Times
+// New Roman fallback for any missing fonts.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,33 +24,37 @@ class Program
             return;
         }
 
-        // Configure a font substitution so that any missing font falls back to Times New Roman.
-        // The "default" key applies the substitution globally.
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("default", "Times New Roman"));
-
-        // Load the PDF document inside a using block for deterministic disposal.
-        using (Document pdfDoc = new Document(inputPath))
+        // Register Times New Roman as a fallback for any missing font.
+        string tnrPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "times.ttf");
+        if (File.Exists(tnrPath))
         {
-            // Verify the document has at least 10 pages (1‑based indexing).
-            if (pdfDoc.Pages.Count < 10)
+            // Use SimpleFontSubstitution to map any missing font ("*") to Times New Roman.
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", tnrPath));
+        }
+        // No need to set FontRepository.DefaultFontName – it is null by default.
+
+        using (Document doc = new Document(inputPath))
+        {
+            // Verify the document has at least 10 pages (1‑based indexing)
+            if (doc.Pages.Count < 10)
             {
-                Console.Error.WriteLine("The PDF contains fewer than 10 pages.");
+                Console.Error.WriteLine("Document has fewer than 10 pages.");
                 return;
             }
 
-            // Retrieve the 10th page.
-            Page page = pdfDoc.Pages[10];
+            // Retrieve the 10th page
+            Page page = doc.Pages[10];
 
-            // Create a PNG device with a resolution of 300 DPI.
+            // Create a PNG device with 300 DPI resolution (devices are not IDisposable)
             PngDevice pngDevice = new PngDevice(new Resolution(300));
 
-            // Render the page to a PNG file.
-            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
+            // Render the page to a PNG file
+            using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
             {
-                pngDevice.Process(page, imageStream);
+                pngDevice.Process(page, outStream);
             }
         }
 
-        Console.WriteLine($"Rendered page 10 to PNG at 300 DPI: {outputPath}");
+        Console.WriteLine($"Page 10 rendered to PNG at {outputPath}");
     }
 }

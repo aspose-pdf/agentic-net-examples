@@ -1,9 +1,9 @@
-// Convert BMP Image to PDF with Aspose.Pdf
+// Convert BMP Image to PDF using Aspose.Pdf
 //
-// Shows how to load a BMP file using Aspose.Pdf.Image, add it to a PDF page, and save the document
-// as a PDF.
+// Demonstrates loading a BMP file via Aspose.Pdf.Image, inserting it into a PDF page, and saving
+// the document as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,23 +22,19 @@ class Program
             return;
         }
 
-        // Create a new PDF document; wrap in using for deterministic disposal
+        // Create a new PDF document and ensure it is disposed properly
         using (Document pdfDoc = new Document())
         {
             // Add a blank page to the document
             Page page = pdfDoc.Pages.Add();
 
             // Load the BMP image via the Image.File property
-            // Use fully qualified Aspose.Pdf.Image to avoid ambiguity with System.Drawing.Image
-            Aspose.Pdf.Image img = new Aspose.Pdf.Image
+            Image img = new Image
             {
-                File = bmpPath,
-                // Optional: fit the image to the page size
-                // Width = page.PageInfo.Width,
-                // Height = page.PageInfo.Height
+                File = bmpPath
             };
 
-            // Insert the image into the page's paragraph collection
+            // Insert the image into the page's content
             page.Paragraphs.Add(img);
 
             // Save the document as PDF (default format)

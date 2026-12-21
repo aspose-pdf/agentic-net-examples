@@ -1,9 +1,9 @@
 // Convert Seventh PDF Page to PNG with Verdana Font at 300 DPI
 //
-// Shows how to render the 7th page of a PDF document to a PNG image at 300 DPI, using Verdana as a
-// fallback font for missing glyphs.
+// Loads a PDF, verifies it has at least seven pages, and renders the seventh page to a PNG image
+// using a 300 DPI resolution and Verdana as the fallback font.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,36 +24,28 @@ class Program
             return;
         }
 
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Register Verdana as a fallback for any missing glyphs.
-            string verdanaPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "verdana.ttf");
-            if (File.Exists(verdanaPath))
-            {
-                // In recent Aspose.PDF versions the AddFont method was removed.
-                // Register the font via a substitution rule instead.
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Verdana"));
-            }
-            else
-            {
-                Console.Error.WriteLine("Verdana font not found – substitution will use the default font.");
-            }
-
-            // Ensure the document has at least 7 pages (1‑based indexing).
+            // Verify the document has at least seven pages (1‑based indexing)
             if (doc.Pages.Count < 7)
             {
-                Console.Error.WriteLine("The document contains fewer than 7 pages.");
+                Console.Error.WriteLine("The PDF contains fewer than 7 pages.");
                 return;
             }
 
-            // Retrieve the seventh page.
+            // Retrieve the seventh page (Aspose.Pdf uses 1‑based page indices)
             Page page = doc.Pages[7];
 
-            // Create a PNG device with a resolution of 300 DPI.
+            // Create a PNG device with a resolution of 300 DPI
             Resolution resolution = new Resolution(300);
-            PngDevice pngDevice = new PngDevice(resolution);
+            PngDevice pngDevice = new PngDevice(resolution)
+            {
+                // Set Verdana as the default font for rendering missing fonts
+                RenderingOptions = new RenderingOptions { DefaultFontName = "Verdana" }
+            };
 
-            // Render the page directly to a PNG file.
+            // Convert the page to PNG and save to the specified path
             pngDevice.Process(page, outputPath);
         }
 

@@ -1,9 +1,9 @@
 // Attach File and Convert PDF to PDF/A‑3a
 //
-// Shows how to embed an external file into a PDF, convert the document to PDF/A‑3a compliance, and
-// save the resulting file using Aspose.Pdf.
+// Demonstrates embedding an external file into a PDF, converting the document to PDF/A‑3a
+// compliance, and saving the result using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,37 +13,39 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf   = "source.pdf";
-        const string attachFile = "attachment.txt";
-        const string outputPdf  = "output_pdfa3a.pdf";
+        const string inputPdf = "input.pdf";          // source PDF
+        const string attachedFile = "attachment.txt"; // file to embed
+        const string outputPdf = "output_pdfa3a.pdf"; // result PDF/A‑3a
+        const string logFile = "conversion_log.xml"; // conversion log
 
+        // Verify required files exist
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Source PDF not found: {inputPdf}");
             return;
         }
-
-        if (!File.Exists(attachFile))
+        if (!File.Exists(attachedFile))
         {
-            Console.Error.WriteLine($"Attachment file not found: {attachFile}");
+            Console.Error.WriteLine($"Attachment file not found: {attachedFile}");
             return;
         }
 
         try
         {
-            // Load the source PDF
+            // Load the source PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPdf))
             {
-                // Embed the external file using the EmbeddedFiles collection
-                var fileSpec = new FileSpecification(Path.GetFileName(attachFile), "Attached file");
-                fileSpec.Contents = new MemoryStream(File.ReadAllBytes(attachFile));
+                // Embed a file into the PDF using the EmbeddedFiles collection
+                var fileSpec = new FileSpecification(Path.GetFileName(attachedFile));
+                fileSpec.Contents = new MemoryStream(File.ReadAllBytes(attachedFile));
                 doc.EmbeddedFiles.Add(fileSpec);
 
-                // Convert the document to PDF/A‑3a using PdfFormatConversionOptions
-                var conversionOptions = new PdfFormatConversionOptions(PdfFormat.PDF_A_3A);
-                doc.Convert(conversionOptions);
+                // Convert the document to PDF/A‑3a.
+                // The Convert method writes a conversion log (required by the API) and
+                // the target format is specified via the PdfFormat enum.
+                doc.Convert(logFile, PdfFormat.PDF_A_3A, ConvertErrorAction.Delete);
 
-                // Save the converted PDF/A‑3a document (default SaveFormat is PDF)
+                // Save the converted PDF/A‑3a document.
                 doc.Save(outputPdf);
             }
 

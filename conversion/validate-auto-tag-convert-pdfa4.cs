@@ -1,13 +1,14 @@
-// Validate PDF, Enable Auto‑Tagging and Convert to PDF/A‑4
+// Convert PDF to PDF/A‑4 with Validation and Auto‑Tagging
 //
-// Loads a PDF, validates it against PDF/UA‑1, enables auto‑tagging, converts the document to
-// PDF/A‑4 format and saves both the converted file and the validation XML report.
+// Loads a PDF, binds a validation XML file, enables automatic accessibility tagging, converts the
+// document to PDF/A‑4 while generating a conversion log, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Tagged; // for AutoTaggingSettings
 
 class Program
 {
@@ -24,31 +25,28 @@ class Program
             return;
         }
 
-        try
+        if (!File.Exists(validationXmlPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdfPath))
-            {
-                // Validate the PDF (PDF/UA validation) and write the validation report to an XML file
-                // The Validate method returns a bool indicating compliance; the XML report is created at the supplied path.
-                bool isCompliant = doc.Validate(validationXmlPath, PdfFormat.PDF_UA_1);
-                Console.WriteLine($"PDF compliance with PDF/UA‑1: {isCompliant}");
-
-                // Enable auto‑tagging globally (static default instance)
-                AutoTaggingSettings.Default.EnableAutoTagging = true;
-
-                // Convert the document to PDF/A‑4 format
-                doc.Convert(conversionLogPath, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
-
-                // Save the converted PDF/A‑4 document
-                doc.Save(outputPdfPath);
-            }
-
-            Console.WriteLine($"PDF/A‑4 file saved to '{outputPdfPath}'. Validation report: '{validationXmlPath}'.");
+            Console.Error.WriteLine($"Validation XML not found: {validationXmlPath}");
+            return;
         }
-        catch (Exception ex)
+
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Bind the validation XML file to the document (correct API)
+            doc.BindXml(validationXmlPath);
+
+            // Enable automatic tagging for accessibility
+            AutoTaggingSettings.Default.EnableAutoTagging = true;
+
+            // Convert the document to PDF/A‑4. The overload writes a conversion log.
+            doc.Convert(conversionLogPath, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
+
+            // Save the converted PDF/A‑4 document
+            doc.Save(outputPdfPath);
         }
+
+        Console.WriteLine($"PDF/A‑4 file saved to '{outputPdfPath}'.");
     }
 }

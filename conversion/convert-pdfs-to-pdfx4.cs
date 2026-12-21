@@ -1,73 +1,53 @@
-// Convert PDFs to PDF/X-4 Format
+// Convert PDFs to PDF/X-4 with ICC Profile
 //
-// Shows how to batch‑process PDF files in a folder, convert each one to PDF/X‑4 using Aspose.Pdf,
-// and save the compliant documents.
+// Demonstrates how to batch‑convert all PDF files in a folder to PDF/X‑4 compliance using a
+// specified ICC profile and save the resulting documents.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        // Input folder containing source PDFs
-        const string sourceFolder = @"folderA";
-        // Output folder for converted PDFs (can be the same as source)
-        const string outputFolder = @"folderA";
-
-        // ICC profile path – note: PdfFormatConversionOptions in this version
-        // does not expose an ICCProfilePath property, so the profile cannot be
-        // set directly via the API. The conversion will still produce PDF/X‑4
-        // compliant files, but without embedding a custom ICC profile.
+        // Input folder containing PDF files
+        const string inputFolder = @"folderA";
+        // Output folder for PDF/X-4 compliant files
+        const string outputFolder = @"folderA\PdfX4";
+        // Path to the ICC profile to be used for PDF/X-4 conversion
         const string iccProfilePath = @"profileK.icc";
 
-        if (!Directory.Exists(sourceFolder))
-        {
-            Console.Error.WriteLine($"Source folder not found: {sourceFolder}");
-            return;
-        }
-
-        // Ensure output folder exists
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Process each PDF file in the source folder
-        foreach (string pdfPath in Directory.GetFiles(sourceFolder, "*.pdf"))
+        // Iterate over all PDF files in the input folder
+        foreach (string pdfPath in Directory.GetFiles(inputFolder, "*.pdf"))
         {
-            try
+            // Determine output file name (same name with _pdfx4 suffix)
+            string fileName = Path.GetFileNameWithoutExtension(pdfPath);
+            string outputPath = Path.Combine(outputFolder, $"{fileName}_pdfx4.pdf");
+
+            // Load the source PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(pdfPath))
             {
-                // Load the source PDF
-                using (Document doc = new Document(pdfPath))
+                // Set up conversion options for PDF/X-4 with the specified ICC profile
+                var convOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_4)
                 {
-                    // Prepare conversion options for PDF/X‑4
-                    PdfFormatConversionOptions convOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_4)
-                    {
-                        // Optimize file size if desired (optional)
-                        OptimizeFileSize = true
-                        // Note: ICCProfilePath is not available in this API version.
-                    };
+                    // Correct property name for the ICC profile file
+                    IccProfileFileName = iccProfilePath
+                };
 
-                    // Perform the conversion
-                    doc.Convert(convOptions);
+                // Perform the conversion to PDF/X-4
+                doc.Convert(convOptions);
 
-                    // Build output file name (e.g., originalname_pdfx4.pdf)
-                    string fileNameWithoutExt = Path.GetFileNameWithoutExtension(pdfPath);
-                    string outputPath = Path.Combine(outputFolder, $"{fileNameWithoutExt}_pdfx4.pdf");
-
-                    // Save the converted document
-                    doc.Save(outputPath);
-                    Console.WriteLine($"Converted '{pdfPath}' → '{outputPath}'");
-                }
+                // Save the converted document as a regular PDF (the internal representation is now PDF/X-4)
+                doc.Save(outputPath, SaveFormat.Pdf);
             }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine($"Error processing '{pdfPath}': {ex.Message}");
-            }
+
+            Console.WriteLine($"Converted '{pdfPath}' → '{outputPath}'");
         }
-
-        Console.WriteLine("Conversion completed.");
     }
 }

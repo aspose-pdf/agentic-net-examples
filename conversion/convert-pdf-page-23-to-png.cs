@@ -1,53 +1,58 @@
-// Convert PDF Page 23 to PNG with Default Font Substitution
+// Convert 23rd PDF Page to PNG with Font Fallback
 //
-// Shows how to extract the 23rd page of a PDF and save it as a PNG image at 150 DPI, using
-// Aspose.Pdf's default fallback to Times New Roman when no font is specified.
+// The example loads a PDF, ensures it contains at least 23 pages, registers a Times New Roman
+// fallback for missing fonts, and renders the 23rd page to a PNG image at 150 DPI.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text; // Required for FontRepository if needed in future
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPng = "page23.png";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page23.png";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // No explicit DefaultFontName – Aspose.PDF falls back to Times New Roman when a font is missing.
-        // If you need to enforce a substitution, you can add a SimpleFontSubstitution like this:
-        // FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Times New Roman"));
+        // Register a fallback to Times New Roman for any missing font.
+        // This replaces the obsolete FontRepository.DefaultFontName usage.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Times New Roman"));
 
-        using (Document pdfDoc = new Document(inputPdf))
+        try
         {
-            if (pdfDoc.Pages.Count < 23)
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine("The document has fewer than 23 pages.");
-                return;
-            }
+                // Ensure the document has at least 23 pages (1‑based index)
+                if (doc.Pages.Count < 23)
+                {
+                    Console.Error.WriteLine("Document contains fewer than 23 pages.");
+                    return;
+                }
 
-            Page page = pdfDoc.Pages[23];
+                // Get the 23rd page
+                Page page = doc.Pages[23];
 
-            // Create a PNG device with 150 DPI resolution.
-            PngDevice pngDevice = new PngDevice(150, 150);
+                // Render at 150 DPI and save directly to PNG file
+                Resolution resolution = new Resolution(150);
+                PngDevice pngDevice = new PngDevice(resolution) { TransparentBackground = true };
+                pngDevice.Process(page, outputPath);
 
-            using (MemoryStream ms = new MemoryStream())
-            {
-                pngDevice.Process(page, ms);
-                File.WriteAllBytes(outputPng, ms.ToArray());
+                Console.WriteLine($"Page 23 saved as PNG to '{outputPath}'.");
             }
         }
-
-        Console.WriteLine($"Page 23 has been saved as PNG to '{outputPng}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }
