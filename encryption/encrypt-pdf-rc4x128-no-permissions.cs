@@ -1,9 +1,7 @@
-// Encrypt PDF with RC4 128‑bit and No Permissions
+// Encrypt a PDF with user password "user2" and owner password "owner2" RC4x128, forbidding all
+// privileges, then save as "encrypted2.pdf".
 //
-// Loads a PDF, applies 128‑bit RC4 encryption with a user and owner password, revokes all
-// permissions, and saves the encrypted document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -30,11 +28,11 @@ class Program
             // Load the PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Forbid all privileges by granting no permissions (zero flag value)
-                Permissions noPermissions = (Permissions)0;
+                // No permissions granted (forbid all privileges)
+                Permissions perms = (Permissions)0; // equivalent to "none"
 
-                // Encrypt using RC4 128‑bit algorithm
-                doc.Encrypt(userPassword, ownerPassword, noPermissions, CryptoAlgorithm.RC4x128);
+                // Encrypt using RC4x128 algorithm
+                doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.RC4x128);
 
                 // Save the encrypted PDF
                 doc.Save(outputPath);

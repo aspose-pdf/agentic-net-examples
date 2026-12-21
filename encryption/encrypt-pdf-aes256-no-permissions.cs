@@ -1,9 +1,7 @@
-// Encrypt PDF with AES‑256 and No Permissions
+// Encrypt PDF using Document.Encrypt with user and owner passwords, DocumentPrivilege.ForbidAll,
+// CryptoAlgorithm.AESx256, then save.
 //
-// Demonstrates loading a PDF, applying AES‑256 encryption with user and owner passwords, forbidding
-// all permissions, and saving the encrypted document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,9 +12,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "encrypted.pdf";
-        const string userPassword = "user123";
+        const string userPassword  = "user123";
         const string ownerPassword = "owner123";
 
         if (!File.Exists(inputPath))
@@ -30,10 +28,10 @@ class Program
             // Load the PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // No permissions granted – all operations require a password
-                Permissions perms = (Permissions)0;
+                // Forbid all permissions (no operations allowed)
+                Permissions perms = (Permissions)0; // equivalent to "no permissions"
 
-                // Encrypt using AES‑256 algorithm
+                // Encrypt with AES-256 using the specified passwords
                 doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.AESx256);
 
                 // Save the encrypted PDF

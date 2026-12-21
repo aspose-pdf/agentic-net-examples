@@ -1,9 +1,7 @@
-// Encrypt PDF with RC4 128‑bit and No Permissions
+// Open a PDF with user password "user6", then encrypt it using RC4x128 without setting any
+// privileges, and save as "user6RC4.pdf".
 //
-// The example opens an existing PDF using a user password, applies RC4 128‑bit encryption with all
-// privileges disabled, and saves the encrypted file as a new PDF.
-//
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,10 +12,10 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";      // source PDF
-        const string outputPath = "user6RC4.pdf";   // encrypted output
-        const string userPassword = "user6";        // password to open the PDF
-        const string ownerPassword = "";            // owner password (can be empty)
+        const string inputPath = "input.pdf";      // source PDF
+        const string outputPath = "user6RC4.pdf"; // encrypted result
+        const string userPassword = "user6";      // password to open the source
+        const string ownerPassword = "owner6";    // owner password for encryption
 
         if (!File.Exists(inputPath))
         {
@@ -25,28 +23,14 @@ class Program
             return;
         }
 
-        try
+        // Open the PDF with the user password, then encrypt with RC4x128 and no permissions.
+        using (Document doc = new Document(inputPath, userPassword))
         {
-            // Open the PDF with the user password
-            using (Document doc = new Document(inputPath, userPassword))
-            {
-                // Encrypt with RC4 128‑bit and no permissions (all privileges disabled)
-                Permissions noPermissions = (Permissions)0; // equivalent to "no privileges"
-                doc.Encrypt(userPassword, ownerPassword, noPermissions, CryptoAlgorithm.RC4x128);
+            // No privileges = (Permissions)0 (all bits cleared)
+            doc.Encrypt(userPassword, ownerPassword, (Permissions)0, CryptoAlgorithm.RC4x128);
+            doc.Save(outputPath);
+        }
 
-                // Save the encrypted PDF
-                doc.Save(outputPath);
-            }
-
-            Console.WriteLine($"Encrypted PDF saved as '{outputPath}'.");
-        }
-        catch (InvalidPasswordException ex)
-        {
-            Console.Error.WriteLine($"Invalid password: {ex.Message}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Encrypted PDF saved as '{outputPath}'.");
     }
 }

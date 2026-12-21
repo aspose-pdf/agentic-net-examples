@@ -1,13 +1,14 @@
 // Re‑encrypt PDF with New User and Owner Passwords (AES‑128)
 //
-// The example opens an existing password‑protected PDF, applies new user and owner passwords using
-// AES‑128 encryption, sets basic permissions, and saves the re‑encrypted document.
+// Opens an existing password‑protected PDF, applies new user and owner passwords using AES‑128
+// encryption, sets full permissions, and saves the re‑encrypted document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Security; // Permissions enum resides in this namespace in newer versions
 
 class Program
 {
@@ -27,11 +28,18 @@ class Program
 
         try
         {
-            // Open the PDF with the existing user password
+            // Open the existing PDF with the old user password
             using (Document doc = new Document(inputPath, oldUserPassword))
             {
-                // Set desired permissions (example: allow printing and content extraction)
-                Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
+                // Combine all available permission flags to keep the document fully usable
+                Permissions perms = Permissions.PrintDocument |
+                                      Permissions.ModifyContent |
+                                      Permissions.ExtractContent |
+                                      Permissions.ModifyTextAnnotations |
+                                      Permissions.FillForm |
+                                      Permissions.ExtractContentWithDisabilities |
+                                      Permissions.AssembleDocument |
+                                      Permissions.PrintingQuality;
 
                 // Re‑encrypt with new passwords using AES‑128
                 doc.Encrypt(newUserPassword, newOwnerPassword, perms, CryptoAlgorithm.AESx128);
@@ -44,7 +52,7 @@ class Program
         }
         catch (InvalidPasswordException ex)
         {
-            Console.Error.WriteLine($"Incorrect password: {ex.Message}");
+            Console.Error.WriteLine($"Invalid password: {ex.Message}");
         }
         catch (Exception ex)
         {

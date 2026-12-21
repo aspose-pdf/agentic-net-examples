@@ -1,20 +1,19 @@
-// Re‑encrypt PDF with AES‑128 while preserving passwords
+// Load encrypted PDF, re-encrypt with Document.Encrypt using CryptoAlgorithm.AESx128 while
+// preserving passwords, then save.
 //
-// Loads an encrypted PDF using the user password, applies new AES‑128 encryption with the same
-// passwords and specific permissions, and saves the re‑encrypted document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Security;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "encrypted_input.pdf";
-        const string outputPath = "re_encrypted_output.pdf";
+        const string outputPath = "reencrypted_output.pdf";
         const string userPassword = "user123";
         const string ownerPassword = "owner123";
 
@@ -26,16 +25,19 @@ class Program
 
         try
         {
-            // Load the encrypted PDF using the user password
+            // Open the existing encrypted PDF with the known user password
             using (Document doc = new Document(inputPath, userPassword))
             {
-                // Example permissions: allow printing and content extraction
-                Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
+                // Define permissions using only members that exist in all supported versions
+                Permissions perms = Permissions.PrintDocument |
+                                    Permissions.ModifyContent |
+                                    Permissions.ExtractContent |
+                                    Permissions.AssembleDocument;
 
-                // Re‑encrypt with AES‑128 while preserving the original passwords
+                // Re‑encrypt using the same passwords but AES‑128 algorithm
                 doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.AESx128);
 
-                // Save the re‑encrypted PDF
+                // Save the newly encrypted PDF
                 doc.Save(outputPath);
             }
 
@@ -43,7 +45,7 @@ class Program
         }
         catch (InvalidPasswordException ex)
         {
-            Console.Error.WriteLine($"Invalid password: {ex.Message}");
+            Console.Error.WriteLine($"Password error: {ex.Message}");
         }
         catch (Exception ex)
         {

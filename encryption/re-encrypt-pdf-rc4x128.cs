@@ -1,9 +1,10 @@
-// Re‑encrypt PDF with Owner Password Using RC4x128
+// Encrypt PDF with Owner and User Passwords (RC4 128-bit)
 //
-// Demonstrates opening an already encrypted PDF with its owner password, applying new user and
-// owner passwords, setting permissions, and re‑encrypting the document using the RC4x128 algorithm.
+// The example opens an existing PDF using its owner password, applies encryption with a user
+// password, sets specific permissions, and saves the encrypted document using the RC4 128‑bit
+// algorithm.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,10 +14,10 @@ class Program
 {
     static void Main()
     {
-        const string inputPath      = "encrypted_input.pdf";   // PDF already encrypted with an owner password
-        const string outputPath     = "re_encrypted_output.pdf";
-        const string ownerPassword  = "ownerPass123";          // password that grants full permissions
-        const string userPassword   = "userPass456";           // password to be required for opening after re‑encryption
+        const string inputPath = "input.pdf";
+        const string outputPath = "encrypted.pdf";
+        const string ownerPassword = "owner123";
+        const string userPassword = "user123";
 
         if (!File.Exists(inputPath))
         {
@@ -26,25 +27,24 @@ class Program
 
         try
         {
-            // Open the existing PDF using the owner password (full access)
+            // Open the PDF using the owner password
             using (Document doc = new Document(inputPath, ownerPassword))
             {
-                // Define desired permissions for the new encryption
+                // Define desired permissions (e.g., allow printing and content extraction)
                 Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
 
-                // Re‑encrypt the document with the specified user/owner passwords
-                // and the RC4x128 algorithm (as required)
+                // Encrypt with user password, owner password, permissions, and RC4x128 algorithm
                 doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.RC4x128);
 
-                // Save the newly encrypted PDF
+                // Save the encrypted PDF
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Document re‑encrypted and saved to '{outputPath}'.");
+            Console.WriteLine($"Encrypted PDF saved to '{outputPath}'.");
         }
         catch (InvalidPasswordException ex)
         {
-            Console.Error.WriteLine($"Password error: {ex.Message}");
+            Console.Error.WriteLine($"Invalid password: {ex.Message}");
         }
         catch (Exception ex)
         {

@@ -1,15 +1,14 @@
-// Encrypt PDF with RC4 and Enable Screen Reader Permission
+// Encrypt PDF with RC4 128-bit and Allow Screen Readers
 //
-// The example opens an existing PDF without a password, applies RC4 128‑bit encryption, enables the
-// ExtractContentWithDisabilities permission (allowing screen readers), and saves the result as a
-// new file.
+// The example opens an existing PDF without a password, encrypts it using RC4 128‑bit encryption,
+// applies a permission that only allows screen readers, and saves the result as
+// "noPwdAllowScreen.pdf".
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Security;
 
 class Program
 {
@@ -27,16 +26,20 @@ class Program
         // Open the PDF (no password required)
         using (Document doc = new Document(inputPath))
         {
-            // Set permissions: allow screen readers (ExtractContentWithDisabilities)
+            // Permissions mask – allow screen readers only
             Permissions perms = Permissions.ExtractContentWithDisabilities;
 
-            // Encrypt with RC4x128, no user/owner passwords (empty strings)
-            doc.Encrypt(string.Empty, string.Empty, perms, CryptoAlgorithm.RC4x128);
+            // Empty user password means the file can be opened without a password
+            string userPassword = string.Empty;   // no password required to open
+            string ownerPassword = "owner123";   // owner password (can be any value)
+
+            // Encrypt with RC4 128‑bit using the permissions mask
+            doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.RC4x128);
 
             // Save the encrypted PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Encrypted PDF saved as '{outputPath}'.");
+        Console.WriteLine($"Encrypted PDF saved to '{outputPath}'.");
     }
 }

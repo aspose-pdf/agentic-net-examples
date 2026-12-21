@@ -1,14 +1,13 @@
 // Encrypt PDF with RC4 40‑bit and forbid all permissions
 //
-// The example loads a PDF, applies encryption using RC4 40‑bit with user and owner passwords,
-// forbids all permissions, and saves the encrypted file.
+// Demonstrates how to encrypt a PDF using Aspose.Pdf by setting user and owner passwords, applying
+// RC4 40‑bit encryption, forbidding all permissions, and saving the encrypted file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Security; // Permissions enum lives here
 
 class Program
 {
@@ -25,26 +24,19 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF, apply encryption, and save
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
-            {
-                // No permissions – forbid everything
-                Permissions perms = (Permissions)0; // equivalent to "no rights"
+            // Forbid all permissions (equivalent to DocumentPrivilege.ForbidAll)
+            Permissions perms = (Permissions)0; // no flags set
 
-                // Encrypt using RC4 40‑bit algorithm
-                doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.RC4x40);
+            // Encrypt with RC4 40‑bit algorithm
+            doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.RC4x40);
 
-                // Save the encrypted PDF
-                doc.Save(outputPath);
-            }
-
-            Console.WriteLine($"Encrypted PDF saved to '{outputPath}'.");
+            // Save the encrypted document
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Encrypted PDF saved to '{outputPath}'.");
     }
 }

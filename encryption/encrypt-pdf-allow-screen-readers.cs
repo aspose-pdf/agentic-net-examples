@@ -1,13 +1,13 @@
-// Encrypt PDF Allowing Screen Readers (AES‑128)
+// Encrypt PDF for Screen Readers with AES‑128
 //
-// Demonstrates how to create a PDF, add a blank page, set permissions that enable screen‑reader
-// access, encrypt the document with user and owner passwords using AES‑128, and save it.
+// Demonstrates creating a PDF, granting screen‑reader permission, encrypting it with user and owner
+// passwords using AES‑128, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using Aspose.Pdf;
-using Aspose.Pdf.Security;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -15,24 +15,26 @@ class Program
     {
         const string outputPath = "privScreenReaders.pdf";
 
-        // Create a new (empty) PDF document
+        // Create a new PDF document inside a using block for deterministic disposal
         using (Document doc = new Document())
         {
-            // Add a blank page – a PDF must contain at least one page
-            doc.Pages.Add();
+            // Add a simple page with some text (optional, just to have content)
+            Page page = doc.Pages.Add();
+            page.Paragraphs.Add(new TextFragment("Sample PDF with screen reader permission."));
 
-            // Define the permissions you want to allow.
-            // Permissions.ExtractContentWithDisabilities enables screen‑reader access.
-            // Here we also allow printing as an example.
-            Permissions permissions = Permissions.PrintDocument | Permissions.ExtractContentWithDisabilities;
+            // Define permissions – include ExtractContentWithDisabilities to allow screen readers
+            Permissions perms = Permissions.PrintDocument |
+                                 Permissions.ModifyContent |
+                                 Permissions.ExtractContent |
+                                 Permissions.ExtractContentWithDisabilities;
 
-            // Encrypt the document with user password "u1", owner password "o1" using AES‑128.
-            doc.Encrypt("u1", "o1", permissions, CryptoAlgorithm.AESx128);
+            // Encrypt the document with user "u1", owner "o1" using AES‑128
+            doc.Encrypt("u1", "o1", perms, CryptoAlgorithm.AESx128);
 
-            // Save the encrypted PDF.
+            // Save the encrypted PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Document saved as '{outputPath}'.");
+        Console.WriteLine($"Saved encrypted PDF with screen‑reader privilege to '{outputPath}'.");
     }
 }

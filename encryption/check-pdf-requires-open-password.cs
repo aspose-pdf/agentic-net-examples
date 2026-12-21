@@ -1,9 +1,9 @@
 // Check if PDF Requires an Open Password
 //
-// Loads a PDF using Aspose.Pdf, determines whether an open password is required, and writes the
-// boolean result to a JSON file.
+// Demonstrates how to load a PDF with Aspose.Pdf, detect whether it is protected by an open
+// password, and write the boolean result to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,12 +14,12 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "encrypted.pdf";
-        const string jsonPath = "requiresPassword.json";
+        const string inputPdfPath = "encrypted.pdf";
+        const string outputJsonPath = "requiresPassword.json";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
@@ -27,32 +27,33 @@ class Program
 
         try
         {
-            // Try to open the PDF without providing a password.
-            // If this succeeds, the document does not require an open password.
-            using (Document doc = new Document(pdfPath))
+            // Attempt to open the PDF without a password.
+            // If the document is encrypted and requires an open password,
+            // Aspose.Pdf will throw InvalidPasswordException.
+            using (Document doc = new Document(inputPdfPath))
             {
-                requiresPassword = false;
+                // Document opened successfully – no password needed.
             }
         }
         catch (InvalidPasswordException)
         {
-            // Aspose.Pdf throws InvalidPasswordException when a password is required.
+            // The PDF requires an open password.
             requiresPassword = true;
         }
         catch (Exception ex)
         {
-            // Any other exception is unexpected; report and exit.
             Console.Error.WriteLine($"Unexpected error: {ex.Message}");
             return;
         }
 
-        // Serialize the result to JSON: { "requiresPassword": true/false }
-        string json = JsonSerializer.Serialize(new { requiresPassword });
+        // Serialize the result to JSON.
+        var result = new { RequiresPassword = requiresPassword };
+        string json = JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true });
 
         try
         {
-            File.WriteAllText(jsonPath, json);
-            Console.WriteLine($"Result written to {jsonPath}");
+            File.WriteAllText(outputJsonPath, json);
+            Console.WriteLine($"Result written to {outputJsonPath}");
         }
         catch (Exception ex)
         {

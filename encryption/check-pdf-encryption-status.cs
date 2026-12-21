@@ -1,9 +1,9 @@
-// Check PDF Encryption Status and Write to File
+// Check PDF Encryption Status
 //
-// Shows how to load a PDF using Aspose.Pdf, detect if it is encrypted, and write the encryption
-// status to a text file.
+// Loads a PDF file, determines whether it is encrypted by attempting to open it without a password,
+// and writes the result to a status text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,31 +16,29 @@ class Program
         const string inputPdfPath = "input.pdf";
         const string statusFilePath = "status.txt";
 
-        bool isEncrypted = false;
+        if (!File.Exists(inputPdfPath))
+        {
+            File.WriteAllText(statusFilePath, "File not found");
+            return;
+        }
 
         try
         {
-            // Attempt to open the PDF without a password.
-            // If it succeeds, the document is not encrypted.
+            // Load the PDF without a password. If it succeeds, the file is not encrypted.
             using (Document doc = new Document(inputPdfPath))
             {
-                // No action needed; just confirming successful load.
-                isEncrypted = false;
+                File.WriteAllText(statusFilePath, "Not encrypted");
             }
         }
         catch (InvalidPasswordException)
         {
-            // Thrown when the PDF requires a password.
-            isEncrypted = true;
+            // The document requires a password → it is encrypted.
+            File.WriteAllText(statusFilePath, "Encrypted");
         }
         catch (Exception ex)
         {
-            // Any other error (e.g., file not found) is written to the status file.
+            // Any other error (corrupted file, missing permissions, etc.).
             File.WriteAllText(statusFilePath, $"Error: {ex.Message}");
-            return;
         }
-
-        string status = isEncrypted ? "Encrypted" : "Not Encrypted";
-        File.WriteAllText(statusFilePath, status);
     }
 }

@@ -1,13 +1,12 @@
-// Encrypt PDF with AES‑128 and Set Permissions
+// Encrypt a PDF with user password "user1" and owner password "owner1" AESx128, allowing screen
+// readers, then save as "encrypted1.pdf".
 //
-// Shows how to encrypt a PDF using Aspose.Pdf with a user password, an owner password, AES‑128
-// encryption, and allow content extraction for screen readers, then save the encrypted file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Security; // Permissions and CryptoAlgorithm enums
 
 class Program
 {
@@ -16,7 +15,6 @@ class Program
         const string inputPath = "input.pdf";
         const string outputPath = "encrypted1.pdf";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
@@ -25,13 +23,12 @@ class Program
 
         try
         {
-            // Load the PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Allow screen readers by permitting content extraction
-                Permissions perms = Permissions.ExtractContent;
+                // Allow screen readers (accessibility)
+                Permissions perms = Permissions.ExtractContentWithDisabilities;
 
-                // Encrypt with AES 128‑bit algorithm
+                // Encrypt with AES 128-bit using user and owner passwords
                 doc.Encrypt("user1", "owner1", perms, CryptoAlgorithm.AESx128);
 
                 // Save the encrypted PDF

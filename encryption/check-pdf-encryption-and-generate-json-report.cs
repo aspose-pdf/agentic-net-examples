@@ -1,9 +1,9 @@
 // Check PDF Encryption and Generate JSON Report
 //
-// The example opens a PDF using Aspose.Pdf, determines whether it is encrypted, and writes a
-// formatted JSON report containing the file name and encryption flag.
+// The example loads a PDF using Aspose.Pdf, determines whether it is encrypted, and creates a JSON
+// report containing the file name and encryption flag.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,50 +14,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "encrypted.pdf";
-        const string reportPath = "report.json";
+        const string inputPdfPath = "encrypted_input.pdf";
+        const string reportPath   = "encryption_report.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        bool isEncrypted = false;
-        string fileName = Path.GetFileName(inputPath);
-
         try
         {
-            // Attempt to open the PDF without a password.
-            // If it succeeds, we can read the IsEncrypted flag.
-            using (Document doc = new Document(inputPath))
+            // Load the PDF (encrypted or not) inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdfPath))
             {
-                isEncrypted = doc.IsEncrypted;
+                // Prepare the report object
+                var report = new
+                {
+                    FileName    = Path.GetFileName(inputPdfPath),
+                    IsEncrypted = doc.IsEncrypted
+                };
+
+                // Serialize to JSON with indentation
+                string json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
+
+                // Write the JSON report to disk
+                File.WriteAllText(reportPath, json);
+                Console.WriteLine($"Report generated: {reportPath}");
             }
         }
-        catch (InvalidPasswordException)
+        catch (InvalidPasswordException ex)
         {
-            // The PDF is encrypted and a password was not supplied.
-            isEncrypted = true;
+            // The PDF is encrypted and a password is required
+            Console.Error.WriteLine($"Password required to open the PDF: {ex.Message}");
         }
         catch (Exception ex)
         {
             Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
-            return;
         }
-
-        // Build a simple report object.
-        var report = new
-        {
-            FileName    = fileName,
-            IsEncrypted = isEncrypted
-        };
-
-        // Serialize the report to formatted JSON.
-        string json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
-
-        // Write the JSON report to disk.
-        File.WriteAllText(reportPath, json);
-        Console.WriteLine($"Encryption report saved to '{reportPath}'.");
     }
 }

@@ -1,23 +1,23 @@
-// Encrypt PDF with User/Owner Passwords and Screen Reader Permission
+// Encrypt PDF with RC4 and Screen Reader Permission
 //
-// Shows how to encrypt a PDF using Aspose.Pdf by setting user and owner passwords, enabling the
-// screen‑reader permission, applying the RC4 128‑bit algorithm, and saving the protected document.
+// The example opens an existing PDF, applies password protection using RC4 128‑bit encryption,
+// enables the screen‑reader permission, and saves the encrypted document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // Document, CryptoAlgorithm
-using Aspose.Pdf.Security; // Permissions enum
+using Aspose.Pdf;
+using Aspose.Pdf.Security; // Permissions and CryptoAlgorithm are defined here
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string encryptedPath = "encrypted.pdf";
-        const string userPassword = "user123";
-        const string ownerPassword = "owner123";
+        const string inputPath      = "input.pdf";
+        const string encryptedPath  = "encrypted.pdf";
+        const string userPassword   = "user123";
+        const string ownerPassword  = "owner123";
 
         if (!File.Exists(inputPath))
         {
@@ -25,26 +25,19 @@ class Program
             return;
         }
 
-        try
+        // Open the source PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the source PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
-            {
-                // Enable screen‑reader access via the appropriate permission flag
-                Permissions perms = Permissions.ExtractContentWithDisabilities;
+            // Set permissions: enable screen‑reader access (extract content with disabilities)
+            Permissions perms = Permissions.ExtractContentWithDisabilities;
 
-                // Encrypt with RC4 128‑bit algorithm
-                doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.RC4x128);
+            // Encrypt with RC4 128‑bit algorithm
+            doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.RC4x128);
 
-                // Save the encrypted PDF
-                doc.Save(encryptedPath);
-            }
-
-            Console.WriteLine($"PDF encrypted successfully and saved to '{encryptedPath}'.");
+            // Save the encrypted PDF
+            doc.Save(encryptedPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Encrypted PDF saved to '{encryptedPath}'.");
     }
 }

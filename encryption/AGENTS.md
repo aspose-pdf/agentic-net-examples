@@ -8,7 +8,7 @@ parent: ../agents.md
 
 # AGENTS - encryption
 
-> **Encryption** in PDF using C# / .NET -- **32** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Encryption** in PDF using C# / .NET -- **31** verified, compile-tested examples for **Aspose.PDF for .NET** 26.12.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 ## Persona
 
@@ -23,13 +23,12 @@ See the root [agents.md](../agents.md) for repository-wide conventions and bound
 
 ## Required Namespaces
 
-- `using Aspose.Pdf;` (32/32 files) ← category-specific
-- `using Aspose.Pdf.Security;` (18/32 files) ← category-specific
-- `using Aspose.Pdf.Text;` (1/32 files)
-- `using System;` (32/32 files)
-- `using System.IO;` (30/32 files)
-- `using System.Text.Json;` (2/32 files)
-- `using System.Collections.Generic;` (1/32 files)
+- `using Aspose.Pdf;` (31/31 files) ← category-specific
+- `using Aspose.Pdf.Security;` (14/31 files)
+- `using Aspose.Pdf.Text;` (2/31 files)
+- `using System;` (31/31 files)
+- `using System.IO;` (29/31 files)
+- `using System.Text.Json;` (2/31 files)
 
 ## Common Code Pattern
 
@@ -47,40 +46,40 @@ using (Document doc = new Document("input.pdf"))
 
 | File | Title | Key APIs | Description |
 |------|-------|----------|-------------|
-| [change-pdf-passwords](./change-pdf-passwords.cs) | Change PDF Passwords Using Aspose.Pdf | `Document`, `Encrypt`, `Save` | Demonstrates encrypting a PDF with initial user/owner passwords, then opening it with the owner p... |
-| [change-pdf-passwords__v2](./change-pdf-passwords__v2.cs) | Change PDF User and Owner Passwords with Aspose.Pdf | `Document`, `ChangePasswords`, `Save` | Demonstrates opening a password‑protected PDF using the owner password, updating both the user an... |
-| [change-pdf-passwords__v3](./change-pdf-passwords__v3.cs) | Change PDF Owner and User Passwords | `Document`, `Encrypt`, `Save` | Opens an encrypted PDF with the owner password, re‑encrypts it using new user and owner passwords... |
-| [check-pdf-encryption-and-generate-json-report](./check-pdf-encryption-and-generate-json-report.cs) | Check PDF Encryption and Generate JSON Report | `Document`, `IsEncrypted`, `InvalidPasswordException` | The example opens a PDF using Aspose.Pdf, determines whether it is encrypted, and writes a format... |
-| [check-pdf-encryption-status](./check-pdf-encryption-status.cs) | Check PDF Encryption Status and Write to File | `Document`, `InvalidPasswordException` | Shows how to load a PDF using Aspose.Pdf, detect if it is encrypted, and write the encryption sta... |
-| [check-pdf-requires-open-password](./check-pdf-requires-open-password.cs) | Check if PDF Requires an Open Password | `Document`, `InvalidPasswordException` | Loads a PDF using Aspose.Pdf, determines whether an open password is required, and writes the boo... |
-| [create-pdf-no-permissions-rc4-128](./create-pdf-no-permissions-rc4-128.cs) | Create PDF with No Permissions and RC4 128-bit Encryption | `Document`, `Encrypt`, `Permissions` | Demonstrates creating an empty PDF, applying RC4 128‑bit encryption with user and owner passwords... |
-| [encrypt-pdf-aes128-forbid-all](./encrypt-pdf-aes128-forbid-all.cs) | Encrypt PDF with AES‑128 and Forbid All Permissions | `Document`, `Permissions`, `CryptoAlgorithm` | Opens an unprotected PDF, applies AES‑128 encryption with no user or owner passwords, and disable... |
-| [encrypt-pdf-aes128-forbid-all__v2](./encrypt-pdf-aes128-forbid-all__v2.cs) | Encrypt PDF with AES‑128 and forbid all permissions | `Document`, `Encrypt`, `Permissions` | Demonstrates how to load a PDF, apply AES‑128 encryption with a user and owner password, disable ... |
-| [encrypt-pdf-aes128-no-permissions](./encrypt-pdf-aes128-no-permissions.cs) | Encrypt PDF with AES‑128 and No Permissions | `Document`, `Encrypt`, `Permissions` | Shows how to open a PDF protected with a user password, apply AES‑128 encryption with no permissi... |
-| [encrypt-pdf-aes128-no-privileges](./encrypt-pdf-aes128-no-privileges.cs) | Encrypt PDF with AES‑128 without Changing Permissions | `Document`, `Permissions`, `CryptoAlgorithm` | Demonstrates loading a PDF, applying AES‑128 encryption with user and owner passwords while prese... |
-| [encrypt-pdf-aes128-screen-reader-permission](./encrypt-pdf-aes128-screen-reader-permission.cs) | Encrypt PDF with AES‑128 and Screen Reader Permission | `Document`, `Encrypt`, `Save` | Loads a PDF, encrypts it using AES‑128 with user and owner passwords, enables the screen‑reader p... |
-| [encrypt-pdf-aes128-with-permissions](./encrypt-pdf-aes128-with-permissions.cs) | Encrypt PDF with AES‑128 and Set Permissions | `Document`, `Permissions`, `CryptoAlgorithm` | Shows how to encrypt a PDF using Aspose.Pdf with a user password, an owner password, AES‑128 encr... |
-| [encrypt-pdf-aes256-no-permissions](./encrypt-pdf-aes256-no-permissions.cs) | Encrypt PDF with AES‑256 and No Permissions | `Document`, `Encrypt`, `Permissions` | Demonstrates loading a PDF, applying AES‑256 encryption with user and owner passwords, forbidding... |
-| [encrypt-pdf-allow-screen-readers](./encrypt-pdf-allow-screen-readers.cs) | Encrypt PDF Allowing Screen Readers (AES‑128) | `Document`, `Add`, `Permissions` | Demonstrates how to create a PDF, add a blank page, set permissions that enable screen‑reader acc... |
-| [encrypt-pdf-forbid-all-permissions-aes128](./encrypt-pdf-forbid-all-permissions-aes128.cs) | Encrypt PDF, Forbid All Permissions, Enable Screen Reader (P... | `Document`, `Encrypt`, `Save` | Demonstrates opening a PDF with the owner password, disabling all user permissions, enabling PDF/... |
-| [encrypt-pdf-rc4-128-forbid-all](./encrypt-pdf-rc4-128-forbid-all.cs) | Encrypt PDF with RC4 128‑bit and forbid all permissions | `Document`, `Permissions`, `CryptoAlgorithm` | Demonstrates loading a PDF, applying RC4‑128 encryption with user password "beta" and owner passw... |
-| [encrypt-pdf-rc4-128-screen-reader-permission](./encrypt-pdf-rc4-128-screen-reader-permission.cs) | Encrypt PDF with RC4 128-bit and Screen Reader Permission | `Document`, `Encrypt`, `Save` | The example loads a PDF, applies RC4 128‑bit encryption with a user and owner password, enables t... |
-| [encrypt-pdf-rc4-40-forbid-all](./encrypt-pdf-rc4-40-forbid-all.cs) | Encrypt PDF with RC4 40‑bit and forbid all permissions | `Document`, `Encrypt`, `Save` | The example loads a PDF, applies encryption using RC4 40‑bit with user and owner passwords, forbi... |
-| [encrypt-pdf-rc4-allow-screen-readers](./encrypt-pdf-rc4-allow-screen-readers.cs) | Encrypt PDF with RC4 and Enable Screen Reader Permission | `Document`, `Permissions`, `CryptoAlgorithm` | The example opens an existing PDF without a password, applies RC4 128‑bit encryption, enables the... |
-| [encrypt-pdf-rc4-no-permissions](./encrypt-pdf-rc4-no-permissions.cs) | Encrypt PDF with RC4 128‑bit and No Permissions | `Document`, `ctor(string, string)`, `Encrypt` | The example opens an existing PDF using a user password, applies RC4 128‑bit encryption with all ... |
-| [encrypt-pdf-rc4-no-privileges](./encrypt-pdf-rc4-no-privileges.cs) | Encrypt PDF with RC4 128-bit and No Restrictions | `Document`, `Encrypt`, `Save` | Demonstrates how to encrypt a PDF using RC4 128‑bit with user and owner passwords while granting ... |
-| [encrypt-pdf-rc4x128-no-permissions](./encrypt-pdf-rc4x128-no-permissions.cs) | Encrypt PDF with RC4 128‑bit and No Permissions | `Document`, `Permissions`, `CryptoAlgorithm` | Loads a PDF, applies 128‑bit RC4 encryption with a user and owner password, revokes all permissio... |
-| [encrypt-pdf-with-owner-password-no-permissions](./encrypt-pdf-with-owner-password-no-permissions.cs) | Encrypt PDF with Owner Password and No Permissions | `Document`, `ctor(string, string)`, `Permissions` | Shows how to open a PDF protected by an owner password, apply new encryption with user and owner ... |
-| [encrypt-pdf-with-screen-reader-permission](./encrypt-pdf-with-screen-reader-permission.cs) | Encrypt PDF with User/Owner Passwords and Screen Reader Perm... | `Document`, `Encrypt`, `Permissions` | Shows how to encrypt a PDF using Aspose.Pdf by setting user and owner passwords, enabling the scr... |
-| [encrypt-pdf-with-user-owner-passwords](./encrypt-pdf-with-user-owner-passwords.cs) | Encrypt PDF with User and Owner Passwords and Screen Reader ... | `Document`, `Encrypt`, `Save` | Demonstrates how to encrypt a PDF using AES‑128 with a user password, an owner password, and a pe... |
-| [identify-pdf-password-type-report](./identify-pdf-password-type-report.cs) | Identify PDF Password Type and Create a Report | `Document`, `Permissions`, `InvalidPasswordException` | The example opens encrypted PDF files with supplied user and owner passwords, determines which pa... |
-| [re-encrypt-pdf-aes128-preserve-passwords](./re-encrypt-pdf-aes128-preserve-passwords.cs) | Re‑encrypt PDF with AES‑128 while preserving passwords | `Document`, `ctor`, `Permissions` | Loads an encrypted PDF using the user password, applies new AES‑128 encryption with the same pass... |
-| [re-encrypt-pdf-new-owner-aes128](./re-encrypt-pdf-new-owner-aes128.cs) | Re‑encrypt PDF with New Owner Password (AES‑128) | `Document`, `Encrypt`, `Save` | Opens an existing password‑protected PDF, changes the owner password while keeping the user passw... |
-| [re-encrypt-pdf-rc4-128](./re-encrypt-pdf-rc4-128.cs) | Re‑encrypt PDF with New Passwords Using RC4‑128 | `Document`, `Encrypt`, `Save` | Opens a password‑protected PDF using the owner password, sets new user and owner passwords, appli... |
-| ... | | | *and 2 more files* |
+| [change-pdf-passwords](./change-pdf-passwords.cs) | Change Pdf Passwords |  | Change Pdf Passwords |
+| [change-pdf-passwords__v3](./change-pdf-passwords__v3.cs) | Change PDF Owner and User Passwords | `Document`, `Permissions`, `Encrypt` | Demonstrates opening an encrypted PDF with the existing owner password, assigning new user and ow... |
+| [check-pdf-encryption-and-generate-json-report](./check-pdf-encryption-and-generate-json-report.cs) | Check PDF Encryption and Generate JSON Report | `Document`, `IsEncrypted`, `InvalidPasswordException` | The example loads a PDF using Aspose.Pdf, determines whether it is encrypted, and creates a JSON ... |
+| [check-pdf-encryption-status](./check-pdf-encryption-status.cs) | Check PDF Encryption Status | `Document`, `InvalidPasswordException` | Loads a PDF file, determines whether it is encrypted by attempting to open it without a password,... |
+| [check-pdf-requires-open-password](./check-pdf-requires-open-password.cs) | Check if PDF Requires an Open Password | `Document`, `InvalidPasswordException` | Demonstrates how to load a PDF with Aspose.Pdf, detect whether it is protected by an open passwor... |
+| [create-pdf-no-permissions-rc4-128](./create-pdf-no-permissions-rc4-128.cs) | Create Pdf No Permissions Rc4 128 |  | Create Pdf No Permissions Rc4 128 |
+| [encrypt-pdf-aes128-forbid-all](./encrypt-pdf-aes128-forbid-all.cs) | Encrypt PDF with AES-128 and forbid all permissions | `Document`, `Encrypt`, `Save` | The example opens an existing PDF, applies AES-128 encryption with no user or owner password, dis... |
+| [encrypt-pdf-aes128-forbid-all__v2](./encrypt-pdf-aes128-forbid-all__v2.cs) | Encrypt PDF with AES‑128 and No Permissions | `Document`, `Permissions`, `CryptoAlgorithm` | Demonstrates how to load a PDF, apply AES‑128 encryption with a user and owner password, forbid a... |
+| [encrypt-pdf-aes128-no-permissions](./encrypt-pdf-aes128-no-permissions.cs) | Encrypt Pdf Aes128 No Permissions |  | Encrypt Pdf Aes128 No Permissions |
+| [encrypt-pdf-aes128-no-privileges](./encrypt-pdf-aes128-no-privileges.cs) | Encrypt Pdf Aes128 No Privileges |  | Encrypt Pdf Aes128 No Privileges |
+| [encrypt-pdf-aes128-screen-reader-permission](./encrypt-pdf-aes128-screen-reader-permission.cs) | Encrypt PDF with AES‑128 and Screen Reader Permission | `Document`, `Encrypt`, `Save` | The example loads a PDF, applies password protection using AES‑128 encryption, enables the screen... |
+| [encrypt-pdf-aes128-with-permissions](./encrypt-pdf-aes128-with-permissions.cs) | Encrypt Pdf Aes128 With Permissions |  | Encrypt Pdf Aes128 With Permissions |
+| [encrypt-pdf-aes256-no-permissions](./encrypt-pdf-aes256-no-permissions.cs) | Encrypt Pdf Aes256 No Permissions |  | Encrypt Pdf Aes256 No Permissions |
+| [encrypt-pdf-allow-screen-readers](./encrypt-pdf-allow-screen-readers.cs) | Encrypt PDF for Screen Readers with AES‑128 | `Document`, `Page`, `TextFragment` | Demonstrates creating a PDF, granting screen‑reader permission, encrypting it with user and owner... |
+| [encrypt-pdf-forbid-all-permissions-aes128](./encrypt-pdf-forbid-all-permissions-aes128.cs) | Encrypt Pdf Forbid All Permissions Aes128 |  | Encrypt Pdf Forbid All Permissions Aes128 |
+| [encrypt-pdf-rc4-128-forbid-all](./encrypt-pdf-rc4-128-forbid-all.cs) | Encrypt PDF with RC4 128‑bit and forbid all permissions | `Document`, `Encrypt`, `CryptoAlgorithm` | Shows how to load a PDF, apply RC4 128‑bit encryption with user and owner passwords, and disable ... |
+| [encrypt-pdf-rc4-128-screen-reader-permission](./encrypt-pdf-rc4-128-screen-reader-permission.cs) | Encrypt Pdf Rc4 128 Screen Reader Permission |  | Encrypt Pdf Rc4 128 Screen Reader Permission |
+| [encrypt-pdf-rc4-40-forbid-all](./encrypt-pdf-rc4-40-forbid-all.cs) | Encrypt PDF with RC4 40‑bit and forbid all permissions | `Document`, `Encrypt`, `Permissions` | Demonstrates how to encrypt a PDF using Aspose.Pdf by setting user and owner passwords, applying ... |
+| [encrypt-pdf-rc4-allow-screen-readers](./encrypt-pdf-rc4-allow-screen-readers.cs) | Encrypt PDF with RC4 128-bit and Allow Screen Readers | `Document`, `Permissions`, `CryptoAlgorithm` | The example opens an existing PDF without a password, encrypts it using RC4 128‑bit encryption, a... |
+| [encrypt-pdf-rc4-no-permissions](./encrypt-pdf-rc4-no-permissions.cs) | Encrypt Pdf Rc4 No Permissions |  | Encrypt Pdf Rc4 No Permissions |
+| [encrypt-pdf-rc4-no-privileges](./encrypt-pdf-rc4-no-privileges.cs) | Encrypt PDF with RC4 128-bit without Changing Permissions | `Document`, `Permissions`, `Encrypt` | Shows how to load a PDF, apply RC4 128‑bit encryption with user and owner passwords while keeping... |
+| [encrypt-pdf-rc4x128-no-permissions](./encrypt-pdf-rc4x128-no-permissions.cs) | Encrypt Pdf Rc4X128 No Permissions |  | Encrypt Pdf Rc4X128 No Permissions |
+| [encrypt-pdf-with-owner-password-no-permissions](./encrypt-pdf-with-owner-password-no-permissions.cs) | Encrypt PDF with Owner Password and Forbid All Permissions | `Document`, `Encrypt`, `CryptoAlgorithm` | The example opens an existing PDF using its owner password, applies AES‑256 encryption with a use... |
+| [encrypt-pdf-with-screen-reader-permission](./encrypt-pdf-with-screen-reader-permission.cs) | Encrypt PDF with RC4 and Screen Reader Permission | `Document`, `Encrypt`, `Save` | The example opens an existing PDF, applies password protection using RC4 128‑bit encryption, enab... |
+| [encrypt-pdf-with-user-owner-passwords](./encrypt-pdf-with-user-owner-passwords.cs) | Encrypt Pdf With User Owner Passwords |  | Encrypt Pdf With User Owner Passwords |
+| [identify-pdf-password-type-report](./identify-pdf-password-type-report.cs) | Identify Pdf Password Type Report |  | Identify Pdf Password Type Report |
+| [re-encrypt-pdf-aes128-preserve-passwords](./re-encrypt-pdf-aes128-preserve-passwords.cs) | Re Encrypt Pdf Aes128 Preserve Passwords |  | Re Encrypt Pdf Aes128 Preserve Passwords |
+| [re-encrypt-pdf-new-owner-aes128](./re-encrypt-pdf-new-owner-aes128.cs) | Re‑encrypt PDF with New Owner Password (AES‑128) | `Document`, `Permissions`, `CryptoAlgorithm` | Opens an existing password‑protected PDF, changes the owner password using AES‑128 encryption, an... |
+| [re-encrypt-pdf-rc4-128](./re-encrypt-pdf-rc4-128.cs) | Re‑encrypt PDF with New Passwords Using RC4 128‑bit | `Document`, `Permissions`, `CryptoAlgorithm` | The example opens a password‑protected PDF, assigns new user and owner passwords, sets basic perm... |
+| [re-encrypt-pdf-rc4x128](./re-encrypt-pdf-rc4x128.cs) | Encrypt PDF with Owner and User Passwords (RC4 128-bit) | `Document`, `Permissions`, `CryptoAlgorithm` | The example opens an existing PDF using its owner password, applies encryption with a user passwo... |
+| ... | | | *and 1 more files* |
 
 ## Category Statistics
-- Total examples: 32
+- Total examples: 31
 
 ## General Tips
 - See parent [AGENTS.md](../AGENTS.md) for:
@@ -91,5 +90,5 @@ using (Document doc = new Document("input.pdf"))
 - Review code examples in this folder for encryption patterns
 
 <!-- AUTOGENERATED:START -->
-Updated: 2026-11-25 | Run: `20261125_225818_69a5ec`
+Updated: 2026-12-20 | Run: `20261220_232235_45333c`
 <!-- AUTOGENERATED:END -->
