@@ -1,9 +1,9 @@
-// Set PDF to Open with Centered Window
+// Center PDF Viewer Window
 //
-// Loads an existing PDF, enables the CenterWindow flag so the document opens with the viewer window
-// centered, and saves the modified file.
+// Loads an existing PDF, enables the CenterWindow option so the viewer opens with a centered
+// window, and saves the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,13 +22,13 @@ class Program
             return;
         }
 
-        // Load the PDF, set the CenterWindow flag, and save the result.
+        // Load the PDF, enable CenterWindow, and save the result
         using (Document doc = new Document(inputPath))
         {
-            doc.CenterWindow = true;   // Open the PDF with the window centered.
-            doc.Save(outputPath);      // Save the modified document.
+            doc.CenterWindow = true;          // Show the PDF viewer with the window centered
+            doc.Save(outputPath);             // Save the modified document
         }
 
-        Console.WriteLine($"Saved PDF with centered window to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with CenterWindow=true to '{outputPath}'.");
     }
 }

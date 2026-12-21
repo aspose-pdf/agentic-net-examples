@@ -1,9 +1,7 @@
-// Create PDF with Centered Viewer Window and LTR Direction
+// Create a PDF, add a page, set document.CenterWindow true, set document.Direction LTR, and save as
+// CenteredLTR.pdf.
 //
-// Demonstrates how to create a PDF, add a blank page, set the viewer window to open centered,
-// specify left‑to‑right reading direction, and save the document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using Aspose.Pdf;
@@ -12,28 +10,22 @@ class Program
 {
     static void Main()
     {
-        const string outputPath = "CenteredLTR.pdf";
-
         // Create a new PDF document
         using (Document doc = new Document())
         {
             // Add a blank page
-            Page page = doc.Pages.Add();
+            doc.Pages.Add();
 
-            // Center the PDF viewer window when the document is opened
+            // Set the window to be centered when opened
             doc.CenterWindow = true;
 
-            // Set the reading direction to left‑to‑right.
-            // The PdfDirection enum is available in recent Aspose.PDF versions.
-            // If the enum is not present in the referenced version, the default direction is LTR,
-            // so the line can be safely omitted without affecting the output.
-            // Uncomment the line below when using a version that includes PdfDirection.
-            // doc.Direction = Aspose.Pdf.PdfDirection.LTR;
+            // Set the reading direction to left‑to‑right (use L2R enum value)
+            doc.Direction = Direction.L2R;
 
-            // Save the PDF to the specified file
-            doc.Save(outputPath);
+            // Save the document
+            doc.Save("CenteredLTR.pdf");
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine("PDF created and saved as 'CenteredLTR.pdf'.");
     }
 }

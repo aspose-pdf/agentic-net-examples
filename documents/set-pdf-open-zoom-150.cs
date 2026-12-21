@@ -1,9 +1,10 @@
-// Set PDF Open Zoom to 150% Using XYZExplicitDestination
+// Set PDF OpenAction Zoom to 150%
 //
-// Shows how to create a PDF, define an XYZ explicit destination with a 1.5 zoom factor, assign it
-// as the document's OpenAction, and save the result.
+// The example creates a new PDF, adds a blank page, and sets the document's OpenAction to a
+// GoToAction with an XYZ explicit destination that opens the document at 150% zoom. The PDF is then
+// saved as Zoomed1_5.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using Aspose.Pdf;
@@ -13,29 +14,23 @@ class Program
 {
     static void Main()
     {
-        // Create a new PDF document inside a using block for deterministic disposal
+        // Create a new PDF document inside a using block for proper disposal
         using (Document doc = new Document())
         {
-            // Add a blank page (required because the destination must reference a page)
-            doc.Pages.Add();
+            // Add a blank page (required for the destination)
+            Page page = doc.Pages.Add();
 
-            // Define a destination on page 1 with a zoom factor of 1.5 (no offset)
-            // Use the XYZExplicitDestination constructor that takes a page number.
-            XYZExplicitDestination destination = new XYZExplicitDestination(
-                pageNumber: 1,   // 1‑based page index
-                left: 0,         // X coordinate (0 = left edge)
-                top: 0,          // Y coordinate (0 = top edge)
-                zoom: 1.5        // Desired zoom factor
+            // Define a GoToAction with an XYZ explicit destination.
+            // Parameters: page, left (X), top (Y), zoom factor.
+            // Zoom factor set to 1.5 (150%).
+            doc.OpenAction = new GoToAction(
+                new XYZExplicitDestination(page, 0, 0, 1.5)
             );
 
-            // Create a GoToAction that points to the defined destination
-            GoToAction openAction = new GoToAction(destination);
-
-            // Set the document's OpenAction so the PDF opens with the specified zoom
-            doc.OpenAction = openAction;
-
-            // Save the resulting PDF
+            // Save the PDF with the specified name.
             doc.Save("Zoomed1_5.pdf");
         }
+
+        Console.WriteLine("PDF created with OpenAction zoom factor 1.5.");
     }
 }

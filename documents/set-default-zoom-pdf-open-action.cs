@@ -1,13 +1,11 @@
-// Set Default Zoom for PDF on Open
+// Create a PDF, add page, set OpenAction to GoToAction with XYZExplicitDestination (0,0) zoom 1.0,
+// then save as DefaultZoom.pdf.
 //
-// Demonstrates how to create a PDF, add a page, and set an OpenAction that opens the document at a
-// specific location with a 100% zoom using a GoToAction with XYZExplicitDestination.
-//
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // Actions and Destinations live here
 
 class Program
 {
@@ -15,23 +13,23 @@ class Program
     {
         const string outputPath = "DefaultZoom.pdf";
 
-        // Create a new PDF document inside a using block for deterministic disposal
-        using (Document pdf = new Document())
+        // Create a new PDF document
+        using (Document doc = new Document())
         {
             // Add a blank page (first page)
-            pdf.Pages.Add();
+            Page page = doc.Pages.Add();
 
-            // Define a GoTo action that points to the first page with XYZ explicit destination (0,0) and zoom 1.0
-            GoToAction openAction = new GoToAction
+            // Define a GoTo action with an XYZ explicit destination (0,0) and zoom 1.0
+            GoToAction goTo = new GoToAction
             {
-                Destination = new XYZExplicitDestination(1, 0, 0, 1.0)
+                Destination = new XYZExplicitDestination(page, 0, 0, 1.0)
             };
 
-            // Assign the action as the document's open action
-            pdf.OpenAction = openAction;
+            // Set the document's open action to the defined GoTo action
+            doc.OpenAction = goTo;
 
-            // Save the PDF using the default PDF format
-            pdf.Save(outputPath);
+            // Save the PDF file
+            doc.Save(outputPath);
         }
 
         Console.WriteLine($"PDF saved to '{outputPath}'.");

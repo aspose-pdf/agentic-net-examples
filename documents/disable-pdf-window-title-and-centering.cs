@@ -1,9 +1,9 @@
-// Disable PDF Window Title and Centering
+// Disable CenterWindow and DisplayDocTitle in PDF
 //
-// Shows how to load a PDF with Aspose.Pdf, turn off the CenterWindow and DisplayDocTitle options,
-// and save the result as a new file.
+// Loads a PDF, turns off the CenterWindow and DisplayDocTitle properties, and saves the modified
+// document as a new file without a window title.
 //
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,7 +18,7 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
@@ -27,6 +27,7 @@ class Program
         {
             // Disable centering the window when the PDF is opened
             doc.CenterWindow = false;
+
             // Do not display the document title in the window title bar
             doc.DisplayDocTitle = false;
 

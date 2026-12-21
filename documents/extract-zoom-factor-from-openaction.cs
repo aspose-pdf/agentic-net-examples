@@ -1,9 +1,7 @@
-// Extract Zoom Factor from PDF OpenAction
+// Load a PDF, get zoom factor from OpenAction when it is a GoToAction, write to ZoomInfo.txt, and
+// save.
 //
-// Loads a PDF, checks its OpenAction for a GoToAction, reads the zoom factor from an XYZ explicit
-// destination, writes the value to a text file, and optionally re‑saves the PDF.
-//
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,58 +12,56 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputPdfPath = "output.pdf";   // re‑save the PDF (optional)
-        const string zoomInfoPath  = "ZoomInfo.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
+        const string infoPath = "ZoomInfo.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF and ensure deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            double zoomFactor = 0.0; // default when not specified
-
-            // OpenAction may be any Action; check for GoToAction
-            if (pdfDoc.OpenAction is GoToAction goTo && goTo.Destination != null)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // The Destination property is of type IAppointment. Cast to a concrete
-                // explicit‑destination type to read the Zoom value.
-                if (goTo.Destination is XYZExplicitDestination xyzDest)
+                string zoomText;
+
+                // If the document's OpenAction is a GoToAction, retrieve its zoom factor
+                if (doc.OpenAction is GoToAction goTo && goTo.Destination != null)
                 {
-                    zoomFactor = xyzDest.Zoom; // Zoom is a double (0 = default)
+                    // Destination is an IAppointment; cast to a concrete type that exposes Zoom
+                    if (goTo.Destination is XYZExplicitDestination xyzDest)
+                    {
+                        double zoom = xyzDest.Zoom;
+                        zoomText = zoom != 0 ? zoom.ToString() : "Default (no explicit zoom)";
+                    }
+                    else
+                    {
+                        // Destination exists but does not contain explicit zoom information
+                        zoomText = "Destination present but zoom not specified.";
+                    }
                 }
-                else if (goTo.Destination is FitExplicitDestination)
+                else
                 {
-                    // Fit destinations do not carry a zoom factor – keep default 0.0
-                    zoomFactor = 0.0;
+                    // No GoToAction with a destination found
+                    zoomText = "No GoToAction with zoom found.";
                 }
-                else if (goTo.Destination is FitHExplicitDestination)
-                {
-                    zoomFactor = 0.0;
-                }
-                else if (goTo.Destination is FitVExplicitDestination)
-                {
-                    zoomFactor = 0.0;
-                }
-                else if (goTo.Destination is FitRExplicitDestination)
-                {
-                    zoomFactor = 0.0;
-                }
-                // Add other explicit‑destination types as needed.
+
+                // Write the zoom information to a text file
+                File.WriteAllText(infoPath, zoomText);
+
+                // Save the (unchanged) document
+                doc.Save(outputPath);
             }
 
-            // Write the zoom factor to a text file
-            string zoomText = $"Zoom factor: {zoomFactor}";
-            File.WriteAllText(zoomInfoPath, zoomText);
-            Console.WriteLine($"Zoom information written to '{zoomInfoPath}'.");
-
-            // Optional: save the PDF (no changes made)
-            pdfDoc.Save(outputPdfPath);
-            Console.WriteLine($"PDF saved to '{outputPdfPath}'.");
+            Console.WriteLine($"Zoom information written to {infoPath}");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }
