@@ -1,9 +1,7 @@
-// Configure Duplex Printing and Center Window in PDF
+// Load a PDF, set document.Duplex to DuplexFlipLongEdge and document.CenterWindow true, then save
+// as DuplexCentered.pdf.
 //
-// Demonstrates how to load a PDF with Aspose.Pdf, set the duplex printing mode to flip on the long
-// edge, enable window centering, and save the modified document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,10 +20,10 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Set duplex printing mode to flip on the long edge using the correct enum
+            // Set duplex printing to flip on the long edge using the correct enum
             doc.Duplex = PrintDuplex.DuplexFlipLongEdge;
 
             // Center the PDF viewer window when opened

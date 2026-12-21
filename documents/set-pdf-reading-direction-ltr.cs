@@ -1,9 +1,9 @@
 // Set PDF Reading Direction to Left-to-Right
 //
-// Loads a PDF file, changes its reading direction to left‑to‑right, and saves the modified document
-// as a new file.
+// Demonstrates loading a PDF with Aspose.Pdf, changing its reading direction to left‑to‑right, and
+// saving the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,16 +22,16 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF, set reading direction to Left-to-Right, and save.
         using (Document doc = new Document(inputPath))
         {
-            // Set the document reading direction to left‑to‑right
-            doc.Direction = Direction.L2R; // Correct enum value (L2R = left‑to‑right)
+            // Set the document direction. The Direction enum uses L2R for left‑to‑right.
+            doc.Direction = Direction.L2R;
 
-            // Save the modified PDF
+            // Save the modified document.
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved PDF with LTR direction to '{outputPath}'.");
+        Console.WriteLine($"Modified PDF saved as '{outputPath}'.");
     }
 }

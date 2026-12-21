@@ -1,9 +1,6 @@
-// Create PDF and Enable DisplayDocTitle
+// Create a PDF, add a page, set document.DisplayDocTitle true, and save as TitleDisplayedNew.pdf.
 //
-// Demonstrates how to create a new PDF, add a blank page, enable the DisplayDocTitle flag so
-// viewers show the document title, set the title metadata, and save the file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,24 +12,16 @@ class Program
     {
         const string outputPath = "TitleDisplayedNew.pdf";
 
-        // Ensure the output directory exists
-        string outDir = Path.GetDirectoryName(outputPath);
-        if (!string.IsNullOrEmpty(outDir) && !Directory.Exists(outDir))
-            Directory.CreateDirectory(outDir);
-
-        // Create a new PDF document inside a using block for deterministic disposal
+        // Create a new PDF document
         using (Document doc = new Document())
         {
-            // Add a blank page (pages are 1‑based)
+            // Add a blank page to the document
             doc.Pages.Add();
 
-            // Enable the DisplayDocTitle flag so PDF viewers show the document title
+            // Set the flag to display the document title in PDF viewers
             doc.DisplayDocTitle = true;
 
-            // Optional: set the document title metadata
-            doc.Info.Title = "My PDF with DisplayDocTitle";
-
-            // Save the PDF
+            // Save the document as a PDF file
             doc.Save(outputPath);
         }
 

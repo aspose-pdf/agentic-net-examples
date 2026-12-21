@@ -1,14 +1,12 @@
 // Create RTL Tagged PDF with Span Element
 //
-// Demonstrates how to generate a PDF with right‑to‑left reading direction, add Arabic text, and use
-// the tagged‑content API to insert a Span element (BDC/EMC operators) for accessibility.
+// Demonstrates how to generate a right‑to‑left (RTL) tagged PDF, add a span element containing
+// Arabic text, and save the document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
-using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
 
@@ -18,46 +16,32 @@ class Program
     {
         const string outputPath = "RTLTagged.pdf";
 
-        // Ensure output directory exists (null‑safe)
-        string outputDir = Path.GetDirectoryName(Path.GetFullPath(outputPath));
-        if (!string.IsNullOrEmpty(outputDir) && !Directory.Exists(outputDir))
-            Directory.CreateDirectory(outputDir);
-
-        // Create a new PDF document
+        // Create a new PDF document and ensure deterministic disposal
         using (Document doc = new Document())
         {
-            // Add a blank page
+            // Set the reading direction of the document to Right‑to‑Left
+            doc.Direction = Direction.R2L; // Correct enum value
+
+            // Add a blank page to the document
             Page page = doc.Pages.Add();
 
-            // Set document reading direction to Right‑To‑Left if the enum is available
-            // In older Aspose.Pdf versions the Direction enum may not expose RightToLeft;
-            // the line is kept guarded to avoid compile errors.
-            #if !NETSTANDARD1_0 // placeholder guard – remove if your version supports RightToLeft
-            // doc.Direction = Aspose.Pdf.Direction.RightToLeft;
-            #endif
+            // Obtain the tagged‑content API
+            ITaggedContent tagged = doc.TaggedContent;
 
-            // Add visible Arabic text (optional, just to see something)
-            TextFragment tf = new TextFragment("مثال على النص العربي");
-            tf.Position = new Position(100, 700);
-            page.Paragraphs.Add(tf);
+            // Optional: set the language to Arabic to aid RTL rendering
+            tagged.SetLanguage("ar");
 
-            // Access the tagged content API
-            ITaggedContent taggedContent = doc.TaggedContent;
+            // Get the root structure element (no cast required)
+            StructureElement root = tagged.RootElement;
 
-            // Set language for accessibility (optional but recommended)
-            taggedContent.SetLanguage("ar");
+            // Create a Span element and set its text (Arabic example)
+            SpanElement span = tagged.CreateSpanElement();
+            span.SetText("مرحبا بالعالم"); // "Hello World" in Arabic
 
-            // Get the root structure element
-            StructureElement root = taggedContent.RootElement;
-
-            // Create a Span element and set its text
-            SpanElement span = taggedContent.CreateSpanElement();
-            span.SetText("نص داخل Span عنصر");
-
-            // Append the Span to the root – this inserts the BDC/EMC operators automatically
+            // Attach the Span element to the root; this generates the BDC operators
             root.AppendChild(span);
 
-            // Save the PDF
+            // Save the PDF with the RTL direction and tagging
             doc.Save(outputPath);
         }
 

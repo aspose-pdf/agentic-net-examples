@@ -1,9 +1,6 @@
-// Set PDF Duplex Printing Mode to Long Edge
+// Load a PDF, set document.Duplex to DuplexFlipLongEdge, and save as DuplexLongEdgeModified.pdf.
 //
-// The example loads a PDF file, configures its duplex printing mode to flip on the long edge, and
-// saves the modified document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,16 +19,23 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Set duplex printing mode to flip on the long edge
-            doc.Duplex = PrintDuplex.DuplexFlipLongEdge;
+            // Load the PDF document
+            using (Document doc = new Document(inputPath))
+            {
+                // Set duplex printing option to flip long edge using the correct enum
+                doc.Duplex = PrintDuplex.DuplexFlipLongEdge;
 
-            // Save the modified document
-            doc.Save(outputPath);
+                // Save the modified PDF
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Document saved with DuplexFlipLongEdge to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

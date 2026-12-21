@@ -1,15 +1,16 @@
-// Add a Tagged Span to a PDF for Accessibility
+// Add a Tagged Span Element to a PDF
 //
-// Demonstrates loading a PDF, enabling tagged content, creating a Span element with accessibility
-// text, attaching it to the document structure, and saving the modified file.
+// Demonstrates loading a PDF, accessing its tagged content, creating a Span element, adding it to
+// the document structure, and saving the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -30,22 +31,20 @@ class Program
             // Access the tagged content interface
             ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Ensure the document is marked as tagged (Aspose.Pdf will create the structure if missing)
-            // Set language and title for accessibility (optional)
+            // Optional: set language and title for the tagged PDF
             taggedContent.SetLanguage("en-US");
             taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
             // Get the root structure element (no cast required)
             StructureElement root = taggedContent.RootElement;
 
-            // Create a Span element, set its text, and attach it to the root.
-            // The Span element will be emitted as a BDC/EMC pair in the PDF content stream.
+            // Create a Span element using the ITaggedContent factory
             SpanElement span = taggedContent.CreateSpanElement();
-            span.SetText("This is a newly added span for accessibility.");
-            // Optionally set alternative text for the span
-            span.AlternativeText = "Accessible span text";
 
-            // Append the span to the root element
+            // Set the textual content of the span
+            span.SetText("This is a newly added span element.");
+
+            // Append the span to the root (or any other appropriate parent)
             root.AppendChild(span);
 
             // Save the modified PDF

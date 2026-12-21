@@ -1,9 +1,6 @@
-// Enable DisplayDocTitle and Save PDF
+// Load a PDF, enable document.DisplayDocTitle, and save the updated document as TitleDisplayed.pdf.
 //
-// Loads a PDF with Aspose.Pdf, sets the DisplayDocTitle flag so PDF viewers show the document
-// title, and saves the updated file as TitleDisplayed.pdf.
-//
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,20 +15,20 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Enable the DisplayDocTitle flag so PDF viewers show the document title
+            // Enable the DisplayDocTitle flag so viewers show the document title
             doc.DisplayDocTitle = true;
 
-            // Save the modified PDF
+            // Save the updated PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Document saved with DisplayDocTitle enabled to '{outputPath}'.");
+        Console.WriteLine($"Saved PDF with DisplayDocTitle enabled to '{outputPath}'.");
     }
 }

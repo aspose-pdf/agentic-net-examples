@@ -1,9 +1,9 @@
-// Set PDF OpenAction Zoom and Hide Document Title
+// Set PDF Zoom Level and Hide Document Title
 //
-// Demonstrates how to load a PDF, set an OpenAction with a 100% zoom using a GoToAction, disable
-// the display of the document title, and save the result.
+// The example loads a PDF, sets the OpenAction to display the first page at 100% zoom using a
+// GoToAction, disables the viewer's document title display, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,19 +23,15 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least one page before setting the OpenAction
-            if (doc.Pages.Count > 0)
-            {
-                // Create an explicit XYZ destination for page 1 with 100% zoom (1.0)
-                var destination = new XYZExplicitDestination(doc.Pages[1], 0, 0, 1.0);
-                // Assign the GoToAction that uses the destination to the document's OpenAction
-                doc.OpenAction = new GoToAction(destination);
-            }
+            // Set the OpenAction to 100% zoom on the first page
+            Page firstPage = doc.Pages[1]; // pages are 1‑based
+            double top = firstPage.PageInfo.Height; // top coordinate (Y) for XYZ destination
+            doc.OpenAction = new GoToAction(new XYZExplicitDestination(firstPage, 0, top, 1.0));
 
-            // Disable the display of the document title in the viewer UI
+            // Disable the viewer's display of the document title
             doc.DisplayDocTitle = false;
 
             // Save the modified PDF

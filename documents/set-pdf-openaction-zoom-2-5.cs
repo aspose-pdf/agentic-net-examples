@@ -1,14 +1,14 @@
-// Set PDF OpenAction Zoom Level Using GoToAction
+// Set PDF OpenAction Zoom Factor Using GoToAction
 //
-// Demonstrates how to load a PDF, assign an OpenAction with a GoToAction that uses an XYZ explicit
-// destination to set the initial zoom factor to 2.5, and save the result.
+// Demonstrates how to load a PDF, assign an OpenAction that opens the document at a 2.5× zoom level
+// using a GoToAction with XYZExplicitDestination, and save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // for GoToAction and explicit destinations
+using Aspose.Pdf.Annotations; // GoToAction, XYZExplicitDestination live here
 
 class Program
 {
@@ -19,24 +19,27 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Create an explicit XYZ destination on the first page with a zoom factor of 2.5 (250%).
+            // Create a GoToAction that points to the first page with a zoom factor of 2.5
             // XYZExplicitDestination(page, left, top, zoom)
-            var xyzDest = new XYZExplicitDestination(doc.Pages[1], 0, 0, 2.5);
+            GoToAction openAction = new GoToAction
+            {
+                Destination = new XYZExplicitDestination(doc.Pages[1], 0, 0, 2.5)
+            };
 
-            // Assign the destination to the document's OpenAction via a GoToAction.
-            doc.OpenAction = new GoToAction(xyzDest);
+            // Assign the action to the document's OpenAction property
+            doc.OpenAction = openAction;
 
-            // Save the modified PDF
+            // Save the modified document
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with zoom factor 2.5 to '{outputPath}'.");
+        Console.WriteLine($"Document saved with zoom factor 2.5 to '{outputPath}'.");
     }
 }

@@ -1,59 +1,65 @@
-// Tag a Paragraph with a Span in a PDF
+// Load a PDF, access TaggedContent, create a Span, tag a paragraph with the Span, and save as
+// ParagraphTagged.pdf.
 //
-// Shows how to load a PDF, use the TaggedContent API to create a paragraph and a span, attach them
-// to the document's structure tree, and save the result as a tagged PDF.
-//
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Tagged;               // ITaggedContent
-using Aspose.Pdf.LogicalStructure;    // StructureElement, ParagraphElement, SpanElement
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "ParagraphTagged.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the tagged content interface
-            ITaggedContent taggedContent = doc.TaggedContent;
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
+            {
+                // Access the tagged content interface
+                ITaggedContent tagged = doc.TaggedContent;
 
-            // Optional: set language and title for the tagged PDF
-            taggedContent.SetLanguage("en-US");
-            taggedContent.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
+                // Optional: set language and title for the tagged PDF
+                tagged.SetLanguage("en-US");
+                tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-            // Get the root of the structure tree (no cast required)
-            StructureElement root = taggedContent.RootElement;
+                // Get the root of the logical structure tree (no cast required)
+                StructureElement root = tagged.RootElement;
 
-            // Create a paragraph element via the ITaggedContent factory
-            ParagraphElement paragraph = taggedContent.CreateParagraphElement();
+                // Create a paragraph element and set its text
+                ParagraphElement paragraph = tagged.CreateParagraphElement();
+                paragraph.SetText("This is a paragraph that will contain a span.");
 
-            // Create a span element (inline text) and set its text
-            SpanElement span = taggedContent.CreateSpanElement();
-            span.SetText("This is a span inside a paragraph.");
+                // Create a span element via the factory method and set its text
+                SpanElement span = tagged.CreateSpanElement();
+                span.SetText("Span text inside paragraph.");
 
-            // Attach the span to the paragraph
-            paragraph.AppendChild(span);   // AppendChild with single argument
+                // Attach the span to the paragraph
+                paragraph.AppendChild(span);
 
-            // Attach the paragraph to the root of the structure tree
-            root.AppendChild(paragraph);
+                // Attach the paragraph to the root element
+                root.AppendChild(paragraph);
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+                // Save the modified PDF
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"Tagged PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Tagged PDF saved as '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,7 @@
-// Set PDF Window Centering and RTL Reading Direction
+// Load a PDF, set document.CenterWindow true and document.Direction RTL, then save as
+// CenteredRTL.pdf.
 //
-// Demonstrates how to load a PDF, enable CenterWindow, set the document direction to right‑to‑left,
-// and save the result as a new file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,23 +16,18 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF, modify window settings, and save.
         using (Document doc = new Document(inputPath))
         {
-            // Center the PDF window when opened in a viewer
-            doc.CenterWindow = true;
-
-            // Set the reading direction to right‑to‑left (RTL)
-            doc.Direction = Direction.R2L; // Correct enum for RTL direction
-
-            // Save the modified PDF
-            doc.Save(outputPath);
+            doc.CenterWindow = true;                 // Open the PDF with the window centered.
+            doc.Direction = Direction.R2L;           // Right‑to‑left reading direction (enum values are L2R and R2L).
+            doc.Save(outputPath);                    // Save as a regular PDF.
         }
 
-        Console.WriteLine($"Saved centered RTL PDF to '{outputPath}'.");
+        Console.WriteLine($"Saved PDF with centered window and RTL direction to '{outputPath}'.");
     }
 }

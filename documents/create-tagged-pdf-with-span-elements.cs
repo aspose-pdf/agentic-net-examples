@@ -1,66 +1,57 @@
-// Create Tagged PDF with Span Elements for Paragraphs
+// Create a PDF, add a page, iterate paragraphs, tag with a Span using Tag(bdc), and save as
+// ParagraphSpanned.pdf.
 //
-// Demonstrates how to create a PDF, add paragraphs, and tag each paragraph with a Span element
-// using Aspose.Pdf's Tagged PDF API, then save the document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Documents), compile-tested before publishing.
 
 using System;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
-using Aspose.Pdf.LogicalStructure; // for structure elements like SpanElement
-using Aspose.Pdf.Tagged;           // for ITaggedContent
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Operators; // needed for BDC operator
 
 class Program
 {
     static void Main()
     {
-        const string outputPath = "ParagraphSpanned.pdf";
-
         // Create a new PDF document
-        using (var doc = new Document())
+        using (Document doc = new Document())
         {
-            // Add a new page (first page is index 1)
+            // Add a single page
             Page page = doc.Pages.Add();
 
-            // Add sample paragraphs to the page – use TextFragment (the concrete paragraph type)
-            for (int i = 1; i <= 3; i++)
+            // Add several paragraphs (as TextFragment objects) to the page
+            page.Paragraphs.Add(new TextFragment("First paragraph."));
+            page.Paragraphs.Add(new TextFragment("Second paragraph."));
+            page.Paragraphs.Add(new TextFragment("Third paragraph."));
+
+            // Access the tagged content API
+            ITaggedContent taggedContent = doc.TaggedContent;
+            taggedContent.SetLanguage("en-US");
+            taggedContent.SetTitle("ParagraphSpanned");
+
+            // Root element of the structure tree
+            StructureElement root = taggedContent.RootElement;
+
+            // Iterate over each paragraph and create a Span element with a BDC tag
+            foreach (TextFragment tf in page.Paragraphs)
             {
-                TextFragment tf = new TextFragment($"Paragraph {i}");
-                page.Paragraphs.Add(tf);
+                // Create a Span element via the factory
+                SpanElement span = taggedContent.CreateSpanElement();
+
+                // Create a BDC operator with the desired tag name and assign it
+                BDC bdc = new BDC("Span");
+                span.Tag(bdc);
+
+                // Set the text of the span to match the paragraph text
+                span.SetText(tf.Text);
+
+                // Attach the span to the root of the structure tree
+                root.AppendChild(span);
             }
 
-            // ----- Tagged‑PDF part -------------------------------------------------
-            // Obtain the tagged‑content interface (no Document.Tagged property exists)
-            ITaggedContent tagged = doc.TaggedContent;
-            // Set basic document properties for a tagged PDF (optional but recommended)
-            tagged.SetTitle("Paragraph Spanned Sample");
-            tagged.SetLanguage("en-US");
-
-            // Root element of the logical structure tree
-            var root = tagged.RootElement;
-
-            // Iterate over each paragraph (TextFragment) and create a Span element
-            // that contains the same text. The Span is appended to the root element.
-            foreach (BaseParagraph para in page.Paragraphs)
-            {
-                if (para is TextFragment tf)
-                {
-                    // Create a Span logical‑structure element
-                    SpanElement span = tagged.CreateSpanElement();
-                    // Set the visible text of the span – this also links the span to the
-                    // visual content of the TextFragment.
-                    span.SetText(tf.Text);
-                    // Append the span to the root of the structure tree.
-                    root.AppendChild(span);
-                }
-            }
-            // ----------------------------------------------------------------------
-
-            // Save the PDF to the specified file
-            doc.Save(outputPath);
+            // Save the resulting PDF
+            doc.Save("ParagraphSpanned.pdf");
         }
-
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }
