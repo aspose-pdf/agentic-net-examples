@@ -1,104 +1,74 @@
-// Identify PDF Password Type and Create a Report
+// Load encrypted PDF, determine PasswordType, and create a plain-text report listing the type for
+// each file.
 //
-// The example opens encrypted PDF files with supplied user and owner passwords, determines which
-// password grants access, and writes a plain‑text report of the password type for each file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Collections.Generic;
 using Aspose.Pdf;
-using Aspose.Pdf.Security; // Permissions enum lives here in recent versions
 
 class Program
 {
-    // Entry point
     static void Main()
     {
-        // Paths to encrypted PDF files
-        string[] pdfFiles = { "file1.pdf", "file2.pdf", "file3.pdf" };
+        // Folder containing the PDF files to inspect
+        const string inputFolder = @"C:\PdfFiles";
+        // Path of the plain‑text report to generate
+        const string reportPath = @"C:\PdfFiles\PasswordReport.txt";
 
-        // Known passwords (adjust as needed)
-        const string userPassword  = "user123";
-        const string ownerPassword = "owner123";
-
-        // List to hold report lines
-        List<string> reportLines = new List<string>();
-
-        foreach (string pdfPath in pdfFiles)
+        if (!Directory.Exists(inputFolder))
         {
-            if (!File.Exists(pdfPath))
+            Console.Error.WriteLine($"Input folder not found: {inputFolder}");
+            return;
+        }
+
+        // Collect report lines
+        var reportLines = new System.Collections.Generic.List<string>();
+        reportLines.Add("File Path\tPassword Type");
+
+        // Process each PDF file in the folder
+        foreach (string pdfPath in Directory.GetFiles(inputFolder, "*.pdf"))
+        {
+            string passwordType;
+
+            try
             {
-                reportLines.Add($"{pdfPath}: File not found");
-                continue;
+                // Attempt to open the PDF without a password
+                // Document implements IDisposable – wrap in using per lifecycle rule
+                using (Document doc = new Document(pdfPath))
+                {
+                    // If the document opened successfully, check whether it is encrypted
+                    // When opened without a password, an encrypted PDF with only an owner password
+                    // will still open; IsEncrypted indicates that encryption is present.
+                    if (doc.IsEncrypted)
+                        passwordType = "OwnerPassword";
+                    else
+                        passwordType = "NoPassword";
+                }
+            }
+            catch (InvalidPasswordException)
+            {
+                // Opening without a password failed – a user password is required
+                passwordType = "UserPassword";
+            }
+            catch (Exception ex)
+            {
+                // Any other error – report as unknown and continue
+                passwordType = $"Error ({ex.Message})";
             }
 
-            string passwordType = DeterminePasswordType(pdfPath, userPassword, ownerPassword);
-            reportLines.Add($"{pdfPath}: {passwordType}");
+            reportLines.Add($"{pdfPath}\t{passwordType}");
         }
 
         // Write the report to a plain‑text file
-        const string reportPath = "PasswordReport.txt";
-        File.WriteAllLines(reportPath, reportLines);
-        Console.WriteLine($"Report written to '{reportPath}'.");
-    }
-
-    // Attempts to open the PDF with the supplied passwords and returns the type
-    static string DeterminePasswordType(string filePath, string userPwd, string ownerPwd)
-    {
-        // Try opening with the user password first
         try
         {
-            using (Document doc = new Document(filePath, userPwd))
-            {
-                // If opened successfully, we need to decide whether the supplied password
-                // was a true user password or the owner password used as a user password.
-                // Owner password grants *all* permissions, while a regular user password
-                // usually has some restrictions.
-                if (HasFullPermissions(doc))
-                    return "OwnerPassword (full access)";
-                else
-                    return "UserPassword (restricted access)";
-            }
+            File.WriteAllLines(reportPath, reportLines);
+            Console.WriteLine($"Password report generated at: {reportPath}");
         }
-        catch (InvalidPasswordException)
+        catch (Exception ex)
         {
-            // Not a valid user password – try owner password
+            Console.Error.WriteLine($"Failed to write report: {ex.Message}");
         }
-
-        // Try opening with the owner password
-        try
-        {
-            using (Document doc = new Document(filePath, ownerPwd))
-            {
-                // Owner password always provides full permissions
-                return "OwnerPassword (full access)";
-            }
-        }
-        catch (InvalidPasswordException)
-        {
-            // Neither password worked
-            return "InvalidPassword or unknown type";
-        }
-    }
-
-    // Checks whether the document grants *all* possible permissions.
-    // The set of flags can differ between Aspose.Pdf versions, so we build the
-    // "all‑flags" mask dynamically by OR‑ing every defined enum value.
-    static bool HasFullPermissions(Document doc)
-    {
-        // Build a mask that contains every flag defined in the Permissions enum
-        Permissions allPermissions = 0;
-        foreach (Permissions perm in Enum.GetValues(typeof(Permissions)))
-        {
-            allPermissions |= perm;
-        }
-
-        // Document.Permissions is an int in many Aspose.Pdf versions; cast it to the enum
-        Permissions docPermissions = (Permissions)doc.Permissions;
-
-        // If the document's permissions contain every flag, we treat it as owner access.
-        return (docPermissions & allPermissions) == allPermissions;
     }
 }

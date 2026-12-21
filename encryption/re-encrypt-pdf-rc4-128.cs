@@ -1,9 +1,9 @@
-// Re‑encrypt PDF with New Passwords Using RC4‑128
+// Re‑encrypt PDF with New Passwords Using RC4 128‑bit
 //
-// Opens a password‑protected PDF using the owner password, sets new user and owner passwords,
-// applies RC4‑128 encryption with specific permissions, and saves the result.
+// The example opens a password‑protected PDF, assigns new user and owner passwords, sets basic
+// permissions, re‑encrypts the document with the RC4 128‑bit algorithm, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,20 +27,24 @@ class Program
 
         try
         {
-            // Open the PDF using the known owner password
+            // Open the PDF using the existing owner password.
             using (Document doc = new Document(inputPath, oldOwnerPassword))
             {
-                // Define the permissions you want to allow after re‑encryption
+                // Set desired permissions (example: allow printing and content extraction).
                 Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
 
-                // Re‑encrypt the document with the new user/owner passwords and RC4‑128 algorithm
+                // Re‑encrypt with new passwords and RC4x128 algorithm.
                 doc.Encrypt(newUserPassword, newOwnerPassword, perms, CryptoAlgorithm.RC4x128);
 
-                // Save the updated PDF
+                // Save the updated PDF.
                 doc.Save(outputPath);
             }
 
             Console.WriteLine($"PDF saved as '{outputPath}'.");
+        }
+        catch (InvalidPasswordException ex)
+        {
+            Console.Error.WriteLine($"Password error: {ex.Message}");
         }
         catch (Exception ex)
         {

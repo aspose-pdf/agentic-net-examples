@@ -1,9 +1,9 @@
 // Encrypt PDF with RC4 128‑bit and forbid all permissions
 //
-// Demonstrates loading a PDF, applying RC4‑128 encryption with user password "beta" and owner
-// password "gamma", and disabling all document permissions before saving the encrypted file.
+// Shows how to load a PDF, apply RC4 128‑bit encryption with user and owner passwords, and disable
+// all document permissions, then save the protected file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,14 +25,13 @@ class Program
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
+            // Load the source PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Forbid all permissions by specifying no permission flags
-                Permissions perms = (Permissions)0; // equivalent to "no permissions"
+                // No permissions granted – forbid all operations
+                Permissions perms = (Permissions)0; // equivalent to "no privileges"
 
-                // Encrypt with user password "beta", owner password "gamma",
-                // RC4x128 algorithm, and the defined permissions
+                // Encrypt with RC4 128‑bit, user password "beta", owner password "gamma"
                 doc.Encrypt("beta", "gamma", perms, CryptoAlgorithm.RC4x128);
 
                 // Save the encrypted PDF

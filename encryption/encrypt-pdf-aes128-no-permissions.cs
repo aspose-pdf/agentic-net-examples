@@ -1,52 +1,40 @@
-// Encrypt PDF with AES‑128 and No Permissions
+// Open a PDF with user password "user5", then encrypt it using AESx128 without setting any
+// privileges, and save as "user5AES.pdf".
 //
-// Shows how to open a PDF protected with a user password, apply AES‑128 encryption with no
-// permissions, and save the encrypted file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Security;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "user5AES.pdf";
-        const string userPassword = "user5";
+        const string inputPath = "input.pdf";          // path to the source PDF
+        const string outputPath = "user5AES.pdf";      // encrypted output file
+        const string userPassword = "user5";           // password to open the source PDF
+        const string ownerPassword = "";               // owner password (can be empty)
 
+        // Verify the source file exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // Open the PDF with the user password inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath, userPassword))
         {
-            // Open the PDF with the provided user password
-            using (Document doc = new Document(inputPath, userPassword))
-            {
-                // No privileges: set permissions to zero (none)
-                Permissions perms = (Permissions)0; // use Permissions.None if available
+            // No special permissions – use a zero value of the Permissions enum
+            Permissions noPermissions = (Permissions)0;
+            doc.Encrypt(userPassword, ownerPassword, noPermissions, CryptoAlgorithm.AESx128);
 
-                // Encrypt using AES 128-bit; owner password left empty
-                doc.Encrypt(userPassword, string.Empty, perms, CryptoAlgorithm.AESx128);
+            // Save the encrypted PDF
+            doc.Save(outputPath);
+        }
 
-                // Save the encrypted PDF
-                doc.Save(outputPath);
-            }
-
-            Console.WriteLine($"Encrypted PDF saved as '{outputPath}'.");
-        }
-        catch (InvalidPasswordException ex)
-        {
-            Console.Error.WriteLine($"Invalid password: {ex.Message}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Encrypted PDF saved as '{outputPath}'.");
     }
 }

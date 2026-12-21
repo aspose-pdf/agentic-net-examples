@@ -1,91 +1,56 @@
-// Change PDF Passwords Using Aspose.Pdf
+// Change passwords of PDF encrypted with Document.Encrypt by opening with owner password, calling
+// Document.ChangePasswords, then save.
 //
-// Demonstrates encrypting a PDF with initial user/owner passwords, then opening it with the owner
-// password to change to new passwords and re‑save the document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
         // Paths
-        const string originalPdfPath = "original.pdf";
-        const string encryptedPdfPath = "encrypted.pdf";
-        const string reencryptedPdfPath = "reencrypted.pdf";
+        const string inputPath  = "encrypted_input.pdf";
+        const string outputPath = "reencrypted_output.pdf";
 
-        // Initial passwords
-        const string initialUserPassword = "user123";
-        const string initialOwnerPassword = "owner123";
+        // Existing owner password (used to open the document)
+        const string currentOwnerPassword = "oldOwnerPass";
 
-        // New passwords
-        const string newUserPassword = "newUser456";
-        const string newOwnerPassword = "newOwner456";
+        // New passwords to set
+        const string newUserPassword  = "newUserPass";
+        const string newOwnerPassword = "newOwnerPass";
 
-        // Ensure the source PDF exists
-        if (!File.Exists(originalPdfPath))
+        // Verify input file exists
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {originalPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // -----------------------------------------------------------------
-        // 1. Encrypt the original PDF with the initial passwords
-        // -----------------------------------------------------------------
         try
         {
-            using (Document doc = new Document(originalPdfPath))
+            // Open the encrypted PDF with the owner password
+            using (Document doc = new Document(inputPath, currentOwnerPassword))
             {
-                // Define permissions (example: allow printing and content extraction)
-                Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
+                // Change the user and owner passwords.
+                // The third argument is the new permission (owner) password; passing the same owner password is sufficient.
+                doc.ChangePasswords(newUserPassword, newOwnerPassword, newOwnerPassword);
 
-                // Encrypt using AES-256
-                doc.Encrypt(initialUserPassword,
-                            initialOwnerPassword,
-                            perms,
-                            CryptoAlgorithm.AESx256);
-
-                // Save the encrypted PDF
-                doc.Save(encryptedPdfPath);
+                // Save the PDF with the new passwords
+                doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Encrypted PDF saved to '{encryptedPdfPath}'.");
+            Console.WriteLine($"Password change completed. Saved to '{outputPath}'.");
+        }
+        catch (InvalidPasswordException ex)
+        {
+            Console.Error.WriteLine($"Invalid password: {ex.Message}");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Encryption failed: {ex.Message}");
-            return;
-        }
-
-        // -----------------------------------------------------------------
-        // 2. Open the encrypted PDF with the owner password and change passwords
-        // -----------------------------------------------------------------
-        try
-        {
-            // Open using the owner password (owner password can open the document regardless of restrictions)
-            using (Document encryptedDoc = new Document(encryptedPdfPath, initialOwnerPassword))
-            {
-                // Re‑encrypt the document with the new passwords. The same permissions and algorithm are used as in step 1.
-                Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
-                encryptedDoc.Encrypt(newUserPassword,
-                                      newOwnerPassword,
-                                      perms,
-                                      CryptoAlgorithm.AESx256);
-
-                // Save the PDF with updated passwords
-                encryptedDoc.Save(reencryptedPdfPath);
-            }
-
-            Console.WriteLine($"PDF with updated passwords saved to '{reencryptedPdfPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Password change failed: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

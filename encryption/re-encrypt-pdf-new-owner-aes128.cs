@@ -1,9 +1,9 @@
 // Re‑encrypt PDF with New Owner Password (AES‑128)
 //
-// Opens an existing password‑protected PDF, changes the owner password while keeping the user
-// password, applies AES‑128 encryption and saves the result.
+// Opens an existing password‑protected PDF, changes the owner password using AES‑128 encryption,
+// and saves the re‑encrypted file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,9 +13,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPath      = "input.pdf";
-        const string outputPath     = "reEncryptDiffOwner.pdf";
-        const string userPassword   = "userOld2";
+        const string inputPath = "input.pdf";
+        const string outputPath = "reEncryptDiffOwner.pdf";
+        const string userPassword = "userOld2";
         const string newOwnerPassword = "ownerNew2";
 
         if (!File.Exists(inputPath))
@@ -26,14 +26,13 @@ class Program
 
         try
         {
-            // Open the existing PDF using the current user password
+            // Open the existing PDF with its current user password
             using (Document doc = new Document(inputPath, userPassword))
             {
-                // Define desired permissions (example: allow printing and content extraction)
+                // Set desired permissions (example: allow printing and content extraction)
                 Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
 
-                // Re‑encrypt the document with the same user password, a new owner password,
-                // and AES‑128 encryption algorithm
+                // Re‑encrypt with a new owner password using AES‑128 encryption
                 doc.Encrypt(userPassword, newOwnerPassword, perms, CryptoAlgorithm.AESx128);
 
                 // Save the re‑encrypted PDF

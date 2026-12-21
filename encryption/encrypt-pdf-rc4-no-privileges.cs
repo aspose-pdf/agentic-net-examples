@@ -1,13 +1,14 @@
-// Encrypt PDF with RC4 128-bit and No Restrictions
+// Encrypt PDF with RC4 128-bit without Changing Permissions
 //
-// Demonstrates how to encrypt a PDF using RC4 128‑bit with user and owner passwords while granting
-// all permissions, then saving the encrypted file.
+// Shows how to load a PDF, apply RC4 128‑bit encryption with user and owner passwords while keeping
+// default permissions, and save the encrypted file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Security;
 
 class Program
 {
@@ -26,19 +27,21 @@ class Program
 
         try
         {
+            // Load the PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Allow all permissions (no restriction) by combining all available flags
-                Permissions perms = Permissions.PrintDocument |
-                                    Permissions.ModifyContent |
-                                    Permissions.ExtractContent |
-                                    Permissions.ModifyTextAnnotations |
-                                    Permissions.FillForm |
-                                    Permissions.ExtractContentWithDisabilities |
-                                    Permissions.AssembleDocument |
-                                    Permissions.PrintingQuality;
+                // Combine all permission flags to keep default privileges (full access)
+                Permissions perms =
+                    Permissions.PrintDocument |
+                    Permissions.ModifyContent |
+                    Permissions.ExtractContent |
+                    Permissions.ModifyTextAnnotations |
+                    Permissions.FillForm |
+                    Permissions.ExtractContentWithDisabilities |
+                    Permissions.AssembleDocument |
+                    Permissions.PrintingQuality;
 
-                // Encrypt with RC4 128‑bit algorithm
+                // Encrypt using RC4 with a 128‑bit key
                 doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.RC4x128);
 
                 // Save the encrypted PDF

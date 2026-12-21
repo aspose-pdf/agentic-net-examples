@@ -1,13 +1,10 @@
-// Create PDF with No Permissions and RC4 128-bit Encryption
+// Create a DocumentPrivilege forbidding all rights, encrypt PDF with user "u2" and owner "o2"
+// RC4x128, then save as "privForbidAll.pdf".
 //
-// Demonstrates creating an empty PDF, applying RC4 128‑bit encryption with user and owner
-// passwords, forbidding all permissions, and saving the document.
-//
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using Aspose.Pdf;
-using Aspose.Pdf.Security;
 
 class Program
 {
@@ -15,17 +12,20 @@ class Program
     {
         const string outputPath = "privForbidAll.pdf";
 
-        // Create a new empty PDF document
+        // Create a new PDF document
         using (Document doc = new Document())
         {
-            // Encrypt with user password "u2", owner password "o2", RC4x128 and no permissions (all rights forbidden)
-            Permissions perms = (Permissions)0; // equivalent to "no permissions"
-            doc.Encrypt("u2", "o2", perms, CryptoAlgorithm.RC4x128);
+            // Add a blank page (optional, ensures the PDF is not empty)
+            doc.Pages.Add();
+
+            // Encrypt with user password "u2", owner password "o2", no permissions, RC4x128
+            Permissions noPermissions = (Permissions)0; // no rights granted
+            doc.Encrypt("u2", "o2", noPermissions, CryptoAlgorithm.RC4x128);
 
             // Save the encrypted PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Encrypted PDF saved to '{outputPath}'.");
     }
 }

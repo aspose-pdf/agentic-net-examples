@@ -1,9 +1,9 @@
 // Encrypt PDF with AES‑128 and Screen Reader Permission
 //
-// Loads a PDF, encrypts it using AES‑128 with user and owner passwords, enables the screen‑reader
-// permission, and saves the encrypted document.
+// The example loads a PDF, applies password protection using AES‑128 encryption, enables the
+// screen‑reader permission while denying other actions, and saves the encrypted document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,13 +27,12 @@ class Program
 
         try
         {
-            // Load the PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Allow screen readers (accessibility) while denying other permissions
+                // Allow screen readers (accessibility) while other permissions remain denied
                 Permissions perms = Permissions.ExtractContentWithDisabilities;
 
-                // Encrypt the document with AES‑128 algorithm
+                // Encrypt using AES 128‑bit algorithm
                 doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.AESx128);
 
                 // Save the encrypted PDF
