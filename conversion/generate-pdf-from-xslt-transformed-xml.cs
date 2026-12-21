@@ -1,9 +1,9 @@
-// Generate PDF from XSLT-transformed XML using Aspose.Pdf
+// Transform XML with XSLT and Convert to PDF using Aspose.Pdf
 //
-// Loads an XML file, applies an XSLT stylesheet to transform it, then binds the resulting XML to an
-// Aspose.Pdf Document and saves it as a PDF.
+// Demonstrates how to apply an XSLT stylesheet to an XML file, then load the transformed XML into
+// an Aspose.Pdf Document and save it as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,41 +15,70 @@ class Program
 {
     static void Main()
     {
-        const string xmlInputPath = "source.xml";
+        const string sourceXmlPath = "source.xml";
         const string xsltPath = "transform.xslt";
-        const string pdfOutputPath = "output.pdf";
+        const string transformedXmlPath = "transformed.xml";
+        const string outputPdfPath = "output.pdf";
 
-        // Verify input files exist
-        if (!File.Exists(xmlInputPath))
+        // Verify that the required files exist
+        if (!File.Exists(sourceXmlPath))
         {
-            Console.Error.WriteLine($"XML file not found: {xmlInputPath}");
+            Console.Error.WriteLine($"Source XML not found: {sourceXmlPath}");
             return;
         }
         if (!File.Exists(xsltPath))
         {
-            Console.Error.WriteLine($"XSLT file not found: {xsltPath}");
+            Console.Error.WriteLine($"XSLT stylesheet not found: {xsltPath}");
             return;
         }
 
+        // -------------------------------------------------
         // Transform the source XML using the XSLT stylesheet
-        string transformedXml;
-        var xslt = new XslCompiledTransform();
-        xslt.Load(xsltPath);
-        using (var stringWriter = new StringWriter())
-        using (var xmlReader = XmlReader.Create(xmlInputPath))
+        // -------------------------------------------------
+        try
         {
-            xslt.Transform(xmlReader, null, stringWriter);
-            transformedXml = stringWriter.ToString();
+            XslCompiledTransform xslt = new XslCompiledTransform();
+            xslt.Load(xsltPath);
+
+            using (XmlReader sourceReader = XmlReader.Create(sourceXmlPath))
+            using (XmlWriter resultWriter = XmlWriter.Create(transformedXmlPath, xslt.OutputSettings))
+            {
+                xslt.Transform(sourceReader, resultWriter);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"XSLT transformation failed: {ex.Message}");
+            return;
         }
 
-        // Create a PDF document, bind the XML string, and save the result
-        using (var pdfDoc = new Document())
+        // -------------------------------------------------
+        // Load the transformed XML into an Aspose.Pdf Document
+        // -------------------------------------------------
+        try
         {
-            // BindXml expects the XML content as a string, not an XmlDocument
-            pdfDoc.BindXml(transformedXml);
-            pdfDoc.Save(pdfOutputPath);
-        }
+            // XmlLoadOptions tells Aspose.Pdf to interpret the input as XML
+            XmlLoadOptions loadOptions = new XmlLoadOptions();
 
-        Console.WriteLine($"PDF successfully saved to '{pdfOutputPath}'.");
+            using (Document pdfDoc = new Document(transformedXmlPath, loadOptions))
+            {
+                // Save the document as a PDF file
+                pdfDoc.Save(outputPdfPath);
+            }
+
+            Console.WriteLine($"PDF successfully saved to '{outputPdfPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"PDF creation failed: {ex.Message}");
+        }
+        finally
+        {
+            // Optional cleanup of the intermediate XML file
+            if (File.Exists(transformedXmlPath))
+            {
+                try { File.Delete(transformedXmlPath); } catch { }
+            }
+        }
     }
 }

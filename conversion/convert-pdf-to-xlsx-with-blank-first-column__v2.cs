@@ -1,13 +1,13 @@
-// Convert PDF to XLSX with Blank First Column
+// Convert PDF to XLSX with a Blank First Column
 //
-// Demonstrates how to convert a PDF document to an XLSX workbook while inserting an empty column at
-// the beginning of the sheet using Aspose.Pdf.
+// Demonstrates how to convert a PDF file to an XLSX workbook using Aspose.Pdf while inserting an
+// empty column at the beginning of each sheet.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // All SaveOptions subclasses are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
@@ -22,20 +22,29 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            // Configure ExcelSaveOptions: set format to XLSX and enable blank column insertion
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            // Load the source PDF
+            using (Document pdfDoc = new Document(inputPath))
             {
-                Format = ExcelSaveOptions.ExcelFormat.XLSX,
-                InsertBlankColumnAtFirst = true
-            };
+                // Configure Excel save options
+                ExcelSaveOptions excelOpts = new ExcelSaveOptions
+                {
+                    // Ensure the output format is XLSX
+                    Format = ExcelSaveOptions.ExcelFormat.XLSX,
+                    // Insert a blank column at the beginning of each sheet
+                    InsertBlankColumnAtFirst = true
+                };
 
-            // Save the PDF as an Excel workbook using the configured options
-            pdfDoc.Save(outputPath, excelOpts);
+                // Save the PDF as an XLSX file using the specified options
+                pdfDoc.Save(outputPath, excelOpts);
+            }
+
+            Console.WriteLine($"Conversion completed: {outputPath}");
         }
-
-        Console.WriteLine($"Conversion completed: {outputPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
     }
 }

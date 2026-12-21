@@ -1,9 +1,9 @@
-// Convert PDF to PDF/X-3 Format
+// Convert PDF to PDF/X-3 and Save
 //
-// The example loads a PDF file, converts it to PDF/X-3 format using Aspose.Pdf's Convert method,
-// and saves the resulting document to an output directory.
+// Loads a PDF file, converts it to PDF/X-3 format using Aspose.Pdf's Convert method, and saves the
+// converted document to a specified output directory.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,7 +24,6 @@ class Program
             return;
         }
 
-        // Ensure the output directory exists
         Directory.CreateDirectory(outputDirectory);
         string outputPath = Path.Combine(outputDirectory, outputFileName);
 
@@ -33,7 +32,7 @@ class Program
             // Load the source PDF
             using (Document doc = new Document(inputPath))
             {
-                // Convert the document to PDF/X-3 format; log conversion details
+                // Convert the document to PDF/X-3 format
                 doc.Convert(logPath, PdfFormat.PDF_X_3, ConvertErrorAction.Delete);
 
                 // Save the converted PDF/X-3 document

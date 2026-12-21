@@ -1,9 +1,9 @@
-// Convert PDF Page 27 to PNG with Comic Sans MS Fallback
+// Convert PDF Page 27 to PNG with Comic Sans Substitution
 //
-// Loads a PDF, substitutes missing fonts with Comic Sans MS, and renders the 27th page to a 200 DPI
-// PNG image.
+// Loads a PDF, substitutes missing fonts with Comic Sans MS, and renders the 27th page to a PNG
+// image at 200 DPI.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,44 +15,41 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "page27.png";
+        const string inputPdf = "input.pdf";
+        const string outputPng = "page27.png";
 
-        // Verify input file exists
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Register Comic Sans MS as a fallback for any missing font
-        // The asterisk (*) means "any font that cannot be found".
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Comic Sans MS"));
+        // Substitute missing fonts with Comic Sans MS.
+        // SimpleFontSubstitution maps a source font name to a target font name.
+        // Adding a few common source fonts ensures Comic Sans MS is used when the original font cannot be found.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Comic Sans MS"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times-Roman", "Comic Sans MS"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Comic Sans MS"));
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // Ensure the document contains at least 27 pages (Aspose.Pdf uses 1‑based indexing)
-            if (doc.Pages.Count < 27)
+            // Aspose.Pdf uses 1‑based page indexing.
+            if (pdfDoc.Pages.Count < 27)
             {
-                Console.Error.WriteLine("The document has fewer than 27 pages.");
+                Console.Error.WriteLine("The PDF has fewer than 27 pages.");
                 return;
             }
 
-            // Retrieve the 27th page
-            Page page = doc.Pages[27];
+            // Create a PNG device with a resolution of 200 DPI.
+            var pngDevice = new PngDevice(new Resolution(200));
 
-            // Create a PNG device with a resolution of 200 DPI
-            Resolution resolution = new Resolution(200);
-            PngDevice pngDevice = new PngDevice(resolution);
-
-            // Render the page to PNG and write to the output file
-            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
+            // Render page 27 to a PNG file.
+            using (FileStream imageStream = new FileStream(outputPng, FileMode.Create, FileAccess.Write))
             {
-                pngDevice.Process(page, imageStream);
+                pngDevice.Process(pdfDoc.Pages[27], imageStream);
             }
         }
 
-        Console.WriteLine($"Page 27 has been saved as PNG to '{outputPath}'.");
+        Console.WriteLine($"Page 27 has been saved as PNG to '{outputPng}'.");
     }
 }

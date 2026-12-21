@@ -1,13 +1,13 @@
 // Convert PDF to XLSX with Minimized Worksheets
 //
-// Demonstrates how to convert a PDF document to an XLSX file while minimizing the number of
-// generated worksheets using Aspose.Pdf's ExcelSaveOptions.
+// Demonstrates converting a PDF document to an XLSX spreadsheet using Aspose.Pdf while enabling the
+// MinimizeTheNumberOfWorksheets option to reduce the number of generated worksheets.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // All SaveOptions, including ExcelSaveOptions, are in this namespace
+using Aspose.Pdf; // All SaveOptions subclasses are in this namespace
 
 class Program
 {
@@ -16,23 +16,27 @@ class Program
         const string inputPath  = "specifications.pdf";
         const string outputPath = "specifications_min.xlsx";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Configure Excel save options: minimize worksheets and enforce XLSX format
-        ExcelSaveOptions excelOpts = new ExcelSaveOptions
+        // Load the PDF and convert it to XLSX with minimized worksheets
+        using (Document pdfDoc = new Document(inputPath))
         {
-            MinimizeTheNumberOfWorksheets = true,
-            Format = ExcelSaveOptions.ExcelFormat.XLSX
-        };
+            // Configure Excel save options
+            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            {
+                // Ensure the output format is XLSX
+                Format = ExcelSaveOptions.ExcelFormat.XLSX,
+                // Combine tables into as few worksheets as possible
+                MinimizeTheNumberOfWorksheets = true
+            };
 
-        // Load the PDF and save it as an Excel file using the options above
-        using (Document doc = new Document(inputPath))
-        {
-            doc.Save(outputPath, excelOpts);
+            // Save the document using the explicit options (required for non‑PDF formats)
+            pdfDoc.Save(outputPath, excelOpts);
         }
 
         Console.WriteLine($"Conversion completed: {outputPath}");

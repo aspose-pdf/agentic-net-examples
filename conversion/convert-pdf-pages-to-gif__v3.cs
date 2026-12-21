@@ -1,9 +1,10 @@
-// Convert PDF Pages to GIF Images with Original Dimensions
+// Convert PDF Pages to GIF Images While Preserving Original Size
 //
-// Demonstrates how to render each page of a PDF as a GIF image while preserving the page's original
-// size by using a 72 DPI resolution.
+// The example loads a PDF, iterates through each page, calculates pixel dimensions based on the
+// page size and a chosen DPI, and saves each page as a GIF image with the same dimensions as the
+// original PDF page.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,37 +15,53 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string inputPdfPath = "input.pdf";
         const string outputFolder = "GifPages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
+        // Ensure output directory exists
         Directory.CreateDirectory(outputFolder);
 
         // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdf))
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Pages are 1‑based in Aspose.Pdf
-            for (int i = 1; i <= pdfDoc.Pages.Count; i++)
+            // Aspose.Pdf uses 1‑based page indexing
+            for (int pageIndex = 1; pageIndex <= pdfDoc.Pages.Count; pageIndex++)
             {
-                // Preserve original page size by using a 72 DPI resolution.
-                // At 72 DPI, one PDF point (1/72 inch) maps to one pixel, so the
-                // rendered image keeps the exact width/height of the page.
-                var resolution = new Resolution(72);
-                var gifDevice = new GifDevice(resolution);
+                Page page = pdfDoc.Pages[pageIndex];
 
-                string outPath = Path.Combine(outputFolder, $"page_{i}.gif");
-                using (FileStream imageStream = new FileStream(outPath, FileMode.Create))
+                // Original page size in points (1 point = 1/72 inch)
+                double pageWidthPt = page.PageInfo.Width;
+                double pageHeightPt = page.PageInfo.Height;
+
+                // Choose a resolution (dots per inch). Higher values give higher quality.
+                const int resolutionDpi = 96;
+
+                // Convert page size from points to pixels at the chosen resolution
+                int pixelWidth = (int)Math.Ceiling(pageWidthPt * resolutionDpi / 72.0);
+                int pixelHeight = (int)Math.Ceiling(pageHeightPt * resolutionDpi / 72.0);
+
+                // Create a GIF device with the calculated dimensions and resolution.
+                // Devices are concrete but do NOT implement IDisposable, so we do NOT wrap them in a using block.
+                var gifDevice = new GifDevice(pixelWidth, pixelHeight, new Resolution(resolutionDpi));
+
+                string outputImagePath = Path.Combine(outputFolder, $"Page_{pageIndex}.gif");
+
+                // Write the image to a file stream (the stream must be disposed).
+                using (FileStream imageStream = new FileStream(outputImagePath, FileMode.Create))
                 {
-                    gifDevice.Process(pdfDoc.Pages[i], imageStream);
+                    gifDevice.Process(page, imageStream);
                 }
 
-                Console.WriteLine($"Saved page {i} as GIF → {outPath}");
+                Console.WriteLine($"Saved page {pageIndex} as GIF: {outputImagePath}");
             }
         }
+
+        Console.WriteLine("PDF to GIF conversion completed.");
     }
 }

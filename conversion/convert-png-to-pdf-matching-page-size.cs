@@ -1,12 +1,13 @@
-// Convert PNG Image to PDF with Matching Page Size
+// Convert PNG to PDF with Matching Page Size
 //
-// Demonstrates loading a PNG file, calculating its size in points, creating a PDF page that matches
-// those dimensions, and inserting the image to fill the page using Aspose.Pdf.
+// Shows how to load a PNG, compute its size and DPI, set the PDF page dimensions to match, and
+// embed the image while preserving resolution using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing; // for reading PNG dimensions
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;
 
@@ -17,52 +18,45 @@ class Program
         const string pngPath = "image.png";
         const string pdfPath = "output.pdf";
 
-        // Verify the PNG file exists
         if (!File.Exists(pngPath))
         {
-            Console.Error.WriteLine($"File not found: {pngPath}");
+            Console.Error.WriteLine($"Input file not found: {pngPath}");
             return;
         }
 
-        // Obtain image dimensions using System.Drawing.Image (width/height in points)
-        double imgWidth;
-        double imgHeight;
-        // Fully qualify System.Drawing.Image to avoid ambiguity with Aspose.Pdf.Image
-        using (System.Drawing.Image sysImg = System.Drawing.Image.FromFile(pngPath))
+        // Load the PNG with System.Drawing to obtain its pixel size and DPI.
+        using (var bitmap = new Bitmap(pngPath))
         {
-            // Convert pixels to points (1 point = 1/72 inch)
-            imgWidth  = sysImg.Width  * 72.0 / sysImg.HorizontalResolution;
-            imgHeight = sysImg.Height * 72.0 / sysImg.VerticalResolution;
-        }
+            // Convert pixel dimensions to points (1 point = 1/72 inch).
+            double imgWidthPoints  = bitmap.Width  * 72.0 / bitmap.HorizontalResolution;
+            double imgHeightPoints = bitmap.Height * 72.0 / bitmap.VerticalResolution;
 
-        // Create a new PDF document and ensure deterministic disposal
-        using (Document pdfDoc = new Document())
-        {
-            // Add a blank page
-            Page page = pdfDoc.Pages.Add();
-
-            // Match the page size to the image dimensions
-            page.PageInfo.Width  = imgWidth;
-            page.PageInfo.Height = imgHeight;
-
-            // Create an Aspose.Pdf.Image paragraph and size it to fill the page
-            // Fully qualify Aspose.Pdf.Image to avoid ambiguity with System.Drawing.Image
-            Aspose.Pdf.Image pdfImg = new Aspose.Pdf.Image
+            // Create a new PDF document.
+            using (Document pdfDoc = new Document())
             {
-                File = pngPath,
-                FixWidth = imgWidth,
-                FixHeight = imgHeight,
-                // Ensure the image occupies the whole page as a block element
-                IsInLineParagraph = false
-            };
+                // Add a blank page.
+                Page page = pdfDoc.Pages.Add();
 
-            // Add the image to the page at the origin (0,0)
-            page.Paragraphs.Add(pdfImg);
+                // Set the page size to match the image size (in points).
+                page.PageInfo.Width  = imgWidthPoints;
+                page.PageInfo.Height = imgHeightPoints;
 
-            // Save the result as a PDF
-            pdfDoc.Save(pdfPath);
+                // Add the image to the page.  FixWidth/FixHeight are also expressed in points.
+                Aspose.Pdf.Image img = new Aspose.Pdf.Image
+                {
+                    File      = pngPath,
+                    FixWidth  = imgWidthPoints,
+                    FixHeight = imgHeightPoints,
+                    // Preserve the original DPI when rendering.
+                    IsApplyResolution = true
+                };
+                page.Paragraphs.Add(img);
+
+                // Save the PDF.
+                pdfDoc.Save(pdfPath);
+            }
         }
 
-        Console.WriteLine($"PNG successfully converted to PDF: {pdfPath}");
+        Console.WriteLine($"PNG converted to PDF: {pdfPath}");
     }
 }

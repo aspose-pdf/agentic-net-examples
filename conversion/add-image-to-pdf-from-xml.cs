@@ -1,21 +1,22 @@
 // Add Image to PDF Loaded from XML
 //
-// Demonstrates loading a PDF structure from an XML file, inserting an image onto the first page,
-// and saving the result as a PDF using Aspose.Pdf.
+// Loads a PDF represented as an XML file, inserts an image from a file onto the first page, and
+// saves the modified document as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Text; // for any text‑related classes if needed
 
 class Program
 {
     static void Main()
     {
-        const string xmlPath   = "input.xml";
-        const string imagePath = "image.jpg";
-        const string outputPdf = "output.pdf";
+        const string xmlPath   = "input.xml";   // source XML representing a PDF
+        const string imagePath = "picture.jpg"; // image file to embed
+        const string pdfPath   = "output.pdf";  // result PDF file
 
         if (!File.Exists(xmlPath))
         {
@@ -29,26 +30,30 @@ class Program
             return;
         }
 
-        // Load PDF structure from the XML file
+        // Load the XML as a PDF document using XmlLoadOptions
         XmlLoadOptions loadOptions = new XmlLoadOptions();
         using (Document doc = new Document(xmlPath, loadOptions))
         {
-            // Ensure there is at least one page to add the image to
+            // Ensure the document has at least one page
             if (doc.Pages.Count == 0)
                 doc.Pages.Add();
 
-            // Add the image to the first page
+            // Get the first page (1‑based indexing)
             Page page = doc.Pages[1];
+
+            // Create an Image object and bind it to the file path
             Image img = new Image
             {
-                ImageStream = new FileStream(imagePath, FileMode.Open, FileAccess.Read)
+                File = imagePath // use File (or ImageStream) – ImageInfo does not exist in core API
             };
+
+            // Add the image to the page's paragraph collection
             page.Paragraphs.Add(img);
 
             // Save the modified document as PDF
-            doc.Save(outputPdf);
+            doc.Save(pdfPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPdf}'.");
+        Console.WriteLine($"PDF saved to '{pdfPath}'.");
     }
 }

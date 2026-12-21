@@ -1,9 +1,9 @@
-// Convert PDF to PDF/A with Aspose.Pdf
+// Convert PDF to PDF/A‑1b
 //
-// Loads a PDF file, converts it to PDF/A‑1B format (optionally optimizing file size), and saves the
-// resulting PDF/A document.
+// Demonstrates loading a PDF with Aspose.Pdf, converting it to PDF/A‑1b using
+// PdfFormatConversionOptions, and saving the resulting PDF/A file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,6 +15,7 @@ class Program
     {
         const string inputPath  = "input.pdf";
         const string outputPath = "output_pdfa.pdf";
+        const string logPath    = "conversion_log.xml";
 
         if (!File.Exists(inputPath))
         {
@@ -22,24 +23,30 @@ class Program
             return;
         }
 
-        // Load the source PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Configure conversion to PDF/A‑1B
-            PdfFormatConversionOptions conversionOptions = new PdfFormatConversionOptions(PdfFormat.PDF_A_1B)
+            // Load the source PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Optional: enable file size optimization
-                OptimizeFileSize = true
-                // No PuaSymbolsProcessingStrategy needed unless specific handling is required
-            };
+                // Configure conversion to PDF/A‑1b; OptimizeFileSize is optional
+                PdfFormatConversionOptions options = new PdfFormatConversionOptions(PdfFormat.PDF_A_1B)
+                {
+                    OptimizeFileSize = true
+                    // If needed, set PuaSymbolsProcessingStrategy here
+                };
 
-            // Perform the conversion
-            doc.Convert(conversionOptions);
+                // Perform the conversion
+                doc.Convert(options);
 
-            // Save the resulting PDF/A document
-            doc.Save(outputPath);
+                // Save the resulting PDF/A document
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"PDF/A file saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF/A file saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

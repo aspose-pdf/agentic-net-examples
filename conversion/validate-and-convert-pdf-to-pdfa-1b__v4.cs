@@ -1,9 +1,9 @@
-// Validate and Convert PDF to PDF/A‑1b with Font Substitution
+// Validate PDF and Convert to PDF/A‑1b with Font Substitution
 //
-// The example loads a PDF, validates it against PDF/A‑1b, registers a simple font substitution,
-// converts the document to PDF/A‑1b handling conversion errors, and saves the result.
+// The example loads a PDF, registers a fallback font, validates the document, converts it to
+// PDF/A‑1b while skipping problematic objects, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,8 +16,8 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output_pdfa1b.pdf";
-        const string validationReportPath = "validation_report.xml";
-        const string conversionLogPath = "conversion_log.xml";
+        const string validationReport = "validation_report.xml";
+        const string conversionLog = "conversion_log.xml";
 
         if (!File.Exists(inputPath))
         {
@@ -25,48 +25,23 @@ class Program
             return;
         }
 
-        try
+        // Register a fallback font for any missing fonts
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
+
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
-            {
-                // -----------------------------------------------------------------
-                // 1. Validate the PDF and write an XML validation report.
-                //    The overload Validate(string, PdfFormat) writes the report and
-                //    returns true when the document already conforms to the requested
-                //    PDF/A format.
-                // -----------------------------------------------------------------
-                bool alreadyConforms = doc.Validate(validationReportPath, PdfFormat.PDF_A_1B);
-                Console.WriteLine($"Already PDF/A‑1b: {alreadyConforms}");
+            // Validate the document (writes an XML report). The overload requires an output file and a format.
+            bool isValid = doc.Validate(validationReport, PdfFormat.PDF_UA_1);
+            Console.WriteLine($"Validation result: {(isValid ? "conformant" : "non‑conformant")}, report saved to {validationReport}");
 
-                // -----------------------------------------------------------------
-                // 2. Register a simple font substitution – any missing font will be
-                //    replaced with Arial.
-                // -----------------------------------------------------------------
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
+            // Convert to PDF/A‑1b. Use the overload that accepts a log file, target format and error‑handling action.
+            // ConvertErrorAction.Skip does not exist in older versions; Delete is universally available and skips problematic objects.
+            doc.Convert(conversionLog, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
 
-                // -----------------------------------------------------------------
-                // 3. Convert to PDF/A‑1b.  Use ConvertErrorAction.Skip when the enum
-                //    member exists; otherwise fall back to Delete (compatible with older
-                //    Aspose.PDF versions).
-                // -----------------------------------------------------------------
-#if CONVERT_ERROR_ACTION_SKIP_AVAILABLE
-                doc.Convert(conversionLogPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Skip);
-#else
-                doc.Convert(conversionLogPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
-#endif
-
-                // -----------------------------------------------------------------
-                // 4. Save the converted PDF/A‑1b document.
-                // -----------------------------------------------------------------
-                doc.Save(outputPath);
-            }
-
-            Console.WriteLine($"PDF/A‑1b saved to '{outputPath}'.");
+            // Save the converted PDF/A‑1b file
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF/A‑1b saved to '{outputPath}'.");
     }
 }

@@ -1,13 +1,13 @@
 // Convert PDF to DOCX with Custom Horizontal Proximity
 //
-// Shows how to convert a local PDF file to DOCX using Aspose.Pdf's DocSaveOptions, specifying the
-// DocX format and adjusting the RelativeHorizontalProximity setting.
+// Demonstrates converting a local PDF file to DOCX using Aspose.Pdf's DocSaveOptions, setting the
+// output format to DOCX and adjusting the RelativeHorizontalProximity to 0.8.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf; // All SaveOptions subclasses are in this namespace
 
 class Program
 {
@@ -16,35 +16,29 @@ class Program
         const string inputPdfPath = "input.pdf";
         const string outputDocxPath = "output.docx";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPdfPath}");
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal.
-            using (Document pdfDoc = new Document(inputPdfPath))
+            // Configure DOCX save options
+            DocSaveOptions docOptions = new DocSaveOptions
             {
-                // Configure DOCX save options. All SaveOptions classes reside in Aspose.Pdf namespace.
-                DocSaveOptions docxOptions = new DocSaveOptions
-                {
-                    // Specify the desired output format.
-                    Format = DocSaveOptions.DocFormat.DocX,
-                    // Adjust the proximity threshold for horizontal text grouping.
-                    RelativeHorizontalProximity = 0.8f // float literal (suffix 'f')
-                };
+                // Specify the desired output format (DOCX)
+                Format = DocSaveOptions.DocFormat.DocX,
+                // Adjust the proximity threshold for horizontal text grouping (float literal)
+                RelativeHorizontalProximity = 0.8f
+            };
 
-                // Save the PDF as DOCX using the explicit options.
-                pdfDoc.Save(outputDocxPath, docxOptions);
-            }
+            // Save the PDF as DOCX using the explicit options
+            pdfDoc.Save(outputDocxPath, docOptions);
+        }
 
-            Console.WriteLine($"Conversion completed: '{outputDocxPath}'");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
-        }
+        Console.WriteLine($"Conversion completed: '{outputDocxPath}'");
     }
 }

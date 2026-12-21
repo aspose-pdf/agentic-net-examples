@@ -1,9 +1,9 @@
-// Convert PDF Pages to PNG Images at 150 DPI
+// Export PDF Pages to PNG Images at 150 DPI
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate over its pages, render each page to a 150 DPI
-// PNG image, and save the images to a directory.
+// Demonstrates loading a PDF with Aspose.Pdf, iterating each page, and rasterizing them to 150‑DPI
+// PNG files saved in a specified directory.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,34 +14,57 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputFolder = "PagesAsPng";
+        const string inputPath = "input.pdf";
+        const string outputDir = "Pages";
 
-        if (!File.Exists(inputPdf))
+        // Verify input file exists
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdf))
+        try
         {
-            // Devices (e.g., PngDevice) are concrete but do NOT implement IDisposable.
-            // Create a single PNG device with 150 DPI resolution.
-            var pngDevice = new PngDevice(new Resolution(150));
-
-            // Aspose.Pdf uses 1‑based page indexing
-            for (int i = 1; i <= pdfDoc.Pages.Count; i++)
+            // Load PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                string outPath = Path.Combine(outputFolder, $"Page_{i}.png");
-                // Render the current page to PNG and save it
-                pngDevice.Process(pdfDoc.Pages[i], outPath);
-            }
-        }
+                // Define 150 DPI resolution for rasterization
+                Resolution resolution = new Resolution(150);
 
-        Console.WriteLine($"All pages have been saved as PNG files in '{outputFolder}'.");
+                // Create PNG device with the specified resolution
+                PngDevice pngDevice = new PngDevice(resolution);
+
+                // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
+                for (int i = 1; i <= doc.Pages.Count; i++)
+                {
+                    string outPath = Path.Combine(outputDir, $"page_{i}.png");
+
+                    // Save each page as a PNG file using a FileStream inside a using block
+                    using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                    {
+                        pngDevice.Process(doc.Pages[i], outStream);
+                    }
+                }
+            }
+
+            Console.WriteLine("All pages have been exported as PNG images.");
+        }
+        // PNG conversion relies on GDI+; handle Windows‑only limitation gracefully
+        catch (TypeInitializationException)
+        {
+            Console.WriteLine("PNG conversion requires Windows (GDI+). Operation skipped on this platform.");
+        }
+        catch (DllNotFoundException)
+        {
+            Console.WriteLine("GDI+ library not found. PNG conversion is Windows‑only.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

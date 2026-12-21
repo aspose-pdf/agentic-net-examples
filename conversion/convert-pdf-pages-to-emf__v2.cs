@@ -1,9 +1,9 @@
 // Convert PDF Pages to EMF Images
 //
-// Demonstrates rendering each page of a PDF document to separate EMF image files using Aspose.Pdf's
-// EmfDevice with a 200 DPI resolution.
+// Shows how to load a PDF, create an EmfDevice with a 200 DPI resolution, and save each page as an
+// individual EMF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,34 +14,41 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputFolder = "EmfPages";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document with deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // EmfDevice renders a page to EMF at the specified DPI (200)
-            // Devices are not disposable, so we instantiate it once and reuse it.
+            // EmfDevice is a concrete image device; it does NOT implement IDisposable.
+            // Create it once with the required resolution (200 DPI).
             var emfDevice = new EmfDevice(new Resolution(200));
 
-            // Aspose.Pdf uses 1‑based page indexing
-            for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
+            // Pages are 1‑based in Aspose.Pdf
+            for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
             {
-                string emfPath = Path.Combine(outputFolder, $"page_{pageNum}.emf");
+                // Build the output EMF file name for the current page
+                string emfPath = Path.Combine(outputFolder, $"Page_{pageNumber}.emf");
 
-                // Process the page and write the EMF file
-                emfDevice.Process(pdfDoc.Pages[pageNum], emfPath);
+                // Process the current page and write the EMF data to a file stream
+                using (FileStream fs = File.Create(emfPath))
+                {
+                    emfDevice.Process(pdfDoc.Pages[pageNumber], fs);
+                }
 
-                Console.WriteLine($"Saved page {pageNum} as EMF: {emfPath}");
+                Console.WriteLine($"Page {pageNumber} saved as EMF: {emfPath}");
             }
         }
+
+        Console.WriteLine("PDF to EMF conversion completed.");
     }
 }

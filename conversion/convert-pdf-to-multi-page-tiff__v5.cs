@@ -1,9 +1,9 @@
 // Convert PDF to Multi‑Page TIFF
 //
-// Shows how to load a PDF file and convert all its pages into a single multi‑page TIFF image using
-// Aspose.Pdf's TiffDevice with default resolution.
+// Demonstrates loading a PDF document and converting the entire file into a single multi‑page TIFF
+// image using Aspose.Pdf's TiffDevice with default settings.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,19 +19,19 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document; using ensures deterministic disposal
+        // Load the PDF document; using ensures deterministic disposal of the Document.
         using (Document pdfDoc = new Document(inputPath))
         {
-            // TiffDevice does NOT implement IDisposable, so instantiate without a using block.
-            // The constructor expects a Resolution (default 300 DPI is typical).
+            // TiffDevice does NOT implement IDisposable, so instantiate it without a using block.
+            // The first constructor argument is a Resolution, not a string.
             TiffDevice tiffDevice = new TiffDevice(new Resolution(300));
 
-            // Convert all pages of the PDF to a multi‑page TIFF.
-            // Use the overload that takes (Document, fromPage, toPage, outputPath).
+            // Convert the entire PDF to a multi‑page TIFF using the default settings.
+            // Process overload: Process(Document, fromPage, toPage, outputPath).
             tiffDevice.Process(pdfDoc, 1, pdfDoc.Pages.Count, outputPath);
         }
 

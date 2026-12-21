@@ -1,13 +1,13 @@
 // Convert PDF to Markdown without HTML Image Tags
 //
-// Demonstrates loading a PDF with Aspose.Pdf and saving it as a Markdown file while disabling the
-// generation of HTML <img> tags for embedded images.
+// Shows how to load a PDF using Aspose.Pdf and save it as a Markdown file while disabling the
+// generation of HTML <img> tags.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf;               // Core API and all SaveOptions subclasses are here
 
 class Program
 {
@@ -22,26 +22,19 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Configure Markdown saving options – set UseImageHtmlTag to false
+            MarkdownSaveOptions mdOptions = new MarkdownSaveOptions
             {
-                // Configure Markdown save options; disable HTML <img> tags for images
-                MarkdownSaveOptions mdOptions = new MarkdownSaveOptions
-                {
-                    UseImageHtmlTag = false
-                };
+                UseImageHtmlTag = false
+            };
 
-                // Save the document as Markdown using the explicit options
-                doc.Save(outputPath, mdOptions);
-            }
+            // Save as Markdown; passing the options ensures the correct format is used
+            doc.Save(outputPath, mdOptions);
+        }
 
-            Console.WriteLine($"PDF successfully saved as Markdown to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"PDF successfully saved as Markdown to '{outputPath}'.");
     }
 }

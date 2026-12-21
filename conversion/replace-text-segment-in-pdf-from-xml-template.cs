@@ -1,9 +1,9 @@
-// Replace Placeholder Text in PDF Loaded from XML Template
+// Update TextFragment in PDF from XML Template
 //
-// Loads an XML template as a PDF document, locates a text fragment with a specific placeholder,
-// replaces it with new content, and saves the modified PDF.
+// Loads an XML template as a PDF document, locates a TextFragment by its identifier, replaces its
+// text, and saves the modified document as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,7 +17,7 @@ class Program
     {
         const string xmlTemplatePath = "template.xml";
         const string outputPdfPath   = "output.pdf";
-        const string placeholderText = "segment1"; // the text placed in the template to be replaced
+        const string targetText      = "myTextId";          // Text of the fragment to modify
         const string newText         = "Updated text content";
 
         if (!File.Exists(xmlTemplatePath))
@@ -26,35 +26,42 @@ class Program
             return;
         }
 
-        // Load the XML template as a PDF document
-        XmlLoadOptions loadOptions = new XmlLoadOptions();
-        using (Document pdfDoc = new Document(xmlTemplatePath, loadOptions))
+        try
         {
-            // Extract all text fragments from the document
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber
+            // Load the XML template as a PDF document
+            using (Document doc = new Document(xmlTemplatePath, new XmlLoadOptions()))
             {
-                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-            };
-            pdfDoc.Pages.Accept(absorber);
+                TextFragment targetFragment = null;
 
-            // Find the fragment that contains the placeholder text
-            TextFragment fragment = absorber.TextFragments
-                                            .FirstOrDefault(tf => tf.Text?.Equals(placeholderText, StringComparison.Ordinal) == true);
+                // Search all pages for a TextFragment whose Text matches the target identifier
+                foreach (Page page in doc.Pages)
+                {
+                    targetFragment = page.Paragraphs
+                                         .OfType<TextFragment>()
+                                         .FirstOrDefault(tf => tf.Text != null &&
+                                                               tf.Text.Equals(targetText, StringComparison.Ordinal));
+                    if (targetFragment != null)
+                        break;
+                }
 
-            if (fragment != null)
-            {
-                fragment.Text = newText;
-                Console.WriteLine($"Replaced placeholder '{placeholderText}' with new text.");
+                if (targetFragment == null)
+                {
+                    Console.Error.WriteLine($"TextFragment with text '{targetText}' not found.");
+                }
+                else
+                {
+                    // Replace the fragment's content with the new text
+                    targetFragment.Text = newText;
+                }
+
+                // Save the modified document as PDF
+                doc.Save(outputPdfPath);
+                Console.WriteLine($"PDF saved to '{outputPdfPath}'.");
             }
-            else
-            {
-                Console.WriteLine($"TextFragment with placeholder '{placeholderText}' not found.");
-            }
-
-            // Save the modified PDF
-            pdfDoc.Save(outputPdfPath);
         }
-
-        Console.WriteLine($"PDF saved to '{outputPdfPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

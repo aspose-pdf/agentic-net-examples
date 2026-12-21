@@ -1,9 +1,9 @@
-// Update TextSegment in PDF XML and Bind to Template
+// Update TextSegment Text in PDF XML Before Binding
 //
-// Shows how to locate a TextSegment element by Id in the XML representation of a PDF, modify its
-// text, and then bind the updated XML to a PDF template using Aspose.Pdf.
+// Shows how to locate a TextSegment element by its Id in a PDF's XML representation, change its
+// text, and then bind the modified XML to create a new PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,59 +14,46 @@ class Program
 {
     static void Main()
     {
-        // Paths for the template PDF, original XML, modified XML, and final PDF
-        const string pdfTemplatePath = "template.pdf";
-        const string xmlInputPath = "content.xml";
-        const string xmlModifiedPath = "content_modified.xml";
-        const string outputPdfPath = "output.pdf";
+        // Paths for the source XML, the output PDF and the Id of the TextSegment to modify
+        const string xmlPath = "source.xml";
+        const string outputPdf = "updated.pdf";
+        const string targetId = "segment123"; // replace with the actual Id value
 
-        // Identifier of the TextSegment to update and the new text value
-        const string targetId = "segment123";
-        const string newText = "Updated text content";
-
-        // Verify required files exist
-        if (!File.Exists(pdfTemplatePath))
+        if (!File.Exists(xmlPath))
         {
-            Console.Error.WriteLine($"PDF template not found: {pdfTemplatePath}");
-            return;
-        }
-        if (!File.Exists(xmlInputPath))
-        {
-            Console.Error.WriteLine($"XML input not found: {xmlInputPath}");
+            Console.Error.WriteLine($"XML file not found: {xmlPath}");
             return;
         }
 
-        // Load the XML representation of the PDF content
+        // Load the XML representation of the PDF
         XmlDocument xmlDoc = new XmlDocument();
-        xmlDoc.Load(xmlInputPath);
-
-        // Prepare namespace manager (Aspose PDF XML may use a default namespace)
-        XmlNamespaceManager nsMgr = new XmlNamespaceManager(xmlDoc.NameTable);
-        nsMgr.AddNamespace("pdf", xmlDoc.DocumentElement.NamespaceURI);
+        xmlDoc.Load(xmlPath);
 
         // Locate the TextSegment element with the specified Id attribute
-        string xpath = $"//pdf:TextSegment[@Id='{targetId}']";
-        XmlNode textSegmentNode = xmlDoc.SelectSingleNode(xpath, nsMgr);
-
-        if (textSegmentNode == null)
+        XmlNode textSegment = xmlDoc.SelectSingleNode($"//TextSegment[@Id='{targetId}']");
+        if (textSegment == null)
         {
-            Console.Error.WriteLine($"TextSegment with Id '{targetId}' not found.");
+            Console.Error.WriteLine($"TextSegment with Id='{targetId}' not found.");
             return;
         }
 
-        // Update the element's inner text
-        textSegmentNode.InnerText = newText;
+        // Update the text content of the found TextSegment
+        textSegment.InnerText = "This is the new text for the segment.";
 
-        // Save the modified XML to a temporary file
-        xmlDoc.Save(xmlModifiedPath);
+        // Save the modified XML to a temporary file because Document.BindXml expects a file path
+        string tempXmlPath = Path.GetTempFileName();
+        xmlDoc.Save(tempXmlPath);
 
-        // Bind the modified XML to the PDF template and save the result
-        using (Document pdfDoc = new Document(pdfTemplatePath))
+        // Create a new PDF document and bind the modified XML to it
+        using (Document pdfDoc = new Document())
         {
-            pdfDoc.BindXml(xmlModifiedPath);
-            pdfDoc.Save(outputPdfPath);
+            pdfDoc.BindXml(tempXmlPath);
+            pdfDoc.Save(outputPdf);
         }
 
-        Console.WriteLine($"PDF generated with updated TextSegment. Saved to '{outputPdfPath}'.");
+        // Clean up the temporary XML file
+        try { File.Delete(tempXmlPath); } catch { /* ignore cleanup errors */ }
+
+        Console.WriteLine($"PDF generated successfully: {outputPdf}");
     }
 }

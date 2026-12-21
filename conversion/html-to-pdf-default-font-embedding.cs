@@ -1,10 +1,9 @@
 // Convert HTML to PDF with Default Font Embedding
 //
-// Demonstrates converting an HTML file to PDF using Aspose.Pdf while leaving
-// HtmlLoadOptions.IsEmbedFonts at its default value, preserving the library's default font
-// embedding behavior.
+// Demonstrates loading an HTML file using Aspose.Pdf's HtmlLoadOptions (leaving IsEmbedFonts at its
+// default) and saving it as a PDF, with platform‑specific error handling for GDI+.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,11 +25,12 @@ class Program
         try
         {
             // Load the HTML file with default options.
-            // HtmlLoadOptions.IsEmbedFonts is left unchanged (default behavior).
+            // HtmlLoadOptions.IsEmbedFonts is left unchanged to keep default font embedding behavior.
             HtmlLoadOptions loadOptions = new HtmlLoadOptions();
+
             using (Document doc = new Document(htmlPath, loadOptions))
             {
-                // Save the document as PDF. No SaveOptions needed for PDF output.
+                // Save the document as PDF.
                 doc.Save(pdfPath);
             }
 
@@ -38,13 +38,13 @@ class Program
         }
         catch (TypeInitializationException)
         {
-            // HTML conversion relies on GDI+ and is Windows‑only.
-            Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
+            // GDI+ (required for HTML conversion) is unavailable on non‑Windows platforms.
+            Console.WriteLine("HTML to PDF conversion requires Windows (GDI+). Skipped on this platform.");
         }
         catch (DllNotFoundException)
         {
-            // GDI+ library missing.
-            Console.WriteLine("GDI+ library not found. HTML conversion is Windows‑only.");
+            // GDI+ DLL not found.
+            Console.WriteLine("GDI+ library not found. HTML to PDF conversion is Windows‑only.");
         }
         catch (Exception ex)
         {

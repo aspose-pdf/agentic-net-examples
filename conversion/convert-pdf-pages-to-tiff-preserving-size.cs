@@ -1,65 +1,54 @@
-// Convert PDF Pages to TIFF Images While Preserving Page Size
+// Convert PDF Pages to TIFF Images Preserving Page Size
 //
-// The example loads a PDF, extracts each page into a single‑page document, and rasterizes it to a
-// TIFF file using a 300 DPI resolution, ensuring the original page dimensions are retained.
+// Demonstrates loading a PDF, iterating its pages, and saving each page as a TIFF image while
+// keeping the original page dimensions by using a 72 DPI resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices; // Resolution, TiffDevice, TiffSettings, CompressionType
+using Aspose.Pdf.Devices; // TiffDevice for image conversion
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "TiffPages";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "TiffPages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        Directory.CreateDirectory(outputFolder);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputDir);
 
-        // Load the source PDF
-        using (Document srcDoc = new Document(inputPdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // Iterate through each page of the source document
-            for (int i = 1; i <= srcDoc.Pages.Count; i++)
+            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
+            for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
             {
-                Page srcPage = srcDoc.Pages[i];
+                Page page = pdfDoc.Pages[pageNum];
 
-                // Create a new single‑page document and copy the source page into it.
-                using (Document singlePageDoc = new Document())
+                // Preserve original page dimensions:
+                // TiffDevice respects the page size at the specified resolution.
+                // Setting Resolution to 72 DPI keeps the image size equal to the page size in points.
+                var tiffDevice = new TiffDevice(new Resolution(72));
+
+                string outputPath = Path.Combine(outputDir, $"Page_{pageNum}.tiff");
+
+                // Save each page as a TIFF image
+                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
                 {
-                    // Pages.Add copies the page and retains its original size.
-                    singlePageDoc.Pages.Add(srcPage);
-
-                    // Ensure the page size is exactly the same as the source (optional, defensive).
-                    // singlePageDoc.Pages[1].SetRectangle(srcPage.PageInfo.MediaBox);
-
-                    // Prepare the TIFF device – this is the core API for rasterizing pages.
-                    var resolution = new Resolution(300); // 300 DPI preserves original size proportionally
-                    var tiffSettings = new TiffSettings
-                    {
-                        Compression = CompressionType.CCITT4 // equivalent to TiffCompression.CcittGroup4
-                    };
-                    var tiffDevice = new TiffDevice(resolution, tiffSettings);
-
-                    string outputTiffPath = Path.Combine(outputFolder, $"Page_{i}.tiff");
-
-                    // Save the only page of the temporary document as a TIFF image.
-                    // Process renders the document (or a single‑page document) to the specified file.
-                    tiffDevice.Process(singlePageDoc, outputTiffPath);
-                    Console.WriteLine($"Saved page {i} as TIFF → {outputTiffPath}");
+                    tiffDevice.Process(page, imageStream);
                 }
             }
         }
 
-        Console.WriteLine("PDF to TIFF conversion completed.");
+        Console.WriteLine($"PDF pages have been converted to TIFF images in '{outputDir}'.");
     }
 }

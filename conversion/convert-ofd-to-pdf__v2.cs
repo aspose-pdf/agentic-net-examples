@@ -3,36 +3,33 @@
 // Demonstrates loading an OFD file with OfdLoadOptions and saving it as a PDF using Aspose.Pdf's
 // Document class.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // Core namespace contains Document and OfdLoadOptions
+using Aspose.Pdf;               // Core Aspose.Pdf namespace (contains Document, OfdLoadOptions)
 
 class Program
 {
     static void Main()
     {
-        const string ofdPath   = "input.ofd";
-        const string pdfPath   = "output.pdf";
+        const string inputPath  = "input.ofd";
+        const string outputPath = "output.pdf";
 
         // Verify the source OFD file exists
-        if (!File.Exists(ofdPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {ofdPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Configure OFD loading options (default options are sufficient for a basic conversion)
-        OfdLoadOptions loadOptions = new OfdLoadOptions();
-
-        // Load the OFD document inside a using block for deterministic disposal
-        using (Document doc = new Document(ofdPath, loadOptions))
+        // Load the OFD file with explicit OfdLoadOptions and ensure deterministic disposal
+        using (Document doc = new Document(inputPath, new OfdLoadOptions()))
         {
-            // Save the loaded document as PDF; Document.Save without SaveOptions writes PDF by default
-            doc.Save(pdfPath);
+            // Save the loaded document as PDF (default format)
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"OFD successfully converted to PDF: {pdfPath}");
+        Console.WriteLine($"OFD converted to PDF and saved as '{outputPath}'.");
     }
 }

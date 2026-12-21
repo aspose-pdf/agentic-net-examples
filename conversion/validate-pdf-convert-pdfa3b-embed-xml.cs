@@ -1,31 +1,30 @@
-// Validate PDF and Convert to PDF/A-3b with Embedded XML
+// Validate PDF and Convert to PDF/A-3b with Embedded Validation Report
 //
-// The example validates a PDF, embeds an external validation XML file as an attachment, converts
-// the document to PDF/A‑3b compliance, and saves the resulting file.
+// The example loads a PDF, validates it against PDF/A‑1B, embeds the generated validation XML as an
+// attached file, converts the document to PDF/A‑3b, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Security; // required for PdfFormat enum
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string validationXmlPath = "validation.xml"; // original validation XML to embed
-        const string validationReportPath = "validation_report.xml"; // generated validation report
-        const string outputPdfPath = "output_pdfa3b.pdf";
+        const string inputPdfPath      = "input.pdf";
+        const string validationXmlPath = "validation.xml"; // validation report will be written here
+        const string outputPdfPath     = "output_pdfa3b.pdf";
         const string conversionLogPath = "conversion_log.xml";
 
-        // Verify that the required files exist
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
+
         if (!File.Exists(validationXmlPath))
         {
             Console.Error.WriteLine($"Validation XML not found: {validationXmlPath}");
@@ -34,40 +33,44 @@ class Program
 
         try
         {
-            // Load the source PDF inside a using block for deterministic disposal
+            // Load the source PDF inside a using block for deterministic disposal.
             using (Document pdfDoc = new Document(inputPdfPath))
             {
                 // -----------------------------------------------------------------
-                // 1. Validate the PDF (using Document.Validate). The method writes an
-                //    XML report and returns a boolean indicating conformance.
+                // 1️⃣ Validate the PDF.
+                //    Document.Validate writes a validation report (XML) and returns a
+                //    boolean indicating whether the document conforms to the chosen
+                //    PDF/A standard.  Here we use PDF/A‑1B just to obtain a validation
+                //    report – the exact format can be changed as required.
                 // -----------------------------------------------------------------
-                bool isValid = pdfDoc.Validate(validationReportPath, PdfFormat.PDF_A_3B);
-                Console.WriteLine($"PDF validation result: {(isValid ? "Valid" : "Invalid")}");
-                Console.WriteLine($"Validation report saved to: {validationReportPath}");
+                bool isValid = pdfDoc.Validate(validationXmlPath, PdfFormat.PDF_A_1B);
 
-                // -----------------------------------------------------------------
-                // 2. Embed the original validation XML into the PDF. PDF/A‑3b permits
-                //    arbitrary file attachments, which are stored via the EmbeddedFiles
-                //    collection.
-                // -----------------------------------------------------------------
-                var xmlSpec = new FileSpecification(Path.GetFileName(validationXmlPath))
+                if (!isValid)
                 {
-                    Description = "Validation XML",
-                    MIMEType = "text/xml",
-                    AFRelationship = AFRelationship.Data,
-                    Contents = new MemoryStream(File.ReadAllBytes(validationXmlPath))
-                };
-                pdfDoc.EmbeddedFiles.Add(xmlSpec);
+                    Console.WriteLine("PDF validation failed – see the report for details.");
+                }
+                else
+                {
+                    Console.WriteLine("PDF validation succeeded.");
+                }
 
                 // -----------------------------------------------------------------
-                // 3. Convert the document to PDF/A‑3b. Use the Document.Convert overload
-                //    that accepts a log file, the target PdfFormat and an error‑handling
-                //    action.
+                // 2️⃣ Attach the validation XML to the PDF as an embedded file.
+                //    This mimics the behaviour of the removed PdfAConversionOptions.
+                // -----------------------------------------------------------------
+                var validationFileSpec = new FileSpecification(validationXmlPath, "Validation Report");
+                validationFileSpec.Contents = new MemoryStream(File.ReadAllBytes(validationXmlPath));
+                pdfDoc.EmbeddedFiles.Add(validationFileSpec);
+
+                // -----------------------------------------------------------------
+                // 3️⃣ Convert the document to PDF/A‑3b.
+                //    Document.Convert writes a conversion log and performs the
+                //    conversion in‑place.
                 // -----------------------------------------------------------------
                 pdfDoc.Convert(conversionLogPath, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
 
                 // -----------------------------------------------------------------
-                // 4. Save the converted PDF/A‑3b file.
+                // 4️⃣ Save the resulting PDF/A‑3b file.
                 // -----------------------------------------------------------------
                 pdfDoc.Save(outputPdfPath);
             }

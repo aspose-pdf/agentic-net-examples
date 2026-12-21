@@ -1,9 +1,9 @@
 // Convert First PDF Page to GIF
 //
-// Shows how to load a PDF with Aspose.Pdf, create a GifDevice, and render the first page as a GIF
-// image.
+// Shows how to load a PDF with Aspose.Pdf, verify it contains pages, and use GifDevice to render
+// the first page as a GIF image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,22 +26,18 @@ class Program
         // Load the PDF document inside a using block for deterministic disposal
         using (Document pdfDoc = new Document(inputPdf))
         {
-            // Verify that the document contains at least one page
+            // Verify that the document has at least one page (pages are 1‑based)
             if (pdfDoc.Pages.Count < 1)
             {
-                Console.Error.WriteLine("PDF contains no pages.");
+                Console.Error.WriteLine("The PDF contains no pages.");
                 return;
             }
 
-            // Create a GifDevice with the desired resolution (e.g., 150 DPI)
-            var gifDevice = new GifDevice(new Resolution(150));
+            // GifDevice does NOT implement IDisposable, so do NOT wrap it in a using statement
+            GifDevice gifDevice = new GifDevice(); // default resolution (96 DPI) – adjust if needed
 
-            // Create the output file stream
-            using (FileStream outStream = File.Create(outputGif))
-            {
-                // Process the first page and write the GIF to the stream
-                gifDevice.Process(pdfDoc.Pages[1], outStream);
-            }
+            // Convert the first page (index 1) to a GIF image and save directly to a file
+            gifDevice.Process(pdfDoc.Pages[1], outputGif);
         }
 
         Console.WriteLine($"First page saved as GIF: {outputGif}");

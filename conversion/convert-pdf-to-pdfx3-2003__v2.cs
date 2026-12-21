@@ -3,7 +3,7 @@
 // Shows how to load a PDF with Aspose.Pdf, convert it to the PDF/X-3:2003 standard, and save the
 // compliant document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,9 +13,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "manualP.pdf";          // source PDF
-        const string outputPath = "manualP_PDFX3.pdf";    // PDF/X-3:2003 compliant output
-        const string logPath    = "conversion_log.xml";   // optional conversion log
+        const string inputPath  = "manualP.pdf";
+        const string outputPath = "manualP_PDFX3.pdf";
+        const string logPath    = "conversion_log.xml";
 
         if (!File.Exists(inputPath))
         {
@@ -28,14 +28,15 @@ class Program
             // Load the source PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Convert to PDF/X-3:2003. The enum value PdfFormat.PDF_X_3 represents this standard.
+                // Convert the document to PDF/X-3:2003.
+                // The enum value PdfFormat.PDF_X_3 represents the PDF/X-3:2003 standard.
                 doc.Convert(logPath, PdfFormat.PDF_X_3, ConvertErrorAction.Delete);
 
-                // Save the converted document as a regular PDF file (the conversion already enforces PDF/X-3 compliance)
+                // Save the converted, compliant PDF.
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Conversion completed. PDF/X-3 file saved to '{outputPath}'.");
+            Console.WriteLine($"PDF/X-3:2003 compliant file saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

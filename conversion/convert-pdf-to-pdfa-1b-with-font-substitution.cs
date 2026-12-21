@@ -1,10 +1,9 @@
-// Convert PDF to PDF/A‑1b with Simple Font Substitution
+// Convert PDF to PDF/A-1b with Font Substitution
 //
-// The example loads a PDF, registers a SimpleFontSubstitution to replace missing fonts, converts
-// the document to PDF/A‑1b format while generating a conversion log, and saves the resulting PDF/A
-// file.
+// Demonstrates registering a simple font substitution for missing fonts, converting a PDF to
+// PDF/A‑1b format, and saving the resulting file using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,21 +24,26 @@ class Program
             return;
         }
 
-        // Load the source PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Register a simple font substitution for any missing font.
+        // "*" matches any missing font name, and "Arial" (or any installed font) is used as the fallback.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
+
+        try
         {
-            // Register a simple font substitution for missing fonts.
-            // Missing "Times New Roman" will be replaced with "Arial".
-            // SimpleFontSubstitution does not support named arguments, use positional parameters.
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Arial"));
+            using (Document doc = new Document(inputPath))
+            {
+                // Convert the document to PDF/A‑1b. Pages that cannot be converted are removed.
+                doc.Convert(logPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
 
-            // Convert the document to PDF/A‑1b. The Convert method writes a log file.
-            doc.Convert(logPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
+                // Save the resulting PDF/A‑1b file.
+                doc.Save(outputPath);
+            }
 
-            // Save the PDF/A‑1b compliant document
-            doc.Save(outputPath);
+            Console.WriteLine($"PDF/A-1b file saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF/A‑1b file saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
 // Convert PDF to PPTX with Aspose.Pdf
 //
-// Demonstrates how to load a PDF file and save it as a PowerPoint presentation (PPTX) using
-// Aspose.Pdf's default PptxSaveOptions.
+// Demonstrates how to load a PDF file using Aspose.Pdf and save it as a PowerPoint PPTX file with
+// the default conversion options.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,13 +26,12 @@ class Program
         {
             using (Document doc = new Document(inputPath))
             {
-                // Default PPTX save options are required for non‑PDF output.
+                // Default options for PPTX conversion
                 PptxSaveOptions pptxOptions = new PptxSaveOptions();
-
                 doc.Save(outputPath, pptxOptions);
             }
 
-            Console.WriteLine($"PDF successfully converted to PPTX: '{outputPath}'");
+            Console.WriteLine($"PDF successfully converted to PPTX: {outputPath}");
         }
         catch (Exception ex)
         {

@@ -1,10 +1,9 @@
 // Convert PDF to PPTX with Slides as Images and Custom Progress Handler
 //
-// The example loads a PDF document, configures PPTX save options to render each slide as an image,
-// attaches a custom progress handler to report conversion progress, and saves the output as a PPTX
-// file.
+// Demonstrates converting a PDF file to a PPTX presentation while rendering each slide as an image
+// and reporting conversion progress through a custom progress handler.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,23 +22,37 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document within a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Configure PPTX save options: render each slide as an image and attach a custom progress handler
+            // Configure PPTX save options: render slides as images and attach a custom progress handler
             var pptxOptions = new PptxSaveOptions
             {
-                SlidesAsImages = true,
-                // Attach a custom progress handler – the delegate receives a ProgressEventHandlerInfo instance
-                CustomProgressHandler = info =>
+                SlidesAsImages = true
+            };
+
+            // Attach a custom progress handler using the UnifiedSaveOptions.CustomProgressHandler delegate
+            pptxOptions.CustomProgressHandler = info =>
+            {
+                switch (info.EventType)
                 {
-                    // Simple console logging of progress events
-                    Console.WriteLine($"Progress: {info.EventType} – {info.Value}% (max {info.MaxValue})");
+                    case ProgressEventType.TotalProgress:
+                        Console.WriteLine($"Total progress: {info.Value}%");
+                        break;
+                    case ProgressEventType.SourcePageAnalysed:
+                        Console.WriteLine($"Source page analysed: {info.Value}");
+                        break;
+                    case ProgressEventType.ResultPageCreated:
+                        Console.WriteLine($"Result page created: {info.Value}");
+                        break;
+                    case ProgressEventType.ResultPageSaved:
+                        Console.WriteLine($"Result page saved: {info.Value} of {info.MaxValue}");
+                        break;
                 }
             };
 
-            // Save the PDF as PPTX using the configured options
-            doc.Save(outputPath, pptxOptions);
+            // Save the PDF as a PPTX file using the configured options
+            pdfDoc.Save(outputPath, pptxOptions);
         }
 
         Console.WriteLine($"Conversion completed: {outputPath}");

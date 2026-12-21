@@ -1,9 +1,9 @@
 // Render Last PDF Page to JPEG at 600 DPI
 //
-// Loads a PDF, extracts the final page, and renders it to a high‑resolution JPEG image using
-// Aspose.Pdf's JpegDevice at 600 DPI.
+// Loads a PDF document, extracts its last page, and renders that page to a JPEG image at 600 DPI
+// using Aspose.Pdf's JpegDevice.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,26 +23,20 @@ class Program
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Verify the document has pages
-            if (doc.Pages.Count == 0)
-            {
-                Console.Error.WriteLine("The PDF contains no pages.");
-                return;
-            }
+            // Aspose.Pdf uses 1‑based page indexing; get the last page number
+            int lastPageNumber = pdfDoc.Pages.Count;
+            Page lastPage = pdfDoc.Pages[lastPageNumber];
 
-            // Aspose.Pdf uses 1‑based page indexing; get the last page
-            Page lastPage = doc.Pages[doc.Pages.Count];
-
-            // Create a JPEG device with 600 DPI resolution
+            // Create a JPEG rendering device with 600 DPI resolution
             JpegDevice jpegDevice = new JpegDevice(600);
 
             // Render the last page to a JPEG file
             jpegDevice.Process(lastPage, outputPath);
         }
 
-        Console.WriteLine($"Last page rendered to JPEG at '{outputPath}'.");
+        Console.WriteLine($"Last page rendered to JPEG: {outputPath}");
     }
 }

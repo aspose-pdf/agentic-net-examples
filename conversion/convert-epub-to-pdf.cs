@@ -1,9 +1,9 @@
-// Convert EPUB to PDF using Aspose.Pdf
+// Convert EPUB to PDF with Aspose.Pdf
 //
-// Shows how to load an EPUB file with EpubLoadOptions and save it as a PDF using the Aspose.Pdf
-// Document class.
+// Shows how to load an EPUB file using EpubLoadOptions and save it as a PDF document with
+// Aspose.Pdf in C#.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,20 +18,20 @@ class Program
 
         if (!File.Exists(epubPath))
         {
-            Console.Error.WriteLine($"File not found: {epubPath}");
+            Console.Error.WriteLine($"EPUB file not found: {epubPath}");
             return;
         }
 
         // Load the EPUB file with explicit load options
         EpubLoadOptions loadOptions = new EpubLoadOptions();
 
-        // Ensure deterministic disposal of the Document
+        // Wrap the Document in a using block for deterministic disposal
         using (Document doc = new Document(epubPath, loadOptions))
         {
             // Save the loaded document as PDF (default format)
             doc.Save(pdfPath);
         }
 
-        Console.WriteLine($"EPUB successfully converted to PDF: '{pdfPath}'");
+        Console.WriteLine($"EPUB successfully converted to PDF: {pdfPath}");
     }
 }

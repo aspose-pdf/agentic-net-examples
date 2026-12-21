@@ -1,13 +1,13 @@
-// Convert PDF to Word DOC using Aspose.Pdf
+// Convert PDF to DOC with Aspose.Pdf
 //
-// The example loads a PDF file with Aspose.Pdf and saves it as a Microsoft Word DOC file using
+// Shows how to load a PDF file using Aspose.Pdf and save it as a Microsoft Word DOC by configuring
 // DocSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf;               // Core PDF API and SaveOptions subclasses
 
 class Program
 {
@@ -22,25 +22,20 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPath))
+            // Configure DOC save options (required for non‑PDF output)
+            DocSaveOptions docOpts = new DocSaveOptions
             {
-                // Specify DOC save options; this ensures the output is a Word document
-                DocSaveOptions docOptions = new DocSaveOptions {
-                    Format = DocSaveOptions.DocFormat.Doc
-                };
+                // Explicitly specify the DOC format (as opposed to DOCX)
+                Format = DocSaveOptions.DocFormat.Doc
+            };
 
-                // Save as DOC using the options
-                pdfDoc.Save(outputPath, docOptions);
-            }
+            // Save as DOC using the options; without options the file would be saved as PDF
+            pdfDoc.Save(outputPath, docOpts);
+        }
 
-            Console.WriteLine($"PDF successfully saved as DOC to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"PDF successfully converted to DOC: {outputPath}");
     }
 }

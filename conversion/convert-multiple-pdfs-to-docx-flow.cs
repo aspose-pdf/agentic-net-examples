@@ -1,9 +1,9 @@
-// Convert Multiple PDFs to DOCX with Flow Mode
+// Convert Multiple PDFs to DOCX with Flow Recognition
 //
-// Demonstrates loading local PDF files and saving them as DOCX using Aspose.Pdf's DocSaveOptions
+// Shows how to load several PDF files and save each as a DOCX using Aspose.Pdf's DocSaveOptions
 // with Flow recognition mode.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,34 +13,44 @@ class Program
 {
     static void Main()
     {
-        // Paths of the three PDF files to convert
-        string[] pdfFiles = { "input1.pdf", "input2.pdf", "input3.pdf" };
+        // Input PDF files (adjust paths as needed)
+        string[] pdfFiles = { "first.pdf", "second.pdf", "third.pdf" };
 
+        // Ensure the files exist before processing
         foreach (string pdfPath in pdfFiles)
         {
-            // Verify the source PDF exists
             if (!File.Exists(pdfPath))
             {
-                Console.Error.WriteLine($"File not found: {pdfPath}");
-                continue;
+                Console.Error.WriteLine($"Input file not found: {pdfPath}");
+                return;
             }
+        }
 
-            // Determine the output DOCX file name (same base name, .docx extension)
+        // Convert each PDF to DOCX
+        foreach (string pdfPath in pdfFiles)
+        {
             string docxPath = Path.ChangeExtension(pdfPath, ".docx");
 
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(pdfPath))
+            try
             {
-                // Configure DocSaveOptions for DOCX output with Flow recognition mode
-                var saveOptions = new DocSaveOptions();
-                // The correct property for setting the recognition mode is 'Mode'
-                saveOptions.Mode = DocSaveOptions.RecognitionMode.Flow;
+                // Load PDF inside a using block for deterministic disposal
+                using (Document pdfDoc = new Document(pdfPath))
+                {
+                    // Configure DOCX save options – use the Mode property for recognition
+                    DocSaveOptions saveOptions = new DocSaveOptions();
+                    saveOptions.Mode = DocSaveOptions.RecognitionMode.Flow;
+                    // Optional: saveOptions.RecognizeBullets = true;
 
-                // Save the PDF as DOCX using the specified options
-                pdfDoc.Save(docxPath, saveOptions);
+                    // Save as DOCX; the format is inferred from the file extension
+                    pdfDoc.Save(docxPath, saveOptions);
+                }
+
+                Console.WriteLine($"Converted '{pdfPath}' → '{docxPath}'");
             }
-
-            Console.WriteLine($"Converted '{pdfPath}' to '{docxPath}'.");
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error converting '{pdfPath}': {ex.Message}");
+            }
         }
     }
 }

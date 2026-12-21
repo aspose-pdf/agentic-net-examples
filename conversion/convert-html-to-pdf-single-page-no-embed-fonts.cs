@@ -1,9 +1,9 @@
-// Convert HTML to PDF with No Embedded Fonts and Single-Page Rendering
+// Convert HTML to PDF with No Font Embedding and Single-Page Rendering
 //
-// Demonstrates how to load an HTML file using Aspose.Pdf with fonts not embedded and render the
-// entire content onto a single PDF page, then save it as a PDF document.
+// Demonstrates how to convert an HTML file to a PDF using Aspose.Pdf while disabling font embedding
+// and rendering the entire HTML content on a single PDF page.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,39 +16,34 @@ class Program
         const string htmlPath = "input.html";
         const string pdfPath  = "output.pdf";
 
+        // Verify the HTML source exists
         if (!File.Exists(htmlPath))
         {
             Console.Error.WriteLine($"HTML file not found: {htmlPath}");
             return;
         }
 
-        // Configure HTML loading options
-        HtmlLoadOptions loadOptions = new HtmlLoadOptions
-        {
-            IsEmbedFonts        = false, // do not embed fonts
-            IsRenderToSinglePage = true   // render the whole document on a single PDF page
-        };
-
         try
         {
-            // Load the HTML file with the specified options
+            // Configure HTML loading options
+            HtmlLoadOptions loadOptions = new HtmlLoadOptions
+            {
+                IsEmbedFonts       = false, // Do not embed fonts in the PDF
+                IsRenderToSinglePage = true // Render the whole HTML on a single PDF page
+            };
+
+            // Load the HTML and convert to PDF inside a using block for deterministic disposal
             using (Document doc = new Document(htmlPath, loadOptions))
             {
-                // Save the document as PDF (default format)
-                doc.Save(pdfPath);
+                doc.Save(pdfPath); // Save as PDF (no SaveOptions needed for PDF output)
             }
 
             Console.WriteLine($"HTML successfully converted to PDF: {pdfPath}");
         }
+        // HTML-to-PDF conversion requires GDI+ (Windows only)
         catch (TypeInitializationException)
         {
-            // HTML conversion relies on GDI+ and is Windows‑only
-            Console.WriteLine("HTML to PDF conversion requires Windows (GDI+). Skipped on this platform.");
-        }
-        catch (DllNotFoundException)
-        {
-            // GDI+ library missing on non‑Windows platforms
-            Console.WriteLine("GDI+ library not found. HTML conversion is unavailable on this platform.");
+            Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
         }
         catch (Exception ex)
         {

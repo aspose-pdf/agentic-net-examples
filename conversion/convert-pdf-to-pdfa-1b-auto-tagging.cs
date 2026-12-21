@@ -1,9 +1,9 @@
-// Convert PDF to PDF/A-1b with Auto Tagging
+// Convert PDF to PDF/A-1b with Auto‑Tagging
 //
-// Demonstrates how to enable automatic tagging, convert a PDF to PDF/A‑1b format, and save the
-// resulting file using Aspose.Pdf.
+// Demonstrates how to enable global auto‑tagging, convert a PDF document to PDF/A‑1b format, and
+// save the resulting file while logging conversion issues.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,27 +14,26 @@ class Program
     static void Main()
     {
         const string inputPath  = "input.pdf";
-        const string outputPath = "output_pdfa1b.pdf";
+        const string outputPath = "output_pdfa.pdf";
         const string logPath    = "conversion_log.xml";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Enable automatic tagging for all documents
+        // Enable global auto‑tagging for the upcoming conversion
         AutoTaggingSettings.Default.EnableAutoTagging = true;
 
         try
         {
-            // Load the source PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Convert the document to PDF/A‑1b, logging any conversion issues
+                // Convert the document to PDF/A‑1b; conversion issues are written to the log file
                 doc.Convert(logPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
 
-                // Save the PDF/A‑1b compliant file
+                // Save the resulting PDF/A document
                 doc.Save(outputPath);
             }
 

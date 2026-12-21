@@ -1,9 +1,9 @@
-// Convert PDF to Multi-Page HTML
+// Convert PDF to Multi‑Page HTML
 //
-// Demonstrates loading a PDF with Aspose.Pdf, configuring HtmlSaveOptions to split the output into
-// separate pages, and saving the result as multi‑page HTML.
+// Shows how to convert a PDF into separate HTML files for each page by enabling SplitIntoPages in
+// HtmlSaveOptions using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,43 +13,51 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputHtml = "output.html";
+        const string inputPdfPath  = "input.pdf";
+        const string outputHtmlDir = "output_html";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
+        // Ensure the output directory exists; each page will be saved as a separate HTML file.
+        Directory.CreateDirectory(outputHtmlDir);
+
         try
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdf))
+            // Load the PDF inside a using block for deterministic disposal.
+            using (Document pdfDoc = new Document(inputPdfPath))
             {
-                // Configure HTML output: one HTML file per PDF page
+                // Configure HTML save options to split the PDF into separate pages.
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
-                    SplitIntoPages = true,
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
+                    SplitIntoPages        = true,
+                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
+                    PartsEmbeddingMode     = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml
                 };
 
-                // HTML conversion relies on GDI+ (Windows only); handle possible platform issues
+                // The HtmlSaveOptions.SplitIntoPages option causes one HTML file per page.
+                // The output path should be a folder; Aspose.Pdf will create files like "output_html_page1.html".
+                string htmlOutputPath = Path.Combine(outputHtmlDir, "output.html");
+
+                // HTML conversion on non‑Windows platforms requires GDI+ and will throw TypeInitializationException.
+                // Wrap the save call to handle that scenario gracefully.
                 try
                 {
-                    doc.Save(outputHtml, htmlOpts);
-                    Console.WriteLine($"Multi‑page HTML saved to '{outputHtml}'.");
+                    pdfDoc.Save(htmlOutputPath, htmlOpts);
+                    Console.WriteLine($"PDF successfully converted to multi‑page HTML in folder: {outputHtmlDir}");
                 }
                 catch (TypeInitializationException)
                 {
-                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
+                    Console.WriteLine("HTML conversion requires GDI+ (Windows only). Skipping on this platform.");
                 }
             }
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }
 }

@@ -1,8 +1,8 @@
 // Generate PNG Thumbnails for PDF Pages
 //
-// Creates 90 × 130 pixel PNG thumbnails for each page of a PDF and saves them to a local folder.
+// Creates 90 × 130 PNG thumbnails for each page of a PDF document and saves them to a local folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -28,22 +28,25 @@ class Program
         // Load the PDF document inside a using block for deterministic disposal
         using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Aspose.Pdf uses 1‑based page indexing
-            for (int pageIndex = 1; pageIndex <= pdfDoc.Pages.Count; pageIndex++)
-            {
-                string outputPngPath = Path.Combine(outputFolder, $"page_{pageIndex}.png");
+            // Create a concrete PNG device (devices are not IDisposable, so no using block)
+            var pngDevice = new PngDevice(90, 130);
 
-                // Create a PNG device with the required dimensions (90 × 130 pixels)
-                // Use the constructor that accepts width, height and resolution.
-                using (FileStream pngStream = new FileStream(outputPngPath, FileMode.Create))
+            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
+            for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
+            {
+                // Build the output file name
+                string outputPath = Path.Combine(outputFolder, $"thumb_page_{pageNumber}.png");
+
+                // Save each page as a PNG thumbnail using the device's Process method
+                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
                 {
-                    var pngDevice = new PngDevice(90, 130, new Resolution(72));
-                    // Process the specific page and write the image to the stream
-                    pngDevice.Process(pdfDoc.Pages[pageIndex], pngStream);
+                    pngDevice.Process(pdfDoc.Pages[pageNumber], imageStream);
                 }
 
-                Console.WriteLine($"Thumbnail saved: {outputPngPath}");
+                Console.WriteLine($"Thumbnail saved: {outputPath}");
             }
         }
+
+        Console.WriteLine("All thumbnails generated successfully.");
     }
 }

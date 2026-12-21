@@ -1,56 +1,52 @@
-// Render PDF Page 14 to PNG at 300 DPI
+// Render PDF Page 14 to PNG with Times New Roman Fallback
 //
-// Shows how to load a PDF, verify it has at least 14 pages, and rasterize the 14th page to a PNG
-// image at 300 DPI using Aspose.Pdf and Aspose.Drawing.
+// Shows how to render the 14th page of a PDF to a PNG image at 300 DPI while applying a fallback
+// font substitution to Times New Roman using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text; // Required for possible font substitution (not used here)
+using Aspose.Pdf.Text; // FontRepository and SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPngPath = "page14.png";
+        const string inputPdf = "input.pdf";
+        const string outputPng = "page14.png";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // No explicit DefaultFontName assignment – leaving it null lets Aspose.PDF fall back to the system default font (typically Times New Roman).
-        // If a specific fallback is required, you could register a substitution like:
-        // FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Times New Roman"));
+        // Register a fallback substitution that maps any missing font to Times New Roman.
+        // This effectively makes Times New Roman the default font when the PDF does not embed a font.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Times New Roman"));
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document inside a using block for deterministic disposal.
+        using (Document doc = new Document(inputPdf))
         {
-            // Verify that the document has at least 14 pages
-            if (pdfDoc.Pages.Count < 14)
-            {
-                Console.Error.WriteLine("The PDF does not contain 14 pages.");
-                return;
-            }
+            // Access the 14th page (Aspose.Pdf uses 1‑based indexing).
+            Page page = doc.Pages[14];
 
-            // Create a PNG rasterizer with 300 DPI resolution (Aspose.Pdf.Devices uses Aspose.Drawing internally)
+            // Set the rendering resolution to 300 DPI.
             Resolution resolution = new Resolution(300);
             PngDevice pngDevice = new PngDevice(resolution);
 
-            // Render page 14 (1‑based indexing) to a memory stream
+            // Render the page to a memory stream.
             using (MemoryStream pngStream = new MemoryStream())
             {
-                pngDevice.Process(pdfDoc.Pages[14], pngStream);
-                // Write the PNG bytes directly to the output file
-                File.WriteAllBytes(outputPngPath, pngStream.ToArray());
+                pngDevice.Process(page, pngStream);
+                // Write the PNG data directly to a file.
+                File.WriteAllBytes(outputPng, pngStream.ToArray());
             }
         }
 
-        Console.WriteLine($"Page 14 rendered to PNG at 300 DPI: {outputPngPath}");
+        Console.WriteLine($"Page 14 rendered to PNG at '{outputPng}'.");
     }
 }

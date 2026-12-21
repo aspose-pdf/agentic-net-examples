@@ -1,53 +1,56 @@
-// Convert PDF to Body-Only HTML with PNG Background Images
+// Convert PDF to HTML Body Markup with PNG Background Images
 //
-// Shows how to load a PDF using Aspose.Pdf, configure HtmlSaveOptions to embed all resources and
-// generate a single-page body‑only HTML, and save raster images as PNG data URLs.
+// Demonstrates how to convert a PDF file to HTML using Aspose.Pdf, generating only the flow body
+// markup and embedding raster images as PNG backgrounds within SVG.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf; // HtmlSaveOptions resides here
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string htmlPath = "output.html";
+        const string inputPdf  = "input.pdf";
+        const string outputHtml = "output.html";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(pdfPath))
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdf))
             {
-                // Configure HTML conversion options – embed all resources into a single HTML file
-                // and produce a single-page output (no <html>/<head> wrapper is required for body‑only markup).
+                // Configure HTML conversion:
+                // - FixedLayout = false => generate only body markup (flow HTML)
+                // - RasterImagesSavingMode = AsPngImagesEmbeddedIntoSvg => raster images become PNG backgrounds
+                // - PartsEmbeddingMode = EmbedAllIntoHtml => embed resources directly into the HTML file
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
-                    // Ensure the output is a single HTML file (no split per page)
-                    SplitIntoPages = false
-                    // HtmlMarkupGenerationMode and RasterImagesSavingMode are omitted because the
-                    // referenced Aspose.Pdf version does not expose those members. The default
-                    // behaviour embeds raster images as PNG data URLs, which satisfies the requirement.
+                    FixedLayout = false,
+                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
+                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml
                 };
 
-                // HTML conversion (Windows only – may throw TypeInitializationException on other platforms)
+                // HTML conversion uses GDI+ and is Windows‑only; handle platform limitations gracefully
                 try
                 {
-                    pdfDoc.Save(htmlPath, htmlOpts);
-                    Console.WriteLine($"HTML saved to '{htmlPath}'.");
+                    pdfDoc.Save(outputHtml, htmlOpts);
+                    Console.WriteLine($"HTML saved to '{outputHtml}'.");
                 }
                 catch (TypeInitializationException)
                 {
-                    Console.WriteLine("HTML conversion requires GDI+ (Windows only). Skipping on this platform.");
+                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
+                }
+                catch (DllNotFoundException)
+                {
+                    Console.WriteLine("GDI+ library not found. HTML conversion is Windows‑only.");
                 }
             }
         }

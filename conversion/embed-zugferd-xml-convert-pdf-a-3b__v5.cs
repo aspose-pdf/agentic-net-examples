@@ -1,12 +1,11 @@
 // Embed ZUGFeRD XML and Convert PDF to PDF/A-3B
 //
-// Loads a PDF invoice, embeds a ZUGFeRD factur‑x XML file as an associated file, converts the
-// document to PDF/A‑3B compliance, and saves the resulting PDF.
+// Demonstrates loading a PDF, embedding a ZUGFeRD factur‑x XML file as an attachment, converting
+// the document to PDF/A‑3B compliance, and saving the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
-using System.Collections;
 using System.IO;
 using Aspose.Pdf;
 
@@ -14,50 +13,53 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath   = "Invoice.pdf";
-        const string xmlPath   = "factur-x.xml";
+        const string pdfPath = "Invoice.pdf";
+        const string xmlPath = "factur-x.xml";
         const string outputPdf = "InvoiceAttachment.pdf";
-        const string logPath   = "conversion_log.xml";
+        const string conversionLog = "conversion_log.xml";
 
-        // Verify input files exist
         if (!File.Exists(pdfPath))
         {
             Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
+
         if (!File.Exists(xmlPath))
         {
             Console.Error.WriteLine($"XML not found: {xmlPath}");
             return;
         }
 
-        try
+        // Load the source PDF
+        using (Document doc = new Document(pdfPath))
         {
-            // Load the source PDF
-            using (Document doc = new Document(pdfPath))
+            // Read the ZUGFeRD XML file into a memory stream
+            byte[] xmlData = File.ReadAllBytes(xmlPath);
+            using (var xmlStream = new MemoryStream(xmlData))
             {
-                // Create a FileSpecification for the ZUGFeRD XML
-                var fileSpec = new FileSpecification(xmlPath, "ZUGFeRD invoice data")
+                // Create a file specification for the XML attachment
+                var xmlAttachment = new FileSpecification(xmlStream, Path.GetFileName(xmlPath), "ZUGFeRD invoice data")
                 {
                     MIMEType = "text/xml",
-                    AFRelationship = AFRelationship.Data // ZUGFeRD requires Data relationship
+                    AFRelationship = AFRelationship.Data
                 };
 
-                // Add the specification to the EmbeddedFiles collection
-                doc.EmbeddedFiles.Add(fileSpec);
-
-                // Convert to PDF/A-3B (PDF/A level 3, conformance B)
-                doc.Convert(logPath, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
-
-                // Save the resulting PDF/A-3B document
-                doc.Save(outputPdf);
+                // Add the XML as an embedded file (PDF/A‑3 requirement)
+                doc.EmbeddedFiles.Add(xmlAttachment);
+                // No need to manually add an AF entry – Aspose.PDF adds it automatically when the
+                // embedded file has AFRelationship set and the document is converted to PDF/A‑3.
             }
 
-            Console.WriteLine($"PDF/A-3B file with embedded ZUGFeRD XML saved to '{outputPdf}'.");
+            // Convert the document to PDF/A‑3B, logging conversion details
+            using (var logStream = new FileStream(conversionLog, FileMode.Create, FileAccess.Write))
+            {
+                doc.Convert(logStream, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
+            }
+
+            // Save the resulting PDF/A‑3B document
+            doc.Save(outputPdf);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF/A-3B file with embedded ZUGFeRD XML saved as '{outputPdf}'.");
     }
 }

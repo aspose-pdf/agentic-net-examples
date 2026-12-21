@@ -1,13 +1,12 @@
-// Embed Factur‑X XML and Convert PDF to PDF/A‑3B
+// Embed ZUGFeRD XML and Convert PDF to PDF/A-3B
 //
-// Demonstrates loading a PDF, embedding a Factur‑X (ZUGFeRD) XML file as an attachment, converting
-// the document to PDF/A‑3B while preserving page order, and saving the result.
+// Loads an existing PDF, embeds a ZUGFeRD XML file as an associated file, converts the document to
+// PDF/A‑3B while preserving the original page order, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 
 class Program
@@ -19,52 +18,38 @@ class Program
         const string outputPath = "OrderedInvoice.pdf";
         const string conversionLog = "conversion_log.xml";
 
+        // Verify input files exist
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
         if (!File.Exists(xmlPath))
         {
-            Console.Error.WriteLine($"XML file not found: {xmlPath}");
+            Console.Error.WriteLine($"XML not found: {xmlPath}");
             return;
         }
 
-        try
+        // Load the original PDF (pages remain in original order)
+        using (Document doc = new Document(pdfPath))
         {
-            // Load the source PDF
-            using (Document doc = new Document(pdfPath))
+            // Create a FileSpecification for the ZUGFeRD XML attachment
+            var xmlSpec = new FileSpecification(xmlPath, "ZUGFeRD invoice data")
             {
-                // Read the Factur‑X XML file into a memory stream
-                byte[] xmlBytes = File.ReadAllBytes(xmlPath);
-                using (MemoryStream xmlStream = new MemoryStream(xmlBytes))
-                {
-                    // Create a file specification for the XML attachment
-                    var fileSpec = new FileSpecification(xmlStream, "factur-x.xml", "ZUGFeRD Factur‑X XML")
-                    {
-                        MIMEType = "text/xml",               // MIME type for ZUGFeRD
-                        AFRelationship = AFRelationship.Data // Relationship indicating embedded data
-                    };
+                MIMEType = "text/xml",
+                AFRelationship = AFRelationship.Data
+            };
 
-                    // Add the specification to the document's embedded files collection
-                    doc.EmbeddedFiles.Add(fileSpec);
-                }
+            // Add the XML file to the PDF's embedded files collection
+            doc.EmbeddedFiles.Add(xmlSpec);
 
-                // Convert the document to PDF/A‑3B (preserves original page order)
-                using (FileStream logStream = new FileStream(conversionLog, FileMode.Create, FileAccess.Write))
-                {
-                    doc.Convert(logStream, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
-                }
+            // Convert the document to PDF/A‑3B (preserves page order)
+            doc.Convert(conversionLog, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
 
-                // Save the resulting PDF/A‑3B file
-                doc.Save(outputPath);
-            }
-
-            Console.WriteLine($"PDF/A‑3B file saved as '{outputPath}'.");
+            // Save the resulting PDF/A‑3B file
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF/A‑3B file with embedded ZUGFeRD XML saved as '{outputPath}'.");
     }
 }

@@ -1,58 +1,56 @@
 // Convert PDF to HTML with Transparent Text Layers
 //
-// Demonstrates how to convert a PDF document to HTML while preserving transparent text layers using
-// Aspose.Pdf's HtmlSaveOptions.
+// Shows how to convert a PDF to HTML using Aspose.Pdf while preserving transparent text layers via
+// HtmlSaveOptions.SaveTransparentTexts.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf; // HtmlSaveOptions lives in this namespace
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output.html";
+        const string inputPdf  = "input.pdf";
+        const string outputHtml = "output.html";
 
-        if (!File.Exists(inputPath))
+        // Verify input file exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
         try
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
+            // Load PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdf))
             {
                 // Configure HTML conversion options
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
-                    // Preserve transparent text layers in the output HTML
+                    // Keep transparent text layers in the output HTML
                     SaveTransparentTexts = true,
 
-                    // Optional: embed all resources into the HTML file
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
-
-                    // Optional: render images as PNGs embedded in SVG
+                    // Optional settings for better HTML output
+                    PartsEmbeddingMode     = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
                     RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
                 };
 
-                // Save the document as HTML using the specified options
-                doc.Save(outputPath, htmlOpts);
-                Console.WriteLine($"HTML saved to '{outputPath}'.");
+                // HTML conversion uses GDI+ and works only on Windows.
+                // Wrap in try‑catch to avoid crashes on non‑Windows platforms.
+                try
+                {
+                    doc.Save(outputHtml, htmlOpts);
+                    Console.WriteLine($"HTML saved to '{outputHtml}'.");
+                }
+                catch (TypeInitializationException)
+                {
+                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
+                }
             }
-        }
-        // HTML conversion relies on GDI+ and is Windows‑only
-        catch (TypeInitializationException)
-        {
-            Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
-        }
-        catch (DllNotFoundException)
-        {
-            Console.WriteLine("GDI+ library not found. HTML conversion is Windows‑only.");
         }
         catch (Exception ex)
         {

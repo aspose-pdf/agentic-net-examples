@@ -1,42 +1,50 @@
-// Convert PDF to DOCX with Flow Recognition and Bullet Detection
+// Convert PDF to DOCX with Flow Layout and Bullet Recognition
 //
-// Demonstrates converting a local PDF file to DOCX using Aspose.Pdf's DocSaveOptions with flow
-// recognition mode and bullet list detection enabled.
+// Demonstrates how to load a PDF file and save it as a DOCX document using Aspose.Pdf with
+// flow‑based layout recognition and automatic bullet list detection.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // Core Aspose.Pdf namespace
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputDocxPath = "output.docx";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.docx";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // Configure DOCX save options as required
-            var docOptions = new DocSaveOptions();
-            // Set the recognition mode to Flow
-            docOptions.Mode = DocSaveOptions.RecognitionMode.Flow;
-            // Enable bullet list detection
-            docOptions.RecognizeBullets = true;
-            // The target format (DOCX) is inferred from the file extension passed to Save.
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPath))
+            {
+                // Set up DOCX save options as required
+                var saveOptions = new DocSaveOptions();
+                // Specify the output format as DOCX
+                saveOptions.Format = DocSaveOptions.DocFormat.DocX;
+                // Use flow recognition mode for layout
+                saveOptions.Mode = DocSaveOptions.RecognitionMode.Flow;
+                // Enable bullet list detection
+                saveOptions.RecognizeBullets = true;
 
-            // Save the PDF as DOCX using the configured options
-            pdfDoc.Save(outputDocxPath, docOptions);
+                // Save the PDF as a DOCX file using the configured options
+                pdfDoc.Save(outputPath, saveOptions);
+            }
+
+            Console.WriteLine($"PDF successfully converted to DOCX: '{outputPath}'");
         }
-
-        Console.WriteLine($"Conversion completed: '{outputDocxPath}'");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
+        }
     }
 }

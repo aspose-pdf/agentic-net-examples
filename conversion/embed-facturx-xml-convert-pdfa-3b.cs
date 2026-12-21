@@ -1,9 +1,9 @@
 // Embed Factur‑X XML and Convert PDF to PDF/A‑3B
 //
-// Demonstrates how to embed a Factur‑X XML file into a PDF with a custom description, set its MIME
-// type and AF relationship, then convert the document to PDF/A‑3B and save it.
+// The example loads a PDF, embeds an XML file (Factur‑X) as an alternative embedded file with a
+// custom description, converts the document to PDF/A‑3B compliance, and saves the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,6 +17,7 @@ class Program
         const string xmlPath = "factur-x.xml";
         const string outputPath = "CustomDesc.pdf";
 
+        // Verify input files exist
         if (!File.Exists(pdfPath))
         {
             Console.Error.WriteLine($"PDF not found: {pdfPath}");
@@ -28,39 +29,30 @@ class Program
             return;
         }
 
-        try
+        // Load the source PDF
+        using (Document doc = new Document(pdfPath))
         {
-            using (Document doc = new Document(pdfPath))
+            // Create a FileSpecification for the XML to embed
+            var fileSpec = new FileSpecification(xmlPath, "Invoice metadata")
             {
-                // Load XML data to embed
-                byte[] xmlData = File.ReadAllBytes(xmlPath);
-                using (var xmlStream = new MemoryStream(xmlData))
-                {
-                    // Create a file specification for the embedded XML
-                    var fileSpec = new FileSpecification("factur-x.xml", "Invoice metadata")
-                    {
-                        MIMEType = "text/xml",
-                        AFRelationship = AFRelationship.Alternative,
-                        // Assign the stream containing the XML content
-                        Contents = xmlStream
-                    };
-                    // Add the specification to the document's embedded files collection
-                    doc.EmbeddedFiles.Add(fileSpec);
-                }
+                // Set the AF relationship required for PDF/A‑3 (Alternative)
+                AFRelationship = AFRelationship.Alternative
+            };
 
-                // Convert the document to PDF/A‑3B (required for ZUGFeRD / Factur‑X)
-                var conversionOptions = new PdfFormatConversionOptions(PdfFormat.PDF_A_3B);
-                doc.Convert(conversionOptions);
+            // Add the specification to the document's embedded files collection
+            doc.EmbeddedFiles.Add(fileSpec);
 
-                // Save the resulting PDF/A‑3B file (SaveFormat.Pdf is the appropriate format after conversion)
-                doc.Save(outputPath, SaveFormat.Pdf);
+            // Convert the document to PDF/A‑3B. The conversion modifies the document in‑memory.
+            // The Convert method requires an output stream, but the stream content is not used afterwards.
+            using (var dummyStream = new MemoryStream())
+            {
+                doc.Convert(dummyStream, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
             }
 
-            Console.WriteLine($"PDF/A-3B file saved as '{outputPath}'.");
+            // Save the resulting PDF/A‑3B file
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF/A‑3B file saved as '{outputPath}'.");
     }
 }

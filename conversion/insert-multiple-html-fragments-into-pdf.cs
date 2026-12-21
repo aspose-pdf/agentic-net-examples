@@ -1,86 +1,69 @@
-// Insert Multiple HTML Fragments into PDF Pages from XML
+// Create Multi-Page PDF from HTML/XML using HtmlFragment
 //
-// The example loads an XML file containing HTML fragments with page and position attributes,
-// creates or expands PDF pages as needed, and places each fragment at the specified coordinates
-// using Aspose.Pdf.
+// The example loads an XML/HTML file, creates an Aspose.Pdf Document, adds two pages, inserts the
+// same HtmlFragment on each page, and saves the result as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml.Linq;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        // Paths for the input XML and the output PDF
-        const string xmlPath = "fragments.xml";
-        const string outputPdf = "output.pdf";
+        const string xmlPath      = "input.xml";
+        const string outputPdfPath = "output.pdf";
 
-        // Verify that the XML file exists
         if (!File.Exists(xmlPath))
         {
             Console.Error.WriteLine($"XML file not found: {xmlPath}");
             return;
         }
 
-        // Load the XML document that contains the HTML fragments
-        XDocument xdoc = XDocument.Load(xmlPath);
+        // Load the XML content as a string (assumed to contain HTML markup)
+        string xmlContent = File.ReadAllText(xmlPath);
 
-        // Create a new PDF document
-        using (Document pdfDoc = new Document())
+        try
         {
-            // Ensure there is at least one page to start with
-            pdfDoc.Pages.Add();
-
-            // Iterate over each <Fragment> element in the XML
-            foreach (XElement fragElem in xdoc.Root.Elements("Fragment"))
+            // Create a new PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document())
             {
-                // ----- Validate and read required attributes -----
-                XAttribute pageAttr = fragElem.Attribute("page");
-                XAttribute xAttr = fragElem.Attribute("x");
-                XAttribute yAttr = fragElem.Attribute("y");
+                // ----- Page 1 -------------------------------------------------
+                // Add a new page to the document
+                Page page1 = pdfDoc.Pages.Add();
 
-                if (pageAttr == null || xAttr == null || yAttr == null)
-                {
-                    Console.Error.WriteLine("Fragment element is missing required attributes (page, x, y). Skipping.");
-                    continue;
-                }
-
-                int pageNumber = (int)pageAttr;
-                double x = (double)xAttr;
-                double y = (double)yAttr;
-                string html = fragElem.Value.Trim();
-
-                // Add pages as needed so the target page exists
-                while (pdfDoc.Pages.Count < pageNumber)
-                {
-                    pdfDoc.Pages.Add();
-                }
-
-                // Get the target page (Aspose.Pdf uses 1‑based indexing)
-                Page page = pdfDoc.Pages[pageNumber];
-
-                // Create an HtmlFragment with the supplied HTML markup
-                HtmlFragment htmlFragment = new HtmlFragment(html);
-
-                // Position the fragment using margins (Aspose.Pdf does not expose a Position property on HtmlFragment)
-                htmlFragment.IsInLineParagraph = false; // make it behave like an absolute positioned element
-                htmlFragment.HorizontalAlignment = HorizontalAlignment.Left;
-                htmlFragment.VerticalAlignment = VerticalAlignment.Top;
-                htmlFragment.Margin = new MarginInfo { Left = x, Top = y };
+                // Create an HtmlFragment from the XML/HTML content
+                HtmlFragment htmlFragment1 = new HtmlFragment(xmlContent);
 
                 // Add the fragment to the page's paragraph collection
-                page.Paragraphs.Add(htmlFragment);
+                page1.Paragraphs.Add(htmlFragment1);
+
+                // ----- Page 2 -------------------------------------------------
+                // Add a second page
+                Page page2 = pdfDoc.Pages.Add();
+
+                // Create another HtmlFragment (could be different content if needed)
+                HtmlFragment htmlFragment2 = new HtmlFragment(xmlContent);
+
+                // Add the second fragment to the second page
+                page2.Paragraphs.Add(htmlFragment2);
+
+                // Save the resulting PDF
+                pdfDoc.Save(outputPdfPath);
             }
 
-            // Save the resulting PDF
-            pdfDoc.Save(outputPdf);
+            Console.WriteLine($"PDF created successfully: {outputPdfPath}");
         }
-
-        Console.WriteLine($"PDF successfully saved to '{outputPdf}'.");
+        catch (TypeInitializationException)
+        {
+            // HtmlFragment rendering may require GDI+ (Windows only)
+            Console.WriteLine("HTML rendering requires Windows (GDI+). Operation skipped on this platform.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

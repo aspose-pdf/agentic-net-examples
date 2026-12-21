@@ -1,10 +1,9 @@
-// Embed Factur‑X XML and Convert PDF to PDF/A‑3B
+// Embed ZUGFeRD XML and Convert PDF to PDF/A-3B
 //
-// Loads an existing PDF, embeds a Factur‑X XML file as an associated file (AF) with an Alternative
-// relationship, converts the document to PDF/A‑3B compliance, and saves it with a timestamped
-// filename.
+// The example loads an existing PDF, embeds a ZUGFeRD factur‑x XML file as an attached file,
+// converts the document to PDF/A‑3B compliance, and saves it with a timestamped filename.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -28,28 +27,31 @@ class Program
             return;
         }
 
-        string timestamp = DateTime.Now.ToString("yyyyMMdd");
-        string outputPath = $"Invoice_{timestamp}.pdf";
-
+        // Load the existing PDF document
         using (Document doc = new Document(pdfPath))
         {
-            // Embed Factur‑X XML as an associated file (AF)
-            var fileSpec = new FileSpecification("factur-x.xml", "Factur‑X invoice data")
+            // Embed the ZUGFeRD XML as an attached file with AF relationship "Data"
+            using (FileStream xmlStream = File.OpenRead(xmlPath))
             {
-                MIMEType = "text/xml",
-                AFRelationship = AFRelationship.Alternative
-            };
-            fileSpec.Contents = new MemoryStream(File.ReadAllBytes(xmlPath));
-            doc.EmbeddedFiles.Add(fileSpec);
+                var fileSpec = new FileSpecification(xmlStream, "factur-x.xml", "ZUGFeRD invoice data")
+                {
+                    MIMEType = "text/xml",
+                    AFRelationship = AFRelationship.Data
+                };
+                doc.EmbeddedFiles.Add(fileSpec);
+            }
 
-            // Convert the document to PDF/A‑3B (PDF/A‑3 with embedded files)
-            // The first argument is a path for the conversion log (can be any file name).
-            doc.Convert("conversion_log.xml", PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
+            // Convert the document to PDF/A‑3B (required for ZUGFeRD compliance)
+            string logPath = "conversion.log"; // optional conversion log
+            doc.Convert(logPath, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
 
-            // Save the resulting PDF/A‑3B file
+            // Create output filename with a timestamp suffix (yyyyMMdd)
+            string timestamp = DateTime.Now.ToString("yyyyMMdd");
+            string outputPath = $"Invoice_{timestamp}.pdf";
+
+            // Save the PDF/A‑3B document
             doc.Save(outputPath);
+            Console.WriteLine($"Saved PDF/A-3B as '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF/A‑3B file saved as '{outputPath}'.");
     }
 }

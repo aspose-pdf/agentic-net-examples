@@ -1,13 +1,13 @@
-// Load XML to PDF with Custom Page Settings
+// Convert XML to PDF with Custom Page Settings
 //
-// The example loads a PDF document from its XML representation, applies portrait orientation with
-// custom margins using PageInfo, and saves the result as a PDF.
+// This example loads a PDF document from its XML representation, sets portrait orientation with
+// custom margins using PageInfo, and saves the result as a PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // Load option classes (e.g., XmlLoadOptions) are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
@@ -22,30 +22,26 @@ class Program
             return;
         }
 
-        // Load the XML representation of a PDF document.
-        // XmlLoadOptions tells Aspose.Pdf to interpret the file as XML.
+        // Load the XML representation of a PDF and bind it to a Document
         using (Document doc = new Document(xmlPath, new XmlLoadOptions()))
         {
-            // Define custom page settings.
-            PageInfo pageInfo = new PageInfo
+            // Define custom page settings: portrait orientation and specific margins
+            doc.PageInfo = new PageInfo
             {
-                IsLandscape = false, // Portrait orientation
+                IsLandscape = false,
                 Margin = new MarginInfo
                 {
-                    Top = 50,    // points
-                    Bottom = 50,
-                    Left = 40,
-                    Right = 40
+                    Top = 20,
+                    Bottom = 20,
+                    Left = 30,
+                    Right = 30
                 }
             };
 
-            // Apply the custom PageInfo to the document.
-            doc.PageInfo = pageInfo;
-
-            // Save the bound PDF.
+            // Save the resulting PDF
             doc.Save(pdfPath);
         }
 
-        Console.WriteLine($"PDF generated successfully at '{pdfPath}'.");
+        Console.WriteLine($"PDF saved to '{pdfPath}'.");
     }
 }

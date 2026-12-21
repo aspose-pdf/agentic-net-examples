@@ -1,45 +1,41 @@
 // Convert PDF to PPTX with Slides as Images
 //
 // Demonstrates how to convert a PDF file to a PPTX presentation where each slide is rendered as an
-// image using Aspose.Pdf's PptxSaveOptions.
+// image using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf; // All SaveOptions classes are in this namespace
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "agenda.pdf";
+        const string inputPath  = "agenda.pdf";
         const string outputPath = "agenda_images.pptx";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Configure PPTX save options: render each slide as an image
+            PptxSaveOptions pptxOpts = new PptxSaveOptions
             {
-                // Convert each PDF page to an image slide in the PPTX
-                PptxSaveOptions pptxOptions = new PptxSaveOptions
-                {
-                    SlidesAsImages = true
-                };
+                SlidesAsImages = true
+            };
 
-                doc.Save(outputPath, pptxOptions);
-            }
+            // Save the PDF as a PPTX using the specified options
+            pdfDoc.Save(outputPath, pptxOpts);
+        }
 
-            Console.WriteLine($"Conversion completed: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Conversion completed: '{outputPath}'");
     }
 }

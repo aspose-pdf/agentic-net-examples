@@ -1,9 +1,8 @@
-// Convert HTML to PDF with Default Options
+// Convert HTML to PDF with Aspose.Pdf
 //
-// Demonstrates loading an HTML file using Aspose.Pdf's default HtmlLoadOptions and saving it as a
-// PDF, with basic file existence validation and platform‑specific error handling.
+// Demonstrates loading an HTML file using default HtmlLoadOptions and saving it as a PDF document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,10 +12,9 @@ class Program
 {
     static void Main()
     {
-        const string htmlPath = "input.html";
+        const string htmlPath = "Input.html";
         const string pdfPath  = "Output.pdf";
 
-        // Verify the HTML source exists
         if (!File.Exists(htmlPath))
         {
             Console.Error.WriteLine($"HTML file not found: {htmlPath}");
@@ -25,7 +23,7 @@ class Program
 
         try
         {
-            // Load the HTML file using the default HtmlLoadOptions
+            // Load the HTML file with default HtmlLoadOptions
             using (Document doc = new Document(htmlPath, new HtmlLoadOptions()))
             {
                 // Save the document as PDF
@@ -34,18 +32,19 @@ class Program
 
             Console.WriteLine($"HTML successfully converted to PDF: {pdfPath}");
         }
-        // HTML‑to‑PDF conversion relies on GDI+ and is Windows‑only
         catch (TypeInitializationException)
         {
+            // HTML-to-PDF conversion requires GDI+ (Windows only)
             Console.WriteLine("HTML to PDF conversion requires Windows (GDI+). Skipped on this platform.");
         }
         catch (DllNotFoundException)
         {
-            Console.WriteLine("GDI+ library not found. HTML conversion is Windows‑only.");
+            // GDI+ library missing
+            Console.WriteLine("GDI+ library not found. HTML conversion is Windows-only.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }
 }

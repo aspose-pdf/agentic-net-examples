@@ -1,14 +1,14 @@
-// Convert PDF to PDF/A‑3b with Simple Font Substitution
+// Convert PDF to PDF/A-3b with Simple Font Substitution
 //
-// Shows how to set up simple font substitution for missing fonts, convert a PDF to PDF/A‑3b, and
-// save the output using Aspose.Pdf.
+// The example loads a PDF, configures a SimpleFontSubstitution for missing fonts, converts the
+// document to PDF/A‑3b format while generating a conversion log, and saves the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // for SimpleFontSubstitution and ConvertErrorAction
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -27,25 +27,18 @@ class Program
         // Load the source PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // ------------------------------------------------------------
             // Configure simple font substitution for any missing fonts.
-            // This maps a missing font name to a substitute font that exists
-            // on the system (e.g., substitute with Arial).
-            // ------------------------------------------------------------
-            // Font substitution is performed via the static FontRepository.
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("MissingFont", "Arial"));
+            // The SimpleFontSubstitution ctor requires the original font name,
+            // the substitute font name, and a bool indicating whether the
+            // substitution should be bold. Here we substitute "MissingFontName"
+            // with the system Arial font without forcing bold.
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("MissingFontName", "Arial", false));
 
-            // ------------------------------------------------------------
-            // Convert the document to PDF/A‑3b.
-            // Use the core Document.Convert method – it writes a log file
-            // and performs the conversion in one step.
-            // ------------------------------------------------------------
+            // Convert the document to PDF/A‑3b (PDF_A_3B) format.
+            // The conversion log will be written to logPath.
             doc.Convert(logPath, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
 
-            // ------------------------------------------------------------
-            // Save the resulting PDF/A‑3b document.
-            // Document.Save(string) writes a PDF regardless of the file extension.
-            // ------------------------------------------------------------
+            // Save the converted PDF/A‑3b document.
             doc.Save(outputPath);
         }
 

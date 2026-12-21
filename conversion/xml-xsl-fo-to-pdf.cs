@@ -1,30 +1,27 @@
-// Convert XML with XSLT to PDF using Aspose.Pdf
+// Generate PDF from XML using XSLT with Custom Filename
 //
-// Demonstrates loading an XML file, transforming it with an XSLT stylesheet to XSL‑FO, and saving
-// the result as a PDF with a custom file name using Aspose.Pdf.
+// Demonstrates how to load an XML file, apply an XSLT template to it, and save the resulting PDF
+// with a custom file name using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml;
-using System.Xml.Xsl;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string xmlPath = "data.xml";
+        const string xmlPath = "input.xml";
         const string xsltPath = "template.xslt";
-        const string outputPdf = "custom_output.pdf";
+        const string outputPath = "custom_name.pdf";
 
         if (!File.Exists(xmlPath))
         {
             Console.Error.WriteLine($"XML file not found: {xmlPath}");
             return;
         }
-
         if (!File.Exists(xsltPath))
         {
             Console.Error.WriteLine($"XSLT file not found: {xsltPath}");
@@ -33,28 +30,15 @@ class Program
 
         try
         {
-            // Transform the XML using the XSLT to produce XSL‑FO content in memory
-            var xslt = new XslCompiledTransform();
-            xslt.Load(xsltPath);
-
-            using (var ms = new MemoryStream())
+            using (Document pdfDoc = new Document())
             {
-                // The XSLT is expected to output XSL‑FO which Aspose.Pdf can load directly
-                using (var writer = XmlWriter.Create(ms, xslt.OutputSettings))
-                {
-                    xslt.Transform(xmlPath, writer);
-                }
-                ms.Position = 0; // rewind the stream for reading
-
-                // Load the generated XSL‑FO into an Aspose.Pdf Document
-                using (Document pdfDoc = new Document(ms))
-                {
-                    // Save the PDF with the custom file name
-                    pdfDoc.Save(outputPdf);
-                }
+                // Bind the XML data with the XSLT template to generate PDF content
+                pdfDoc.BindXml(xmlPath, xsltPath);
+                // Save the PDF with the desired custom name
+                pdfDoc.Save(outputPath);
             }
 
-            Console.WriteLine($"PDF saved to '{outputPdf}'.");
+            Console.WriteLine($"PDF successfully saved as '{outputPath}'.");
         }
         catch (Exception ex)
         {

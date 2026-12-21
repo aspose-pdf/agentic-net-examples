@@ -1,13 +1,13 @@
-// Convert PDF to Markdown with Image Tags
+// Convert PDF to Markdown with Embedded Images
 //
-// Demonstrates loading a PDF with Aspose.Pdf, configuring Markdown export options to use <img> tags
-// and specify an images folder, and saving the document as a Markdown file.
+// Demonstrates loading a PDF file and saving it as a Markdown document using Aspose.Pdf,
+// configuring the save options to use HTML <img> tags and store images in a separate folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // Core PDF API and SaveOptions subclasses
+using Aspose.Pdf;
 
 class Program
 {
@@ -22,19 +22,27 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Configure Markdown export options
-            MarkdownSaveOptions mdOptions = new MarkdownSaveOptions {
-                UseImageHtmlTag        = true,          // Emit <img> tags for images
-                ResourcesDirectoryName = "md_images"    // Folder where extracted images will be placed
-            };
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
+            {
+                // Configure Markdown save options: use <img> HTML tag and set images folder
+                MarkdownSaveOptions mdOptions = new MarkdownSaveOptions
+                {
+                    UseImageHtmlTag        = true,
+                    ResourcesDirectoryName = "md_images"
+                };
 
-            // Save as Markdown; must pass the SaveOptions instance
-            doc.Save(outputPath, mdOptions);
+                // Save as Markdown with the specified options
+                doc.Save(outputPath, mdOptions);
+            }
+
+            Console.WriteLine($"Markdown file saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF successfully converted to Markdown: {outputPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

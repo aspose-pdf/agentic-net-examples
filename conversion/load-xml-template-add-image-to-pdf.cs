@@ -1,9 +1,9 @@
-// Load XML Template and Add Image to PDF
+// Load XML Template and Insert Image into PDF
 //
-// Demonstrates loading a PDF layout from an XML file, inserting an image using a relative file
-// path, and saving the resulting PDF with Aspose.Pdf.
+// The example loads a PDF structure from an XML file, adds an image using a relative file path, and
+// saves the resulting PDF document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,47 +13,39 @@ class Program
 {
     static void Main()
     {
-        const string xmlPath = "template.xml";          // XML source (relative to exe)
-        const string imagePath = "images/picture.jpg"; // Image file (relative path)
-        const string outputPdf = "output.pdf";
+        const string xmlPath = "template.xml";
+        const string outputPdf = "result.pdf";
+        const string imageRelativePath = "images/picture.png";
 
-        // Verify required files exist
         if (!File.Exists(xmlPath))
         {
             Console.Error.WriteLine($"XML file not found: {xmlPath}");
             return;
         }
-        if (!File.Exists(imagePath))
-        {
-            Console.Error.WriteLine($"Image file not found: {imagePath}");
-            return;
-        }
 
-        // Load the XML representation of a PDF document
-        using (Document doc = new Document(xmlPath))
+        // Load PDF structure from the XML file
+        using (Document doc = new Document(xmlPath, new XmlLoadOptions()))
         {
-            // Ensure at least one page exists
+            // Ensure there is at least one page (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count == 0)
                 doc.Pages.Add();
 
-            // Open the image file as a stream and assign it to an Image object
-            using (FileStream imgStream = new FileStream(imagePath, FileMode.Open, FileAccess.Read))
+            Page page = doc.Pages[1];
+
+            // Define an Image element with a relative file path
+            // In recent Aspose.Pdf versions the ImageInfo property is removed; use the File property instead.
+            Image img = new Image
             {
-                Image img = new Image
-                {
-                    ImageStream = imgStream,
-                    FixWidth = 200,
-                    FixHeight = 200
-                };
+                File = imageRelativePath
+            };
 
-                // Add the image to the first page's paragraph collection
-                doc.Pages[1].Paragraphs.Add(img);
+            // Add the image to the page's content
+            page.Paragraphs.Add(img);
 
-                // Save the resulting PDF while the image stream is still open
-                doc.Save(outputPdf);
-            }
+            // Save the bound PDF
+            doc.Save(outputPdf);
         }
 
-        Console.WriteLine($"PDF successfully saved to '{outputPdf}'.");
+        Console.WriteLine($"PDF saved to '{outputPdf}'.");
     }
 }

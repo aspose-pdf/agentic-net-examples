@@ -1,9 +1,9 @@
 // Convert PDF to DOCX with Enhanced Flow and Bullet Recognition
 //
-// Demonstrates converting a local PDF file to a DOCX document using Aspose.Pdf's DocSaveOptions
-// with enhanced flow recognition mode and bullet list detection enabled.
+// Demonstrates loading a PDF with Aspose.Pdf, configuring DocSaveOptions for DOCX format, enhanced
+// flow mode, and bullet detection, then saving the result as a DOCX file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,33 +13,41 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputDocxPath = "output.docx";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.docx";
 
-        if (!File.Exists(inputPdfPath))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // Configure DOCX save options as required
-            DocSaveOptions docOptions = new DocSaveOptions
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPath))
             {
-                // Set the output format to DOCX
-                Format = DocSaveOptions.DocFormat.DocX,
-                // Use the enhanced flow recognition mode
-                Mode = DocSaveOptions.RecognitionMode.EnhancedFlow,
-                // Enable bullet list recognition
-                RecognizeBullets = true
-            };
+                // Configure DOCX save options as required
+                DocSaveOptions saveOpts = new DocSaveOptions
+                {
+                    // Output format: DOCX
+                    Format = DocSaveOptions.DocFormat.DocX,
+                    // Use the enhanced flow recognition mode
+                    Mode = DocSaveOptions.RecognitionMode.EnhancedFlow,
+                    // Enable bullet list detection
+                    RecognizeBullets = true
+                };
 
-            // Save the PDF as DOCX using the configured options
-            pdfDoc.Save(outputDocxPath, docOptions);
+                // Save the PDF as DOCX using the explicit save options
+                pdfDoc.Save(outputPath, saveOpts);
+            }
+
+            Console.WriteLine($"PDF successfully converted to DOCX: '{outputPath}'");
         }
-
-        Console.WriteLine($"Conversion completed: '{outputDocxPath}'");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
     }
 }

@@ -1,14 +1,13 @@
-// Convert PDF to PDF/A-3b with Auto‑Tagging
+// Convert PDF to PDF/A-3b with Auto Tagging
 //
-// Shows how to enable global auto‑tagging, convert a PDF to PDF/A‑3b format, and save the result
-// using Aspose.Pdf.
+// Shows how to enable automatic tagging, convert a PDF to PDF/A‑3b format, log conversion issues,
+// and save the resulting file using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades; // for ConvertErrorAction enum
 
 class Program
 {
@@ -24,13 +23,13 @@ class Program
             return;
         }
 
-        // Enable global auto‑tagging for all documents loaded thereafter
+        // Enable automatic tagging for the document
         AutoTaggingSettings.Default.EnableAutoTagging = true;
 
-        // Load the source PDF inside a using block for deterministic disposal
+        // Load the source PDF, convert to PDF/A‑3b, and save the result
         using (Document doc = new Document(inputPath))
         {
-            // Convert the document to PDF/A‑3b. A log file path and error handling mode are required.
+            // Convert to PDF/A‑3b; log any conversion issues to logPath
             doc.Convert(logPath, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
 
             // Save the converted PDF/A‑3b document

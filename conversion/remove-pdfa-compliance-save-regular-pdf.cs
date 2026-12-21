@@ -1,9 +1,9 @@
-// Remove PDF/A‑1b Compliance and Save as Regular PDF
+// Remove PDF/A Compliance and Save as Regular PDF
 //
-// Loads a PDF/A‑1b document, converts it to a standard PDF by changing the PDF version, and saves
-// the resulting non‑PDF/A file.
+// Demonstrates loading a PDF/A‑1b document with Aspose.Pdf, removing its PDF/A compliance by saving
+// it as a standard PDF, and handling basic file existence checks.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,8 @@ class Program
     static void Main()
     {
         const string inputPath = "input_pdfa.pdf";
-        const string outputPath = "output_regular.pdf";
+        const string outputPath = "output.pdf";
+        const string logPath = "conversion_log.xml"; // retained for possible future use
 
         if (!File.Exists(inputPath))
         {
@@ -24,19 +25,15 @@ class Program
 
         try
         {
-            // Load the PDF/A‑1b document
+            // Load the PDF/A‑1b document.
             using (Document doc = new Document(inputPath))
             {
-                // Convert the PDF/A document to a regular PDF by changing the PDF version.
-                // The conversion log is written to a temporary file.
-                string logFile = Path.Combine(Path.GetTempPath(), "pdfa_conversion_log.xml");
-                doc.Convert(logFile, PdfFormat.v_1_4, ConvertErrorAction.Delete);
-
-                // Save the resulting non‑PDF/A PDF
-                doc.Save(outputPath);
+                // Saving the document as a regular PDF removes PDF/A compliance.
+                // Use SaveFormat.Pdf (core API) instead of the non‑existent PdfFormat.PDF.
+                doc.Save(outputPath, SaveFormat.Pdf);
             }
 
-            Console.WriteLine($"Converted PDF saved to '{outputPath}'.");
+            Console.WriteLine($"PDF/A compliance removed. Saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

@@ -1,9 +1,9 @@
 // Convert Pre‑Formatted Text File to PDF with Monospace Font
 //
-// Loads a plain‑text file, adds each line as a separate paragraph using a Courier monospace font,
-// and saves the result as a PDF document.
+// Reads a plain‑text file line by line, adds each line as a separate paragraph using a monospace
+// font, and saves the result as a PDF document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,38 +19,34 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load all lines from the pre‑formatted text file
+        // Read all lines from the pre‑formatted text file
         string[] lines = File.ReadAllLines(inputPath);
 
         // Create a new PDF document inside a using block for deterministic disposal
         using (Document doc = new Document())
         {
-            // Add a single page to the document
-            doc.Pages.Add();
-            Page page = doc.Pages[1];
+            // Add a page to the document
+            Page page = doc.Pages.Add();
 
-            // Retrieve a monospace font (Courier) from the built‑in font repository
-            Font monoFont = FontRepository.FindFont("Courier");
+            // Retrieve a monospace font (Courier New) from the built‑in font repository
+            Font monoFont = FontRepository.FindFont("Courier New");
 
-            // Add each line as a separate paragraph
+            // Add each line as a separate paragraph with the monospace font
             foreach (string line in lines)
             {
-                // Create a text fragment for the line
                 TextFragment tf = new TextFragment(line);
-                // Apply the monospace font
                 tf.TextState.Font = monoFont;
-                // Add the fragment to the page's paragraph collection
                 page.Paragraphs.Add(tf);
             }
 
-            // Save the document as PDF
+            // Save the PDF file
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF created at '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

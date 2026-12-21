@@ -1,20 +1,19 @@
-// Convert PDF to ODS using ExcelSaveOptions
+// Convert PDF to ODS using Aspose.Pdf
 //
-// Shows how to load a PDF document and save it as an OpenDocument Spreadsheet (ODS) by configuring
-// Aspose.Pdf's ExcelSaveOptions.
+// Demonstrates how to load a PDF document with Aspose.Pdf and save it as an ODS spreadsheet using
+// ExcelSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;                     // Core PDF API and SaveOptions classes
-using Aspose.Pdf;                     // ExcelSaveOptions resides here (no Aspose.Pdf.Saving namespace)
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "data_sheet.pdf";
+        const string inputPath = "data_sheet.pdf";
         const string outputPath = "data_sheet.ods";
 
         if (!File.Exists(inputPath))
@@ -23,19 +22,23 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            // Configure ExcelSaveOptions to produce ODS format
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            using (Document doc = new Document(inputPath))
             {
-                Format = ExcelSaveOptions.ExcelFormat.ODS
-            };
+                // Specify ODS format via ExcelSaveOptions
+                ExcelSaveOptions excelOpts = new ExcelSaveOptions
+                {
+                    Format = ExcelSaveOptions.ExcelFormat.ODS
+                };
+                doc.Save(outputPath, excelOpts);
+            }
 
-            // Save the document as ODS using the explicit SaveOptions
-            pdfDoc.Save(outputPath, excelOpts);
+            Console.WriteLine($"Converted PDF to ODS: {outputPath}");
         }
-
-        Console.WriteLine($"Conversion completed: '{outputPath}'");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

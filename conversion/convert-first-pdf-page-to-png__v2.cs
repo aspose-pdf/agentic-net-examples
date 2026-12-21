@@ -1,9 +1,9 @@
-// Convert First PDF Page to PNG with Arial Font
+// Convert First PDF Page to PNG with Arial Substitution
 //
-// Demonstrates rendering the first page of a PDF to a PNG image at 300 DPI while substituting
-// missing fonts with Arial using Aspose.Pdf.
+// Demonstrates loading a PDF, substituting missing fonts with Arial, and rendering the first page
+// to a 300 DPI PNG image using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,32 +15,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "page1.png";
+        const string inputPdf = "input.pdf";
+        const string outputPng = "page1.png";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Register Arial as a substitution for any missing font.
-        // This makes Arial the default font used during rendering.
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Arial"));
-
-        // Load the PDF document.
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document
+        using (Document doc = new Document(inputPdf))
         {
-            // Create a PNG device with a resolution of 300 DPI.
-            PngDevice pngDevice = new PngDevice(new Resolution(300));
+            // Substitute missing fonts with Arial (if Arial is installed on the system)
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Arial"));
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Arial"));
 
-            // Render the first page (1‑based index) to a PNG file.
-            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
+            // Create a PNG device with 300 DPI. Devices are not IDisposable, so do NOT wrap in a using block.
+            var pngDevice = new PngDevice(new Resolution(300))
             {
-                pngDevice.Process(doc.Pages[1], imageStream);
+                TransparentBackground = true // optional, makes background transparent
+            };
+
+            // Convert only the first page (pages are 1‑based)
+            using (FileStream outStream = File.Create(outputPng))
+            {
+                pngDevice.Process(doc.Pages[1], outStream);
             }
         }
 
-        Console.WriteLine($"First page saved as PNG to '{outputPath}'.");
+        Console.WriteLine($"First page saved as PNG to '{outputPng}'.");
     }
 }

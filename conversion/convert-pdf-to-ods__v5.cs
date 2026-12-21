@@ -1,13 +1,13 @@
-// Convert PDF to ODS Spreadsheet
+// Convert PDF to ODS using Aspose.Pdf
 //
-// Demonstrates loading a PDF document with Aspose.Pdf and saving it as an ODS spreadsheet by
-// configuring ExcelSaveOptions.
+// Demonstrates loading a PDF document with Aspose.Pdf and saving it as an OpenDocument Spreadsheet
+// (ODS) by configuring ExcelSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // Document, ExcelSaveOptions, etc.
+using Aspose.Pdf;
 
 class Program
 {
@@ -16,7 +16,6 @@ class Program
         const string inputPath  = "financials.pdf";
         const string outputPath = "financials.ods";
 
-        // Verify input file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
@@ -26,20 +25,19 @@ class Program
         try
         {
             // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPath))
+            using (Document doc = new Document(inputPath))
             {
-                // Configure ExcelSaveOptions to produce ODS format
+                // Configure ExcelSaveOptions to produce ODS output
                 ExcelSaveOptions excelOpts = new ExcelSaveOptions
                 {
-                    // Explicitly set the output format to ODS
                     Format = ExcelSaveOptions.ExcelFormat.ODS
                 };
 
-                // Save the PDF as ODS using the explicit options (required for non‑PDF output)
-                pdfDoc.Save(outputPath, excelOpts);
+                // Save the document as ODS using the specified options
+                doc.Save(outputPath, excelOpts);
             }
 
-            Console.WriteLine($"Conversion completed: '{outputPath}'");
+            Console.WriteLine($"Conversion successful: {outputPath}");
         }
         catch (Exception ex)
         {

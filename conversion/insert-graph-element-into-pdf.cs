@@ -1,70 +1,96 @@
-// Insert Graph Element into PDF via XML Binding
+// Insert Custom Graph Structure into Tagged PDF
 //
-// Shows how to export a PDF to XML, inject a <Graph> element containing <Circle> and <GraphInfo>
-// nodes, bind the modified XML back to the document, and save the updated PDF.
+// The example loads a PDF, enables tagging, creates custom Graph, Circle, and GraphInfo elements
+// using DivElement and ParagraphElement, builds a logical structure hierarchy, and saves the
+// updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Reflection;
 using Aspose.Pdf;
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputPdfPath = "output.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output_with_graph.pdf";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the source PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Export the PDF to its XML representation in memory
-            using (MemoryStream xmlStream = new MemoryStream())
-            {
-                pdfDoc.Save(xmlStream, new XmlSaveOptions());
-                xmlStream.Position = 0;
+            // Ensure the document is marked as tagged (works across library versions)
+            var tagged = doc.TaggedContent;
+            EnableTagging(tagged);
 
-                // Read the XML content as a string
-                string xmlContent;
-                using (StreamReader reader = new StreamReader(xmlStream))
-                {
-                    xmlContent = reader.ReadToEnd();
-                }
+            // Set language and title for the tagged PDF
+            tagged.SetLanguage("en-US");
+            tagged.SetTitle(Path.GetFileNameWithoutExtension(inputPath));
 
-                // Define the Graph element with Circle and GraphInfo children
-                const string graphXml = "<Graph><Circle/><GraphInfo/></Graph>";
+            // Root element of the logical structure tree
+            var root = tagged.RootElement;
 
-                // Insert the new Graph element before the closing </Document> tag
-                int insertPos = xmlContent.LastIndexOf("</Document>", StringComparison.Ordinal);
-                if (insertPos >= 0)
-                {
-                    xmlContent = xmlContent.Insert(insertPos, graphXml);
-                }
-                else
-                {
-                    Console.Error.WriteLine("Invalid XML structure: missing </Document> tag.");
-                    return;
-                }
+            // Create custom Graph, Circle and GraphInfo elements using DivElement and set their tags
+            var graph = tagged.CreateDivElement();
+            graph.SetTag("Graph");
+            var circle = tagged.CreateDivElement();
+            circle.SetTag("Circle");
+            var graphInfo = tagged.CreateDivElement();
+            graphInfo.SetTag("GraphInfo");
 
-                // Write the modified XML to a temporary file
-                string tempXmlPath = Path.Combine(Path.GetTempPath(), "modified.xml");
-                File.WriteAllText(tempXmlPath, xmlContent);
+            // Add descriptive text via ParagraphElements (SetText is available on ParagraphElement)
+            var graphText = tagged.CreateParagraphElement();
+            graphText.SetText("Sample graph");
+            graph.AppendChild(graphText);
 
-                // Bind the modified XML back to the PDF document
-                pdfDoc.BindXml(tempXmlPath);
-            }
+            var circleText = tagged.CreateParagraphElement();
+            circleText.SetText("Circle data point");
+            circle.AppendChild(circleText);
 
-            // Save the updated PDF
-            pdfDoc.Save(outputPdfPath);
+            var infoText = tagged.CreateParagraphElement();
+            infoText.SetText("Graph metadata");
+            graphInfo.AppendChild(infoText);
+
+            // Build the hierarchy: Graph -> Circle, GraphInfo
+            graph.AppendChild(circle);
+            graph.AppendChild(graphInfo);
+
+            // Attach the Graph element to the document root
+            root.AppendChild(graph);
+
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with inserted Graph element: {outputPdfPath}");
+        Console.WriteLine($"PDF saved with Graph element: '{outputPath}'");
+    }
+
+    // Helper to enable tagging regardless of library version (reflection based)
+    private static void EnableTagging(ITaggedContent tagged)
+    {
+        if (tagged == null) return;
+        // Try SetTagged(bool) method (older versions)
+        MethodInfo setTagged = tagged.GetType().GetMethod("SetTagged", new[] { typeof(bool) });
+        if (setTagged != null)
+        {
+            setTagged.Invoke(tagged, new object[] { true });
+            return;
+        }
+        // Try IsTagged property (newer versions)
+        PropertyInfo isTaggedProp = tagged.GetType().GetProperty("IsTagged");
+        if (isTaggedProp != null && isTaggedProp.CanWrite)
+        {
+            isTaggedProp.SetValue(tagged, true);
+        }
     }
 }

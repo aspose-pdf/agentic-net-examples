@@ -1,9 +1,9 @@
-// Convert BMP MemoryStream to PDF
+// Convert BMP Image Stream to PDF
 //
-// Demonstrates loading a BMP image into a MemoryStream, creating an Aspose.Pdf Image from the
-// stream, and saving it as a PDF document.
+// Shows how to load a BMP file into a MemoryStream, assign it to an Aspose.Pdf Image via the
+// ImageStream property, add the image to a PDF page, and save the document as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,8 +13,7 @@ class Program
 {
     static void Main()
     {
-        // Input BMP file path and output PDF path
-        const string bmpPath = "image.bmp";
+        const string bmpPath   = "image.bmp";
         const string outputPdf = "output.pdf";
 
         if (!File.Exists(bmpPath))
@@ -23,12 +22,12 @@ class Program
             return;
         }
 
-        // Load BMP into a MemoryStream
-        using (FileStream bmpFile = File.OpenRead(bmpPath))
-        using (MemoryStream ms = new MemoryStream())
+        // Load BMP data into a MemoryStream
+        using (FileStream fileStream = File.OpenRead(bmpPath))
+        using (MemoryStream memoryStream = new MemoryStream())
         {
-            bmpFile.CopyTo(ms);
-            ms.Position = 0; // Ensure stream is at the beginning
+            fileStream.CopyTo(memoryStream);
+            memoryStream.Position = 0; // reset to beginning
 
             // Create a new PDF document
             using (Document pdfDoc = new Document())
@@ -39,13 +38,13 @@ class Program
                 // Create an Image object and assign the MemoryStream
                 Image img = new Image
                 {
-                    ImageStream = ms
+                    ImageStream = memoryStream
                 };
 
-                // Add the image to the page's content
+                // Insert the image into the page
                 page.Paragraphs.Add(img);
 
-                // Save the PDF document
+                // Save the document as PDF
                 pdfDoc.Save(outputPdf);
             }
         }

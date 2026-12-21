@@ -1,9 +1,9 @@
 // Convert PDFs to PDF/E-1 Compliance
 //
-// Shows how to batch‑process PDF files in a folder, converting each to PDF/E‑1 compliance with
-// Aspose.Pdf, saving the converted document and an optional conversion log.
+// Shows how to batch‑process PDF files in a folder, convert each to PDF/E‑1 compliance with
+// Aspose.Pdf, and write the converted files to an output directory.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,38 +13,47 @@ class Program
 {
     static void Main()
     {
-        // Folder containing the source PDFs
-        string inputFolder = @"inputFolderD";
+        // Input folder containing the source PDFs
+        const string inputFolder = "inputFolderD";
+        // Output folder where PDF/E-1 compliant PDFs will be written
+        const string outputFolder = "outputFolderD";
 
-        // Folder where PDF/E‑1 compliant PDFs will be written
-        string outputFolder = Path.Combine(inputFolder, "PDFE_Output");
+        if (!Directory.Exists(inputFolder))
+        {
+            Console.Error.WriteLine($"Input folder not found: {inputFolder}");
+            return;
+        }
+
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Process every PDF file in the input folder
-        foreach (string pdfPath in Directory.GetFiles(inputFolder, "*.pdf"))
+        // Process each PDF file in the input folder
+        foreach (string inputPath in Directory.GetFiles(inputFolder, "*.pdf"))
         {
-            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(pdfPath);
-            string outputPath = Path.Combine(outputFolder, fileNameWithoutExt + "_PDFE.pdf");
-            string logPath = Path.Combine(outputFolder, fileNameWithoutExt + "_conversion_log.xml");
+            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(inputPath);
+            string outputPath = Path.Combine(outputFolder, $"{fileNameWithoutExt}_PDFE1.pdf");
 
             try
             {
                 // Load the source PDF inside a using block for deterministic disposal
-                using (Document doc = new Document(pdfPath))
+                using (Document doc = new Document(inputPath))
                 {
-                    // Convert the document to PDF/E‑1 compliance.
-                    // The conversion log is optional but useful for troubleshooting.
-                    doc.Convert(logPath, PdfFormat.PDF_E_1, ConvertErrorAction.Delete);
+                    // Convert the document to PDF/E-1 compliance
+                    PdfFormatConversionOptions conversionOptions = new PdfFormatConversionOptions(PdfFormat.PDF_E_1)
+                    {
+                        OptimizeFileSize = true // optional optimization
+                    };
+                    doc.Convert(conversionOptions);
 
-                    // Save the converted document as a regular PDF (PDF/E‑1 is a PDF variant)
+                    // Save the converted document
                     doc.Save(outputPath);
                 }
 
-                Console.WriteLine($"Converted '{pdfPath}' → '{outputPath}'.");
+                Console.WriteLine($"Converted '{inputPath}' to PDF/E-1 → '{outputPath}'");
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"Error processing '{pdfPath}': {ex.Message}");
+                Console.Error.WriteLine($"Error processing '{inputPath}': {ex.Message}");
             }
         }
     }

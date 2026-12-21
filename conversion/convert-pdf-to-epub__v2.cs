@@ -1,34 +1,44 @@
 // Convert PDF to EPUB using Aspose.Pdf
 //
-// Demonstrates loading a PDF file with Aspose.Pdf and saving it as an EPUB document using the
-// default EpubSaveOptions.
+// Shows how to open a PDF document with Aspose.Pdf and save it as an EPUB file using the default
+// EpubSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // All SaveOptions subclasses are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputEpubPath = "output.epub";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output.epub";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // Save as EPUB using the default options; must pass an explicit SaveOptions instance
-            pdfDoc.Save(outputEpubPath, new EpubSaveOptions());
-        }
+            // Open the PDF document inside a using block for deterministic disposal.
+            using (Document doc = new Document(inputPath))
+            {
+                // Create default EPUB save options. Passing the options forces EPUB output.
+                EpubSaveOptions epubOptions = new EpubSaveOptions();
 
-        Console.WriteLine($"PDF successfully converted to EPUB: {outputEpubPath}");
+                // Save the document as EPUB using the specified options.
+                doc.Save(outputPath, epubOptions);
+            }
+
+            Console.WriteLine($"PDF successfully converted to EPUB: '{outputPath}'");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
     }
 }

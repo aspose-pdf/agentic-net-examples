@@ -1,72 +1,54 @@
-// Convert PDF Page 29 to PNG at 250 DPI with Lucida Console Font
+// Convert PDF Page 29 to PNG with Lucida Console Font at 250 DPI
 //
-// Demonstrates how to extract the 29th page of a PDF and render it as a 250 DPI PNG image while
-// substituting missing fonts with Lucida Console using Aspose.Pdf.
+// Demonstrates how to render the 29th page of a PDF as a PNG image at 250 DPI while substituting
+// missing glyphs with the Lucida Console font.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Text; // for FontRepository and SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPngPath = "page29.png";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page29.png";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
-        }
-
-        // Register Lucida Console font as a substitution for any missing font.
-        string lucidaFontPath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.Fonts),
-            "lucon.ttf");
-        if (File.Exists(lucidaFontPath))
-        {
-            // Substitute any missing font with Lucida Console.
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", lucidaFontPath));
-        }
-        else
-        {
-            Console.Error.WriteLine("Lucida Console font not found; default system fonts will be used.");
         }
 
         try
         {
-            using (Document pdfDoc = new Document(inputPdfPath))
+            // Register a substitution so that any missing glyphs are rendered with Lucida Console
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Lucida Console", "Lucida Console"));
+
+            using (var doc = new Document(inputPath))
             {
-                if (pdfDoc.Pages.Count < 29)
+                // Verify the document contains at least 29 pages (1‑based indexing)
+                if (doc.Pages.Count < 29)
                 {
-                    Console.Error.WriteLine("The PDF does not contain 29 pages.");
+                    Console.Error.WriteLine("The document has fewer than 29 pages.");
                     return;
                 }
 
-                Page page = pdfDoc.Pages[29];
+                // Create a PNG device with 250 DPI resolution
+                var pngDevice = new PngDevice(new Resolution(250));
 
-                // Create a PNG device with 250 DPI resolution.
-                PngDevice pngDevice = new PngDevice(new Resolution(250))
+                // Convert the 29th page to PNG and write to a file stream
+                using (var imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
                 {
-                    TransparentBackground = true // optional, makes background transparent
-                };
-
-                using (FileStream outStream = new FileStream(outputPngPath, FileMode.Create, FileAccess.Write))
-                {
-                    pngDevice.Process(page, outStream);
+                    pngDevice.Process(doc.Pages[29], imageStream);
                 }
             }
 
-            Console.WriteLine($"Page 29 has been saved as PNG to '{outputPngPath}'.");
-        }
-        catch (TypeInitializationException)
-        {
-            Console.WriteLine("Image conversion requires GDI+ and is only supported on Windows.");
+            Console.WriteLine($"Page 29 successfully saved as PNG to '{outputPath}'.");
         }
         catch (Exception ex)
         {

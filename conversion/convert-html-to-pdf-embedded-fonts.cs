@@ -1,9 +1,9 @@
 // Convert HTML to PDF with Embedded Fonts
 //
-// Demonstrates converting an HTML file to PDF using Aspose.Pdf while keeping the default
-// font‑embedding setting enabled.
+// Demonstrates how to load an HTML file using Aspose.Pdf's HtmlLoadOptions (default IsEmbedFonts =
+// true) and save it as a PDF with all fonts embedded.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,10 +27,10 @@ class Program
             // HtmlLoadOptions defaults IsEmbedFonts = true, so fonts will be embedded.
             HtmlLoadOptions loadOptions = new HtmlLoadOptions();
 
-            // Wrap Document in using for deterministic disposal.
+            // Load the HTML file with the specified options.
             using (Document doc = new Document(htmlPath, loadOptions))
             {
-                // Save as PDF; default behavior respects the font embedding setting.
+                // Saving without a SaveOptions argument writes PDF by default.
                 doc.Save(pdfPath);
             }
 
@@ -40,6 +40,11 @@ class Program
         {
             // HTML conversion relies on GDI+ and is Windows‑only.
             Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
+        }
+        catch (DllNotFoundException)
+        {
+            // GDI+ library missing.
+            Console.WriteLine("GDI+ library not found. HTML conversion is Windows‑only.");
         }
         catch (Exception ex)
         {

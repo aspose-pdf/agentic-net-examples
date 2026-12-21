@@ -1,9 +1,9 @@
 // Convert PDF to CSV with ExcelSaveOptions
 //
-// Demonstrates how to load a PDF document and save it as a CSV file by using Aspose.Pdf's
-// ExcelSaveOptions with the CSV format specified.
+// Demonstrates how to load a PDF document and save it as a CSV file by configuring
+// Aspose.Pdf.ExcelSaveOptions to use the CSV format.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "specifications.pdf";
+        const string inputPath  = "specifications.pdf";
         const string outputPath = "specifications.csv";
 
         if (!File.Exists(inputPath))
@@ -22,19 +22,26 @@ class Program
             return;
         }
 
-        // Load the PDF and convert it to CSV using ExcelSaveOptions
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Explicitly set the output format to CSV
-                Format = ExcelSaveOptions.ExcelFormat.CSV
-            };
+                // Configure ExcelSaveOptions to output CSV format
+                ExcelSaveOptions excelOpts = new ExcelSaveOptions
+                {
+                    Format = ExcelSaveOptions.ExcelFormat.CSV
+                };
 
-            // Save the document as CSV; passing the options ensures non‑PDF output
-            pdfDoc.Save(outputPath, excelOpts);
+                // Save the document as CSV using the specified options
+                doc.Save(outputPath, excelOpts);
+            }
+
+            Console.WriteLine($"PDF successfully converted to CSV: {outputPath}");
         }
-
-        Console.WriteLine($"PDF successfully converted to CSV: {outputPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
     }
 }

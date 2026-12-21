@@ -1,54 +1,59 @@
-// Convert Fifth PDF Page to PNG with Courier Font at 200 DPI
+// Convert Fifth PDF Page to PNG with Courier Font
 //
 // Demonstrates loading a PDF, substituting missing fonts with Courier, and rendering the fifth page
-// as a 200 DPI PNG image.
+// to a PNG image at 200 DPI using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Devices;          // PngDevice, Resolution
+using Aspose.Pdf.Text;            // FontRepository, SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "page5.png";
+        const string inputPdf  = "input.pdf";   // source PDF
+        const string outputPng = "page5.png";   // output image
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Substitute any missing font with Courier (acts as a default font for rendering)
-        // SimpleFontSubstitution(sourceFont, targetFont)
-        // Here we map a common font (e.g., Arial) to Courier; you can add more mappings as needed.
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Courier"));
+        // Register Courier as a fallback for common fonts that might be missing in the PDF.
+        // This effectively makes Courier the "default" font during rendering.
         FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Courier"));
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Courier"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times-Roman", "Courier"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Courier"));
 
-        // Load the PDF document
-        using (Document pdfDoc = new Document(inputPath))
+        // Load PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // Verify the PDF has at least five pages (1‑based indexing)
+            // Ensure the PDF has at least 5 pages (1‑based indexing)
             if (pdfDoc.Pages.Count < 5)
             {
-                Console.Error.WriteLine("The PDF contains fewer than 5 pages.");
+                Console.Error.WriteLine("The PDF does not contain a fifth page.");
                 return;
             }
 
-            // Define a 200 DPI resolution for the output image
-            Resolution resolution = new Resolution(200);
+            // Retrieve the fifth page (pages are 1‑based)
+            Page page = pdfDoc.Pages[5];
 
-            // Convert the 5th page to PNG using the specified resolution
+            // Create a PNG device with 200 DPI resolution
+            Resolution resolution = new Resolution(200);
             PngDevice pngDevice = new PngDevice(resolution);
-            pngDevice.Process(pdfDoc.Pages[5], outputPath);
+
+            // Save the rendered page to a PNG file
+            using (FileStream imageStream = new FileStream(outputPng, FileMode.Create))
+            {
+                pngDevice.Process(page, imageStream);
+            }
         }
 
-        Console.WriteLine($"Page 5 has been saved as PNG to '{outputPath}'.");
+        Console.WriteLine($"Page 5 saved as PNG to '{outputPng}'.");
     }
 }

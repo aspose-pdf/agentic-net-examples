@@ -1,9 +1,9 @@
-// Convert PDF to DOCX with Flow Recognition
+// Convert PDF to DOCX Using Flow Recognition
 //
-// Demonstrates how to convert a local PDF file to a DOCX document using Aspose.Pdf's DocSaveOptions
-// with Flow recognition mode and a custom horizontal proximity setting.
+// Demonstrates loading a PDF with Aspose.Pdf, configuring DocSaveOptions for flow‑based text
+// recognition, and saving the document as a DOCX file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,36 +13,37 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputDocxPath = "output.docx";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.docx";
 
         // Verify the source PDF exists
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // Configure DocSaveOptions for DOCX output with the required settings
-            var docOptions = new DocSaveOptions
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Specify the output format as DOCX (property exists in this version)
-                Format = DocSaveOptions.DocFormat.DocX,
+                // Configure DOCX save options as required
+                var saveOptions = new DocSaveOptions();
+                // Set the recognition mode (Flow) via the correct property
+                saveOptions.Mode = DocSaveOptions.RecognitionMode.Flow;
+                // Set proximity threshold – literal must be a float
+                saveOptions.RelativeHorizontalProximity = 0.8F;
 
-                // Adjust horizontal proximity threshold (float literal)
-                RelativeHorizontalProximity = 0.8F
-            };
+                // Save the PDF as DOCX; format is inferred from the .docx extension
+                doc.Save(outputPath, saveOptions);
+            }
 
-            // Set the recognition mode via the correct property name
-            docOptions.Mode = DocSaveOptions.RecognitionMode.Flow;
-
-            // Save the PDF as DOCX using the configured options
-            pdfDoc.Save(outputDocxPath, docOptions);
+            Console.WriteLine($"PDF successfully converted to DOCX: {outputPath}");
         }
-
-        Console.WriteLine($"Conversion completed: '{outputDocxPath}'");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
     }
 }

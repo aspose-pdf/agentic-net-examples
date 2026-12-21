@@ -1,13 +1,13 @@
 // Convert PDF to XLSX with Minimized Worksheets
 //
-// Demonstrates how to convert a PDF file to an XLSX workbook using Aspose.Pdf while enabling the
-// MinimizeTheNumberOfWorksheets option to reduce the number of generated worksheets.
+// Demonstrates how to load a PDF document and save it as an XLSX workbook using Aspose.Pdf,
+// enabling the MinimizeTheNumberOfWorksheets option to reduce the number of generated worksheets.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf;               // All SaveOptions subclasses are in this namespace
 
 class Program
 {
@@ -24,23 +24,21 @@ class Program
 
         try
         {
-            // Load the PDF document
+            // Load the source PDF inside a using block for deterministic disposal
             using (Document pdfDoc = new Document(inputPath))
             {
-                // Configure Excel save options
+                // Configure Excel save options: XLSX format and minimize worksheets
                 ExcelSaveOptions excelOpts = new ExcelSaveOptions
                 {
-                    // Ensure the output format is XLSX
                     Format = ExcelSaveOptions.ExcelFormat.XLSX,
-                    // Minimize the number of worksheets in the resulting workbook
                     MinimizeTheNumberOfWorksheets = true
                 };
 
-                // Save the PDF as an Excel workbook using the specified options
+                // Save the PDF as an Excel workbook using the options
                 pdfDoc.Save(outputPath, excelOpts);
             }
 
-            Console.WriteLine($"Conversion successful: {outputPath}");
+            Console.WriteLine($"Conversion completed: {outputPath}");
         }
         catch (Exception ex)
         {

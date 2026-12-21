@@ -1,9 +1,9 @@
-// Convert PDF Pages to SVG While Preserving Original Dimensions
+// Convert PDF to SVG Images Preserving Page Size
 //
-// Shows how to export each page of a PDF as an SVG file, keeping the exact page size by copying the
-// MediaBox dimensions to PageInfo before saving.
+// Demonstrates how to load a PDF with Aspose.Pdf and save each page as an SVG file while keeping
+// the original page dimensions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,54 +13,30 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "SvgPages";
+        const string inputPath  = "input.pdf";
+        const string outputPattern = "page_{0}.svg"; // {0} will be replaced by page number
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure the output folder exists.
-        Directory.CreateDirectory(outputDir);
-
         try
         {
-            // Load the PDF inside a using block for deterministic disposal.
-            using (Document pdfDoc = new Document(inputPdf))
+            // Load the PDF document inside a using block for deterministic disposal.
+            using (Document doc = new Document(inputPath))
             {
-                // Preserve each page's original dimensions.
-                // Aspose.Pdf uses 1‑based indexing (see global rule).
-                for (int i = 1; i <= pdfDoc.Pages.Count; i++)
-                {
-                    Page page = pdfDoc.Pages[i];
+                // Create SVG save options. No special page‑size settings are required;
+                // Aspose.Pdf preserves the original page dimensions by default.
+                SvgSaveOptions svgOptions = new SvgSaveOptions();
 
-                    // MediaBox defines the physical page size.
-                    // Assign it explicitly to PageInfo to avoid any implicit scaling.
-                    page.PageInfo.Width  = page.MediaBox.Width;
-                    page.PageInfo.Height = page.MediaBox.Height;
-                }
-
-                // Configure SVG export options.
-                SvgSaveOptions svgOpts = new SvgSaveOptions();
-                // No need to set PageSavingMode or OutputFileNamePattern –
-                // when a folder path is supplied to Document.Save, Aspose.Pdf
-                // automatically creates one SVG file per page using the pattern
-                // "page_{pageNumber}.svg".
-
-                // SVG conversion may rely on GDI+ (Windows only). Wrap in try‑catch.
-                try
-                {
-                    // When a folder path is supplied, Aspose.Pdf creates one file per page.
-                    pdfDoc.Save(outputDir, svgOpts);
-                    Console.WriteLine($"SVG files have been saved to '{outputDir}'.");
-                }
-                catch (TypeInitializationException)
-                {
-                    Console.WriteLine("SVG conversion requires Windows GDI+. Skipped on this platform.");
-                }
+                // Save each page as an individual SVG file while keeping its size.
+                // The placeholder {0} in the file name is replaced with the page number.
+                doc.Save(outputPattern, svgOptions);
             }
+
+            Console.WriteLine("PDF successfully converted to SVG images.");
         }
         catch (Exception ex)
         {

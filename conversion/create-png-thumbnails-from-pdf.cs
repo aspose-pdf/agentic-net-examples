@@ -1,9 +1,9 @@
-// Create PNG Thumbnails from PDF Pages
+// Create PNG Thumbnails for PDF Pages
 //
-// Demonstrates how to generate 120‑pixel wide PNG thumbnails for each page of a PDF using
-// Aspose.Pdf by calculating the required DPI and rendering with a PngDevice.
+// Shows how to generate PNG thumbnail images for each page of a PDF with a fixed pixel width by
+// calculating the required DPI using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,47 +14,50 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "Thumbnails";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "Thumbnails";
+        const int thumbWidthPx = 120; // desired thumbnail width in pixels
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Aspose.Pdf uses 1‑based page indexing
-            for (int i = 1; i <= doc.Pages.Count; i++)
+            // Iterate pages using 1‑based indexing (Aspose.Pdf rule)
+            for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
             {
-                Page page = doc.Pages[i];
+                Page page = pdfDoc.Pages[pageNum];
 
-                // Page width in points (1 point = 1/72 inch)
+                // Page width is in points (1 point = 1/72 inch)
                 double pageWidthPoints = page.PageInfo.Width;
 
-                // Desired thumbnail width in pixels
-                const double thumbWidthPx = 120.0;
+                // Calculate resolution (dpi) needed to obtain the desired pixel width
+                // pixels = points * dpi / 72  =>  dpi = pixels * 72 / points
+                double dpi = thumbWidthPx * 72.0 / pageWidthPoints;
 
-                // Compute DPI so that the rendered image has the required pixel width
-                double dpiDouble = thumbWidthPx * 72.0 / pageWidthPoints;
-                int dpi = (int)Math.Round(dpiDouble);
-
-                // Create a PNG device with the calculated resolution (devices are not disposable)
-                var pngDevice = new PngDevice(new Resolution(dpi))
+                // Create PNG device with calculated resolution; height will scale proportionally
+                var pngDevice = new PngDevice(new Resolution((int)Math.Round(dpi), (int)Math.Round(dpi)))
                 {
-                    TransparentBackground = true
+                    TransparentBackground = true // optional, makes background transparent
                 };
 
-                string outPath = Path.Combine(outputDir, $"thumb_page_{i}.png");
-                // Render the page to a PNG file
-                pngDevice.Process(page, outPath);
+                string thumbPath = Path.Combine(outputFolder, $"thumb_page_{pageNum}.png");
+
+                // Save each page as a PNG thumbnail
+                using (FileStream outStream = new FileStream(thumbPath, FileMode.Create, FileAccess.Write))
+                {
+                    pngDevice.Process(page, outStream);
+                }
+
+                Console.WriteLine($"Saved thumbnail: {thumbPath}");
             }
         }
-
-        Console.WriteLine("PNG thumbnails created successfully.");
     }
 }

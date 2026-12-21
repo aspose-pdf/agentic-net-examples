@@ -1,9 +1,9 @@
-// Insert Image into PDF Loaded from XML
+// Load XML and Add Image to PDF with Aspose.Pdf
 //
-// Demonstrates loading a PDF structure from an XML file, adding an image from an absolute file path
-// to the first page, and saving the result as a PDF using Aspose.Pdf.
+// Demonstrates loading an XML file, inserting an image using an absolute path, binding the XML data
+// to the PDF, and saving the result with Aspose.Pdf for .NET.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,49 +13,53 @@ class Program
 {
     static void Main()
     {
-        // Paths – adjust as needed
-        const string xmlPath   = @"C:\Data\input.xml";      // XML source file
-        const string imagePath = @"C:\Images\picture.jpg"; // Absolute image file path
-        const string outputPdf = @"C:\Output\result.pdf";
+        const string xmlPath   = @"C:\Data\input.xml";      // absolute path to the XML file
+        const string imagePath = @"C:\Images\picture.jpg"; // absolute path to the image file
+        const string outputPdf = @"C:\Output\result.pdf";   // where the PDF will be saved
 
-        // Verify files exist
         if (!File.Exists(xmlPath))
         {
             Console.Error.WriteLine($"XML file not found: {xmlPath}");
             return;
         }
+
         if (!File.Exists(imagePath))
         {
             Console.Error.WriteLine($"Image file not found: {imagePath}");
             return;
         }
 
-        // Load the PDF structure from the XML file
-        using (Document doc = new Document(xmlPath, new XmlLoadOptions()))
+        try
         {
-            // Ensure the document has at least one page
-            if (doc.Pages.Count == 0)
-                doc.Pages.Add();
-
-            // Aspose.Pdf uses 1‑based page indexing
-            Page page = doc.Pages[1];
-
-            // Create an Image element using the parameter‑less constructor
-            // and supply the image data via the ImageStream property.
-            using (FileStream fs = new FileStream(imagePath, FileMode.Open, FileAccess.Read))
+            // Create a new PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document())
             {
-                Image img = new Image { ImageStream = fs };
-                // Optional: fit the image to the page width
-                img.FixWidth = page.PageInfo.Width;
+                // Add a blank page to the document
+                Page page = pdfDoc.Pages.Add();
 
-                // Add the image to the page's paragraph collection (binds it to the page)
+                // Define an Image element using the absolute file path
+                Image img = new Image
+                {
+                    // In recent Aspose.Pdf versions the ImageInfo property was removed.
+                    // Use the File property to load an image from a path.
+                    File = imagePath
+                };
+
+                // Add the image to the page's paragraph collection
                 page.Paragraphs.Add(img);
 
-                // Save the modified document as PDF while the stream is still open
-                doc.Save(outputPdf);
-            }
-        }
+                // Bind the XML data to the PDF (useful if the PDF contains form fields)
+                pdfDoc.BindXml(xmlPath);
 
-        Console.WriteLine($"PDF saved to: {outputPdf}");
+                // Save the resulting PDF to the specified location
+                pdfDoc.Save(outputPdf);
+            }
+
+            Console.WriteLine($"PDF successfully saved to '{outputPdf}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
-// Convert LaTeX to PDF with Aspose.Pdf
+// Convert LaTeX to PDF using Aspose.Pdf
 //
-// Shows how to load a LaTeX (.tex) file using LatexLoadOptions and save it as a PDF document with
+// Shows how to load a .tex file with LatexLoadOptions and save it as a PDF document using
 // Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,7 +22,7 @@ class Program
             return;
         }
 
-        // Load the LaTeX file using LatexLoadOptions
+        // Load the LaTeX file with LatexLoadOptions
         LatexLoadOptions loadOptions = new LatexLoadOptions();
 
         // Wrap Document in a using block for deterministic disposal
@@ -32,6 +32,6 @@ class Program
             doc.Save(pdfPath);
         }
 
-        Console.WriteLine($"LaTeX file converted and saved as PDF: {pdfPath}");
+        Console.WriteLine($"LaTeX converted to PDF: '{pdfPath}'");
     }
 }

@@ -1,9 +1,9 @@
 // Convert PDF to PDF/X-1a:2001 Compliance
 //
-// Demonstrates loading a PDF, converting it to PDF/X‑1a:2001 using the default output‑intent
-// profile, logging conversion issues, and saving the compliant file.
+// Demonstrates loading a PDF with Aspose.Pdf, converting it to PDF/X‑1a:2001 using the default
+// output‑intent profile, and saving the compliant file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -29,14 +29,14 @@ class Program
             using (Document doc = new Document(inputPath))
             {
                 // Convert to PDF/X-1a:2001 using the default output‑intent profile.
-                // The log file records any conversion issues.
-                doc.Convert(logPath, PdfFormat.PDF_X_1A, ConvertErrorAction.Delete);
+                // The Convert method writes a conversion log; the log file path is required.
+                doc.Convert(logPath, PdfFormat.PDF_X_1A_2001, ConvertErrorAction.Delete);
 
-                // Save the compliant PDF
+                // Save the converted PDF/X‑1a compliant document.
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"PDF/X-1a:2001 compliant file saved to '{outputPath}'.");
+            Console.WriteLine($"PDF/X‑1a:2001 compliant file saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

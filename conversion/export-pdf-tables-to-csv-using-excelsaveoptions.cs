@@ -1,9 +1,9 @@
-// Export PDF Tables to CSV Using ExcelSaveOptions
+// Export PDF Tables to CSV with ExcelSaveOptions
 //
-// Demonstrates loading a PDF with Aspose.Pdf, exporting its tables to a CSV file using the default
-// ExcelSaveOptions, and saving the output.
+// Demonstrates how to load a PDF document and export its tables to a CSV file using Aspose.Pdf's
+// ExcelSaveOptions with default settings.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "DefaultTables.csv";
 
         if (!File.Exists(inputPath))
@@ -22,14 +22,22 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Export tables using ExcelSaveOptions with default settings
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions(); // defaults
-            doc.Save(outputPath, excelOpts);
-        }
+            // Load the PDF document inside a using block for deterministic disposal.
+            using (Document doc = new Document(inputPath))
+            {
+                // Export tables using ExcelSaveOptions with default settings.
+                // Passing the SaveOptions ensures the output is written as a non‑PDF format.
+                ExcelSaveOptions excelOpts = new ExcelSaveOptions();
+                doc.Save(outputPath, excelOpts);
+            }
 
-        Console.WriteLine($"Tables exported to CSV: {outputPath}");
+            Console.WriteLine($"Tables exported to CSV: {outputPath}");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

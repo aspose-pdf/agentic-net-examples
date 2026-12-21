@@ -1,9 +1,9 @@
-// Convert PDF to PDF/X‑3 Format
+// Convert PDF to PDF/X-3 with Aspose.Pdf
 //
-// Shows how to load a PDF, convert it to PDF/X‑3 using PdfFormatConversionOptions, and save the
-// resulting file.
+// Demonstrates loading a PDF document, configuring PDF/X‑3 conversion options, converting the
+// document to PDF/X, and saving the result using Aspose.Pdf for .NET.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,24 +22,31 @@ class Program
             return;
         }
 
-        // Load the source PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Configure conversion options for PDF/X‑3 format
-            var convOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_3)
+            // Load the source PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Optional: enable file size optimization
-                OptimizeFileSize = true
-                // Additional conversion settings can be added here
-            };
+                // Configure conversion options for PDF/X‑3
+                PdfFormatConversionOptions options = new PdfFormatConversionOptions(PdfFormat.PDF_X_3)
+                {
+                    // Optional: reduce file size during conversion
+                    OptimizeFileSize = true
+                    // Note: PuaSymbolsProcessingStrategy can be set here if needed
+                };
 
-            // Perform the conversion using the correct API overload
-            doc.Convert(convOptions);
+                // Perform the conversion to PDF/X using the options
+                doc.Convert(options);
 
-            // Save the converted PDF/X document (standard PDF save is sufficient)
-            doc.Save(outputPath);
+                // Save the converted PDF/X document to the desired output path
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"PDF/X file successfully saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF/X file saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

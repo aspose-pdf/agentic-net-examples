@@ -1,9 +1,9 @@
-// Convert PDF to PDF/A-4 with Error Skipping
+// Convert PDF to PDF/A-4 with Error Handling and Font Substitution
 //
-// Demonstrates converting a PDF to PDF/A‑4 format using Aspose.Pdf, configuring the conversion to
-// skip problematic objects and applying a generic font substitution to avoid missing‑font errors.
+// The example loads a PDF, registers a generic font substitution to avoid missing‑font errors,
+// converts the document to PDF/A-4 format while logging conversion details, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,25 +24,18 @@ class Program
             return;
         }
 
-        // Optional: provide a generic font substitution so missing fonts do not cause conversion failures
+        // Register a generic font substitution to avoid missing‑font errors during conversion
         FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
 
-        try
+        // Load the source PDF, convert to PDF/A‑4, and save the result.
+        // Use the Document.Convert overload that accepts a log file and an error‑handling action.
+        // ConvertErrorAction.Skip does not exist in the current Aspose.PDF version, so we fall back to Delete.
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
-            {
-                // Convert to PDF/A‑4. Use Delete as the closest behaviour to "skip" – it removes objects that cause errors.
-                doc.Convert(logPath, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
-
-                // Save the converted PDF/A‑4 file
-                doc.Save(outputPath);
-            }
-
-            Console.WriteLine($"Conversion completed. Saved to '{outputPath}'.");
+            doc.Convert(logPath, PdfFormat.PDF_A_4, ConvertErrorAction.Delete);
+            doc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF converted to PDF/A‑4 and saved as '{outputPath}'.");
     }
 }

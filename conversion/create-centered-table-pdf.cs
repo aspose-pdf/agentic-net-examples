@@ -1,14 +1,14 @@
-// Create Centered Table with Header in PDF
+// Create Table with Alignment and Borders in PDF
 //
-// Demonstrates how to build a table with header and data rows, set alignment and column widths, and
-// save it as a PDF using Aspose.Pdf.
+// Shows how to build a table, set horizontal alignment, borders, and cell padding using
+// Aspose.Pdf's core Table API, add it to a page, and save the PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
-using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
+using Aspose.Pdf.Drawing; // for Color and BorderInfo
 
 class Program
 {
@@ -16,89 +16,46 @@ class Program
     {
         const string outputPath = "table_output.pdf";
 
-        // Create a new PDF document
-        using (Aspose.Pdf.Document doc = new Aspose.Pdf.Document())
+        // Create a new PDF document with a single blank page
+        using (Document doc = new Document())
         {
-            // Add a page to the document
-            Aspose.Pdf.Page page = doc.Pages.Add();
+            // Add an empty page (required for a PDF to be valid)
+            Page page = doc.Pages.Add();
 
-            // Create a table and set alignment attribute
-            Aspose.Pdf.Table table = new Aspose.Pdf.Table
+            // Build a table using the core Table API (not the tagged‑PDF API)
+            Table table = new Table
             {
-                Alignment = Aspose.Pdf.HorizontalAlignment.Center, // Center the table on the page
-                ColumnWidths = "100 100 100"                 // Define three equal columns
+                // Center the table on the page
+                HorizontalAlignment = HorizontalAlignment.Center,
+                // Optional visual styling
+                Border = new BorderInfo(BorderSide.All, 0.5f, Color.Black),
+                DefaultCellBorder = new BorderInfo(BorderSide.All, 0.5f, Color.Gray),
+                DefaultCellPadding = new MarginInfo(4, 4, 4, 4)
+                // AlternativeText property does not exist in the core API – omitted
             };
 
-            // ---------- Header Row ----------
-            Aspose.Pdf.Row headerRow = new Aspose.Pdf.Row();
+            // ----- Table Header -----
+            Row headerRow = table.Rows.Add();
+            Cell th1 = headerRow.Cells.Add("Product");
+            th1.Border = new BorderInfo(BorderSide.All, 1f, Color.Black);
+            Cell th2 = headerRow.Cells.Add("Price");
+            th2.Border = new BorderInfo(BorderSide.All, 1f, Color.Black);
 
-            // Header Cell 1
-            Aspose.Pdf.Cell headerCell1 = new Aspose.Pdf.Cell
-            {
-                DefaultCellTextState = new TextState
-                {
-                    Font = Aspose.Pdf.Text.FontRepository.FindFont("Helvetica-Bold"),
-                    FontSize = 12,
-                    ForegroundColor = Aspose.Pdf.Color.Black
-                }
-            };
-            headerCell1.Paragraphs.Add(new TextFragment("Header 1"));
-            headerRow.Cells.Add(headerCell1);
+            // ----- Table Body -----
+            // First data row
+            Row dataRow1 = table.Rows.Add();
+            dataRow1.Cells.Add("Widget A");
+            dataRow1.Cells.Add("$25.00");
 
-            // Header Cell 2
-            Aspose.Pdf.Cell headerCell2 = new Aspose.Pdf.Cell
-            {
-                DefaultCellTextState = new TextState
-                {
-                    Font = Aspose.Pdf.Text.FontRepository.FindFont("Helvetica-Bold"),
-                    FontSize = 12,
-                    ForegroundColor = Aspose.Pdf.Color.Black
-                }
-            };
-            headerCell2.Paragraphs.Add(new TextFragment("Header 2"));
-            headerRow.Cells.Add(headerCell2);
-
-            // Header Cell 3
-            Aspose.Pdf.Cell headerCell3 = new Aspose.Pdf.Cell
-            {
-                DefaultCellTextState = new TextState
-                {
-                    Font = Aspose.Pdf.Text.FontRepository.FindFont("Helvetica-Bold"),
-                    FontSize = 12,
-                    ForegroundColor = Aspose.Pdf.Color.Black
-                }
-            };
-            headerCell3.Paragraphs.Add(new TextFragment("Header 3"));
-            headerRow.Cells.Add(headerCell3);
-
-            // Add header row to the table
-            table.Rows.Add(headerRow);
-
-            // ---------- Data Row ----------
-            Aspose.Pdf.Row dataRow = new Aspose.Pdf.Row();
-
-            // Data Cell 1
-            Aspose.Pdf.Cell dataCell1 = new Aspose.Pdf.Cell();
-            dataCell1.Paragraphs.Add(new TextFragment("Cell 1"));
-            dataRow.Cells.Add(dataCell1);
-
-            // Data Cell 2
-            Aspose.Pdf.Cell dataCell2 = new Aspose.Pdf.Cell();
-            dataCell2.Paragraphs.Add(new TextFragment("Cell 2"));
-            dataRow.Cells.Add(dataCell2);
-
-            // Data Cell 3
-            Aspose.Pdf.Cell dataCell3 = new Aspose.Pdf.Cell();
-            dataCell3.Paragraphs.Add(new TextFragment("Cell 3"));
-            dataRow.Cells.Add(dataCell3);
-
-            // Add data row to the table
-            table.Rows.Add(dataRow);
+            // Second data row
+            Row dataRow2 = table.Rows.Add();
+            dataRow2.Cells.Add("Widget B");
+            dataRow2.Cells.Add("$40.00");
 
             // Add the table to the page's paragraph collection
             page.Paragraphs.Add(table);
 
-            // Save the PDF document
+            // Save the PDF
             doc.Save(outputPath);
         }
 

@@ -1,9 +1,9 @@
-// Convert First PDF Page to Single-Page TIFF
+// Convert First PDF Page to TIFF Image
 //
-// Demonstrates loading a PDF with Aspose.Pdf, configuring TiffSettings, and using TiffDevice to
-// convert the first page into a single‑page TIFF image.
+// Shows how to load a PDF with Aspose.Pdf, verify it contains pages, and use TiffDevice to render
+// the first page as a single‑page TIFF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,36 +19,35 @@ class Program
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document
-        using (Document pdfDoc = new Document(inputPdf))
+        try
         {
-            // Verify that the document has at least one page
-            if (pdfDoc.Pages.Count < 1)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdf))
             {
-                Console.Error.WriteLine("The PDF contains no pages.");
-                return;
+                // Verify that the PDF has at least one page
+                if (pdfDoc.Pages.Count < 1)
+                {
+                    Console.Error.WriteLine("The PDF contains no pages.");
+                    return;
+                }
+
+                // Create a TiffDevice – the first argument is a Resolution, not a file name
+                var resolution = new Resolution(300); // 300 DPI, adjust as needed
+                var tiffDevice = new TiffDevice(resolution);
+
+                // Convert only the first page to a single‑page TIFF file
+                tiffDevice.Process(pdfDoc, 1, 1, outputTiff);
             }
 
-            // Configure TIFF settings (compression, color depth, etc.)
-            var tiffSettings = new TiffSettings
-            {
-                Compression = CompressionType.CCITT4,   // CCITT4 compression
-                Depth = ColorDepth.Format1bpp,          // 1‑bit per pixel (adjust if needed)
-                Shape = ShapeType.Portrait,
-                SkipBlankPages = false
-            };
-
-            // Create the TiffDevice – it does NOT implement IDisposable, so no using block
-            var tiffDevice = new TiffDevice(new Resolution(300), tiffSettings);
-
-            // Convert only the first page to a single‑page TIFF file
-            tiffDevice.Process(pdfDoc, 1, 1, outputTiff);
+            Console.WriteLine($"First page saved as TIFF: {outputTiff}");
         }
-
-        Console.WriteLine($"First page saved as TIFF: {outputTiff}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

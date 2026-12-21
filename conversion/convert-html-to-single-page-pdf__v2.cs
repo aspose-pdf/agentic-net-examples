@@ -1,9 +1,9 @@
 // Convert HTML to Single-Page PDF
 //
-// Demonstrates loading an HTML file with Aspose.Pdf and rendering the entire document onto a single
-// PDF page by setting HtmlLoadOptions.IsRenderToSinglePage to true.
+// Shows how to load an HTML file with HtmlLoadOptions set to render the whole document on a single
+// PDF page and save it as a PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,29 +24,29 @@ class Program
 
         try
         {
-            // Load the HTML with rendering forced onto a single PDF page
+            // Load the HTML file and render the whole document onto a single PDF page
             HtmlLoadOptions loadOptions = new HtmlLoadOptions
             {
                 IsRenderToSinglePage = true
             };
 
-            // Document must be wrapped in a using block for deterministic disposal
             using (Document doc = new Document(htmlPath, loadOptions))
             {
-                doc.Save(pdfPath); // Saving without options writes PDF by default
+                // Save the result as PDF (default format)
+                doc.Save(pdfPath);
             }
 
-            Console.WriteLine($"HTML successfully converted to single‑page PDF: {pdfPath}");
+            Console.WriteLine($"HTML successfully converted to single-page PDF: {pdfPath}");
         }
         catch (TypeInitializationException)
         {
-            // HTML‑to‑PDF conversion relies on GDI+ and is Windows‑only
+            // HTML conversion relies on GDI+ and is Windows‑only
             Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
         }
         catch (DllNotFoundException)
         {
             // GDI+ library missing
-            Console.WriteLine("GDI+ (gdiplus.dll) not found. HTML conversion is unavailable on this platform.");
+            Console.WriteLine("GDI+ library not found. HTML conversion is Windows‑only.");
         }
         catch (Exception ex)
         {

@@ -1,90 +1,69 @@
-// Add Table with Alignment to PDF via XML Binding
+// Add Custom Aligned Table to PDF via XML Binding
 //
-// Shows how to programmatically insert a Table element with a custom Alignment attribute into an
-// XML template and bind the modified XML to generate a PDF using Aspose.Pdf.
+// Shows how to insert a Table element with a custom Alignment attribute into an XML data file and
+// bind it to a PDF template using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml;
+using System.Xml.Linq;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        // Paths for the source XML, the modified XML, and the output PDF
-        const string sourceXmlPath   = "template.xml";
-        const string modifiedXmlPath = "template_modified.xml";
-        const string outputPdfPath   = "result.pdf";
+        // Paths to the source PDF, the original XML data and the final output PDF
+        const string pdfTemplatePath = "template.pdf";
+        const string xmlInputPath    = "data.xml";
+        const string outputPdfPath   = "output.pdf";
 
-        // Ensure the source XML exists
-        if (!File.Exists(sourceXmlPath))
+        // Verify that the required files exist
+        if (!File.Exists(pdfTemplatePath))
         {
-            Console.Error.WriteLine($"Source XML not found: {sourceXmlPath}");
+            Console.Error.WriteLine($"Missing PDF template: {pdfTemplatePath}");
+            return;
+        }
+        if (!File.Exists(xmlInputPath))
+        {
+            Console.Error.WriteLine($"Missing XML data file: {xmlInputPath}");
             return;
         }
 
-        // Load the original XML document
-        XmlDocument xmlDoc = new XmlDocument();
-        xmlDoc.Load(sourceXmlPath);
+        // Load the XML document that will be bound to the PDF
+        XDocument xmlDoc = XDocument.Load(xmlInputPath);
 
-        // Create a new <Table> element
-        XmlElement tableElem = xmlDoc.CreateElement("Table");
-
-        // Set a custom alignment attribute (e.g., Center, Left, Right)
-        // The attribute name is "Alignment" as defined by Aspose.Pdf XML schema
-        tableElem.SetAttribute("Alignment", "Center");
-
-        // OPTIONAL: Add a header row with two columns
-        XmlElement thead = xmlDoc.CreateElement("TableHeader");
-        XmlElement headerRow = xmlDoc.CreateElement("TableRow");
-
-        XmlElement th1 = xmlDoc.CreateElement("TableHeaderCell");
-        th1.InnerText = "Column 1";
-        headerRow.AppendChild(th1);
-
-        XmlElement th2 = xmlDoc.CreateElement("TableHeaderCell");
-        th2.InnerText = "Column 2";
-        headerRow.AppendChild(th2);
-
-        thead.AppendChild(headerRow);
-        tableElem.AppendChild(thead);
-
-        // OPTIONAL: Add a body with one data row
-        XmlElement tbody = xmlDoc.CreateElement("TableBody");
-        XmlElement dataRow = xmlDoc.CreateElement("TableRow");
-
-        XmlElement td1 = xmlDoc.CreateElement("TableCell");
-        td1.InnerText = "Value A";
-        dataRow.AppendChild(td1);
-
-        XmlElement td2 = xmlDoc.CreateElement("TableCell");
-        td2.InnerText = "Value B";
-        dataRow.AppendChild(td2);
-
-        tbody.AppendChild(dataRow);
-        tableElem.AppendChild(tbody);
+        // Create a new <Table> element with a custom Alignment attribute
+        XElement tableElement = new XElement("Table",
+            new XAttribute("Alignment", "Center"), // custom alignment
+            // Example content – you can adjust rows/cells as needed
+            new XElement("Row",
+                new XElement("Cell", "Header 1"),
+                new XElement("Cell", "Header 2")
+            ),
+            new XElement("Row",
+                new XElement("Cell", "Value 1"),
+                new XElement("Cell", "Value 2")
+            )
+        );
 
         // Append the new table to the root element of the XML
-        XmlElement root = xmlDoc.DocumentElement;
-        root.AppendChild(tableElem);
+        xmlDoc.Root.Add(tableElement);
 
         // Save the modified XML to a temporary file
+        string modifiedXmlPath = Path.Combine(Path.GetDirectoryName(xmlInputPath) ?? string.Empty, "modified.xml");
         xmlDoc.Save(modifiedXmlPath);
 
-        // Bind the modified XML to a PDF document and save
-        // Document is wrapped in a using block for deterministic disposal
-        using (Document pdfDoc = new Document())
-        {
-            // Bind the XML; this creates PDF pages based on the XML structure
-            pdfDoc.BindXml(modifiedXmlPath);
+        // Load the PDF template using the core Document API
+        Document pdfDoc = new Document(pdfTemplatePath);
 
-            // Save the resulting PDF
-            pdfDoc.Save(outputPdfPath);
-        }
+        // Bind the modified XML to the PDF (core API replacement for PdfFileEditor.BindXml)
+        pdfDoc.BindXml(modifiedXmlPath);
 
-        Console.WriteLine($"PDF generated with custom table: {outputPdfPath}");
+        // Save the resulting PDF
+        pdfDoc.Save(outputPdfPath);
+
+        Console.WriteLine($"Successfully created PDF with bound XML: {outputPdfPath}");
     }
 }

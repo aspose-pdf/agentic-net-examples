@@ -1,9 +1,9 @@
-// Convert Text File to PDF with Aspose.Pdf
+// Convert Text File to PDF using Aspose.Pdf
 //
-// Shows how to read a plain‑text file, create a TextFragment, add it to a new PDF page, and save
-// the document as a PDF using Aspose.Pdf.
+// Demonstrates reading a plain‑text file, creating a PDF document, adding the text as a
+// TextFragment, and saving the result as a PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,19 +14,19 @@ class Program
 {
     static void Main()
     {
-        // Paths for input text file and output PDF
-        const string inputTextPath = "input.txt";
+        // Path to the plain‑text file to be read
+        const string textFilePath = "input.txt";
+        // Path for the generated PDF
         const string outputPdfPath = "output.pdf";
 
-        // Verify the input file exists
-        if (!File.Exists(inputTextPath))
+        if (!File.Exists(textFilePath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputTextPath}");
+            Console.Error.WriteLine($"File not found: {textFilePath}");
             return;
         }
 
-        // Read the entire text content from the file
-        string fileContent = File.ReadAllText(inputTextPath);
+        // Read the entire text file
+        string fileContent = File.ReadAllText(textFilePath);
 
         // Create a new PDF document inside a using block for deterministic disposal
         using (Document pdfDoc = new Document())

@@ -3,7 +3,7 @@
 // Shows how to create a PDF, add a page, insert an image with a fixed height of 200 points, and
 // save the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,30 +16,32 @@ class Program
         const string imagePath = "portrait.png";
         const string outputPath = "height200.pdf";
 
-        // Verify that the image file exists
         if (!File.Exists(imagePath))
         {
             Console.Error.WriteLine($"Image file not found: {imagePath}");
             return;
         }
 
-        // Create a new PDF document and ensure deterministic disposal
         using (Document doc = new Document())
         {
-            // Add a new page (Aspose.Pdf uses 1‑based page indexing)
+            // Add a new blank page
             Page page = doc.Pages.Add();
 
-            // Instantiate an Image, set its fixed height, and assign the source file
-            Aspose.Pdf.Image img = new Aspose.Pdf.Image
+            // Create an Image object and set its fixed height to 200 points
+            Image img = new Image
             {
-                FixHeight = 200,   // Height in points
-                File = imagePath
+                FixHeight = 200 // height in points
             };
 
-            // Add the image to the page's content
-            page.Paragraphs.Add(img);
+            // Load the image file into the Image object
+            using (FileStream imgStream = File.OpenRead(imagePath))
+            {
+                img.ImageStream = imgStream;
+                // Add the image to the page's paragraph collection
+                page.Paragraphs.Add(img);
+            }
 
-            // Save the document as a PDF
+            // Save the PDF document
             doc.Save(outputPath);
         }
 

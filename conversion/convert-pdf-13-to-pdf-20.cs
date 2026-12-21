@@ -1,9 +1,9 @@
-// Convert PDF 1.3 to PDF 2.0 Preserving Metadata
+// Convert PDF 1.3 to PDF 2.0 preserving document info
 //
-// Shows how to load a PDF, upgrade it to PDF 2.0 using Document.Convert, and save the result while
-// keeping all Document.Info fields unchanged.
+// Demonstrates how to upgrade a PDF file from version 1.3 to version 2.0 using Aspose.Pdf while
+// automatically preserving all Document.Info fields.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,6 +15,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "Pdf13ToPdf2.pdf";
+        const string logPath = "conversion_log.xml"; // temporary conversion log
 
         if (!File.Exists(inputPath))
         {
@@ -22,18 +23,24 @@ class Program
             return;
         }
 
-        // Load the source PDF (any version)
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Preserve all existing Document.Info fields (they remain unchanged)
-            // Upgrade the PDF version to 2.0 using Document.Convert (Version property is read‑only)
-            string logPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString() + ".log");
-            doc.Convert(logPath, PdfFormat.v_2_0, ConvertErrorAction.Delete);
+            // Load the PDF (assumed to be PDF 1.3)
+            using (Document doc = new Document(inputPath))
+            {
+                // Upgrade the PDF version to 2.0 using Document.Convert
+                // Document.Version is read‑only; the correct way is to call Convert with PdfFormat.v_2_0
+                doc.Convert(logPath, PdfFormat.v_2_0, ConvertErrorAction.Delete);
 
-            // Save the upgraded PDF
-            doc.Save(outputPath);
+                // All Document.Info fields are preserved automatically during conversion
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"Converted PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF converted to version 2.0 and saved as '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

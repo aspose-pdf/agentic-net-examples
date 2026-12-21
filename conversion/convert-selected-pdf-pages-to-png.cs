@@ -1,9 +1,9 @@
-// Convert Selected PDF Pages to PNG Images
+// Convert Specific PDF Pages to PNG Images
 //
-// Demonstrates loading a PDF with Aspose.Pdf, selecting specific pages, and exporting each as a
-// 100‑pixel‑wide PNG file.
+// Loads a PDF file, extracts pages 3, 6, and 9, and saves each page as a PNG image with a width of
+// 100 pixels while preserving the aspect ratio.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +14,41 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
+        const string inputPath = "input.pdf";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal (document-disposal-with-using rule)
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based (page-indexing-one-based rule)
-            int[] pagesToExport = { 3, 6, 9 };
+            // Pages to export as PNG
+            int[] targetPages = { 3, 6, 9 };
 
-            // PngDevice does not implement IDisposable, so instantiate it without a using block.
-            var pngDevice = new PngDevice(100, 0); // width 100px, height 0 to preserve aspect ratio
-
-            foreach (int pageNumber in pagesToExport)
+            foreach (int pageNumber in targetPages)
             {
-                if (pageNumber < 1 || pageNumber > pdfDoc.Pages.Count)
+                // Verify the page exists (Aspose.Pdf uses 1‑based indexing)
+                if (pageNumber > doc.Pages.Count)
                 {
-                    Console.WriteLine($"Page {pageNumber} is out of range. Skipping.");
+                    Console.WriteLine($"Page {pageNumber} does not exist, skipping.");
                     continue;
                 }
 
-                Page page = pdfDoc.Pages[pageNumber];
-                string outputPngPath = $"page_{pageNumber}.png";
+                // Configure PNG device: use constructor overload to set width (height = 0 preserves aspect ratio)
+                PngDevice pngDevice = new PngDevice(100, 0);
 
-                // Save the page image to a file stream.
-                using (FileStream outStream = new FileStream(outputPngPath, FileMode.Create, FileAccess.Write))
+                string outputPath = $"page_{pageNumber}.png";
+
+                // Render the page to PNG and write to file
+                using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
                 {
-                    pngDevice.Process(page, outStream);
+                    pngDevice.Process(doc.Pages[pageNumber], outStream);
                 }
 
-                Console.WriteLine($"Saved page {pageNumber} as PNG: {outputPngPath}");
+                Console.WriteLine($"Saved page {pageNumber} as {outputPath}");
             }
         }
     }

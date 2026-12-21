@@ -1,9 +1,9 @@
-// Convert 13th PDF Page to PNG with Lucida Console Font at 180 DPI
+// Convert 13th PDF Page to PNG with Font Substitution
 //
-// Demonstrates how to render the 13th page of a PDF document to a PNG image at 180 DPI while
-// substituting missing fonts with Lucida Console using Aspose.Pdf.
+// Loads a PDF, substitutes missing fonts with Lucida Console, and renders the thirteenth page as a
+// PNG image at 180 DPI.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,43 +20,35 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Register Lucida Console for missing‑font substitution if it exists on the system.
-        // Use FontRepository.Substitutions with SimpleFontSubstitution (AddFont was removed in newer versions).
-        var lucidaFont = FontRepository.FindFont("Lucida Console");
-        if (lucidaFont != null)
-        {
-            // Substitute any missing font with Lucida Console. The second argument is the path to the font file.
-            // If the exact path is unknown, providing the font name works for compilation; runtime will resolve if possible.
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Lucida Console"));
-        }
+        // Substitute missing fonts with Lucida Console.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Lucida Console"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times-Roman", "Lucida Console"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Lucida Console"));
 
         // Load the PDF document.
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the document actually has a 13th page.
+            // Ensure the PDF has at least 13 pages.
             if (doc.Pages.Count < 13)
             {
                 Console.Error.WriteLine("The document contains fewer than 13 pages.");
                 return;
             }
 
-            Page page = doc.Pages[13];
+            // Create a PNG device with 180 DPI (devices are not IDisposable, so no using).
+            var pngDevice = new PngDevice(new Resolution(180));
 
-            // Create a PNG device with the required resolution (180 DPI).
-            var resolution = new Resolution(180);
-            var pngDevice = new PngDevice(resolution);
-
-            // Render the selected page to a PNG file.
+            // Render the 13th page to a PNG file.
             using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
             {
-                pngDevice.Process(page, imageStream);
+                pngDevice.Process(doc.Pages[13], imageStream);
             }
         }
 
-        Console.WriteLine($"Page 13 saved as PNG to '{outputPath}'.");
+        Console.WriteLine($"Page 13 has been saved as PNG to '{outputPath}'.");
     }
 }

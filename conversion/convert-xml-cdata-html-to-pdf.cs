@@ -1,9 +1,9 @@
-// Convert XML CDATA HTML Snippet to PDF
+// Create PDF from HTML CDATA in XML
 //
-// Loads an XML file, extracts a CDATA‑wrapped HTML snippet with CSS, and renders it into a PDF
-// using Aspose.Pdf.
+// Loads an XML file, extracts an HTML snippet stored in a CDATA section, and renders it into a PDF
+// using Aspose.Pdf's HtmlFragment.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,9 +14,8 @@ class Program
 {
     static void Main()
     {
-        // Paths for input XML and output PDF
-        const string xmlPath   = "input.xml";
-        const string pdfPath   = "output.pdf";
+        const string xmlPath      = "source.xml";          // XML containing the CDATA with HTML
+        const string outputPdf    = "result.pdf";
 
         if (!File.Exists(xmlPath))
         {
@@ -24,35 +23,54 @@ class Program
             return;
         }
 
-        // Load the XML document
-        XDocument xDoc = XDocument.Load(xmlPath);
-
-        // Assume the HTML snippet is stored in a CDATA section inside <HtmlSnippet> element
-        // Example: <HtmlSnippet><![CDATA[<html><head><style>p{color:red;}</style></head><body><p>Hello</p></body></html>]]></HtmlSnippet>
-        XElement htmlElement = xDoc.Root.Element("HtmlSnippet");
-        if (htmlElement == null || string.IsNullOrWhiteSpace(htmlElement.Value))
+        // Load the XML and extract the first CDATA section that holds the HTML snippet
+        string htmlCdata;
+        try
         {
-            Console.Error.WriteLine("No <HtmlSnippet> element with CDATA found in the XML.");
+            XDocument xdoc = XDocument.Load(xmlPath);
+            // Assuming the CDATA is directly under the root element; adjust the query as needed
+            var cdataNode = xdoc.Root?.FirstNode as XCData;
+            if (cdataNode == null)
+            {
+                Console.Error.WriteLine("No CDATA section with HTML found in the XML.");
+                return;
+            }
+            htmlCdata = cdataNode.Value;
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error reading XML: {ex.Message}");
             return;
         }
 
-        string htmlContent = htmlElement.Value; // CDATA content (CSS‑styled HTML)
-
-        // Create a new PDF document and add a page
-        using (Document pdfDoc = new Document())
+        // Create a new PDF document and bind the HTML fragment
+        try
         {
-            Page page = pdfDoc.Pages.Add();
+            using (Document pdfDoc = new Document())
+            {
+                // Add a blank page to host the HTML fragment
+                Page page = pdfDoc.Pages.Add();
 
-            // Create an HtmlFragment from the extracted HTML string
-            HtmlFragment htmlFragment = new HtmlFragment(htmlContent);
+                // HtmlFragment expects a full HTML snippet; the CDATA already contains it
+                HtmlFragment htmlFragment = new HtmlFragment(htmlCdata);
 
-            // Add the HtmlFragment to the page's paragraph collection
-            page.Paragraphs.Add(htmlFragment);
+                // Add the fragment to the page's paragraphs collection
+                page.Paragraphs.Add(htmlFragment);
 
-            // Save the PDF
-            pdfDoc.Save(pdfPath);
+                // Save the resulting PDF
+                pdfDoc.Save(outputPdf);
+            }
+
+            Console.WriteLine($"PDF successfully created: {outputPdf}");
         }
-
-        Console.WriteLine($"PDF generated successfully: {pdfPath}");
+        catch (TypeInitializationException)
+        {
+            // HTML rendering requires GDI+ and is Windows‑only
+            Console.WriteLine("HTML rendering requires Windows (GDI+). Operation skipped on this platform.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error creating PDF: {ex.Message}");
+        }
     }
 }

@@ -3,7 +3,7 @@
 // Demonstrates how to generate a PDF with three pages, add a header image to the first page, and
 // save the document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,49 +13,40 @@ class Program
 {
     static void Main()
     {
-        // Paths for the image and the output PDF
         const string imagePath = "header.jpg";
-        const string outputPdf = "multiPageHeader.pdf";
+        const string outputPath = "multiPageHeader.pdf";
 
-        // Verify that the image file exists
+        // Verify the image file exists
         if (!File.Exists(imagePath))
         {
-            Console.Error.WriteLine($"Image file not found: {imagePath}");
+            Console.Error.WriteLine($"Image not found: {imagePath}");
             return;
         }
 
-        // Open the image file as a stream – the stream must stay open until the document is saved
-        using (FileStream imgStream = new FileStream(imagePath, FileMode.Open, FileAccess.Read))
+        // Create a new PDF document
+        using (Document doc = new Document())
         {
-            // Create a new PDF document and ensure it is disposed properly
-            using (Document doc = new Document())
+            // Add three blank pages (pages are 1‑based)
+            Page page1 = doc.Pages.Add();
+            doc.Pages.Add(); // page2
+            doc.Pages.Add(); // page3
+
+            // Insert the header image on the first page
+            // The Image class can load the file directly via the File property.
+            // Use FixWidth (or FixHeight) to control the displayed size.
+            Image headerImage = new Image
             {
-                // Add three blank pages (Pages collection is 1‑based)
-                doc.Pages.Add(); // Page 1
-                doc.Pages.Add(); // Page 2
-                doc.Pages.Add(); // Page 3
+                File = imagePath,
+                FixWidth = 500 // width in points; height scales proportionally
+            };
 
-                // Insert the header image on the first page
-                Page firstPage = doc.Pages[1];
+            // Add the image to the page's content stream
+            page1.Paragraphs.Add(headerImage);
 
-                // Create an Image object using the parameter‑less constructor and assign the stream
-                Image headerImage = new Image
-                {
-                    ImageStream = imgStream,
-                    // Optional: size the image to the page width (adjust as needed)
-                    FixWidth = firstPage.PageInfo.Width,
-                    // Example: keep the original aspect ratio by not setting FixHeight, or set a proportion
-                    // FixHeight = 100
-                };
-
-                // Add the image to the page's paragraph collection
-                firstPage.Paragraphs.Add(headerImage);
-
-                // Save the PDF to the specified file
-                doc.Save(outputPdf);
-            }
+            // Save the PDF
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF created and saved as '{outputPdf}'.");
+        Console.WriteLine($"PDF created and saved to '{outputPath}'.");
     }
 }

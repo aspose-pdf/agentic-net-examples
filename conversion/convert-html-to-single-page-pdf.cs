@@ -1,9 +1,9 @@
-// Convert HTML to Single‑Page PDF
+// HTML to Single-Page PDF Conversion
 //
-// Demonstrates loading an HTML file with Aspose.Pdf and rendering all its content onto a single PDF
-// page by setting HtmlLoadOptions.IsRenderToSinglePage to true.
+// Demonstrates how to convert an HTML file to a PDF using Aspose.Pdf while rendering all content on
+// a single PDF page by setting HtmlLoadOptions.IsRenderToSinglePage to true.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -32,21 +32,21 @@ class Program
 
             using (Document doc = new Document(htmlPath, loadOptions))
             {
-                // Save the document as PDF (no SaveOptions needed for PDF output)
+                // Save the document as PDF (default format)
                 doc.Save(pdfPath);
             }
 
-            Console.WriteLine($"HTML successfully converted to single‑page PDF: {pdfPath}");
+            Console.WriteLine($"HTML successfully converted to single-page PDF: {pdfPath}");
         }
         catch (TypeInitializationException)
         {
-            // HTML conversion relies on GDI+ and is Windows‑only
+            // HTML-to-PDF conversion requires GDI+ (Windows only)
             Console.WriteLine("HTML to PDF conversion requires Windows (GDI+). Skipped on this platform.");
         }
         catch (DllNotFoundException)
         {
-            // GDI+ library missing on non‑Windows platforms
-            Console.WriteLine("GDI+ library not found. HTML conversion is unavailable on this platform.");
+            // GDI+ library missing
+            Console.WriteLine("GDI+ library not found. HTML to PDF conversion is unavailable on this platform.");
         }
         catch (Exception ex)
         {

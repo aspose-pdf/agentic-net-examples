@@ -1,9 +1,9 @@
-// Convert PDF/A‑3b to Regular PDF
+// Convert PDF/A-3b to Regular PDF
 //
-// Loads a PDF/A‑3b document, removes its PDF/A compliance using the Convert method, and saves the
-// result as a standard PDF file.
+// Loads a PDF/A-3b document using Aspose.Pdf, removes the PDF/A compliance by saving it as a
+// standard PDF, and writes the result to a new file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,9 +13,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input_pdfa3b.pdf";   // PDF/A‑3b source
-        const string outputPath = "output_regular.pdf"; // regular PDF result
-        const string logPath = "conversion_log.xml";   // conversion log (required)
+        const string inputPath = "input_pdfa3b.pdf";
+        const string outputPath = "output_regular.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,17 +22,20 @@ class Program
             return;
         }
 
-        // Load the PDF/A‑3b document and ensure deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Convert the document to a non‑PDF/A PDF by targeting a standard PDF version.
-            // PdfFormat.PDF does not exist; use a specific PDF version enum value instead.
-            doc.Convert(logPath, PdfFormat.v_1_4, ConvertErrorAction.Delete);
+            // Load the PDF/A-3b document
+            using (Document doc = new Document(inputPath))
+            {
+                // Save the document as a regular PDF (removes PDF/A compliance)
+                doc.Save(outputPath, SaveFormat.Pdf);
+            }
 
-            // Save the resulting regular PDF.
-            doc.Save(outputPath);
+            Console.WriteLine($"Regular PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Converted PDF/A‑3b to regular PDF: {outputPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

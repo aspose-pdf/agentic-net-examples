@@ -1,65 +1,51 @@
 // Convert PDF Pages to High-Resolution JPEG Images
 //
-// Demonstrates loading a PDF with Aspose.Pdf, iterating through each page, and rasterizing it to a
-// 720 DPI JPEG file saved to disk.
+// Shows how to render each page of a PDF document to a 720 DPI JPEG image using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices; // JpegDevice resides here
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "PageImages";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "OutputImages";
 
-        if (!File.Exists(inputPdfPath))
+        // Verify input file exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputDir);
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            // Define a 720 DPI resolution
+            Resolution resolution = new Resolution(720);
+
+            // Create a JPEG device that will render pages at the specified resolution
+            JpegDevice jpegDevice = new JpegDevice(resolution);
+
+            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
+            for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
             {
-                // Aspose.Pdf uses 1‑based page indexing
-                for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
-                {
-                    Page page = pdfDoc.Pages[pageNumber];
+                // Construct the output file name for each page
+                string outputPath = Path.Combine(outputDir, $"page_{pageNumber}.jpg");
 
-                    // Create a JPEG rasterizer with 720 DPI resolution and maximum quality
-                    JpegDevice jpegDevice = new JpegDevice(720, 100);
-
-                    string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.jpg");
-
-                    // Write the image to a file stream
-                    using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
-                    {
-                        // Process the page and generate the JPEG image
-                        jpegDevice.Process(page, imageStream);
-                    }
-
-                    Console.WriteLine($"Saved page {pageNumber} as JPEG to '{outputPath}'.");
-                }
+                // Render the current page to a high‑resolution JPEG image
+                jpegDevice.Process(pdfDoc.Pages[pageNumber], outputPath);
             }
         }
-        catch (TypeInitializationException)
-        {
-            // JPEG rasterization relies on GDI+ and may fail on non‑Windows platforms
-            Console.Error.WriteLine("JPEG conversion requires GDI+ and is only supported on Windows.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine("All pages have been saved as high‑resolution JPEG images.");
     }
 }

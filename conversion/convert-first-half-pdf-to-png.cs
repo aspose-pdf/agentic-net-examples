@@ -1,14 +1,14 @@
-// Convert First Half of PDF Pages to PNG Images
+// Convert First Half of PDF Pages to PNG Images at 200 DPI
 //
-// Loads a PDF, determines the first half of its pages, and renders each page to a 200 DPI PNG file
-// saved in an output folder.
+// Loads a PDF, extracts the first half of its pages, and saves each page as a 200 DPI PNG image
+// using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices; // PngDevice and Resolution for image rendering
+using Aspose.Pdf.Devices;
 
 class Program
 {
@@ -26,50 +26,34 @@ class Program
         // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdfPath))
+            // Determine the number of pages to process (first half)
+            int totalPages = pdfDoc.Pages.Count;
+            int halfPages = totalPages / 2; // integer division, discards remainder
+
+            // Create a PNG rasterizer with 200 DPI resolution
+            Resolution resolution = new Resolution(200);
+            PngDevice pngDevice = new PngDevice(resolution);
+
+            // Iterate using 1‑based page indexing
+            for (int pageNumber = 1; pageNumber <= halfPages; pageNumber++)
             {
-                // Aspose.Pdf uses 1‑based page indexing
-                int totalPages = doc.Pages.Count;
-                int halfPages = totalPages / 2; // integer division, floors if odd
+                Page page = pdfDoc.Pages[pageNumber];
 
-                // Prepare a 200 DPI resolution object
-                Resolution dpi200 = new Resolution(200);
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
 
-                // Iterate over the first half of the pages
-                for (int pageNumber = 1; pageNumber <= halfPages; pageNumber++)
+                // Save each page as a PNG image
+                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
                 {
-                    string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
-
-                    // Render each page to PNG; this operation requires GDI+ (Windows only)
-                    try
-                    {
-                        using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
-                        {
-                            PngDevice pngDevice = new PngDevice(dpi200);
-                            pngDevice.Process(doc.Pages[pageNumber], imageStream);
-                        }
-
-                        Console.WriteLine($"Saved page {pageNumber} as PNG → {outputPath}");
-                    }
-                    catch (TypeInitializationException)
-                    {
-                        Console.WriteLine("Image rendering requires GDI+ and is only supported on Windows. Skipping remaining pages.");
-                        break;
-                    }
-                    catch (DllNotFoundException)
-                    {
-                        Console.WriteLine("GDI+ library not found. Image rendering is unavailable on this platform.");
-                        break;
-                    }
+                    pngDevice.Process(page, imageStream);
                 }
+
+                Console.WriteLine($"Saved page {pageNumber} as PNG to '{outputPath}'.");
             }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
-        }
+
+        Console.WriteLine("Image extraction completed.");
     }
 }

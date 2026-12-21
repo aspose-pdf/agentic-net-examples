@@ -1,11 +1,13 @@
 // Create PDF with Custom Page Size
 //
 // Demonstrates how to set custom width and height for a PDF page using Aspose.Pdf's PageInfo and
-// add a simple text fragment.
+// add a text fragment to the page.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
+using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -13,31 +15,26 @@ class Program
 {
     static void Main()
     {
-        // Path for the output PDF
-        const string outputPath = "custom_page.pdf";
-
-        // Desired custom page dimensions (Width and Height in points)
-        // 1 point = 1/72 inch. Example: 600pt width (~8.33in) and 800pt height (~11.11in)
-        const double pageWidth = 600; // points
-        const double pageHeight = 800; // points
-
-        // Create a new PDF document
-        using (Document doc = new Document())
+        // Create a new PDF document.
+        using (Document pdfDoc = new Document())
         {
-            // Add a page with the custom dimensions
-            Page page = doc.Pages.Add();
-            page.PageInfo.Width = pageWidth;
-            page.PageInfo.Height = pageHeight;
+            // Add a page with custom dimensions (A4 size in points).
+            Page page = pdfDoc.Pages.Add();
+            page.PageInfo.Width = 595;   // A4 width in points (8.27 inches * 72)
+            page.PageInfo.Height = 842;  // A4 height in points (11.69 inches * 72)
 
-            // Add a simple paragraph to verify the page is created
-            TextFragment tf = new TextFragment("This PDF uses custom page dimensions.");
-            tf.TextState.FontSize = 14;
-            page.Paragraphs.Add(tf);
+            // Add a sample text fragment to demonstrate the page works.
+            TextFragment text = new TextFragment("Custom page size example")
+            {
+                // Position the text near the top-left corner.
+                Position = new Position(50, page.PageInfo.Height - 42) // 42 points down from top
+            };
+            page.Paragraphs.Add(text);
 
-            // Save the PDF with the custom page size
-            doc.Save(outputPath);
+            // Save the resulting PDF.
+            pdfDoc.Save("custom_page.pdf");
         }
 
-        Console.WriteLine($"PDF generated with custom dimensions: {outputPath}");
+        Console.WriteLine("PDF with custom dimensions saved as 'custom_page.pdf'.");
     }
 }

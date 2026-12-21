@@ -1,9 +1,9 @@
 // Convert PDF Pages to BMP Images
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through each page, and save the pages as BMP
-// images using BmpDevice with a 200 DPI resolution.
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, and render the pages as BMP
+// files using BmpDevice at a 200 DPI resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,37 +17,35 @@ class Program
         const string inputPdf = "input.pdf";
         const string outputFolder = "BmpPages";
 
+        // Verify input file exists
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
+        // Ensure output directory exists
         Directory.CreateDirectory(outputFolder);
 
         // Load the PDF document inside a using block for deterministic disposal
         using (Document pdfDoc = new Document(inputPdf))
         {
-            // BmpDevice requires a Resolution object; devices are not IDisposable
+            // Create a BmpDevice with a resolution of 200 DPI (devices are not IDisposable)
             BmpDevice bmpDevice = new BmpDevice(new Resolution(200));
 
-            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
+            // Aspose.Pdf uses 1‑based page indexing
             for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
             {
-                Page page = pdfDoc.Pages[pageNumber];
                 string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.bmp");
 
-                // Save the page as a BMP image; only the stream needs disposal
-                using (FileStream bmpStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                // Convert the current page to BMP and write to a file stream
+                using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
                 {
-                    bmpDevice.Process(page, bmpStream);
+                    bmpDevice.Process(pdfDoc.Pages[pageNumber], outStream);
                 }
 
-                Console.WriteLine($"Saved page {pageNumber} as BMP: {outputPath}");
+                Console.WriteLine($"Saved page {pageNumber} as BMP to '{outputPath}'.");
             }
         }
-
-        Console.WriteLine("PDF to BMP conversion completed.");
     }
 }

@@ -1,14 +1,14 @@
-// Embed ZUGFeRD XML and Convert PDF to PDF/A-3B
+// Embed ZUGFeRD XML into PDF and Convert to PDF/A-3B
 //
-// Demonstrates embedding a ZUGFeRD XML invoice into a PDF as an associated file and converting the
-// document to PDF/A‑3B compliance using Aspose.Pdf.
+// Demonstrates embedding a ZUGFeRD (Factur‑X) XML file into a PDF, setting the correct AF
+// relationship, and converting the document to PDF/A‑3B compliance using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -16,7 +16,7 @@ class Program
     {
         const string pdfPath = "Invoice.pdf";
         const string xmlPath = "factur-x.xml";
-        const string outputPath = "Invoice_ZUGFeRD.pdf";
+        const string outputPath = "output/Invoice_ZUGFeRD.pdf";
         const string conversionLog = "conversion_log.xml";
 
         if (!File.Exists(pdfPath))
@@ -30,29 +30,36 @@ class Program
             return;
         }
 
+        // Ensure the output directory exists – GetDirectoryName can return null for root‑level paths.
+        var outDir = Path.GetDirectoryName(outputPath);
+        if (!string.IsNullOrEmpty(outDir))
+            Directory.CreateDirectory(outDir);
+
         try
         {
-            // Load the source PDF
             using (Document doc = new Document(pdfPath))
             {
-                // Embed the ZUGFeRD XML as an associated file (AFRelationship.Data)
-                using (FileStream xmlStream = File.OpenRead(xmlPath))
+                // Load the ZUGFeRD XML and create a FileSpecification.
+                using (var xmlStream = new MemoryStream(File.ReadAllBytes(xmlPath)))
                 {
-                    var xmlSpec = new FileSpecification(xmlStream, Path.GetFileName(xmlPath), "ZUGFeRD invoice data")
+                    var xmlSpec = new FileSpecification(xmlStream, "factur-x.xml", "ZUGFeRD invoice data")
                     {
                         MIMEType = "text/xml",
+                        // For ZUGFeRD the relationship must be Data (not Alternative).
                         AFRelationship = AFRelationship.Data
                     };
+
+                    // Attach the XML to the PDF.
                     doc.EmbeddedFiles.Add(xmlSpec);
                 }
 
-                // Convert the document to PDF/A‑3B (required for ZUGFeRD compliance)
+                // Convert the document to PDF/A‑3B. The Convert method writes a log to the supplied stream.
                 using (FileStream logStream = new FileStream(conversionLog, FileMode.Create, FileAccess.Write))
                 {
                     doc.Convert(logStream, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
                 }
 
-                // Save the resulting PDF/A‑3B file
+                // Save the PDF/A‑3B compliant file.
                 doc.Save(outputPath);
             }
 

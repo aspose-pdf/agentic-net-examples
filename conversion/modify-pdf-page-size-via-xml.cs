@@ -1,61 +1,50 @@
-// Modify PDF Page Size via XML and Generate PDF
+// Set PDF Page Size from XML and Save Document
 //
-// Shows how to load an XML file describing a PDF, change the PageInfo Width and Height attributes,
-// bind the modified XML to an Aspose.Pdf Document, and save the result as a PDF.
+// Demonstrates loading a PDF structure from an XML file, modifying the first page's Width and
+// Height via PageInfo, and saving the result as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
-using System.Xml.Linq;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string xmlInputPath   = "input.xml";          // source XML describing the PDF
-        const string xmlTempPath    = "temp_modified.xml"; // intermediate XML after changes
-        const string pdfOutputPath  = "output.pdf";         // final PDF file
+        const string xmlPath = "input.xml";
+        const string pdfPath = "output.pdf";
 
-        // Verify the XML source exists
-        if (!File.Exists(xmlInputPath))
+        if (!File.Exists(xmlPath))
         {
-            Console.Error.WriteLine($"XML file not found: {xmlInputPath}");
+            Console.Error.WriteLine($"XML file not found: {xmlPath}");
             return;
         }
 
-        // Load the XML, locate the first <PageInfo> element and set custom dimensions
-        XDocument xDoc = XDocument.Load(xmlInputPath);
-        XElement pageInfo = xDoc.Descendants("PageInfo").FirstOrDefault();
-
-        if (pageInfo != null)
+        // Load the PDF structure from the XML representation
+        XmlLoadOptions loadOptions = new XmlLoadOptions();
+        using (Document doc = new Document(xmlPath, loadOptions))
         {
-            // Example custom size: A4 portrait (Width=595, Height=842 points)
-            pageInfo.SetAttributeValue("Width",  "595");
-            pageInfo.SetAttributeValue("Height", "842");
-        }
-        else
-        {
-            Console.Error.WriteLine("No <PageInfo> element found in the XML.");
-            return;
-        }
+            // Ensure the document contains at least one page
+            if (doc.Pages.Count == 0)
+            {
+                Console.Error.WriteLine("The loaded document contains no pages.");
+                return;
+            }
 
-        // Save the modified XML to a temporary file
-        xDoc.Save(xmlTempPath);
+            // Access the first page (1‑based indexing) and its PageInfo
+            Page page = doc.Pages[1];
+            PageInfo pageInfo = page.PageInfo;
 
-        // Load the modified XML into an Aspose.Pdf Document, then save as PDF
-        using (Document pdfDoc = new Document())
-        {
-            // BindXml is the correct method to import a PDF structure from an XML file
-            pdfDoc.BindXml(xmlTempPath);
-            pdfDoc.Save(pdfOutputPath); // Document.Save writes PDF regardless of extension
+            // Set custom dimensions (example values in points)
+            pageInfo.Width = 595;   // width
+            pageInfo.Height = 842;  // height
+
+            // Save the modified document as PDF
+            doc.Save(pdfPath);
         }
 
-        // Clean up the temporary XML file
-        try { File.Delete(xmlTempPath); } catch { /* ignore cleanup errors */ }
-
-        Console.WriteLine($"PDF generated successfully: {pdfOutputPath}");
+        Console.WriteLine($"PDF successfully saved to '{pdfPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Convert Third PDF Page to PNG with Helvetica Font
+// Convert Third PDF Page to PNG with Helvetica Font at 150 DPI
 //
-// Loads a PDF, substitutes missing fonts with Helvetica, and renders the third page to a PNG image
-// at 150 DPI using Aspose.Pdf.
+// The example loads a PDF, substitutes missing fonts with Helvetica, and renders the third page to
+// a PNG image at 150 DPI.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,39 +20,53 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Substitute any missing font with Helvetica. This is the recommended way
-            // to provide a default font when the original font cannot be found.
-            // Adjust the source font name as needed; using a wildcard substitution is not supported,
-            // so we add a generic substitution that covers common missing fonts.
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Helvetica"));
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Helvetica"));
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Courier New", "Helvetica"));
-
-            // Verify the document has at least three pages (pages are 1‑based)
-            if (doc.Pages.Count < 3)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPath))
             {
-                Console.Error.WriteLine("The PDF contains fewer than 3 pages.");
-                return;
+                // Ensure Helvetica is used for any missing fonts during rendering
+                // (Aspose.Pdf does not expose a Document.DefaultFont property; use font substitution instead)
+                FontRepository.Substitutions.Clear();
+                FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Helvetica"));
+
+                // Create a PNG device with 150 DPI resolution
+                Resolution resolution = new Resolution(150);
+                PngDevice pngDevice = new PngDevice(resolution);
+
+                // Ensure the third page exists (pages are 1‑based)
+                if (pdfDoc.Pages.Count < 3)
+                {
+                    Console.Error.WriteLine("The document has fewer than 3 pages.");
+                    return;
+                }
+
+                // Render the third page to a PNG file
+                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
+                {
+                    // PDF-to-image conversion may require GDI+ (Windows only)
+                    // Wrap in try‑catch to handle possible TypeInitializationException on other platforms
+                    try
+                    {
+                        pngDevice.Process(pdfDoc.Pages[3], imageStream);
+                    }
+                    catch (TypeInitializationException)
+                    {
+                        Console.WriteLine("Image conversion requires Windows (GDI+). Operation skipped.");
+                        return;
+                    }
+                }
             }
 
-            // Retrieve the third page (1‑based indexing)
-            Page page = doc.Pages[3];
-
-            // Create a PNG device with a resolution of 150 DPI
-            Resolution resolution = new Resolution(150);
-            PngDevice pngDevice = new PngDevice(resolution);
-
-            // Convert the page to PNG and save to the specified path
-            pngDevice.Process(page, outputPath);
+            Console.WriteLine($"Page 3 saved as PNG to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Third page saved as PNG to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

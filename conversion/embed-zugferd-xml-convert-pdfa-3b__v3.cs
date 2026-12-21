@@ -1,15 +1,13 @@
-// Embed ZUGFeRD XML and Convert PDF to PDF/A‑3B
+// Embed ZUGFeRD XML into PDF and Convert to PDF/A-3B
 //
-// Loads a PDF, embeds a ZUGFeRD factur‑x.xml file as an associated file, converts the document to
-// PDF/A‑3B while preserving the embedded file, and saves the result.
+// Demonstrates loading a PDF, embedding a ZUGFeRD XML file as an alternative attachment, converting
+// the document to PDF/A‑3B while preserving the embedded file, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
 
 class Program
 {
@@ -18,7 +16,7 @@ class Program
         const string pdfPath = "Invoice.pdf";
         const string xmlPath = "factur-x.xml";
         const string outputPath = "VerifiedEmbed.pdf";
-        const string logPath = "conversion_log.xml";
+        const string conversionLog = "conversion_log.xml";
 
         // Verify input files exist
         if (!File.Exists(pdfPath))
@@ -34,28 +32,30 @@ class Program
 
         try
         {
-            // Load the source PDF
+            // Load the original PDF
             using (Document doc = new Document(pdfPath))
             {
-                // Embed the ZUGFeRD XML file using FileSpecification
-                using (var xmlStream = new MemoryStream(File.ReadAllBytes(xmlPath)))
+                // Prepare the ZUGFeRD XML as a stream and create a file specification
+                using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Open, FileAccess.Read))
                 {
-                    var fileSpec = new FileSpecification(xmlStream, "factur-x.xml", "ZUGFeRD invoice data")
+                    var fileSpec = new FileSpecification(xmlStream, Path.GetFileName(xmlPath), "ZUGFeRD invoice")
                     {
                         MIMEType = "text/xml",
-                        AFRelationship = AFRelationship.Data
+                        AFRelationship = AFRelationship.Alternative
                     };
+
+                    // Add the file specification to the EmbeddedFiles collection
                     doc.EmbeddedFiles.Add(fileSpec);
                 }
 
-                // Convert to PDF/A‑3B (embedded files are kept automatically)
-                doc.Convert(logPath, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
+                // Convert to PDF/A‑3B; the embedded file will be preserved
+                doc.Convert(conversionLog, PdfFormat.PDF_A_3B, ConvertErrorAction.Delete);
 
                 // Save the resulting PDF/A‑3B document
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"PDF/A‑3B file with embedded ZUGFeRD XML saved to '{outputPath}'.");
+            Console.WriteLine($"PDF/A‑3B file with embedded XML saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

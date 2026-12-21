@@ -1,67 +1,60 @@
-// Render 12th PDF Page to PNG with Impact Font
+// Render 12th PDF Page to PNG with Impact Font at 300 DPI
 //
-// Loads a PDF, substitutes missing fonts with Impact, and rasterizes the 12th page to a 300 DPI PNG
-// image.
+// Loads a PDF, substitutes missing fonts with Impact, and renders the 12th page to a PNG image at
+// 300 DPI.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;          // PngDevice for rasterizing pages, Resolution for DPI
-using Aspose.Pdf.Text;            // FontRepository, SimpleFontSubstitution
+using Aspose.Pdf.Devices;
+using Aspose.Pdf.Text;
 
-class RenderPageToPng
+class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputPngPath = "page12.png";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page12.png";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal (document-disposal-with-using rule)
-        using (Document doc = new Document(inputPdfPath))
+        // Load PDF with deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 12 pages (page-indexing-one-based rule)
+            // Substitute missing fonts with Impact (default font for rendering)
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Impact"));
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Impact"));
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Impact"));
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Courier", "Impact"));
+            // Add additional substitutions here if required.
+
+            // Verify the document has at least 12 pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 12)
             {
                 Console.Error.WriteLine("The document contains fewer than 12 pages.");
                 return;
             }
 
-            // Set Impact as the default substitution font for any missing/unspecified fonts.
-            // Aspose.Pdf does not expose a Document.DefaultFont property; the recommended way is to add a font substitution.
-            Font impactFont = FontRepository.FindFont("Impact");
-            if (impactFont != null)
-            {
-                // Substitute any font that cannot be resolved with Impact.
-                // Using "*" as a wildcard source font name replaces all missing fonts.
-                // The SimpleFontSubstitution constructor expects the target font name as a string.
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", impactFont.FontName));
-            }
-            else
-            {
-                Console.WriteLine("Impact font not found on the system; font substitution not applied.");
-            }
+            // Get the 12th page
+            Page page = doc.Pages[12];
 
-            // Create a PNG device with 300 DPI resolution (default is 72 DPI).
-            // The constructor expects a Resolution object, not an int.
+            // Create a PNG device with 300 DPI resolution
             Resolution resolution = new Resolution(300);
             PngDevice pngDevice = new PngDevice(resolution);
 
-            // Render the 12th page (1‑based index) to a PNG file
-            using (FileStream imageStream = new FileStream(outputPngPath, FileMode.Create))
+            // Render the page to a PNG file
+            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
             {
-                // Process the specific page; Pages[12] is the 12th page.
-                pngDevice.Process(doc.Pages[12], imageStream);
+                pngDevice.Process(page, imageStream);
             }
-
-            Console.WriteLine($"Page 12 rendered to PNG at 300 DPI: {outputPngPath}");
         }
+
+        Console.WriteLine($"Page 12 rendered to PNG at 300 DPI: {outputPath}");
     }
 }

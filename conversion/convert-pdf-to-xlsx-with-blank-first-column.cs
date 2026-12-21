@@ -1,9 +1,9 @@
 // Convert PDF to XLSX with Blank First Column
 //
-// Loads a PDF document and saves it as an XLSX file using Aspose.Pdf, with the
-// InsertBlankColumnAtFirst option enabled so the first column in the Excel output is empty.
+// Shows how to convert a PDF document to an XLSX spreadsheet using Aspose.Pdf while inserting a
+// blank column at the first position.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,20 +22,18 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Configure Excel save options
+            // Configure Excel save options: XLSX format and insert a blank column at the first position
             ExcelSaveOptions excelOpts = new ExcelSaveOptions
             {
-                // Ensure the output format is XLSX
                 Format = ExcelSaveOptions.ExcelFormat.XLSX,
-                // Insert a blank column at the first position
                 InsertBlankColumnAtFirst = true
             };
 
-            // Save the PDF as an XLSX file using the specified options
-            doc.Save(outputPath, excelOpts);
+            // Save the PDF as an XLSX file using the configured options
+            pdfDoc.Save(outputPath, excelOpts);
         }
 
         Console.WriteLine($"Conversion completed: {outputPath}");

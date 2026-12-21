@@ -1,9 +1,9 @@
 // Convert PDF Pages to GIF Images
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through each page, and save every page as an
-// individual GIF file using GifDevice with default resolution.
+// Demonstrates how to load a PDF document and export each page as a separate GIF image using
+// Aspose.Pdf's GifDevice with default resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,40 +14,47 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputFolder = "GifPages";
+        const string inputPath = "input.pdf";
+        const string outputDir = "GifPages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdf))
+        try
         {
-            // GifDevice does NOT implement IDisposable; create it once with a Resolution.
-            var gifDevice = new GifDevice(new Resolution(150)); // default DPI can be changed as needed
-
-            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
-            for (int i = 1; i <= pdfDoc.Pages.Count; i++)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPath))
             {
-                string gifPath = Path.Combine(outputFolder, $"Page_{i}.gif");
+                // GifDevice is a concrete image device and does NOT implement IDisposable.
+                // It should be instantiated once (or per‑need) and reused.
+                // The constructor requires a Resolution; 150 DPI is a common default.
+                var gifDevice = new GifDevice(new Resolution(150));
 
-                // Create a file stream for the GIF output
-                using (FileStream gifStream = new FileStream(gifPath, FileMode.Create, FileAccess.Write))
+                // Aspose.Pdf uses 1‑based page indexing
+                for (int i = 1; i <= pdfDoc.Pages.Count; i++)
                 {
-                    // Process the page and write the GIF image to the stream
-                    gifDevice.Process(pdfDoc.Pages[i], gifStream);
-                }
+                    string outPath = Path.Combine(outputDir, $"page_{i}.gif");
 
-                Console.WriteLine($"Page {i} saved as GIF: {gifPath}");
+                    // Create a file stream for the GIF output (the only disposable resource here)
+                    using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                    {
+                        // Convert the current page to GIF using the device
+                        gifDevice.Process(pdfDoc.Pages[i], outStream);
+                    }
+
+                    Console.WriteLine($"Saved page {i} as GIF: {outPath}");
+                }
             }
         }
-
-        Console.WriteLine("PDF to GIF conversion completed.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

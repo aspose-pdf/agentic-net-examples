@@ -1,9 +1,9 @@
-// Render PDF Pages to JPEG Images
+// Render PDF Pages to 300 DPI JPEG Images
 //
-// Loads a PDF document, iterates through each page, and saves every page as a 300 DPI JPEG file in
-// an output folder.
+// Shows how to load a PDF with Aspose.Pdf, set a 300 DPI resolution, and render each page to a
+// separate JPEG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,35 +15,49 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputDir = "PagesImages";
+        const string outputDir = "RenderedPages";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // JpegDevice does NOT implement IDisposable, so instantiate it directly
-            JpegDevice jpegDevice = new JpegDevice(300);
-
-            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
-            for (int i = 1; i <= doc.Pages.Count; i++)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPath))
             {
-                string outPath = Path.Combine(outputDir, $"page_{i}.jpg");
-                // Write each page image to a separate JPEG file
-                using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                // Set rendering resolution to 300 DPI (once, reused for all pages)
+                Resolution resolution = new Resolution(300);
+                // JpegDevice does NOT implement IDisposable, so instantiate without using
+                JpegDevice jpegDevice = new JpegDevice(resolution);
+
+                // Pages are 1‑based; iterate accordingly
+                for (int i = 1; i <= pdfDoc.Pages.Count; i++)
                 {
-                    jpegDevice.Process(doc.Pages[i], outStream);
+                    string outPath = System.IO.Path.Combine(outputDir, $"page_{i}.jpg");
+                    // Render the current page to a JPEG file
+                    jpegDevice.Process(pdfDoc.Pages[i], outPath);
                 }
             }
-        }
 
-        Console.WriteLine("All pages have been rendered to JPEG images.");
+            Console.WriteLine($"All pages rendered to JPEG in '{outputDir}'.");
+        }
+        // Image rendering relies on GDI+ and is Windows‑only
+        catch (TypeInitializationException)
+        {
+            Console.WriteLine("Image rendering requires Windows (GDI+). Skipped on this platform.");
+        }
+        catch (DllNotFoundException)
+        {
+            Console.WriteLine("GDI+ library not found. Image rendering is Windows‑only.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

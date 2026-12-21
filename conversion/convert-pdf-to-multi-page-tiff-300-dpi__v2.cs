@@ -1,10 +1,9 @@
-// Convert PDF to Multi-Page TIFF at 300 DPI
+// Convert PDF to Multi‑Page TIFF with 300 DPI
 //
-// This example demonstrates loading a PDF document and converting all its pages into a single
-// multi-page TIFF file using Aspose.Pdf's TiffDevice with a custom 300 DPI resolution and optional
-// TIFF settings.
+// Demonstrates how to convert a PDF document into a single multi‑page TIFF image using Aspose.Pdf's
+// TiffDevice with a custom 300 DPI resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +15,8 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputTiff = "output.tiff";
+        const string outputTiff = "output.tif";
+        const int resolutionDpi = 300;
 
         if (!File.Exists(inputPdf))
         {
@@ -24,23 +24,20 @@ class Program
             return;
         }
 
-        // Load the PDF document; using ensures deterministic disposal of the Document object
+        // Load the PDF document.
         using (Document pdfDoc = new Document(inputPdf))
         {
-            // Optional: configure TIFF output options
+            // Create a TiffDevice with the desired resolution.
+            var resolution = new Resolution(resolutionDpi);
+            // Optional: configure TiffSettings (compression, depth, etc.).
             var tiffSettings = new TiffSettings
             {
-                Compression = CompressionType.LZW,      // LZW, CCITT4, CCITT3, RLE, None
-                Depth = ColorDepth.Format8bpp,          // Default, Format24bpp, Format8bpp, Format4bpp, Format1bpp
-                Shape = ShapeType.Portrait,
-                SkipBlankPages = false
+                Compression = CompressionType.LZW // you can choose other CompressionType values
             };
+            var tiffDevice = new TiffDevice(resolution, tiffSettings);
 
-            // Create a TiffDevice with a 300 DPI resolution and the above settings
-            TiffDevice tiffDevice = new TiffDevice(new Resolution(300), tiffSettings);
-
-            // Convert all pages of the PDF into a single multi‑page TIFF file
-            tiffDevice.Process(pdfDoc, 1, pdfDoc.Pages.Count, outputTiff);
+            // Render all pages to a single multi‑page TIFF.
+            tiffDevice.Process(pdfDoc, outputTiff);
         }
 
         Console.WriteLine($"PDF successfully converted to multi‑page TIFF: {outputTiff}");

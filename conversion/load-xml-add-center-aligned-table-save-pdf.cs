@@ -1,9 +1,9 @@
-// Load XML and Add Center-Aligned Table to PDF
+// Create Center-Aligned Table from XML and Save as PDF
 //
-// The example loads a PDF structure from an XML file, creates a table with center alignment, adds
-// header and data rows, inserts it into the first page, and saves the document as a PDF.
+// Loads a PDF document from an XML file, adds a center‑aligned table with header and data rows, and
+// saves the result as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,33 +22,37 @@ class Program
             return;
         }
 
-        // Load PDF structure from the XML representation
-        using (Document doc = new Document(xmlPath, new XmlLoadOptions()))
+        // Load the XML representation of a PDF document
+        using (Document doc = new Document(xmlPath))
         {
-            // Ensure there is at least one page to place the table on
+            // Ensure there is at least one page to host the table
             if (doc.Pages.Count == 0)
                 doc.Pages.Add();
 
-            // Create a table and set its alignment to Center
-            Table table = new Table
+            // Create a table and set its alignment to center
+            Aspose.Pdf.Table table = new Aspose.Pdf.Table
             {
-                Alignment = HorizontalAlignment.Center
+                Alignment = Aspose.Pdf.HorizontalAlignment.Center,
+                // Define three equal-width columns
+                ColumnWidths = "100 100 100"
             };
 
-            // Example header row
-            Row headerRow = table.Rows.Add();
-            headerRow.Cells.Add("Header 1");
-            headerRow.Cells.Add("Header 2");
+            // Add a header row
+            Aspose.Pdf.Row header = table.Rows.Add();
+            header.Cells.Add("Column 1");
+            header.Cells.Add("Column 2");
+            header.Cells.Add("Column 3");
 
-            // Example data row
-            Row dataRow = table.Rows.Add();
-            dataRow.Cells.Add("Value 1");
-            dataRow.Cells.Add("Value 2");
+            // Add a data row
+            Aspose.Pdf.Row data = table.Rows.Add();
+            data.Cells.Add("A");
+            data.Cells.Add("B");
+            data.Cells.Add("C");
 
-            // Add the table to the first page's paragraph collection
+            // Insert the table into the first page's paragraph collection
             doc.Pages[1].Paragraphs.Add(table);
 
-            // Save the PDF document
+            // Save the modified document as PDF
             doc.Save(outputPdf);
         }
 

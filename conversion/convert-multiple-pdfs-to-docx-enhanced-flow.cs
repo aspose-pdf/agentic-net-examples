@@ -1,9 +1,9 @@
-// Convert Multiple PDFs to DOCX with Enhanced Flow
+// Convert Multiple PDFs to DOCX with Enhanced Flow Mode
 //
-// Demonstrates converting several local PDF files to DOCX format using Aspose.Pdf's DocSaveOptions
-// with the EnhancedFlow recognition mode.
+// Demonstrates loading local PDF files and saving each as a DOCX document using Aspose.Pdf's
+// DocSaveOptions with the EnhancedFlow recognition mode.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,33 +14,29 @@ class Program
     static void Main()
     {
         // List of PDF files to convert
-        string[] pdfFiles = { "input1.pdf", "input2.pdf", "input3.pdf" };
-        // Directory where DOCX files will be saved
-        string outputDir = "DocxOutputs";
-
-        Directory.CreateDirectory(outputDir);
-
-        // Configure DocSaveOptions for DOCX output with EnhancedFlow recognition mode
-        DocSaveOptions saveOptions = new DocSaveOptions
-        {
-            Format = DocSaveOptions.DocFormat.DocX,
-            Mode   = DocSaveOptions.RecognitionMode.EnhancedFlow
-        };
+        string[] pdfFiles = { "file1.pdf", "file2.pdf", "file3.pdf" };
 
         foreach (string pdfPath in pdfFiles)
         {
+            // Verify the source PDF exists
             if (!File.Exists(pdfPath))
             {
                 Console.Error.WriteLine($"File not found: {pdfPath}");
                 continue;
             }
 
-            // Build output DOCX file path
-            string docxPath = Path.Combine(outputDir, Path.GetFileNameWithoutExtension(pdfPath) + ".docx");
+            // Determine output DOCX path (same name, .docx extension)
+            string docxPath = Path.ChangeExtension(pdfPath, ".docx");
 
-            // Load the PDF and save it as DOCX using the specified options
+            // Load the PDF inside a using block for deterministic disposal
             using (Document pdfDoc = new Document(pdfPath))
             {
+                // Configure DocSaveOptions for DOCX output with EnhancedFlow mode
+                var saveOptions = new DocSaveOptions();
+                saveOptions.Format = DocSaveOptions.DocFormat.DocX;               // output format
+                saveOptions.Mode = DocSaveOptions.RecognitionMode.EnhancedFlow; // recognition mode
+
+                // Save the PDF as DOCX using the specified options
                 pdfDoc.Save(docxPath, saveOptions);
             }
 

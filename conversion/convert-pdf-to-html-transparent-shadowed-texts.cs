@@ -1,9 +1,9 @@
 // Convert PDF to HTML with Transparent Shadowed Texts
 //
-// Demonstrates converting a PDF document to HTML using Aspose.Pdf while rendering shadowed text as
+// Shows how to convert a PDF document to HTML using Aspose.Pdf while rendering shadowed texts as
 // transparent by enabling SaveShadowedTextsAsTransparentTexts.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,36 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.html";
+        const string inputPdf  = "input.pdf";
+        const string outputHtml = "output.html";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
         try
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdf))
             {
-                // Configure HTML save options
+                // Configure HTML conversion options
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
                     // Render shadowed texts as transparent
                     SaveShadowedTextsAsTransparentTexts = true,
-                    // Optional: embed all resources into the HTML file
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
+
+                    // Optional settings to embed resources into the HTML
+                    PartsEmbeddingMode     = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
                     RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
                 };
 
-                // HTML conversion requires GDI+ (Windows only)
+                // HTML conversion relies on GDI+ (Windows only). Wrap in try‑catch for cross‑platform safety.
                 try
                 {
-                    doc.Save(outputPath, htmlOpts);
-                    Console.WriteLine($"HTML saved to '{outputPath}'.");
+                    doc.Save(outputHtml, htmlOpts);
+                    Console.WriteLine($"HTML saved to '{outputHtml}'.");
                 }
                 catch (TypeInitializationException)
                 {

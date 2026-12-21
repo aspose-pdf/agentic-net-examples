@@ -1,9 +1,9 @@
-// Convert PDF to ODS with Blank Column
+// Convert PDF to ODS with InsertBlankColumnAtFirst
 //
-// Demonstrates converting a PDF file to an ODS spreadsheet while inserting a blank column at the
-// beginning of the sheet using Aspose.Pdf.
+// Demonstrates how to convert a PDF file to an ODS spreadsheet using Aspose.Pdf while inserting a
+// blank column at the beginning of the sheet.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "summary.pdf";
+        const string inputPath  = "summary.pdf";
         const string outputPath = "summary_blank.ods";
 
         if (!File.Exists(inputPath))
@@ -22,23 +22,20 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Configure ExcelSaveOptions to produce ODS and insert a blank column at the start
+            ExcelSaveOptions excelOpts = new ExcelSaveOptions
             {
-                ExcelSaveOptions opts = new ExcelSaveOptions
-                {
-                    Format = ExcelSaveOptions.ExcelFormat.ODS,
-                    InsertBlankColumnAtFirst = true
-                };
-                doc.Save(outputPath, opts);
-            }
+                Format                 = ExcelSaveOptions.ExcelFormat.ODS,
+                InsertBlankColumnAtFirst = true
+            };
 
-            Console.WriteLine($"PDF converted to ODS with blank column: {outputPath}");
+            // Save the document as ODS using the explicit save options
+            pdfDoc.Save(outputPath, excelOpts);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Conversion completed: {outputPath}");
     }
 }

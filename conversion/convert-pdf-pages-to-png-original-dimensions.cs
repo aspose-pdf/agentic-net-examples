@@ -1,9 +1,9 @@
-// Convert PDF Pages to PNG with Original Dimensions
+// Convert PDF Pages to PNG Images Preserving Original Size
 //
-// Loads a PDF, aligns each page's MediaBox to its original size, and converts every page to a PNG
-// image using Aspose.Pdf's PngDevice.
+// Shows how to load a PDF with Aspose.Pdf, set each page's dimensions to its original size, and
+// render each page to a PNG file using a PngDevice.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,43 +14,46 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputFolder = "PagesPng";
+        const string inputPath = "input.pdf";
+        const string outputFolder = "output_images";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Load PDF with deterministic disposal
-        using (Document pdfDoc = new Document(inputPdf))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Create a concrete PNG device (devices are not IDisposable, so no using block)
+            // Create a PNG device once. Devices are not IDisposable, so no using block.
             var pngDevice = new PngDevice(new Resolution(300))
             {
-                TransparentBackground = true
+                TransparentBackground = true // optional, keeps background transparent
             };
 
-            // Pages are 1‑based
+            // Aspose.Pdf uses 1‑based page indexing (see global rule)
             for (int i = 1; i <= pdfDoc.Pages.Count; i++)
             {
                 Page page = pdfDoc.Pages[i];
 
-                // Preserve original dimensions by ensuring MediaBox matches the page size
-                page.MediaBox = new Rectangle(0, 0, page.PageInfo.Width, page.PageInfo.Height);
+                // Explicitly set the page size to its original dimensions.
+                page.PageInfo.Width = page.MediaBox.URX - page.MediaBox.LLX;
+                page.PageInfo.Height = page.MediaBox.URY - page.MediaBox.LLY;
 
-                // Convert page to PNG
-                string outPath = Path.Combine(outputFolder, $"Page_{i}.png");
-                using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                string outputPath = Path.Combine(outputFolder, $"page_{i}.png");
+
+                // Save each page as a separate PNG file. Dispose only the stream.
+                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
                 {
-                    pngDevice.Process(page, outStream);
+                    pngDevice.Process(page, imageStream);
                 }
-
-                Console.WriteLine($"Saved page {i} as PNG.");
             }
         }
+
+        Console.WriteLine($"PDF pages have been converted to PNG images in '{outputFolder}'.");
     }
 }

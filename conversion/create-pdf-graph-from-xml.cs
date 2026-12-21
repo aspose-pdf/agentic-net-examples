@@ -1,13 +1,12 @@
-// Create PDF Graph with Circles from XML
+// Create Graph with Colored Circles from XML and Save as PDF
 //
-// Loads an XML file describing circles, builds an Aspose.Pdf Graph with Circle shapes, applies
-// colors, and saves the result as a PDF.
+// Loads a PDF document from an XML file, builds a Graph containing several colored Circle shapes,
+// adds it to the first page, and saves the result as a PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Drawing;
 
@@ -15,8 +14,8 @@ class Program
 {
     static void Main()
     {
-        const string xmlPath = "graph.xml";
-        const string pdfPath = "graph.pdf";
+        const string xmlPath = "input.xml";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(xmlPath))
         {
@@ -24,61 +23,55 @@ class Program
             return;
         }
 
-        XDocument xDoc = XDocument.Load(xmlPath);
-        if (xDoc.Root == null)
+        try
         {
-            Console.Error.WriteLine("Invalid XML: missing root element.");
-            return;
-        }
-
-        using (Document pdfDoc = new Document())
-        {
-            Page page = pdfDoc.Pages.Add();
-
-            // Graph constructor accepts only width and height (float or double).
-            // Position is set via Left/Top properties.
-            float pageWidth = (float)page.PageInfo.Width;
-            float pageHeight = (float)page.PageInfo.Height;
-            Graph graph = new Graph(pageWidth, pageHeight)
+            // Load the XML representation of a PDF document
+            XmlLoadOptions xmlLoadOptions = new XmlLoadOptions();
+            using (Document doc = new Document(xmlPath, xmlLoadOptions))
             {
-                Left = 0,
-                Top = 0
-            };
+                // Ensure the document has at least one page
+                if (doc.Pages.Count == 0)
+                    doc.Pages.Add();
 
-            // Iterate over each Circle element in the XML
-            foreach (XElement circleElem in xDoc.Root.Elements("Circle"))
-            {
-                // Parse attributes; cast to float because shape constructors require float.
-                float x = (float?)circleElem.Attribute("X") ?? 0f;
-                float y = (float?)circleElem.Attribute("Y") ?? 0f;
-                float radius = (float?)circleElem.Attribute("Radius") ?? 10f;
-                string colorHex = (string)circleElem.Attribute("Color") ?? "#000000";
+                // Work with the first page
+                Page page = doc.Pages[1];
 
-                // Create the Circle shape (float parameters)
-                Circle circle = new Circle(x, y, radius);
-
-                // Set fill color using Aspose.Pdf.Color.FromRgb (expects double 0‑1 range).
-                if (colorHex.StartsWith("#") && colorHex.Length == 7)
+                // Define the size of the graph (width, height) and its position on the page
+                // Original rectangle: left=100, bottom=500, right=400, top=200
+                // Width = right - left = 300, Height = bottom - top = 300
+                Graph graph = new Graph(300f, 300f)   // width, height (float literals)
                 {
-                    int r = Convert.ToInt32(colorHex.Substring(1, 2), 16);
-                    int g = Convert.ToInt32(colorHex.Substring(3, 2), 16);
-                    int b = Convert.ToInt32(colorHex.Substring(5, 2), 16);
-                    circle.GraphInfo.Color = Aspose.Pdf.Color.FromRgb(r / 255.0, g / 255.0, b / 255.0);
-                }
-                else
-                {
-                    circle.GraphInfo.Color = Aspose.Pdf.Color.Black;
-                }
+                    Left = 100f,   // X position of the graph on the page
+                    Top = 200f     // Y position of the graph on the page (from bottom)
+                };
 
-                // Add the circle to the graph
-                graph.Shapes.Add(circle);
+                // Create several circles and set their colors
+                Circle circle1 = new Circle(150f, 450f, 30f); // centerX, centerY, radius
+                circle1.GraphInfo.Color = Color.Blue;
+
+                Circle circle2 = new Circle(250f, 450f, 40f);
+                circle2.GraphInfo.Color = Color.Red;
+
+                Circle circle3 = new Circle(350f, 450f, 50f);
+                circle3.GraphInfo.Color = Color.Green;
+
+                // Add circles to the graph
+                graph.Shapes.Add(circle1);
+                graph.Shapes.Add(circle2);
+                graph.Shapes.Add(circle3);
+
+                // Add the graph to the page's content
+                page.Paragraphs.Add(graph);
+
+                // Save the resulting PDF
+                doc.Save(outputPath);
             }
 
-            // Add the graph to the page and save the PDF
-            page.Paragraphs.Add(graph);
-            pdfDoc.Save(pdfPath);
+            Console.WriteLine($"PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF with graph saved to '{pdfPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

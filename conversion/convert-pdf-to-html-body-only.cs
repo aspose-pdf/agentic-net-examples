@@ -1,57 +1,56 @@
-// Convert PDF to HTML Body-Only Markup
+// Convert PDF to HTML Body‑Only Markup
 //
-// Shows how to convert a PDF file to HTML that contains only the <body> markup by setting
-// HtmlSaveOptions.HtmlMarkupGenerationMode to WriteOnlyBodyContent, with all resources embedded.
+// Shows how to convert a PDF to HTML that contains only the <body> markup by setting
+// HtmlSaveOptions.HtmlMarkupGenerationMode to WriteOnlyBodyContent.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf;                     // Core PDF API and HtmlSaveOptions are in this namespace
+using Aspose.Pdf.Facades;            // Optional, not required for this task
 
-class Program
+class PdfToHtmlBodyOnly
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputHtml = "output.html";
+        const string inputPdfPath  = "input.pdf";
+        const string outputHtmlPath = "output_body.html";
 
-        if (!File.Exists(inputPdf))
+        // Verify input file exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Error: File not found – {inputPdfPath}");
             return;
         }
 
-        try
+        // Load the PDF inside a using block to ensure deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdf))
+            // Configure HTML conversion options:
+            // - WriteOnlyBodyContent generates only the <body> markup (no <head>, <html> tags)
+            // - RasterImagesSavingMode is set to embed PNG images into the HTML (optional but common)
+            HtmlSaveOptions htmlOpts = new HtmlSaveOptions
             {
-                // Configure HTML conversion to emit only the <body> markup
-                HtmlSaveOptions htmlOpts = new HtmlSaveOptions
-                {
-                    // The property is an instance member; the enum must be qualified with the type name
-                    HtmlMarkupGenerationMode = HtmlSaveOptions.HtmlMarkupGenerationModes.WriteOnlyBodyContent,
-                    // Optional: embed all resources into the HTML file
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
-                };
+                HtmlMarkupGenerationMode = HtmlSaveOptions.HtmlMarkupGenerationModes.WriteOnlyBodyContent,
+                RasterImagesSavingMode   = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
+            };
 
-                // HTML conversion uses GDI+ and is Windows‑only; handle gracefully on other platforms
-                try
-                {
-                    doc.Save(outputHtml, htmlOpts);
-                    Console.WriteLine($"HTML saved to '{outputHtml}'.");
-                }
-                catch (TypeInitializationException)
-                {
-                    Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
-                }
+            // HTML conversion relies on GDI+ and is Windows‑only.
+            // Wrap the save call in a try‑catch to handle non‑Windows platforms gracefully.
+            try
+            {
+                pdfDoc.Save(outputHtmlPath, htmlOpts);
+                Console.WriteLine($"HTML body-only file saved to '{outputHtmlPath}'.");
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            catch (TypeInitializationException)
+            {
+                Console.WriteLine("HTML conversion requires GDI+ (Windows). Skipping on this platform.");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Conversion failed: {ex.Message}");
+            }
         }
     }
 }

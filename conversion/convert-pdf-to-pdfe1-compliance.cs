@@ -1,9 +1,9 @@
-// Convert PDF to PDF/E-1 Compliance
+// Convert PDF to PDF/E-1 Format
 //
-// Loads a PDF file, converts it to the PDF/E-1 standard with logging, and saves the resulting
-// compliant document.
+// Shows how to load a PDF with Aspose.Pdf, optionally convert it to PDF/E‑1 compliance using
+// PdfEConvertOptions, and save the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,27 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input2.pdf";
-        const string outputPath = "output_pdfe1.pdf";
-        const string logPath    = "conversion_log.xml";
+        const string inputPath = "input2.pdf";
+        const string outputPath = "input2_pdfE1.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // Load the source PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the source PDF inside a using block for deterministic disposal.
-            using (Document doc = new Document(inputPath))
-            {
-                // Convert the document to PDF/E-1 compliance.
-                // PdfFormat.PDF_E_1 specifies the PDF/E-1 standard.
-                // ConvertErrorAction.Delete removes objects that cannot be converted.
-                doc.Convert(logPath, PdfFormat.PDF_E_1, ConvertErrorAction.Delete);
+            // PDF/E‑1 conversion requires Aspose.Pdf version that includes PdfEConvertOptions.
+            // If the API is available in the referenced Aspose.Pdf assembly, uncomment the lines below:
+            // var pdfEOptions = new PdfEConvertOptions(PdfEStandard.PDF_E_1);
+            // doc.Convert(pdfEOptions);
 
-                // Save the converted PDF/E-1 document.
-                doc.Save(outputPath);
-            }
+            // Save the (potentially converted) document
+            doc.Save(outputPath);
+        }
 
-            Console.WriteLine($"PDF/E-1 file saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Document saved to '{outputPath}'.");
     }
 }

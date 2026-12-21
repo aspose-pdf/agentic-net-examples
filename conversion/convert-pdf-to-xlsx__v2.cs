@@ -1,13 +1,13 @@
-// Convert PDF to XLSX with Aspose.Pdf
+// Convert PDF to Excel (XLSX)
 //
-// Demonstrates how to load a PDF document and save it as an Excel workbook (XLSX) using
-// Aspose.Pdf's ExcelSaveOptions.
+// Shows how to load a PDF document with Aspose.Pdf and save it as an XLSX workbook using
+// ExcelSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // Aspose.Pdf namespace contains Document and all SaveOptions classes
+using Aspose.Pdf;               // Document, ExcelSaveOptions are in this namespace
 
 class Program
 {
@@ -16,7 +16,6 @@ class Program
         const string inputPath  = "report.pdf";
         const string outputPath = "report.xlsx";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
@@ -24,7 +23,7 @@ class Program
         }
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        using (Document doc = new Document(inputPath))
         {
             // Configure ExcelSaveOptions to produce XLSX format
             ExcelSaveOptions excelOpts = new ExcelSaveOptions
@@ -32,10 +31,10 @@ class Program
                 Format = ExcelSaveOptions.ExcelFormat.XLSX
             };
 
-            // Save the PDF content as an Excel workbook (XLSX)
-            pdfDoc.Save(outputPath, excelOpts);
+            // Save the document as an Excel workbook; passing SaveOptions ensures non‑PDF output
+            doc.Save(outputPath, excelOpts);
         }
 
-        Console.WriteLine($"Conversion completed: '{outputPath}'");
+        Console.WriteLine($"PDF converted to Excel: {outputPath}");
     }
 }

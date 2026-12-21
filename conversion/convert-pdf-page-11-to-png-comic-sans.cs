@@ -1,57 +1,53 @@
 // Convert PDF Page 11 to PNG with Comic Sans Font
 //
-// Shows how to render the 11th page of a PDF as a 300 DPI PNG while substituting missing fonts with
-// Comic Sans MS using Aspose.Pdf.
+// Demonstrates rendering the 11th page of a PDF document to a PNG image at 300 DPI while
+// registering Comic Sans MS as a substitution font.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text; // for SimpleFontSubstitution
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPng = "page11.png";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page11.png";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Register font substitution so that any missing font is rendered with Comic Sans MS.
-        // Add entries for the most common base‑14 fonts. Additional fonts can be added as needed.
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times-Roman", "Comic Sans MS"));
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Comic Sans MS"));
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Courier", "Comic Sans MS"));
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Symbol", "Comic Sans MS"));
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("ZapfDingbats", "Comic Sans MS"));
+        // Register Comic Sans MS as a substitution font. If the font is not installed on the system,
+        // provide the full path to the .ttf file instead of just the font name.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Comic Sans MS", "Comic Sans MS"));
 
-        // Load the PDF document with deterministic disposal.
-        using (Document doc = new Document(inputPdf))
+        using (Document doc = new Document(inputPath))
         {
-            // Verify the document has at least 11 pages (Aspose.Pdf uses 1‑based indexing).
-            if (doc.Pages.Count < 11)
+            const int pageNumber = 11; // 1‑based page number for the 11th page
+            if (pageNumber > doc.Pages.Count)
             {
-                Console.Error.WriteLine("The PDF does not contain 11 pages.");
+                Console.Error.WriteLine($"Document contains only {doc.Pages.Count} pages; cannot extract page {pageNumber}.");
                 return;
             }
 
             // Create a PNG device with a resolution of 300 DPI.
-            var pngDevice = new PngDevice(new Resolution(300));
+            var resolution = new Resolution(300);
+            var pngDevice = new PngDevice(resolution);
 
-            // Convert the 11th page to PNG and write to a file.
-            using (FileStream imageStream = new FileStream(outputPng, FileMode.Create))
+            // Render the selected page to a PNG file.
+            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
             {
-                pngDevice.Process(doc.Pages[11], imageStream);
+                pngDevice.Process(doc.Pages[pageNumber], imageStream);
             }
         }
 
-        Console.WriteLine($"Page 11 has been saved as PNG to '{outputPng}'.");
+        Console.WriteLine($"Page 11 saved as PNG to '{outputPath}'.");
     }
 }

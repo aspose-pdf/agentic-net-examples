@@ -1,57 +1,55 @@
 // Convert PDF to HTML with Transparent Text Preservation
 //
-// Demonstrates converting a PDF file to HTML while preserving transparent and shadowed text using
-// HtmlSaveOptions.
+// Shows how to convert a PDF to HTML using Aspose.Pdf while preserving transparent and shadowed
+// text by enabling SaveTransparentTexts and SaveShadowedTextsAsTransparentTexts.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // HtmlSaveOptions is in this namespace
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output.html";
+        const string inputPdf  = "input.pdf";
+        const string outputHtml = "output.html";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Configure HTML conversion options
+            HtmlSaveOptions htmlOpts = new HtmlSaveOptions
             {
-                // Configure HTML conversion options
-                HtmlSaveOptions htmlOpts = new HtmlSaveOptions
-                {
-                    // Preserve transparent text and shadowed text as transparent
-                    SaveTransparentTexts               = true,
-                    SaveShadowedTextsAsTransparentTexts = true,
+                // Preserve transparent text and treat shadowed text as transparent
+                SaveTransparentTexts = true,
+                SaveShadowedTextsAsTransparentTexts = true,
 
-                    // Optional: embed all resources into the HTML file
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
-                };
+                // Optional: embed images as PNGs inside SVG (common for full fidelity)
+                RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
+            };
 
-                // Save as HTML using the explicit HtmlSaveOptions (required for non‑PDF output)
-                doc.Save(outputPath, htmlOpts);
-                Console.WriteLine($"HTML saved to '{outputPath}'.");
+            // HTML conversion requires GDI+ (Windows only). Wrap in try‑catch for cross‑platform safety.
+            try
+            {
+                pdfDoc.Save(outputHtml, htmlOpts);
+                Console.WriteLine($"HTML saved to '{outputHtml}'.");
             }
-        }
-        // HTML conversion uses GDI+ and is Windows‑only; handle cross‑platform scenarios
-        catch (TypeInitializationException)
-        {
-            Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            catch (TypeInitializationException)
+            {
+                Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error during HTML conversion: {ex.Message}");
+            }
         }
     }
 }

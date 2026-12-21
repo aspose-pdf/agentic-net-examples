@@ -1,9 +1,9 @@
-// Validate and Convert PDF to PDF/A‑1b
+// Validate and Convert PDF to PDF/A-1b
 //
-// Demonstrates loading a PDF, validating it against PDF/A‑1b conformance, converting it to
-// PDF/A‑1b, and saving the resulting file using Aspose.Pdf.
+// The example loads a PDF file, validates it for PDF/A-1b compliance, logs any validation issues,
+// converts the document to PDF/A-1b, and saves the resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,28 +15,40 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output_pdfa1b.pdf";
-        const string logPath = "conversion_log.xml";
+        const string validationLogPath = "validation_log.xml";
+        const string conversionLogPath = "conversion_log.xml";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Validate the document – Document.Validate returns a bool and writes a log file
-            bool isValid = doc.Validate(logPath, PdfFormat.PDF_A_1B);
-            Console.WriteLine($"IsValid (PDF/A‑1b conformance): {isValid}");
+            // Load the PDF document
+            using (Document doc = new Document(inputPath))
+            {
+                // Validate the PDF against PDF/A-1b compliance. The method returns a bool.
+                bool isValid = doc.Validate(validationLogPath, PdfFormat.PDF_A_1B);
+                if (!isValid)
+                {
+                    Console.Error.WriteLine("PDF validation failed. See validation log for details.");
+                    // Continue with conversion even if validation failed, as per original intent.
+                }
 
-            // Convert to PDF/A‑1b using the built‑in conversion overload
-            doc.Convert(logPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
+                // Convert to PDF/A-1b; log any conversion issues
+                doc.Convert(conversionLogPath, PdfFormat.PDF_A_1B, ConvertErrorAction.Delete);
 
-            // Save the PDF/A‑1b file
-            doc.Save(outputPath);
+                // Save the resulting PDF/A-1b file
+                doc.Save(outputPath);
+            }
+
+            Console.WriteLine($"PDF/A-1b file saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"PDF/A‑1b file saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

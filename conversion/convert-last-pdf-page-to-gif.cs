@@ -1,9 +1,9 @@
 // Convert Last PDF Page to GIF
 //
-// Shows how to load a PDF, select its last page, and render that page as a GIF image using
-// Aspose.Pdf's GifDevice with default conversion settings.
+// Shows how to load a PDF, select its last page, and convert that page to a GIF image using
+// Aspose.Pdf's default conversion settings.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,30 +14,33 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";   // source PDF
-        const string outputGif = "last_page.gif"; // result GIF file
+        const string inputPdfPath = "input.pdf";
+        const string outputGifPath = "last_page.gif";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF and ensure deterministic disposal of the Document
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF document inside a using block for deterministic disposal.
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Aspose.Pdf uses 1‑based indexing for the Pages collection.
-            int lastPageNumber = doc.Pages.Count; // 1‑based index of the last page
+            // Aspose.Pdf uses 1‑based page indexing. The last page index is Pages.Count.
+            int lastPageIndex = pdfDoc.Pages.Count;
 
-            // Devices (GifDevice, PngDevice, etc.) do NOT implement IDisposable.
-            // Instantiate them directly without a using block.
-            Resolution resolution = new Resolution(300);
-            GifDevice gifDevice = new GifDevice(resolution);
+            // GifDevice is a concrete image device. It does NOT implement IDisposable, so do NOT wrap it in a using statement.
+            GifDevice gifDevice = new GifDevice();
 
-            // Render the last page to a GIF file using default conversion settings.
-            gifDevice.Process(doc.Pages[lastPageNumber], outputGif);
+            // Create a file stream for the output GIF.
+            using (FileStream gifStream = new FileStream(outputGifPath, FileMode.Create, FileAccess.Write))
+            {
+                // Convert the last page and write the result to the stream.
+                // The correct method is Process(page, stream), not Save.
+                gifDevice.Process(pdfDoc.Pages[lastPageIndex], gifStream);
+            }
         }
 
-        Console.WriteLine($"Last page saved as GIF: {outputGif}");
+        Console.WriteLine($"Last page saved as GIF to '{outputGifPath}'.");
     }
 }

@@ -3,7 +3,7 @@
 // Demonstrates how to load several PDF files and save each as a DOCX document using Aspose.Pdf with
 // textbox recognition mode and bullet detection enabled.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +14,42 @@ class Program
     static void Main()
     {
         // List of PDF files to convert
-        string[] inputFiles = { "file1.pdf", "file2.pdf", "file3.pdf" };
+        string[] pdfFiles = { "file1.pdf", "file2.pdf", "file3.pdf" };
 
-        foreach (string inputPath in inputFiles)
+        foreach (string pdfPath in pdfFiles)
         {
-            if (!File.Exists(inputPath))
+            if (!File.Exists(pdfPath))
             {
-                Console.Error.WriteLine($"Input file not found: {inputPath}");
+                Console.Error.WriteLine($"Input file not found: {pdfPath}");
                 continue;
             }
 
             // Output DOCX file name (same base name, .docx extension)
-            string outputPath = Path.ChangeExtension(inputPath, ".docx");
+            string docxPath = Path.ChangeExtension(pdfPath, ".docx");
 
             try
             {
-                // Load the PDF document inside a using block for deterministic disposal
-                using (Document pdfDoc = new Document(inputPath))
+                // Load PDF inside a using block for deterministic disposal
+                using (Document pdfDoc = new Document(pdfPath))
                 {
                     // Configure DOCX save options as required
-                    DocSaveOptions saveOpts = new DocSaveOptions
-                    {
-                        Format = DocSaveOptions.DocFormat.DocX,               // Save as DOCX
-                        Mode = DocSaveOptions.RecognitionMode.Textbox,       // Use textbox recognition mode
-                        RecognizeBullets = true                              // Enable bullet recognition
-                    };
+                    var saveOpts = new DocSaveOptions();
+                    // Set the desired output format (DOCX)
+                    saveOpts.Format = DocSaveOptions.DocFormat.DocX;
+                    // Set the recognition mode – use the Mode property, not a non‑existent RecognitionMode property
+                    saveOpts.Mode = DocSaveOptions.RecognitionMode.Textbox;
+                    // Enable bullet recognition
+                    saveOpts.RecognizeBullets = true;
 
-                    // Save the PDF as DOCX using the specified options
-                    pdfDoc.Save(outputPath, saveOpts);
+                    // Save as DOCX using the specified options
+                    pdfDoc.Save(docxPath, saveOpts);
                 }
 
-                Console.WriteLine($"Converted '{inputPath}' to '{outputPath}'.");
+                Console.WriteLine($"Converted '{pdfPath}' → '{docxPath}'.");
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"Error converting '{inputPath}': {ex.Message}");
+                Console.Error.WriteLine($"Error converting '{pdfPath}': {ex.Message}");
             }
         }
     }

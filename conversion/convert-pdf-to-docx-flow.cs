@@ -1,9 +1,9 @@
 // Convert PDF to DOCX with Flow Recognition
 //
-// Demonstrates loading a PDF using Aspose.Pdf and saving it as a DOCX file with DocSaveOptions
-// configured for Flow recognition mode.
+// Shows how to convert a local PDF file to a DOCX document using Aspose.Pdf's DocSaveOptions with
+// the Flow recognition mode.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,29 +13,30 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputDocxPath = "output.docx";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.docx";
 
-        if (!File.Exists(inputPdfPath))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Load the source PDF inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPath))
             {
-                // Configure DocSaveOptions to produce a DOCX file with Flow recognition mode
-                var docOptions = new DocSaveOptions();
-                docOptions.Mode = DocSaveOptions.RecognitionMode.Flow;
+                // Configure DOCX save options: use Flow recognition mode
+                var saveOptions = new DocSaveOptions();
+                saveOptions.Mode = DocSaveOptions.RecognitionMode.Flow;
 
                 // Save the PDF as DOCX using the specified options
-                pdfDoc.Save(outputDocxPath, docOptions);
+                pdfDoc.Save(outputPath, saveOptions);
             }
 
-            Console.WriteLine($"PDF successfully converted to DOCX: {outputDocxPath}");
+            Console.WriteLine($"PDF successfully converted to DOCX: {outputPath}");
         }
         catch (Exception ex)
         {

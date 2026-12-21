@@ -1,56 +1,56 @@
-// Convert PDF Page 15 to PNG with Arial Font at 300 DPI
+// Convert 15th PDF Page to PNG at 300 DPI
 //
-// Loads a PDF, substitutes missing fonts with Arial, extracts the 15th page, and renders it to a
-// 300 DPI PNG image.
+// Loads a PDF, substitutes missing fonts with Arial, and renders the 15th page to a PNG image using
+// a 300 DPI resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
 using Aspose.Pdf.Text;
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPng = "page15.png";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page15.png";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Register Arial as a fallback font for any missing fonts in the PDF
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
-
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdf))
+        try
         {
-            // Verify the document contains at least 15 pages (Aspose.Pdf uses 1‑based indexing)
-            if (pdfDoc.Pages.Count < 15)
+            // Register Arial as a fallback for any missing font
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", "Arial"));
+
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine("The PDF has fewer than 15 pages.");
-                return;
+                // Verify that the document contains at least 15 pages
+                if (doc.Pages.Count < 15)
+                {
+                    Console.Error.WriteLine("The PDF has fewer than 15 pages.");
+                    return;
+                }
+
+                // Configure the PNG device with 300 DPI resolution
+                Resolution resolution = new Resolution(300);
+                PngDevice pngDevice = new PngDevice(resolution);
+
+                // Export only the 15th page (pages are 1‑based)
+                pngDevice.Process(doc.Pages[15], outputPath);
             }
 
-            // Retrieve the 15th page
-            Page page = pdfDoc.Pages[15];
-
-            // Create a PNG device with a resolution of 300 DPI
-            Resolution resolution = new Resolution(300);
-            PngDevice pngDevice = new PngDevice(resolution);
-
-            // Render the page to a PNG file
-            using (FileStream imageStream = new FileStream(outputPng, FileMode.Create))
-            {
-                pngDevice.Process(page, imageStream);
-            }
+            Console.WriteLine($"Page 15 saved as PNG to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Page 15 has been saved as PNG to '{outputPng}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,44 +1,47 @@
-// Convert PDF to XLSM with Blank First Column
+// Convert PDF to XLSM with Blank Column
 //
-// Demonstrates how to convert a PDF document to a macro‑enabled Excel workbook (XLSM) while
-// inserting an empty column as the first column in each sheet using Aspose.Pdf.
+// Demonstrates converting a PDF document to an XLSM workbook while inserting a blank column at the
+// beginning of the sheet using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;   // Document and ExcelSaveOptions are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "specifications.pdf";
+        const string inputPath = "specifications.pdf";
         const string outputPath = "specifications_blank.xlsm";
 
-        // Verify input file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            // Configure Excel save options:
-            // - Insert a blank column as the first column in each sheet
-            // - Set the output format to XLSM (macro‑enabled workbook)
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            using (Document doc = new Document(inputPath))
             {
-                InsertBlankColumnAtFirst = true,
-                Format = ExcelSaveOptions.ExcelFormat.XLSM
-            };
+                // Configure Excel save options: XLSM format and insert a blank column at the start.
+                ExcelSaveOptions saveOpts = new ExcelSaveOptions
+                {
+                    Format = ExcelSaveOptions.ExcelFormat.XLSM,
+                    InsertBlankColumnAtFirst = true
+                };
 
-            // Save the PDF as an XLSM workbook using the configured options
-            pdfDoc.Save(outputPath, excelOpts);
+                // Save the PDF as an XLSM workbook using the specified options.
+                doc.Save(outputPath, saveOpts);
+            }
+
+            Console.WriteLine($"Conversion completed: {outputPath}");
         }
-
-        Console.WriteLine($"Conversion completed: {outputPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

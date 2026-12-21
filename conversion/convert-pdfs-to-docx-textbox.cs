@@ -1,9 +1,9 @@
-// Convert PDFs to DOCX with Textbox Recognition
+// Convert Multiple PDFs to DOCX with Textbox Recognition
 //
-// Demonstrates loading PDF files and saving them as DOCX using Aspose.Pdf's DocSaveOptions with the
-// textbox recognition mode.
+// Demonstrates how to batch‑convert local PDF files to DOCX using Aspose.Pdf's DocSaveOptions with
+// the textbox recognition mode.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,46 +14,32 @@ class Program
     static void Main()
     {
         // List of PDF files to convert
-        string[] inputFiles = { "file1.pdf", "file2.pdf", "file3.pdf" };
-        // Directory where DOCX files will be saved
-        string outputDir = "DocxOutputs";
+        string[] pdfFiles = { "file1.pdf", "file2.pdf", "file3.pdf" };
 
-        Directory.CreateDirectory(outputDir);
-
-        foreach (string inputPath in inputFiles)
+        foreach (string pdfPath in pdfFiles)
         {
-            if (!File.Exists(inputPath))
+            // Verify the source PDF exists
+            if (!File.Exists(pdfPath))
             {
-                Console.Error.WriteLine($"Input file not found: {inputPath}");
+                Console.Error.WriteLine($"Source file not found: {pdfPath}");
                 continue;
             }
 
-            // Build output DOCX path based on input file name
-            string outputFileName = Path.GetFileNameWithoutExtension(inputPath) + ".docx";
-            string outputPath = Path.Combine(outputDir, outputFileName);
+            // Determine the output DOCX file name
+            string docxPath = Path.ChangeExtension(pdfPath, ".docx");
 
-            try
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(pdfPath))
             {
-                // Load PDF inside a using block for deterministic disposal
-                using (Document pdfDoc = new Document(inputPath))
-                {
-                    // Configure DocSaveOptions to produce DOCX using textbox recognition mode
-                    var saveOptions = new DocSaveOptions();
-                    // Set the desired output format (DOCX)
-                    saveOptions.Format = DocSaveOptions.DocFormat.DocX;
-                    // Set the recognition mode – Textbox as requested
-                    saveOptions.Mode = DocSaveOptions.RecognitionMode.Textbox;
+                // Configure DocSaveOptions to produce DOCX using textbox recognition mode
+                var docOptions = new DocSaveOptions();
+                docOptions.Mode = DocSaveOptions.RecognitionMode.Textbox;
 
-                    // Save the PDF as DOCX with the specified options
-                    pdfDoc.Save(outputPath, saveOptions);
-                }
+                // Save the document as DOCX with the specified options
+                pdfDoc.Save(docxPath, docOptions);
+            }
 
-                Console.WriteLine($"Converted '{inputPath}' to '{outputPath}'.");
-            }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine($"Error converting '{inputPath}': {ex.Message}");
-            }
+            Console.WriteLine($"Converted '{pdfPath}' to '{docxPath}'.");
         }
     }
 }

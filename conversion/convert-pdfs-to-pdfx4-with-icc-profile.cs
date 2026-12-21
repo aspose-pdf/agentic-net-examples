@@ -1,9 +1,9 @@
 // Convert PDFs to PDF/X‑4 with ICC Profile
 //
-// Demonstrates batch conversion of PDF files to PDF/X‑4 format while applying an ICC color profile
-// using Aspose.Pdf.
+// Demonstrates loading PDF files, converting each to PDF/X‑4 format while applying an ICC color
+// profile, and saving the compliant PDFs to an output folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,51 +13,56 @@ class Program
 {
     static void Main()
     {
-        // Input directory containing the PDFs to be processed
-        const string inputDir = "archiveI";
-        // Path to the ICC profile to be applied
-        const string iccProfilePath = "profileN.icc";
-        // Output directory for the PDF/X‑4 compliant files
-        const string outputDir = "archiveI_converted";
+        // Input directory containing PDF files
+        const string archivePath = @"archiveI";
+        // ICC profile to be applied
+        const string iccProfilePath = @"profileN.icc";
+        // Output directory for PDF/X‑4 compliant files
+        const string outputDir = @"ConvertedPDFX4";
 
-        if (!Directory.Exists(inputDir))
+        if (!Directory.Exists(archivePath))
         {
-            Console.Error.WriteLine($"Input directory not found: {inputDir}");
+            Console.Error.WriteLine($"Input directory not found: {archivePath}");
             return;
         }
 
-        // Ensure the output directory exists
+        if (!File.Exists(iccProfilePath))
+        {
+            Console.Error.WriteLine($"ICC profile not found: {iccProfilePath}");
+            return;
+        }
+
         Directory.CreateDirectory(outputDir);
 
-        // Process each PDF file in the input directory
-        foreach (string pdfPath in Directory.GetFiles(inputDir, "*.pdf"))
+        // Iterate over all PDF files in the source archive
+        foreach (string pdfFile in Directory.GetFiles(archivePath, "*.pdf"))
         {
-            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(pdfPath);
-            string outputPath = Path.Combine(outputDir, $"{fileNameWithoutExt}_PDFX4.pdf");
+            string fileName = Path.GetFileNameWithoutExtension(pdfFile);
+            string outputPath = Path.Combine(outputDir, $"{fileName}_PDFX4.pdf");
 
             try
             {
-                // Load the source PDF inside a using block for deterministic disposal
-                using (Document doc = new Document(pdfPath))
+                // Load the source PDF
+                using (Document doc = new Document(pdfFile))
                 {
-                    // Configure conversion to PDF/X‑4 and attach the ICC profile
-                    PdfFormatConversionOptions conversionOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_4)
+                    // Prepare conversion options for PDF/X‑4 and attach ICC profile
+                    var convOptions = new PdfFormatConversionOptions(PdfFormat.PDF_X_4)
                     {
-                        IccProfileFileName = iccProfilePath // <-- corrected property name
+                        IccProfileFileName = iccProfilePath
                     };
 
-                    // Perform the conversion
-                    doc.Convert(conversionOptions);
+                    // Perform the conversion using the correct overload
+                    doc.Convert(convOptions);
 
-                    // Save the resulting PDF/X‑4 compliant document
-                    doc.Save(outputPath);
+                    // Save the converted PDF/X‑4 document. SaveFormat.Pdf is the standard PDF output.
+                    doc.Save(outputPath, SaveFormat.Pdf);
                 }
 
-                Console.WriteLine($"Converted: {pdfPath} → {outputPath}");
+                Console.WriteLine($"Converted: {pdfFile} → {outputPath}");
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"Error converting '{pdfPath}': {ex.Message}");
+                Console.Error.WriteLine($"Failed to convert '{pdfFile}': {ex.Message}");
             }
         }
     }

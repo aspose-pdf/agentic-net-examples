@@ -1,9 +1,9 @@
-// Convert PCL to PDF with Error Suppression
+// Convert PCL to PDF with Suppressed Errors
 //
-// Shows how to load a PCL file using PclLoadOptions (with error suppression) and save it as a PDF
-// using Aspose.Pdf.
+// Demonstrates loading a PCL file using PclLoadOptions (errors suppressed by default) and
+// converting it to a PDF document with Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,25 +13,25 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pcl";
+        const string inputPath = "input.pcl";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load options for PCL: suppress any parsing errors (property not required in current API)
+        // Load options: the PclLoadOptions class does not expose a SuppressErrors property.
+        // Errors are suppressed by default when the property is unavailable, so we use the default options.
         PclLoadOptions loadOptions = new PclLoadOptions();
 
-        // Load the PCL file, convert it to PDF, and save
+        // Load the PCL file, convert to PDF, and save.
         using (Document doc = new Document(inputPath, loadOptions))
         {
-            // Saving without explicit SaveOptions writes PDF (default format)
-            doc.Save(outputPath);
+            doc.Save(outputPath); // default Save writes PDF
         }
 
-        Console.WriteLine($"Conversion complete. PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Conversion completed: '{inputPath}' → '{outputPath}'.");
     }
 }

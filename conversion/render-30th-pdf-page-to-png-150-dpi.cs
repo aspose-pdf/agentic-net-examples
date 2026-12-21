@@ -1,9 +1,9 @@
-// Render 30th PDF Page to PNG at 150 DPI
+// Render PDF Page to PNG with Times New Roman Font at 150 DPI
 //
-// Loads a PDF, verifies it has at least 30 pages, renders the 30th page to a PNG image using a 150
-// DPI resolution, and saves the result to disk.
+// Loads a PDF, substitutes missing fonts with Times New Roman, and renders the 30th page to a PNG
+// image using a 150 DPI resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,30 +23,36 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        // Load the PDF document inside a using block (document-disposal-with-using rule)
+        using (Document doc = new Document(inputPath))
         {
-            // Verify the document contains at least 30 pages (Aspose.Pdf uses 1‑based indexing)
-            if (pdfDoc.Pages.Count < 30)
+            // Ensure missing fonts fall back to Times New Roman.
+            // Aspose.Pdf no longer exposes Document.DefaultFontName; use FontRepository substitution instead.
+            // This will map any missing font to Times New Roman (which is typically available).
+            Aspose.Pdf.Text.FontRepository.Substitutions.Add(
+                new Aspose.Pdf.Text.SimpleFontSubstitution("*", "Times New Roman"));
+
+            // Page indexing in Aspose.Pdf is 1‑based (page-indexing-one-based rule)
+            const int pageNumber = 30;
+            if (pageNumber > doc.Pages.Count)
             {
-                Console.Error.WriteLine("The document has fewer than 30 pages.");
+                Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages.");
                 return;
             }
 
-            // Retrieve the 30th page
-            Page page = pdfDoc.Pages[30];
+            // Set the resolution to 150 DPI
+            Resolution resolution = new Resolution(150);
 
-            // Create a PNG device with a resolution of 150 DPI.
-            // Devices are concrete but do NOT implement IDisposable, so do NOT wrap them in a using statement.
-            PngDevice pngDevice = new PngDevice(new Resolution(150));
+            // Create a PNG device with the desired resolution
+            PngDevice pngDevice = new PngDevice(resolution);
 
-            // Render the page to a PNG file – dispose only the stream.
-            using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+            // Render the specified page to a PNG file
+            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
             {
-                pngDevice.Process(page, outStream);
+                pngDevice.Process(doc.Pages[pageNumber], imageStream);
             }
-        }
 
-        Console.WriteLine($"Page 30 rendered to PNG at 150 DPI: {outputPath}");
+            Console.WriteLine($"Page {pageNumber} rendered to PNG at 150 DPI: {outputPath}");
+        }
     }
 }

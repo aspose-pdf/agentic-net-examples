@@ -1,13 +1,13 @@
-// Convert PDF to DOCX with Custom Horizontal Proximity
+// Convert PDF to DOCX using DocSaveOptions
 //
-// Shows how to load a PDF and save it as a DOCX using Aspose.Pdf's DocSaveOptions, setting the
-// output format and adjusting RelativeHorizontalProximity.
+// Shows how to load a PDF with Aspose.Pdf, configure DocSaveOptions to specify DOCX format and
+// adjust horizontal proximity, and save the document as a DOCX file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // All SaveOptions subclasses are in this namespace
+using Aspose.Pdf;   // All SaveOptions classes are in this namespace
 
 class Program
 {
@@ -16,7 +16,6 @@ class Program
         const string inputPdfPath = "input.pdf";
         const string outputDocxPath = "output.docx";
 
-        // Verify input file exists
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
@@ -28,17 +27,17 @@ class Program
             // Load the PDF document inside a using block for deterministic disposal
             using (Document pdfDoc = new Document(inputPdfPath))
             {
-                // Configure DOCX save options
-                DocSaveOptions docOptions = new DocSaveOptions
+                // Configure DocSaveOptions for DOCX output
+                DocSaveOptions saveOptions = new DocSaveOptions
                 {
-                    // Specify the desired output format (DOCX)
+                    // Specify the target format as DOCX
                     Format = DocSaveOptions.DocFormat.DocX,
-                    // Adjust the relative horizontal proximity used during conversion
+                    // Adjust the proximity threshold for horizontal text grouping
                     RelativeHorizontalProximity = 0.3f // float literal required
                 };
 
-                // Save the PDF as DOCX using the explicit options
-                pdfDoc.Save(outputDocxPath, docOptions);
+                // Save the PDF as DOCX using the explicit options (required for non‑PDF formats)
+                pdfDoc.Save(outputDocxPath, saveOptions);
             }
 
             Console.WriteLine($"Conversion completed: '{outputDocxPath}'");

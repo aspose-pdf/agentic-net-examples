@@ -1,9 +1,9 @@
-// Convert PDF Pages to BMP Images Preserving Original Size
+// Convert PDF Pages to BMP Images Preserving Original Dimensions
 //
-// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages, and saving each page as
-// a BMP image while matching the original page dimensions using a 72 DPI resolution.
+// Demonstrates how to export each page of a PDF to a BMP image while keeping the original page size
+// by using a 72 DPI resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,40 +25,27 @@ class Program
 
         Directory.CreateDirectory(outputDir);
 
-        try
+        // Load PDF with deterministic disposal
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdf))
+            // 72 DPI makes 1 point equal 1 pixel, preserving original dimensions
+            var resolution = new Resolution(72);
+            // BmpDevice can be created with just a Resolution; it will render each page
+            // using the page's own size, which at 72 DPI matches the original dimensions.
+            var bmpDevice = new BmpDevice(resolution);
+
+            for (int i = 1; i <= pdfDoc.Pages.Count; i++)
             {
-                // Pages are 1‑based in Aspose.Pdf
-                for (int i = 1; i <= pdfDoc.Pages.Count; i++)
+                Page page = pdfDoc.Pages[i];
+                string outPath = Path.Combine(outputDir, $"Page_{i}.bmp");
+                using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
                 {
-                    Page page = pdfDoc.Pages[i];
-
-                    // Page dimensions are in points (1 point = 1/72 inch)
-                    double pageWidth = page.PageInfo.Width;
-                    double pageHeight = page.PageInfo.Height;
-
-                    // Use 72 DPI so that 1 point maps to 1 pixel, preserving original size
-                    int widthPx = (int)Math.Ceiling(pageWidth);
-                    int heightPx = (int)Math.Ceiling(pageHeight);
-
-                    // BmpDevice expects a Resolution object for the DPI argument
-                    BmpDevice bmpDevice = new BmpDevice(widthPx, heightPx, new Resolution(72));
-
-                    string outPath = Path.Combine(outputDir, $"Page_{i}.bmp");
-                    using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
-                    {
-                        bmpDevice.Process(page, outStream);
-                    }
-
-                    Console.WriteLine($"Saved page {i} as BMP → {outPath}");
+                    // Render the page to BMP
+                    bmpDevice.Process(page, outStream);
                 }
             }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"PDF pages saved as BMP images in '{outputDir}'.");
     }
 }

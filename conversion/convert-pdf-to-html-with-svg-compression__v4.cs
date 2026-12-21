@@ -1,9 +1,10 @@
 // Convert PDF to HTML with SVG Compression
 //
-// Shows how to convert a PDF to HTML using Aspose.Pdf while enabling CompressSvgGraphicsIfAny to
-// reduce SVG file sizes and embed images.
+// Loads a PDF, configures HtmlSaveOptions to embed all resources and compress any generated SVG
+// graphics, then saves the document as a single HTML file while handling Windows‑only GDI+
+// limitations.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,31 +14,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output.html";
+        const string inputPdf = "input.pdf";
+        const string outputHtml = "output.html";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
         try
         {
-            using (Document doc = new Document(inputPath))
+            using (Document doc = new Document(inputPdf))
             {
-                // Enable SVG compression and set other typical options
+                // Configure HTML conversion options
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
+                    // Embed all resources (CSS, images, SVG) into a single HTML file
+                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml,
+                    // Reduce size of generated SVG graphics
                     CompressSvgGraphicsIfAny = true,
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
-                    PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.EmbedAllIntoHtml
+                    // Embed raster images as PNG inside SVG (optional but common)
+                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg
                 };
 
+                // HTML conversion relies on GDI+ (Windows only); handle platform limitations
                 try
                 {
-                    doc.Save(outputPath, htmlOpts);
-                    Console.WriteLine($"HTML saved to '{outputPath}'.");
+                    doc.Save(outputHtml, htmlOpts);
+                    Console.WriteLine($"HTML saved to '{outputHtml}'.");
                 }
                 catch (TypeInitializationException)
                 {
@@ -45,7 +50,7 @@ class Program
                 }
                 catch (DllNotFoundException)
                 {
-                    Console.WriteLine("GDI+ not found. HTML conversion skipped.");
+                    Console.WriteLine("GDI+ library not found. HTML conversion is Windows‑only.");
                 }
             }
         }

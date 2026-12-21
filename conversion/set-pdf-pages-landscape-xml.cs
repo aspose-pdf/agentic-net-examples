@@ -1,53 +1,64 @@
-// Set PDF Pages to Landscape via XML Binding
+// Set PDF Pages to Landscape via XML Manipulation
 //
-// Demonstrates exporting a PDF to XML, changing the PageInfo.IsLandscape attribute, binding the
-// modified XML back to the document, and saving the updated PDF.
+// Exports a PDF to XML, updates each PageInfo element to landscape orientation, then binds the
+// modified XML back to create a new PDF with landscape pages.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml.Linq;
+using System.Xml;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf  = "input.pdf";
-        const string xmlPath   = "temp.xml";
+        const string inputPdf = "input.pdf";
+        const string tempXml = "temp.xml";
         const string outputPdf = "output.pdf";
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Export the PDF to XML
         using (Document doc = new Document(inputPdf))
         {
-            // Export the PDF structure to XML
-            doc.Save(xmlPath, new XmlSaveOptions());
+            XmlSaveOptions xmlOpts = new XmlSaveOptions();
+            doc.Save(tempXml, xmlOpts);
+        }
 
-            // Load the XML, modify PageInfo.IsLandscape attribute, and save back
-            XDocument xDoc = XDocument.Load(xmlPath);
-            XNamespace ns = xDoc.Root.GetDefaultNamespace(); // default Aspose PDF XML namespace
-
-            foreach (XElement pageInfo in xDoc.Descendants(ns + "PageInfo"))
+        // Load the XML, set IsLandscape="true" on every PageInfo element
+        XmlDocument xmlDoc = new XmlDocument();
+        xmlDoc.Load(tempXml);
+        XmlNodeList pageInfoNodes = xmlDoc.GetElementsByTagName("PageInfo");
+        foreach (XmlNode pageInfo in pageInfoNodes)
+        {
+            XmlAttribute attr = pageInfo.Attributes["IsLandscape"];
+            if (attr == null)
             {
-                pageInfo.SetAttributeValue("IsLandscape", "true");
+                attr = xmlDoc.CreateAttribute("IsLandscape");
+                pageInfo.Attributes.Append(attr);
             }
+            attr.Value = "true";
+        }
 
-            xDoc.Save(xmlPath);
+        // Save the modified XML back to the temporary file
+        xmlDoc.Save(tempXml);
 
-            // Bind the modified XML back to the PDF document
-            doc.BindXml(xmlPath);
-
-            // Save the updated PDF
+        // Bind the modified XML to a new PDF document and save it
+        using (Document doc = new Document())
+        {
+            doc.BindXml(tempXml);
             doc.Save(outputPdf);
         }
 
-        Console.WriteLine($"PDF saved with landscape pages: {outputPdf}");
+        // Optional cleanup of the temporary XML file
+        try { File.Delete(tempXml); } catch { }
+
+        Console.WriteLine($"Saved PDF with landscape pages to '{outputPdf}'.");
     }
 }

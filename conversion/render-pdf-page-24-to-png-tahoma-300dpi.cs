@@ -1,9 +1,9 @@
-// Render PDF Page 24 to PNG with Tahoma Font at 300 DPI
+// Render 24th PDF Page to PNG with Tahoma at 300 DPI
 //
-// Demonstrates loading a PDF, substituting missing fonts with Tahoma, and rendering the 24th page
-// to a high‑resolution PNG (300 DPI) using Aspose.Pdf.
+// Loads a PDF, substitutes missing fonts with Tahoma, verifies the document has at least 24 pages,
+// and renders page 24 to a PNG image at 300 DPI using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,42 +24,38 @@ class Program
             return;
         }
 
-        // Register Tahoma as a fallback for any missing font.
-        // The substitution maps any missing font name ("*") to the Tahoma font file.
-        string fontsFolder = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
-        string tahomaPath = Path.Combine(fontsFolder, "tahoma.ttf");
-        if (File.Exists(tahomaPath))
+        // Load the PDF document inside a using block for deterministic disposal.
+        using (Document doc = new Document(inputPath))
         {
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", tahomaPath));
-        }
-        else
-        {
-            Console.Error.WriteLine($"Tahoma font file not found at {tahomaPath}. Rendering will use original fonts.");
-        }
-
-        // Load the PDF document with deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
-        {
-            // Verify the document has at least 24 pages (1‑based indexing)
-            if (pdfDoc.Pages.Count < 24)
+            // Ensure the Tahoma font is available. Register it via a substitution rule.
+            string fontsFolder = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+            string tahomaPath = Path.Combine(fontsFolder, "tahoma.ttf");
+            if (File.Exists(tahomaPath))
             {
-                Console.Error.WriteLine("The document contains fewer than 24 pages.");
+                // Register the font with the global FontRepository using a substitution.
+                // The "*" pattern means any missing font will be replaced with Tahoma.
+                FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", tahomaPath));
+            }
+
+            // Verify that the document has at least 24 pages (1‑based indexing).
+            if (doc.Pages.Count < 24)
+            {
+                Console.Error.WriteLine($"Document contains only {doc.Pages.Count} pages; page 24 does not exist.");
                 return;
             }
 
-            // Retrieve the 24th page
-            Page page = pdfDoc.Pages[24];
+            // Create a PNG device with 300 DPI resolution (horizontal and vertical).
+            var pngDevice = new PngDevice(300, 300);
 
-            // Create a PNG device with 300 DPI resolution (devices are not IDisposable)
-            var pngDevice = new PngDevice(new Resolution(300))
+            // Render page 24 to a memory stream.
+            using (MemoryStream imageStream = new MemoryStream())
             {
-                TransparentBackground = true
-            };
-
-            // Render the page to a PNG file
-            pngDevice.Process(page, outputPath);
+                pngDevice.Process(doc.Pages[24], imageStream);
+                // Write the PNG bytes to the output file.
+                File.WriteAllBytes(outputPath, imageStream.ToArray());
+            }
         }
 
-        Console.WriteLine($"Page 24 rendered to PNG at '{outputPath}'.");
+        Console.WriteLine($"Page 24 rendered to PNG at 300 DPI: {outputPath}");
     }
 }

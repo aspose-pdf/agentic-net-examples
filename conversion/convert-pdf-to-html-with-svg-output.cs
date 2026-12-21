@@ -1,82 +1,104 @@
-// Convert PDF to HTML with External SVG Output
+// Convert PDF to HTML and Compress SVG Images
 //
-// Demonstrates converting a PDF document to a single HTML file while extracting SVG images to a
-// custom folder and handling platform‑specific requirements.
+// Demonstrates converting a PDF to a single HTML file with Aspose.Pdf, moving the generated SVG
+// images to a custom folder, and compressing them into .svgz files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
+using System.IO.Compression;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputHtmlPath = "output.html";
-        const string svgFolderPath = "SvgOutput";
+        const string pdfPath   = "input.pdf";
+        const string htmlPath  = "output.html";
+        const string svgFolder = "SvgOutput";
 
-        // Verify input file exists
-        if (!File.Exists(inputPdfPath))
+        // Verify source PDF exists
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Ensure the folder for external SVG images exists
-        Directory.CreateDirectory(svgFolderPath);
+        // Ensure the folder for SVG images exists
+        Directory.CreateDirectory(svgFolder);
 
         try
         {
             // Load the PDF inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            using (Document pdfDoc = new Document(pdfPath))
             {
-                // Configure HTML conversion options – use members that exist in the
-                // Aspose.Pdf version referenced by the project.
+                // Configure HTML conversion options – use only members that exist in all supported versions
                 HtmlSaveOptions htmlOpts = new HtmlSaveOptions
                 {
-                    // Do not embed resources; generate external files.
+                    // Do not embed resources; keep them as external files
                     PartsEmbeddingMode = HtmlSaveOptions.PartsEmbeddingModes.NoEmbedding,
-
-                    // Store raster images as PNGs embedded into generated SVGs.
-                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsPngImagesEmbeddedIntoSvg,
-
-                    // Keep the whole document in a single HTML file.
+                    // Store raster images as external PNG files referenced via SVG (default SVG handling)
+                    RasterImagesSavingMode = HtmlSaveOptions.RasterImagesSavingModes.AsExternalPngFilesReferencedViaSvg,
+                    // Generate a single HTML file (no page splitting)
                     SplitIntoPages = false
                 };
 
-                // Perform the conversion; HTML file will reference the SVG files in the
-                // default resources folder (output.html_files).
-                pdfDoc.Save(outputHtmlPath, htmlOpts);
-                Console.WriteLine($"PDF successfully converted to HTML: {outputHtmlPath}");
+                // Perform the conversion
+                pdfDoc.Save(htmlPath, htmlOpts);
+                Console.WriteLine($"HTML conversion completed: {htmlPath}");
+            }
 
-                // Move generated SVG files to the user‑specified folder.
-                string defaultResourcesFolder = Path.Combine(
-                    Path.GetDirectoryName(outputHtmlPath) ?? string.Empty,
-                    Path.GetFileNameWithoutExtension(outputHtmlPath) + "_files");
+            // After conversion Aspose.Pdf creates a folder named "<htmlFileName>_files"
+            // that contains all external resources (including SVG images).
+            string defaultResourcesFolder = Path.Combine(
+                Path.GetDirectoryName(htmlPath) ?? ".",
+                Path.GetFileNameWithoutExtension(htmlPath) + "_files");
 
-                if (Directory.Exists(defaultResourcesFolder))
+            if (Directory.Exists(defaultResourcesFolder))
+            {
+                // Move every SVG file to the user‑specified folder and compress it.
+                foreach (string svgFile in Directory.GetFiles(defaultResourcesFolder, "*.svg"))
                 {
-                    var svgFiles = Directory.GetFiles(defaultResourcesFolder, "*.svg");
-                    foreach (var file in svgFiles)
+                    string fileName = Path.GetFileName(svgFile);
+                    string destPath = Path.Combine(svgFolder, fileName);
+
+                    // Move the SVG file
+                    File.Move(svgFile, destPath, overwrite: true);
+
+                    // Compress the SVG file (produces a .svgz file) and delete the original.
+                    string compressedPath = destPath + ".gz"; // .svgz is essentially a gzipped SVG
+                    using (FileStream original = new FileStream(destPath, FileMode.Open, FileAccess.Read))
+                    using (FileStream compressed = new FileStream(compressedPath, FileMode.Create, FileAccess.Write))
+                    using (GZipStream gzip = new GZipStream(compressed, CompressionLevel.Optimal))
                     {
-                        string destFile = Path.Combine(svgFolderPath, Path.GetFileName(file));
-                        File.Move(file, destFile, overwrite: true);
+                        original.CopyTo(gzip);
                     }
-                    Console.WriteLine($"Compressed SVG images saved to folder: {svgFolderPath}");
+                    File.Delete(destPath);
                 }
-                else
+
+                // Optionally, move any remaining non‑SVG resources (e.g., CSS, images) to the same folder.
+                foreach (string otherFile in Directory.GetFiles(defaultResourcesFolder))
                 {
-                    Console.WriteLine("No SVG resources folder was created by Aspose.Pdf.");
+                    string fileName = Path.GetFileName(otherFile);
+                    string destPath = Path.Combine(svgFolder, fileName);
+                    File.Move(otherFile, destPath, overwrite: true);
                 }
+
+                // Clean up the now‑empty resources folder
+                try { Directory.Delete(defaultResourcesFolder, recursive: true); } catch { }
+
+                Console.WriteLine($"SVG images have been moved to '{svgFolder}' and compressed.");
+            }
+            else
+            {
+                Console.WriteLine("No external resources folder was created; no SVG images to process.");
             }
         }
+        // HTML conversion relies on GDI+ and is Windows‑only
         catch (TypeInitializationException)
         {
-            // HTML conversion relies on GDI+ which is Windows‑only
-            Console.WriteLine("HTML conversion requires Windows (GDI+). Operation skipped on this platform.");
+            Console.WriteLine("HTML conversion requires Windows (GDI+). Skipped on this platform.");
         }
         catch (Exception ex)
         {

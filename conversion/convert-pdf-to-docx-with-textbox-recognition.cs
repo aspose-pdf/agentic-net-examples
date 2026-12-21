@@ -1,13 +1,13 @@
 // Convert PDF to DOCX with Textbox Recognition and Bullet Detection
 //
-// Demonstrates loading a PDF with Aspose.Pdf, configuring DocSaveOptions for DOCX format, textbox
-// recognition mode, and bullet detection, then saving the result as a DOCX file.
+// Demonstrates converting a local PDF file to a DOCX document using Aspose.Pdf's DocSaveOptions
+// with textbox recognition mode and bullet list detection enabled.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // DocSaveOptions and Document are in this namespace
+using Aspose.Pdf;
 
 class Program
 {
@@ -23,31 +23,24 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            // Configure DOCX save options as required
+            DocSaveOptions docOptions = new DocSaveOptions
             {
-                // Configure DOCX save options as required
-                DocSaveOptions saveOptions = new DocSaveOptions
-                {
-                    // Specify the output format as DOCX
-                    Format = DocSaveOptions.DocFormat.DocX,
-                    // Use textbox recognition mode
-                    Mode = DocSaveOptions.RecognitionMode.Textbox,
-                    // Enable bullet list detection
-                    RecognizeBullets = true
-                };
+                // Output format: DOCX
+                Format = DocSaveOptions.DocFormat.DocX,
+                // Use textbox recognition mode
+                Mode = DocSaveOptions.RecognitionMode.Textbox,
+                // Enable bullet list detection
+                RecognizeBullets = true
+            };
 
-                // Save the PDF as a DOCX file using the configured options
-                pdfDoc.Save(outputDocxPath, saveOptions);
-            }
+            // Save the PDF as DOCX using the configured options
+            pdfDoc.Save(outputDocxPath, docOptions);
+        }
 
-            Console.WriteLine($"Conversion completed: '{outputDocxPath}'");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
-        }
+        Console.WriteLine($"PDF successfully converted to DOCX: {outputDocxPath}");
     }
 }

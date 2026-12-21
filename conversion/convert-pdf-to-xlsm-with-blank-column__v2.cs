@@ -1,9 +1,9 @@
-// Convert PDF to XLSM with InsertBlankColumnAtFirst
+// Convert PDF to XLSM with Blank Column
 //
-// Demonstrates how to convert a PDF document to a macro‑enabled XLSM workbook while inserting a
-// blank column at the beginning of each sheet using Aspose.Pdf.
+// Demonstrates how to convert a PDF file to an XLSM workbook using Aspose.Pdf, enabling the
+// InsertBlankColumnAtFirst option and setting the output format to XLSM.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,22 +22,27 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            // Configure Excel save options
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            using (Document doc = new Document(inputPath))
             {
-                // Save as XLSM (macro-enabled workbook)
-                Format = ExcelSaveOptions.ExcelFormat.XLSM,
-                // Insert a blank column at the first position of each sheet
-                InsertBlankColumnAtFirst = true
-            };
+                // Configure Excel save options: insert a blank column at the first position
+                // and set the output format to XLSM.
+                ExcelSaveOptions excelOpts = new ExcelSaveOptions
+                {
+                    InsertBlankColumnAtFirst = true,
+                    Format = ExcelSaveOptions.ExcelFormat.XLSM
+                };
 
-            // Save the PDF as an XLSM file using the specified options
-            pdfDoc.Save(outputPath, excelOpts);
+                // Save the PDF as an XLSM workbook using the specified options.
+                doc.Save(outputPath, excelOpts);
+            }
+
+            Console.WriteLine($"Conversion successful: {outputPath}");
         }
-
-        Console.WriteLine($"Conversion completed: {outputPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
     }
 }

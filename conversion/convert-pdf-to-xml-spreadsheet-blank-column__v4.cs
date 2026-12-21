@@ -1,9 +1,9 @@
 // Convert PDF to XML Spreadsheet 2003 with Blank Column
 //
-// Loads a PDF document and saves it as an XML Spreadsheet 2003 file using Aspose.Pdf, with the
-// InsertBlankColumnAtFirst option enabled to prepend an empty column.
+// Demonstrates how to convert a PDF document to the XML Spreadsheet 2003 format using Aspose.Pdf,
+// enabling the InsertBlankColumnAtFirst option to prepend an empty column.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,27 +22,20 @@ class Program
             return;
         }
 
-        try
+        // Load the source PDF document
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
+            // Set up Excel save options for XML Spreadsheet 2003
+            ExcelSaveOptions excelOpts = new ExcelSaveOptions
             {
-                // Configure Excel save options for XML Spreadsheet 2003
-                ExcelSaveOptions excelOpts = new ExcelSaveOptions
-                {
-                    Format = ExcelSaveOptions.ExcelFormat.XMLSpreadSheet2003,
-                    InsertBlankColumnAtFirst = true
-                };
+                Format = ExcelSaveOptions.ExcelFormat.XMLSpreadSheet2003,
+                InsertBlankColumnAtFirst = true
+            };
 
-                // Save as XML Spreadsheet 2003
-                doc.Save(outputPath, excelOpts);
-            }
+            // Save the PDF as an XML Spreadsheet 2003 file
+            pdfDoc.Save(outputPath, excelOpts);
+        }
 
-            Console.WriteLine($"Conversion completed: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Conversion completed: {outputPath}");
     }
 }

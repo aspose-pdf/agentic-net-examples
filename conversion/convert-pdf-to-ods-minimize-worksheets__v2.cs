@@ -1,19 +1,20 @@
 // Convert PDF to ODS with Minimized Worksheets
 //
-// Demonstrates how to convert a PDF file to ODS format while enabling the
-// MinimizeTheNumberOfWorksheets option using Aspose.Pdf.
+// Demonstrates converting a PDF file to an ODS spreadsheet using Aspose.Pdf, setting the output
+// format to ODS and enabling MinimizeTheNumberOfWorksheets to reduce the number of generated
+// worksheets.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf;               // Document, ExcelSaveOptions, etc.
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "data_sheet.pdf";
+        const string inputPath  = "data_sheet.pdf";
         const string outputPath = "data_sheet_min.ods";
 
         if (!File.Exists(inputPath))
@@ -22,26 +23,22 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal.
+        using (Document doc = new Document(inputPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Configure ExcelSaveOptions to produce ODS and minimize worksheets.
+            ExcelSaveOptions excelOpts = new ExcelSaveOptions
             {
-                // Configure Excel save options: ODS format and minimize worksheets
-                ExcelSaveOptions saveOpts = new ExcelSaveOptions
-                {
-                    Format = ExcelSaveOptions.ExcelFormat.ODS,
-                    MinimizeTheNumberOfWorksheets = true
-                };
+                // Specify ODS output format.
+                Format = ExcelSaveOptions.ExcelFormat.ODS,
+                // Reduce the number of worksheets when possible.
+                MinimizeTheNumberOfWorksheets = true
+            };
 
-                // Save the PDF as ODS using the specified options
-                doc.Save(outputPath, saveOpts);
-            }
+            // Save the document as ODS using the configured options.
+            doc.Save(outputPath, excelOpts);
+        }
 
-            Console.WriteLine($"Conversion successful: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
-        }
+        Console.WriteLine($"Conversion completed: {outputPath}");
     }
 }

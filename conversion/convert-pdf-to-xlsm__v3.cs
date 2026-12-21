@@ -1,9 +1,9 @@
-// Convert PDF to XLSM Workbook
+// Convert PDF to XLSM (Macro-Enabled Excel)
 //
-// Shows how to load a PDF document with Aspose.Pdf and save it as an XLSM workbook using
-// ExcelSaveOptions.
+// Demonstrates loading a PDF document with Aspose.Pdf and saving it as a macro‑enabled Excel
+// workbook (XLSM) using ExcelSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,19 +22,26 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            // Set up Excel save options for XLSM format
-            ExcelSaveOptions excelOpts = new ExcelSaveOptions
+            // Load the PDF document
+            using (Document doc = new Document(inputPath))
             {
-                Format = ExcelSaveOptions.ExcelFormat.XLSM
-            };
+                // Configure ExcelSaveOptions to produce an XLSM file
+                ExcelSaveOptions excelOpts = new ExcelSaveOptions
+                {
+                    Format = ExcelSaveOptions.ExcelFormat.XLSM
+                };
 
-            // Save the document as an XLSM workbook
-            pdfDoc.Save(outputPath, excelOpts);
+                // Save as XLSM using the specified options
+                doc.Save(outputPath, excelOpts);
+            }
+
+            Console.WriteLine($"Conversion successful: {outputPath}");
         }
-
-        Console.WriteLine($"Conversion completed: {outputPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
     }
 }

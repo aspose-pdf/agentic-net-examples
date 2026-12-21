@@ -1,9 +1,9 @@
-// Add Logo Image to Each PDF Page
+// Add Same Image to Multiple PDF Pages
 //
-// Demonstrates how to create a new PDF, add multiple pages, and place the same image (logo.gif) on
-// every page using Aspose.Pdf.
+// Shows how to create a PDF, add four pages, place the same GIF image on each page, and save the
+// result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,38 +22,41 @@ class Program
             return;
         }
 
-        // Create a new PDF document and ensure it starts empty
+        // Create a new PDF document and ensure it is disposed properly
         using (Document doc = new Document())
         {
-            doc.Pages.Clear(); // remove the default page if present
-
-            // Add four blank pages
+            // Add four pages to the document
             for (int i = 0; i < 4; i++)
             {
                 doc.Pages.Add();
             }
 
-            // Prepare an ImageStamp for the logo
-            ImageStamp logoStamp = new ImageStamp(imagePath)
+            // Place the same image on each page
+            for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++) // 1‑based indexing
             {
-                // Center the image on each page
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment   = VerticalAlignment.Center,
-                // Keep original size; set other properties as needed
-                Background = false,
-                Opacity    = 1.0
-            };
+                Page page = doc.Pages[pageIndex];
 
-            // Place the logo on every page
-            foreach (Page page in doc.Pages)
-            {
-                page.AddStamp(logoStamp);
+                // Load the image from file stream
+                using (FileStream imgStream = File.OpenRead(imagePath))
+                {
+                    // Create an Image object that references the stream
+                    Image img = new Image
+                    {
+                        ImageStream = imgStream,
+                        // Optional: set image dimensions or scaling if needed
+                        // Width = 100,
+                        // Height = 100
+                    };
+
+                    // Add the image to the page's paragraph collection
+                    page.Paragraphs.Add(img);
+                }
             }
 
             // Save the resulting PDF
             doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF created with logo on each page: {outputPath}");
+        Console.WriteLine($"PDF created and saved to '{outputPath}'.");
     }
 }

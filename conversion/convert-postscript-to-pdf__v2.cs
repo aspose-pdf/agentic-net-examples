@@ -1,40 +1,39 @@
 // Convert PostScript to PDF using PsLoadOptions
 //
-// Demonstrates loading a PostScript file with PsLoadOptions (without specifying font folders) and
-// converting it to a PDF document, which is then saved to disk.
+// Demonstrates loading a PostScript file with default font handling via PsLoadOptions and
+// converting it to a PDF document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // Core Aspose.Pdf namespace
+using Aspose.Pdf;               // All Aspose.Pdf types, including PsLoadOptions, are in this namespace
 
 class Program
 {
     static void Main()
     {
-        const string inputPsPath  = "input.ps";   // PostScript source file
-        const string outputPdfPath = "output.pdf"; // Destination PDF file
+        const string inputPath  = "input.ps";
+        const string outputPath = "output.pdf";
 
-        // Verify the input file exists
-        if (!File.Exists(inputPsPath))
+        // Verify the PostScript file exists
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPsPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         // Load the PostScript file using PsLoadOptions.
-        // No FontsFolders are specified – the default font search locations are used.
+        // No FontsFolders are specified, so default font handling is used.
         PsLoadOptions loadOptions = new PsLoadOptions();
 
-        // Wrap the Document in a using block for deterministic disposal (rule: document-disposal-with-using)
-        using (Document pdfDoc = new Document(inputPsPath, loadOptions))
+        // Wrap the Document in a using block for deterministic disposal (lifecycle rule).
+        using (Document doc = new Document(inputPath, loadOptions))
         {
-            // The document is now a PDF representation of the PostScript input.
-            // Save it as a PDF file. No SaveOptions are needed because the target format is PDF.
-            pdfDoc.Save(outputPdfPath);
+            // Save the document as PDF. Document.Save(string) without SaveOptions writes PDF.
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"PostScript file converted and saved as PDF: {outputPdfPath}");
+        Console.WriteLine($"PostScript file converted and saved as PDF: '{outputPath}'");
     }
 }

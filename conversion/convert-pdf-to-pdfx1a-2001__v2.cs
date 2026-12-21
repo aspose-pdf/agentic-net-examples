@@ -1,9 +1,9 @@
-// Convert PDF to PDF/X-1a (2001) Format
+// Convert PDF to PDF/X-1a:2001
 //
-// Demonstrates loading a PDF with Aspose.Pdf, converting it to PDF/X‑1a:2001 compliance, and saving
-// the resulting file.
+// Shows how to load a PDF with Aspose.Pdf, convert it to PDF/X‑1a:2001 compliance, and save the
+// resulting file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,9 +13,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPath      = "manualM.pdf";
-        const string outputPath     = "manualM_PDFX1a.pdf";
-        const string conversionLog  = "conversion_log.xml";
+        const string inputPath  = "manualM.pdf";
+        const string outputPath = "manualM_pdfx1a.pdf";
+        const string logPath    = "conversion_log.xml";
 
         if (!File.Exists(inputPath))
         {
@@ -28,15 +28,15 @@ class Program
             // Load the source PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Convert to PDF/X-1a (2001) format.
-                // The Convert method writes a log file and applies the specified PDF format.
-                doc.Convert(conversionLog, PdfFormat.PDF_X_1A, ConvertErrorAction.Delete);
+                // Convert to PDF/X‑1a:2001 (PdfFormat.PDF_X_1A)
+                // Errors are removed during conversion (ConvertErrorAction.Delete)
+                doc.Convert(logPath, PdfFormat.PDF_X_1A, ConvertErrorAction.Delete);
 
-                // Save the converted PDF. No SaveOptions needed because the output is PDF.
+                // Save the converted, compliant PDF
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Conversion completed. Output saved to '{outputPath}'.");
+            Console.WriteLine($"Conversion successful. Output saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
