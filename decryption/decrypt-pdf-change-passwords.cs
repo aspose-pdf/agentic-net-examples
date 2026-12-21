@@ -1,9 +1,7 @@
-// Decrypt PDF and Change Passwords
+// Open a PDF with owner password "owner2", decrypt it, then change passwords to
+// "userChanged"/"ownerChanged", save as "changedAfterDecrypt.pdf".
 //
-// Demonstrates opening an encrypted PDF with the owner password, decrypting it, then re‑encrypting
-// with new user and owner passwords and saving the result.
-//
-// Aspose.PDF for .NET 26.11.0 example (Decryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Decryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +11,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "encrypted.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "changedAfterDecrypt.pdf";
         const string ownerPassword = "owner2";
         const string newUserPassword = "userChanged";
@@ -27,27 +25,27 @@ class Program
 
         try
         {
-            // Open the encrypted PDF using the owner password.
+            // Open the encrypted PDF using the owner password (acts as the opening password)
             using (Document doc = new Document(inputPath, ownerPassword))
             {
-                // Decrypt the document (no parameters required).
+                // Remove existing encryption
                 doc.Decrypt();
 
-                // Define permissions for the re‑encrypted file.
+                // Define permissions for the new encryption
                 Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
 
-                // Re‑encrypt with new passwords using AES‑256.
+                // Apply new passwords with AES-256 encryption
                 doc.Encrypt(newUserPassword, newOwnerPassword, perms, CryptoAlgorithm.AESx256);
 
-                // Save the updated PDF.
+                // Save the re‑encrypted PDF
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Password changed and saved to '{outputPath}'.");
+            Console.WriteLine($"PDF saved as '{outputPath}'.");
         }
         catch (InvalidPasswordException ex)
         {
-            Console.Error.WriteLine($"Invalid password: {ex.Message}");
+            Console.Error.WriteLine($"Password error: {ex.Message}");
         }
         catch (Exception ex)
         {

@@ -1,9 +1,9 @@
 // Decrypt Encrypted PDF Using Owner Password
 //
-// Shows how to open an encrypted PDF with the owner password, decrypt it using Document.Decrypt(),
-// and save the unprotected PDF.
+// Demonstrates loading a password‑protected PDF with the owner password, decrypting it, and saving
+// the unprotected version using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Decryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Decryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     {
         const string encryptedPath = "encrypted.pdf";
         const string decryptedPath = "decrypted.pdf";
-        const string ownerPassword = "owner123"; // owner password used to open the file
+        const string ownerPassword = "owner123";
 
         if (!File.Exists(encryptedPath))
         {
@@ -23,16 +23,27 @@ class Program
             return;
         }
 
-        // Open the encrypted PDF. The password argument accepts either the user or owner password.
-        using (Document doc = new Document(encryptedPath, ownerPassword))
+        try
         {
-            // Decrypt the document. No parameters are required.
-            doc.Decrypt();
+            // Load the encrypted PDF using the owner password (passed as the password argument)
+            using (Document doc = new Document(encryptedPath, ownerPassword))
+            {
+                // Decrypt the document; Decrypt() takes no parameters
+                doc.Decrypt();
 
-            // Save the now‑decrypted PDF.
-            doc.Save(decryptedPath);
+                // Save the decrypted PDF
+                doc.Save(decryptedPath);
+            }
+
+            Console.WriteLine($"Decrypted PDF saved to '{decryptedPath}'.");
         }
-
-        Console.WriteLine($"Decrypted PDF saved to '{decryptedPath}'.");
+        catch (InvalidPasswordException ex)
+        {
+            Console.Error.WriteLine($"Invalid password: {ex.Message}");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }
