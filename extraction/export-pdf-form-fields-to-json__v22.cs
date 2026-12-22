@@ -1,9 +1,9 @@
-// Export PDF Form Fields to JSON via MemoryStream
+// Export PDF Form Fields to JSON using MemoryStream
 //
-// Loads a PDF document, extracts all interactive form fields, writes the JSON representation to a
-// MemoryStream, and saves it to disk.
+// Loads a PDF, checks for interactive form fields, exports the fields to a JSON representation via
+// a MemoryStream, and writes the JSON to a file on disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,42 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string jsonPath = "form_fields.json";
+        const string inputPdfPath = "input.pdf";
+        const string outputJsonPath = "form_fields.json";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(pdfPath))
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Export form fields to a MemoryStream
-            using (MemoryStream ms = new MemoryStream())
+            // Check if the document contains any form fields
+            if (doc.Form == null || doc.Form.Count == 0)
             {
-                // The Form object provides ExportToJson that writes JSON directly to a stream
-                doc.Form.ExportToJson(ms);
+                Console.WriteLine("No form fields found in the PDF.");
+                return;
+            }
 
-                // Reset stream position before reading its contents
-                ms.Position = 0;
+            // Export form fields to JSON using a MemoryStream
+            using (MemoryStream jsonStream = new MemoryStream())
+            {
+                // ExportToJson writes the JSON representation of the form into the stream
+                doc.Form.ExportToJson(jsonStream);
 
-                // Write the JSON data from the MemoryStream to a file on disk
-                using (FileStream file = new FileStream(jsonPath, FileMode.Create, FileAccess.Write))
+                // Reset stream position before reading/writing
+                jsonStream.Position = 0;
+
+                // Write the JSON content from the MemoryStream to a file on disk
+                using (FileStream file = new FileStream(outputJsonPath, FileMode.Create, FileAccess.Write))
                 {
-                    ms.CopyTo(file);
+                    jsonStream.CopyTo(file);
                 }
             }
         }
 
-        Console.WriteLine($"Form fields exported to JSON file: {jsonPath}");
+        Console.WriteLine($"Form fields exported to '{outputJsonPath}'.");
     }
 }

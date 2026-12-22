@@ -1,14 +1,15 @@
-// Detect Tables in PDF Using TableAbsorber
+// Detect Tables in PDF Pages with TableAbsorber
 //
-// Shows how to use Aspose.Pdf's TableAbsorber to detect tables on each page of a PDF and iterate
-// through rows, columns, and cell text.
+// Shows how to use Aspose.Pdf's TableAbsorber to detect tables on each page of a PDF and report the
+// count per page.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // TableAbsorber and related types are in this namespace
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -22,60 +23,35 @@ class Program
             return;
         }
 
-        // Open the PDF document inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // TableAbsorber will detect tables on each page
+            // TableAbsorber detects tables on a page and stores them in TableList
             TableAbsorber absorber = new TableAbsorber();
 
-            // Pages are 1‑based in Aspose.Pdf – iterate accordingly
+            // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
                 Page page = doc.Pages[i];
-                absorber.Visit(page); // Detect tables on this page
+                absorber.Visit(page); // Detect tables on this page and populate TableList
             }
 
-            // After visiting all pages, TableList contains the detected tables
-            Console.WriteLine($"Total tables detected: {absorber.TableList.Count}");
-
-            int tableIndex = 1;
-            foreach (var table in absorber.TableList) // table is of type AbsorbedTable
+            // Build a lookup of page number -> table count using the AbsorbedTable type
+            var tablesPerPage = new Dictionary<int, int>();
+            foreach (AbsorbedTable table in absorber.TableList) // table is of type AbsorbedTable
             {
-                int columnCount = GetColumnCount(table);
-                // Use the correct property name: PageNum (not PageNumber)
-                Console.WriteLine($"Table {tableIndex}: Page {table.PageNum}, Rows={table.RowList.Count}, Columns={columnCount}");
+                int pageNum = table.PageNum; // Correct property name
+                if (!tablesPerPage.ContainsKey(pageNum))
+                    tablesPerPage[pageNum] = 0;
+                tablesPerPage[pageNum]++;
+            }
 
-                int rowIndex = 1;
-                foreach (var row in table.RowList) // row is of type AbsorbedRow
-                {
-                    int colIndex = 1;
-                    foreach (var cell in row.CellList) // cell is of type AbsorbedCell
-                    {
-                        // Concatenate all text fragments inside the cell
-                        string cellText = string.Empty;
-                        foreach (var fragment in cell.TextFragments) // TextFragment collection
-                        {
-                            cellText += fragment.Text;
-                        }
-                        Console.WriteLine($"  Row {rowIndex}, Col {colIndex}: {cellText}");
-                        colIndex++;
-                    }
-                    rowIndex++;
-                }
-                tableIndex++;
+            // Report the number of tables detected on each page
+            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            {
+                int count = tablesPerPage.ContainsKey(pageNum) ? tablesPerPage[pageNum] : 0;
+                Console.WriteLine($"Page {pageNum}: {count} table(s) detected.");
             }
         }
-    }
-
-    // Helper to compute the maximum number of cells in any row (i.e., column count)
-    private static int GetColumnCount(AbsorbedTable table)
-    {
-        int max = 0;
-        foreach (var row in table.RowList)
-        {
-            if (row.CellList.Count > max)
-                max = row.CellList.Count;
-        }
-        return max;
     }
 }

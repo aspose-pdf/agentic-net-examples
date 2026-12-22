@@ -1,9 +1,9 @@
-// Extract Table Rows to CSV from Tagged PDF
+// Extract Table Data from Tagged PDF to CSV
 //
-// Demonstrates how to locate tables in a tagged PDF using Aspose.Pdf, concatenate the text of each
-// cell in a row, and write the combined row strings to a CSV file.
+// Loads a tagged PDF, finds all table elements, extracts each cell's text, and writes the rows as
+// comma‑separated values to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,82 +15,67 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputCsv = "output.csv";
+        const string inputPdfPath = "input.pdf";
+        const string outputCsvPath = "output.csv";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        using (Document doc = new Document(inputPdf))
+        try
         {
-            // Check if the PDF has a tagged structure tree
-            if (doc.TaggedContent == null)
+            // Load the PDF document
+            using (Document doc = new Document(inputPdfPath))
             {
-                Console.WriteLine("Document is not tagged; cannot extract table structure.");
-                return;
-            }
-
-            ITaggedContent tagged = doc.TaggedContent;
-
-            // Find all tables in the document (recursive search)
-            var tables = tagged.RootElement.FindElements<TableElement>(true);
-
-            using (StreamWriter writer = new StreamWriter(outputCsv))
-            {
-                foreach (TableElement table in tables)
+                // Ensure the document has a tagged structure (IsTagged does not exist; use TaggedContent null‑check)
+                if (doc.TaggedContent == null)
                 {
-                    // Each table may contain THead, TBody, TFoot sections.
-                    foreach (Element section in table.ChildElements)
-                    {
-                        ProcessSection(section, writer);
-                    }
+                    Console.Error.WriteLine("The PDF is not tagged; table extraction is not supported.");
+                    return;
                 }
-            }
-        }
 
-        Console.WriteLine($"CSV file written to '{outputCsv}'.");
-    }
+                ITaggedContent taggedContent = doc.TaggedContent;
 
-    // Process a table section (THead, TBody, TFoot) and write each row to CSV
-    static void ProcessSection(Element section, StreamWriter writer)
-    {
-        // Section types inherit from StructureElement; rows are TableTRElement objects
-        foreach (Element rowElem in section.ChildElements)
-        {
-            if (rowElem is TableTRElement row)
-            {
-                // Concatenate texts of all cells in the row
-                string concatenated = string.Empty;
-                foreach (Element cellElem in row.ChildElements)
+                // Find all tables in the document (recursive search)
+                var tables = taggedContent.RootElement.FindElements<TableElement>(true);
+
+                using (StreamWriter writer = new StreamWriter(outputCsvPath, false, System.Text.Encoding.UTF8))
                 {
-                    switch (cellElem)
+                    foreach (TableElement table in tables)
                     {
-                        case TableTHElement th:
-                            concatenated += th.ActualText ?? string.Empty;
-                            break;
-                        case TableTDElement td:
-                            concatenated += td.ActualText ?? string.Empty;
-                            break;
+                        // Iterate over all rows (TableTRElement) in the table body
+                        var rows = table.FindElements<TableTRElement>(true);
+                        foreach (TableTRElement row in rows)
+                        {
+                            // Collect cell texts
+                            var cells = row.FindElements<TableTDElement>(true);
+                            string[] cellTexts = new string[cells.Count];
+                            for (int i = 0; i < cells.Count; i++)
+                            {
+                                // Use ActualText if present; fallback to AlternativeText or empty string
+                                string text = cells[i].ActualText;
+                                if (string.IsNullOrEmpty(text))
+                                    text = cells[i].AlternativeText ?? string.Empty;
+
+                                // Escape double quotes for CSV
+                                cellTexts[i] = $"\"{text.Replace("\"", "\"\"")}\"";
+                            }
+
+                            // Concatenate cells with commas and write as a CSV line
+                            string csvLine = string.Join(",", cellTexts);
+                            writer.WriteLine(csvLine);
+                        }
                     }
                 }
 
-                // Write the concatenated string as a CSV line (escaping if needed)
-                writer.WriteLine(EscapeCsv(concatenated));
+                Console.WriteLine($"CSV file created at '{outputCsvPath}'.");
             }
         }
-    }
-
-    // Simple CSV field escaper
-    static string EscapeCsv(string field)
-    {
-        if (field.Contains("\"") || field.Contains(",") || field.Contains("\n"))
+        catch (Exception ex)
         {
-            field = field.Replace("\"", "\"\"");
-            return $"\"{field}\"";
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
-        return field;
     }
 }

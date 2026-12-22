@@ -1,12 +1,13 @@
-// Extract Paragraphs from Specific PDF Pages
+// Extract Text from Specific PDF Pages and Save to File
 //
-// Shows how to load a PDF, extract text from pages 36 and 37 using TextAbsorber (as a
-// ParagraphAbsorber alternative), merge the extracted content, and save it to a plain‑text file.
+// Loads a PDF, extracts the text from pages 36 and 37 using Aspose.Pdf's TextAbsorber, merges the
+// content, and writes it to a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -14,34 +15,42 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // TextAbsorber extracts text (including paragraph breaks) from the specified pages.
-            // It is the core API replacement for ParagraphAbsorber when the latter is unavailable.
-            TextAbsorber absorber = new TextAbsorber();
+            StringBuilder mergedText = new StringBuilder();
 
-            // Extract text from page 36
-            absorber.Visit(pdfDoc.Pages[36]);
-            // Extract text from page 37
-            absorber.Visit(pdfDoc.Pages[37]);
+            // Pages are 1‑based; extract from pages 36 and 37
+            for (int pageNumber = 36; pageNumber <= 37; pageNumber++)
+            {
+                // Guard against documents with fewer pages
+                if (pageNumber > doc.Pages.Count)
+                {
+                    Console.Error.WriteLine($"Page {pageNumber} does not exist.");
+                    continue;
+                }
 
-            // The absorber.Text property contains the merged text of all visited pages.
-            string mergedText = absorber.Text;
+                // Use TextAbsorber to extract the textual content of the page
+                TextAbsorber absorber = new TextAbsorber();
+                absorber.Visit(doc.Pages[pageNumber]);
 
-            // Write the merged text to a plain text file
-            File.WriteAllText(outputTxtPath, mergedText);
+                // Append the extracted text (including line breaks) to the result
+                mergedText.AppendLine(absorber.Text);
+            }
+
+            // Write the combined text to a plain‑text file
+            File.WriteAllText(outputPath, mergedText.ToString());
         }
 
-        Console.WriteLine($"Paragraphs from pages 36-37 saved to '{outputTxtPath}'.");
+        Console.WriteLine($"Extracted text saved to '{outputPath}'.");
     }
 }

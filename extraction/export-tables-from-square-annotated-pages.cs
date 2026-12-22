@@ -3,11 +3,12 @@
 // The example loads a PDF, finds pages that contain a SquareAnnotation, extracts any tables on
 // those pages using TableAbsorber, and writes the table data to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Linq;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Text;
@@ -17,7 +18,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string csvPath   = "AnnotatedPagesTables.csv";
+        const string outputCsv = "AnnotatedPagesTables.csv";
 
         if (!File.Exists(inputPath))
         {
@@ -25,57 +26,71 @@ class Program
             return;
         }
 
-        try
+        // StringBuilder to accumulate CSV data from all tables
+        StringBuilder csvBuilder = new StringBuilder();
+
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load PDF and open CSV writer; both are wrapped in using for deterministic disposal
-            using (Document doc = new Document(inputPath))
-            using (StreamWriter csvWriter = new StreamWriter(csvPath, false))
+            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
+            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
             {
-                // CSV header
-                csvWriter.WriteLine("PageNumber,TableIndex,RowIndex,ColumnIndex,CellText");
+                Page page = doc.Pages[pageNum];
 
-                // Pages are 1‑based (Aspose.Pdf rule)
-                for (int i = 1; i <= doc.Pages.Count; i++)
+                // Check if the page contains at least one SquareAnnotation
+                bool hasSquare = false;
+                foreach (Annotation annot in page.Annotations)
                 {
-                    Page page = doc.Pages[i];
-
-                    // Determine if the page contains at least one SquareAnnotation
-                    bool hasSquare = page.Annotations.Any(a => a is SquareAnnotation);
-                    if (!hasSquare)
-                        continue; // Skip pages without SquareAnnotation
-
-                    // Extract tables from the page using TableAbsorber (core API)
-                    TableAbsorber absorber = new TableAbsorber();
-                    absorber.Visit(page); // <-- correct method, not Extract()
-
-                    int tableIdx = 0;
-                    foreach (var absorbedTable in absorber.TableList)
+                    if (annot is SquareAnnotation)
                     {
-                        tableIdx++;
-                        int rowIdx = 0;
-                        foreach (var absorbedRow in absorbedTable.RowList)
-                        {
-                            rowIdx++;
-                            int colIdx = 0;
-                            foreach (var absorbedCell in absorbedRow.CellList)
-                            {
-                                colIdx++;
-                                // Concatenate all text fragments inside the cell
-                                string cellText = string.Concat(absorbedCell.TextFragments.Select(tf => tf.Text ?? string.Empty));
-                                // Escape double quotes for CSV compliance
-                                cellText = cellText.Replace("\"", "\"\"");
-                                csvWriter.WriteLine($"{i},{tableIdx},{rowIdx},{colIdx},\"{cellText}\"");
-                            }
-                        }
+                        hasSquare = true;
+                        break;
                     }
                 }
-            }
 
-            Console.WriteLine($"Tables exported to '{csvPath}'.");
+                if (!hasSquare)
+                    continue; // Skip pages without SquareAnnotation
+
+                // Use TableAbsorber (core API) to find tables on the page
+                TableAbsorber absorber = new TableAbsorber();
+                absorber.Visit(page);
+
+                int tableIndex = 1;
+                foreach (AbsorbedTable absorbedTable in absorber.TableList)
+                {
+                    csvBuilder.AppendLine($"# Page {pageNum}, Table {tableIndex}");
+
+                    // Iterate rows and cells to build CSV lines
+                    foreach (AbsorbedRow row in absorbedTable.RowList)
+                    {
+                        List<string> cellTexts = new List<string>();
+                        foreach (AbsorbedCell cell in row.CellList)
+                        {
+                            // Concatenate all text fragments inside the cell
+                            StringBuilder cellBuilder = new StringBuilder();
+                            foreach (TextFragment fragment in cell.TextFragments)
+                            {
+                                cellBuilder.Append(fragment.Text);
+                            }
+                            // Escape double quotes and commas for CSV compliance
+                            string cellText = cellBuilder.ToString();
+                            if (cellText.Contains('"') || cellText.Contains(','))
+                            {
+                                cellText = '"' + cellText.Replace("\"", "\"\"") + '"';
+                            }
+                            cellTexts.Add(cellText);
+                        }
+                        csvBuilder.AppendLine(string.Join(",", cellTexts));
+                    }
+
+                    csvBuilder.AppendLine(); // Separate tables
+                    tableIndex++;
+                }
+            }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        // Write the accumulated CSV data to the target file
+        File.WriteAllText(outputCsv, csvBuilder.ToString(), Encoding.UTF8);
+        Console.WriteLine($"Export completed: {outputCsv}");
     }
 }

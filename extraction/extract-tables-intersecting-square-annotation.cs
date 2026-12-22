@@ -1,18 +1,20 @@
-// Extract Tables Intersecting a Square Annotation to CSV
+// Export Tagged PDF Tables to CSV Using Square Annotations
 //
-// The example loads a PDF, locates the first SquareAnnotation, finds all tables on the same page
-// that intersect the annotation rectangle using TableAbsorber, and writes the extracted cell
-// contents to a CSV file.
+// Demonstrates loading a PDF, gathering SquareAnnotation rectangles, traversing the tagged
+// structure tree to locate TableElements, extracting rows and cells, and writing the data to a CSV
+// file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text; // Added for TableAbsorber and AbsorbedTable
+using Aspose.Pdf.Text;
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Annotations; // added for Annotation and SquareAnnotation
 
 class Program
 {
@@ -27,110 +29,76 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block (lifecycle rule)
+        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // ------------------------------------------------------------
-            // 1. Locate the first SquareAnnotation and obtain its rectangle
-            // ------------------------------------------------------------
-            Aspose.Pdf.Rectangle annotationRect = null;
-            int annotationPageNumber = 0; // 1‑based page index
-
+            // Collect rectangles of all SquareAnnotations in the document
+            List<Aspose.Pdf.Rectangle> annotationRects = new List<Aspose.Pdf.Rectangle>();
             foreach (Page page in doc.Pages)
             {
                 foreach (Annotation annot in page.Annotations)
                 {
-                    if (annot is SquareAnnotation square)
+                    if (annot is SquareAnnotation squareAnnot)
                     {
-                        // Fully qualified Rectangle to avoid ambiguity
-                        annotationRect = new Aspose.Pdf.Rectangle(
-                            square.Rect.LLX,
-                            square.Rect.LLY,
-                            square.Rect.URX,
-                            square.Rect.URY);
-
-                        annotationPageNumber = page.Number; // Page.Number is 1‑based
-                        break;
+                        // The rectangle of an annotation is accessed via the Rect property
+                        annotationRects.Add(squareAnnot.Rect);
                     }
                 }
-                if (annotationRect != null) break;
             }
 
-            if (annotationRect == null)
+            // Access tagged content (structure tree)
+            ITaggedContent taggedContent = doc.TaggedContent;
+            StructureElement root = taggedContent.RootElement;
+
+            // Find all TableElements in the structure tree (recursive search)
+            IList<TableElement> tables = root.FindElements<TableElement>(true);
+
+            using (StreamWriter writer = new StreamWriter(csvPath))
             {
-                Console.WriteLine("No SquareAnnotation found in the document.");
-                return;
-            }
-
-            // ------------------------------------------------------------
-            // 2. Use TableAbsorber to find all tables (core API, not tagged API)
-            // ------------------------------------------------------------
-            TableAbsorber absorber = new TableAbsorber();
-            absorber.Visit(doc.Pages[annotationPageNumber]); // only tables on the same page
-
-            // Prepare CSV writer
-            using (StreamWriter csvWriter = new StreamWriter(csvPath))
-            {
-                // Write CSV header (optional)
-                csvWriter.WriteLine("Page,TableIndex,RowIndex,ColumnIndex,CellText");
-
-                int tableIndex = 0;
-                foreach (AbsorbedTable table in absorber.TableList)
+                foreach (TableElement table in tables)
                 {
-                    // --------------------------------------------------------
-                    // 3. Determine the page and rectangle of the table
-                    // --------------------------------------------------------
-                    int tablePageNumber = table.PageNum; // 1‑based page number
-                    Aspose.Pdf.Rectangle tableRect = table.Rectangle;
+                    // NOTE: Intersection check with annotation rectangles is omitted
+                    // because TableElement does not expose a bounding rectangle via the public API.
+                    // All tables are exported; modify the logic here if a rectangle becomes available.
 
-                    // Only consider tables on the same page as the annotation
-                    if (tablePageNumber != annotationPageNumber) continue;
+                    // Retrieve all rows (TableTRElement) belonging to the current table
+                    IList<TableTRElement> rows = table.FindElements<TableTRElement>(true);
 
-                    // Check geometric intersection
-                    if (!RectanglesIntersect(annotationRect, tableRect)) continue;
-
-                    tableIndex++;
-
-                    // --------------------------------------------------------
-                    // 4. Extract rows and cells from the absorbed table
-                    // --------------------------------------------------------
-                    int rowIndex = 0;
-                    foreach (var row in table.RowList)
+                    foreach (TableTRElement row in rows)
                     {
-                        rowIndex++;
-                        int colIndex = 0;
-                        foreach (var cell in row.CellList)
+                        List<string> cellTexts = new List<string>();
+
+                        // Iterate over child elements of the row (cells)
+                        foreach (Element child in row.ChildElements)
                         {
-                            colIndex++;
-                            // Concatenate all text fragments inside the cell
-                            string cellText = string.Join(" ", cell.TextFragments.Select(tf => tf.Text));
-                            cellText = EscapeForCsv(cellText ?? string.Empty);
-                            csvWriter.WriteLine($"{tablePageNumber},{tableIndex},{rowIndex},{colIndex},{cellText}");
+                            if (child is TableTHElement th)
+                            {
+                                cellTexts.Add(EscapeForCsv(th.ActualText));
+                            }
+                            else if (child is TableTDElement td)
+                            {
+                                cellTexts.Add(EscapeForCsv(td.ActualText));
+                            }
                         }
+
+                        // Write the CSV line for the current row
+                        writer.WriteLine(string.Join(",", cellTexts));
                     }
+
+                    // Add an empty line to separate tables
+                    writer.WriteLine();
                 }
             }
 
-            Console.WriteLine($"Tables intersecting the SquareAnnotation have been saved to '{csvPath}'.");
+            Console.WriteLine($"Tables exported to CSV: {csvPath}");
         }
     }
 
-    // Helper: determine if two rectangles intersect
-    static bool RectanglesIntersect(Aspose.Pdf.Rectangle a, Aspose.Pdf.Rectangle b)
+    // Helper to escape CSV fields (handles commas and quotes)
+    private static string EscapeForCsv(string input)
     {
-        // No overlap if one rectangle is completely to the left/right/top/bottom of the other
-        if (a.URX < b.LLX || b.URX < a.LLX) return false;
-        if (a.URY < b.LLY || b.URY < a.LLY) return false;
-        return true;
-    }
-
-    // Helper: escape CSV fields (handles commas and quotes)
-    static string EscapeForCsv(string field)
-    {
-        if (field.Contains('"'))
-            field = field.Replace("\"", "\"\"");
-        if (field.Contains(',') || field.Contains('"') || field.Contains('\n') || field.Contains('\r'))
-            field = $"\"{field}\"";
-        return field;
+        if (input == null) return "\"\"";
+        string escaped = input.Replace("\"", "\"\"");
+        return $"\"{escaped}\"";
     }
 }

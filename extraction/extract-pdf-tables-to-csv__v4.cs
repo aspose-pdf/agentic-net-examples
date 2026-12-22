@@ -1,9 +1,6 @@
-// Extract PDF Tables to CSV using TableAbsorber
+// Extract PDF table cell data with TableAbsorber and save one CSV file per table.
 //
-// Demonstrates how to use Aspose.Pdf's TableAbsorber to detect tables in a PDF, extract their cell
-// text, and save each table as a separate UTF‑8 CSV file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,77 +21,67 @@ class Program
             return;
         }
 
-        // Ensure the output directory exists
+        // Ensure output directory exists
         Directory.CreateDirectory(outputFolder);
 
         try
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdfPath))
+            // Load PDF inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdfPath))
             {
                 // TableAbsorber extracts tables from the document
                 TableAbsorber absorber = new TableAbsorber();
 
-                // Visit the whole document (or each page) to collect tables
-                absorber.Visit(doc);
+                // Visit each page individually – this populates absorber.TableList
+                foreach (Page page in pdfDoc.Pages)
+                {
+                    absorber.Visit(page);
+                }
 
                 if (absorber.TableList.Count == 0)
                 {
-                    Console.WriteLine("No tables were found in the document.");
+                    Console.WriteLine("No tables were found in the PDF.");
                     return;
                 }
 
-                // Iterate over each detected table
-                for (int t = 0; t < absorber.TableList.Count; t++)
+                int tableIndex = 1;
+                foreach (AbsorbedTable table in absorber.TableList)
                 {
-                    var table = absorber.TableList[t]; // AbsorbedTable
-                    string csvPath = Path.Combine(outputFolder, $"Table_{t + 1}.csv");
+                    string csvPath = Path.Combine(outputFolder, $"Table_{tableIndex}.csv");
 
-                    // Write CSV using UTF‑8 encoding
                     using (StreamWriter writer = new StreamWriter(csvPath, false, Encoding.UTF8))
                     {
-                        // Iterate rows
-                        foreach (var row in table.RowList) // AbsorbedRow
+                        // Iterate rows of the absorbed table
+                        foreach (AbsorbedRow row in table.RowList)
                         {
-                            StringBuilder line = new StringBuilder();
-
-                            // Iterate cells within the row
-                            for (int c = 0; c < row.CellList.Count; c++)
+                            var cellTexts = new string[row.CellList.Count];
+                            for (int i = 0; i < row.CellList.Count; i++)
                             {
-                                var cell = row.CellList[c]; // AbsorbedCell
-
+                                var cell = row.CellList[i];
                                 // Concatenate all text fragments inside the cell
-                                string cellText = string.Empty;
-                                if (cell.TextFragments != null && cell.TextFragments.Count > 0)
+                                var sb = new StringBuilder();
+                                foreach (TextFragment frag in cell.TextFragments)
                                 {
-                                    StringBuilder sb = new StringBuilder();
-                                    foreach (TextFragment frag in cell.TextFragments)
-                                    {
-                                        sb.Append(frag.Text);
-                                    }
-                                    cellText = sb.ToString();
+                                    sb.Append(frag.Text);
                                 }
-
-                                // Escape double quotes by doubling them
+                                string cellText = sb.ToString();
+                                // Escape double quotes for CSV
                                 cellText = cellText?.Replace("\"", "\"\"") ?? string.Empty;
-                                // Enclose each field in double quotes (CSV standard)
-                                line.Append('"').Append(cellText).Append('"');
-
-                                if (c < row.CellList.Count - 1)
-                                    line.Append(','); // column separator
+                                cellTexts[i] = $"\"{cellText}\"";
                             }
-
-                            writer.WriteLine(line.ToString());
+                            // Write the CSV line
+                            writer.WriteLine(string.Join(",", cellTexts));
                         }
                     }
 
-                    Console.WriteLine($"Table {t + 1} saved to '{csvPath}'.");
+                    Console.WriteLine($"Table {tableIndex} saved to '{csvPath}'.");
+                    tableIndex++;
                 }
             }
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
         }
     }
 }

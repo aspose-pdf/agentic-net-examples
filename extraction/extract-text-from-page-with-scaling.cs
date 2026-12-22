@@ -1,9 +1,9 @@
-// Extract Text from a Specific PDF Page Using ScaleFactor
+// Extract Text from Specific PDF Page with ScaleFactor
 //
-// Demonstrates loading a PDF, configuring TextAbsorber with a ScaleFactor of 2.0 to improve column
-// detection, extracting text from page 25, and saving the result to a text file.
+// Demonstrates loading a PDF, configuring TextAbsorber extraction options with a ScaleFactor of 2.0
+// for page 25, extracting the widened column text, and saving it to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,8 @@ class Program
     {
         const string inputPdfPath = "input.pdf";
         const string outputTxtPath = "output.txt";
-        const int targetPageNumber = 25; // 1‑based page index
+        const int targetPageNumber = 25;
+        const double scaleFactor = 2.0;
 
         if (!File.Exists(inputPdfPath))
         {
@@ -24,7 +25,7 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document
         using (Document pdfDoc = new Document(inputPdfPath))
         {
             // Ensure the requested page exists
@@ -34,22 +35,25 @@ class Program
                 return;
             }
 
-            // Configure TextAbsorber with a ScaleFactor of 2.0 to improve column detection.
-            // The TextExtractionOptions constructor requires a TextFormattingMode argument.
-            var extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+            // Configure text extraction options – a formatting mode is required by the constructor.
+            TextExtractionOptions extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
             {
-                ScaleFactor = 2.0f // widen column detection
+                ScaleFactor = scaleFactor // enlarges the area considered for column detection.
             };
-            TextAbsorber absorber = new TextAbsorber(extractionOptions);
 
-            // Extract text from the specific page
-            Page page = pdfDoc.Pages[targetPageNumber];
-            page.Accept(absorber);
-            string extractedText = absorber.Text ?? string.Empty;
+            // Create a TextAbsorber with the configured options
+            TextAbsorber absorber = new TextAbsorber
+            {
+                ExtractionOptions = extractionOptions
+            };
 
-            // Write the extracted text to a plain‑text file
-            File.WriteAllText(outputTxtPath, extractedText);
-            Console.WriteLine($"Extracted text from page {targetPageNumber} saved to '{outputTxtPath}'.");
+            // Extract text from the specific page (page numbers are 1‑based)
+            pdfDoc.Pages[targetPageNumber].Accept(absorber);
+
+            // Write the extracted text to the output file
+            File.WriteAllText(outputTxtPath, absorber.Text ?? string.Empty);
         }
+
+        Console.WriteLine($"Text from page {targetPageNumber} saved to '{outputTxtPath}'.");
     }
 }

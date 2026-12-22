@@ -1,9 +1,9 @@
 // Extract and Sort PDF Tables to CSV
 //
 // Demonstrates how to use Aspose.Pdf to extract tables from a PDF, sort them by page number, and
-// export the data to a CSV file.
+// export basic table metadata to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,68 +25,45 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Collect information about each extracted table
+        var tables = new List<AbsorbedTable>();
+
+        // Load PDF and extract tables using TableAbsorber
         using (Document doc = new Document(inputPath))
         {
-            // TableAbsorber extracts tables from pages
             TableAbsorber absorber = new TableAbsorber();
+            // Fill the absorber with tables from the whole document
+            absorber.Visit(doc);
 
-            // Pages are 1‑based in Aspose.Pdf
-            for (int i = 1; i <= doc.Pages.Count; i++)
-            {
-                absorber.Visit(doc.Pages[i]); // extract tables from page i
-            }
-
-            // Convert the absorber's TableList (IList<AbsorbedTable>) to a List for LINQ operations
-            List<AbsorbedTable> tables = absorber.TableList.ToList();
-
-            // Sort tables by the page they were found on (use PageNum)
-            var sortedTables = tables.OrderBy(t => t.PageNum).ToList();
-
-            // Write the sorted tables to a CSV file
-            using (StreamWriter writer = new StreamWriter(csvPath, false))
-            {
-                // CSV header
-                writer.WriteLine("PageNumber,RowCount,ColumnCount,Text");
-
-                foreach (var tbl in sortedTables)
-                {
-                    // Build a flat representation of the table:
-                    // rows are separated by ';' and cells within a row by '|'
-                    List<string> rowTexts = new List<string>();
-                    foreach (var row in tbl.RowList)
-                    {
-                        List<string> cellTexts = new List<string>();
-                        foreach (var cell in row.CellList)
-                        {
-                            // Concatenate all text fragments inside the cell
-                            string cellText = string.Empty;
-                            if (cell.TextFragments != null && cell.TextFragments.Count > 0)
-                            {
-                                cellText = string.Join(" ", cell.TextFragments.Select(tf => tf.Text));
-                            }
-                            // Clean cell text to avoid line breaks in CSV and ensure non‑null
-                            string clean = (cellText ?? string.Empty)
-                                            .Replace("\r", " ")
-                                            .Replace("\n", " ")
-                                            .Trim();
-                            cellTexts.Add(clean);
-                        }
-                        rowTexts.Add(string.Join("|", cellTexts));
-                    }
-                    string tableText = string.Join(";", rowTexts);
-
-                    // Escape double quotes for CSV compliance
-                    tableText = $"\"{tableText.Replace("\"", "\"\"")}\"";
-
-                    // Determine column count (maximum cells in any row)
-                    int columnCount = tbl.RowList.Count > 0 ? tbl.RowList.Max(r => r.CellList.Count) : 0;
-
-                    writer.WriteLine($"{tbl.PageNum},{tbl.RowList.Count},{columnCount},{tableText}");
-                }
-            }
-
-            Console.WriteLine($"Extracted {sortedTables.Count} tables to '{csvPath}'.");
+            // absorber.TableList contains AbsorbedTable objects
+            tables.AddRange(absorber.TableList);
         }
+
+        // Sort tables by the page number they were found on (AbsorbedTable uses PageNum)
+        var sortedTables = tables.OrderBy(t => t.PageNum).ToList();
+
+        // Write sorted table data to CSV
+        using (StreamWriter writer = new StreamWriter(csvPath, false))
+        {
+            // CSV header
+            writer.WriteLine("PageNumber,RowCount,ColumnCount,BoundingBox");
+
+            foreach (var table in sortedTables)
+            {
+                // Row count
+                int rowCount = table.RowList.Count;
+                // Column count – take the maximum cell count among rows (tables can be ragged)
+                int columnCount = table.RowList.Count > 0 ?
+                    table.RowList.Max(r => r.CellList.Count) : 0;
+
+                // BoundingBox: LLX,LLY,URX,URY (AbsorbedTable exposes Rectangle, not BoundingBox)
+                var rect = table.Rectangle;
+                string bboxStr = $"{rect.LLX},{rect.LLY},{rect.URX},{rect.URY}";
+
+                writer.WriteLine($"{table.PageNum},{rowCount},{columnCount},{bboxStr}");
+            }
+        }
+
+        Console.WriteLine($"Extracted {sortedTables.Count} tables and saved to '{csvPath}'.");
     }
 }

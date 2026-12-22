@@ -3,7 +3,7 @@
 // The example loads a PDF, removes images at indexes 2 and 4 from page 7, extracts all document
 // text, and saves it to a .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,51 +14,48 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputTextPath = "extracted.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "extracted.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF and process it
-        using (Document doc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Verify that page 7 exists (pages are 1‑based)
+            // Ensure page 7 exists (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 7)
             {
-                Console.Error.WriteLine("PDF does not contain page 7.");
+                Console.Error.WriteLine("The document has fewer than 7 pages.");
                 return;
             }
 
             Page page = doc.Pages[7];
+            XImageCollection images = page.Resources.Images;
 
-            // Delete images at indexes 2 and 4 (1‑based). Remove higher index first.
-            // XImageCollection uses 1‑based indexing and provides Delete(index).
-            var images = page.Resources.Images;
-
+            // Delete images at indexes 4 and 2 (remove higher index first to keep positions correct)
+            // XImageCollection is 1‑based; use Delete(index) instead of RemoveAt
             if (images.Count >= 4)
-            {
-                // Remove image at index 4 first, then index 2.
                 images.Delete(4);
-                images.Delete(2);
-            }
             else
-            {
-                Console.Error.WriteLine("Not enough images on page 7 to delete indexes 2 and 4.");
-            }
+                Console.WriteLine("Image index 4 does not exist on page 7.");
+
+            if (images.Count >= 2)
+                images.Delete(2);
+            else
+                Console.WriteLine("Image index 2 does not exist on page 7.");
 
             // Extract all text from the document
             TextAbsorber absorber = new TextAbsorber();
             doc.Pages.Accept(absorber);
             string extractedText = absorber.Text ?? string.Empty;
 
-            // Save extracted text to a file
-            File.WriteAllText(outputTextPath, extractedText);
+            // Save the extracted text to a .txt file
+            File.WriteAllText(outputTxtPath, extractedText);
+            Console.WriteLine($"Text extracted and saved to '{outputTxtPath}'.");
         }
-
-        Console.WriteLine($"Text extracted and saved to '{outputTextPath}'.");
     }
 }

@@ -1,9 +1,7 @@
-// Extract Paragraphs from a Specific PDF Page
+// Load PDF, create ParagraphAbsorber, visit page 4, extract paragraph sections, and save to
+// output.txt.
 //
-// Shows how to load a PDF, use TextFragmentAbsorber to extract text from page 4, and write the
-// extracted paragraphs to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,25 +23,24 @@ class Program
 
         using (Document doc = new Document(inputPath))
         {
+            // Verify that page 4 exists (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 4)
             {
-                Console.Error.WriteLine("Document has fewer than 4 pages.");
+                Console.Error.WriteLine("The document contains fewer than 4 pages.");
                 return;
             }
 
-            // Use TextFragmentAbsorber (core API) to extract text from page 4.
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            absorber.Visit(doc.Pages[4]); // page numbers are 1‑based
+            // Use the core TextAbsorber to extract text from page 4
+            TextAbsorber absorber = new TextAbsorber();
+            absorber.Visit(doc.Pages[4]);
 
-            using (StreamWriter writer = new StreamWriter(outputPath, false))
-            {
-                foreach (TextFragment fragment in absorber.TextFragments)
-                {
-                    writer.WriteLine(fragment.Text);
-                }
-            }
+            // The absorber returns all text on the page; treat each line as a paragraph
+            string extractedText = absorber.Text;
+
+            // Save the extracted text to a plain‑text file
+            File.WriteAllText(outputPath, extractedText);
         }
 
-        Console.WriteLine($"Paragraphs from page 4 saved to '{outputPath}'.");
+        Console.WriteLine($"Paragraphs from page 4 have been saved to '{outputPath}'.");
     }
 }

@@ -1,9 +1,7 @@
-// Extract Text from a Specific Rectangle (Logo Area) in PDF
+// Load PDF, define Rectangle covering logo area, enable LimitToPageBounds, extract logo-related
+// text with TextAbsorber, and save to output.txt.
 //
-// Demonstrates loading a PDF, defining a rectangle that covers a logo area, limiting text
-// extraction to that region using TextAbsorber, and saving the result to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,42 +12,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        using (Document doc = new Document(inputPath))
         {
-            // Define the rectangle that covers the logo area (coordinates in points)
-            // Adjust llx, lly, urx, ury as needed for the specific PDF
-            Aspose.Pdf.Rectangle logoRect = new Aspose.Pdf.Rectangle(
-                llx: 50,   // lower‑left X
-                lly: 750,  // lower‑left Y
-                urx: 200,  // upper‑right X
-                ury: 800   // upper‑right Y
-            );
+            // Access the first page (Aspose.Pdf uses 1‑based indexing)
+            Page page = doc.Pages[1];
 
-            // Configure the TextAbsorber to limit extraction to the defined rectangle
+            // Define the rectangle that covers the logo area (llx, lly, urx, ury)
+            Aspose.Pdf.Rectangle logoRect = new Aspose.Pdf.Rectangle(50, 700, 200, 800);
+
+            // Create a TextAbsorber to extract text
             TextAbsorber absorber = new TextAbsorber();
-            absorber.TextSearchOptions = new TextSearchOptions(logoRect);
 
-            // Apply the absorber to the first page (1‑based indexing)
-            Page firstPage = doc.Pages[1];
-            firstPage.Accept(absorber);
+            // Configure extraction options: limit extraction to the rectangle and stay within page bounds
+            absorber.TextSearchOptions = new TextSearchOptions(logoRect)
+            {
+                LimitToPageBounds = true
+            };
+
+            // Apply the absorber to the specific page
+            page.Accept(absorber);
 
             // Retrieve the extracted text
             string extractedText = absorber.Text ?? string.Empty;
 
-            // Save the extracted text to a plain‑text file
-            File.WriteAllText(outputTxtPath, extractedText);
+            // Write the extracted text to a plain‑text file
+            File.WriteAllText(outputPath, extractedText);
         }
 
-        Console.WriteLine($"Logo text extracted to '{outputTxtPath}'.");
+        Console.WriteLine($"Logo text extracted to '{outputPath}'.");
     }
 }

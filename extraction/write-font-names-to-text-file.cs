@@ -1,40 +1,52 @@
-// Write Font Names to a Text File
+// Extract Font Names from PDF and Save to Text File
 //
-// Demonstrates how to iterate over an Aspose.Pdf.Text.Font array and write each font's FontName to
-// a text file using a StreamWriter.
+// Loads a PDF document, retrieves all embedded fonts using Aspose.Pdf, and writes each font's name
+// to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Collections.Generic;
+using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        // Obtain the array of fonts (replace this placeholder with actual logic)
-        Aspose.Pdf.Text.Font[] fonts = GetFonts();
-
+        const string inputPath = "input.pdf";
         const string outputPath = "FontNames.txt";
 
-        // Ensure the StreamWriter is disposed properly
-        using (StreamWriter writer = new StreamWriter(outputPath, false))
+        // Verify the input PDF exists
+        if (!File.Exists(inputPath))
         {
-            // Iterate through each Font and write its FontName to the file
-            foreach (Aspose.Pdf.Text.Font font in fonts)
+            Console.Error.WriteLine($"File not found: {inputPath}");
+            return;
+        }
+
+        // Load the PDF document using the core Aspose.Pdf API
+        using (var doc = new Document(inputPath))
+        {
+            // Retrieve all fonts via FontUtilities (Document.Fonts does not exist)
+            Font[] fonts = doc.FontUtilities.GetAllFonts();
+
+            // Prepare a list to hold the font names
+            List<string> fontNames = new List<string>();
+
+            // Iterate through the fonts collection; each item is Aspose.Pdf.Text.Font
+            foreach (var font in fonts)
             {
-                writer.WriteLine(font.FontName);
+                if (!string.IsNullOrEmpty(font.FontName))
+                {
+                    fontNames.Add(font.FontName);
+                }
             }
+
+            // Write all font names to the output text file
+            File.WriteAllLines(outputPath, fontNames);
         }
 
         Console.WriteLine($"Font names have been written to '{outputPath}'.");
-    }
-
-    // Placeholder method – replace with real code that returns the Font array
-    static Aspose.Pdf.Text.Font[] GetFonts()
-    {
-        // Example: return an empty array; implement actual retrieval as needed
-        return new Aspose.Pdf.Text.Font[0];
     }
 }

@@ -1,50 +1,56 @@
 // Extract PDF Form Fields and First Stamp Text to JSON
 //
 // Loads a PDF, extracts all form field names and values, retrieves the text of the first stamp
-// annotation, and writes the combined data to a JSON report file.
+// annotation, and writes the combined information to a JSON report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Forms;
 
 class Program
 {
+    // Simple DTO for JSON serialization
+    private class FormFieldInfo
+    {
+        public string Name { get; set; }
+        public string Value { get; set; }
+    }
+
+    private class Report
+    {
+        public List<FormFieldInfo> FormFields { get; set; }
+        public string FirstStampText { get; set; }
+    }
+
     static void Main()
     {
-        const string inputPath = "FormF.pdf";
-        const string outputPath = "FormF_report.json";
+        const string inputPdfPath = "FormF.pdf";
+        const string outputJsonPath = "FormF_report.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
             // Extract form fields
-            var formFields = new List<Dictionary<string, string>>();
-            if (doc.Form != null && doc.Form.Fields != null)
+            var fields = new List<FormFieldInfo>();
+            foreach (var field in doc.Form.Fields)
             {
-                foreach (Field field in doc.Form.Fields)
-                {
-                    var entry = new Dictionary<string, string>
-                    {
-                        ["Name"] = field.Name,
-                        ["Value"] = field.Value?.ToString() ?? string.Empty
-                    };
-                    formFields.Add(entry);
-                }
+                // Some field types may not have a direct string value; use ToString() as fallback
+                string value = field.Value?.ToString() ?? string.Empty;
+                fields.Add(new FormFieldInfo { Name = field.FullName, Value = value });
             }
 
-            // Extract the text of the first stamp annotation
+            // Extract the text of the first Stamp annotation encountered
             string firstStampText = null;
             for (int i = 1; i <= doc.Pages.Count; i++) // 1‑based page indexing
             {
@@ -53,8 +59,8 @@ class Program
                 {
                     if (annot is StampAnnotation stamp)
                     {
-                        // Stamp text may be stored in Title or Contents
-                        firstStampText = stamp.Title ?? stamp.Contents;
+                        // The textual content of a stamp is stored in the Contents property
+                        firstStampText = stamp.Contents;
                         break;
                     }
                 }
@@ -62,20 +68,19 @@ class Program
                     break;
             }
 
-            // Build the report object
-            var report = new
-            {
-                FormFields = formFields,
+            // Prepare the report object
+            Report report = new Report {
+                FormFields = fields,
                 FirstStampText = firstStampText ?? string.Empty
             };
 
-            // Serialize to JSON with indentation
-            string json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
+            // Serialize to JSON with indentation for readability
+            JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+            string json = JsonSerializer.Serialize(report, jsonOptions);
 
             // Write JSON to file
-            File.WriteAllText(outputPath, json);
+            File.WriteAllText(outputJsonPath, json);
+            Console.WriteLine($"Report generated: {outputJsonPath}");
         }
-
-        Console.WriteLine($"Report generated: {outputPath}");
     }
 }

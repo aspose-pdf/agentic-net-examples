@@ -1,9 +1,9 @@
-// Extract PDF Page to Single SVG using SvgExtractor
+// Extract PDF Page to Single SVG
 //
-// Demonstrates how to extract a specific PDF page (page 24) to a single SVG file using Aspose.Pdf's
-// SvgExtractor with sub‑path extraction disabled.
+// Shows how to extract page 24 of a PDF into one SVG file using Aspose.Pdf's SvgExtractor with
+// sub‑path splitting disabled.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,39 +14,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";   // source PDF
-        const string outputSvgPath = "page24.svg"; // destination SVG
-        const int    pageNumber    = 24;           // page to extract (1‑based)
+        const string inputPdf = "input.pdf";
+        const string outputSvg = "page24.svg";
+        const int pageNumber = 24;
 
-        // Verify the input file exists
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document using the core API
-        var doc = new Document(inputPdfPath);
-
-        // Validate the requested page number
-        if (pageNumber < 1 || pageNumber > doc.Pages.Count)
+        // Load the PDF document
+        using (var doc = new Document(inputPdf))
         {
-            Console.Error.WriteLine($"Page {pageNumber} is out of range. Document contains {doc.Pages.Count} pages.");
-            return;
+            // Verify that the requested page exists (1‑based indexing)
+            if (pageNumber < 1 || pageNumber > doc.Pages.Count)
+            {
+                Console.Error.WriteLine($"Page {pageNumber} is out of range. Document has {doc.Pages.Count} pages.");
+                return;
+            }
+
+            // Get the target page
+            Page page = doc.Pages[pageNumber];
+
+            // Configure SVG extraction – single file, no sub‑path splitting
+            var options = new SvgExtractionOptions { ExtractEverySubPathToSvg = false };
+            var extractor = new SvgExtractor(options);
+
+            // SVG extraction uses GDI internally, so it only works on Windows platforms
+            if (OperatingSystem.IsWindows())
+            {
+                extractor.Extract(page, outputSvg);
+                Console.WriteLine($"SVG extracted to '{outputSvg}'.");
+            }
+            else
+            {
+                Console.Error.WriteLine("SVG extraction is only supported on Windows platforms.");
+            }
         }
-
-        // Configure SVG extraction – do NOT create a separate SVG for each sub‑path
-        var options = new SvgExtractionOptions
-        {
-            ExtractEverySubPathToSvg = false
-        };
-
-        // Initialise the extractor with the options (SvgExtractor lives in Aspose.Pdf.Vector)
-        var extractor = new SvgExtractor(options);
-
-        // Extract the specified page to a single SVG file
-        extractor.Extract(doc.Pages[pageNumber], outputSvgPath);
-
-        Console.WriteLine($"Page {pageNumber} extracted to SVG: {outputSvgPath}");
     }
 }

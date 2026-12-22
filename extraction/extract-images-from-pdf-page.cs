@@ -1,59 +1,62 @@
 // Extract Images from PDF Page and Save as JPEG
 //
-// Loads a PDF, extracts every image embedded on the second page, and writes each one to a JPEG file
-// with sequentially indexed filenames.
+// Loads a PDF, extracts every image found on the second page, and saves each image as a JPEG file
+// with sequential filenames.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using System.Drawing.Imaging;
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "ExtractedImages";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "ExtractedImages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // Load PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Page indexing is 1‑based; page 2 is at index 2
-            if (doc.Pages.Count < 2)
+            // Page indexing in Aspose.Pdf is 1‑based; page 2 is accessed with index 2
+            if (pdfDoc.Pages.Count < 2)
             {
                 Console.Error.WriteLine("The document has fewer than 2 pages.");
                 return;
             }
 
-            Page pageTwo = doc.Pages[2];
+            Page pageTwo = pdfDoc.Pages[2];
 
             int imageIndex = 1;
-            // Iterate over the image resources of page two
+            // Iterate over the image collection; it yields XImage objects directly
             foreach (XImage img in pageTwo.Resources.Images)
             {
-                string outPath = Path.Combine(outputDir, $"image_{imageIndex}.jpg");
-                // Save the embedded image as JPEG using System.Drawing.Imaging.ImageFormat
-                using (FileStream fs = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                // Build a filename like "image_1.jpg", "image_2.jpg", etc.
+                string outputPath = Path.Combine(outputFolder, $"image_{imageIndex}.jpg");
+
+                // Save the image as JPEG using a FileStream and System.Drawing.Imaging.ImageFormat
+                using (FileStream fs = File.Create(outputPath))
                 {
                     img.Save(fs, ImageFormat.Jpeg);
                 }
-                Console.WriteLine($"Saved image {imageIndex} to {outPath}");
+
+                Console.WriteLine($"Saved image {imageIndex} to '{outputPath}'");
                 imageIndex++;
             }
 
             if (imageIndex == 1)
-                Console.WriteLine("No images found on page 2.");
+                Console.WriteLine("No images were found on page 2.");
         }
     }
 }

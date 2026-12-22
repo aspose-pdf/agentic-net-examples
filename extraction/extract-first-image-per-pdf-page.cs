@@ -1,66 +1,59 @@
-// Extract First Image from Each PDF Page and Save as JPEG
+// Extract First Image from Each PDF Page
 //
-// Loads a PDF, iterates through its pages, extracts the first image found on each page, and saves
-// each image as a JPEG file in a designated output folder.
+// Loads a PDF document, iterates through its pages, extracts the first image found on each page,
+// and saves it as a JPEG file in an output folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
 using Aspose.Pdf;
+using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "ExtractedImages";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "ExtractedImages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        // Ensure the output folder exists
+        Directory.CreateDirectory(outputDir);
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            // Aspose.Pdf uses 1‑based page indexing
+            for (int i = 1; i <= doc.Pages.Count; i++)
             {
-                // Pages are 1‑based in Aspose.Pdf
-                for (int pageIndex = 1; pageIndex <= pdfDoc.Pages.Count; pageIndex++)
+                Page page = doc.Pages[i];
+                bool saved = false;
+
+                // Iterate the image collection; it yields XImage objects directly
+                foreach (XImage img in page.Resources.Images)
                 {
-                    Page page = pdfDoc.Pages[pageIndex];
-                    bool imageSaved = false;
-
-                    // Iterate over the image collection (not a dictionary)
-                    foreach (XImage img in page.Resources.Images)
+                    string outPath = Path.Combine(outputDir, $"Page_{i}_Image.jpg");
+                    // XImage.Save expects a Stream, not a file path
+                    using (FileStream fs = new FileStream(outPath, FileMode.Create, FileAccess.Write))
                     {
-                        // Save the first image of the page as JPEG using a FileStream
-                        string outputPath = Path.Combine(outputFolder, $"Page_{pageIndex}_Image.jpg");
-                        using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-                        {
-                            img.Save(fs, ImageFormat.Jpeg);
-                        }
-                        Console.WriteLine($"Saved image from page {pageIndex} to '{outputPath}'.");
-                        imageSaved = true;
-                        break; // Only the first image per page is required
+                        img.Save(fs, ImageFormat.Jpeg);
                     }
+                    Console.WriteLine($"Saved image from page {i} to {outPath}");
+                    saved = true;
+                    break; // Only the first image per page
+                }
 
-                    if (!imageSaved)
-                    {
-                        Console.WriteLine($"No images found on page {pageIndex}.");
-                    }
+                if (!saved)
+                {
+                    Console.WriteLine($"No images found on page {i}");
                 }
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
         }
     }
 }

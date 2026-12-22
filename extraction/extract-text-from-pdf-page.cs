@@ -1,9 +1,6 @@
-// Extract Text from a Specific PDF Page
+// Load PDF, extract text from page 5 using TextAbsorber, and write to output.txt.
 //
-// Loads a PDF, extracts the text from page 5 using Aspose.Pdf's TextAbsorber, and writes the result
-// to an output text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -36,19 +33,16 @@ class Program
             // Create a TextAbsorber to extract text
             TextAbsorber absorber = new TextAbsorber();
 
-            // Accept the absorber on page 5 only
+            // Extract text from page 5 only
             pdfDoc.Pages[5].Accept(absorber);
 
-            // Retrieve the extracted text
+            // Get the extracted text
             string extractedText = absorber.Text ?? string.Empty;
 
             // Write the text to the output file
-            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
-            {
-                writer.Write(extractedText);
-            }
-
-            Console.WriteLine($"Text from page 5 saved to '{outputTxtPath}'.");
+            File.WriteAllText(outputTxtPath, extractedText);
         }
+
+        Console.WriteLine($"Text from page 5 has been written to '{outputTxtPath}'.");
     }
 }

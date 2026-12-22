@@ -1,9 +1,9 @@
-// Extract Text from Specific PDF Pages and Save to Text File
+// Extract Text from Specific PDF Pages and Save to File
 //
-// Loads a PDF, extracts the text from pages 23 and 24 using Aspose.Pdf's TextAbsorber, merges the
-// content, and writes it to an output text file.
+// Loads a PDF, extracts all text fragments from pages 23 and 24 using Aspose.Pdf's
+// TextFragmentAbsorber, merges the content, and writes it to a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,43 +15,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document with deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // StringBuilder to accumulate text from pages 23 and 24
-            StringBuilder mergedText = new StringBuilder();
+            // Pages we are interested in (1‑based indexing)
+            int[] targetPages = new int[] { 23, 24 };
 
-            // Pages are 1‑based; iterate over the required pages
-            for (int pageNumber = 23; pageNumber <= 24; pageNumber++)
+            StringBuilder sb = new StringBuilder();
+
+            foreach (int pageNumber in targetPages)
             {
-                // Ensure the page exists
-                if (pageNumber > pdfDoc.Pages.Count)
-                {
-                    Console.Error.WriteLine($"Page {pageNumber} does not exist in the document.");
+                // Guard against documents that have fewer pages than expected
+                if (pageNumber < 1 || pageNumber > doc.Pages.Count)
                     continue;
+
+                // Use TextFragmentAbsorber to collect all text fragments on the page
+                TextFragmentAbsorber absorber = new TextFragmentAbsorber();
+                doc.Pages[pageNumber].Accept(absorber);
+
+                foreach (TextFragment fragment in absorber.TextFragments)
+                {
+                    sb.AppendLine(fragment.Text);
                 }
-
-                // Use TextAbsorber (core API) to extract the page's text
-                TextAbsorber absorber = new TextAbsorber();
-                absorber.Visit(pdfDoc.Pages[pageNumber]);
-
-                // Append the extracted text (preserves line breaks) to the builder
-                mergedText.AppendLine(absorber.Text);
             }
 
-            // Write the merged text to a plain‑text file
-            File.WriteAllText(outputTxtPath, mergedText.ToString());
-
-            Console.WriteLine($"Extracted text saved to '{outputTxtPath}'.");
+            // Save the merged text to a plain‑text file
+            File.WriteAllText(outputPath, sb.ToString());
         }
+
+        Console.WriteLine($"Paragraphs from pages 23‑24 saved to '{outputPath}'.");
     }
 }

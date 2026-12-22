@@ -1,9 +1,9 @@
-// Count Extracted Images from PDF and Write to Text File
+// Count Extracted Images from PDF
 //
 // Loads a PDF with Aspose.Pdf, iterates through each page to count embedded images, and writes the
-// total count to a text file.
+// total count to a text file. The code also shows how to save each image if needed.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,38 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "image_count.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "image_count.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        int imageCount = 0;
-
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
+            int imageCount = 0;
+
             // Iterate over all pages (1‑based indexing)
-            foreach (Page page in doc.Pages)
+            for (int i = 1; i <= doc.Pages.Count; i++)
             {
-                // Iterate over the image collection; XImageCollection is not a dictionary
+                Page page = doc.Pages[i];
+
+                // XImageCollection is not a dictionary; iterate directly
                 foreach (XImage img in page.Resources.Images)
                 {
                     imageCount++;
-                    // Example: save each image if needed
-                    // img.Save($"image_{imageCount}.png");
+                    // If you need to save each image, uncomment the following lines:
+                    // string imgPath = $"image_page{i}_{imageCount}.png";
+                    // img.Save(imgPath);
                 }
             }
-        }
 
-        // Write the total count to a text file
-        File.WriteAllText(outputTxt, $"Extracted images count: {imageCount}");
-        Console.WriteLine($"Image count written to {outputTxt}");
+            // Write the count to a text file
+            File.WriteAllText(outputTxtPath, $"Extracted image count: {imageCount}");
+            Console.WriteLine($"Image count written to '{outputTxtPath}'.");
+        }
     }
 }

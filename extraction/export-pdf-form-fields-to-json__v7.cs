@@ -1,16 +1,16 @@
 // Export PDF Form Fields to JSON
 //
-// Loads a PDF document, iterates through all form fields, and writes each field's partial name and
+// Loads a PDF document, iterates through all form fields, and writes each field's PartialName and
 // value to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms;
+using Aspose.Pdf.Forms; // Added to resolve the Field type
 
 class Program
 {
@@ -29,16 +29,19 @@ class Program
         using (Document doc = new Document(inputPdfPath))
         {
             // Prepare a list to hold field name/value pairs
-            var fieldData = new List<Dictionary<string, object>>();
+            var fieldData = new List<Dictionary<string, string>>();
 
             // Enumerate all form fields in the document
             foreach (Field field in doc.Form)
             {
-                // Some fields may have null values; handle gracefully
-                var entry = new Dictionary<string, object>
+                // Some fields may have null values; convert to empty string for JSON safety
+                string value = field.Value?.ToString() ?? string.Empty;
+
+                // Store the PartialName and its corresponding value
+                var entry = new Dictionary<string, string>
                 {
                     { "PartialName", field.PartialName },
-                    { "Value", field.Value ?? string.Empty }
+                    { "Value", value }
                 };
                 fieldData.Add(entry);
             }

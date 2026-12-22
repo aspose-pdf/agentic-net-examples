@@ -1,9 +1,9 @@
-// Extract Text from Specific PDF Pages Using TextAbsorber
+// Extract Text from Specific PDF Pages
 //
-// Demonstrates loading a PDF with Aspose.Pdf, extracting the text from pages 14‑16 using
+// Demonstrates loading a PDF with Aspose.Pdf, extracting text from pages 14 to 16 using
 // TextAbsorber, and saving the combined result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,43 +14,34 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal.
-        using (Document doc = new Document(inputPdfPath))
+        // Load the PDF document with deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 16 pages.
-            if (doc.Pages.Count < 16)
-            {
-                Console.Error.WriteLine("Document does not contain pages 14‑16.");
-                return;
-            }
-
-            // TextAbsorber extracts text from pages.
+            // TextAbsorber collects extracted text
             TextAbsorber absorber = new TextAbsorber();
-            // Optional: set extraction options (e.g., pure text without formatting).
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
 
-            // Extract text from pages 14, 15, and 16 (1‑based indexing).
-            for (int i = 14; i <= 16; i++)
+            // Extract text from pages 14 to 16 (1‑based indexing)
+            for (int pageNum = 14; pageNum <= 16 && pageNum <= doc.Pages.Count; pageNum++)
             {
-                doc.Pages[i].Accept(absorber);
+                doc.Pages[pageNum].Accept(absorber);
             }
 
-            // Combined text from the selected pages.
-            string combinedText = absorber.Text ?? string.Empty;
+            // Combine the extracted text
+            string extractedText = absorber.Text ?? string.Empty;
 
-            // Write the result to the output text file.
-            File.WriteAllText(outputTxtPath, combinedText);
+            // Write the combined result to a text file
+            File.WriteAllText(outputPath, extractedText);
         }
 
-        Console.WriteLine($"Extracted text saved to '{outputTxtPath}'.");
+        Console.WriteLine($"Extracted text saved to '{outputPath}'.");
     }
 }

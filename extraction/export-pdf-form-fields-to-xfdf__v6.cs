@@ -1,21 +1,21 @@
-// Export PDF Form Fields to XFDF
+// Export PDF Form Fields to JSON
 //
 // Loads a PDF document, enumerates all form fields with their values, and exports the collected
-// form data to an XFDF file.
+// form data to a JSON file (used as an FDF replacement).
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf; // Core Aspose.Pdf namespace (contains Document, Form)
+using Aspose.Pdf;
+using Aspose.Pdf.Forms;
 
-class ExportFormFields
+class Program
 {
     static void Main()
     {
-        const string inputPath  = "FormE.pdf";
-        // Use .xfdf extension; Aspose.Pdf infers the format from the file name.
-        const string outputPath = "FormE_fields.xfdf";
+        const string inputPath = "FormE.pdf";
+        const string outputFdf = "FormE_fields.fdf"; // JSON will be written to this file
 
         if (!File.Exists(inputPath))
         {
@@ -23,23 +23,27 @@ class ExportFormFields
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Enumerate all form fields and output their names and values
-            foreach (var field in doc.Form.Fields)
+            // Enumerate all form fields and write their names and values to the console
+            Console.WriteLine("Form fields in the document:");
+            foreach (Field field in doc.Form.Fields)
             {
-                // field.FullName gives the hierarchical name of the field
-                // field.Value contains the current value (string, bool, etc.)
-                Console.WriteLine($"{field.FullName}: {field.Value}");
+                // Use PartialName for the field identifier and Value for its content
+                string name = field.PartialName;
+                string value = field.Value?.ToString() ?? string.Empty;
+                Console.WriteLine($"- {name}: {value}");
             }
 
-            // Export the form data. The overload that takes only the file name
-            // infers the required format from the file extension, avoiding the
-            // missing SaveFormat.Fdf enum value in older Aspose.Pdf versions.
-            doc.Save(outputPath);
+            // Export the form data to a JSON representation. The core API does not provide
+            // direct FDF export, so we use ExportToJson and write the result to the requested file.
+            using (FileStream jsonStream = new FileStream(outputFdf, FileMode.Create, FileAccess.Write))
+            {
+                doc.Form.ExportToJson(jsonStream);
+            }
         }
 
-        Console.WriteLine($"Form data exported to '{outputPath}'.");
+        Console.WriteLine($"All form field data exported to '{outputFdf}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Extract Wide-Column Text from Page 22 with High Scale Factor
+// Extract Text from Page 22 with High Scale Factor
 //
-// Demonstrates loading a PDF, configuring TextExtractionOptions with a ScaleFactor of 10,
-// extracting wide‑column text from a specific page, and saving the result to a text file.
+// Loads a PDF, sets TextAbsorber's ScaleFactor to 10 for higher extraction accuracy, extracts text
+// from page 22, and writes the result to a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,6 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.txt";
-        const int pageNumber = 22; // 1‑based index
 
         if (!File.Exists(inputPath))
         {
@@ -24,30 +23,37 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document with deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Configure extraction options: high scale factor and wide‑column mode.
-            // The wide‑column mode is the default behaviour when the column extraction mode
-            // is not explicitly set, so we only need to set the ScaleFactor.
+            // Verify the document has at least 22 pages (1‑based indexing)
+            if (pdfDoc.Pages.Count < 22)
+            {
+                Console.Error.WriteLine("Document contains fewer than 22 pages.");
+                return;
+            }
+
+            // Create TextExtractionOptions – the constructor now requires a formatting mode
             var extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
             {
+                // Increase scale factor for higher accuracy (10x)
                 ScaleFactor = 10
+                // Note: Column layout handling (e.g., Wide) is not available in this API version.
             };
 
-            // Prepare a TextAbsorber with the custom extraction options
-            TextAbsorber absorber = new TextAbsorber { ExtractionOptions = extractionOptions };
+            // Create a TextAbsorber and assign the configured extraction options
+            TextAbsorber absorber = new TextAbsorber
+            {
+                ExtractionOptions = extractionOptions
+            };
 
-            // Apply the absorber to the specific page (page 22)
-            doc.Pages[pageNumber].Accept(absorber);
+            // Extract text from page 22 only
+            pdfDoc.Pages[22].Accept(absorber);
 
-            // Retrieve the extracted text
-            string extractedText = absorber.Text ?? string.Empty;
-
-            // Save the text to a plain‑text file
-            File.WriteAllText(outputPath, extractedText);
+            // Save the extracted text to a plain‑text file
+            File.WriteAllText(outputPath, absorber.Text);
         }
 
-        Console.WriteLine($"Text from page {pageNumber} saved to '{outputPath}'.");
+        Console.WriteLine($"Extracted text from page 22 saved to '{outputPath}'.");
     }
 }

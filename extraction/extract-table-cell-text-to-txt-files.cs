@@ -1,9 +1,9 @@
-// Extract Table Cell Text to Individual TXT Files
+// Extract Table Cell Text to Individual Files
 //
-// Loads a tagged PDF, finds all tables, extracts the visible text from each header and data cell,
-// and saves each cell's content to a separate .txt file named by table and cell index.
+// Loads a PDF, navigates its tagged structure to locate tables, extracts each cell's text, and
+// saves the text into separate TXT files named by table and cell index.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,72 +15,72 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputDir  = "TableCells";
+        const string inputPdf  = "input.pdf";
+        const string outputDir = "TableCells";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure output directory exists
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Access the tagged content (required to work with logical structure)
+            ITaggedContent taggedContent = doc.TaggedContent;
+
+            // Find all table elements in the document (recursive search)
+            var tables = taggedContent.RootElement.FindElements<TableElement>(true);
+
+            int tableIndex = 1;
+            foreach (TableElement table in tables)
             {
-                // Access tagged content (document must be tagged)
-                ITaggedContent taggedContent = doc.TaggedContent;
+                int cellIndex = 1; // Reset cell counter for each table
 
-                // Root of the logical structure tree
-                StructureElement root = taggedContent.RootElement;
-
-                // Find all tables in the document (recursive search)
-                var tables = root.FindElements<TableElement>(true);
-
-                int tableIndex = 1;
-                foreach (TableElement table in tables)
+                // Iterate over possible table sections: THead, TBody, TFoot
+                foreach (Element section in table.ChildElements)
                 {
-                    // Collect all header (TH) and data (TD) cells within the current table
-                    var headerCells = table.FindElements<TableTHElement>(true);
-                    var dataCells   = table.FindElements<TableTDElement>(true);
-
-                    // Combine both collections for sequential processing
-                    var allCells = new System.Collections.Generic.List<StructureElement>();
-                    allCells.AddRange(headerCells);
-                    allCells.AddRange(dataCells);
-
-                    int cellIndex = 1;
-                    foreach (StructureElement cell in allCells)
+                    // Each section can contain rows (TableTRElement)
+                    if (section is TableTHeadElement ||
+                        section is TableTBodyElement ||
+                        section is TableTFootElement)
                     {
-                        // Retrieve the visible text of the cell; ActualText holds the content
-                        string cellText = cell.ActualText ?? string.Empty;
+                        foreach (Element rowElem in section.ChildElements)
+                        {
+                            if (rowElem is TableTRElement row)
+                            {
+                                // Cells are either TH (header) or TD (data) elements
+                                foreach (Element cellElem in row.ChildElements)
+                                {
+                                    string cellText = string.Empty;
 
-                        // Build a file name like Table1_Cell1.txt, Table1_Cell2.txt, etc.
-                        string fileName = $"Table{tableIndex}_Cell{cellIndex}.txt";
-                        string filePath = Path.Combine(outputDir, fileName);
+                                    if (cellElem is TableTHElement th)
+                                        cellText = th.ActualText ?? string.Empty;
+                                    else if (cellElem is TableTDElement td)
+                                        cellText = td.ActualText ?? string.Empty;
 
-                        // Write the cell text to the file (overwrites if exists)
-                        File.WriteAllText(filePath, cellText);
+                                    // Build a file name like Table_1_Cell_1.txt
+                                    string fileName = $"Table_{tableIndex}_Cell_{cellIndex}.txt";
+                                    string filePath = Path.Combine(outputDir, fileName);
 
-                        cellIndex++;
+                                    // Write the cell text to the file (creates/overwrites)
+                                    File.WriteAllText(filePath, cellText);
+
+                                    cellIndex++;
+                                }
+                            }
+                        }
                     }
-
-                    tableIndex++;
                 }
 
-                // No need for PreSave(); simply save the (unchanged) document if desired
-                // doc.Save("output.pdf");
+                tableIndex++;
             }
+        }
 
-            Console.WriteLine("Cell texts have been saved to individual TXT files.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Cell texts have been saved to folder: {outputDir}");
     }
 }

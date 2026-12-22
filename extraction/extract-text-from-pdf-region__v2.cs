@@ -1,9 +1,9 @@
-// Extract Text from a Specific PDF Region
+// Extract Text from a Specific PDF Page Region
 //
-// Demonstrates loading a PDF, defining a rectangle that covers the middle portion of a page,
-// limiting the search to page bounds, and extracting the text within that region using Aspose.Pdf.
+// Shows how to load a PDF, define a rectangle covering the middle of a page, limit text extraction
+// to that region using TextAbsorber with TextSearchOptions, and save the extracted text to a file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,41 +23,41 @@ class Program
             return;
         }
 
-        try
+        // Load PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
+            // Use 1‑based indexing to get the first page
+            Page page = doc.Pages[1];
+
+            // Determine page dimensions
+            double pageWidth = page.PageInfo.Width;
+            double pageHeight = page.PageInfo.Height;
+
+            // Define a rectangle covering the middle half of the page
+            double llx = pageWidth * 0.25; // lower‑left X
+            double lly = pageHeight * 0.25; // lower‑left Y
+            double urx = pageWidth * 0.75; // upper‑right X
+            double ury = pageHeight * 0.75; // upper‑right Y
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(llx, lly, urx, ury);
+
+            // Configure TextAbsorber to extract text only from the defined region
+            // 1. Set extraction options with a formatting mode (Pure = plain text)
+            var extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
+            // 2. Limit the search to the rectangle via TextSearchOptions
+            var absorber = new TextAbsorber
             {
-                // Use the first page to define the rectangle (middle section)
-                Page page = doc.Pages[1];
+                ExtractionOptions = extractionOptions,
+                TextSearchOptions = new TextSearchOptions(rect)
+            };
 
-                double llx = page.PageInfo.Width / 4;          // lower‑left X
-                double lly = page.PageInfo.Height / 4;         // lower‑left Y
-                double urx = page.PageInfo.Width * 3 / 4;      // upper‑right X
-                double ury = page.PageInfo.Height * 3 / 4;     // upper‑right Y
+            // Apply absorber to the page
+            page.Accept(absorber);
+            string extractedText = absorber.Text;
 
-                // Coordinate‑box rectangle (Aspose.Pdf.Rectangle)
-                Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(llx, lly, urx, ury);
-
-                // Set up the TextFragmentAbsorber with region limits
-                TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-                absorber.TextSearchOptions.Rectangle = rect;
-                absorber.TextSearchOptions.LimitToPageBounds = true;
-
-                // Extract text from the defined region of the page
-                page.Accept(absorber);
-
-                string extractedText = absorber.Text ?? string.Empty;
-
-                // Save extracted text to a file
-                File.WriteAllText(outputPath, extractedText);
-            }
-
-            Console.WriteLine($"Extracted text saved to '{outputPath}'.");
+            // Write the extracted text to a plain‑text file
+            File.WriteAllText(outputPath, extractedText);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Extracted text saved to '{outputPath}'.");
     }
 }

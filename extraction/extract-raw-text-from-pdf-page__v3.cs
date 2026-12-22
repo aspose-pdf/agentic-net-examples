@@ -1,12 +1,13 @@
-// Extract Raw Text from a Specific PDF Page
+// Extract Raw Content from PDF Page 17
 //
-// Demonstrates loading a PDF, selecting page 17, and extracting its raw text content using
-// Aspose.Pdf's TextAbsorber in Raw formatting mode, then saving the result to a text file.
+// Demonstrates loading a PDF, accessing page 17, and extracting its raw content stream using
+// Aspose.Pdf's TextAbsorber in Raw formatting mode, then saving it to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -23,38 +24,30 @@ class Program
             return;
         }
 
-        try
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
+            // Verify the document has at least 17 pages (1‑based indexing)
+            if (doc.Pages.Count < 17)
             {
-                // Verify that page 17 exists (Aspose.Pdf uses 1‑based indexing)
-                if (doc.Pages.Count < 17)
-                {
-                    Console.Error.WriteLine("The document contains fewer than 17 pages.");
-                    return;
-                }
-
-                // Get page 17
-                Page page = doc.Pages[17];
-
-                // Configure extraction to Raw mode
-                TextExtractionOptions options = new TextExtractionOptions(
-                    TextExtractionOptions.TextFormattingMode.Raw);
-
-                // Use TextAbsorber to extract the raw content
-                TextAbsorber absorber = new TextAbsorber(options);
-                absorber.Visit(page);
-                string rawContent = absorber.Text;
-
-                // Write the extracted raw content to a text file
-                File.WriteAllText(outputPath, rawContent ?? string.Empty);
-                Console.WriteLine($"Raw content extracted to '{outputPath}'.");
+                Console.Error.WriteLine("Document contains fewer than 17 pages.");
+                return;
             }
+
+            // Access page 17
+            Page page = doc.Pages[17];
+
+            // Use TextAbsorber with Raw formatting mode to get the unprocessed content stream
+            var absorber = new TextAbsorber();
+            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Raw);
+
+            // Extract raw content from the specific page
+            page.Accept(absorber);
+            string rawContent = absorber.Text;
+
+            // Write the extracted raw content to a text file (UTF‑8)
+            File.WriteAllText(outputPath, rawContent, Encoding.UTF8);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Raw content from page 17 saved to '{outputPath}'.");
     }
 }

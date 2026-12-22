@@ -1,13 +1,12 @@
-// Extract Wide Column Text from Page 9 with High ScaleFactor
+// Extract Text from Page 9 with Scale Factor
 //
-// Loads a PDF, sets TextAbsorber.ExtractionOptions.ScaleFactor to 10 for high‑resolution
-// extraction, extracts text from page 9 (wide‑column layout), and saves the result to a text file.
+// Demonstrates loading a PDF, configuring TextExtractionOptions with a ScaleFactor of 10,
+// extracting text from the ninth page, and saving the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
 class Program
@@ -23,32 +22,43 @@ class Program
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Verify that page 9 exists (Aspose.Pdf uses 1‑based indexing)
-            if (doc.Pages.Count < 9)
+            // Load the PDF document
+            using (Aspose.Pdf.Document doc = new Aspose.Pdf.Document(inputPath))
             {
-                Console.Error.WriteLine("The document contains fewer than 9 pages.");
-                return;
+                // Configure extraction options with required formatting mode
+                Aspose.Pdf.Text.TextExtractionOptions extractionOptions =
+                    new Aspose.Pdf.Text.TextExtractionOptions(
+                        Aspose.Pdf.Text.TextExtractionOptions.TextFormattingMode.Pure);
+
+                // Set the scale factor to 10
+                extractionOptions.ScaleFactor = 10;
+
+                // Create a TextAbsorber and assign the options
+                Aspose.Pdf.Text.TextAbsorber absorber = new Aspose.Pdf.Text.TextAbsorber();
+                absorber.ExtractionOptions = extractionOptions;
+
+                // Ensure the document has at least 9 pages (1‑based indexing)
+                if (doc.Pages.Count >= 9)
+                {
+                    // Extract text from page 9 only
+                    doc.Pages[9].Accept(absorber);
+                }
+                else
+                {
+                    Console.Error.WriteLine("The document contains fewer than 9 pages.");
+                    return;
+                }
+
+                // Save the extracted text to a .txt file
+                File.WriteAllText(outputPath, absorber.Text);
+                Console.WriteLine($"Extracted text saved to '{outputPath}'.");
             }
-
-            // Create a TextAbsorber for text extraction
-            TextAbsorber absorber = new TextAbsorber();
-
-            // Configure extraction options:
-            // - ScaleFactor = 10 for higher resolution extraction
-            // Note: In recent Aspose.Pdf versions the ColumnLayout property was removed.
-            //       The default layout handling works well for wide‑column PDFs, so we omit it.
-            absorber.ExtractionOptions.ScaleFactor = 10;
-
-            // Extract text from page 9 only
-            doc.Pages[9].Accept(absorber);
-
-            // Save the extracted text to a plain‑text file
-            File.WriteAllText(outputPath, absorber.Text);
         }
-
-        Console.WriteLine($"Extraction complete. Text saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

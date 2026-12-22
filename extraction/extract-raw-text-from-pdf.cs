@@ -1,9 +1,7 @@
-// Extract Raw Text from PDF Preserving Layout
+// Load PDF, process each page with TextDevice in Raw mode, preserve original formatting, and save
+// to output.txt.
 //
-// Demonstrates how to load a PDF with Aspose.Pdf, extract each page's text in raw formatting mode
-// to keep the original layout, and write the combined result to a UTF-8 text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,25 +22,19 @@ class Program
             return;
         }
 
-        var sb = new StringBuilder();
-
-        // Load PDF and ensure deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal.
         using (Document doc = new Document(inputPath))
         {
-            // Configure extraction to keep raw formatting (preserves original layout)
-            var extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Raw);
-
-            // Process each page individually to keep page order explicit
-            for (int i = 1; i <= doc.Pages.Count; i++)
-            {
-                var absorber = new TextAbsorber { ExtractionOptions = extractionOptions };
-                doc.Pages[i].Accept(absorber);
-                sb.Append(absorber.Text);
-            }
+            // Use TextAbsorber (core API) to extract text.
+            var absorber = new TextAbsorber();
+            // Preserve original formatting by using Raw mode.
+            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Raw);
+            // Process all pages.
+            doc.Pages.Accept(absorber);
+            // Write extracted text to the output file with UTF‑8 encoding.
+            File.WriteAllText(outputPath, absorber.Text, Encoding.UTF8);
         }
 
-        // Write the collected text to a plain‑text file using UTF‑8 encoding
-        File.WriteAllText(outputPath, sb.ToString(), Encoding.UTF8);
         Console.WriteLine($"Text extracted to '{outputPath}'.");
     }
 }

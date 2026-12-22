@@ -1,61 +1,55 @@
-// Extract Formatted Text from a Specific PDF Page
+// Extract Formatted Text from a Specific PDF Page (Pure Mode)
 //
-// Demonstrates loading a PDF, extracting pure formatted text from page 14 using TextAbsorber, and
-// saving the result to a text file.
+// The example loads a PDF, verifies that page 14 exists, extracts the page's text using
+// Aspose.Pdf's TextDevice in Pure formatting mode, and saves the result to a UTF-8 text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
+using Aspose.Pdf.Devices;
 using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "output.txt";
-        const int targetPageNumber = 14; // 1‑based index
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Ensure the requested page exists
-            if (targetPageNumber < 1 || targetPageNumber > doc.Pages.Count)
+            // Verify that page 14 exists (pages are 1‑based)
+            if (doc.Pages.Count < 14)
             {
-                Console.Error.WriteLine($"Page {targetPageNumber} is out of range. Document has {doc.Pages.Count} pages.");
+                Console.Error.WriteLine("Document has fewer than 14 pages.");
                 return;
             }
 
-            // Set up a TextAbsorber to extract formatted (pure) text from the specific page
-            TextAbsorber absorber = new TextAbsorber
-            {
-                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-            };
+            Page page = doc.Pages[14];
 
-            // Apply the absorber only to the desired page
-            doc.Pages[targetPageNumber].Accept(absorber);
+            // Set extraction options to Pure formatting mode
+            TextExtractionOptions options = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
 
-            // Retrieve the extracted text
-            string extractedText = absorber.Text ?? string.Empty;
+            // Create a TextDevice that writes UTF‑8 encoded text
+            TextDevice textDevice = new TextDevice(options, Encoding.UTF8);
 
-            // Write the result to the output file
-            try
+            // Process the page and write the result to the output file
+            using (FileStream fs = File.Create(outputPath))
             {
-                File.WriteAllText(outputTxt, extractedText);
-                Console.WriteLine($"Formatted text from page {targetPageNumber} written to '{outputTxt}'.");
-            }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine($"Failed to write output file: {ex.Message}");
+                textDevice.Process(page, fs);
             }
         }
+
+        Console.WriteLine($"Formatted text from page 14 saved to '{outputPath}'.");
     }
 }

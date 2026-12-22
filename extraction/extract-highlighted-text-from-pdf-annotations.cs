@@ -1,9 +1,10 @@
 // Extract Highlighted Text from PDF Annotations
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate over text markup annotations, retrieve the
-// highlighted text fragments, and write the combined text to a plain‑text file.
+// The example loads a PDF, iterates through its pages and annotations, extracts the text marked by
+// highlight (text markup) annotations using GetMarkedTextFragments, and saves the collected text to
+// a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,38 +26,37 @@ class Program
             return;
         }
 
-        // Accumulate highlighted text fragments
-        StringBuilder highlightedText = new StringBuilder();
-
-        // Load PDF with deterministic disposal
+        // Load the PDF document with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based
+            StringBuilder highlightedText = new StringBuilder();
+
+            // Pages are 1‑based in Aspose.Pdf
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
                 Page page = doc.Pages[i];
 
-                // Iterate all annotations on the page
-                foreach (Annotation annotation in page.Annotations)
+                // Iterate all annotations on the current page
+                foreach (Annotation annot in page.Annotations)
                 {
                     // Process only text markup annotations (e.g., highlights)
-                    if (annotation is TextMarkupAnnotation markup)
+                    if (annot is TextMarkupAnnotation textMarkup)
                     {
-                        // Retrieve the text fragments marked by this annotation
-                        TextFragmentCollection fragments = markup.GetMarkedTextFragments();
+                        // Retrieve the fragments of text that are marked by the annotation
+                        TextFragmentCollection fragments = textMarkup.GetMarkedTextFragments();
 
+                        // Collect the text from each fragment
                         foreach (TextFragment fragment in fragments)
                         {
-                            highlightedText.Append(fragment.Text);
-                            highlightedText.Append(' ');
+                            highlightedText.AppendLine(fragment.Text);
                         }
                     }
                 }
             }
-        }
 
-        // Save the collected highlighted text to a plain‑text file
-        File.WriteAllText(outputPath, highlightedText.ToString().Trim());
+            // Save the collected highlighted text to a plain‑text file
+            File.WriteAllText(outputPath, highlightedText.ToString());
+        }
 
         Console.WriteLine($"Highlighted text saved to '{outputPath}'.");
     }

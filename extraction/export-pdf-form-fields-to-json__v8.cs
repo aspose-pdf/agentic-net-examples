@@ -1,9 +1,9 @@
 // Export PDF Form Fields to JSON
 //
-// Loads a PDF form, enumerates all form fields with their values, and exports the complete form
-// data to a JSON file using Aspose.Pdf.
+// Loads a PDF document, enumerates all form fields, and exports the field names and values to a
+// JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPdf = "FormA.pdf";
-        const string outputJson = "FormA_fields.json"; // Core API exports to JSON, not FDF
+        const string outputJson = "FormA_fields.json"; // JSON is the supported export format without using Facades
 
         if (!File.Exists(inputPdf))
         {
@@ -23,22 +23,32 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        try
         {
-            // Enumerate all form fields and output their names and values
-            foreach (var field in doc.Form.Fields)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdf))
             {
-                Console.WriteLine($"Field: {field.FullName}, Value: {field.Value}");
-            }
+                // Enumerate all form fields and display their names and values
+                Console.WriteLine("Form fields in the document:");
+                foreach (var field in doc.Form?.Fields ?? Array.Empty<Field>())
+                {
+                    // field is of type Aspose.Pdf.Forms.Field (base class for all form fields)
+                    string name = field.FullName ?? field.Name ?? "<unnamed>";
+                    string value = field.Value?.ToString() ?? string.Empty;
+                    Console.WriteLine($"Name: {name}, Value: {value}");
+                }
 
-            // Export the complete form data to a JSON file (core API does not provide FDF export)
-            using (FileStream jsonStream = new FileStream(outputJson, FileMode.Create, FileAccess.Write))
-            {
-                doc.Form.ExportToJson(jsonStream);
+                // Export the collected field data to a JSON file (the core API supports JSON export)
+                using (FileStream jsonStream = new FileStream(outputJson, FileMode.Create, FileAccess.Write))
+                {
+                    doc.Form.ExportToJson(jsonStream);
+                }
+                Console.WriteLine($"Field data exported to '{outputJson}'.");
             }
         }
-
-        Console.WriteLine($"Form data exported to '{outputJson}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

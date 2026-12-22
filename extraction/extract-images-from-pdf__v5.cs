@@ -1,72 +1,63 @@
 // Extract Images from PDF and Save as PNG
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, use ImagePlacementAbsorber to
-// collect embedded images, and save each XImage to a PNG file.
+// Shows how to loop through PDF pages, retrieve embedded XImage objects from page resources, and
+// save each image to a PNG file using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Operators; // retained for reference only
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "ExtractedImages";
+        const string inputPdf = "input.pdf";
+        const string outputFolder = "ExtractedImages";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        try
+        // Document must be wrapped in a using block (lifecycle rule)
+        using (Document doc = new Document(inputPdf))
         {
-            // Load PDF document (wrapped in using for deterministic disposal)
-            using (Document doc = new Document(inputPath))
+            // Pages are 1‑based (global rule)
+            for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
             {
-                int savedImageCount = 0;
+                Page page = doc.Pages[pageIndex];
 
-                // Pages are 1‑based in Aspose.Pdf
-                for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber++)
+                // -----------------------------------------------------------------
+                // Image extraction – Aspose.Pdf does not expose an XObjects namespace.
+                // Images are available via page.Resources.Images (XImageCollection).
+                // Each XImage can be saved directly using its Save method.
+                // -----------------------------------------------------------------
+                foreach (XImage xImg in page.Resources.Images)
                 {
-                    Page page = doc.Pages[pageNumber];
+                    // Build a unique file name per page and image name
+                    string outPath = Path.Combine(
+                        outputFolder,
+                        $"page{pageIndex}_{xImg.Name}.png");
 
-                    // Use ImagePlacementAbsorber to collect images on the page
-                    ImagePlacementAbsorber absorber = new ImagePlacementAbsorber();
-                    page.Accept(absorber);
-
-                    foreach (ImagePlacement imgPlacement in absorber.ImagePlacements)
+                    // XImage.Save expects a Stream, not a file path.
+                    // Create the file stream, save the image, and let the using block close it.
+                    using (FileStream fs = File.Create(outPath))
                     {
-                        XImage xImg = imgPlacement.Image;
-                        if (xImg != null)
-                        {
-                            savedImageCount++;
-                            string outPath = Path.Combine(outputDir,
-                                $"page{pageNumber}_img{savedImageCount}.png");
-
-                            // XImage.Save expects a Stream, not a file path string
-                            using (FileStream fs = new FileStream(outPath, FileMode.Create, FileAccess.Write))
-                            {
-                                xImg.Save(fs);
-                            }
-                            Console.WriteLine($"Saved image: {outPath}");
-                        }
+                        xImg.Save(fs);
                     }
-                }
 
-                Console.WriteLine($"Extraction complete. Total images saved: {savedImageCount}");
+                    Console.WriteLine($"Saved image: {outPath}");
+                }
             }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine("Image extraction completed.");
     }
 }

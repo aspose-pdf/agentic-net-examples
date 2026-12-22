@@ -1,9 +1,9 @@
-// Count Tables in a Tagged PDF
+// Count Tables in a Tagged PDF and Save to Text File
 //
-// The example opens a PDF, checks for tagged content, finds all TableElement objects in the
-// structure tree, and writes the total count to a text file.
+// The example opens a PDF, checks if it is tagged, traverses the logical structure to find all
+// TableElement objects, and writes the total count to a TXT file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,41 +15,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "table_count.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "table_count.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Open the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        using (Document doc = new Document(inputPdf))
         {
-            int tableCount = 0;
-
-            // Check if the PDF is tagged by verifying TaggedContent is not null
-            if (doc.TaggedContent != null)
+            // Determine if the PDF is tagged by checking the TaggedContent property.
+            if (doc.TaggedContent == null)
             {
-                ITaggedContent tagged = doc.TaggedContent;
-                // Root element of the structure tree
-                StructureElement root = tagged.RootElement;
-
-                // Find all TableElement instances recursively
-                var tables = root.FindElements<TableElement>(true);
-                tableCount = tables.Count;
-            }
-            else
-            {
-                // No tagging => no structural tables detected
-                tableCount = 0;
+                File.WriteAllText(outputTxt, "0");
+                Console.WriteLine("Document is not tagged; table count set to 0.");
+                return;
             }
 
-            // Write the count to a text file
-            File.WriteAllText(outputTxtPath, tableCount.ToString());
-            Console.WriteLine($"Detected tables: {tableCount}");
-            Console.WriteLine($"Count written to: {outputTxtPath}");
+            ITaggedContent tagged = doc.TaggedContent;
+            StructureElement root = tagged.RootElement;
+
+            // Recursively find all TableElement objects in the structure tree.
+            var tables = root.FindElements<TableElement>(true);
+            int tableCount = tables.Count;
+
+            // Write the count to a text file.
+            File.WriteAllText(outputTxt, tableCount.ToString());
+            Console.WriteLine($"Detected tables: {tableCount}. Count written to {outputTxt}");
         }
     }
 }

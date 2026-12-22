@@ -1,9 +1,7 @@
-// Extract Footer Text from PDF
+// Load PDF, set TextSearchOptions.Rectangle to footer area, enable LimitToPageBounds, extract
+// footer text with TextAbsorber, and save to output.txt.
 //
-// Demonstrates how to load a PDF, define a footer rectangle, configure TextSearchOptions with
-// page‑bounds limits, and extract only the footer text using TextAbsorber.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,47 +12,46 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal.
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF inside a using block for deterministic disposal.
+        using (Document doc = new Document(inputPath))
         {
-            // Get dimensions of the first page (pages are 1‑based).
-            Page firstPage = pdfDoc.Pages[1];
-            double pageWidth = firstPage.PageInfo.Width;
-            double pageHeight = firstPage.PageInfo.Height;
+            // Assume all pages have the same size; obtain dimensions from the first page.
+            Page firstPage = doc.Pages[1];
+            double pageWidth  = firstPage.PageInfo.Width;
+            double footerHeight = 50; // Height of the footer region.
 
-            // Define a rectangle covering the footer area (e.g., bottom 50 points of each page).
-            // Rectangle constructor: lower‑left X, lower‑left Y, upper‑right X, upper‑right Y.
-            Aspose.Pdf.Rectangle footerRect = new Aspose.Pdf.Rectangle(0, 0, pageWidth, 50);
+            // Define the rectangle covering the footer area (bottom of the page).
+            Aspose.Pdf.Rectangle footerRect = new Aspose.Pdf.Rectangle(
+                llx: 0,
+                lly: 0,
+                urx: pageWidth,
+                ury: footerHeight);
 
-            // TextSearchOptions now requires a constructor argument (e.g., search in annotations).
-            TextSearchOptions searchOptions = new TextSearchOptions(true)
+            // Configure TextAbsorber to search only within the footer rectangle
+            // and to limit the search to page bounds.
+            TextAbsorber absorber = new TextAbsorber();
+            absorber.TextSearchOptions = new TextSearchOptions(true) // true => enable searching in annotations (required ctor argument)
             {
                 Rectangle = footerRect,
                 LimitToPageBounds = true
             };
 
-            // Configure TextAbsorber to search only within the footer rectangle and stay within page bounds.
-            TextAbsorber absorber = new TextAbsorber
-            {
-                TextSearchOptions = searchOptions
-            };
+            // Extract text from all pages using the configured absorber.
+            doc.Pages.Accept(absorber);
 
-            // Extract text from all pages respecting the rectangle settings.
-            pdfDoc.Pages.Accept(absorber);
-
-            // Write the extracted footer text to a plain text file.
-            File.WriteAllText(outputTxtPath, absorber.Text);
+            // Save the extracted footer text to a plain text file.
+            File.WriteAllText(outputPath, absorber.Text);
         }
 
-        Console.WriteLine($"Footer text extracted to '{outputTxtPath}'.");
+        Console.WriteLine($"Footer text extracted to '{outputPath}'.");
     }
 }

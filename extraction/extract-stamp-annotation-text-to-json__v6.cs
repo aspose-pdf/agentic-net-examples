@@ -1,9 +1,9 @@
 // Extract Stamp Annotation Text from PDF and Save as JSON
 //
-// Loads a PDF, finds the first StampAnnotation on the first page, extracts its text content, and
+// Loads a PDF, finds the first StampAnnotation on the first page, extracts its visible text, and
 // writes the text to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,55 +15,61 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "FormF.pdf";
-        const string jsonPath = "FormF_stamp.json";
+        const string inputPath  = "FormF.pdf";
+        const string outputPath = "FormF_stamp.json";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(pdfPath))
+            // Pages are 1‑based in Aspose.Pdf
+            if (doc.Pages.Count < 1)
             {
-                // Pages are 1‑based; get the first page
-                Page page = doc.Pages[1];
-
-                // Locate the first StampAnnotation on the page
-                StampAnnotation stamp = null;
-                foreach (Annotation annot in page.Annotations)
-                {
-                    if (annot is StampAnnotation sa)
-                    {
-                        stamp = sa;
-                        break;
-                    }
-                }
-
-                if (stamp == null)
-                {
-                    Console.Error.WriteLine("No StampAnnotation found on page 1.");
-                    return;
-                }
-
-                // Extract the annotation's text (Contents property)
-                string stampText = stamp.Contents ?? string.Empty;
-
-                // Serialize the text to JSON
-                var payload = new { Text = stampText };
-                string json = JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true });
-
-                // Write JSON to file
-                File.WriteAllText(jsonPath, json);
-                Console.WriteLine($"Stamp text saved to '{jsonPath}'.");
+                Console.Error.WriteLine("Document has no pages.");
+                return;
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+
+            Page page = doc.Pages[1];
+
+            // Find the first StampAnnotation on the page
+            StampAnnotation stamp = null;
+            foreach (Annotation annot in page.Annotations)
+            {
+                if (annot is StampAnnotation sa)
+                {
+                    stamp = sa;
+                    break;
+                }
+            }
+
+            if (stamp == null)
+            {
+                Console.Error.WriteLine("No StampAnnotation found on page 1.");
+                return;
+            }
+
+            // Extract the textual content of the stamp.
+            // The visible text is stored in the Contents property.
+            string stampText = stamp.Contents ?? string.Empty;
+
+            // Prepare a simple object to serialize as JSON
+            var jsonObj = new
+            {
+                StampText = stampText
+            };
+
+            // Serialize to JSON with indentation for readability
+            string json = JsonSerializer.Serialize(jsonObj, new JsonSerializerOptions { WriteIndented = true });
+
+            // Write the JSON to the output file
+            File.WriteAllText(outputPath, json);
+
+            Console.WriteLine($"Stamp text extracted and saved to '{outputPath}'.");
         }
     }
 }

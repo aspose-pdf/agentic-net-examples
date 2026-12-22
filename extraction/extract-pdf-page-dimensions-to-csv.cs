@@ -1,9 +1,9 @@
 // Extract PDF Page Dimensions to CSV
 //
-// Loads a PDF document, iterates through each page, retrieves its width and height, and writes the
-// page number with dimensions to a CSV file.
+// The example opens a PDF with Aspose.Pdf, iterates through each page, reads its width and height,
+// and writes the page number and dimensions to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,25 +22,22 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Wrap Document and StreamWriter in using blocks for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
+        using (StreamWriter csvWriter = new StreamWriter(outputCsvPath))
         {
-            // Open the CSV file for writing (also inside a using block)
-            using (StreamWriter csvWriter = new StreamWriter(outputCsvPath, false))
+            // Write CSV header
+            csvWriter.WriteLine("PageNumber,Width,Height");
+
+            // Pages are 1‑based in Aspose.Pdf
+            for (int i = 1; i <= doc.Pages.Count; i++)
             {
-                // Write CSV header
-                csvWriter.WriteLine("Page,Width,Height");
+                Page page = doc.Pages[i];
+                double width = page.PageInfo.Width;
+                double height = page.PageInfo.Height;
 
-                // Pages are 1‑based in Aspose.Pdf
-                for (int i = 1; i <= pdfDoc.Pages.Count; i++)
-                {
-                    Page page = pdfDoc.Pages[i];
-                    double width = page.PageInfo.Width;
-                    double height = page.PageInfo.Height;
-
-                    // Write page number and dimensions
-                    csvWriter.WriteLine($"{i},{width},{height}");
-                }
+                // Write page number and dimensions
+                csvWriter.WriteLine($"{i},{width},{height}");
             }
         }
 

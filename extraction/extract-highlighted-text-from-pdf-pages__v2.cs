@@ -1,13 +1,10 @@
-// Extract Highlighted Text from Specific PDF Pages
+// Load PDF, extract highlighted text from annotations on pages 8 to 10 using
+// TextMarkupAnnotation.GetMarkedTextFragments, and write to output.txt.
 //
-// Loads a PDF, iterates pages 8 to 10, extracts the text marked by highlight annotations using
-// TextMarkupAnnotation.GetMarkedTextFragments, and writes the collected text to an output file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Text;
@@ -16,69 +13,46 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "output.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // StringBuilder to collect extracted highlighted text
-        StringBuilder extractedText = new StringBuilder();
-
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Open the PDF document inside a using block for deterministic disposal.
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Ensure the requested page range exists
-            int startPage = 8;
-            int endPage   = 10;
-            int maxPage   = doc.Pages.Count;
-
-            if (startPage > maxPage)
+            // Prepare a StreamWriter to write extracted text.
+            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
             {
-                Console.Error.WriteLine("Document has fewer pages than the start page.");
-                return;
-            }
-
-            // Clamp endPage to the actual number of pages
-            endPage = Math.Min(endPage, maxPage);
-
-            // Iterate pages 8 to 10 (1‑based indexing)
-            for (int i = startPage; i <= endPage; i++)
-            {
-                Page page = doc.Pages[i];
-
-                // Iterate all annotations on the current page
-                foreach (Annotation annot in page.Annotations)
+                // Pages are 1‑based in Aspose.Pdf. Iterate pages 8 through 10 inclusive.
+                for (int pageNumber = 8; pageNumber <= 10 && pageNumber <= pdfDoc.Pages.Count; pageNumber++)
                 {
-                    // Process only highlight annotations
-                    if (annot is TextMarkupAnnotation markup &&
-                        markup.AnnotationType == AnnotationType.Highlight)
-                    {
-                        // Get the text fragments that are marked by this highlight
-                        TextFragmentCollection fragments = markup.GetMarkedTextFragments();
+                    Page page = pdfDoc.Pages[pageNumber];
 
-                        foreach (TextFragment fragment in fragments)
+                    // Iterate all annotations on the current page.
+                    foreach (Annotation annotation in page.Annotations)
+                    {
+                        // We are interested only in highlight annotations.
+                        if (annotation is HighlightAnnotation highlight)
                         {
-                            // Append the fragment text followed by a newline
-                            extractedText.AppendLine(fragment.Text);
+                            // Get the text fragments that are marked by this highlight.
+                            TextFragmentCollection fragments = highlight.GetMarkedTextFragments();
+
+                            // Write each fragment's text to the output file.
+                            foreach (TextFragment fragment in fragments)
+                            {
+                                writer.WriteLine(fragment.Text);
+                            }
                         }
                     }
                 }
             }
         }
 
-        // Write the collected highlighted text to the output file
-        try
-        {
-            File.WriteAllText(outputPath, extractedText.ToString(), Encoding.UTF8);
-            Console.WriteLine($"Highlighted text extracted to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Failed to write output file: {ex.Message}");
-        }
+        Console.WriteLine($"Highlighted text extracted to '{outputTxtPath}'.");
     }
 }

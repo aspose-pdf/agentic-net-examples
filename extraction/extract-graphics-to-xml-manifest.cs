@@ -1,9 +1,10 @@
-// Extract Vector Graphics from PDF Page and Generate XML Manifest
+// Extract Graphic Elements from PDF Page and Create XML Manifest
 //
-// Loads a PDF, uses GraphicsAbsorber to collect vector graphic elements from page 25, and writes an
-// XML manifest containing each element's ID, bounding rectangle, and operator types.
+// The example loads a PDF, uses Aspose.Pdf's GraphicsAbsorber to collect all graphic elements on
+// page 25, and writes an XML manifest containing each element's ID, bounding rectangle, and the
+// list of operator types.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -11,67 +12,60 @@ using System.Linq;
 using System.Xml.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Vector;
+using Aspose.Pdf.Operators;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string manifestPath = "manifest.xml";
+        const string inputPath = "input.pdf";
+        const string outputXml = "manifest.xml";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Verify that page 25 exists (pages are 1‑based)
-            if (doc.Pages.Count < 25)
-            {
-                Console.Error.WriteLine("Document contains fewer than 25 pages.");
-                return;
-            }
-
-            // Get page 25
-            Page page = doc.Pages[25];
-
-            // Absorb vector graphics objects from the page
+            // GraphicsAbsorber lives in Aspose.Pdf.Vector
             using (GraphicsAbsorber absorber = new GraphicsAbsorber())
             {
-                // GraphicsAbsorber lives in Aspose.Pdf.Vector and works via Visit(page)
-                absorber.Visit(page);
+                // Visit the specific page (1‑based index)
+                absorber.Visit(doc.Pages[25]);
 
-                // Build XML manifest
-                XElement manifestRoot = new XElement("Manifest");
-                int elementCounter = 1; // fallback ID when GraphicElement has no Id property
+                // Create the root element for the XML manifest
+                XElement manifestRoot = new XElement("GraphicsManifest");
 
+                int elementCounter = 0; // fallback ID generator because GraphicElement has no Id property
+
+                // Iterate over all graphic elements collected from page 25
                 foreach (GraphicElement gElem in absorber.Elements)
                 {
                     // Rectangle of the element
-                    Rectangle rect = gElem.Rectangle;
+                    Aspose.Pdf.Rectangle rect = gElem.Rectangle;
+                    string rectString = $"{rect.LLX},{rect.LLY},{rect.URX},{rect.URY}";
 
-                    // Operators list – represent as a comma‑separated string of operator type names
-                    string ops = string.Join(",", gElem.Operators.Select(op => op.GetType().Name));
+                    // Operators collection – represent each operator by its type name
+                    string operatorsString = string.Join(", ", gElem.Operators.Select(op => op.GetType().Name));
 
-                    XElement elementNode = new XElement("Element",
-                        new XElement("Id", elementCounter++),
-                        new XElement("Rectangle",
-                            new XAttribute("llx", rect.LLX),
-                            new XAttribute("lly", rect.LLY),
-                            new XAttribute("urx", rect.URX),
-                            new XAttribute("ury", rect.URY)),
-                        new XElement("Operators", ops));
+                    // Build an XML element for the current graphic element
+                    XElement element = new XElement("GraphicsObject",
+                        new XAttribute("Id", elementCounter++), // generated sequential ID
+                        new XAttribute("Rectangle", rectString),
+                        new XAttribute("Operators", operatorsString));
 
-                    manifestRoot.Add(elementNode);
+                    manifestRoot.Add(element);
                 }
 
-                XDocument manifestDoc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), manifestRoot);
-                manifestDoc.Save(manifestPath);
-                Console.WriteLine($"XML manifest saved to '{manifestPath}'.");
+                // Save the XML manifest to disk
+                XDocument xmlDoc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), manifestRoot);
+                xmlDoc.Save(outputXml);
             }
         }
+
+        Console.WriteLine($"XML manifest saved to '{outputXml}'.");
     }
 }

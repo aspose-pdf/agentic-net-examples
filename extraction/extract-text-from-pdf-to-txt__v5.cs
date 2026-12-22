@@ -1,9 +1,9 @@
 // Extract Text from PDF and Save to File
 //
-// Demonstrates loading a PDF with Aspose.Pdf, extracting its plain text using a TextAbsorber, and
-// writing the result to an Output.txt file.
+// Demonstrates loading a PDF with Aspose.Pdf, extracting all textual content using TextAbsorber,
+// and writing the result to a plain text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,25 +23,27 @@ class Program
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        try
         {
-            // Create a TextAbsorber to extract text from the document
-            TextAbsorber absorber = new TextAbsorber();
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPath))
+            {
+                // Use TextAbsorber to extract all text from the document
+                TextAbsorber absorber = new TextAbsorber();
+                // Optional: configure extraction options if needed
+                // absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
+                pdfDoc.Pages.Accept(absorber);
+                string extractedText = absorber.Text ?? string.Empty;
 
-            // Optional: configure extraction to get pure text without formatting
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
+                // Save the extracted text to a plain text file
+                File.WriteAllText(outputPath, extractedText);
+            }
 
-            // Apply the absorber to all pages
-            pdfDoc.Pages.Accept(absorber);
-
-            // Retrieve the extracted text
-            string extractedText = absorber.Text;
-
-            // Write the extracted text to Output.txt
-            File.WriteAllText(outputPath, extractedText);
+            Console.WriteLine($"Text extracted to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Text extracted to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

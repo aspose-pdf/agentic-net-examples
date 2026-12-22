@@ -1,9 +1,9 @@
-// Extract Paragraphs from Specific PDF Pages and Save to Text File
+// Extract Text from PDF Pages 20 and 21
 //
-// Loads a PDF, extracts the text (paragraphs) from pages 20 and 21 using Aspose.Pdf's TextAbsorber,
-// combines the content, and writes it to a plain text file.
+// Loads a PDF document, uses Aspose.Pdf's TextAbsorber to extract the text from pages 20 and 21,
+// combines the results, and writes them to a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,40 +14,34 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // TextAbsorber extracts the textual content of a page. In Aspose.Pdf the
-            // ParagraphAbsorber class is not available in older versions, therefore we
-            // use TextAbsorber which returns the page text as a single string – effectively
-            // the concatenation of all paragraphs on that page.
-            string ExtractPageText(int pageNumber)
-            {
-                var absorber = new TextAbsorber();
-                absorber.Visit(pdfDoc.Pages[pageNumber]);
-                return absorber.Text ?? string.Empty;
-            }
+            // Use TextAbsorber to extract raw text from the required pages
+            TextAbsorber absorber = new TextAbsorber();
 
-            // Extract text from pages 20 and 21
-            string page20Text = ExtractPageText(20);
-            string page21Text = ExtractPageText(21);
+            // Extract text from page 20 (1‑based indexing)
+            absorber.Visit(doc.Pages[20]);
 
-            // Combine the texts from both pages
-            string combinedText = page20Text + Environment.NewLine + page21Text;
+            // Extract text from page 21
+            absorber.Visit(doc.Pages[21]);
 
-            // Save the combined text to a plain text file
-            File.WriteAllText(outputTxtPath, combinedText);
+            // The TextAbsorber accumulates the text of all visited pages in its Text property
+            string combinedText = absorber.Text;
+
+            // Write the combined text to the output file
+            File.WriteAllText(outputPath, combinedText);
         }
 
-        Console.WriteLine($"Paragraphs from pages 20 and 21 saved to '{outputTxtPath}'.");
+        Console.WriteLine($"Paragraphs from pages 20 and 21 saved to '{outputPath}'.");
     }
 }

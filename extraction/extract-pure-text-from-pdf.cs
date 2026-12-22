@@ -1,15 +1,13 @@
-// Extract Pure Text from PDF and Save to File
+// Extract Pure Text from PDF and Remove Line Breaks
 //
-// Loads a PDF, extracts raw text from each page using TextDevice in Pure mode, removes line‑breaks,
-// and writes the cleaned text to an output file.
+// Shows how to load a PDF with Aspose.Pdf, extract each page's text in pure mode, strip line
+// breaks, and write the cleaned content to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
 using Aspose.Pdf.Text;
 
 class Program
@@ -25,46 +23,36 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            StringBuilder allText = new StringBuilder();
-
-            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
-            for (int i = 1; i <= doc.Pages.Count; i++)
+            // Prepare the output text file
+            using (StreamWriter writer = new StreamWriter(outputPath, false))
             {
-                // Prepare a memory stream to capture the text extracted by TextDevice
-                using (MemoryStream ms = new MemoryStream())
+                // Extraction options: Pure formatting (no layout, just characters)
+                TextExtractionOptions extractionOptions = new TextExtractionOptions(
+                    TextExtractionOptions.TextFormattingMode.Pure);
+
+                // Process each page individually
+                for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
                 {
-                    // Configure extraction to Pure mode (no formatting, just raw characters)
-                    TextExtractionOptions extractOpts = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
+                    // Use TextAbsorber with the pure‑mode extraction options
+                    TextAbsorber absorber = new TextAbsorber();
+                    absorber.ExtractionOptions = extractionOptions;
+                    absorber.Visit(doc.Pages[pageIndex]);
 
-                    // TextDevice is created with extraction options; then Process writes the page text to the stream.
-                    TextDevice td = new TextDevice(extractOpts);
-                    td.Process(doc.Pages[i], ms);
+                    // Extracted text for the current page
+                    string pageText = absorber.Text ?? string.Empty;
 
-                    // Read the extracted text from the memory stream
-                    ms.Position = 0;
-                    using (StreamReader reader = new StreamReader(ms))
-                    {
-                        string pageText = reader.ReadToEnd();
+                    // Remove line breaks to produce a single line of text per page
+                    string cleanedText = pageText.Replace("\r", "").Replace("\n", " ");
 
-                        // Remove line‑break characters to produce a single line per page
-                        string cleaned = pageText
-                            .Replace("\r\n", " ")
-                            .Replace("\n", " ")
-                            .Replace("\r", " ")
-                            .Trim();
-
-                        allText.AppendLine(cleaned);
-                    }
+                    // Write the cleaned text to the output file
+                    writer.WriteLine(cleanedText);
                 }
             }
-
-            // Write the accumulated cleaned text to the output file
-            File.WriteAllText(outputPath, allText.ToString());
         }
 
-        Console.WriteLine($"Text extracted and saved to '{outputPath}'.");
+        Console.WriteLine($"Text extraction completed. Output written to '{outputPath}'.");
     }
 }

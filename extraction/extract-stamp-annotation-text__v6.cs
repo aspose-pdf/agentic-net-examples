@@ -1,19 +1,25 @@
 // Extract Stamp Annotation Text from PDF Page
 //
-// Demonstrates loading a PDF, locating stamp annotations on a specific page, extracting their text
-// content, and saving the results as a JSON file.
+// Loads a PDF, finds the first StampAnnotation on page 3, extracts its text content, and saves the
+// information as a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text.Json;
-using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
 class Program
 {
+    // Simple DTO for JSON output
+    private class StampInfo
+    {
+        public int PageNumber { get; set; }
+        public string Text { get; set; }
+    }
+
     static void Main()
     {
         const string inputPath  = "FormE.pdf";
@@ -25,45 +31,44 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Page indexing in Aspose.Pdf is 1‑based
-            const int targetPageNumber = 3;
-            if (doc.Pages.Count < targetPageNumber)
-            {
-                Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages; page {targetPageNumber} does not exist.");
-                return;
-            }
+            // Pages are 1‑based; page three is at index 3
+            Page page = doc.Pages[3];
 
-            Page page = doc.Pages[targetPageNumber];
-
-            // Collect the text (Contents) of all StampAnnotation objects on the page
-            List<string> stampTexts = new List<string>();
+            // Find the first StampAnnotation on the page
+            StampAnnotation stamp = null;
             foreach (Annotation annot in page.Annotations)
             {
-                if (annot is StampAnnotation stampAnnot)
+                if (annot is StampAnnotation sa)
                 {
-                    // The textual content of a stamp annotation is stored in the Contents property
-                    if (!string.IsNullOrEmpty(stampAnnot.Contents))
-                        stampTexts.Add(stampAnnot.Contents);
+                    stamp = sa;
+                    break;
                 }
             }
 
-            // Prepare an anonymous object for JSON serialization
-            var result = new
+            if (stamp == null)
             {
-                Page = targetPageNumber,
-                StampCount = stampTexts.Count,
-                Stamps = stampTexts
+                Console.Error.WriteLine("No StampAnnotation found on page 3.");
+                return;
+            }
+
+            // Extract the textual content of the stamp (Contents property)
+            string stampText = stamp.Contents ?? string.Empty;
+
+            // Prepare the data to be saved as JSON
+            StampInfo info = new StampInfo {
+                PageNumber = 3,
+                Text = stampText
             };
 
-            // Serialize to JSON with indentation for readability
-            string json = JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true });
+            // Serialize with indentation for readability
+            string json = JsonSerializer.Serialize(info, new JsonSerializerOptions { WriteIndented = true });
 
-            // Write the JSON to the output file
+            // Write JSON to the output file
             File.WriteAllText(outputPath, json);
-            Console.WriteLine($"Extracted {stampTexts.Count} stamp annotation(s) from page {targetPageNumber} and saved to '{outputPath}'.");
+            Console.WriteLine($"Stamp text extracted and saved to '{outputPath}'.");
         }
     }
 }

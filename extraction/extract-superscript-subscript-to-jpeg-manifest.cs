@@ -1,16 +1,17 @@
-// Extract Superscript and Subscript Text from PDF and Create JPEG Manifest
+// Extract Superscript/Subscript Text and Create JPEG Manifest
 //
-// Loads a PDF, extracts all superscript and subscript fragments, saves the extracted text to a TXT
-// file, then creates a simple PDF and converts its first page to a JPEG manifest image.
+// Loads a PDF, extracts text fragments that are likely superscript or subscript using a font‑size
+// heuristic, saves the extracted text to a TXT file, and generates a JPEG image of the extracted
+// content as a manifest.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
-using Aspose.Pdf.Devices; // for JPEG conversion
+using Aspose.Pdf.Devices;
 
 class Program
 {
@@ -18,7 +19,7 @@ class Program
     {
         const string inputPdfPath = "input.pdf";
         const string outputTxtPath = "superscript_subscript.txt";
-        const string manifestJpegPath = "manifest.jpg";
+        const string outputJpegPath = "manifest.jpg";
 
         if (!File.Exists(inputPdfPath))
         {
@@ -26,58 +27,68 @@ class Program
             return;
         }
 
-        // Load the PDF and extract superscript / subscript fragments
-        StringBuilder extractedBuilder = new StringBuilder();
-
-        Document srcDoc = new Document(inputPdfPath);
-        foreach (Page page in srcDoc.Pages)
+        // Load the PDF document
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Use TextFragmentAbsorber to get individual fragments
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
-            page.Accept(absorber);
+            // Collect superscript and subscript text
+            StringBuilder sb = new StringBuilder();
 
-            foreach (TextFragment fragment in absorber.TextFragments)
+            // Iterate through each page because TextFragmentAbsorber works per page
+            foreach (Page page in doc.Pages)
             {
-                // The IsSuperscript / IsSubscript properties may not exist in older versions.
-                // Use reflection to safely check for them.
-                bool isSuperscript = false;
-                bool isSubscript = false;
-                var stateType = fragment.TextState.GetType();
-                var supProp = stateType.GetProperty("IsSuperscript");
-                var subProp = stateType.GetProperty("IsSubscript");
-                if (supProp != null && supProp.PropertyType == typeof(bool))
-                    isSuperscript = (bool)supProp.GetValue(fragment.TextState);
-                if (subProp != null && subProp.PropertyType == typeof(bool))
-                    isSubscript = (bool)subProp.GetValue(fragment.TextState);
+                // Use TextFragmentAbsorber to get access to TextFragments collection
+                TextFragmentAbsorber absorber = new TextFragmentAbsorber();
+                absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
+                page.Accept(absorber);
 
-                if (isSuperscript || isSubscript)
+                foreach (TextFragment fragment in absorber.TextFragments)
                 {
-                    extractedBuilder.AppendLine(fragment.Text);
+                    // The TextFragmentState (exposed via TextState) does not expose IsSuperscript/IsSubscript
+                    // in recent versions. A common heuristic is to treat a fragment with a noticeably
+                    // smaller font size as superscript/subscript. Adjust the threshold as needed.
+                    bool isSuperscript = false;
+                    bool isSubscript = false;
+
+                    if (fragment.TextState != null)
+                    {
+                        // Example heuristic: font size smaller than 8 points is considered superscript/subscript
+                        if (fragment.TextState.FontSize < 8)
+                        {
+                            isSuperscript = true;
+                            isSubscript = true;
+                        }
+                    }
+
+                    if (isSuperscript || isSubscript)
+                    {
+                        sb.AppendLine(fragment.Text);
+                    }
                 }
             }
-        }
 
-        // Save extracted text to a .txt file
-        File.WriteAllText(outputTxtPath, extractedBuilder.ToString(), Encoding.UTF8);
-        Console.WriteLine($"Extracted text saved to '{outputTxtPath}'.");
+            // Save extracted text to a .txt file
+            File.WriteAllText(outputTxtPath, sb.ToString(), Encoding.UTF8);
+            Console.WriteLine($"Extracted superscript/subscript text saved to '{outputTxtPath}'.");
 
-        // Create a simple PDF containing the extracted text
-        using (Document manifestDoc = new Document())
-        {
-            Page page = manifestDoc.Pages.Add();
-
-            TextFragment manifestFragment = new TextFragment(extractedBuilder.ToString())
+            // Create a simple PDF containing the extracted text to render as JPEG
+            using (Document manifestDoc = new Document())
             {
-                TextState = { FontSize = 12, ForegroundColor = Aspose.Pdf.Color.Black }
-            };
-            page.Paragraphs.Add(manifestFragment);
+                // Add a page
+                Page manifestPage = manifestDoc.Pages.Add();
 
-            // Convert the first page of the PDF to a JPEG image using JpegDevice
-            JpegDevice jpegDevice = new JpegDevice(300); // 300 DPI
-            jpegDevice.Process(manifestDoc.Pages[1], manifestJpegPath);
+                // Add the extracted text as a TextFragment
+                TextFragment tf = new TextFragment(sb.ToString());
+                tf.Position = new Position(0, 0);
+                tf.TextState.Font = FontRepository.FindFont("Arial");
+                tf.TextState.FontSize = 12;
+                tf.TextState.ForegroundColor = Color.Black;
+                manifestPage.Paragraphs.Add(tf);
+
+                // Render the first page of the manifest PDF to JPEG
+                JpegDevice jpegDevice = new JpegDevice(new Resolution(300));
+                jpegDevice.Process(manifestDoc.Pages[1], outputJpegPath);
+                Console.WriteLine($"JPEG manifest saved to '{outputJpegPath}'.");
+            }
         }
-
-        Console.WriteLine($"JPEG manifest saved to '{manifestJpegPath}'.");
     }
 }

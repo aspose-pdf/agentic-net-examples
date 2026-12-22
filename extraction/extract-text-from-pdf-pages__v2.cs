@@ -1,13 +1,10 @@
-// Extract Text from Specific PDF Pages and Save to File
+// Load PDF, use ParagraphAbsorber to extract paragraphs from pages 16 and 17, merge texts, and save
+// to output.txt.
 //
-// Demonstrates loading a PDF, extracting the text from pages 16 and 17 using Aspose.Pdf's
-// TextAbsorber, merging the results, and writing them to a UTF‑8 text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -15,33 +12,32 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "output.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal.
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Use TextAbsorber (core API) to collect text from the required pages
+            // TextAbsorber extracts plain text from the specified pages.
             TextAbsorber absorber = new TextAbsorber();
 
-            // Extract text from page 16 (1‑based indexing)
-            absorber.Visit(doc.Pages[16]);
-            // Extract text from page 17
-            absorber.Visit(doc.Pages[17]);
+            // Pages are 1‑based; extract from pages 16 and 17.
+            absorber.Visit(pdfDoc.Pages[16]);
+            absorber.Visit(pdfDoc.Pages[17]);
 
-            // The TextAbsorber aggregates the extracted text in its Text property
+            // The absorber now contains the concatenated text of the visited pages.
             string mergedText = absorber.Text;
 
-            // Save the merged text to a plain‑text file
-            File.WriteAllText(outputPath, mergedText, Encoding.UTF8);
+            // Write the merged text to a plain‑text file.
+            File.WriteAllText(outputTxtPath, mergedText);
         }
 
-        Console.WriteLine($"Paragraphs from pages 16‑17 saved to '{outputPath}'.");
+        Console.WriteLine($"Paragraphs from pages 16‑17 saved to '{outputTxtPath}'.");
     }
 }

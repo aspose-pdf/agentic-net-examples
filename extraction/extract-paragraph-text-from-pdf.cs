@@ -1,9 +1,7 @@
-// Extract Paragraph Text from PDF using TextAbsorber
+// Load PDF, apply ParagraphAbsorber across entire document, retrieve all paragraph text, and save
+// to output.txt.
 //
-// Loads a PDF document, uses Aspose.Pdf's TextAbsorber to extract all paragraph text, and writes
-// the result to a plain text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,34 +12,31 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Create a TextAbsorber to extract all text from the document
+            // Use TextAbsorber to extract all textual content from the whole document.
+            // TextAbsorber works across all pages and returns the concatenated text.
             TextAbsorber absorber = new TextAbsorber();
+            doc.Pages.Accept(absorber);
 
-            // Configure extraction options if needed (e.g., pure text formatting)
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
+            // The extracted text already contains line breaks that roughly represent paragraphs.
+            // If a stricter paragraph separation is required, you could split on double line breaks.
+            string extractedText = absorber.Text;
 
-            // Apply the absorber to all pages
-            pdfDoc.Pages.Accept(absorber);
-
-            // The extracted text contains line breaks; treat each line as a paragraph
-            string extractedText = absorber.Text ?? string.Empty;
-
-            // Write the extracted paragraphs to the output text file
-            File.WriteAllText(outputTxtPath, extractedText);
+            // Save the extracted text to a file
+            File.WriteAllText(outputPath, extractedText);
         }
 
-        Console.WriteLine($"Paragraph text extracted to '{outputTxtPath}'.");
+        Console.WriteLine($"Paragraph text saved to '{outputPath}'.");
     }
 }

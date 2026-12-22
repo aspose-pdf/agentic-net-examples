@@ -1,57 +1,48 @@
-// Extract Text from Specific PDF Pages and Save to TXT
+// Extract Paragraphs from Specific PDF Pages and Save to Text File
 //
-// Demonstrates loading a PDF, extracting the text from pages 25 and 26 using Aspose.Pdf's
-// TextAbsorber, combining the results, and writing them to an output text file.
+// Loads a PDF, extracts the text (paragraphs) from pages 25 and 26 using Aspose.Pdf's
+// TextFragmentAbsorber, combines the content, and writes it to a plain .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Text; // TextFragmentAbsorber
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "output.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // StringBuilder will hold the combined text from the required pages
-            StringBuilder combined = new StringBuilder();
+            // Extract text from page 25
+            var absorber25 = new TextFragmentAbsorber();
+            pdfDoc.Pages[25].Accept(absorber25);
+            string page25Text = absorber25.Text ?? string.Empty;
 
-            // Pages are 1‑based; extract from pages 25 and 26
-            for (int pageNum = 25; pageNum <= 26; pageNum++)
-            {
-                // Ensure the page exists
-                if (pageNum > doc.Pages.Count)
-                {
-                    Console.Error.WriteLine($"Page {pageNum} does not exist in the document.");
-                    continue;
-                }
+            // Extract text from page 26
+            var absorber26 = new TextFragmentAbsorber();
+            pdfDoc.Pages[26].Accept(absorber26);
+            string page26Text = absorber26.Text ?? string.Empty;
 
-                // Use TextAbsorber (core API) to extract the textual content of the page
-                TextAbsorber absorber = new TextAbsorber();
-                absorber.Visit(doc.Pages[pageNum]);
+            // Combine the texts from both pages
+            string combinedText = string.Join(Environment.NewLine, page25Text, page26Text);
 
-                // Append the extracted text (including line breaks) to the builder
-                combined.AppendLine(absorber.Text);
-            }
-
-            // Write the combined text to the output file
-            File.WriteAllText(outputPath, combined.ToString());
+            // Save the combined text to a plain .txt file
+            File.WriteAllText(outputTxtPath, combinedText);
         }
 
-        Console.WriteLine($"Text from pages 25‑26 saved to '{outputPath}'.");
+        Console.WriteLine($"Paragraphs from pages 25 and 26 saved to '{outputTxtPath}'.");
     }
 }

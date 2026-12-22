@@ -1,12 +1,13 @@
-// Extract Paragraphs from a Specific PDF Page
+// Extract Text from a Specific PDF Page
 //
-// Loads a PDF, validates a target page, uses Aspose.Pdf's TextFragmentAbsorber to extract
-// paragraph‑level text from that page, and writes the extracted paragraphs to a text file.
+// Loads a PDF, extracts text fragments from page 22 using TextFragmentAbsorber, and writes the
+// extracted lines to an output text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -16,42 +17,46 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.txt";
-        const int targetPage = 22; // page numbers are 1‑based in Aspose.Pdf
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Ensure the requested page exists
-            if (targetPage < 1 || targetPage > doc.Pages.Count)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine($"Page {targetPage} is out of range. Document has {doc.Pages.Count} pages.");
-                return;
+                // Verify that page 22 exists (Aspose.Pdf uses 1‑based indexing)
+                if (doc.Pages.Count < 22)
+                {
+                    Console.Error.WriteLine("The document contains fewer than 22 pages.");
+                    return;
+                }
+
+                // Use TextFragmentAbsorber to extract the textual content of page 22.
+                // ParagraphAbsorber is not part of the core API for page.Accept; the correct absorber
+                // for extracting text fragments is TextFragmentAbsorber.
+                TextFragmentAbsorber absorber = new TextFragmentAbsorber();
+                doc.Pages[22].Accept(absorber);
+
+                // Gather extracted text fragments (each fragment corresponds to a piece of text on the page).
+                List<string> extractedLines = new List<string>();
+                foreach (TextFragment fragment in absorber.TextFragments)
+                {
+                    extractedLines.Add(fragment.Text);
+                }
+
+                // Write the extracted text to the output file.
+                File.WriteAllLines(outputPath, extractedLines);
+                Console.WriteLine($"Successfully extracted {extractedLines.Count} text fragments to '{outputPath}'.");
             }
-
-            // Use TextFragmentAbsorber (core API) to extract the textual content of the page.
-            // ParagraphAbsorber is not available in the current Aspose.Pdf version, so the
-            // equivalent core‑API class is TextFragmentAbsorber which returns TextFragment objects.
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            absorber.Visit(doc.Pages[targetPage]);
-
-            // Extract the text of each fragment (this corresponds to the paragraph markup).
-            var fragments = absorber.TextFragments;
-            string[] lines = new string[fragments.Count];
-            for (int i = 0; i < fragments.Count; i++)
-            {
-                lines[i] = fragments[i].Text;
-            }
-
-            // Write the extracted paragraphs to the output text file
-            File.WriteAllLines(outputPath, lines);
         }
-
-        Console.WriteLine($"Paragraphs from page {targetPage} have been written to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

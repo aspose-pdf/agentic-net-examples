@@ -1,9 +1,10 @@
-// Extract Multi-Column Text from Specific PDF Pages with Scale Factor
+// Extract Text from Pages 3‑4 with ScaleFactor 0.5
 //
-// Demonstrates loading a PDF, configuring TextAbsorber with a 0.5 scale factor, extracting
-// multi‑column text from pages 3 and 4, and saving the result to a text file.
+// Demonstrates loading a PDF, configuring TextExtractionOptions with a 0.5 ScaleFactor, and
+// extracting multi‑column text from pages 3 and 4 using TextAbsorber, then saving it to a text
+// file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +15,49 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.txt";
+        const string inputPdfPath  = "input.pdf";
+        const string outputTxtPath = "output.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal.
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Create extraction options with an explicit formatting mode.
-            var extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+            // Ensure the document has at least 4 pages (Aspose.Pdf uses 1‑based indexing).
+            if (pdfDoc.Pages.Count < 4)
+            {
+                Console.Error.WriteLine("The PDF does not contain pages 3 and 4.");
+                return;
+            }
+
+            // Configure text extraction options:
+            // - TextFormattingMode must be supplied (Pure extracts plain text).
+            // - ScaleFactor 0.5 reduces the resolution used for layout analysis.
+            //   Multi‑column detection is performed automatically when possible; the
+            //   ColumnLayout property is not present in the current API version.
+            var extractionOpts = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
             {
                 ScaleFactor = 0.5
-                // Column detection is enabled by default in recent Aspose.Pdf versions.
             };
 
-            // Configure the TextAbsorber.
+            // Create a TextAbsorber and assign the extraction options.
             var absorber = new TextAbsorber
             {
-                ExtractionOptions = extractionOptions
+                ExtractionOptions = extractionOpts
             };
 
-            // Apply the absorber only to pages 3 and 4 (1‑based indexing).
-            doc.Pages[3].Accept(absorber);
-            doc.Pages[4].Accept(absorber);
+            // Apply the absorber to pages 3 and 4.
+            pdfDoc.Pages[3].Accept(absorber);
+            pdfDoc.Pages[4].Accept(absorber);
 
-            // Retrieve the extracted text.
-            string extractedText = absorber.Text ?? string.Empty;
-
-            // Write the text to the output file.
-            File.WriteAllText(outputPath, extractedText);
+            // Write the extracted text to the output file.
+            File.WriteAllText(outputTxtPath, absorber.Text);
         }
 
-        Console.WriteLine($"Text extracted to '{outputPath}'.");
+        Console.WriteLine($"Text extracted from pages 3 and 4 and saved to '{outputTxtPath}'.");
     }
 }

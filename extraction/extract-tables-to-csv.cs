@@ -1,100 +1,76 @@
-// Extract Tables from PDF and Export to CSV
+// Export PDF Tables to CSV using ExcelSaveOptions
 //
-// Shows how to use Aspose.Pdf's TableAbsorber to detect tables in a PDF document and write each
-// detected table to a separate CSV file.
+// Demonstrates how to extract tables from a PDF with TableAbsorber, build a temporary PDF document
+// for each table, and save them as separate CSV files by configuring ExcelSaveOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
+using System.Linq;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Text;   // TableAbsorber resides here
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "CsvTables";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdf))
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
+
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            int pageCount = pdfDoc.Pages.Count;
-            int tableIndexOverall = 1;
+            // Extract all tables from the document
+            TableAbsorber absorber = new TableAbsorber();
+            absorber.Visit(pdfDoc); // populate TableList
 
-            // Iterate through each page and extract tables using TableAbsorber (core API)
-            for (int pageNum = 1; pageNum <= pageCount; pageNum++)
+            // Configure ExcelSaveOptions to produce CSV output
+            ExcelSaveOptions csvOptions = new ExcelSaveOptions
             {
-                TableAbsorber absorber = new TableAbsorber();
-                // The core API uses Visit, not Accept
-                absorber.Visit(pdfDoc.Pages[pageNum]);
+                Format = ExcelSaveOptions.ExcelFormat.CSV
+            };
 
-                // Each AbsorbedTable represents a detected table on the page
-                foreach (var table in absorber.TableList)
+            // Iterate over each extracted table and save it as a CSV file
+            int tableIndex = 1;
+            foreach (var absorbedTable in absorber.TableList)
+            {
+                // Build a temporary PDF document that contains a single Aspose.Pdf.Table
+                Document tempDoc = new Document();
+                Page tempPage = tempDoc.Pages.Add();
+                Table pdfTable = new Table();
+
+                // Populate the Aspose.Pdf.Table with the data from the absorbed table
+                foreach (var row in absorbedTable.RowList)
                 {
-                    // Build a distinct file name for each table
-                    string csvPath = $"Table_Page{pageNum}_{tableIndexOverall}.csv";
-
-                    // Write the table content to CSV
-                    WriteTableToCsv(table, csvPath);
-
-                    Console.WriteLine($"Exported table {tableIndexOverall} to '{csvPath}'.");
-                    tableIndexOverall++;
+                    var pdfRow = pdfTable.Rows.Add();
+                    foreach (var cell in row.CellList)
+                    {
+                        // Concatenate all text fragments inside the cell
+                        string cellText = string.Join(" ", cell.TextFragments.Select(tf => tf.Text));
+                        pdfRow.Cells.Add(cellText);
+                    }
                 }
+
+                tempPage.Paragraphs.Add(pdfTable);
+
+                // Save the temporary document as CSV – each table becomes a separate CSV file
+                string csvPath = Path.Combine(outputFolder, $"Table_{tableIndex}.csv");
+                tempDoc.Save(csvPath, csvOptions);
+                Console.WriteLine($"Saved table {tableIndex} to CSV: {csvPath}");
+                tableIndex++;
             }
         }
 
-        Console.WriteLine("CSV export of tables completed.");
-    }
-
-    /// <summary>
-    /// Writes an AbsorbedTable (result of TableAbsorber) to a CSV file using simple comma‑separated values.
-    /// Cells are escaped according to RFC 4180 (quotes doubled, field wrapped in quotes if needed).
-    /// </summary>
-    private static void WriteTableToCsv(AbsorbedTable table, string filePath)
-    {
-        var sb = new StringBuilder();
-        foreach (var row in table.RowList)
-        {
-            var cellValues = new string[row.CellList.Count];
-            for (int i = 0; i < row.CellList.Count; i++)
-            {
-                var cell = row.CellList[i];
-                // Concatenate all text fragments inside the cell
-                var cellText = new StringBuilder();
-                foreach (var fragment in cell.TextFragments)
-                {
-                    cellText.Append(fragment.Text);
-                }
-                cellValues[i] = EscapeForCsv(cellText.ToString());
-            }
-            sb.AppendLine(string.Join(",", cellValues));
-        }
-        File.WriteAllText(filePath, sb.ToString(), Encoding.UTF8);
-    }
-
-    /// <summary>
-    /// Escapes a string for CSV output. If the value contains a quote, comma, or line‑break,
-    /// it is wrapped in double quotes and internal quotes are doubled.
-    /// </summary>
-    private static string EscapeForCsv(string value)
-    {
-        if (value == null)
-            return string.Empty;
-
-        bool mustQuote = value.Contains(",") || value.Contains("\"") || value.Contains("\n") || value.Contains("\r");
-        if (mustQuote)
-        {
-            var escaped = value.Replace("\"", "\"\"");
-            return $"\"{escaped}\"";
-        }
-        return value;
+        Console.WriteLine("All tables have been exported to CSV.");
     }
 }

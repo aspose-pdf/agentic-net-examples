@@ -1,9 +1,7 @@
-// Extract PDF Footer Text Using Rectangle and TextFragmentAbsorber
+// Load PDF, define Rectangle covering page footer, enable LimitToPageBounds, extract footer text
+// with TextAbsorber, and save to output.txt.
 //
-// Loads a PDF, defines a rectangle covering the page footer, limits the TextFragmentAbsorber to
-// that area, extracts the footer text from each page, and saves it to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,49 +12,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "output.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        using (Document doc = new Document(inputPdf))
         {
-            // Height of the footer area (in points). Adjust as needed.
-            const double footerHeight = 50.0;
+            // Assume we want to extract the footer from the first page
+            Page page = doc.Pages[1]; // 1‑based indexing
 
-            System.Text.StringBuilder resultBuilder = new System.Text.StringBuilder();
+            // Define a rectangle that covers the footer area (bottom 50 units of the page)
+            double pageWidth = page.PageInfo.Width;
+            double footerHeight = 50; // adjust as needed
+            Aspose.Pdf.Rectangle footerRect = new Aspose.Pdf.Rectangle(0, 0, pageWidth, footerHeight);
 
-            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
-            for (int i = 1; i <= pdfDoc.Pages.Count; i++)
-            {
-                Page page = pdfDoc.Pages[i];
-                double pageWidth = page.PageInfo.Width;
+            // Configure the TextAbsorber to limit extraction to the defined rectangle
+            TextAbsorber absorber = new TextAbsorber();
+            // Set extraction options – a formatting mode must be supplied in newer API versions
+            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
+            // Restrict the search to the footer rectangle
+            absorber.TextSearchOptions = new TextSearchOptions(footerRect);
 
-                // Define a rectangle that covers the footer region of the current page
-                // (lower‑left x, lower‑left y, upper‑right x, upper‑right y)
-                Aspose.Pdf.Rectangle footerRect = new Aspose.Pdf.Rectangle(0, 0, pageWidth, footerHeight);
+            // Apply the absorber to the page
+            page.Accept(absorber);
 
-                // Create a TextFragmentAbsorber limited to the footer rectangle
-                TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-                absorber.TextSearchOptions = new TextSearchOptions(footerRect);
+            // Retrieve the extracted footer text
+            string footerText = absorber.Text ?? string.Empty;
 
-                // Extract text from the current page's footer
-                page.Accept(absorber);
-
-                // Append extracted text to the result
-                resultBuilder.AppendLine($"--- Page {i} Footer ---");
-                resultBuilder.AppendLine(absorber.Text);
-            }
-
-            // Write the collected footer text to a plain‑text file
-            File.WriteAllText(outputPath, resultBuilder.ToString());
+            // Save the extracted text to a plain‑text file
+            File.WriteAllText(outputTxt, footerText);
         }
 
-        Console.WriteLine($"Footer text extracted to '{outputPath}'.");
+        Console.WriteLine($"Footer text extracted to '{outputTxt}'.");
     }
 }

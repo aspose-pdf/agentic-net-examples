@@ -1,9 +1,7 @@
-// Extract Highlighted Text from PDF Pages 12-14
+// Load PDF, extract highlighted text from annotations on pages 12 to 14 using
+// TextMarkupAnnotation.GetMarkedTextFragments, and write to output.txt.
 //
-// Loads a PDF, iterates pages 12 to 14, extracts the text marked by highlight annotations using
-// TextMarkupAnnotation.GetMarkedTextFragments, and writes the extracted text to an output file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,40 +13,34 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal.
-        using (Document doc = new Document(inputPdfPath))
+        try
         {
-            // Ensure the requested page range exists.
-            int startPage = 12;
-            int endPage   = 14;
-            if (endPage > doc.Pages.Count) endPage = doc.Pages.Count;
-
-            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
+            using (Document doc = new Document(inputPath))
+            using (StreamWriter writer = new StreamWriter(outputPath, false))
             {
-                // Iterate pages 12‑14 (1‑based indexing).
-                for (int pageNum = startPage; pageNum <= endPage; pageNum++)
+                // Pages are 1‑based; process pages 12‑14 if they exist
+                for (int pageNum = 12; pageNum <= 14 && pageNum <= doc.Pages.Count; pageNum++)
                 {
                     Page page = doc.Pages[pageNum];
 
-                    // Examine each annotation on the page.
+                    // Iterate over all annotations on the page
                     foreach (Annotation annot in page.Annotations)
                     {
-                        // Process only text markup annotations (e.g., highlights).
+                        // Only handle text markup annotations (e.g., highlights)
                         if (annot is TextMarkupAnnotation textMarkup)
                         {
-                            // Retrieve the text fragments that are marked by the annotation.
+                            // Retrieve the text fragments marked by this annotation
                             TextFragmentCollection fragments = textMarkup.GetMarkedTextFragments();
 
-                            // Write each fragment's text to the output file.
                             foreach (TextFragment fragment in fragments)
                             {
                                 writer.WriteLine(fragment.Text);
@@ -57,8 +49,12 @@ class Program
                     }
                 }
             }
-        }
 
-        Console.WriteLine($"Highlighted text extracted to '{outputTxtPath}'.");
+            Console.WriteLine($"Highlighted text extracted to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

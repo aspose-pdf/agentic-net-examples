@@ -1,9 +1,9 @@
-// Count Low-Level PDF Operators per Page and Export to CSV
+// Count PDF Page Operators and Export to CSV
 //
-// Loads a PDF using Aspose.Pdf, counts the low‑level content operators on each page, and writes the
-// page number with its operator count to a CSV file.
+// Loads a PDF using Aspose.Pdf, counts the low‑level PDF operators on each page, and writes the
+// page number and operator count to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -34,15 +34,15 @@ class Program
                     csvWriter.WriteLine("PageNumber,OperatorCount");
 
                     // Pages are 1‑based in Aspose.Pdf
-                    for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
+                    for (int i = 1; i <= doc.Pages.Count; i++)
                     {
-                        Page page = doc.Pages[pageIndex];
+                        Page page = doc.Pages[i];
 
-                        // The low‑level operators are stored in the page's Contents collection
+                        // The low‑level PDF operators are stored in the page's Contents collection
                         int operatorCount = page.Contents.Count;
 
                         // Write the count for the current page
-                        csvWriter.WriteLine($"{pageIndex},{operatorCount}");
+                        csvWriter.WriteLine($"{i},{operatorCount}");
                     }
                 }
             }

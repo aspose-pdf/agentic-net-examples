@@ -1,15 +1,15 @@
-// Export PDF Form Widget Annotation to JSON
+// Export Widget Annotation Field to JSON
 //
-// Loads a PDF, retrieves a specific form widget annotation by name, extracts its rectangle and
-// value, and writes the information to a JSON file.
+// Loads a PDF, locates a specific form field (WidgetAnnotation) by name, and writes its key
+// properties to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Forms;
 
 class Program
@@ -22,7 +22,7 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
@@ -30,31 +30,35 @@ class Program
         {
             using (Document doc = new Document(pdfPath))
             {
-                // The Form indexer returns a WidgetAnnotation; cast it to Field safely.
-                Field field = doc.Form[widgetName] as Field;
-                if (field == null)
+                // Locate the form field (WidgetAnnotation) by its partial name
+                Field targetField = doc.Form.Fields
+                                         .FirstOrDefault(f => string.Equals(f.PartialName, widgetName, StringComparison.Ordinal));
+
+                if (targetField == null)
                 {
-                    Console.Error.WriteLine($"Form field with name '{widgetName}' not found or is not a form field.");
+                    Console.Error.WriteLine($"Form field named '{widgetName}' not found.");
                     return;
                 }
 
-                // Field derives from WidgetAnnotation, so we can treat it as such to get the rectangle.
-                WidgetAnnotation widget = field;
-
-                var widgetInfo = new
+                // Build a DTO for JSON serialization. Only properties that actually exist on Field are used.
+                var fieldInfo = new
                 {
-                    Name = field.PartialName,
-                    Rect = widget != null ? new
+                    FieldName = targetField.PartialName,
+                    Rect = new
                     {
-                        LLX = widget.Rect.LLX,
-                        LLY = widget.Rect.LLY,
-                        URX = widget.Rect.URX,
-                        URY = widget.Rect.URY
-                    } : null,
-                    Value = GetFieldValue(field)
+                        targetField.Rect.LLX,
+                        targetField.Rect.LLY,
+                        targetField.Rect.URX,
+                        targetField.Rect.URY
+                    },
+                    // Flags is an enum; serialize its integer value for readability
+                    Flags = (int)targetField.Flags,
+                    // AppearanceState is not exposed directly on Field; include a placeholder if needed
+                    AppearanceState = (string)null
                 };
 
-                string json = JsonSerializer.Serialize(widgetInfo, new JsonSerializerOptions { WriteIndented = true });
+                JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
+                string json = JsonSerializer.Serialize(fieldInfo, options);
                 File.WriteAllText(jsonPath, json);
                 Console.WriteLine($"Form field exported to '{jsonPath}'.");
             }
@@ -62,29 +66,6 @@ class Program
         catch (Exception ex)
         {
             Console.Error.WriteLine($"Error: {ex.Message}");
-        }
-    }
-
-    // Helper to retrieve the value of common form field types
-    static object GetFieldValue(Field field)
-    {
-        switch (field)
-        {
-            case TextBoxField txt:
-                return txt.Value;
-            case CheckboxField chk:
-                return chk.Checked;
-            case RadioButtonField rad:
-                // Return the selected option's name if any
-                if (rad.Selected > 0 && rad.Options != null && rad.Options.Count >= rad.Selected)
-                    return rad.Options[rad.Selected - 1].Name;
-                return null;
-            case ListBoxField list:
-                return list.SelectedItems; // returns int[] of selected indices (1‑based)
-            case ComboBoxField combo:
-                return combo.Value;
-            default:
-                return null;
         }
     }
 }

@@ -1,14 +1,13 @@
 // Extract Superscript and Subscript Text from PDF Page
 //
-// Loads a PDF, identifies text fragments on page three that are smaller than the average font size
-// (treated as superscript or subscript), and writes the extracted text to a UTF‑8 text file.
+// Loads a PDF, extracts text fragments that are likely superscript or subscript on page three using
+// a font‑size heuristic, and saves the collected text to a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
-using System.Linq;
+using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -35,50 +34,70 @@ class Program
                 return;
             }
 
-            // Create a TextFragmentAbsorber to capture individual text fragments
+            // Create a TextFragmentAbsorber to capture text fragments with formatting info
             TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
 
-            // Apply the absorber to page three (pages are 1‑based)
+            // Extract fragments from page 3 (pages are 1‑based)
             doc.Pages[3].Accept(absorber);
 
-            // Calculate the average font size on the page – this will be used as a baseline
-            var fragments = absorber.TextFragments;
-            double averageFontSize = 0;
-            int count = 0;
-            foreach (TextFragment frag in fragments)
-            {
-                if (frag.TextState != null && frag.TextState.FontSize > 0)
-                {
-                    averageFontSize += frag.TextState.FontSize;
-                    count++;
-                }
-            }
-            if (count > 0)
-                averageFontSize /= count;
+            // Collect texts that are rendered as superscript or subscript.
+            // Aspose.Pdf 26.x does not expose IsSuperscript/IsSubscript on TextFragmentState.
+            // As a practical workaround, we treat fragments whose FontSize is smaller than the page's
+            // default font size as potential superscript/subscript. This heuristic works for most PDFs.
+            // You can adjust the threshold as needed.
+            double defaultFontSize = GetPageDefaultFontSize(doc.Pages[3]);
+            const double sizeThresholdFactor = 0.8; // fragments smaller than 80% of default are considered
 
-            // Collect fragments that are likely superscript or subscript (smaller than the average)
-            StringBuilder sb = new StringBuilder();
-            const double sizeThresholdFactor = 0.8; // 80% of average size is considered smaller
+            List<string> extractedLines = new List<string>();
 
-            foreach (TextFragment fragment in fragments)
+            foreach (TextFragment fragment in absorber.TextFragments)
             {
-                var state = fragment.TextState;
-                if (state != null && state.FontSize > 0)
+                // Heuristic: smaller font size indicates superscript/subscript
+                if (fragment.TextState.FontSize < defaultFontSize * sizeThresholdFactor)
                 {
-                    // If the fragment's font size is noticeably smaller than the page average,
-                    // treat it as superscript/subscript.
-                    if (state.FontSize < averageFontSize * sizeThresholdFactor)
-                    {
-                        sb.AppendLine(fragment.Text);
-                    }
+                    extractedLines.Add(fragment.Text);
                 }
             }
 
-            // Write the extracted text to a .txt file
-            File.WriteAllText(outputPath, sb.ToString(), Encoding.UTF8);
+            // Write the collected texts to a plain‑text file
+            File.WriteAllText(outputPath, string.Join(Environment.NewLine, extractedLines));
         }
 
-        Console.WriteLine($"Extraction complete. Results saved to '{outputPath}'.");
+        Console.WriteLine($"Extraction completed. Results saved to '{outputPath}'.");
+    }
+
+    /// <summary>
+    /// Attempts to determine a reasonable default font size for a page.
+    /// It scans the first 10 text fragments and returns the most common font size.
+    /// If no fragments are found, a fallback of 12 points is used.
+    /// </summary>
+    private static double GetPageDefaultFontSize(Page page)
+    {
+        TextFragmentAbsorber tempAbsorber = new TextFragmentAbsorber();
+        page.Accept(tempAbsorber);
+        var sizeCounts = new Dictionary<double, int>();
+        int examined = 0;
+        foreach (TextFragment tf in tempAbsorber.TextFragments)
+        {
+            double size = tf.TextState.FontSize;
+            if (!sizeCounts.ContainsKey(size))
+                sizeCounts[size] = 0;
+            sizeCounts[size]++;
+            examined++;
+            if (examined >= 10) break; // limit work for large pages
+        }
+        if (sizeCounts.Count == 0) return 12.0; // fallback
+        // Return the font size with the highest occurrence
+        double mostCommon = 0;
+        int maxCount = -1;
+        foreach (var kvp in sizeCounts)
+        {
+            if (kvp.Value > maxCount)
+            {
+                maxCount = kvp.Value;
+                mostCommon = kvp.Key;
+            }
+        }
+        return mostCommon;
     }
 }

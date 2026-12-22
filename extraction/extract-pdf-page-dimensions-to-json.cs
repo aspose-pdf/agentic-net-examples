@@ -1,13 +1,13 @@
 // Extract PDF Page Dimensions to JSON
 //
-// Loads a PDF using Aspose.Pdf, reads each page's width and height, and writes the page numbers
-// with their dimensions to a formatted JSON file.
+// Loads a PDF, reads each page's width and height, and writes the page numbers with their
+// dimensions to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
 
@@ -15,46 +15,52 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputJsonPath = "pages.json";
+        const string pdfPath = "input.pdf";
+        const string jsonPath = "pages.json";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        // Load PDF document; Document implements IDisposable, so wrap in using per lifecycle rule
+        using (Document doc = new Document(pdfPath))
         {
-            // Prepare a list to hold page dimension info
-            var pagesInfo = new List<object>();
+            var pageDimensions = new List<PageDimension>();
 
-            // Aspose.Pdf uses 1‑based page indexing
+            // Aspose.Pdf uses 1‑based page indexing (page-indexing-one-based rule)
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
                 Page page = doc.Pages[i];
-
-                // Page dimensions are expressed in points (1 point = 1/72 inch)
-                double width  = page.PageInfo.Width;
+                // Width and Height are expressed in points (1/72 inch)
+                double width = page.PageInfo.Width;
                 double height = page.PageInfo.Height;
 
-                pagesInfo.Add(new
+                pageDimensions.Add(new PageDimension
                 {
                     PageNumber = i,
-                    Width      = width,
-                    Height     = height
+                    Width = width,
+                    Height = height
                 });
             }
 
-            // Serialize the list to JSON with indentation for readability
+            // Serialize the list to JSON with indentation
             JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(pagesInfo, jsonOptions);
+            string json = JsonSerializer.Serialize(pageDimensions, jsonOptions);
 
-            // Write JSON to the output file
-            File.WriteAllText(outputJsonPath, json);
+            // Write JSON to file
+            File.WriteAllText(jsonPath, json);
         }
 
-        Console.WriteLine($"Page dimensions written to '{outputJsonPath}'.");
+        Console.WriteLine($"Page dimensions saved to '{jsonPath}'.");
+    }
+
+    // DTO used for JSON output
+    private class PageDimension
+    {
+        public int PageNumber { get; set; }
+        public double Width { get; set; }
+        public double Height { get; set; }
     }
 }

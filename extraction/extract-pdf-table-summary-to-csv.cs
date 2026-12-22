@@ -1,14 +1,15 @@
-// Extract PDF Table Summary to CSV
+// Extract Table Summary from PDF to CSV
 //
-// Shows how to use Aspose.Pdf's TableAbsorber to detect tables in a PDF, count their rows and
-// columns, and write a summary (index, page, row count, column count) to a CSV file.
+// The example opens a PDF, uses Aspose.Pdf's TableAbsorber to detect tables on each page, and
+// writes a CSV file containing each table's index, page number, row count, and column count.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // TableAbsorber resides in this namespace
+using Aspose.Pdf.Text; // TableAbsorber resides here
 
 class Program
 {
@@ -23,43 +24,36 @@ class Program
             return;
         }
 
-        // Open the PDF document inside a using block for deterministic disposal.
-        using (Document pdfDoc = new Document(inputPdfPath))
+        StringBuilder csvBuilder = new StringBuilder();
+        csvBuilder.AppendLine("TableIndex,PageNumber,RowCount,ColumnCount");
+
+        int tableIndex = 1;
+
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Prepare CSV writer.
-            using (StreamWriter csvWriter = new StreamWriter(csvOutputPath, false))
+            // Pages are 1‑based in Aspose.Pdf
+            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
             {
-                // Write CSV header.
-                csvWriter.WriteLine("TableIndex,PageNumber,RowCount,ColumnCount");
+                Page page = doc.Pages[pageNum];
+                TableAbsorber absorber = new TableAbsorber();
+                absorber.Visit(page);
 
-                int globalTableIndex = 1; // Counter for tables across the whole document.
-
-                // Iterate pages using 1‑based indexing (Aspose.Pdf requirement).
-                for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
+                foreach (var absorbedTable in absorber.TableList)
                 {
-                    // Extract tables from the current page using the core TableAbsorber API.
-                    TableAbsorber absorber = new TableAbsorber();
-                    absorber.Visit(pdfDoc.Pages[pageNum]);
-
-                    // Loop through each detected (absorbed) table.
-                    foreach (var absorbedTable in absorber.TableList)
+                    int rowCount = absorbedTable.RowList.Count;
+                    int columnCount = 0;
+                    if (rowCount > 0)
                     {
-                        int rowCount = absorbedTable.RowList.Count;
-                        int columnCount = 0;
-                        if (rowCount > 0)
-                        {
-                            // Assuming a regular table, column count is the cell count of the first row.
-                            columnCount = absorbedTable.RowList[0].CellList.Count;
-                        }
-
-                        // Write a CSV line for this table.
-                        csvWriter.WriteLine($"{globalTableIndex},{pageNum},{rowCount},{columnCount}");
-                        globalTableIndex++;
+                        // Assuming a regular table where each row has the same number of cells
+                        columnCount = absorbedTable.RowList[0].CellList.Count;
                     }
+                    csvBuilder.AppendLine($"{tableIndex},{pageNum},{rowCount},{columnCount}");
+                    tableIndex++;
                 }
             }
         }
 
-        Console.WriteLine($"Table summary CSV created at '{csvOutputPath}'.");
+        File.WriteAllText(csvOutputPath, csvBuilder.ToString());
+        Console.WriteLine($"Table summary written to '{csvOutputPath}'.");
     }
 }

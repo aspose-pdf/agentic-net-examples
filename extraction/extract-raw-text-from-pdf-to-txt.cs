@@ -1,9 +1,9 @@
-// Extract Raw Text from PDF and Save to TXT
+// Extract Raw Text from PDF and Save to File
 //
-// Loads a PDF file, extracts the raw text from each page using Aspose.Pdf's TextAbsorber in Raw
-// formatting mode, concatenates the results, and writes the combined text to an output.txt file.
+// Demonstrates loading a PDF with Aspose.Pdf, extracting the unformatted text from each page using
+// TextAbsorber in Raw mode, concatenating the results, and writing them to a UTF-8 text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,33 +15,38 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
-        {
-            var sb = new StringBuilder();
+        // Accumulate extracted text from all pages
+        StringBuilder sb = new StringBuilder();
 
-            // Process each page with TextAbsorber using Raw formatting mode and concatenate the results
-            foreach (Page page in pdfDoc.Pages)
+        // Load PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
+        {
+            // Pages are 1‑based in Aspose.Pdf
+            for (int i = 1; i <= doc.Pages.Count; i++)
             {
+                Page page = doc.Pages[i];
+
+                // Use TextAbsorber in Raw mode to get the unformatted page content
                 var absorber = new TextAbsorber();
-                absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Raw);
+                absorber.ExtractionOptions = new TextExtractionOptions(
+                    TextExtractionOptions.TextFormattingMode.Raw);
                 page.Accept(absorber);
+
                 sb.Append(absorber.Text);
             }
-
-            // Write the concatenated text to the output file using UTF‑8 encoding
-            File.WriteAllText(outputTxtPath, sb.ToString(), Encoding.UTF8);
         }
 
-        Console.WriteLine($"Text extracted to '{outputTxtPath}'.");
+        // Write the concatenated result to a text file
+        File.WriteAllText(outputPath, sb.ToString(), Encoding.UTF8);
+        Console.WriteLine($"Extracted text saved to '{outputPath}'.");
     }
 }

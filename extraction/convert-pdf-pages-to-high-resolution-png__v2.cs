@@ -1,9 +1,9 @@
-// Convert PDF Pages to High-Resolution PNG Images
+// Render PDF Page to High-Resolution PNG
 //
-// Demonstrates rendering each page of a PDF as a high‑resolution PNG bitmap using Aspose.Pdf's
-// PngDevice and saving the images to disk.
+// Demonstrates loading a PDF with Aspose.Pdf, converting a page to a bitmap at 300 DPI, and saving
+// it as a high‑resolution PNG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,43 +15,45 @@ class Program
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
-        const string outputFolder = "PngPages";
-        const int resolutionDpi = 300; // high‑resolution output
+        const string outputPngPath = "page1_highres.png";
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
-
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Iterate pages using 1‑based indexing (Aspose.Pdf rule)
-            for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
+            // Ensure the document has at least one page
+            if (pdfDoc.Pages.Count < 1)
             {
-                // Create a PNG device with the desired resolution.
-                // PngDevice does NOT implement IDisposable, so do NOT wrap it in a using statement.
-                var pngDevice = new PngDevice(new Resolution(resolutionDpi))
-                {
-                    // Set transparent background for PDFs that contain transparency.
-                    TransparentBackground = true
-                };
-
-                // Define the output file name for the current page
-                string outputPngPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
-
-                // Render the page onto a bitmap and save as PNG
-                using (FileStream outStream = new FileStream(outputPngPath, FileMode.Create))
-                {
-                    pngDevice.Process(pdfDoc.Pages[pageNumber], outStream);
-                }
-
-                Console.WriteLine($"Saved page {pageNumber} as high‑resolution PNG: {outputPngPath}");
+                Console.Error.WriteLine("The PDF does not contain any pages.");
+                return;
             }
+
+            // Choose the first page (1‑based indexing)
+            Page page = pdfDoc.Pages[1];
+
+            // Calculate bitmap size for 300 DPI
+            int width = (int)(page.PageInfo.Width * 300 / 72);
+            int height = (int)(page.PageInfo.Height * 300 / 72);
+
+            // Create a Resolution object (300 DPI)
+            Resolution resolution = new Resolution(300);
+
+            // PngDevice does not expose a BackgroundColor property. The default background is white.
+            // If a transparent background is required, set TransparentBackground = true.
+            PngDevice pngDevice = new PngDevice(width, height, resolution);
+
+            // Render the page to a PNG stream and write it to a file.
+            using (FileStream outStream = new FileStream(outputPngPath, FileMode.Create, FileAccess.Write))
+            {
+                pngDevice.Process(page, outStream);
+            }
+
+            Console.WriteLine($"Page rendered to high‑resolution PNG: {outputPngPath}");
         }
     }
 }

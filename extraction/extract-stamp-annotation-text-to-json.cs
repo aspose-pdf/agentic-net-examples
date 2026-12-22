@@ -1,9 +1,9 @@
-// Extract Stamp Annotation Text from PDF and Save as JSON
+// Extract Stamp Annotation Text from PDF
 //
-// Loads a PDF, finds the first StampAnnotation on the first page, extracts its text content, and
-// writes it to a JSON file.
+// Loads a PDF, finds the first StampAnnotation on the first page, extracts its visible text, and
+// writes the text to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,30 +15,28 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "FormA.pdf";
-        const string outputPath = "FormA_stamp.json";
+        const string inputPdf = "FormA.pdf";
+        const string outputJson = "FormA_stamp.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Wrap Document in a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Aspose.Pdf uses 1‑based page indexing
+            // Pages are 1‑based; get the first page
             Page page = doc.Pages[1];
 
-            // Locate the first StampAnnotation on the page
+            // Find the first StampAnnotation on the page
             StampAnnotation stamp = null;
             foreach (Annotation annot in page.Annotations)
             {
-                if (annot is StampAnnotation sa)
-                {
-                    stamp = sa;
+                stamp = annot as StampAnnotation;
+                if (stamp != null)
                     break;
-                }
             }
 
             if (stamp == null)
@@ -47,19 +45,16 @@ class Program
                 return;
             }
 
-            // Extract the annotation's text (Contents property)
+            // Extract the text content of the stamp (the Contents property holds the visible text)
             string stampText = stamp.Contents ?? string.Empty;
 
-            // Create an anonymous object for JSON serialization
+            // Prepare a simple JSON object
             var jsonObj = new { Text = stampText };
-
-            // Serialize with indentation for readability
             string json = JsonSerializer.Serialize(jsonObj, new JsonSerializerOptions { WriteIndented = true });
 
-            // Write JSON to the output file
-            File.WriteAllText(outputPath, json);
+            // Write JSON to file
+            File.WriteAllText(outputJson, json);
+            Console.WriteLine($"Stamp text saved to '{outputJson}'.");
         }
-
-        Console.WriteLine($"Stamp text saved to '{outputPath}'.");
     }
 }

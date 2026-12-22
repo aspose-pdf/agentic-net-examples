@@ -1,13 +1,14 @@
 // Export PDF Form Fields to JSON without Password Values
 //
-// Shows how to export all form fields from a PDF document to a JSON file using Aspose.Pdf while
-// omitting password field values by disabling ExportPasswordValue.
+// Demonstrates how to export all form fields from a PDF document to a JSON file while omitting
+// password field values using ExportFieldsToJsonOptions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Forms; // needed for Form and ExportFieldsToJsonOptions
 
 class Program
 {
@@ -24,23 +25,19 @@ class Program
 
         try
         {
-            // Load the PDF document
             using (Document doc = new Document(inputPath))
             {
-                // Configure export options: do not include password field values
-                var options = new ExportFieldsToJsonOptions
+                // Configure export options: omit password field values
+                ExportFieldsToJsonOptions jsonOptions = new ExportFieldsToJsonOptions
                 {
                     ExportPasswordValue = false
                 };
 
-                // Export all form fields to a JSON file using the correct API
-                using (FileStream jsonStream = new FileStream(outputJson, FileMode.Create, FileAccess.Write))
-                {
-                    doc.Form.ExportToJson(jsonStream, options);
-                }
+                // Export all form fields to JSON using the correct Form method
+                // The ExportToJson overload accepts a file path and the options object.
+                doc.Form.ExportToJson(outputJson, jsonOptions);
+                Console.WriteLine($"Form fields exported to '{outputJson}'.");
             }
-
-            Console.WriteLine($"Form fields exported to '{outputJson}'.");
         }
         catch (Exception ex)
         {

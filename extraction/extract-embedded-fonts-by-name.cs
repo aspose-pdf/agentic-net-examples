@@ -1,13 +1,15 @@
-// Extract Embedded Fonts from PDF and Save by Font Name
+// Extract and Group Embedded Fonts from PDF by Font Name
 //
-// Shows how to load a PDF with Aspose.Pdf, retrieve embedded fonts, group them by their FontName,
-// and write each font to separate files.
+// Loads a PDF, retrieves all fonts, groups them by their FontName, and saves each embedded font to
+// separate .ttf files named after the font (adding an index when multiple fonts share the same
+// name).
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -15,64 +17,65 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputFolder = "ExtractedFonts";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        using (Document doc = new Document(inputPath))
         {
-            // Retrieve all fonts via the FontUtilities API (Document.Fonts does not exist)
-            Font[] allFonts = doc.FontUtilities.GetAllFonts();
+            // Get all fonts used in the document (core API)
+            Font[] fonts = doc.FontUtilities.GetAllFonts();
 
-            // Keep only embedded fonts – only they contain the actual font data that can be saved
-            var embeddedFonts = allFonts.Where(f => f.IsEmbedded);
+            // Group by the font name (e.g., "Arial")
+            var fontsByName = fonts.GroupBy(f => f.FontName);
 
-            // Group fonts by their FontName property
-            var groups = embeddedFonts.GroupBy(f => f.FontName);
-
-            foreach (var group in groups)
+            foreach (var group in fontsByName)
             {
-                // Sanitize the font name to be a valid file name
-                string safeFontName = string.Concat(group.Key.Split(Path.GetInvalidFileNameChars()));
-                if (string.IsNullOrWhiteSpace(safeFontName))
-                    safeFontName = "UnnamedFont";
+                string safeFontName = MakeFileSystemSafeName(group.Key);
+                int index = 0;
 
-                int counter = 1;
                 foreach (Font font in group)
                 {
-                    // Default to .ttf – Aspose.Pdf does not expose the original file extension
-                    string extension = ".ttf";
-
-                    string outputPath = Path.Combine(
-                        outputFolder,
-                        $"{safeFontName}_{counter}{extension}");
-
-                    try
+                    // Only embedded fonts contain the actual font data that can be saved
+                    if (!font.IsEmbedded)
                     {
-                        // Save the embedded font to the file system
-                        using (FileStream fs = File.Create(outputPath))
-                        {
-                            font.Save(fs);
-                        }
-                        Console.WriteLine($"Saved font '{font.FontName}' to '{outputPath}'.");
-                    }
-                    catch (Exception ex)
-                    {
-                        Console.Error.WriteLine($"Failed to save font '{font.FontName}': {ex.Message}");
+                        Console.WriteLine($"Skipping non‑embedded font '{font.FontName}'.");
+                        continue;
                     }
 
-                    counter++;
+                    string fileName = safeFontName;
+                    if (group.Count() > 1)
+                        fileName += $"_{index}";
+                    // Default to .ttf – most embedded fonts are TrueType/OpenType
+                    fileName += ".ttf";
+
+                    string outputPath = Path.Combine(outputFolder, fileName);
+
+                    // Save the font data to disk
+                    using (FileStream fs = File.Create(outputPath))
+                    {
+                        font.Save(fs);
+                    }
+
+                    Console.WriteLine($"Saved font '{font.FontName}' to '{outputPath}'");
+                    index++;
                 }
             }
         }
+    }
+
+    // Replace characters that are invalid in file names with an underscore
+    private static string MakeFileSystemSafeName(string name)
+    {
+        foreach (char c in Path.GetInvalidFileNameChars())
+            name = name.Replace(c, '_');
+        return name;
     }
 }

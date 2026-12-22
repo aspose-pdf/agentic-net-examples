@@ -1,9 +1,9 @@
-// Extract PDF Text and Reduce Font Size of Fragments
+// Extract Text and Reduce Font Size in PDF
 //
-// Demonstrates loading a PDF, using TextFragmentAbsorber to extract individual text fragments,
-// decreasing each fragment's font size, and saving the combined text to a file.
+// Loads a PDF, captures its text fragments with a TextFragmentAbsorber, reduces each fragment's
+// font size, and writes the combined extracted text to a .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,40 +14,37 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal.
-        using (Document doc = new Document(inputPdfPath))
+        using (Document doc = new Document(inputPath))
         {
-            // Use TextFragmentAbsorber to access individual text fragments.
+            // Create absorber to capture text fragments with formatting details
             TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            // Optional: use pure text extraction mode to get raw fragments.
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
 
-            // Accept the absorber on all pages of the document.
+            // Process all pages
             doc.Pages.Accept(absorber);
 
-            // Reduce the font size of each extracted text fragment.
+            // Reduce font size of each fragment (e.g., by 20%)
             foreach (TextFragment fragment in absorber.TextFragments)
             {
-                // Decrease the font size by 1 point, but keep it at least 1.
-                fragment.TextState.FontSize = Math.Max(1, fragment.TextState.FontSize - 1);
+                // FontSize is a float; use a float literal or cast the result to float
+                fragment.TextState.FontSize = fragment.TextState.FontSize * 0.8f;
             }
 
-            // Extract the combined text after font size adjustment.
+            // Extract the combined text
             string extractedText = absorber.Text;
 
-            // Write the extracted text to the output file.
-            File.WriteAllText(outputTxtPath, extractedText);
+            // Write the result to a text file
+            File.WriteAllText(outputPath, extractedText);
         }
 
-        Console.WriteLine($"Text extracted and saved to '{outputTxtPath}'.");
+        Console.WriteLine($"Text extracted to '{outputPath}'.");
     }
 }

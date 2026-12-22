@@ -1,9 +1,9 @@
 // Count PDF Page Graphic Elements and Export to CSV
 //
-// Demonstrates how to use Aspose.Pdf's GraphicsAbsorber to count graphic elements on the first
-// three pages of a PDF and write the results to a CSV file.
+// The example uses Aspose.Pdf's GraphicsAbsorber to visit the first three pages of a PDF, counts
+// the graphic elements on each page, and writes the page number and element count to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,41 +19,38 @@ class Program
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Open the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // Prepare CSV file with header
+        using (var writer = new StreamWriter(outputCsv, false))
         {
-            // Determine how many pages we will process (max 3 or total pages)
-            int pagesToProcess = Math.Min(3, doc.Pages.Count);
+            writer.WriteLine("Page,ElementCount");
 
-            // Prepare CSV file for writing
-            using (StreamWriter writer = new StreamWriter(outputCsv, false))
+            // Open PDF document
+            using (var doc = new Document(inputPdf))
             {
-                // Write CSV header
-                writer.WriteLine("PageNumber,ElementCount");
+                // Ensure we do not exceed the actual page count
+                int maxPage = Math.Min(3, doc.Pages.Count);
 
-                // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
-                for (int i = 1; i <= pagesToProcess; i++)
+                for (int i = 1; i <= maxPage; i++)
                 {
-                    // Create a new GraphicsAbsorber for each page (belongs to Aspose.Pdf.Vector)
-                    using (GraphicsAbsorber absorber = new GraphicsAbsorber())
-                    {
-                        // Visit the page and collect graphic elements
-                        absorber.Visit(doc.Pages[i]);
+                    Page page = doc.Pages[i];
 
-                        // Get the count of graphic elements on the page
+                    // Absorb graphics objects on the current page
+                    using (var absorber = new GraphicsAbsorber())
+                    {
+                        absorber.Visit(page);
                         int elementCount = absorber.Elements.Count;
 
-                        // Write the result to CSV
+                        // Write result to CSV
                         writer.WriteLine($"{i},{elementCount}");
                     }
                 }
             }
-
-            Console.WriteLine($"Element counts written to '{outputCsv}'.");
         }
+
+        Console.WriteLine($"Element counts written to '{outputCsv}'.");
     }
 }

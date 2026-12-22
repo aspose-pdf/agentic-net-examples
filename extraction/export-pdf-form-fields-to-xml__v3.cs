@@ -1,48 +1,40 @@
-// Export PDF Form Fields to XML
+// Load FormB.pdf, enumerate Document.Form fields, and export all field data to FormB_fields.xml.
 //
-// Loads a PDF document, iterates through all form fields, extracts each field's value, and writes
-// the collected data to an XML file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
+using System.Xml.Linq;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "FormB.pdf";
-        const string outputXml = "FormB_fields.xml";
+        const string pdfPath = "FormB.pdf";
+        const string xmlPath = "FormB_fields.xml";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            using (Document doc = new Document(pdfPath))
             {
-                // Create the root XML element
+                // Create root XML element for all fields
                 XElement root = new XElement("FormFields");
 
-                // Enumerate all form fields in the document
-                foreach (Field field in doc.Form.Fields)
+                // Enumerate each form field in the PDF
+                foreach (Field field in doc.Form)
                 {
-                    // Field name (partial name) and type
-                    string fieldName = field.PartialName;
+                    string fieldName = field.FullName ?? field.Name;
                     string fieldType = field.GetType().Name;
+                    string fieldValue = GetFieldValue(field, doc) ?? string.Empty;
 
-                    // Extract the field's value as a string
-                    string fieldValue = GetFieldValue(doc, field) ?? string.Empty;
-
-                    // Build an XML element for the field
                     XElement fieldElement = new XElement("Field",
                         new XAttribute("Name", fieldName),
                         new XAttribute("Type", fieldType),
@@ -51,12 +43,11 @@ class Program
                     root.Add(fieldElement);
                 }
 
-                // Save the XML document to the specified file
+                // Save the collected data as XML
                 XDocument xmlDoc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), root);
-                xmlDoc.Save(outputXml);
+                xmlDoc.Save(xmlPath);
+                Console.WriteLine($"Form field data exported to '{xmlPath}'.");
             }
-
-            Console.WriteLine($"Form field data exported to '{outputXml}'.");
         }
         catch (Exception ex)
         {
@@ -64,43 +55,39 @@ class Program
         }
     }
 
-    // Helper method to retrieve the value of various field types
-    private static string GetFieldValue(Document doc, Field field)
+    // Extracts the value from known field types
+    static string? GetFieldValue(Field field, Document doc)
     {
         switch (field)
         {
             case TextBoxField txt:
                 return txt.Value;
             case CheckboxField chk:
-                return chk.Checked ? "Checked" : "Unchecked";
-            case RadioButtonOptionField _:
-                // RadioButtonOptionField does not expose a Checked property.
-                // The selected option is stored on the parent RadioButtonField (the group).
-                // Retrieve the group by the field's full name and read its Selected index.
-                var group = doc.Form[field.FullName] as RadioButtonField;
-                if (group != null && group.Selected > 0 && group.Options.Count >= group.Selected)
+                return chk.Checked ? "true" : "false";
+            case RadioButtonOptionField opt:
+                // RadioButtonOptionField itself has no Checked property.
+                // Retrieve the parent RadioButtonField (the group) via the form collection.
+                // The group's name is the same as the option's FullName.
+                if (doc.Form[opt.FullName] is RadioButtonField group && group.Selected > 0)
                 {
-                    // Options are 1‑based; the collection is 0‑based.
+                    // Options are 1‑based indexed via Selected.
                     var selectedOption = group.Options[group.Selected - 1];
-                    return selectedOption.Name;
+                    return selectedOption?.Name ?? string.Empty;
                 }
                 return string.Empty;
             case ListBoxField list:
-                // ListBox may have multiple selected items
-                return string.Join(", ", list.SelectedItems);
+                return string.Join(",", list.SelectedItems);
             case ComboBoxField combo:
-                // ComboBox stores the selected option's value in the Value property.
-                return combo.Value;
+                // ComboBoxField uses Selected (1‑based) to indicate the chosen option.
+                if (combo.Selected > 0 && combo.Options.Count >= combo.Selected)
+                {
+                    var sel = combo.Options[combo.Selected - 1];
+                    return sel?.Name ?? string.Empty;
+                }
+                return combo.Value ?? string.Empty;
             case SignatureField sig:
                 return sig.Signature != null ? "Signed" : "Unsigned";
             default:
-                // Attempt to read a generic 'Value' property via reflection
-                var prop = field.GetType().GetProperty("Value");
-                if (prop != null)
-                {
-                    var val = prop.GetValue(field);
-                    return val?.ToString();
-                }
                 return null;
         }
     }

@@ -1,13 +1,13 @@
-// Export First Table from PDF to CSV
+// Export First PDF Table to CSV
 //
-// Shows how to use Aspose.Pdf's TableAbsorber to locate the first table in a PDF document and write
-// its contents to a CSV file.
+// Shows how to extract the first table from a PDF using Aspose.Pdf's TableAbsorber and write its
+// contents to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Collections.Generic;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -15,66 +15,64 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputCsvPath = "FirstTable.csv";
+        const string inputPath = "input.pdf";
+        const string csvPath   = "FirstTable.csv";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            AbsorbedTable firstTable = null;
-
-            // Iterate pages (1‑based indexing) until a table is found
-            for (int pageIndex = 1; pageIndex <= pdfDoc.Pages.Count; pageIndex++)
+            // Load PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                Page page = pdfDoc.Pages[pageIndex];
+                // Extract tables from the whole document
                 TableAbsorber absorber = new TableAbsorber();
-                absorber.Visit(page); // correct method to extract tables
+                absorber.Visit(doc); // populate TableList
 
-                if (absorber.TableList.Count > 0)
+                if (absorber.TableList.Count == 0)
                 {
-                    firstTable = absorber.TableList[0]; // take the first extracted table
-                    break;
+                    Console.WriteLine("No tables found in the PDF.");
+                    return;
                 }
-            }
 
-            if (firstTable == null)
-            {
-                Console.WriteLine("No tables were found in the document.");
-                return;
-            }
+                // Get the first extracted table (AbsorbedTable)
+                var firstTable = absorber.TableList[0];
 
-            // Write the extracted table to CSV
-            using (StreamWriter writer = new StreamWriter(outputCsvPath))
-            {
-                foreach (var row in firstTable.RowList)
+                // Write the table to CSV
+                using (StreamWriter writer = new StreamWriter(csvPath))
                 {
-                    List<string> csvFields = new List<string>();
-
-                    foreach (var cell in row.CellList)
+                    foreach (var row in firstTable.RowList)
                     {
-                        // Concatenate all text fragments inside the cell
-                        string cellText = string.Empty;
-                        foreach (var fragment in cell.TextFragments)
+                        string[] cells = new string[row.CellList.Count];
+                        for (int i = 0; i < row.CellList.Count; i++)
                         {
-                            cellText += fragment.Text;
+                            var cell = row.CellList[i];
+                            // Concatenate all text fragments inside the cell
+                            string cellText = string.Concat(cell.TextFragments.Select(tf => tf.Text));
+                            // Escape double quotes for CSV compliance
+                            cells[i] = cellText?.Replace("\"", "\"\"");
                         }
 
-                        // Escape double quotes by doubling them and wrap the field in quotes
-                        cellText = cellText?.Replace("\"", "\"\"") ?? string.Empty;
-                        csvFields.Add($"\"{cellText}\"");
+                        // Quote fields containing commas, quotes or newlines
+                        string line = string.Join(",", Array.ConvertAll(cells, c =>
+                            (c != null && (c.Contains(",") || c.Contains("\"") || c.Contains("\n")))
+                                ? $"\"{c}\""
+                                : c));
+
+                        writer.WriteLine(line);
                     }
-
-                    writer.WriteLine(string.Join(",", csvFields));
                 }
-            }
 
-            Console.WriteLine($"First table exported to '{outputCsvPath}'.");
+                Console.WriteLine($"First table exported to '{csvPath}'.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

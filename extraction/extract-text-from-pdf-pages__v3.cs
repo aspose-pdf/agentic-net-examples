@@ -1,9 +1,9 @@
 // Extract Text from PDF Pages to Separate Files
 //
-// Loads a PDF document, extracts the textual content of each page using Aspose.Pdf, and saves each
-// page's text into an individual .txt file named by page number.
+// Loads a PDF, extracts the plain text of each page using Aspose.Pdf, and saves each page's content
+// into its own .txt file named by page number.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,30 +14,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "PagesText";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "PagesText";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        using (Document pdfDoc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Pages are 1‑based in Aspose.Pdf
-            for (int i = 1; i <= pdfDoc.Pages.Count; i++)
+            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
+            for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
             {
-                // Extract text from the current page
-                TextAbsorber absorber = new TextAbsorber();
-                pdfDoc.Pages[i].Accept(absorber);
+                // Extract text from the current page using TextAbsorber
+                TextAbsorber absorber = new TextAbsorber
+                {
+                    ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+                };
+                pdfDoc.Pages[pageNum].Accept(absorber);
                 string pageText = absorber.Text ?? string.Empty;
 
-                // Save the extracted text to a file named by page number
-                string txtPath = Path.Combine(outputDir, $"Page_{i}.txt");
-                File.WriteAllText(txtPath, pageText);
+                // Write the extracted text to a file named by page number
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNum}.txt");
+                File.WriteAllText(outputPath, pageText);
             }
         }
 

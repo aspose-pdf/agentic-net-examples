@@ -1,9 +1,9 @@
-// Export PDF Form Fields to FDF File
+// Export PDF Form Fields to FDF
 //
-// Loads a PDF document, enumerates all form fields to display their details, and writes the field
-// names and values to a simple FDF file.
+// Loads a PDF document, enumerates its form fields, and writes the field names and values to a
+// minimal FDF file using Aspose.Pdf core APIs.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,32 +15,36 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "FormD.pdf";
+        const string inputPath = "FormD.pdf";
         const string outputFdf = "FormD_fields.fdf";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdf))
+            // Load the PDF document containing the form
+            using (Document doc = new Document(inputPath))
             {
-                // Enumerate all form fields and write basic info to the console
-                foreach (Field field in doc.Form.Fields)
+                // Enumerate all form fields and output basic info
+                if (doc.Form != null && doc.Form.Fields != null)
                 {
-                    string name = field.FullName ?? "(no name)";
-                    string type = field.GetType().Name;
-                    string value = field.Value?.ToString() ?? "(null)";
-                    Console.WriteLine($"Field: {name}, Type: {type}, Value: {value}");
+                    foreach (Field field in doc.Form.Fields)
+                    {
+                        Console.WriteLine($"Field Name: {field.FullName}, Type: {field.GetType().Name}");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("No form fields found in the document.");
                 }
 
-                // Export the form data to a simple FDF file using only core APIs
+                // Export the form field data to a simple FDF file (core API only)
                 ExportFormDataToFdf(doc, outputFdf);
-                Console.WriteLine($"Form data exported to: {outputFdf}");
+                Console.WriteLine($"Form data exported to '{outputFdf}'.");
             }
         }
         catch (Exception ex)
@@ -50,43 +54,66 @@ class Program
     }
 
     /// <summary>
-    /// Creates a minimal FDF representation of the form fields.
-    /// This implementation uses only the core Aspose.Pdf APIs and does not rely on the Facades namespace.
+    /// Writes a minimal FDF representation of the form fields using only core Aspose.Pdf APIs.
+    /// This implementation creates a basic FDF file that contains the field names and their values.
+    /// It is sufficient for many extraction scenarios and avoids the need for the Facades namespace.
     /// </summary>
-    /// <param name="doc">The PDF document containing the form.</param>
-    /// <param name="fdfPath">The path where the FDF file will be written.</param>
     private static void ExportFormDataToFdf(Document doc, string fdfPath)
     {
-        // Basic FDF header (compatible with most PDF viewers)
-        var sb = new StringBuilder();
-        sb.AppendLine("%FDF-1.2");
-        sb.AppendLine("%âãÏÓ");
-        sb.AppendLine("1 0 obj");
-        sb.AppendLine("<< /FDF << /Fields [");
-
-        foreach (Field field in doc.Form.Fields)
+        if (doc.Form == null || doc.Form.Fields == null)
         {
-            string name = EscapeString(field.FullName ?? string.Empty);
-            string value = EscapeString(field.Value?.ToString() ?? string.Empty);
-            sb.AppendLine($"<< /T ({name}) /V ({value}) >>");
+            File.WriteAllText(fdfPath, "%FDF-1.2\n%âãÏÓ\n1 0 obj\n<< /FDF << /Fields [] >> >>\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF");
+            return;
         }
 
-        sb.AppendLine("] >> >>");
-        sb.AppendLine("endobj");
-        sb.AppendLine("trailer");
-        sb.AppendLine("<< /Root 1 0 R >>");
-        sb.AppendLine("%%EOF");
+        using (var writer = new StreamWriter(fdfPath, false, Encoding.ASCII))
+        {
+            // FDF header
+            writer.WriteLine("%FDF-1.2");
+            writer.WriteLine("%âãÏÓ");
+            writer.WriteLine("1 0 obj");
+            writer.WriteLine("<<");
+            writer.WriteLine("/FDF << /Fields [");
 
-        File.WriteAllText(fdfPath, sb.ToString(), Encoding.ASCII);
+            foreach (Field field in doc.Form.Fields)
+            {
+                string name = EscapeFdfString(field.FullName ?? field.Name ?? string.Empty);
+                string value = EscapeFdfString(field.Value?.ToString() ?? string.Empty);
+                writer.WriteLine($"<< /T ({name}) /V ({value}) >>");
+            }
+
+            // Close the arrays and dictionaries
+            writer.WriteLine("] >>");
+            writer.WriteLine(">> >>");
+            writer.WriteLine("endobj");
+            writer.WriteLine("trailer");
+            writer.WriteLine("<< /Root 1 0 R >>");
+            writer.WriteLine("%%EOF");
+        }
     }
 
     /// <summary>
-    /// Escapes backslashes and parentheses which have special meaning in PDF strings.
+    /// Escapes parentheses and backslashes according to the PDF/FDF string rules.
     /// </summary>
-    private static string EscapeString(string input)
+    private static string EscapeFdfString(string input)
     {
         if (string.IsNullOrEmpty(input))
             return string.Empty;
-        return input.Replace("\\", "\\\\").Replace("(", "\\(").Replace(")", "\\)");
+
+        var sb = new StringBuilder();
+        foreach (char c in input)
+        {
+            switch (c)
+            {
+                case '\\': sb.Append("\\\\"); break;
+                case '(': sb.Append("\\("); break;
+                case ')': sb.Append("\\)"); break;
+                case '\r': sb.Append("\\r"); break;
+                case '\n': sb.Append("\\n"); break;
+                case '\t': sb.Append("\\t"); break;
+                default: sb.Append(c); break;
+            }
+        }
+        return sb.ToString();
     }
 }

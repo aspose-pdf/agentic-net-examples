@@ -1,12 +1,13 @@
-// Extract Image Information from PDF Page to CSV
+// Extract Image Metadata from PDF Page 26 to CSV
 //
-// Loads a PDF, applies ImagePlacementAbsorber to a specific page, and writes each image's filename,
-// DPI, and rectangle coordinates to a CSV file.
+// The example loads a PDF, accesses page 26, iterates over all images on that page, extracts each
+// image's name and resolution, and writes the information to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 
 class Program
@@ -14,8 +15,7 @@ class Program
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
-        const string outputCsvPath = "images_info.csv";
-        const int targetPageNumber = 26; // 1‑based index per Aspose.Pdf
+        const string outputCsvPath = "images_page26.csv";
 
         if (!File.Exists(inputPdfPath))
         {
@@ -23,67 +23,54 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document
+        using (Document doc = new Document(inputPdfPath))
         {
-            using (Document doc = new Document(inputPdfPath))
+            // Ensure the document has at least 26 pages (Aspose.Pdf uses 1‑based indexing)
+            if (doc.Pages.Count < 26)
             {
-                if (doc.Pages.Count < targetPageNumber)
-                {
-                    Console.Error.WriteLine($"Document has only {doc.Pages.Count} pages; page {targetPageNumber} is unavailable.");
-                    return;
-                }
-
-                // -----------------------------------------------------------------
-                // Create ImagePlacementAbsorber via reflection to avoid a compile‑time
-                // reference to the forbidden Aspose.Pdf.Facades namespace.
-                // -----------------------------------------------------------------
-                var absorberType = Type.GetType("Aspose.Pdf.Facades.ImagePlacementAbsorber, Aspose.Pdf");
-                if (absorberType == null)
-                {
-                    Console.Error.WriteLine("ImagePlacementAbsorber type not found. Ensure Aspose.Pdf assembly is referenced.");
-                    return;
-                }
-
-                dynamic absorber = Activator.CreateInstance(absorberType);
-                // Apply absorber to the required page.
-                doc.Pages[targetPageNumber].Accept(absorber);
-
-                // Prepare CSV output.
-                using (var writer = new StreamWriter(outputCsvPath, false))
-                {
-                    writer.WriteLine("Filename,Resolution,RectLLX,RectLLY,RectURX,RectURY");
-
-                    // The absorber exposes an "Images" collection. Use dynamic to iterate.
-                    foreach (dynamic imgInfo in absorber.Images)
-                    {
-                        // Image filename – may be null for images without an external name.
-                        string fileName = imgInfo.ImageFileName ?? string.Empty;
-                        // Resolution (DPI). If the property is missing, default to 0.
-                        int resolution = 0;
-                        try { resolution = (int)imgInfo.ImageResolution; } catch { }
-
-                        // Rectangle coordinates.
-                        double llx = 0, lly = 0, urx = 0, ury = 0;
-                        try
-                        {
-                            var rect = imgInfo.Rectangle; // Aspose.Pdf.Rectangle
-                            llx = rect.LLX;
-                            lly = rect.LLY;
-                            urx = rect.URX;
-                            ury = rect.URY;
-                        }
-                        catch { }
-
-                        writer.WriteLine($"{fileName},{resolution},{llx},{lly},{urx},{ury}");
-                    }
-                }
-
-                Console.WriteLine($"Image information written to '{outputCsvPath}'.");
+                Console.Error.WriteLine("The document contains fewer than 26 pages.");
+                return;
             }
+
+            // Get page 26
+            Page page = doc.Pages[26];
+
+            // Prepare CSV content
+            var csvBuilder = new StringBuilder();
+            csvBuilder.AppendLine("FileName,Resolution,Rectangle");
+
+            // Iterate over all images used on this page
+            foreach (XImage img in page.Resources.Images)
+            {
+                // FileName – the resource name (may be empty if the image was added from a stream)
+                string fileName = img.Name ?? string.Empty;
+
+                // Resolution – width x height (in points)
+                string resolution = $"{img.Width}x{img.Height}";
+
+                // Rectangle – core API does not expose the placement rectangle directly.
+                // As a placeholder we write "N/A". If placement data is required,
+                // a Facades absorber would be needed, which is outside the core API scope.
+                string rectangle = "N/A";
+
+                csvBuilder.AppendLine($"{EscapeCsv(fileName)},{resolution},{rectangle}");
+            }
+
+            // Write CSV to disk
+            File.WriteAllText(outputCsvPath, csvBuilder.ToString());
+            Console.WriteLine($"CSV file created: {outputCsvPath}");
         }
-        catch (Exception ex)
+    }
+
+    // Helper to escape CSV fields that may contain commas or quotes
+    static string EscapeCsv(string field)
+    {
+        if (field.Contains(",") || field.Contains("\"") || field.Contains("\n"))
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            field = field.Replace("\"", "\"\"");
+            return $"\"{field}\"";
         }
+        return field;
     }
 }

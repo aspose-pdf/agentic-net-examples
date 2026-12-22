@@ -1,52 +1,51 @@
 // Save Table Borders from Even PDF Pages as PNG
 //
-// Loads a PDF, iterates over even‑numbered pages, and renders each page (including table borders)
-// to a high‑resolution PNG file using Aspose.Pdf devices.
+// The example opens a PDF, iterates over even‑numbered pages, and renders each page to a PNG file
+// using Aspose.Pdf. It demonstrates how to export page graphics (e.g., table borders) as
+// high‑resolution images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Devices; // for PngDevice and Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "TableBorders";
+        const string inputPath = "input.pdf";          // source PDF
+        const string outputDir = "TableBorders";       // folder for PNG files
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF inside a using block (document-disposal-with-using rule)
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Wrap the Document in a using block (lifecycle rule)
+        using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based (page-indexing-one-based rule)
-            for (int pageNum = 2; pageNum <= pdfDoc.Pages.Count; pageNum += 2) // even‑numbered pages
+            // Pages are 1‑based in Aspose.Pdf (global rule)
+            for (int pageNum = 2; pageNum <= doc.Pages.Count; pageNum += 2) // even‑numbered pages only
             {
-                Page page = pdfDoc.Pages[pageNum];
+                // Prepare PNG output path for this page
+                string pngPath = Path.Combine(outputDir, $"Page_{pageNum}_Tables.png");
 
-                // Use constructor to set resolution (Resolution is read‑only property)
-                var pngDevice = new PngDevice(new Resolution(300))
+                // Create a PNG device with the desired resolution
+                Resolution resolution = new Resolution(300);
+                using (FileStream imageStream = new FileStream(pngPath, FileMode.Create))
                 {
-                    // Optional: enable transparent background if desired
-                    TransparentBackground = true
-                };
+                    PngDevice pngDevice = new PngDevice(resolution);
+                    // Render only the current page to PNG. Pages collection is 1‑based.
+                    pngDevice.Process(doc.Pages[pageNum], imageStream);
+                }
 
-                string outputPath = Path.Combine(outputFolder, $"Page_{pageNum}_Tables.png");
-
-                // Save the rendered page as PNG (non‑PDF format, explicit device usage)
-                pngDevice.Process(page, outputPath);
-
-                Console.WriteLine($"Saved table borders from page {pageNum} to '{outputPath}'.");
+                Console.WriteLine($"Saved table borders from page {pageNum} to '{pngPath}'.");
             }
         }
     }

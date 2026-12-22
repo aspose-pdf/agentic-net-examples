@@ -1,14 +1,13 @@
-// Extract First Table Cells to Text File
+// Extract First Table Cells from Tagged PDF
 //
-// Demonstrates how to locate the first table in a tagged PDF using Aspose.Pdf, retrieve each cell's
-// text, and write the reconstructed rows to a plain‑text file.
+// Shows how to load a tagged PDF with Aspose.Pdf, locate the first table element, reconstruct its
+// cell contents, and write them to a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
-using System.Collections.Generic;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
@@ -17,71 +16,78 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "FirstTableCells.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "FirstTableCells.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Open the PDF document
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Ensure the PDF is tagged; otherwise table structure is unavailable
+            // Ensure the document contains a tagged structure (IsTagged property does not exist)
             if (doc.TaggedContent == null)
             {
-                Console.Error.WriteLine("The PDF is not a tagged document; no table structure to extract.");
+                Console.Error.WriteLine("The PDF is not tagged; no table structure can be extracted.");
                 return;
             }
 
-            ITaggedContent tagged = doc.TaggedContent;
-            StructureElement root = tagged.RootElement;
+            ITaggedContent taggedContent = doc.TaggedContent;
+            StructureElement root = taggedContent.RootElement;
 
-            // Find the first TableElement in the structure tree
-            TableElement firstTable = root.FindElements<TableElement>(true).FirstOrDefault();
-            if (firstTable == null)
+            // Find all table elements in the document (recursive search)
+            var tables = root.FindElements<TableElement>(true);
+            if (tables.Count == 0)
             {
-                Console.Error.WriteLine("No table found in the document.");
+                Console.Error.WriteLine("No tables found in the tagged PDF.");
                 return;
             }
 
-            // Prepare a list to hold each row's cell texts
-            List<string> rowsText = new List<string>();
+            // Work with the first table found
+            TableElement firstTable = tables[0];
+            StringBuilder sb = new StringBuilder();
 
-            // Helper to process a table section (thead, tbody, tfoot)
-            void ProcessSection(Element section)
+            // Helper local function to process a table section (thead, tbody, tfoot)
+            void ProcessSection(StructureElement section)
             {
-                // Section elements contain TableTRElement rows
-                foreach (Element rowElem in section.ChildElements)
+                foreach (Element rowObj in section.ChildElements)
                 {
-                    if (rowElem is TableTRElement row)
+                    if (rowObj is TableTRElement row)
                     {
-                        List<string> cellTexts = new List<string>();
-                        // Cells are TableTHElement (header) or TableTDElement (data)
-                        foreach (Element cellElem in row.ChildElements)
+                        bool firstCell = true;
+                        foreach (Element cellObj in row.ChildElements)
                         {
-                            if (cellElem is TableTHElement th)
-                                cellTexts.Add(th.ActualText ?? string.Empty);
-                            else if (cellElem is TableTDElement td)
-                                cellTexts.Add(td.ActualText ?? string.Empty);
+                            if (cellObj is TableTHElement || cellObj is TableTDElement)
+                            {
+                                // All cell types inherit from StructureElement, which provides ActualText
+                                string cellText = ((StructureElement)cellObj).ActualText ?? string.Empty;
+                                if (!firstCell) sb.Append('\t'); // Tab separator between cells
+                                sb.Append(cellText);
+                                firstCell = false;
+                            }
                         }
-                        // Join cells with a tab delimiter
-                        rowsText.Add(string.Join("\t", cellTexts));
+                        sb.AppendLine(); // New line after each row
                     }
                 }
             }
 
-            // Process possible sections of the table (thead, tbody, tfoot)
-            foreach (Element section in firstTable.ChildElements)
+            // Process possible sections of the table
+            foreach (Element sectionObj in firstTable.ChildElements)
             {
-                ProcessSection(section);
+                if (sectionObj is TableTHeadElement ||
+                    sectionObj is TableTBodyElement ||
+                    sectionObj is TableTFootElement)
+                {
+                    ProcessSection((StructureElement)sectionObj);
+                }
             }
 
-            // Write the extracted rows to the output text file
-            File.WriteAllLines(outputTxt, rowsText);
-            Console.WriteLine($"First table cells written to '{outputTxt}'.");
+            // Write the reconstructed cell contents to the output text file
+            File.WriteAllText(outputPath, sb.ToString());
+            Console.WriteLine($"First table cells written to '{outputPath}'.");
         }
     }
 }

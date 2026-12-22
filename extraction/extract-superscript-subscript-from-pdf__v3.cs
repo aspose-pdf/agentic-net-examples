@@ -1,13 +1,13 @@
-// Extract Superscript and Subscript Text from PDF Page
+// Extract Superscript and Subscript Text from First PDF Page
 //
-// Loads a PDF, identifies smaller‑font text fragments on the first page (treated as superscript or
-// subscript) and saves the extracted text to a plain‑text file.
+// Loads a PDF, identifies smaller‑sized text fragments (likely superscript or subscript) on the
+// first page, and saves the extracted characters to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -27,43 +27,41 @@ class Program
         // Load the PDF document inside a using block for deterministic disposal
         using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Use TextFragmentAbsorber (not TextAbsorber) to gain access to TextFragments collection
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            // Pure formatting mode preserves formatting flags in TextState
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
-
-            // Apply the absorber only to the first page (pages are 1‑based)
-            pdfDoc.Pages[1].Accept(absorber);
-
-            // First pass – collect all font sizes to compute a baseline (average) size
-            double totalFontSize = 0;
-            int fragmentCount = 0;
-            foreach (TextFragment fragment in absorber.TextFragments)
+            // Ensure the document has at least one page
+            if (pdfDoc.Pages.Count < 1)
             {
-                totalFontSize += fragment.TextState.FontSize;
-                fragmentCount++;
+                Console.Error.WriteLine("The PDF does not contain any pages.");
+                return;
             }
 
-            // Guard against division by zero (empty page)
-            double averageFontSize = fragmentCount > 0 ? totalFontSize / fragmentCount : 0;
+            // Use TextFragmentAbsorber to get access to individual text fragments
+            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
+            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
 
-            // Heuristic: treat fragments whose font size is noticeably smaller than the page average
-            // as superscript or subscript. The 0.8 factor works well for typical PDFs.
-            const double sizeThresholdFactor = 0.8;
+            // Apply the absorber to the first page (1‑based indexing)
+            pdfDoc.Pages[1].Accept(absorber);
 
-            StringBuilder extracted = new StringBuilder();
+            // Determine a reference font size (the largest size on the page) –
+            // fragments considerably smaller are usually superscript/subscript.
+            double referenceFontSize = absorber.TextFragments.Count > 0
+                ? absorber.TextFragments.Max(f => f.TextState.FontSize)
+                : 0;
+
+            // Collect fragments that are likely superscript or subscript
+            var extracted = string.Empty;
             foreach (TextFragment fragment in absorber.TextFragments)
             {
-                if (averageFontSize > 0 && fragment.TextState.FontSize < averageFontSize * sizeThresholdFactor)
+                // Heuristic: treat fragments whose font size is at least 20% smaller
+                // than the reference size as superscript/subscript.
+                if (referenceFontSize > 0 && fragment.TextState.FontSize < referenceFontSize * 0.8)
                 {
-                    extracted.AppendLine(fragment.Text);
+                    extracted += fragment.Text;
                 }
             }
 
-            // Write the collected text to a plain text file
-            File.WriteAllText(outputTxtPath, extracted.ToString());
-
-            Console.WriteLine($"Superscript/subscript text saved to '{outputTxtPath}'.");
+            // Write the extracted text to a .txt file
+            File.WriteAllText(outputTxtPath, extracted);
+            Console.WriteLine($"Extracted superscript/subscript text saved to '{outputTxtPath}'.");
         }
     }
 }

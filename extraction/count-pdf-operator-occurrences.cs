@@ -1,62 +1,61 @@
-// Count PDF Operator Occurrences and Export Summary
+// Count PDF Low-Level Operators and Export Summary
 //
-// Opens a PDF with Aspose.Pdf, iterates through each page's low‑level operators, counts the
-// occurrences of each operator type, and writes the summary to a text file.
+// The example loads a PDF with Aspose.Pdf, iterates through each page's low‑level operators, counts
+// how many times each operator type appears, and writes the results to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Collections.Generic;
 using Aspose.Pdf;
-using Aspose.Pdf.Operators; // for low‑level PDF operators
+using Aspose.Pdf.Operators;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string txtPath = "operator_summary.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "operator_counts.txt";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Dictionary to store operator name -> occurrence count
-        var operatorCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+        // Dictionary to store operator type counts
+        var operatorCounts = new Dictionary<string, int>();
 
-        // Open the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(pdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based in Aspose.Pdf
+            // Aspose.Pdf uses 1‑based page indexing
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
                 Page page = doc.Pages[i];
 
-                // Each page's Contents collection holds low‑level PDF operators
+                // Each page contains a collection of low‑level PDF operators
                 foreach (Operator op in page.Contents)
                 {
-                    // The concrete operator class name (e.g., "Do", "Tm", "BT")
-                    string name = op.GetType().Name;
-                    if (operatorCounts.ContainsKey(name))
-                        operatorCounts[name]++;
+                    string opName = op.GetType().Name;
+                    if (operatorCounts.ContainsKey(opName))
+                        operatorCounts[opName]++;
                     else
-                        operatorCounts[name] = 1;
+                        operatorCounts[opName] = 1;
                 }
             }
         }
 
-        // Prepare the summary lines
-        var lines = new List<string> { "Operator occurrences:" };
+        // Prepare summary lines
+        var lines = new List<string>();
         foreach (var kvp in operatorCounts)
         {
             lines.Add($"{kvp.Key}: {kvp.Value}");
         }
 
-        // Write the summary to a plain text file
-        File.WriteAllLines(txtPath, lines);
-        Console.WriteLine($"Operator summary written to '{txtPath}'.");
+        // Write the summary to a text file
+        File.WriteAllLines(outputPath, lines);
+        Console.WriteLine($"Operator summary written to '{outputPath}'.");
     }
 }

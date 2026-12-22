@@ -1,83 +1,91 @@
-// Extract PDF Tables to JSON Files
+// Extract Tables from Tagged PDF and Save as JSON
 //
-// Demonstrates how to use Aspose.Pdf to detect tables in each page of a PDF, convert the rows and
-// cells into a nested string array, and save each table as a formatted JSON file.
+// The example loads a tagged PDF, locates all table structures, extracts row and cell text, and
+// writes each table to a separate JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
-using System.Linq;
+using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputDir = "TablesJson";
 
-        // Verify input file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
-
-        // Load PDF inside a using block for deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based in Aspose.Pdf
-            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            // Ensure the document is tagged; otherwise table detection won't work
+            // Document does not expose an IsTagged property – check TaggedContent for null instead
+            if (doc.TaggedContent == null)
             {
-                Page page = doc.Pages[pageNum];
+                Console.WriteLine("Document is not tagged. Table extraction requires a tagged PDF.");
+                return;
+            }
 
-                // Use TableAbsorber (the core API) to extract tables from the page
-                TableAbsorber absorber = new TableAbsorber();
-                absorber.Visit(page);
+            // Access the tagged content tree
+            ITaggedContent taggedContent = doc.TaggedContent;
+            StructureElement root = taggedContent.RootElement;
 
-                // Process each detected table
-                for (int t = 0; t < absorber.TableList.Count; t++)
+            // Find all table elements recursively
+            var tables = root.FindElements<TableElement>(true);
+            int tableIndex = 1;
+
+            foreach (TableElement table in tables)
+            {
+                // Collect rows; each row is a TableTRElement
+                List<List<string>> rows = new List<List<string>>();
+
+                // Find all rows within the current table (including head, body, foot)
+                var rowsInTable = table.FindElements<TableTRElement>(true);
+                foreach (TableTRElement row in rowsInTable)
                 {
-                    var absorbedTable = absorber.TableList[t];
-                    var rows = new List<List<string>>();
+                    List<string> cells = new List<string>();
 
-                    // Build a nested list of rows → cells
-                    foreach (var absorbedRow in absorbedTable.RowList)
+                    // Iterate over cells (TH or TD) in the row
+                    foreach (Element cell in row.ChildElements)
                     {
-                        var cells = new List<string>();
-                        foreach (var absorbedCell in absorbedRow.CellList)
+                        if (cell is TableTHElement th)
                         {
-                            // Concatenate all text fragments inside the cell
-                            string cellText = string.Join(" ",
-                                absorbedCell.TextFragments.Select(tf => tf.Text ?? string.Empty));
-                            cells.Add(cellText);
+                            cells.Add(th.ActualText ?? string.Empty);
                         }
-                        rows.Add(cells);
+                        else if (cell is TableTDElement td)
+                        {
+                            cells.Add(td.ActualText ?? string.Empty);
+                        }
                     }
 
-                    // Serialize the table structure to formatted JSON
-                    string json = JsonSerializer.Serialize(
-                        rows,
-                        new JsonSerializerOptions { WriteIndented = true });
-
-                    // Create a unique file name per table
-                    string fileName = Path.Combine(
-                        outputDir,
-                        $"Table_page{pageNum}_index{t + 1}.json");
-
-                    // Write JSON to disk
-                    File.WriteAllText(fileName, json);
+                    rows.Add(cells);
                 }
+
+                // Serialize rows to JSON with indentation
+                string json = JsonSerializer.Serialize(rows, new JsonSerializerOptions { WriteIndented = true });
+
+                // Write to a separate file per table
+                string outputFile = $"Table{tableIndex}.json";
+                File.WriteAllText(outputFile, json);
+                Console.WriteLine($"Table {tableIndex} saved to {outputFile}");
+
+                tableIndex++;
+            }
+
+            if (tableIndex == 1)
+            {
+                Console.WriteLine("No tables were detected in the document.");
             }
         }
-
-        Console.WriteLine("Table extraction completed.");
     }
 }

@@ -1,9 +1,9 @@
-// Extract Clean Text from Specific PDF Page
+// Extract Pure Text from Specific PDF Page
 //
-// Demonstrates loading a PDF, extracting pure formatted text from page 18 using TextAbsorber, and
-// saving the result to a text file.
+// Demonstrates loading a PDF with Aspose.Pdf, extracting clean formatted text from a specific page
+// using TextAbsorber in Pure mode, and saving the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,6 +16,7 @@ class Program
     {
         const string inputPdfPath = "input.pdf";
         const string outputTxtPath = "output.txt";
+        const int targetPageNumber = 18; // 1‑based index
 
         if (!File.Exists(inputPdfPath))
         {
@@ -24,27 +25,28 @@ class Program
         }
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        using (Aspose.Pdf.Document doc = new Aspose.Pdf.Document(inputPdfPath))
         {
-            // Ensure the document has at least 18 pages
-            if (doc.Pages.Count < 18)
+            // Verify that the requested page exists
+            if (targetPageNumber < 1 || targetPageNumber > doc.Pages.Count)
             {
-                Console.Error.WriteLine("The document does not contain page 18.");
+                Console.Error.WriteLine($"Page {targetPageNumber} is out of range. Document has {doc.Pages.Count} pages.");
                 return;
             }
 
-            // Create a TextAbsorber with Pure formatting mode (clean formatted text)
-            TextAbsorber absorber = new TextAbsorber();
-            absorber.ExtractionOptions = new TextExtractionOptions(
-                TextExtractionOptions.TextFormattingMode.Pure);
+            // Set up a TextAbsorber with Pure formatting mode to get clean formatted text
+            Aspose.Pdf.Text.TextAbsorber absorber = new Aspose.Pdf.Text.TextAbsorber();
+            absorber.ExtractionOptions = new Aspose.Pdf.Text.TextExtractionOptions(
+                Aspose.Pdf.Text.TextExtractionOptions.TextFormattingMode.Pure);
 
-            // Extract text only from page 18 (1‑based indexing)
-            Aspose.Pdf.Page page18 = doc.Pages[18];
-            page18.Accept(absorber);
+            // Extract text from the specific page
+            doc.Pages[targetPageNumber].Accept(absorber);
+            string extractedText = absorber.Text ?? string.Empty;
 
             // Write the extracted text to the output file
-            File.WriteAllText(outputTxtPath, absorber.Text);
-            Console.WriteLine($"Extracted text from page 18 written to '{outputTxtPath}'.");
+            File.WriteAllText(outputTxtPath, extractedText);
         }
+
+        Console.WriteLine($"Text from page {targetPageNumber} has been written to '{outputTxtPath}'.");
     }
 }

@@ -1,12 +1,11 @@
-// Extract Raw Text from Specific PDF Page
+// Load PDF, process page 23 with TextDevice in Raw mode, extract raw page data, and save to
+// output.txt.
 //
-// Demonstrates loading a PDF, extracting the raw (unformatted) text from a given page using
-// TextAbsorber in Raw mode, and saving the result to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -14,44 +13,37 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
-        const int targetPageNumber = 23; // 1‑based index
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            // Verify that the document contains at least 23 pages (Aspose.Pdf uses 1‑based indexing)
+            if (doc.Pages.Count < 23)
             {
-                // Verify that the requested page exists
-                if (pdfDoc.Pages.Count < targetPageNumber)
-                {
-                    Console.Error.WriteLine($"Document has only {pdfDoc.Pages.Count} pages; page {targetPageNumber} is out of range.");
-                    return;
-                }
-
-                // Set up a TextAbsorber to extract raw text (no formatting)
-                Aspose.Pdf.Text.TextAbsorber absorber = new Aspose.Pdf.Text.TextAbsorber();
-                absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Raw);
-
-                // Extract text from the specific page
-                pdfDoc.Pages[targetPageNumber].Accept(absorber);
-                string rawPageText = absorber.Text ?? string.Empty;
-
-                // Write the extracted raw data to a text file
-                File.WriteAllText(outputTxtPath, rawPageText);
-                Console.WriteLine($"Raw text from page {targetPageNumber} saved to '{outputTxtPath}'.");
+                Console.Error.WriteLine("The document has fewer than 23 pages.");
+                return;
             }
+
+            // Retrieve page 23
+            Page page = doc.Pages[23];
+
+            // Extract raw page data using TextAbsorber with Raw formatting mode
+            var absorber = new TextAbsorber();
+            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Raw);
+            page.Accept(absorber);
+
+            // Convert the extracted text to UTF‑8 and write to file
+            File.WriteAllText(outputPath, absorber.Text, Encoding.UTF8);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Raw page data from page 23 saved to '{outputPath}'.");
     }
 }

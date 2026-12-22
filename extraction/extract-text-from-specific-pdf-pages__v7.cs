@@ -1,9 +1,9 @@
 // Extract Text from Specific PDF Pages
 //
-// Demonstrates loading a PDF, extracting text from pages 22 and 23 using TextAbsorber, and saving
-// the combined result to a text file.
+// Demonstrates loading a PDF with Aspose.Pdf, extracting text from pages 22 and 23 using
+// TextAbsorber, and saving the combined result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,24 +23,27 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal.
         using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Extract text from page 22
-            TextAbsorber absorber22 = new TextAbsorber();
-            pdfDoc.Pages[22].Accept(absorber22);
-            string page22Text = absorber22.Text;
+            // Ensure the document has at least 23 pages (pages are 1‑based).
+            if (pdfDoc.Pages.Count < 23)
+            {
+                Console.Error.WriteLine("The PDF does not contain pages 22 and 23.");
+                return;
+            }
 
-            // Extract text from page 23
-            TextAbsorber absorber23 = new TextAbsorber();
-            pdfDoc.Pages[23].Accept(absorber23);
-            string page23Text = absorber23.Text;
+            // Create a TextAbsorber to collect text.
+            TextAbsorber absorber = new TextAbsorber();
 
-            // Combine the extracted texts
-            string combinedText = page22Text + Environment.NewLine + page23Text;
+            // Extract text from page 22.
+            pdfDoc.Pages[22].Accept(absorber);
 
-            // Write the combined result to a text file
-            File.WriteAllText(outputTxtPath, combinedText);
+            // Extract text from page 23 (appended to the same absorber).
+            pdfDoc.Pages[23].Accept(absorber);
+
+            // Write the combined text to the output file.
+            File.WriteAllText(outputTxtPath, absorber.Text);
         }
 
         Console.WriteLine($"Extracted text from pages 22 and 23 saved to '{outputTxtPath}'.");

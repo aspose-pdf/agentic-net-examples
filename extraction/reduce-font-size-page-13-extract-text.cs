@@ -1,13 +1,10 @@
-// Reduce Font Size on Page 13 and Extract Text from PDF
+// Load PDF, use TextFragmentAbsorber to reduce each fragment's FontSize by 15% on page 13, extract
+// modified text, and write to output.txt.
 //
-// Loads a PDF, uses TextFragmentAbsorber to capture text fragments on page 13, reduces each
-// fragment's font size by 15%, and writes the modified text to an output file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -24,37 +21,49 @@ class Program
             return;
         }
 
-        using (Document doc = new Document(inputPath))
+        try
         {
-            if (doc.Pages.Count < 13)
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine("Document has fewer than 13 pages.");
-                return;
+                // Verify the document has at least 13 pages (1‑based indexing)
+                if (doc.Pages.Count < 13)
+                {
+                    Console.Error.WriteLine("Document contains fewer than 13 pages.");
+                    return;
+                }
+
+                // Absorb text fragments from page 13 only
+                TextFragmentAbsorber absorber = new TextFragmentAbsorber();
+                doc.Pages[13].Accept(absorber);
+
+                // Reduce each fragment's font size by 15%
+                foreach (TextFragment fragment in absorber.TextFragments)
+                {
+                    if (fragment.TextState != null && fragment.TextState.FontSize > 0)
+                    {
+                        // FontSize is a float; use a float literal to avoid CS0266
+                        fragment.TextState.FontSize *= 0.85f; // 15% reduction
+                    }
+                }
+
+                // Collect the modified text
+                using (StringWriter writer = new StringWriter())
+                {
+                    foreach (TextFragment fragment in absorber.TextFragments)
+                    {
+                        writer.Write(fragment.Text);
+                    }
+
+                    // Write the result to a text file
+                    File.WriteAllText(outputPath, writer.ToString());
+                }
+
+                Console.WriteLine($"Modified text saved to '{outputPath}'.");
             }
-
-            // Absorb text fragments from page 13
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            doc.Pages[13].Accept(absorber);
-
-            // Reduce each fragment's font size by 15%
-            foreach (TextFragment fragment in absorber.TextFragments)
-            {
-                // FontSize is a float, use float arithmetic and explicit cast if needed
-                float currentSize = fragment.TextState.FontSize;
-                fragment.TextState.FontSize = currentSize * 0.85f; // 15% reduction
-            }
-
-            // Collect modified text
-            StringBuilder sb = new StringBuilder();
-            foreach (TextFragment fragment in absorber.TextFragments)
-            {
-                sb.Append(fragment.Text);
-            }
-
-            // Write to output file
-            File.WriteAllText(outputPath, sb.ToString());
         }
-
-        Console.WriteLine($"Modified text written to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

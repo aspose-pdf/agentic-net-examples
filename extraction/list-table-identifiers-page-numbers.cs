@@ -1,16 +1,14 @@
-// List Table Identifiers and Page Numbers from Tagged PDF
+// Extract Table List with Page Numbers from PDF
 //
-// The example opens a tagged PDF, traverses its logical structure tree to find all TableElement
-// objects, and writes each table's identifier (AlternativeText) and page information to a
-// plain‑text file.
+// Loads a PDF, checks for tagged content, uses TableAbsorber to locate tables on each page, and
+// writes each table's identifier (or placeholder) with its page number to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Tagged;
-using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Text; // TableAbsorber resides in Aspose.Pdf namespace, but include for clarity
 
 class Program
 {
@@ -25,51 +23,46 @@ class Program
             return;
         }
 
-        // Open the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        try
         {
-            // Prepare the output file
-            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
+            // Load the PDF document
+            using (Document doc = new Document(inputPdfPath))
             {
-                // Check if the document contains tagged content (required for table structure elements)
-                // Document.IsTagged does not exist – use TaggedContent null‑check instead.
+                // The Document.IsTagged property does not exist.  Determine whether the PDF is tagged
+                // by checking the TaggedContent property – it will be null for non‑tagged PDFs.
                 if (doc.TaggedContent == null)
                 {
-                    writer.WriteLine("The document is not tagged; no table structure elements are available.");
-                    Console.WriteLine("Document is not tagged. Output file contains a notice.");
+                    Console.WriteLine("Document is not tagged. No table structure information available.");
                     return;
                 }
 
-                // Access the root of the logical structure tree
-                StructureElement root = doc.TaggedContent.RootElement;
-
-                // Find all TableElement objects recursively in the structure tree
-                var tables = root.FindElements<TableElement>(true);
-
-                if (tables.Count == 0)
+                // Use TableAbsorber (core API) to locate tables on each page.  This avoids the
+                // non‑existent TableElement.PageNumber property.
+                using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
                 {
-                    writer.WriteLine("No tables were found in the document.");
-                    Console.WriteLine("No tables detected.");
-                }
-                else
-                {
-                    foreach (TableElement table in tables)
+                    for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
                     {
-                        // Use AlternativeText as the identifier if it is set; otherwise fallback to a generic name
-                        string identifier = !string.IsNullOrEmpty(table.AlternativeText)
-                                            ? table.AlternativeText
-                                            : "(Unnamed Table)";
+                        TableAbsorber absorber = new TableAbsorber();
+                        absorber.Visit(doc.Pages[pageIndex]);
 
-                        // TableElement does not expose a PageNumber property in recent versions.
-                        // As a fallback we report "unknown" – the page number can be derived via custom logic if needed.
-                        string pageInfo = "unknown";
+                        foreach (AbsorbedTable table in absorber.TableList)
+                        {
+                            // Table identifier – the tagged‑structure API provides AlternativeText, but
+                            // TableAbsorber does not expose it.  Use a placeholder when no identifier is
+                            // available.
+                            string identifier = "(no identifier)";
 
-                        writer.WriteLine($"{identifier}: Page {pageInfo}");
+                            writer.WriteLine($"Table: {identifier} - Page {pageIndex}");
+                        }
                     }
-
-                    Console.WriteLine($"Table list written to '{outputTxtPath}'.");
                 }
+
+                Console.WriteLine($"Table list written to '{outputTxtPath}'.");
             }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

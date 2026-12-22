@@ -1,15 +1,15 @@
-// Extract Stamp Annotation Text from PDF
+// Extract Stamp Annotation Text from PDF and Save as JSON
 //
 // Loads a PDF, finds the first StampAnnotation on the first page, extracts its text content, and
-// saves it as a JSON file.
+// writes the text to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using System.Text.Json;
 
 class Program
 {
@@ -24,13 +24,19 @@ class Program
             return;
         }
 
-        // Wrap Document in using for deterministic disposal
+        // Load PDF with deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Aspose.Pdf uses 1‑based page indexing
+            // Verify that the document has at least one page (1‑based indexing)
+            if (doc.Pages.Count < 1)
+            {
+                Console.Error.WriteLine("PDF contains no pages.");
+                return;
+            }
+
             Page page = doc.Pages[1];
 
-            // Locate the first StampAnnotation on the page
+            // Locate the first StampAnnotation on page 1
             StampAnnotation stamp = null;
             foreach (Annotation annot in page.Annotations)
             {
@@ -50,9 +56,9 @@ class Program
             // Extract the annotation's text (Contents property)
             string stampText = stamp.Contents ?? string.Empty;
 
-            // Serialize to JSON
-            var payload = new { Text = stampText };
-            string json = JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true });
+            // Create a simple JSON object
+            var jsonObject = new { text = stampText };
+            string json = JsonSerializer.Serialize(jsonObject, new JsonSerializerOptions { WriteIndented = true });
 
             // Write JSON to file
             File.WriteAllText(outputPath, json);

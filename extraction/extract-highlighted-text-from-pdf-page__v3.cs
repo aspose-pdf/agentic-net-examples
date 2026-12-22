@@ -1,12 +1,13 @@
 // Extract Highlighted Text from a Specific PDF Page
 //
-// Loads a PDF, retrieves all highlight (text markup) annotations on page 11, extracts the marked
-// text fragments, and saves the combined text to a plain‑text file.
+// Loads a PDF, checks for at least 11 pages, extracts the text marked by highlight annotations on
+// page 11, and saves the concatenated result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Text;
@@ -15,49 +16,47 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdfPath))
+            using (Document doc = new Document(inputPath))
             {
-                // Page indices are 1‑based; page 11 is accessed via Pages[11]
+                // Ensure the PDF has at least 11 pages (1‑based indexing)
                 if (doc.Pages.Count < 11)
                 {
-                    Console.Error.WriteLine("The document has fewer than 11 pages.");
+                    Console.Error.WriteLine("PDF contains fewer than 11 pages.");
                     return;
                 }
 
                 Page page = doc.Pages[11];
-                // Accumulate highlighted text fragments
-                var highlightedText = string.Empty;
+                var sb = new StringBuilder();
 
+                // Iterate over annotations on page 11
                 foreach (Annotation annot in page.Annotations)
                 {
-                    // Look for text markup annotations (e.g., highlight)
-                    if (annot is TextMarkupAnnotation textMarkup)
+                    // Process only highlight annotations
+                    if (annot is TextMarkupAnnotation textMarkup &&
+                        annot.AnnotationType == AnnotationType.Highlight)
                     {
-                        // Get the fragments of text that are marked by this annotation
-                        TextFragmentCollection fragments = textMarkup.GetMarkedTextFragments();
-
-                        foreach (TextFragment fragment in fragments)
+                        // Extract the text fragments that are marked by the highlight
+                        foreach (TextFragment fragment in textMarkup.GetMarkedTextFragments())
                         {
-                            highlightedText += fragment.Text;
+                            sb.Append(fragment.Text);
                         }
                     }
                 }
 
-                // Write the extracted text to a plain‑text file
-                File.WriteAllText(outputTxtPath, highlightedText);
-                Console.WriteLine($"Highlighted text from page 11 saved to '{outputTxtPath}'.");
+                // Save the concatenated highlighted text to a text file
+                File.WriteAllText(outputPath, sb.ToString());
+                Console.WriteLine($"Highlighted text extracted to '{outputPath}'.");
             }
         }
         catch (Exception ex)

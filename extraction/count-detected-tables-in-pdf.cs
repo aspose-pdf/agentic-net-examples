@@ -1,9 +1,6 @@
-// Count Detected Tables in PDF and Save to Text File
+// Iterate over absorber.TableList and write the total number of detected tables to TablesCount.txt.
 //
-// Demonstrates how to use Aspose.Pdf's TableAbsorber to detect tables in a PDF, count them, and
-// write the total to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,37 +11,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "TablesCount.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "TablesCount.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Use TableAbsorber to detect tables in the document
-            TableAbsorber absorber = new TableAbsorber();
+            // TableAbsorber is the correct API to detect tables in a PDF
+            TableAbsorber tableAbsorber = new TableAbsorber();
 
-            // TableAbsorber.Visit works on a single Page, so iterate through all pages
-            foreach (Page page in doc.Pages)
+            // Visit each page individually – TableAbsorber.Visit expects a Page object
+            foreach (Page page in pdfDoc.Pages)
             {
-                absorber.Visit(page);
+                tableAbsorber.Visit(page);
             }
 
-            // absorber.TableList contains all detected tables
-            int tablesCount = absorber.TableList.Count;
+            // The number of detected tables across all pages
+            int tablesCount = tableAbsorber.TableList.Count;
 
             // Write the count to a text file
-            using (StreamWriter writer = new StreamWriter(outputTxt, false))
-            {
-                writer.WriteLine(tablesCount);
-            }
+            File.WriteAllText(outputTxtPath, tablesCount.ToString());
 
-            Console.WriteLine($"Detected tables: {tablesCount} (written to {outputTxt})");
+            Console.WriteLine($"Detected tables: {tablesCount}");
+            Console.WriteLine($"Count written to: {outputTxtPath}");
         }
     }
 }

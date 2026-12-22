@@ -1,21 +1,21 @@
 // Extract XFormPlacement from PDF Page and Save as SVG
 //
-// Shows how to locate an XFormPlacement graphic element on page 4 of a PDF and export it to an SVG
-// file using Aspose.Pdf.
+// The example loads a PDF, uses GraphicsAbsorber to locate the first XFormPlacement on page 4,
+// casts it, and saves its vector content as an SVG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Vector;
+using Aspose.Pdf.Vector; // contains GraphicElement, XFormPlacement, GraphicsAbsorber
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputSvg = "element.svg";
+        const string outputSvgPath = "element.svg";
 
         if (!File.Exists(inputPath))
         {
@@ -23,59 +23,52 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document using the core Document API
-            using (Document doc = new Document(inputPath))
+            // Verify that the document has at least 4 pages (1‑based indexing)
+            if (doc.Pages.Count < 4)
             {
-                // Ensure the document has at least four pages (pages are 1‑based)
-                if (doc.Pages.Count < 4)
+                Console.Error.WriteLine("Document contains fewer than 4 pages.");
+                return;
+            }
+
+            // Retrieve page 4
+            Page page = doc.Pages[4];
+
+            // Use GraphicsAbsorber to collect vector graphic elements on the page
+            using (var absorber = new GraphicsAbsorber())
+            {
+                absorber.Visit(page);
+
+                // Find the first XFormPlacement element
+                XFormPlacement xForm = null;
+                foreach (GraphicElement el in absorber.Elements)
                 {
-                    Console.Error.WriteLine("The document contains fewer than 4 pages.");
+                    if (el is XFormPlacement placement)
+                    {
+                        xForm = placement;
+                        break;
+                    }
+                }
+
+                if (xForm == null)
+                {
+                    Console.Error.WriteLine("No XFormPlacement found on page 4.");
                     return;
                 }
 
-                // Retrieve page 4
-                Page page = doc.Pages[4];
-
-                // Extract vector graphic elements from the page
-                using (var absorber = new GraphicsAbsorber())
+                // Save the XFormPlacement as SVG (only supported on Windows platforms)
+                if (OperatingSystem.IsWindows())
                 {
-                    absorber.Visit(page);
-
-                    // Find the first XFormPlacement element
-                    XFormPlacement xForm = null;
-                    foreach (GraphicElement element in absorber.Elements)
-                    {
-                        if (element is XFormPlacement placement)
-                        {
-                            xForm = placement;
-                            break;
-                        }
-                    }
-
-                    if (xForm == null)
-                    {
-                        Console.Error.WriteLine("No XFormPlacement found on page 4.");
-                        return;
-                    }
-
-                    // Save the XFormPlacement as SVG – this operation uses GDI and works only on Windows
-                    if (OperatingSystem.IsWindows())
-                    {
-                        xForm.SaveToSvg(outputSvg);
-                        Console.WriteLine($"SVG representation saved to '{outputSvg}'.");
-                    }
-                    else
-                    {
-                        Console.Error.WriteLine("SVG export requires Windows OS.");
-                    }
+                    xForm.SaveToSvg(outputSvgPath);
+                    Console.WriteLine($"SVG saved to '{outputSvgPath}'.");
+                }
+                else
+                {
+                    Console.Error.WriteLine("SaveToSvg is only supported on Windows platforms.");
                 }
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

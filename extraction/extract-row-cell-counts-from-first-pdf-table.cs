@@ -1,13 +1,9 @@
-// Extract Row Cell Counts from First PDF Table
+// Save the number of cells in each row of the first table to a text file called RowCellCounts.txt.
 //
-// Loads a tagged PDF, finds the first table, counts the cells in each row, and writes those counts
-// to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
@@ -16,52 +12,56 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "RowCellCounts.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "RowCellCounts.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF document inside a using block for proper disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Access tagged content (must be a tagged PDF)
-            ITaggedContent tagged = doc.TaggedContent;
-            if (tagged == null)
+            // Access tagged content (requires the PDF to be tagged)
+            ITaggedContent taggedContent = doc.TaggedContent;
+            StructureElement root = taggedContent.RootElement;
+
+            // Find all table elements in the document (recursive search)
+            var tables = root.FindElements<TableElement>(true);
+
+            if (tables.Count == 0)
             {
-                Console.Error.WriteLine("Document is not tagged. No structure tree available.");
+                Console.WriteLine("No tables found in the document.");
                 return;
             }
 
-            // Find the first table element in the structure tree
-            TableElement firstTable = tagged.RootElement
-                                            .FindElements<TableElement>(true)
-                                            .FirstOrDefault();
+            // Use the first table found
+            TableElement firstTable = tables[0];
 
-            if (firstTable == null)
-            {
-                Console.Error.WriteLine("No table element found in the document.");
-                return;
-            }
-
-            // Collect all rows (TableTRElement) within the table (including head, body, foot)
+            // Find all rows (TableTRElement) within the first table
             var rows = firstTable.FindElements<TableTRElement>(true);
 
-            // Prepare the output lines: each line contains the cell count of a row
-            var lines = rows.Select(row =>
+            // Write the cell count for each row to the output text file
+            using (StreamWriter writer = new StreamWriter(outputPath))
             {
-                // Count cells: both header cells (TableTHElement) and data cells (TableTDElement)
-                int cellCount = row.ChildElements
-                                   .Count(child => child is TableTHElement || child is TableTDElement);
-                return cellCount.ToString();
-            }).ToArray();
+                foreach (TableTRElement row in rows)
+                {
+                    int cellCount = 0;
 
-            // Write the counts to the text file
-            File.WriteAllLines(outputTxt, lines);
-            Console.WriteLine($"Row cell counts written to '{outputTxt}'.");
+                    // Count both header (TH) and data (TD) cells in the row
+                    foreach (Element child in row.ChildElements)
+                    {
+                        if (child is TableTHElement || child is TableTDElement)
+                            cellCount++;
+                    }
+
+                    writer.WriteLine(cellCount);
+                }
+            }
+
+            Console.WriteLine($"Row cell counts saved to '{outputPath}'.");
         }
     }
 }

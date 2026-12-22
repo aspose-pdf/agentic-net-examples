@@ -1,9 +1,9 @@
-// Extract Text from PDF and Save to Text File
+// Extract Text from PDF Using Pure Formatting Mode
 //
-// Loads a PDF document, extracts the text from each page using Aspose.Pdf's TextAbsorber in pure
-// text mode, concatenates the results, and writes them to an output .txt file.
+// Demonstrates loading a PDF, extracting all page text with TextAbsorber in Pure formatting mode,
+// and saving the concatenated result to a UTF‑8 text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,35 +15,29 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
         // Load the PDF document inside a using block for deterministic disposal.
-        using (Document pdfDoc = new Document(inputPdfPath))
+        using (Document doc = new Document(inputPath))
         {
-            StringBuilder allText = new StringBuilder();
+            // Use TextAbsorber with Pure formatting mode to extract text.
+            var absorber = new TextAbsorber();
+            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
 
-            // Pages are 1‑based in Aspose.Pdf.
-            for (int pageIndex = 1; pageIndex <= pdfDoc.Pages.Count; pageIndex++)
-            {
-                Page page = pdfDoc.Pages[pageIndex];
+            // Extract text from all pages.
+            doc.Pages.Accept(absorber);
 
-                // Use TextAbsorber (core API) to extract the text of the page.
-                TextAbsorber absorber = new TextAbsorber();
-                absorber.Visit(page);
-                allText.Append(absorber.Text);
-            }
-
-            // Write the concatenated text to the output file.
-            File.WriteAllText(outputTxtPath, allText.ToString(), Encoding.UTF8);
+            // Write the concatenated text to a plain‑text file.
+            File.WriteAllText(outputPath, absorber.Text, Encoding.UTF8);
         }
 
-        Console.WriteLine($"Text extracted and saved to '{outputTxtPath}'.");
+        Console.WriteLine($"Text extracted to '{outputPath}'.");
     }
 }

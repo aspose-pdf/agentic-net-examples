@@ -1,13 +1,12 @@
-// Extract and Sort Text from a Specific PDF Page
+// Load the PDF, extract text from page three, sort fragments by X coordinate, and write to txt
+// file.
 //
-// Loads a PDF, extracts the text fragments from page three using Aspose.Pdf, sorts them by their
-// horizontal X coordinate, and writes the combined text to a plain‑text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -15,44 +14,50 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "page3_text.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "page3_text.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
+            // Ensure the document has at least three pages
             if (doc.Pages.Count < 3)
             {
-                Console.Error.WriteLine("Document has fewer than 3 pages.");
+                Console.Error.WriteLine("The document has fewer than 3 pages.");
                 return;
             }
 
-            // Use TextFragmentAbsorber to obtain individual text fragments
-            var absorber = new TextFragmentAbsorber
-            {
-                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-            };
+            // Extract text fragments from page 3 (Aspose.Pdf uses 1‑based indexing)
+            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
 
-            // Extract text only from page 3
+            // Apply the absorber to the specific page
             doc.Pages[3].Accept(absorber);
 
-            // Sort fragments by their horizontal (X) position
-            var sortedFragments = absorber.TextFragments
-                                          .OrderBy(f => f.Rectangle.LLX) // lower‑left X coordinate
-                                          .ToList();
+            // Get the collection of extracted fragments
+            TextFragmentCollection fragments = absorber.TextFragments;
 
-            // Combine the sorted fragment texts
-            string combinedText = string.Join(" ", sortedFragments.Select(f => f.Text));
+            // Sort fragments by their X coordinate (left‑most position)
+            List<TextFragment> sortedFragments = fragments
+                .OrderBy(f => f.Position.XIndent) // XIndent is the left X coordinate of the fragment
+                .ToList();
 
-            // Write the result to a plain‑text file
-            File.WriteAllText(outputPath, combinedText);
+            // Write the sorted text to a plain‑text file
+            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
+            {
+                foreach (TextFragment fragment in sortedFragments)
+                {
+                    // Write each fragment's text followed by a space to preserve separation
+                    writer.Write(fragment.Text + " ");
+                }
+            }
+
+            Console.WriteLine($"Extracted and sorted text from page 3 saved to '{outputTxtPath}'.");
         }
-
-        Console.WriteLine($"Extracted text saved to '{outputPath}'.");
     }
 }

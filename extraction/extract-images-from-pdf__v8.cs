@@ -1,56 +1,69 @@
 // Extract Images from PDF and Save to Folder
 //
-// Loads a PDF file, iterates through each page's image resources, and saves each image as a PNG
-// file in a designated output folder.
+// Loads a PDF document, iterates through each page to find embedded images, and saves each image as
+// a PNG file in a designated output folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Drawing;
-using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string pdfPath = "input.pdf";
         const string outputFolder = "PDF_Images";
 
-        // Verify input file exists
-        if (!File.Exists(inputPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
         // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            int imageIndex = 1;
-
-            // Pages are 1‑based in Aspose.Pdf
-            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(pdfPath))
             {
-                Page page = doc.Pages[pageNum];
+                int imageIndex = 0;
 
-                // Iterate directly over the XImage collection (not a dictionary)
-                foreach (XImage img in page.Resources.Images)
+                // Aspose.Pdf uses 1‑based page indexing
+                for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
                 {
-                    // Save each image as PNG; XImage.Save expects a Stream, not a file path
-                    string filePath = System.IO.Path.Combine(outputFolder, $"image_{imageIndex}.png");
-                    using (FileStream fs = new FileStream(filePath, FileMode.Create, FileAccess.Write))
+                    Page page = doc.Pages[pageNum];
+
+                    // Iterate over images on the page (XImageCollection is not a dictionary)
+                    foreach (XImage img in page.Resources.Images)
                     {
-                        img.Save(fs, System.Drawing.Imaging.ImageFormat.Png);
+                        // Default to PNG – Aspose.Pdf core API does not expose image format directly
+                        const string ext = "png";
+
+                        // Build a unique file name for each extracted image
+                        string fileName = $"page{pageNum}_img{++imageIndex}.{ext}";
+                        string outputPath = Path.Combine(outputFolder, fileName);
+
+                        // Save the image to disk via a FileStream (XImage.Save expects a Stream)
+                        using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                        {
+                            img.Save(fs);
+                        }
+
+                        Console.WriteLine($"Saved image: {outputPath}");
                     }
-                    Console.WriteLine($"Saved image {imageIndex} to '{filePath}'");
-                    imageIndex++;
                 }
+
+                if (imageIndex == 0)
+                    Console.WriteLine("No images were found in the PDF.");
             }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

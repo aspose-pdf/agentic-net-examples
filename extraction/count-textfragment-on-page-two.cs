@@ -1,13 +1,9 @@
-// Count TextFragment Objects on PDF Page Two
+// Load the PDF, count TextFragment objects on page two, and write the count value to a txt file.
 //
-// Shows how to load a PDF with Aspose.Pdf, access the second page, count all TextFragment objects
-// on that page, and write the count to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -15,35 +11,42 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputPath = "count.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "page2_textfragment_count.txt";
 
-        if (!File.Exists(pdfPath))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document doc = new Document(pdfPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Verify that the PDF has at least two pages (Aspose.Pdf uses 1‑based indexing)
-            if (doc.Pages.Count < 2)
+            // Ensure the document has at least two pages (1‑based indexing)
+            if (pdfDoc.Pages.Count < 2)
             {
                 Console.Error.WriteLine("The PDF does not contain a second page.");
+                File.WriteAllText(outputTxtPath, "0");
                 return;
             }
 
-            // Access page two
-            Page pageTwo = doc.Pages[2];
+            // Access page 2 (pages are 1‑based)
+            Page pageTwo = pdfDoc.Pages[2];
 
-            // Count all TextFragment objects on page two
-            int textFragmentCount = pageTwo.Paragraphs.OfType<TextFragment>().Count();
+            // Count objects of type TextFragment in the page's Paragraphs collection
+            int textFragmentCount = 0;
+            foreach (var paragraph in pageTwo.Paragraphs)
+            {
+                if (paragraph is TextFragment)
+                    textFragmentCount++;
+            }
 
             // Write the count to a text file
-            File.WriteAllText(outputPath, textFragmentCount.ToString());
-
-            Console.WriteLine($"Page 2 contains {textFragmentCount} TextFragment objects. Count saved to '{outputPath}'.");
+            File.WriteAllText(outputTxtPath, textFragmentCount.ToString());
         }
+
+        Console.WriteLine($"TextFragment count on page 2 written to '{outputTxtPath}'.");
     }
 }

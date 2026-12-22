@@ -1,9 +1,9 @@
-// Extract PDF Tables to CSV
+// Extract Table Locations to CSV
 //
-// Shows how to use Aspose.Pdf's TableAbsorber to extract tables from a PDF document and write each
-// table's page number, bounding rectangle coordinates, and row count into a CSV file.
+// Shows how to use Aspose.Pdf's TableAbsorber to locate tables in a PDF and write each table's page
+// number, bounding rectangle coordinates, and row count to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,27 +23,36 @@ class Program
             return;
         }
 
-        // Load PDF inside a using block for deterministic disposal
+        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // Extract tables from all pages using the core TableAbsorber API
-            TableAbsorber tableAbsorber = new TableAbsorber();
-            tableAbsorber.Visit(doc); // correct method – not Accept()
+            // Use TableAbsorber (core API) to locate tables on each page
+            TableAbsorber absorber = new TableAbsorber();
+            foreach (Page page in doc.Pages)
+            {
+                absorber.Visit(page);
+            }
 
-            // Write CSV file
+            // Create CSV file
             using (StreamWriter writer = new StreamWriter(csvPath))
             {
-                // CSV header
-                writer.WriteLine("PageNumber,RectLLX,RectLLY,RectURX,RectURY,RowCount");
+                // Header
+                writer.WriteLine("PageNumber,LLX,LLY,URX,URY,RowCount");
 
-                // Iterate over extracted tables (AbsorbedTable objects)
-                foreach (AbsorbedTable absorbedTable in tableAbsorber.TableList)
+                foreach (AbsorbedTable table in absorber.TableList)
                 {
-                    int pageNumber = absorbedTable.PageNum; // 1‑based page index
-                    Aspose.Pdf.Rectangle rect = absorbedTable.Rectangle;
-                    int rowCount = absorbedTable.RowList?.Count ?? 0;
+                    // Page number (1‑based) – AbsorbedTable provides it via PageNum
+                    int pageNumber = table.PageNum;
 
-                    writer.WriteLine($"{pageNumber},{rect.LLX},{rect.LLY},{rect.URX},{rect.URY},{rowCount}");
+                    // Rectangle coordinates of the table (coordinate box: llx, lly, urx, ury)
+                    Aspose.Pdf.Rectangle rect = table.Rectangle;
+                    string coordinates = $"{rect.LLX},{rect.LLY},{rect.URX},{rect.URY}";
+
+                    // Row count – each AbsorbedTable contains a RowList collection
+                    int rowCount = table.RowList.Count;
+
+                    // Write CSV line
+                    writer.WriteLine($"{pageNumber},{coordinates},{rowCount}");
                 }
             }
         }

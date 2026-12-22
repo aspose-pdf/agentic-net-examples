@@ -1,9 +1,9 @@
-// Count Tables in PDF and Save to Text File
+// Count Tables in a Tagged PDF and Save to Text File
 //
-// Loads a PDF, extracts all tagged table elements, counts them, and writes the total number to a
-// text file.
+// Loads a PDF, verifies it is a tagged document, extracts all TableElement objects from the
+// structure tree, counts them, and writes the total number to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,20 +26,31 @@ class Program
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
+            // Load the PDF inside a using block for deterministic disposal.
             using (Document doc = new Document(inputPath))
             {
-                // Access tagged content (required for structural elements like tables)
+                // Determine whether the PDF is tagged by checking TaggedContent.
+                if (doc.TaggedContent == null)
+                {
+                    Console.WriteLine("Document is not a tagged PDF. No tables can be extracted.");
+                    File.WriteAllText(outputPath, "0");
+                    return;
+                }
+
+                // Access the tagged content API.
                 ITaggedContent tagged = doc.TaggedContent;
 
-                // Recursively find all TableElement objects in the structure tree
-                var tables = tagged.RootElement.FindElements<TableElement>(true);
+                // Get the root of the structure tree.
+                StructureElement root = tagged.RootElement;
+
+                // Recursively find all TableElement objects in the structure.
+                var tables = root.FindElements<TableElement>(true);
                 int totalTables = tables.Count;
 
-                // Write the total count to a text file
+                // Write the total count to the output text file.
                 File.WriteAllText(outputPath, totalTables.ToString());
 
-                Console.WriteLine($"Total tables: {totalTables} saved to {outputPath}");
+                Console.WriteLine($"Total tables found: {totalTables}");
             }
         }
         catch (Exception ex)

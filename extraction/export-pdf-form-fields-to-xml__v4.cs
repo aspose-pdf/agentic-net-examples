@@ -1,16 +1,13 @@
-// Export PDF Form Fields to XML
+// Load FormC.pdf, enumerate Document.Form fields, and export all field data to FormC_fields.xml.
 //
-// Loads a PDF document, iterates through all form fields, extracts each field's value, and writes
-// the data to an XML file. Demonstrates handling of various Aspose.Pdf form field types.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Linq;
-using System.Xml.Linq;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms; // Core form field types
+using Aspose.Pdf.Forms;
+using System.Xml.Linq;
 
 class Program
 {
@@ -27,78 +24,88 @@ class Program
 
         try
         {
-            // Load the PDF inside a using block for deterministic disposal
+            // Load the PDF document inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Root XML element
+                // Create the root XML element
                 XElement root = new XElement("FormFields");
 
-                // Enumerate all form fields
-                foreach (Field field in doc.Form.Fields)
+                // Enumerate all form fields in the document
+                foreach (Field field in doc.Form)
                 {
-                    // Field name (fallback to short name if FullName is null)
-                    string fieldName = field.FullName ?? field.Name;
+                    // Identify the concrete field type
+                    string fieldType = field.GetType().Name;
 
-                    // Extract the field value as a string
-                    string fieldValue = GetFieldValueAsString(field);
+                    // Common identifier for the field
+                    string name = field.PartialName ?? string.Empty;
 
-                    // Create an XML element for the field
+                    // Extract the field's value based on its specific type
+                    string value = string.Empty;
+                    switch (field)
+                    {
+                        case TextBoxField txt:
+                            value = txt.Value;
+                            break;
+                        case CheckboxField chk:
+                            value = chk.Checked ? "true" : "false";
+                            break;
+                        case RadioButtonField rbf:
+                            // RadioButtonField stores the selected option index (1‑based)
+                            if (rbf.Selected > 0 && rbf.Options != null && rbf.Options.Count >= rbf.Selected)
+                            {
+                                var opt = rbf.Options[rbf.Selected - 1];
+                                // Option.Name holds the export value; fallback to empty string
+                                value = opt?.Name ?? string.Empty;
+                            }
+                            else
+                            {
+                                value = string.Empty;
+                            }
+                            break;
+                        case ListBoxField lst:
+                            // SelectedItems returns an array of selected indices (1‑based)
+                            if (lst.SelectedItems != null && lst.SelectedItems.Length > 0)
+                            {
+                                // Convert each selected index to the corresponding option's name
+                                var selectedNames = lst.SelectedItems
+                                    .Select(idx => (idx > 0 && lst.Options != null && lst.Options.Count >= idx) ? lst.Options[idx - 1].Name : string.Empty)
+                                    .Where(n => !string.IsNullOrEmpty(n));
+                                value = string.Join(",", selectedNames);
+                            }
+                            break;
+                        case ComboBoxField cmb:
+                            value = cmb.Value;
+                            break;
+                        case SignatureField sig:
+                            value = sig.Signature != null ? "Signed" : "Unsigned";
+                            break;
+                        default:
+                            // Fallback: try to read a generic 'Value' property if it exists
+                            var prop = field.GetType().GetProperty("Value");
+                            if (prop != null)
+                                value = prop.GetValue(field)?.ToString() ?? string.Empty;
+                            break;
+                    }
+
+                    // Build an XML element for the current field
                     XElement fieldElement = new XElement("Field",
-                        new XAttribute("Name", fieldName),
-                        new XAttribute("Type", field.GetType().Name),
-                        new XAttribute("Value", fieldValue));
+                        new XAttribute("Name", name),
+                        new XAttribute("Type", fieldType),
+                        new XAttribute("Value", value));
 
                     root.Add(fieldElement);
                 }
 
-                // Save the XML document
+                // Save the collected field data to an XML file
                 XDocument xmlDoc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), root);
                 xmlDoc.Save(outputPath);
             }
 
-            Console.WriteLine($"Form fields exported to '{outputPath}'.");
+            Console.WriteLine($"Form field data exported to '{outputPath}'.");
         }
         catch (Exception ex)
         {
             Console.Error.WriteLine($"Error: {ex.Message}");
-        }
-    }
-
-    // Helper method to convert different field types to a string representation
-    static string GetFieldValueAsString(Field field)
-    {
-        switch (field)
-        {
-            case TextBoxField txt:
-                return txt.Value ?? string.Empty;
-
-            case CheckboxField chk:
-                return chk.Checked ? "true" : "false";
-
-            case RadioButtonField rad:
-                // RadioButtonField stores the selected option index (1‑based) in Selected.
-                // If a value (string) is needed, you can map the index to the option name.
-                // Here we simply return the index as string.
-                return rad.Selected > 0 ? rad.Selected.ToString() : string.Empty;
-
-            case ListBoxField list:
-                // SelectedItems is an int[] of 1‑based indices. Convert to a comma‑separated list.
-                if (list.SelectedItems == null || list.SelectedItems.Length == 0)
-                    return string.Empty;
-                return string.Join(",", list.SelectedItems.Select(i => i.ToString()));
-
-            case ComboBoxField combo:
-                // The selected value is exposed via the Value property.
-                // If the combo box is empty, Value will be null.
-                return combo.Value ?? string.Empty;
-
-            case SignatureField sig:
-                // SignatureField does not expose a direct Value property; use the Signature object if present
-                return sig.Signature?.ToString() ?? string.Empty;
-
-            default:
-                // For any other field types, attempt to use the generic Value property (if available)
-                return field.Value?.ToString() ?? string.Empty;
         }
     }
 }

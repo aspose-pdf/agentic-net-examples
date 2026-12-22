@@ -1,9 +1,9 @@
-// Extract Checkbox Value and Save to JSON
+// Extract Checkbox State from PDF to JSON
 //
-// Opens a PDF, reads the checked state of the 'checkbox1' field, and writes the boolean result to a
-// JSON file.
+// Shows how to load a PDF with Aspose.Pdf, read the checked state of a checkbox form field named
+// "checkbox1", and write that state to a formatted JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,7 @@ class Program
     static void Main()
     {
         const string pdfPath = "input.pdf";
-        const string jsonPath = "checkbox1_value.json";
+        const string jsonPath = "checkbox_state.json";
 
         if (!File.Exists(pdfPath))
         {
@@ -24,31 +24,30 @@ class Program
             return;
         }
 
-        // Open the PDF document inside a using block for proper disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(pdfPath))
         {
-            // Access the checkbox field by its name
+            // Retrieve the checkbox field named "checkbox1"
             CheckboxField checkBox = doc.Form["checkbox1"] as CheckboxField;
             if (checkBox == null)
             {
-                Console.Error.WriteLine("Checkbox field 'checkbox1' not found.");
+                Console.Error.WriteLine("CheckBox field 'checkbox1' not found.");
                 return;
             }
 
             // Get the checked state (true = checked, false = unchecked)
             bool isChecked = checkBox.Checked;
 
-            // Create an anonymous object to hold the value
-            var jsonObject = new { checkbox1 = isChecked };
+            // Create an object to serialize
+            var data = new { checkbox1 = isChecked };
 
-            // Serialize the object to JSON with indentation
-            JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(jsonObject, options);
+            // Serialize to formatted JSON
+            string json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true });
 
-            // Write the JSON string to a file
+            // Write JSON to the output file
             File.WriteAllText(jsonPath, json);
         }
 
-        Console.WriteLine($"Checkbox value saved to '{jsonPath}'.");
+        Console.WriteLine($"Checkbox state saved to '{jsonPath}'.");
     }
 }

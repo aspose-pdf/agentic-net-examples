@@ -1,13 +1,10 @@
-// List All Fonts in a PDF and Save to Text File
+// List the fonts returned by Document.FontUtilities.GetAllFonts for a local PDF, and save
+// FontNames.txt.
 //
-// The example opens a local PDF, retrieves every font used via Aspose.Pdf's FontUtilities, extracts
-// the font family names, and writes them to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -15,8 +12,8 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputPath = "FontNames.txt";
+        const string pdfPath = "input.pdf";          // path to the local PDF
+        const string outputPath = "FontNames.txt";   // output text file
 
         if (!File.Exists(pdfPath))
         {
@@ -24,22 +21,23 @@ class Program
             return;
         }
 
+        // Load the PDF inside a using block to ensure proper disposal (rule: document-disposal-with-using)
         using (Document doc = new Document(pdfPath))
         {
-            // Retrieve all fonts used in the document via the instance FontUtilities
+            // Retrieve all fonts used in the document. GetAllFonts returns Aspose.Pdf.Text.Font[]
             Font[] fonts = doc.FontUtilities.GetAllFonts();
 
-            List<string> fontNames = new List<string>();
-            foreach (Font font in fonts)
+            // Extract only the font names
+            string[] fontNames = new string[fonts.Length];
+            for (int i = 0; i < fonts.Length; i++)
             {
-                // Font.FontName holds the font family name
-                fontNames.Add(font.FontName);
+                fontNames[i] = fonts[i].FontName;
             }
 
-            // Save the collected font names to a text file
+            // Write the font names to a text file
             File.WriteAllLines(outputPath, fontNames);
         }
 
-        Console.WriteLine($"Font names saved to '{outputPath}'.");
+        Console.WriteLine($"Font list saved to '{outputPath}'.");
     }
 }

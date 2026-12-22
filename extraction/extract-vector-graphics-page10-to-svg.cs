@@ -1,21 +1,21 @@
-// Extract Vector Graphics from PDF Page 10 and Save as SVG
+// Extract Vector Graphics from PDF Page and Export to SVG
 //
-// Loads a PDF, filters only vector‑graphics operators from page 10, copies them into a new
-// document, and saves the result as an SVG file.
+// Loads a PDF, extracts only vector‑drawing operators from page 10, and saves the filtered content
+// as an SVG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Operators; // Operator types (PathConstructionOperator, PathPaintOperator, etc.)
+using Aspose.Pdf.Operators;
 
-class ExtractVectorGraphics
+class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "page10_filtered.svg";
+        const string inputPath = "input.pdf";   // source PDF
+        const string outputPath = "filtered_page10.svg"; // SVG output
 
         if (!File.Exists(inputPath))
         {
@@ -23,47 +23,61 @@ class ExtractVectorGraphics
             return;
         }
 
-        // Load source PDF inside a using block (lifecycle rule)
+        // Load the source PDF inside a using block (deterministic disposal)
         using (Document srcDoc = new Document(inputPath))
         {
-            // Ensure page 10 exists (pages are 1‑based)
+            // Ensure the document has at least 10 pages
             if (srcDoc.Pages.Count < 10)
             {
-                Console.Error.WriteLine("The document has fewer than 10 pages.");
+                Console.Error.WriteLine("Source PDF does not contain page 10.");
                 return;
             }
 
-            // Get page 10
+            // Page indexing in Aspose.Pdf is 1‑based
             Page srcPage = srcDoc.Pages[10];
 
-            // Create a new PDF document that will hold only the filtered vector graphics
-            using (Document targetDoc = new Document())
+            // Create a new empty PDF document for the filtered graphics
+            using (Document outDoc = new Document())
             {
-                // Add a blank page to the target document
-                Page targetPage = targetDoc.Pages.Add();
+                // Add a single blank page to the output document
+                outDoc.Pages.Add();
+                Page outPage = outDoc.Pages[1];
 
-                // Iterate over all operators on the source page
+                // Iterate over the operators (vector drawing commands) on the source page
                 foreach (Operator op in srcPage.Contents)
                 {
-                    // Filter: keep only vector‑graphics related operators.
-                    // The concrete operator types (PathConstructionOperator, PathPaintOperator) are not
-                    // part of the public API in some Aspose.Pdf versions, so we identify them by name.
-                    string typeName = op.GetType().Name;
-                    if (typeName.Contains("PathConstruction") || typeName.Contains("PathPaint"))
+                    if (IsVectorGraphicsOperator(op))
                     {
-                        // Add the operator to the target page's content stream.
-                        // Operators can be reused; cloning is not required for this example.
-                        targetPage.Contents.Add(op);
+                        // Add the operator to the output page's content stream
+                        outPage.Contents.Add(op);
                     }
                 }
 
-                // Save the filtered page as SVG. Must pass an explicit SvgSaveOptions
-                // because Document.Save(string) without options always writes PDF.
-                SvgSaveOptions svgOpts = new SvgSaveOptions();
-                targetDoc.Save(outputPath, svgOpts);
+                // Save the result as SVG using explicit SvgSaveOptions
+                outDoc.Save(outputPath, new SvgSaveOptions());
             }
         }
 
-        Console.WriteLine($"Filtered vector graphics from page 10 saved to '{outputPath}'.");
+        Console.WriteLine($"Filtered vector graphics saved to '{outputPath}'.");
+    }
+
+    /// <summary>
+    /// Determines whether the given operator represents a vector‑graphics drawing command
+    /// such as fill, stroke, or fill‑and‑stroke path operators.
+    /// The check is performed by inspecting the concrete operator type name, because the
+    /// public API does not expose an OperatorName property.
+    /// </summary>
+    private static bool IsVectorGraphicsOperator(Operator op)
+    {
+        // The class names correspond to PDF operators (no "Operator" suffix).
+        // We include the most common path‑construction operators used for vector graphics.
+        string typeName = op.GetType().Name;
+        return typeName == "FillPath"               // f, F
+            || typeName == "FillPathEvenOdd"        // f*
+            || typeName == "StrokePath"             // S
+            || typeName == "FillAndStrokePath"      // B
+            || typeName == "FillAndStrokePathEvenOdd" // B*
+            || typeName == "CloseAndFillPath"       // h + f (implicit close)
+            || typeName == "CloseAndFillAndStrokePath"; // h + B (implicit close)
     }
 }

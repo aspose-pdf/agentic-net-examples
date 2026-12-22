@@ -1,10 +1,9 @@
-// Extract Column Text from Specific PDF Pages with ScaleFactor
+// Extract Scaled Text from PDF Pages 5‑7
 //
-// Demonstrates loading a PDF, configuring TextExtractionOptions with a ScaleFactor of 2.0,
-// extracting text from pages 5‑7 using TextAbsorber, and saving the extracted text to a plain‑text
-// file.
+// The example loads a PDF, configures a TextAbsorber with a scale factor of 2.0, extracts text from
+// pages 5 through 7, and saves the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,30 +23,30 @@ class Program
             return;
         }
 
-        // Load PDF document with deterministic disposal
+        // Load PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // The TextExtractionOptions constructor now requires a TextFormattingMode argument.
-            // "Pure" extracts plain text without preserving layout, which is suitable for column extraction.
-            var extractionOpts = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+            // Use the constructor that accepts a formatting mode. "Pure" provides plain text without layout preservation.
+            var extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
             {
-                ScaleFactor = 2.0 // widen columns
+                ScaleFactor = 2.0
             };
 
-            // Create a TextAbsorber using the configured options
+            // Create a TextAbsorber and assign the configured options
             var absorber = new TextAbsorber
             {
-                ExtractionOptions = extractionOpts
+                ExtractionOptions = extractionOptions
             };
 
-            // Process pages 5 through 7 (1‑based indexing)
-            for (int pageNum = 5; pageNum <= 7 && pageNum <= doc.Pages.Count; pageNum++)
+            // Apply the absorber to pages 5 through 7 (1‑based indexing)
+            for (int i = 5; i <= 7 && i <= doc.Pages.Count; i++)
             {
-                doc.Pages[pageNum].Accept(absorber);
+                doc.Pages[i].Accept(absorber);
             }
 
-            // Save extracted text to a plain‑text file
-            File.WriteAllText(outputPath, absorber.Text ?? string.Empty);
+            // Retrieve the extracted text and write it to a file
+            string extractedText = absorber.Text;
+            File.WriteAllText(outputPath, extractedText);
         }
 
         Console.WriteLine($"Extracted text saved to '{outputPath}'.");

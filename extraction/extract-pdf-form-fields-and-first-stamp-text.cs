@@ -1,17 +1,16 @@
-// Extract PDF Form Fields and First Stamp Text to JSON
+// Load FormE.pdf, extract all form fields and first stamp text, merge results, and output to
+// FormE_report.json.
 //
-// Loads a PDF, extracts all form field names, types and values, finds the first stamp annotation's
-// text, and writes the combined data to a JSON report.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Collections.Generic;
-using System.Text.Json;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Forms; // <-- required for form field types
+using Aspose.Pdf.Forms;
+using System.Text.Json;
 
 class Program
 {
@@ -28,37 +27,32 @@ class Program
 
         Report report = new Report();
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // -------- Extract form fields ----------
-            // doc.Form may be null if there are no form fields
-            if (doc.Form != null && doc.Form.Fields != null)
+            // Extract all form fields safely
+            var form = doc?.Form;
+            if (form?.Fields != null && form.Fields.Any())
             {
-                foreach (Field field in doc.Form.Fields) // Field is from Aspose.Pdf.Forms
+                foreach (Field field in form.Fields)
                 {
-                    FormFieldInfo info = new FormFieldInfo
-                    {
-                        Name = field.FullName,
-                        Type = field.GetType().Name,
-                        Value = GetFieldValue(field)
-                    };
-                    report.FormFields.Add(info);
+                    string name = field.FullName;
+                    string value = field.Value?.ToString() ?? string.Empty;
+                    report.FormFields.Add(new FormField { Name = name, Value = value });
                 }
             }
 
-            // -------- Extract first stamp annotation text ----------
+            // Find the first stamp annotation and get its text
             bool stampFound = false;
-            // Pages are 1‑based; iterate accordingly
-            for (int i = 1; i <= doc.Pages.Count && !stampFound; i++)
+            for (int i = 1; i <= doc.Pages.Count && !stampFound; i++) // 1‑based indexing
             {
                 Page page = doc.Pages[i];
-                foreach (Annotation annot in page.Annotations)
+                foreach (var annot in page.Annotations)
                 {
                     if (annot is StampAnnotation stamp)
                     {
-                        // Prefer Contents, fall back to Title
-                        report.FirstStampText = stamp.Contents ?? stamp.Title ?? string.Empty;
+                        // Prefer Title, fall back to Contents
+                        report.FirstStampText = stamp.Title ?? stamp.Contents ?? string.Empty;
                         stampFound = true;
                         break;
                     }
@@ -66,47 +60,23 @@ class Program
             }
         }
 
-        // Serialize the collected data to JSON
+        // Serialize the merged result to JSON
         JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
         string json = JsonSerializer.Serialize(report, jsonOptions);
         File.WriteAllText(outputPath, json);
         Console.WriteLine($"Report saved to {outputPath}");
     }
 
-    // Helper to read the value of different field types
-    static string GetFieldValue(Field field)
-    {
-        switch (field)
-        {
-            case TextBoxField txt:
-                return txt.Value ?? string.Empty;
-            case CheckboxField chk:
-                return chk.Checked.ToString();
-            case RadioButtonField rad:
-                // RadioButtonField does not expose a direct value; Selected returns the 1‑based index of the chosen option
-                return rad.Selected > 0 ? rad.Selected.ToString() : string.Empty;
-            case ListBoxField list:
-                // SelectedItems returns a collection of selected indices (1‑based). Use the field's Value which concatenates selected export values.
-                return list.Value ?? string.Empty;
-            case ComboBoxField combo:
-                // The selected value is exposed via the Value property.
-                return combo.Value ?? string.Empty;
-            default:
-                return string.Empty;
-        }
-    }
-
     // DTO for JSON output
     class Report
     {
-        public List<FormFieldInfo> FormFields { get; set; } = new List<FormFieldInfo>();
+        public List<FormField> FormFields { get; set; } = new List<FormField>();
         public string FirstStampText { get; set; } = string.Empty;
     }
 
-    class FormFieldInfo
+    class FormField
     {
         public string Name { get; set; } = string.Empty;
-        public string Type { get; set; } = string.Empty;
         public string Value { get; set; } = string.Empty;
     }
 }

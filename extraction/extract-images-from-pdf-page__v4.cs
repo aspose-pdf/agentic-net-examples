@@ -1,9 +1,9 @@
 // Extract Images from a Specific PDF Page
 //
-// Shows how to load a PDF, verify that page 20 exists, extract all images from that page, and save
-// each image as a PNG file using Aspose.Pdf.
+// Loads a PDF, accesses page 20, iterates over the images on that page, and saves each image to
+// disk with filenames that include the page number.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,52 +16,50 @@ class Program
         const string inputPath = "input.pdf";
         const string outputDir = "ExtractedImages";
 
-        // Verify input file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Ensure output directory exists
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Page indexing in Aspose.Pdf is 1‑based; check that page 20 exists
+            // Page indexing in Aspose.Pdf is 1‑based; page 20 is accessed via index 20
             if (doc.Pages.Count < 20)
             {
-                Console.Error.WriteLine("The document does not contain a page 20.");
+                Console.Error.WriteLine("The document has fewer than 20 pages.");
                 return;
             }
 
-            // Get page 20
+            // Get the 20th page
             Page page = doc.Pages[20];
 
-            // Extract images from the page via the core Resources.Images collection
-            int imageIndex = 1;
-            foreach (XImage image in page.Resources.Images)
+            // Iterate over each image found on the page via the core Resources.Images collection
+            int imgIndex = 1;
+            foreach (XImage img in page.Resources.Images)
             {
-                // Build a filename like "page20_image_1.png"
-                string filePath = Path.Combine(outputDir, $"page20_image_{imageIndex}.png");
+                // Build a filename that includes the page index (20) and image sequence number
+                string fileName = $"page20_image_{imgIndex}.png";
+                string outputPath = Path.Combine(outputDir, fileName);
 
-                // XImage.Save expects a Stream, not a file path
-                using (FileStream fs = new FileStream(filePath, FileMode.Create, FileAccess.Write))
+                // Save the image to disk using a FileStream (XImage.Save expects a Stream)
+                using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
                 {
-                    image.Save(fs);
+                    img.Save(fs);
                 }
 
-                Console.WriteLine($"Saved image {imageIndex} to '{filePath}'.");
-                imageIndex++;
+                Console.WriteLine($"Saved image {imgIndex} to '{outputPath}'");
+                imgIndex++;
             }
 
-            if (imageIndex == 1)
+            if (imgIndex == 1)
             {
                 Console.WriteLine("No images were found on page 20.");
             }
         }
-
-        Console.WriteLine("Image extraction completed.");
     }
 }

@@ -1,60 +1,112 @@
-// Export PDF Form Fields to XML
+// Load FormF.pdf, enumerate Document.Form fields, and export all field data to FormF_fields.xml.
 //
-// Loads a PDF document, iterates through its form fields, and writes each field's name, type, and
-// value to an XML file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
+using System.Xml.Linq;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "FormF.pdf";
-        const string outputXml = "FormF_fields.xml";
+        const string pdfPath = "FormF.pdf";
+        const string xmlPath = "FormF_fields.xml";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Wrap Document in a using block for deterministic disposal (document-disposal-with-using rule)
-        using (Document pdfDoc = new Document(inputPdf))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // Root element for the XML output
-            XElement fieldsRoot = new XElement("Fields");
+            // Root element for the output XML
+            XElement root = new XElement("FormFields");
 
-            // Iterate over all form fields using the Forms API (iterate-form-fields-via-formfields-collection rule)
-            foreach (Field field in pdfDoc.Form.Fields)
+            // Enumerate all form fields in the document
+            foreach (Field field in doc.Form)
             {
-                // Field name may be stored in FullName or PartialName
+                // Retrieve a readable name for the field
                 string fieldName = field.FullName ?? field.PartialName ?? string.Empty;
-                string fieldType = field.GetType().Name;
-                string fieldValue = field.Value?.ToString() ?? string.Empty;
+                string fieldValue = string.Empty;
+
+                // Extract the field value based on its concrete type
+                switch (field)
+                {
+                    case TextBoxField txt:
+                        fieldValue = txt.Value;
+                        break;
+                    case CheckboxField chk:
+                        fieldValue = chk.Checked ? "true" : "false";
+                        break;
+                    case RadioButtonField rad:
+                        // RadioButtonField stores the selected option as a 1‑based index.
+                        // Convert it to the option name if a selection exists.
+                        if (rad.Selected > 0 && rad.Options != null && rad.Options.Count >= rad.Selected)
+                        {
+                            fieldValue = rad.Options[rad.Selected - 1].Name ?? string.Empty;
+                        }
+                        else
+                        {
+                            fieldValue = string.Empty;
+                        }
+                        break;
+                    case ListBoxField list:
+                        // SelectedItems returns an array of 1‑based indices.
+                        if (list.SelectedItems != null && list.Options != null)
+                        {
+                            var selectedNames = new System.Collections.Generic.List<string>();
+                            foreach (int idx in list.SelectedItems)
+                            {
+                                // idx is 1‑based
+                                if (idx > 0 && idx <= list.Options.Count)
+                                    selectedNames.Add(list.Options[idx - 1].Name ?? idx.ToString());
+                            }
+                            fieldValue = string.Join(",", selectedNames);
+                        }
+                        else
+                        {
+                            fieldValue = string.Empty;
+                        }
+                        break;
+                    case ComboBoxField combo:
+                        // ComboBoxField.Selected is a 1‑based index similar to ListBoxField.
+                        if (combo.Selected > 0 && combo.Options != null && combo.Options.Count >= combo.Selected)
+                        {
+                            fieldValue = combo.Options[combo.Selected - 1].Name ?? string.Empty;
+                        }
+                        else
+                        {
+                            fieldValue = string.Empty;
+                        }
+                        break;
+                    case SignatureField sig:
+                        fieldValue = sig.Signature?.ToString() ?? string.Empty;
+                        break;
+                    default:
+                        // Fallback for any other field types
+                        fieldValue = field.ToString();
+                        break;
+                }
 
                 // Create an XML element representing the field
                 XElement fieldElement = new XElement("Field",
                     new XAttribute("Name", fieldName),
-                    new XAttribute("Type", fieldType),
+                    new XAttribute("Type", field.GetType().Name),
                     new XAttribute("Value", fieldValue));
 
-                fieldsRoot.Add(fieldElement);
+                root.Add(fieldElement);
             }
 
-            // Build the XDocument and save to the specified XML file
-            XDocument xmlDoc = new XDocument(
-                new XDeclaration("1.0", "utf-8", "yes"),
-                fieldsRoot);
-
-            xmlDoc.Save(outputXml);
+            // Save the collected field data to an XML file
+            XDocument xmlDoc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), root);
+            xmlDoc.Save(xmlPath);
         }
 
-        Console.WriteLine($"Form field data exported to '{outputXml}'.");
+        Console.WriteLine($"Form field data exported to '{xmlPath}'.");
     }
 }

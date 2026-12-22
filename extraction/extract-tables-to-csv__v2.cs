@@ -1,14 +1,13 @@
 // Extract Tables from PDF and Save to CSV
 //
-// Shows how to use Aspose.Pdf's TableAbsorber to extract tables from a PDF document and serialize
+// Demonstrates using Aspose.Pdf's TableAbsorber to extract tables from a PDF document and serialize
 // the extracted data into a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Text;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -16,72 +15,62 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputCsv = "TablesList.csv";
+        const string inputPath = "input.pdf";
+        const string csvPath = "TablesList.csv";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        using (Document doc = new Document(inputPath))
         {
-            // Load PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdf))
+            // Extract tables from all pages using the core TableAbsorber API
+            TableAbsorber absorber = new TableAbsorber();
+            foreach (Page page in doc.Pages)
             {
-                // Extract tables from all pages using TableAbsorber (core API)
-                TableAbsorber absorber = new TableAbsorber();
-                foreach (Page page in doc.Pages)
-                {
-                    absorber.Visit(page); // collect tables from the current page
-                }
+                absorber.Visit(page); // populate absorber.TableList for each page
+            }
 
-                // Serialize extracted tables to CSV
-                using (StreamWriter writer = new StreamWriter(outputCsv, false, Encoding.UTF8))
+            using (StreamWriter writer = new StreamWriter(csvPath))
+            {
+                int tableIndex = 1;
+                foreach (AbsorbedTable table in absorber.TableList)
                 {
-                    int tableNumber = 1;
-                    foreach (AbsorbedTable table in absorber.TableList)
+                    // Optional header to identify each table
+                    writer.WriteLine($"# Table {tableIndex}");
+
+                    foreach (AbsorbedRow row in table.RowList)
                     {
-                        // Optional header to identify each table in the CSV
-                        writer.WriteLine($"# Table {tableNumber}");
-
-                        foreach (AbsorbedRow row in table.RowList)
+                        var cells = row.CellList.Select(cell =>
                         {
-                            List<string> cells = new List<string>();
-                            foreach (AbsorbedCell cell in row.CellList)
-                            {
-                                // Concatenate all text fragments inside the cell
-                                string cellText = string.Empty;
-                                if (cell.TextFragments != null && cell.TextFragments.Count > 0)
-                                {
-                                    StringBuilder sb = new StringBuilder();
-                                    foreach (TextFragment fragment in cell.TextFragments)
-                                    {
-                                        sb.Append(fragment.Text);
-                                    }
-                                    cellText = sb.ToString();
-                                }
-
-                                // Escape double quotes and wrap each cell value in quotes for CSV compliance
-                                cellText = cellText.Replace("\"", "\"\"");
-                                cells.Add($"\"{cellText}\"");
-                            }
-                            writer.WriteLine(string.Join(",", cells));
-                        }
-
-                        // Blank line between tables
-                        writer.WriteLine();
-                        tableNumber++;
+                            // Concatenate all text fragments inside the cell
+                            string cellText = string.Concat(cell.TextFragments.Select(tf => tf.Text));
+                            return EscapeCsv(cellText);
+                        });
+                        writer.WriteLine(string.Join(",", cells));
                     }
-                }
 
-                Console.WriteLine($"Tables extracted and saved to '{outputCsv}'.");
+                    writer.WriteLine(); // blank line between tables
+                    tableIndex++;
+                }
             }
         }
-        catch (Exception ex)
+
+        Console.WriteLine($"Tables extracted to '{csvPath}'.");
+    }
+
+    // Escape CSV fields according to RFC 4180
+    static string EscapeCsv(string field)
+    {
+        if (field == null) return string.Empty;
+        bool mustQuote = field.Contains(',') || field.Contains('"') || field.Contains('\n') || field.Contains('\r');
+        if (mustQuote)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            string escaped = field.Replace("\"", "\"\"");
+            return $"\"{escaped}\"";
         }
+        return field;
     }
 }

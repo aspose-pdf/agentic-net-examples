@@ -1,13 +1,10 @@
-// Extract Paragraphs from a Specific PDF Page
+// Load PDF, create ParagraphAbsorber, visit page 35, extract paragraph markup, and write extracted
+// paragraphs to output.txt.
 //
-// Loads a PDF, verifies page 35 exists, extracts the textual content of that page using
-// Aspose.Pdf's TextFragmentAbsorber, and writes the extracted paragraphs to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -17,6 +14,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.txt";
+        const int pageNumber = 35; // 1‑based index
 
         if (!File.Exists(inputPath))
         {
@@ -24,34 +22,37 @@ class Program
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Verify that page 35 exists (Aspose.Pdf uses 1‑based indexing)
-            if (doc.Pages.Count < 35)
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine("The document contains fewer than 35 pages.");
-                return;
-            }
-
-            // Use TextFragmentAbsorber (core API) to capture the textual content of page 35
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            absorber.Visit(doc.Pages[35]);
-
-            // Gather extracted texts
-            List<string> lines = new List<string>();
-            foreach (TextFragment fragment in absorber.TextFragments)
-            {
-                if (!string.IsNullOrEmpty(fragment.Text))
+                if (pageNumber < 1 || pageNumber > doc.Pages.Count)
                 {
-                    lines.Add(fragment.Text);
+                    Console.Error.WriteLine($"Page {pageNumber} out of range (1‑{doc.Pages.Count}).");
+                    return;
                 }
+
+                // Use TextFragmentAbsorber (core API) to extract text from the specified page.
+                // This absorber returns TextFragment objects which contain the extracted text
+                // (including any inline markup such as font, color, etc.).
+                TextFragmentAbsorber absorber = new TextFragmentAbsorber();
+                absorber.Visit(doc.Pages[pageNumber]);
+
+                // Write extracted text fragments to the output file.
+                using (StreamWriter writer = new StreamWriter(outputPath, false))
+                {
+                    foreach (TextFragment fragment in absorber.TextFragments)
+                    {
+                        writer.WriteLine(fragment.Text);
+                    }
+                }
+
+                Console.WriteLine($"Text from page {pageNumber} saved to '{outputPath}'.");
             }
-
-            // Write the extracted texts to the output file
-            File.WriteAllLines(outputPath, lines);
         }
-
-        Console.WriteLine($"Paragraphs from page 35 have been saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

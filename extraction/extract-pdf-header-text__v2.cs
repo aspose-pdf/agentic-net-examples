@@ -1,9 +1,10 @@
-// Extract Header Text from PDF Using TextAbsorber
+// Extract PDF Header Text Using Rectangle Bounds
 //
-// Shows how to load a PDF, define a rectangle covering the header area, limit text extraction to
-// that region with TextAbsorber, and write the extracted header text to a file.
+// Demonstrates loading a PDF, defining a rectangle that covers the header area, limiting text
+// extraction to that region with TextFragmentAbsorber, and saving the extracted header text to a
+// file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +15,45 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
             // Define a rectangle that covers the header area on the first page.
-            // Coordinates are in points (1/72 inch) with origin at lower‑left corner.
-            // Adjust llx, lly, urx, ury as needed for your document.
+            // Coordinates: lower‑left x, lower‑left y, upper‑right x, upper‑right y.
+            // Example: top 100 points of the page.
             Aspose.Pdf.Rectangle headerRect = new Aspose.Pdf.Rectangle(
-                llx: 0,                                   // left
-                lly: doc.Pages[1].PageInfo.Height - 100, // bottom (100 pts from top)
-                urx: doc.Pages[1].PageInfo.Width,        // right
-                ury: doc.Pages[1].PageInfo.Height        // top
-            );
+                0,
+                doc.Pages[1].PageInfo.Height - 100,
+                doc.Pages[1].PageInfo.Width,
+                doc.Pages[1].PageInfo.Height);
 
-            // Configure TextAbsorber to limit extraction to the defined rectangle.
-            // TextAbsorber does not expose LimitToPageBounds or Rectangle directly.
-            // Use TextSearchOptions with the rectangle to restrict the search area.
-            TextAbsorber absorber = new TextAbsorber();
+            // Use TextFragmentAbsorber and limit extraction to the defined rectangle via TextSearchOptions.
+            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
             absorber.TextSearchOptions = new TextSearchOptions(headerRect);
 
-            // Apply the absorber to the first page (1‑based indexing).
+            // Extract text from the first page only.
             doc.Pages[1].Accept(absorber);
 
-            // Write the extracted header text to the output file.
-            File.WriteAllText(outputTxtPath, absorber.Text ?? string.Empty);
+            // Combine the extracted fragments into a single string.
+            string extractedText = string.Empty;
+            foreach (TextFragment fragment in absorber.TextFragments)
+            {
+                extractedText += fragment.Text;
+            }
+
+            // Write the extracted header text to a text file.
+            File.WriteAllText(outputPath, extractedText);
         }
 
-        Console.WriteLine($"Header text extracted to '{outputTxtPath}'.");
+        Console.WriteLine($"Header text extracted to '{outputPath}'.");
     }
 }

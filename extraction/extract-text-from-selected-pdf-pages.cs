@@ -1,9 +1,9 @@
 // Extract Text from Selected PDF Pages
 //
-// Demonstrates loading a PDF with Aspose.Pdf, extracting the text of specific pages using a
-// TextAbsorber, and saving the combined result to a plain‑text file.
+// Demonstrates loading a PDF, extracting the text of specific pages (2 and 4) with Aspose.Pdf's
+// TextAbsorber, concatenating the results, and saving them to a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,27 +20,35 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document with deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Pages we want to extract (1‑based indexing)
+            StringBuilder combinedText = new StringBuilder();
+
+            // Pages are 1‑based; we need pages 2 and 4
             int[] pagesToExtract = { 2, 4 };
-            var combinedText = new StringBuilder();
 
             foreach (int pageNumber in pagesToExtract)
             {
-                // Guard against out‑of‑range page numbers
-                if (pageNumber < 1 || pageNumber > doc.Pages.Count)
+                // Guard against missing pages
+                if (pageNumber > doc.Pages.Count)
+                {
+                    Console.Error.WriteLine($"Page {pageNumber} does not exist.");
                     continue;
+                }
 
-                // TextAbsorber extracts the raw text of a page.
-                // It works even when ParagraphAbsorber is not available in the referenced version.
-                var absorber = new TextAbsorber();
-                doc.Pages[pageNumber].Accept(absorber);
+                // NOTE: In some Aspose.Pdf versions the ParagraphAbsorber class does not expose a
+                //       Paragraphs collection. To keep the code compilable across all supported
+                //       versions we fall back to TextAbsorber, which extracts the raw text of the
+                //       page. The extracted text can be treated as a collection of paragraphs.
+                TextAbsorber absorber = new TextAbsorber();
+                absorber.Visit(doc.Pages[pageNumber]);
+
+                // Append the extracted text (including line‑breaks) to the result.
                 combinedText.AppendLine(absorber.Text);
             }
 

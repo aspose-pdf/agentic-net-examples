@@ -1,14 +1,12 @@
-// Export Table Headers from Tagged PDF to Text Files
+// Export Table Headers from PDF to Text Files
 //
-// The example loads a tagged PDF, locates each table's header row, extracts the cell texts, and
-// writes them to separate .txt files. It demonstrates using Aspose.Pdf's logical structure API to
-// work with tables.
+// Shows how to locate the header (thead) row of each table in a tagged PDF using Aspose.Pdf,
+// extract the cell texts, and write each header to a separate .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
@@ -18,7 +16,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputDir = "TableHeaders";
+        const string outputFolder = "TableHeaders";
 
         if (!File.Exists(inputPath))
         {
@@ -26,57 +24,62 @@ class Program
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
+        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // Ensure the PDF is tagged; otherwise there is no logical structure to inspect.
-            if (doc.TaggedContent == null)
-            {
-                Console.WriteLine("Document is not tagged. No table structures available.");
-                return;
-            }
-
+            // Access tagged content (required for structural elements like tables)
             ITaggedContent taggedContent = doc.TaggedContent;
+
+            // Root of the structure tree
             StructureElement root = taggedContent.RootElement;
 
-            // Find all table elements in the document (recursive search).
+            // Find all table elements in the document (recursive search)
             var tables = root.FindElements<TableElement>(true);
-            int tableIndex = 1;
 
+            int tableIndex = 1;
             foreach (TableElement table in tables)
             {
-                // Locate the table header (THead) element, if any.
-                TableTHeadElement thead = table.FindElements<TableTHeadElement>(true).FirstOrDefault();
-                if (thead == null)
+                // Find the table header (thead) element, if any
+                var theads = table.FindElements<TableTHeadElement>(true);
+                if (theads.Count == 0)
                 {
-                    // No header for this table; skip to next.
+                    // No header for this table; skip to next
                     tableIndex++;
                     continue;
                 }
 
-                // Typically the header contains a single row (TRElement).
-                TableTRElement headerRow = thead.FindElements<TableTRElement>(true).FirstOrDefault();
-                if (headerRow == null)
+                // Assuming a single thead per table; take the first
+                TableTHeadElement thead = theads[0];
+
+                // Collect header cell texts
+                var headerTexts = new System.Collections.Generic.List<string>();
+
+                // Iterate over rows in the header
+                foreach (Element rowElem in thead.ChildElements)
                 {
-                    tableIndex++;
-                    continue;
+                    if (rowElem is TableTRElement headerRow)
+                    {
+                        // Iterate over TH cells in the row
+                        foreach (Element cellElem in headerRow.ChildElements)
+                        {
+                            if (cellElem is TableTHElement th)
+                            {
+                                // ActualText holds the displayed text of the cell
+                                string cellText = th.ActualText ?? string.Empty;
+                                headerTexts.Add(cellText);
+                            }
+                        }
+                    }
                 }
 
-                // Extract text from each header cell (TH element).
-                var headerCells = headerRow.FindElements<TableTHElement>(true);
-                string[] cellTexts = headerCells
-                    .Select(th => th.ActualText ?? string.Empty)
-                    .ToArray();
-
-                // Join cell texts with a tab delimiter.
-                string headerLine = string.Join("\t", cellTexts);
-
-                // Write the header line to a separate text file.
-                string headerFilePath = Path.Combine(outputDir, $"Table_{tableIndex}_Header.txt");
-                File.WriteAllText(headerFilePath, headerLine);
-
+                // Write header texts to a separate text file
+                string headerFilePath = Path.Combine(outputFolder, $"Table_{tableIndex}_Header.txt");
+                File.WriteAllLines(headerFilePath, headerTexts);
                 Console.WriteLine($"Exported header of table {tableIndex} to '{headerFilePath}'.");
+
                 tableIndex++;
             }
         }

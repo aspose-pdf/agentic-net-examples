@@ -1,9 +1,9 @@
-// Extract Table Cell Text from PDF using Aspose.Pdf
+// Extract Table Cell Text from PDF using TableAbsorber
 //
-// Demonstrates how to load a PDF, use TableAbsorber to extract tables, and combine text fragments
-// from each cell to reconstruct the full cell content.
+// Shows how to load a PDF, use TableAbsorber to extract tables, and reconstruct each cell's content
+// by concatenating its TextFragments.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,43 +25,45 @@ class Program
         // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // TableAbsorber extracts tables and their cells from pages
+            // TableAbsorber extracts tables from the document
             TableAbsorber absorber = new TableAbsorber();
 
-            // Pages are 1‑based in Aspose.Pdf
+            // Visit each page to populate the TableList collection
             for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
             {
-                // Absorb tables on the current page
                 absorber.Visit(doc.Pages[pageNum]);
+            }
 
-                // Iterate over each extracted table
-                foreach (AbsorbedTable table in absorber.TableList)
+            Console.WriteLine($"Tables found: {absorber.TableList.Count}");
+
+            int tableIndex = 0;
+            // Iterate over each extracted table (AbsorbedTable)
+            foreach (var table in absorber.TableList)
+            {
+                tableIndex++;
+                Console.WriteLine($"Table {tableIndex} on page {table.PageNum}:");
+
+                int rowNumber = 0;
+                // Iterate over rows (AbsorbedRow)
+                foreach (var row in table.RowList)
                 {
-                    Console.WriteLine($"Table on page {pageNum}: {table.RowList.Count} rows, {table.RowList[0].CellList.Count} columns");
-
-                    // Iterate rows
-                    for (int r = 0; r < table.RowList.Count; r++)
+                    rowNumber++;
+                    int colNumber = 0;
+                    // Iterate over cells (AbsorbedCell)
+                    foreach (var cell in row.CellList)
                     {
-                        AbsorbedRow row = table.RowList[r];
-                        // Iterate cells in the row
-                        for (int c = 0; c < row.CellList.Count; c++)
+                        colNumber++;
+                        // Each cell contains a collection of TextFragment objects
+                        string cellText = string.Empty;
+                        foreach (var fragment in cell.TextFragments)
                         {
-                            AbsorbedCell cell = row.CellList[c];
-
-                            // Combine the text of all fragments within the cell
-                            string cellText = string.Empty;
-                            foreach (TextFragment fragment in cell.TextFragments)
-                            {
-                                cellText += fragment.Text;
-                            }
-
-                            Console.WriteLine($"Cell[{r},{c}] = \"{cellText}\"");
+                            cellText += fragment.Text;
                         }
+
+                        // Output the reconstructed cell text (trimmed to remove leading/trailing whitespace)
+                        Console.WriteLine($"  Cell [{rowNumber}, {colNumber}]: {cellText.Trim()}");
                     }
                 }
-
-                // Clear the list to avoid processing the same tables on the next page
-                absorber.TableList.Clear();
             }
         }
     }

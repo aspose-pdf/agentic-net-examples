@@ -1,8 +1,9 @@
 // Export PDF Form Field Value to JSON via MemoryStream
 //
-// Loads a PDF, reads a specific form field value, and serializes it to JSON using a MemoryStream.
+// Loads a PDF, retrieves a specific text box form field, and serializes its name and value to JSON
+// using a MemoryStream.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,48 +16,39 @@ class Program
     static void Main()
     {
         const string pdfPath = "input.pdf";
-        const string fieldName = "MyFormField";
+        const string fieldName = "myField";
 
-        // Ensure the source PDF exists and contains the required form field
         if (!File.Exists(pdfPath))
         {
-            using (var seed = new Document())
-            {
-                var page = seed.Pages.Add();
-
-                // Create a simple text box form field with a sample value
-                var textBox = new TextBoxField(page, new Rectangle(100, 600, 200, 20))
-                {
-                    PartialName = fieldName,
-                    Value = "Sample value"
-                };
-                seed.Form.Add(textBox);
-                seed.Save(pdfPath);
-            }
+            Console.Error.WriteLine($"File not found: {pdfPath}");
+            return;
         }
 
-        // Load the PDF document
-        using (var doc = new Document(pdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // Retrieve the field; may be null if it does not exist
-            var field = doc.Form[fieldName] as Field;
-
-            // Extract the field value safely
-            string fieldValue = field?.Value?.ToString() ?? string.Empty;
-
-            // Prepare an anonymous object for JSON serialization
-            var jsonObject = new
+            // Retrieve the form field by name; cast to the appropriate field type (e.g., TextBoxField)
+            var field = doc.Form[fieldName] as TextBoxField;
+            if (field == null)
             {
-                Field = fieldName,
-                Value = fieldValue
-            };
+                Console.Error.WriteLine($"Form field '{fieldName}' not found or not a text box.");
+                return;
+            }
 
-            // Serialize the object into a MemoryStream and output the JSON string
-            using (var ms = new MemoryStream())
+            // Extract the field's value
+            string fieldValue = field.Value;
+
+            // Create an anonymous object to hold the JSON data
+            var jsonObject = new { FieldName = fieldName, Value = fieldValue };
+
+            // Serialize the object to JSON and write it into a MemoryStream
+            using (MemoryStream ms = new MemoryStream())
             {
                 JsonSerializer.Serialize(ms, jsonObject);
-                ms.Position = 0;
-                using (var reader = new StreamReader(ms))
+                ms.Position = 0; // Reset stream position for reading
+
+                // For demonstration, read the JSON back as a string and output it
+                using (StreamReader reader = new StreamReader(ms))
                 {
                     string json = reader.ReadToEnd();
                     Console.WriteLine(json);

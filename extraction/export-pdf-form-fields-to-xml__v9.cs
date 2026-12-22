@@ -1,57 +1,66 @@
 // Export PDF Form Fields to XML
 //
-// Loads a PDF document, enumerates all form fields, and writes each field's name and value into an
-// XML file.
+// Loads a PDF document, enumerates all form fields, and writes each field's name, type, and value
+// to an XML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Xml.Linq;
 using Aspose.Pdf;
+using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "FormH.pdf";
-        const string xmlPath = "FormH_fields.xml";
+        const string inputPath = "FormH.pdf";
+        const string outputXml = "FormH_fields.xml";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
         try
         {
             // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(pdfPath))
+            using (Document doc = new Document(inputPath))
             {
-                // Create the root XML element
-                XElement root = new XElement("FormFields");
-
-                // Enumerate all form fields in the document
-                foreach (var field in doc.Form.Fields)
+                var form = doc.Form;
+                if (form == null || form.Fields == null)
                 {
-                    // Retrieve field name and its current value
-                    string name = field.FullName;
-                    string value = field.Value?.ToString() ?? string.Empty;
-
-                    // Add an XML element representing the field
-                    XElement fieldElement = new XElement("Field",
-                        new XAttribute("Name", name),
-                        new XAttribute("Value", value));
-
-                    root.Add(fieldElement);
+                    Console.WriteLine("No form fields found in the document.");
                 }
+                else
+                {
+                    // Enumerate all form fields and output basic info to the console
+                    foreach (Field field in form.Fields)
+                    {
+                        string name = field.FullName ?? field.Name;
+                        string value = field.Value?.ToString() ?? string.Empty;
+                        Console.WriteLine($"Field Name: {name}, Type: {field.GetType().Name}, Value: {value}");
+                    }
 
-                // Build the XML document and save it to disk
-                XDocument xmlDoc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), root);
-                xmlDoc.Save(xmlPath);
+                    // Manually build an XML representation of the form fields
+                    var root = new XElement("Fields");
+                    foreach (Field field in form.Fields)
+                    {
+                        var fieldElement = new XElement("Field",
+                            new XAttribute("Name", field.FullName ?? field.Name),
+                            new XAttribute("Type", field.GetType().Name),
+                            new XElement("Value", field.Value?.ToString() ?? string.Empty)
+                        );
+                        root.Add(fieldElement);
+                    }
+
+                    var xmlDocument = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), root);
+                    xmlDocument.Save(outputXml);
+                    Console.WriteLine($"Form fields exported to '{outputXml}'.");
+                }
             }
-
-            Console.WriteLine($"Form fields exported to '{xmlPath}'.");
         }
         catch (Exception ex)
         {

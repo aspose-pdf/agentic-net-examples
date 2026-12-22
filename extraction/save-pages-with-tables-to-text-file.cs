@@ -1,70 +1,53 @@
 // Save Pages Containing Tables to a Text File
 //
-// The example scans a PDF, uses TableAbsorber to detect tables on each page, and writes the 1‑based
-// page numbers that contain at least one table to a text file.
+// The example loads a PDF, uses Aspose.Pdf's TableAbsorber to detect tables on each page, and
+// writes the page numbers that contain at least one table to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Collections.Generic;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;   // TableAbsorber resides in this namespace
+using Aspose.Pdf.Text; // TableAbsorber resides here
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "PagesWithTables.txt";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "PagesWithTables.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // List to hold page numbers (1‑based) that contain at least one table
-        List<int> pagesWithTables = new List<int>();
+        var pagesWithTables = new List<string>();
 
-        // Open the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Iterate using 1‑based indexing as required by Aspose.Pdf
-            for (int pageIndex = 1; pageIndex <= pdfDoc.Pages.Count; pageIndex++)
+            // Aspose.Pdf uses 1‑based page indexing
+            for (int i = 1; i <= doc.Pages.Count; i++)
             {
-                Page page = pdfDoc.Pages[pageIndex];
+                Page page = doc.Pages[i];
 
-                // TableAbsorber extracts tables from a page
-                TableAbsorber tableAbsorber = new TableAbsorber();
-
-                // Visit the current page
-                tableAbsorber.Visit(page);
+                // TableAbsorber extracts tables from a single page
+                TableAbsorber absorber = new TableAbsorber();
+                absorber.Visit(page); // process the page
 
                 // If any tables were found, record the page number
-                if (tableAbsorber.TableList != null && tableAbsorber.TableList.Count > 0)
+                if (absorber.TableList != null && absorber.TableList.Count > 0)
                 {
-                    pagesWithTables.Add(pageIndex);
+                    pagesWithTables.Add(i.ToString());
                 }
             }
         }
 
-        // Write the page numbers to the output text file, one per line
-        try
-        {
-            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
-            {
-                foreach (int pageNum in pagesWithTables)
-                {
-                    writer.WriteLine(pageNum);
-                }
-            }
-
-            Console.WriteLine($"Pages with tables saved to '{outputTxtPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Failed to write output file: {ex.Message}");
-        }
+        // Save the list of page numbers (one per line) to a text file
+        File.WriteAllLines(outputPath, pagesWithTables);
+        Console.WriteLine($"Pages with tables saved to '{outputPath}'.");
     }
 }

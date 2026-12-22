@@ -1,46 +1,60 @@
 // Export PDF Form Fields to JSON
 //
-// Demonstrates how to export all form fields from a PDF document to a JSON file using Aspose.Pdf
-// with default options.
+// Demonstrates creating a sample PDF with a form field (if needed) and exporting all form fields to
+// a JSON file saved in an "Exports" subfolder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string exportFolder = "Exports";
-        const string outputFileName = "form_fields.json";
+        const string inputPdfPath = "input.pdf";
 
-        if (!File.Exists(inputPath))
+        // ------------------------------------------------------------
+        // Ensure a source PDF with at least one form field exists.
+        // ------------------------------------------------------------
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
-            return;
-        }
-
-        // Ensure the Exports subfolder exists
-        Directory.CreateDirectory(exportFolder);
-        string jsonPath = Path.Combine(exportFolder, outputFileName);
-
-        try
-        {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            using (var doc = new Document())
             {
-                // Export all form fields to JSON using default options
-                doc.Form.ExportToJson(jsonPath);
-            }
+                // Add a single page.
+                var page = doc.Pages.Add();
 
-            Console.WriteLine($"Form fields exported to: {jsonPath}");
+                // Create a simple text box form field.
+                var textBox = new TextBoxField(page, new Rectangle(100, 600, 200, 20))
+                {
+                    PartialName = "SampleTextBox",
+                    Value = "Default value"
+                };
+                doc.Form.Add(textBox);
+
+                // Save the placeholder PDF.
+                doc.Save(inputPdfPath);
+            }
         }
-        catch (Exception ex)
+
+        // ------------------------------------------------------------
+        // Prepare the "Exports" sub‑folder.
+        // ------------------------------------------------------------
+        string exportsFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Exports");
+        Directory.CreateDirectory(exportsFolder);
+        string jsonOutputPath = Path.Combine(exportsFolder, "form_fields.json");
+
+        // ------------------------------------------------------------
+        // Export all form fields to JSON using the core API.
+        // ------------------------------------------------------------
+        using (var pdfDoc = new Document(inputPdfPath))
+        using (var jsonStream = new FileStream(jsonOutputPath, FileMode.Create, FileAccess.Write))
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            pdfDoc.Form.ExportToJson(jsonStream);
         }
+
+        Console.WriteLine($"Form fields have been exported to: {jsonOutputPath}");
     }
 }

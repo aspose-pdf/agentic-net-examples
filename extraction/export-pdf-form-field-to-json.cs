@@ -1,57 +1,77 @@
-// Export PDF Form Field Value to JSON
+// Export PDF Form Field Value to JSON via FileStream
 //
-// Loads a PDF via FileStream, reads a specific form field value, and writes it as a formatted JSON
-// file using another FileStream.
+// Demonstrates loading a PDF with Aspose.Pdf using a FileStream, reading a specific form field
+// value, and writing it to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
-using System.Text.Json;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string jsonPath = "fieldValue.json";
-        const string fieldName = "myField";
+        const string inputPdfPath = "input.pdf";
+        const string outputJsonPath = "field.json";
+        const string targetFieldName = "myField";
 
-        if (!File.Exists(pdfPath))
+        // Ensure the input PDF exists – create a minimal PDF with the required form field if it does not.
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
-            return;
+            using (var seed = new Document())
+            {
+                // Add a page.
+                var page = seed.Pages.Add();
+
+                // Define the rectangle for the text box field.
+                var rect = new Aspose.Pdf.Rectangle(100, 700, 300, 730);
+
+                // Create a text box form field on the page.
+                var textBox = new TextBoxField(page, rect)
+                {
+                    PartialName = targetFieldName,
+                    Value = "Sample Value"
+                };
+
+                // Add the field to the document's AcroForm.
+                seed.Form.Add(textBox, 1);
+
+                // Save the generated PDF.
+                seed.Save(inputPdfPath);
+            }
         }
 
-        // Load PDF via FileStream inside a using block for deterministic disposal
-        using (FileStream pdfStream = new FileStream(pdfPath, FileMode.Open, FileAccess.Read))
-        using (Document doc = new Document(pdfStream))
+        // Open the PDF via a FileStream.
+        using (FileStream pdfStream = new FileStream(inputPdfPath, FileMode.Open, FileAccess.Read))
         {
-            // The Form indexer returns a WidgetAnnotation; cast it to Field before using.
-            Field? field = doc.Form[fieldName] as Field;
-            if (field == null)
+            // Load the document from the stream.
+            using (Document doc = new Document(pdfStream))
             {
-                Console.Error.WriteLine($"Form field '{fieldName}' not found or is not a form field.");
-                return;
+                // Retrieve the form field (assumed to be a text box).
+                TextBoxField? field = doc.Form[targetFieldName] as TextBoxField;
+                string fieldValue = field?.Value ?? string.Empty;
+
+                // Prepare JSON payload.
+                var payload = new
+                {
+                    FieldName = targetFieldName,
+                    Value = fieldValue
+                };
+                string json = JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true });
+
+                // Write JSON to a file using a FileStream.
+                using (FileStream jsonStream = new FileStream(outputJsonPath, FileMode.Create, FileAccess.Write))
+                using (StreamWriter writer = new StreamWriter(jsonStream))
+                {
+                    writer.Write(json);
+                }
             }
-
-            // Extract the field value as a string
-            string value = field.Value?.ToString() ?? string.Empty;
-
-            // Create a simple JSON object
-            var jsonObject = new { field = fieldName, value };
-            string json = JsonSerializer.Serialize(jsonObject, new JsonSerializerOptions { WriteIndented = true });
-
-            // Write JSON to file using a FileStream
-            using (FileStream jsonStream = new FileStream(jsonPath, FileMode.Create, FileAccess.Write))
-            using (StreamWriter writer = new StreamWriter(jsonStream))
-            {
-                writer.Write(json);
-            }
-
-            Console.WriteLine($"Exported field value to '{jsonPath}'.");
         }
+
+        Console.WriteLine($"Field '{targetFieldName}' value exported to '{outputJsonPath}'.");
     }
 }

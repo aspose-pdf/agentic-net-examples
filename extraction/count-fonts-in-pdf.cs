@@ -1,9 +1,6 @@
-// Count Fonts in PDF and Save to Text File
+// Count the total number of fonts extracted and save the count to a text file called FontCount.txt.
 //
-// Shows how to load a PDF with Aspose.Pdf, retrieve all fonts used in the document, count them, and
-// write the total count to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -35,7 +32,7 @@ class Program
                 // Write the count to a text file
                 File.WriteAllText(outputPath, fontCount.ToString());
 
-                Console.WriteLine($"Total fonts: {fontCount}. Saved to {outputPath}");
+                Console.WriteLine($"Font count ({fontCount}) saved to {outputPath}");
             }
         }
         catch (Exception ex)

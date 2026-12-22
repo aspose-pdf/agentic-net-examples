@@ -1,9 +1,9 @@
 // Extract Text from Specific PDF Pages
 //
-// Demonstrates loading a PDF with Aspose.Pdf, extracting plain text from pages 28 and 29 using
+// Demonstrates loading a PDF with Aspose.Pdf, extracting the text of pages 28 and 29 using
 // TextAbsorber, and saving the combined result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,44 +19,35 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal.
-        using (Document doc = new Document(inputPdfPath))
+        // Load the PDF inside a using block for deterministic disposal.
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // TextAbsorber extracts text from pages.
-            TextAbsorber absorber = new TextAbsorber
+            // Verify that the document has at least 29 pages (1‑based indexing).
+            if (pdfDoc.Pages.Count < 29)
             {
-                // Optional: extract plain text without formatting.
-                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-            };
-
-            // Pages are 1‑based in Aspose.Pdf.
-            for (int pageNumber = 28; pageNumber <= 29; pageNumber++)
-            {
-                // Ensure the requested page exists.
-                if (pageNumber <= doc.Pages.Count)
-                {
-                    doc.Pages[pageNumber].Accept(absorber);
-                }
-                else
-                {
-                    Console.Error.WriteLine($"Page {pageNumber} does not exist in the document.");
-                }
+                Console.Error.WriteLine("The PDF does not contain pages 28 and 29.");
+                return;
             }
 
-            // Combine extracted text.
+            // TextAbsorber extracts text; it can be reused for multiple pages.
+            TextAbsorber absorber = new TextAbsorber();
+
+            // Extract text from page 28.
+            pdfDoc.Pages[28].Accept(absorber);
+            // Extract text from page 29.
+            pdfDoc.Pages[29].Accept(absorber);
+
+            // Combine the extracted text (absorber.Text already contains both pages' text).
             string combinedText = absorber.Text ?? string.Empty;
 
             // Write the combined result to a text file.
-            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
-            {
-                writer.Write(combinedText);
-            }
-
-            Console.WriteLine($"Extracted text from pages 28‑29 saved to '{outputTxtPath}'.");
+            File.WriteAllText(outputTxtPath, combinedText);
         }
+
+        Console.WriteLine($"Text from pages 28 and 29 saved to '{outputTxtPath}'.");
     }
 }

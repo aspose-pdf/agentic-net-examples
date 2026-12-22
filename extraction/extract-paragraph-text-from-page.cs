@@ -1,9 +1,9 @@
-// Extract Paragraph Text from a Specific PDF Page
+// Extract Paragraphs from a Specific PDF Page
 //
-// Loads a PDF, extracts the text of page 15 using Aspose.Pdf's TextAbsorber (as a replacement for
-// ParagraphAbsorber), and writes the extracted paragraphs to an output text file.
+// Loads a PDF, uses a TextFragmentAbsorber to capture paragraph‑like text on page 15, and writes
+// the extracted paragraphs to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,42 +14,42 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "output.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "output.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Ensure the document has at least 15 pages (1‑based indexing)
-            if (doc.Pages.Count < 15)
+            // Ensure the document has at least 15 pages
+            if (pdfDoc.Pages.Count < 15)
             {
-                Console.Error.WriteLine("The document does not contain page 15.");
+                Console.Error.WriteLine("The document contains fewer than 15 pages.");
                 return;
             }
 
-            // Use TextAbsorber (core API) to capture the textual content of page 15.
-            // ParagraphAbsorber is not available in the core namespace for the referenced version,
-            // therefore TextAbsorber is the appropriate replacement for extracting paragraph markup.
-            TextAbsorber absorber = new TextAbsorber();
-            absorber.Visit(doc.Pages[15]);
+            // Use TextFragmentAbsorber to capture paragraph‑like text fragments
+            TextFragmentAbsorber fragmentAbsorber = new TextFragmentAbsorber();
 
-            // Write extracted text to the output file. Split by line‑breaks to emulate paragraph separation.
-            using (StreamWriter writer = new StreamWriter(outputTxt, false))
+            // Apply the absorber to page 15 (Aspose.Pdf uses 1‑based indexing)
+            pdfDoc.Pages[15].Accept(fragmentAbsorber);
+
+            // Open the output file for writing
+            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
             {
-                string[] lines = absorber.Text?.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None) ?? Array.Empty<string>();
-                foreach (string line in lines)
+                // Iterate over extracted text fragments (each corresponds to a paragraph of text)
+                foreach (TextFragment fragment in fragmentAbsorber.TextFragments)
                 {
-                    writer.WriteLine(line);
+                    writer.WriteLine(fragment.Text);
                 }
             }
 
-            Console.WriteLine($"Extracted text from page 15 saved to '{outputTxt}'.");
+            Console.WriteLine($"Extracted paragraphs from page 15 saved to '{outputTxtPath}'.");
         }
     }
 }

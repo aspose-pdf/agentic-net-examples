@@ -1,22 +1,17 @@
-// Export PDF Form Fields to XFDF
+// Load FormG.pdf, enumerate Document.Form fields, and export all field data to FormG_fields.xfdf.
 //
-// Loads a PDF document, enumerates its form fields, and writes the field names and values to an
-// XFDF file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml.Linq;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "FormG.pdf";
-        const string xfdfPath = "FormG_fields.xfdf";
+        const string outputPath = "FormG_fields.xfdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,38 +19,19 @@ class Program
             return;
         }
 
-        // Load the PDF document; using ensures proper disposal
+        // Load the PDF and ensure deterministic disposal
         using (Document doc = new Document(inputPath))
         {
             // Enumerate all form fields and output their names and values
-            foreach (Field field in doc.Form?.Fields ?? Array.Empty<Field>())
+            foreach (var field in doc.Form.Fields)
             {
-                string name = field.FullName ?? field.Name ?? "<unnamed>";
-                string value = field.Value?.ToString() ?? string.Empty;
-                Console.WriteLine($"Field Name: {name}, Value: {value}");
+                Console.WriteLine($"Field: {field.FullName}, Value: {field.Value}");
             }
 
-            // Build a minimal XFDF document containing the field data
-            var xfdf = new XDocument(
-                new XDeclaration("1.0", "UTF-8", "yes"),
-                new XElement("xfdf",
-                    new XAttribute(XNamespace.Xmlns + "xfdf", "http://ns.adobe.com/xfdf/"),
-                    new XElement("fields",
-                        from Field f in doc.Form?.Fields ?? Array.Empty<Field>()
-                        let name = f.FullName ?? f.Name ?? string.Empty
-                        let value = f.Value?.ToString() ?? string.Empty
-                        select new XElement("field",
-                            new XAttribute("name", name),
-                            new XElement("value", value)
-                        )
-                    )
-                )
-            );
-
-            // Save the XFDF file
-            xfdf.Save(xfdfPath);
+            // Export the form data (as XFDF) using the core API method
+            doc.ExportAnnotationsToXfdf(outputPath);
         }
 
-        Console.WriteLine($"Form fields exported to '{xfdfPath}'.");
+        Console.WriteLine($"Form data exported to '{outputPath}'.");
     }
 }

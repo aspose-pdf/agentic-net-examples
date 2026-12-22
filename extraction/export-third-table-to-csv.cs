@@ -1,12 +1,13 @@
-// Export Third Table from Tagged PDF to CSV
+// Extract Third Table from PDF to CSV
 //
-// Demonstrates how to locate the third table in a tagged PDF using Aspose.Pdf, extract its cell
-// contents, and write them to a CSV file.
+// Shows how to locate the third table in a tagged PDF using Aspose.Pdf, read each cell's text, and
+// write the concatenated rows to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Linq;
 using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
@@ -16,94 +17,93 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string csvPath   = "ThirdTable.csv";
+        const string inputPdf = "input.pdf";
+        const string outputCsv = "ThirdTable.csv";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Wrap Document in a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Table extraction requires a tagged PDF. Check via TaggedContent property.
-            if (doc.TaggedContent == null)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdf))
             {
-                Console.Error.WriteLine("PDF is not tagged. Cannot extract tables.");
-                return;
-            }
+                // Access tagged content (required to work with logical structure elements)
+                ITaggedContent tagged = doc.TaggedContent;
 
-            ITaggedContent tagged = doc.TaggedContent;
+                // Find all table elements in the document (recursive search)
+                List<TableElement> tables = tagged.RootElement
+                                                   .FindElements<TableElement>(true)
+                                                   .ToList();
 
-            // Find all TableElement objects in the structure tree (recursive search)
-            var tables = tagged.RootElement.FindElements<TableElement>(true);
-            if (tables.Count < 3)
-            {
-                Console.Error.WriteLine($"Less than 3 tables found ({tables.Count}).");
-                return;
-            }
-
-            // Zero‑based index: the third table is at position 2
-            TableElement thirdTable = tables[2];
-
-            // Collect all rows (TableTRElement) from possible sections: thead, tbody, tfoot
-            List<TableTRElement> rows = new List<TableTRElement>();
-
-            void AddRowsFromSection(Element section)
-            {
-                if (section is TableTHeadElement thead)
+                if (tables.Count < 3)
                 {
-                    foreach (Element child in thead.ChildElements)
-                        if (child is TableTRElement tr) rows.Add(tr);
+                    Console.Error.WriteLine("The document contains fewer than three tables.");
+                    return;
                 }
-                else if (section is TableTBodyElement tbody)
-                {
-                    foreach (Element child in tbody.ChildElements)
-                        if (child is TableTRElement tr) rows.Add(tr);
-                }
-                else if (section is TableTFootElement tfoot)
-                {
-                    foreach (Element child in tfoot.ChildElements)
-                        if (child is TableTRElement tr) rows.Add(tr);
-                }
-            }
 
-            foreach (Element child in thirdTable.ChildElements)
-                AddRowsFromSection(child);
+                // Get the third table (zero‑based index 2)
+                TableElement thirdTable = tables[2];
 
-            // Write the extracted cells to a CSV file
-            using (StreamWriter writer = new StreamWriter(csvPath))
-            {
-                foreach (TableTRElement row in rows)
+                // Prepare a list to hold CSV lines
+                List<string> csvLines = new List<string>();
+
+                // Helper local function to process a table row (TH or TD)
+                void ProcessRow(TableTRElement row)
                 {
-                    List<string> cells = new List<string>();
+                    // Collect text from each cell in the row
+                    List<string> cellTexts = new List<string>();
+
                     foreach (Element cell in row.ChildElements)
                     {
-                        if (cell is TableTHElement th)
-                            cells.Add(EscapeCsv(th.ActualText));
-                        else if (cell is TableTDElement td)
-                            cells.Add(EscapeCsv(td.ActualText));
+                        // Both header (TH) and data (TD) cells inherit from StructureElement
+                        if (cell is StructureElement se)
+                        {
+                            // Use ActualText (or AlternativeText if needed) as the cell content
+                            string text = se.ActualText ?? string.Empty;
+
+                            // Escape double quotes by doubling them and wrap the field in quotes
+                            string escaped = $"\"{text.Replace("\"", "\"\"")}\"";
+                            cellTexts.Add(escaped);
+                        }
                     }
-                    writer.WriteLine(string.Join(",", cells));
+
+                    // Join the cell texts with commas to form a CSV line
+                    csvLines.Add(string.Join(",", cellTexts));
                 }
+
+                // Process header rows (if any)
+                foreach (TableTHeadElement thead in thirdTable.ChildElements.OfType<TableTHeadElement>())
+                {
+                    foreach (TableTRElement headerRow in thead.ChildElements.OfType<TableTRElement>())
+                        ProcessRow(headerRow);
+                }
+
+                // Process body rows (if any)
+                foreach (TableTBodyElement tbody in thirdTable.ChildElements.OfType<TableTBodyElement>())
+                {
+                    foreach (TableTRElement bodyRow in tbody.ChildElements.OfType<TableTRElement>())
+                        ProcessRow(bodyRow);
+                }
+
+                // Process footer rows (if any)
+                foreach (TableTFootElement tfoot in thirdTable.ChildElements.OfType<TableTFootElement>())
+                {
+                    foreach (TableTRElement footRow in tfoot.ChildElements.OfType<TableTRElement>())
+                        ProcessRow(footRow);
+                }
+
+                // Write all CSV lines to the output file
+                File.WriteAllLines(outputCsv, csvLines);
+                Console.WriteLine($"Third table extracted to CSV file: {outputCsv}");
             }
-
-            Console.WriteLine($"Third table exported to {csvPath}");
         }
-    }
-
-    // Helper to escape CSV fields containing commas, quotes or newlines
-    static string EscapeCsv(string input)
-    {
-        if (input == null) return "";
-        bool mustQuote = input.Contains(",") || input.Contains("\"") || input.Contains("\n") || input.Contains("\r");
-        if (mustQuote)
+        catch (Exception ex)
         {
-            string escaped = input.Replace("\"", "\"\"");
-            return $"\"{escaped}\"";
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
-        return input;
     }
 }

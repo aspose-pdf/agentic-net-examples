@@ -1,10 +1,7 @@
-// Extract Highlighted Text from PDF Annotations
+// Load PDF, extract highlighted text from all annotations using
+// TextMarkupAnnotation.GetMarkedTextFragments, concatenate, and save to output.txt.
 //
-// The example loads a PDF, iterates through all pages and annotations, extracts the text marked by
-// highlight (or other text markup) annotations using GetMarkedTextFragments, concatenates the
-// results, and saves them to a plain‑text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,51 +14,47 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "output.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
         // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            StringBuilder allHighlightedText = new StringBuilder();
+            StringBuilder extractedText = new StringBuilder();
 
-            // Pages are 1‑based in Aspose.Pdf
-            for (int i = 1; i <= doc.Pages.Count; i++)
+            // Iterate over all pages (1‑based indexing)
+            for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
             {
-                Page page = doc.Pages[i];
+                Page page = pdfDoc.Pages[pageNum];
 
                 // Iterate over all annotations on the page
                 foreach (Annotation annot in page.Annotations)
                 {
-                    // We are interested only in text markup annotations (e.g., Highlight)
-                    if (annot is TextMarkupAnnotation textMarkup)
+                    // Process only highlight annotations using the concrete HighlightAnnotation type
+                    if (annot is HighlightAnnotation highlight)
                     {
-                        // Get the fragments of text that were marked by the annotation
-                        TextFragmentCollection fragments = textMarkup.GetMarkedTextFragments();
+                        // Get the text fragments that are marked by this highlight
+                        TextFragmentCollection fragments = highlight.GetMarkedTextFragments();
 
                         // Concatenate the text of each fragment
                         foreach (TextFragment fragment in fragments)
                         {
-                            if (!string.IsNullOrEmpty(fragment.Text))
-                            {
-                                allHighlightedText.Append(fragment.Text);
-                                allHighlightedText.Append(' '); // optional separator
-                            }
+                            extractedText.Append(fragment.Text);
                         }
                     }
                 }
             }
 
-            // Write the concatenated highlighted text to a plain text file
-            File.WriteAllText(outputPath, allHighlightedText.ToString().Trim());
+            // Write the concatenated text to the output file
+            File.WriteAllText(outputTxtPath, extractedText.ToString());
         }
 
-        Console.WriteLine($"Highlighted text extracted to '{outputPath}'.");
+        Console.WriteLine($"Highlighted text extracted to '{outputTxtPath}'.");
     }
 }

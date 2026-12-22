@@ -1,9 +1,9 @@
 // Extract PDF Form Fields and First Stamp Text
 //
-// Loads a PDF, extracts all form field names and values, finds the first stamp annotation and
-// captures its icon name, then writes the combined data to a JSON report.
+// Loads a PDF, reads all interactive form fields and the text of the first stamp annotation, then
+// writes the combined data to a JSON report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
@@ -13,105 +13,67 @@ using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Forms;
 
-class Report
-{
-    // Initialise properties to avoid nullable warnings
-    public Dictionary<string, string> FormFields { get; set; } = new Dictionary<string, string>();
-    public string? FirstStampText { get; set; }
-}
-
 class Program
 {
     static void Main()
     {
-        const string inputPath = "FormC.pdf";
-        const string outputPath = "FormC_report.json";
+        const string inputPdf = "FormC.pdf";
+        const string outputJson = "FormC_report.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        Report report = new Report();
-
-        // Load PDF and extract data
-        using (Document doc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Extract all form fields
-            var fields = new Dictionary<string, string>();
-            foreach (Field field in doc.Form.Fields)
+            // ---------- Extract form fields ----------
+            var formFields = new Dictionary<string, string>();
+
+            // The Form collection holds all interactive fields
+            foreach (Field field in doc.Form)
             {
-                string name = field.FullName;
-                string value = string.Empty;
-
-                switch (field)
-                {
-                    case TextBoxField tb:
-                        value = tb.Value;
-                        break;
-                    case CheckboxField cb:
-                        value = cb.Checked.ToString();
-                        break;
-                    case RadioButtonField rb:
-                        // RadioButtonField stores the selected option index (1‑based)
-                        if (rb.Selected > 0 && rb.Options != null && rb.Selected <= rb.Options.Count)
-                        {
-                            // Retrieve the option name for readability
-                            value = rb.Options[rb.Selected - 1].Name;
-                        }
-                        else
-                        {
-                            value = string.Empty;
-                        }
-                        break;
-                    case ListBoxField lb:
-                        // SelectedItems returns an array of selected indices (1‑based)
-                        if (lb.SelectedItems != null && lb.SelectedItems.Length > 0)
-                        {
-                            var selectedNames = new List<string>();
-                            foreach (int idx in lb.SelectedItems)
-                            {
-                                // idx is 1‑based
-                                if (lb.Options != null && idx > 0 && idx <= lb.Options.Count)
-                                    selectedNames.Add(lb.Options[idx - 1].Name);
-                            }
-                            value = string.Join(",", selectedNames);
-                        }
-                        break;
-                    default:
-                        // Fallback for other field types
-                        value = field.Value?.ToString() ?? string.Empty;
-                        break;
-                }
-
-                fields[name] = value;
+                // Use FullName as the key; Value may be null for some field types
+                string value = field.Value?.ToString() ?? string.Empty;
+                formFields[field.FullName] = value;
             }
-            report.FormFields = fields;
 
-            // Extract the first stamp annotation text (if any)
-            string? firstStampText = null;
-            for (int i = 1; i <= doc.Pages.Count && firstStampText == null; i++) // 1‑based indexing
+            // ---------- Extract first stamp annotation text ----------
+            string firstStampText = string.Empty;
+            bool stampFound = false;
+
+            // Pages are 1‑based; iterate correctly
+            for (int i = 1; i <= doc.Pages.Count && !stampFound; i++)
             {
                 Page page = doc.Pages[i];
-                foreach (Annotation annot in page.Annotations)
+                foreach (Annotation annotation in page.Annotations)
                 {
-                    if (annot is StampAnnotation stamp)
+                    if (annotation is StampAnnotation stamp)
                     {
-                        // StampAnnotation does not expose a Text property; use the Icon name as a surrogate.
-                        firstStampText = stamp.Icon.ToString();
+                        // Prefer Title; fall back to Contents if Title is empty
+                        firstStampText = !string.IsNullOrEmpty(stamp.Title) ? stamp.Title : stamp.Contents ?? string.Empty;
+                        stampFound = true;
                         break;
                     }
                 }
             }
-            report.FirstStampText = firstStampText;
+
+            // ---------- Merge results into a report object ----------
+            var report = new
+            {
+                FormFields = formFields,
+                FirstStampText = firstStampText
+            };
+
+            // Serialize to JSON with indentation for readability
+            string json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
+
+            // Write JSON to the output file
+            File.WriteAllText(outputJson, json);
         }
 
-        // Serialize report to JSON
-        JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-        string json = JsonSerializer.Serialize(report, jsonOptions);
-        File.WriteAllText(outputPath, json);
-
-        Console.WriteLine($"Report saved to '{outputPath}'.");
+        Console.WriteLine($"Report generated: {outputJson}");
     }
 }

@@ -1,9 +1,7 @@
-// Extract Stamp Annotations from PDF to JSON
+// Load FormD.pdf, iterate pages, extract text from each StampAnnotation, and save combined output
+// to FormD_allStamps.json.
 //
-// Loads a PDF, iterates through its pages, extracts all StampAnnotation details, and writes the
-// combined data to a JSON file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
@@ -21,55 +19,42 @@ class Program
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPdf))
         {
-            // List to hold extracted stamp information
-            var stamps = new List<StampInfo>();
+            var stampTexts = new List<string>();
 
             // Pages are 1‑based in Aspose.Pdf
-            for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
+            for (int i = 1; i <= doc.Pages.Count; i++)
             {
-                Page page = doc.Pages[pageIndex];
+                Page page = doc.Pages[i];
 
-                // Iterate over all annotations on the page
-                foreach (Annotation annotation in page.Annotations)
+                // Iterate all annotations on the page
+                foreach (Annotation annot in page.Annotations)
                 {
-                    // Process only StampAnnotation objects
-                    if (annotation is StampAnnotation stamp)
+                    // Process only StampAnnotation instances
+                    if (annot is StampAnnotation stamp)
                     {
-                        // Extract relevant text properties; Title and Contents are commonly used
-                        stamps.Add(new StampInfo
+                        // The textual content of a stamp is stored in the Contents property
+                        if (!string.IsNullOrEmpty(stamp.Contents))
                         {
-                            PageNumber = pageIndex,
-                            Name       = stamp.Name,
-                            Title      = stamp.Title,
-                            Contents   = stamp.Contents
-                        });
+                            stampTexts.Add(stamp.Contents);
+                        }
                     }
                 }
             }
 
-            // Serialize the collected stamp data to JSON
-            string json = JsonSerializer.Serialize(stamps, new JsonSerializerOptions { WriteIndented = true });
+            // Serialize the collected texts to JSON (indented for readability)
+            string json = JsonSerializer.Serialize(stampTexts, new JsonSerializerOptions { WriteIndented = true });
 
             // Write JSON to the output file
             File.WriteAllText(outputJson, json);
         }
 
-        Console.WriteLine($"Extracted stamp data saved to '{outputJson}'.");
-    }
-
-    // Simple DTO for JSON serialization
-    private class StampInfo
-    {
-        public int    PageNumber { get; set; }
-        public string Name       { get; set; }
-        public string Title      { get; set; }
-        public string Contents   { get; set; }
+        Console.WriteLine($"Extracted {outputJson}");
     }
 }

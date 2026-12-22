@@ -1,22 +1,28 @@
-// Extract PDF Tables as PNG Images
+// Extract Table Borders as PNG Images from PDF
 //
-// Loads a PDF, uses TableAbsorber to locate tables, then renders each table's bounding area to a
-// PNG file by temporarily setting the page CropBox.
+// The example loads a PDF, uses TableAbsorber to locate tables, rasterizes each page to a bitmap,
+// crops the table area, and saves the table borders as separate PNG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Imaging;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Devices;          // PngDevice for rasterizing pages
+using Aspose.Pdf.Text;            // TableAbsorber and AbsorbedTable
+
+// Alias to avoid ambiguity between System.Drawing.Rectangle and Aspose.Pdf.Rectangle
+using SysRect = System.Drawing.Rectangle;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputFolder = "TableImages";
+        const string outputDir = "TableImages";
+        const int dpi = 300; // resolution for rasterization
 
         if (!File.Exists(inputPath))
         {
@@ -24,60 +30,56 @@ class Program
             return;
         }
 
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document inside a using block for deterministic disposal.
+        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // Use TableAbsorber to locate tables and obtain their bounding rectangles.
-            var absorber = new TableAbsorber();
-            // TableAbsorber.Visit expects a single Page, so iterate through all pages.
-            foreach (Page pg in doc.Pages)
-            {
-                absorber.Visit(pg);
-            }
-
-            if (absorber.TableList.Count == 0)
-            {
-                Console.WriteLine("No tables found in the document.");
-                return;
-            }
-
-            // PngDevice is a concrete class but does NOT implement IDisposable, so do NOT wrap it in a using.
-            var pngDevice = new PngDevice(new Resolution(300))
-            {
-                // Render using the CropBox coordinates – we will temporarily set the page CropBox to the table bounds.
-                CoordinateType = PageCoordinateType.CropBox
-            };
-
             int tableIndex = 1;
-            foreach (AbsorbedTable absorbedTable in absorber.TableList)
+            // Iterate through each page and absorb tables
+            foreach (Page page in doc.Pages)
             {
-                // The page that contains the table.
-                Page page = doc.Pages[absorbedTable.PageNum];
+                TableAbsorber absorber = new TableAbsorber();
+                absorber.Visit(page);
 
-                // Bounding rectangle of the table (in PDF user units).
-                Rectangle bounds = absorbedTable.Rectangle;
-
-                // Preserve original CropBox so we can restore it after rendering.
-                Rectangle originalCropBox = page.CropBox;
-                page.CropBox = bounds;
-
-                // Build output file path.
-                string outputPath = Path.Combine(outputFolder, $"Table_{tableIndex}.png");
-
-                // Render only the area occupied by the table.
-                using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+                foreach (AbsorbedTable tbl in absorber.TableList)
                 {
-                    // With CoordinateType set to CropBox, Process(page, stream) renders the CropBox region.
-                    pngDevice.Process(page, outStream);
+                    // Get the rectangle of the table (PDF points, 1/72 inch)
+                    var rect = tbl.Rectangle;
+
+                    // Render the whole page to a bitmap at the desired DPI
+                    using (MemoryStream pageStream = new MemoryStream())
+                    {
+                        // PngDevice can be constructed with a Resolution object
+                        PngDevice pngDevice = new PngDevice(new Resolution(dpi));
+                        pngDevice.Process(page, pageStream);
+                        pageStream.Position = 0;
+                        using (Bitmap fullPageBmp = new Bitmap(pageStream))
+                        {
+                            // Convert PDF points to pixels based on DPI
+                            float scale = dpi / 72f;
+                            int x = (int)Math.Round(rect.LLX * scale);
+                            int y = (int)Math.Round((page.PageInfo.Height - rect.URY) * scale); // PDF origin is bottom‑left
+                            int width = (int)Math.Round((rect.URX - rect.LLX) * scale);
+                            int height = (int)Math.Round((rect.URY - rect.LLY) * scale);
+
+                            // Ensure the rectangle is inside the bitmap bounds
+                            SysRect cropRect = new SysRect(
+                                Math.Max(0, x),
+                                Math.Max(0, y),
+                                Math.Min(width, fullPageBmp.Width - x),
+                                Math.Min(height, fullPageBmp.Height - y));
+
+                            using (Bitmap tableBmp = fullPageBmp.Clone(cropRect, fullPageBmp.PixelFormat))
+                            {
+                                string outPath = Path.Combine(outputDir, $"Table_{tableIndex}.png");
+                                tableBmp.Save(outPath, ImageFormat.Png);
+                                Console.WriteLine($"Saved table {tableIndex} from page {page.Number} to {outPath}");
+                            }
+                        }
+                    }
+                    tableIndex++;
                 }
-
-                // Restore the original CropBox.
-                page.CropBox = originalCropBox;
-
-                Console.WriteLine($"Saved table {tableIndex} to '{outputPath}'.");
-                tableIndex++;
             }
         }
     }

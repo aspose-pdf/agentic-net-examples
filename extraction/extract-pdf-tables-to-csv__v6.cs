@@ -1,12 +1,13 @@
-// Extract PDF Tables and Write Summary CSV
+// Extract PDF Table Summary to CSV
 //
-// Loads a tagged PDF, finds all table elements, counts rows, columns and total cells for each
-// table, and outputs the results to a CSV file.
+// Loads a PDF, accesses its tagged structure to locate tables, counts rows, columns, and cells for
+// each table, and writes the summary to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
@@ -28,57 +29,65 @@ class Program
         // Load the PDF document
         using (Document doc = new Document(inputPdfPath))
         {
-            // Ensure the document is tagged; otherwise table structure may not be accessible
-            if (doc.TaggedContent == null)
-            {
-                Console.WriteLine("Document is not tagged. Table structure cannot be extracted.");
-                return;
-            }
-
+            // Access tagged content (required for structural elements like tables)
             ITaggedContent taggedContent = doc.TaggedContent;
 
-            // Find all TableElement objects in the structure tree (recursive search)
-            var tables = taggedContent.RootElement.FindElements<TableElement>(true);
+            // Find all TableElement objects in the structure tree
+            IList<TableElement> tables = taggedContent.RootElement.FindElements<TableElement>(true);
 
+            // Prepare CSV writer
             using (StreamWriter writer = new StreamWriter(outputCsvPath))
             {
-                // CSV header
+                // Write CSV header
                 writer.WriteLine("TableIndex,RowCount,ColumnCount,TotalCellCount");
 
-                int tableIndex = 1;
-                foreach (TableElement table in tables)
+                // Process each table
+                for (int i = 0; i < tables.Count; i++)
                 {
-                    // Collect all row elements from head, body, and foot sections
-                    var rows = table.ChildElements
-                                    .OfType<Element>()
-                                    .SelectMany(section => section.ChildElements
-                                                                 .OfType<TableTRElement>())
-                                    .ToList();
+                    TableElement table = tables[i];
 
-                    int rowCount = rows.Count;
+                    // Collect all rows from THead, TBody, TFoot
+                    List<TableTRElement> rows = new List<TableTRElement>();
 
-                    int maxColumns = 0;
-                    int totalCellCount = 0;
-
-                    foreach (TableTRElement row in rows)
+                    // Helper to extract rows from a section element (e.g., TableTHeadElement)
+                    void AddRowsFromSection(Element section)
                     {
-                        // Count header cells (TH) and data cells (TD) in the row
-                        int thCount = row.ChildElements.OfType<TableTHElement>().Count();
-                        int tdCount = row.ChildElements.OfType<TableTDElement>().Count();
-                        int cellCount = thCount + tdCount;
-
-                        totalCellCount += cellCount;
-                        if (cellCount > maxColumns)
-                            maxColumns = cellCount;
+                        if (section is TableTHeadElement || section is TableTBodyElement || section is TableTFootElement)
+                        {
+                            foreach (Element child in section.ChildElements)
+                            {
+                                if (child is TableTRElement row)
+                                    rows.Add(row);
+                            }
+                        }
                     }
 
-                    // Write CSV line for the current table
-                    writer.WriteLine($"{tableIndex},{rowCount},{maxColumns},{totalCellCount}");
-                    tableIndex++;
+                    // Iterate over direct children of the table (sections)
+                    foreach (Element child in table.ChildElements)
+                    {
+                        AddRowsFromSection(child);
+                    }
+
+                    int rowCount = rows.Count;
+                    int columnCount = 0;
+                    int totalCellCount = 0;
+
+                    // Determine column count (max cells in any row) and total cells
+                    foreach (TableTRElement row in rows)
+                    {
+                        int cellCountInRow = row.ChildElements.Count(child =>
+                            child is TableTHElement || child is TableTDElement);
+                        totalCellCount += cellCountInRow;
+                        if (cellCountInRow > columnCount)
+                            columnCount = cellCountInRow;
+                    }
+
+                    // Write summary for this table
+                    writer.WriteLine($"{i + 1},{rowCount},{columnCount},{totalCellCount}");
                 }
             }
 
-            Console.WriteLine($"Table summary CSV written to '{outputCsvPath}'.");
+            Console.WriteLine($"Table summary CSV saved to '{outputCsvPath}'.");
         }
     }
 }
