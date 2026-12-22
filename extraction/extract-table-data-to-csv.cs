@@ -1,13 +1,12 @@
-// Extract Table Data from PDF to CSV
+// Extract Table Cells from PDF to CSV
 //
-// Demonstrates how to traverse the tagged structure of a PDF to locate tables, rows, and cells,
-// extract their text, and write the data to a CSV file.
+// Demonstrates how to load a PDF, access its tagged structure, locate table elements, and export
+// each cell's text to a CSV file with table, row, and column identifiers.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
@@ -16,71 +15,79 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputCsv = "tables.csv";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        try
         {
-            // Access tagged content (required for structural elements like tables)
-            ITaggedContent tagged = doc.TaggedContent;
-            StructureElement root = tagged.RootElement;
-
-            // Prepare CSV header
-            StringBuilder csv = new StringBuilder();
-            csv.AppendLine("TableId,Row,Column,Text");
-
-            // Find all Table elements in the structure tree
-            var tables = root.FindElements<TableElement>(true);
-            int tableId = 0;
-
-            foreach (TableElement table in tables)
+            // Load the PDF document
+            using (Document doc = new Document(inputPath))
             {
-                tableId++;
-                int rowIndex = 0;
+                // Access tagged content (required for structure elements)
+                ITaggedContent taggedContent = doc.TaggedContent;
+                StructureElement root = taggedContent.RootElement;
 
-                // Find all rows (TableTRElement) that belong to this table
-                var rows = table.FindElements<TableTRElement>(true);
-                foreach (TableTRElement row in rows)
+                // Find all table elements in the document
+                var tables = root.FindElements<TableElement>(true);
+
+                using (StreamWriter writer = new StreamWriter(outputCsv))
                 {
-                    rowIndex++;
-                    int colIndex = 0;
+                    // Write CSV header
+                    writer.WriteLine("TableId,Row,Column,Text");
 
-                    // Iterate over cells: TableTHElement (header) or TableTDElement (data)
-                    foreach (Element cell in row.ChildElements)
+                    int tableId = 0;
+                    foreach (TableElement table in tables)
                     {
-                        string cellText = null;
+                        tableId++;
 
-                        if (cell is TableTHElement th)
-                        {
-                            colIndex++;
-                            cellText = th.ActualText ?? string.Empty;
-                        }
-                        else if (cell is TableTDElement td)
-                        {
-                            colIndex++;
-                            cellText = td.ActualText ?? string.Empty;
-                        }
+                        // Find all rows (TableTRElement) within this table
+                        var rows = table.FindElements<TableTRElement>(true);
+                        int rowIndex = 0;
 
-                        if (cellText != null)
+                        foreach (TableTRElement row in rows)
                         {
-                            // Escape double quotes for CSV compliance
-                            string escaped = cellText.Replace("\"", "\"\"");
-                            csv.AppendLine($"{tableId},{rowIndex},{colIndex},\"{escaped}\"");
+                            rowIndex++;
+                            int colIndex = 0;
+
+                            // Iterate over child elements of the row to preserve column order
+                            foreach (Element child in row.ChildElements)
+                            {
+                                string cellText = null;
+
+                                if (child is TableTHElement th)
+                                {
+                                    colIndex++;
+                                    cellText = th.ActualText;
+                                }
+                                else if (child is TableTDElement td)
+                                {
+                                    colIndex++;
+                                    cellText = td.ActualText;
+                                }
+
+                                if (cellText != null)
+                                {
+                                    // Escape double quotes and wrap the text in quotes
+                                    string escaped = $"\"{cellText.Replace("\"", "\"\"")}\"";
+                                    writer.WriteLine($"{tableId},{rowIndex},{colIndex},{escaped}");
+                                }
+                            }
                         }
                     }
                 }
-            }
 
-            // Write CSV to disk
-            File.WriteAllText(outputCsv, csv.ToString(), Encoding.UTF8);
-            Console.WriteLine($"Table data extracted to '{outputCsv}'.");
+                Console.WriteLine($"Table data extracted to '{outputCsv}'.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

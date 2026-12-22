@@ -1,9 +1,9 @@
 // Extract Images from PDF and Save as PNG
 //
-// Loads a PDF using Aspose.Pdf, iterates through each page's image resources, and saves each image
-// as a PNG file with a sequential filename pattern.
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages to extract embedded
+// images, and saving each image as a PNG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,37 +14,44 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string inputPath = "input.pdf";
+        const string outputDir = "ExtractedImages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure the Document is disposed properly
-        using (Document doc = new Document(inputPdf))
+        Directory.CreateDirectory(outputDir);
+
+        try
         {
-            int imageIndex = 1; // Global counter for naming
-
-            // Pages are 1‑based in Aspose.Pdf
-            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            using (Document doc = new Document(inputPath))
             {
-                Page page = doc.Pages[pageNum];
-
-                // Iterate over images on the page
-                foreach (XImage img in page.Resources.Images)
+                int imageIndex = 1;
+                // Pages are 1‑based in Aspose.Pdf
+                for (int i = 1; i <= doc.Pages.Count; i++)
                 {
-                    string outputPath = $"Image_{imageIndex}.png";
-                    // XImage.Save expects a Stream, not a file path
-                    using (FileStream fs = File.Create(outputPath))
+                    Page page = doc.Pages[i];
+                    // Iterate directly over the XImage collection
+                    foreach (XImage img in page.Resources.Images)
                     {
-                        img.Save(fs, ImageFormat.Png);
+                        string outPath = Path.Combine(outputDir, $"Image_{imageIndex}.png");
+                        // XImage.Save expects a Stream, not a file path
+                        using (FileStream fs = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                        {
+                            img.Save(fs, ImageFormat.Png);
+                        }
+                        Console.WriteLine($"Saved {outPath}");
+                        imageIndex++;
                     }
-                    Console.WriteLine($"Saved image {imageIndex} to '{outputPath}'");
-                    imageIndex++;
                 }
             }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

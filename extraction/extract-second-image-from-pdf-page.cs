@@ -1,56 +1,58 @@
-// Extract Second Image from PDF Page and Save as JPEG
+// Load the PDF, extract the second image from page one and save it as a JPEG file.
 //
-// Shows how to load a PDF with Aspose.Pdf, retrieve the second image on the first page, and save it
-// as a JPEG file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
-using System.Drawing.Imaging;
 using Aspose.Pdf;
+using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputImagePath = "image2.jpg";
+        const string inputPdfPath = "input.pdf";
+        const string outputJpegPath = "second_image.jpg";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        using (Document doc = new Document(pdfPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Verify that the document has at least one page
-            if (doc.Pages.Count < 1)
+            // Aspose.Pdf uses 1‑based page indexing
+            Page pageOne = pdfDoc.Pages[1];
+
+            // Iterate over the image resources on the page to find the second image
+            int imageCounter = 0;
+            XImage secondImage = null;
+
+            foreach (XImage img in pageOne.Resources.Images)
             {
-                Console.Error.WriteLine("The PDF contains no pages.");
-                return;
+                imageCounter++;
+                if (imageCounter == 2)
+                {
+                    secondImage = img;
+                    break;
+                }
             }
 
-            // Access the first page (1‑based indexing)
-            Page page = doc.Pages[1];
-
-            // Retrieve the second image on the page (index 1 in the collection)
-            XImage secondImage = page.Resources.Images.ElementAtOrDefault(1);
             if (secondImage == null)
             {
-                Console.Error.WriteLine("Second image not found on page 1.");
+                Console.Error.WriteLine("The second image was not found on page 1.");
                 return;
             }
 
-            // Save the extracted image as JPEG – XImage.Save expects a Stream
-            using (FileStream fs = File.Create(outputImagePath))
+            // Save the extracted image as JPEG. XImage.Save expects a Stream, not a file path.
+            using (FileStream fs = File.Create(outputJpegPath))
             {
                 secondImage.Save(fs, ImageFormat.Jpeg);
             }
 
-            Console.WriteLine($"Second image saved to '{outputImagePath}'.");
+            Console.WriteLine($"Second image saved as JPEG to '{outputJpegPath}'.");
         }
     }
 }

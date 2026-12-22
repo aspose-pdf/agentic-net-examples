@@ -1,9 +1,9 @@
 // Extract AcroForm Field Value to JSON
 //
-// Loads a PDF, reads the value of an AcroForm field named "CustomerName", and writes that value to
-// a JSON file.
+// Shows how to load a PDF with Aspose.Pdf, read a specific AcroForm text field, and write the
+// field's value to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,19 +27,28 @@ class Program
         // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Retrieve the AcroForm field titled "CustomerName"
-            // The Form indexer returns a WidgetAnnotation, so cast to Field to access the Value property
-            Field field = doc.Form["CustomerName"] as Field;
-            string fieldValue = field?.Value?.ToString() ?? string.Empty;
+            // Retrieve the AcroForm field named "CustomerName"
+            var field = doc.Form["CustomerName"];
+            if (field == null)
+            {
+                Console.Error.WriteLine("AcroForm field 'CustomerName' not found.");
+                return;
+            }
 
-            // Create a simple JSON object with the field value
+            // Cast to TextBoxField to access its Value property
+            var textField = field as TextBoxField;
+            string fieldValue = textField?.Value ?? string.Empty;
+
+            // Create an anonymous object to hold the field value
             var jsonObject = new { CustomerName = fieldValue };
-            string json = JsonSerializer.Serialize(jsonObject);
 
-            // Save the JSON to the specified file
+            // Serialize the object to JSON with indentation
+            string json = JsonSerializer.Serialize(jsonObject, new JsonSerializerOptions { WriteIndented = true });
+
+            // Write the JSON to the output file
             File.WriteAllText(outputPath, json);
-        }
 
-        Console.WriteLine($"CustomerName saved to '{outputPath}'.");
+            Console.WriteLine($"Field value saved to '{outputPath}'.");
+        }
     }
 }

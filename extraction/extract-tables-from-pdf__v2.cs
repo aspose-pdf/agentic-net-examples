@@ -1,9 +1,6 @@
-// Extract Tables from PDF using TableAbsorber
+// Open a PDF document and instantiate a TableAbsorber object to prepare for table extraction.
 //
-// Shows how to open a PDF with Aspose.Pdf, apply TableAbsorber to each page to detect tables, and
-// output the count of tables found.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,17 +22,17 @@ class Program
         // Open the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Create a TableAbsorber instance to prepare for table extraction
-            TableAbsorber tableAbsorber = new TableAbsorber();
+            // Instantiate TableAbsorber – prepares for table extraction
+            TableAbsorber absorber = new TableAbsorber();
 
-            // Visit each page with the absorber (TableAbsorber does not implement AnnotationSelector)
-            for (int i = 1; i <= doc.Pages.Count; i++)
+            // Visit each page to absorb tables
+            foreach (Page page in doc.Pages)
             {
-                tableAbsorber.Visit(doc.Pages[i]);
+                absorber.Visit(page);
             }
 
-            // Example: report how many tables were found
-            Console.WriteLine($"Tables detected: {tableAbsorber.TableList.Count}");
+            // The absorbed tables are available via absorber.TableList
+            Console.WriteLine($"Extracted {absorber.TableList.Count} tables.");
         }
     }
 }

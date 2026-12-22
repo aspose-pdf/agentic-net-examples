@@ -1,16 +1,13 @@
-// Export PDF Form Fields to XML
+// Load FormE.pdf, enumerate Document.Form fields, and export all field data to FormE_fields.xml.
 //
-// Loads a PDF document, enumerates its form fields, extracts each field's value according to its
-// specific type, and writes the collected data to an XML file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Xml;
+using System.Linq;
+using System.Xml.Linq;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms; // Form field types are in this namespace
+using Aspose.Pdf.Forms;
 
 class Program
 {
@@ -25,79 +22,54 @@ class Program
             return;
         }
 
-        // Wrap Document in a using block for deterministic disposal (rule: document-disposal-with-using)
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(pdfPath))
         {
-            // Check that the PDF actually contains form fields
-            if (doc.Form == null || doc.Form.Fields.Length == 0)
+            // Ensure the document contains a form with at least one field
+            if (doc.Form == null || doc.Form.Fields == null || !doc.Form.Fields.Any())
             {
                 Console.WriteLine("No form fields found in the document.");
                 return;
             }
 
-            // Prepare an XML writer with indentation for readability
-            XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
-            using (XmlWriter writer = XmlWriter.Create(xmlPath, settings))
+            // Create the root element for the XML output
+            XDocument xmlDoc = new XDocument(new XElement("Fields"));
+
+            // Enumerate all form fields
+            foreach (Field field in doc.Form.Fields)
             {
-                writer.WriteStartDocument();
-                writer.WriteStartElement("FormFields");
+                // Field name (PartialName is the identifier used by Aspose)
+                string fieldName = field?.PartialName ?? string.Empty;
 
-                // Enumerate each field in the form
-                foreach (Field field in doc.Form.Fields)
+                // Retrieve a textual representation of the field value.
+                // Not all concrete field types expose a "Value" property, so we use reflection as a fallback.
+                string fieldValue = string.Empty;
+                var valueProp = field?.GetType().GetProperty("Value");
+                if (valueProp != null)
                 {
-                    writer.WriteStartElement("Field");
-                    writer.WriteAttributeString("Name", field.FullName ?? string.Empty);
-                    writer.WriteAttributeString("Type", field.GetType().Name);
-
-                    // Extract the field's value based on its concrete type
-                    string value = string.Empty;
-                    switch (field)
-                    {
-                        case TextBoxField txt:
-                            value = txt.Value;
-                            break;
-                        case CheckboxField chk:
-                            value = chk.Checked ? "true" : "false";
-                            break;
-                        case RadioButtonField rad:
-                            // Selected is an int (1‑based). If > 0 a value is chosen.
-                            value = rad.Selected > 0 ? rad.Value : string.Empty;
-                            break;
-                        case ListBoxField list:
-                            // SelectedItems returns a 1‑based int[] of selected indices.
-                            if (list.SelectedItems != null && list.SelectedItems.Length > 0)
-                            {
-                                var selected = new List<string>();
-                                foreach (int idx in list.SelectedItems)
-                                {
-                                    // Options collection is 1‑based.
-                                    if (idx >= 1 && idx <= list.Options.Count)
-                                    {
-                                        Option opt = list.Options[idx];
-                                        // Use the export value (Option.Value). If you prefer display text, use opt.Name.
-                                        selected.Add(opt.Value);
-                                    }
-                                }
-                                value = string.Join(",", selected);
-                            }
-                            break;
-                        case ComboBoxField combo:
-                            value = combo.Value;
-                            break;
-                        default:
-                            // Fallback for any other field types that expose a Value property
-                            value = field.Value?.ToString() ?? string.Empty;
-                            break;
-                    }
-
-                    writer.WriteElementString("Value", value);
-                    writer.WriteEndElement(); // </Field>
+                    var val = valueProp.GetValue(field);
+                    fieldValue = val?.ToString() ?? string.Empty;
                 }
+                else if (field is CheckboxField cb)
+                {
+                    fieldValue = cb.Checked ? "True" : "False";
+                }
+                else if (field is RadioButtonField rb)
+                {
+                    fieldValue = rb.Selected > 0 ? rb.Selected.ToString() : string.Empty;
+                }
+                // Add more concrete type handling here if needed.
 
-                writer.WriteEndElement(); // </FormFields>
-                writer.WriteEndDocument();
+                // Add a <Field> element with Name and Value attributes
+                XElement fieldElement = new XElement("Field",
+                    new XAttribute("Name", fieldName),
+                    new XAttribute("Value", fieldValue));
+
+                xmlDoc.Root.Add(fieldElement);
             }
 
+            // Save the XML document to the specified path
+            xmlDoc.Save(xmlPath);
             Console.WriteLine($"Form field data exported to '{xmlPath}'.");
         }
     }

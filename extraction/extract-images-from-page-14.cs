@@ -1,13 +1,16 @@
 // Extract Images from Specific PDF Page Using ImagePlacementAbsorber
 //
-// Demonstrates how to apply ImagePlacementAbsorber to page 14 of a PDF, extract each image
-// placement, and save the images with filenames that include the page number.
+// The example opens a PDF, applies ImagePlacementAbsorber to page 14 to capture all image
+// placements, and saves each extracted image as a PNG file with filenames that include the page
+// number.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging;
 using Aspose.Pdf;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -15,6 +18,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputDir = "ExtractedImages";
+        const int targetPageNumber = 14; // page to process (1‑based index)
 
         if (!File.Exists(inputPath))
         {
@@ -22,48 +26,42 @@ class Program
             return;
         }
 
-        // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
         try
         {
-            // Wrap Document in a using block for deterministic disposal
+            // Open the PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Verify that page 14 exists (Aspose.Pdf uses 1‑based indexing)
-                if (doc.Pages.Count < 14)
+                // Verify that the requested page exists (Aspose.Pdf uses 1‑based indexing)
+                if (doc.Pages.Count < targetPageNumber)
                 {
-                    Console.Error.WriteLine("The document has fewer than 14 pages.");
+                    Console.Error.WriteLine($"Document has fewer than {targetPageNumber} pages.");
                     return;
                 }
 
-                // Create an absorber that extracts image placements from a page
-                ImagePlacementAbsorber absorber = new ImagePlacementAbsorber();
+                // Create an absorber that captures image placements on the target page
+                ImagePlacementAbsorber imgAbsorber = new ImagePlacementAbsorber();
 
-                // Apply the absorber to page 14
-                doc.Pages[14].Accept(absorber);
+                // Apply the absorber to the target page
+                doc.Pages[targetPageNumber].Accept(imgAbsorber);
 
-                int imageIndex = 1;
-                // Iterate over each extracted image placement
-                foreach (var placement in absorber.ImagePlacements)
+                // Save each extracted image with a filename that includes the page number
+                int imgIndex = 1;
+                foreach (ImagePlacement placement in imgAbsorber.ImagePlacements)
                 {
-                    // The Image property returns an XImage (not Aspose.Pdf.Image)
-                    XImage xImg = placement.Image;
+                    // Build a filename like "image_page14_1.png"
+                    string fileName = Path.Combine(outputDir,
+                        $"image_page{targetPageNumber}_{imgIndex}.png");
 
-                    // Build a filename that includes the page number and image index.
-                    // For simplicity we save all images as PNG – this works for any image type.
-                    string fileName = Path.Combine(
-                        outputDir,
-                        $"page14_image{imageIndex}.png");
-
-                    // Save the XImage to a file via a stream (XImage.Save only accepts a Stream)
+                    // Write the image to disk using the Aspose.Pdf.Image.Save method
                     using (FileStream fs = new FileStream(fileName, FileMode.Create, FileAccess.Write))
                     {
-                        xImg.Save(fs);
+                        placement.Image.Save(fs, ImageFormat.Png);
                     }
 
                     Console.WriteLine($"Saved: {fileName}");
-                    imageIndex++;
+                    imgIndex++;
                 }
             }
         }

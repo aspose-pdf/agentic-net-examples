@@ -1,9 +1,9 @@
-// Extract AcroForm Field Value and Save as JSON
+// Extract AcroForm Field Value to JSON
 //
-// Loads a PDF document, retrieves the AcroForm field named "CustomerName", and writes the extracted
-// value to a JSON file.
+// Demonstrates loading a PDF with Aspose.Pdf, retrieving a specific AcroForm field value, and
+// saving that value as a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,6 +18,7 @@ class Program
     {
         const string inputPath = "FormE.pdf";
         const string outputPath = "FormE_CustomerName.json";
+        const string fieldName = "CustomerName";
 
         if (!File.Exists(inputPath))
         {
@@ -27,29 +28,25 @@ class Program
 
         try
         {
-            // Load the PDF document within a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Retrieve the AcroForm field named "CustomerName" via the Fields collection
-                Field field = doc.Form.Fields
-                                   .FirstOrDefault(f => f.PartialName == "CustomerName");
-
+                // Retrieve the AcroForm field by its partial name using the Forms API
+                Field field = doc.Form.Fields.FirstOrDefault(f => f.PartialName == fieldName);
                 if (field == null)
                 {
-                    Console.Error.WriteLine("AcroForm field 'CustomerName' not found.");
+                    Console.Error.WriteLine($"Field '{fieldName}' not found in the PDF.");
                     return;
                 }
 
-                // Extract the field's value as a string
+                // Get the field value as string
                 string value = field.Value?.ToString() ?? string.Empty;
 
-                // Prepare a simple JSON object
-                var jsonObject = new { CustomerName = value };
-                string json = JsonSerializer.Serialize(jsonObject, new JsonSerializerOptions { WriteIndented = true });
+                // Serialize the value to JSON
+                var json = JsonSerializer.Serialize(new { CustomerName = value }, new JsonSerializerOptions { WriteIndented = true });
 
-                // Write the JSON to the output file
+                // Write JSON to file
                 File.WriteAllText(outputPath, json);
-                Console.WriteLine($"CustomerName saved to '{outputPath}'.");
+                Console.WriteLine($"Field value saved to '{outputPath}'.");
             }
         }
         catch (Exception ex)

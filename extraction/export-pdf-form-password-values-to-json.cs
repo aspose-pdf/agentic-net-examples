@@ -1,14 +1,14 @@
-// Export PDF Form Password Values to JSON
+// Export PDF Form Fields to JSON with Password Values
 //
-// Demonstrates how to export only password field values from a PDF form to a JSON file using
-// ExportFieldsToJsonOptions with ExportPasswordValue enabled.
+// Shows how to export all form fields from a PDF document to a JSON file using
+// ExportFieldsToJsonOptions with the ExportPasswordValue flag enabled.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms;
+using Aspose.Pdf.Forms; // needed for Form related extensions
 
 class Program
 {
@@ -26,17 +26,16 @@ class Program
         // Load the PDF document inside a using block for deterministic disposal
         using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Configure export options: only export password values of form fields
-            ExportFieldsToJsonOptions exportOptions = new ExportFieldsToJsonOptions
+            // Configure export options: only export password values
+            ExportFieldsToJsonOptions jsonOptions = new ExportFieldsToJsonOptions
             {
-                ExportPasswordValue = true
-                // All other options keep their default values
+                ExportPasswordValue = true // enable password value export; other options stay at defaults
             };
 
-            // Export form fields to JSON using the overload that takes a Stream first, then options
+            // Export all form fields to a JSON file using the Form object and the options
             using (FileStream jsonStream = new FileStream(outputJsonPath, FileMode.Create, FileAccess.Write))
             {
-                pdfDoc.Form.ExportToJson(jsonStream, exportOptions);
+                pdfDoc.Form.ExportToJson(jsonStream, jsonOptions);
             }
         }
 

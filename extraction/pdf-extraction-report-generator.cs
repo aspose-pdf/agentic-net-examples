@@ -1,17 +1,16 @@
-// Generate PDF Extraction Report with Page, Font, and Table Counts
+// Generate PDF Extraction Report (Pages, Fonts, Tables)
 //
-// Demonstrates how to load a PDF with Aspose.Pdf, count the total pages, distinct fonts, and tables
-// in a tagged PDF, and write a summary report to a text file.
+// Demonstrates how to load a PDF with Aspose.Pdf, count the number of pages, distinct fonts, and
+// tables in tagged PDFs, and write a summary report to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
-using Aspose.Pdf.Text;
 
 class ExtractionReportGenerator
 {
@@ -22,7 +21,7 @@ class ExtractionReportGenerator
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
@@ -31,30 +30,30 @@ class ExtractionReportGenerator
             // Load the PDF document inside a using block for deterministic disposal
             using (Document doc = new Document(inputPdfPath))
             {
-                // Total number of pages (1‑based indexing, but Count is zero‑based)
+                // 1. Number of pages processed (Aspose.Pdf uses 1‑based indexing, but Count is zero‑based)
                 int pageCount = doc.Pages.Count;
 
-                // Total number of distinct fonts used in the document
-                // Document.Fonts property does not exist – use FontUtilities instead
-                Aspose.Pdf.Text.Font[] allFonts = doc.FontUtilities.GetAllFonts();
-                int fontCount = allFonts?.Length ?? 0;
+                // 2. Total number of distinct fonts used in the document
+                // Document.FontUtilities.GetAllFonts() returns an array of Font objects
+                int fontCount = doc.FontUtilities.GetAllFonts().Length;
 
-                // Total number of tables – only available if the PDF is tagged
+                // 3. Number of tables (only available in tagged PDFs)
                 int tableCount = 0;
                 if (doc.TaggedContent != null)
                 {
                     ITaggedContent tagged = doc.TaggedContent;
-                    // Find all TableElement instances recursively in the structure tree
-                    var tables = tagged.RootElement.FindElements<TableElement>(true);
-                    tableCount = tables?.Count ?? 0;
+                    StructureElement root = tagged.RootElement; // no cast needed
+                    // Find all TableElement instances recursively
+                    var tables = root.FindElements<TableElement>(true);
+                    tableCount = tables.Count;
                 }
 
-                // Build the report text
-                string report = $"PDF Extraction Report{Environment.NewLine}" +
-                                $"----------------------{Environment.NewLine}" +
+                // Build the report content
+                string report = $"Extraction Report{Environment.NewLine}" +
+                                $"-----------------{Environment.NewLine}" +
                                 $"Pages processed : {pageCount}{Environment.NewLine}" +
-                                $"Font count       : {fontCount}{Environment.NewLine}" +
-                                $"Table count      : {tableCount}{Environment.NewLine}";
+                                $"Distinct fonts   : {fontCount}{Environment.NewLine}" +
+                                $"Tables found     : {tableCount}{Environment.NewLine}";
 
                 // Write the report to a text file
                 File.WriteAllText(reportPath, report);
@@ -63,7 +62,7 @@ class ExtractionReportGenerator
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

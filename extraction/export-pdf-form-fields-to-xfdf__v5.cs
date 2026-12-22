@@ -1,21 +1,21 @@
 // Export PDF Form Fields to XFDF
 //
-// Loads a PDF document, enumerates all form fields with their values, and exports the form data to
-// an XFDF file.
+// Loads a PDF document, enumerates all AcroForm fields displaying their names and values, and
+// exports the form data to an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
 
-class Program
+class ExportFormFields
 {
     static void Main()
     {
         const string inputPath = "FormD.pdf";
-        const string xfdfPath  = "FormD_fields.xfdf";
+        const string outputPath = "FormD_fields.xfdf";
 
         if (!File.Exists(inputPath))
         {
@@ -25,23 +25,24 @@ class Program
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Load the PDF document with deterministic disposal
+            using (var doc = new Document(inputPath))
             {
-                // Enumerate all form fields and output their names and values
-                foreach (Field field in doc.Form)
+                // Enumerate all AcroForm fields and display their names/values
+                foreach (var field in doc.Form.Fields)
                 {
-                    Console.WriteLine($"Field Name: {field.FullName}, Value: {field.Value}");
+                    Console.WriteLine($"{field.FullName} = {field.Value}");
                 }
 
-                // Export the form fields (as annotations) to an XFDF file using a stream
-                using (FileStream xfdfStream = new FileStream(xfdfPath, FileMode.Create, FileAccess.Write))
+                // Export the form (widget) annotations – which include AcroForm fields – to XFDF.
+                // The core API works with streams, not file paths.
+                using (var fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
                 {
-                    doc.ExportAnnotationsToXfdf(xfdfStream);
+                    doc.ExportAnnotationsToXfdf(fs);
                 }
-
-                Console.WriteLine($"Form data exported to {xfdfPath}");
             }
+
+            Console.WriteLine($"Form data exported to '{outputPath}'.");
         }
         catch (Exception ex)
         {

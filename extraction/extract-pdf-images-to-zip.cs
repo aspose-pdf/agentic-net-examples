@@ -1,9 +1,9 @@
-// Extract PDF Images to ZIP Archive
+// Extract PNG Table Border Images to ZIP
 //
-// Loads a PDF, iterates through each page to extract all embedded images, and stores them as PNG
-// files inside a ZIP archive for further analysis.
+// Opens a PDF with Aspose.Pdf, iterates through each page's images, keeps only PNG files (assumed
+// table borders), and packages them into a ZIP archive for further analysis.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,35 +23,40 @@ class Program
             return;
         }
 
-        // Create (or overwrite) the ZIP archive
-        using (FileStream zipFileStream = new FileStream(zipPath, FileMode.Create))
-        using (ZipArchive zip = new ZipArchive(zipFileStream, ZipArchiveMode.Update))
+        // Remove existing archive if present
+        if (File.Exists(zipPath))
+            File.Delete(zipPath);
+
+        // Open PDF and create ZIP archive
+        using (Document doc = new Document(inputPdf))
+        using (FileStream zipStream = new FileStream(zipPath, FileMode.CreateNew))
+        using (ZipArchive archive = new ZipArchive(zipStream, ZipArchiveMode.Create))
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPdf))
+            int imageCounter = 0;
+
+            // Pages are 1‑based
+            for (int i = 1; i <= doc.Pages.Count; i++)
             {
-                int imageIndex = 0;
+                Page page = doc.Pages[i];
 
-                // Iterate through all pages
-                foreach (Page page in doc.Pages)
+                // Iterate all images on the page
+                foreach (XImage img in page.Resources.Images)
                 {
-                    // Iterate through all images on the page
-                    foreach (XImage img in page.Resources.Images)
+                    // Save image to a memory stream first
+                    using (MemoryStream ms = new MemoryStream())
                     {
-                        // Save the image to a memory stream (no ImageInfo available in core API)
-                        using (MemoryStream imgStream = new MemoryStream())
+                        img.Save(ms);
+                        ms.Position = 0;
+
+                        // Keep only PNG images (assumed to be table borders)
+                        if (IsPng(ms))
                         {
-                            img.Save(imgStream); // XImage.Save accepts a Stream
-                            imgStream.Position = 0;
-
-                            // Create a unique entry name inside the ZIP – default to PNG extension
-                            string entryName = $"page{page.Number}_image{++imageIndex}{GetExtension(img)}";
-
-                            // Add the image to the ZIP archive
-                            ZipArchiveEntry entry = zip.CreateEntry(entryName, CompressionLevel.Optimal);
+                            ms.Position = 0; // reset before copying to zip
+                            string entryName = $"Page_{i}_Image_{++imageCounter}.png";
+                            ZipArchiveEntry entry = archive.CreateEntry(entryName, CompressionLevel.Optimal);
                             using (Stream entryStream = entry.Open())
                             {
-                                imgStream.CopyTo(entryStream);
+                                ms.CopyTo(entryStream);
                             }
                         }
                     }
@@ -59,14 +64,30 @@ class Program
             }
         }
 
-        Console.WriteLine($"ZIP archive created: {zipPath}");
+        Console.WriteLine($"ZIP archive created at '{zipPath}'.");
     }
 
-    // Helper that returns a safe file extension for extracted images.
-    // The core Aspose.Pdf XImage does not expose format information, so we default to PNG.
-    private static string GetExtension(XImage img)
+    // Helper that checks the PNG signature (first 8 bytes)
+    private static bool IsPng(Stream stream)
     {
-        // If future versions expose format info, you could extend this method.
-        return ".png";
+        if (stream == null)
+            return false;
+
+        long originalPos = stream.Position;
+        try
+        {
+            byte[] header = new byte[8];
+            int read = stream.Read(header, 0, header.Length);
+            if (read < header.Length)
+                return false;
+
+            return header[0] == 0x89 && header[1] == 0x50 && header[2] == 0x4E && header[3] == 0x47 &&
+                   header[4] == 0x0D && header[5] == 0x0A && header[6] == 0x1A && header[7] == 0x0A;
+        }
+        finally
+        {
+            // Restore original position so the caller can reuse the stream
+            stream.Position = originalPos;
+        }
     }
 }

@@ -1,13 +1,13 @@
 // Extract Text from a Specific PDF Region
 //
-// Demonstrates loading a PDF, defining a rectangular area, and extracting only the text that lies
-// within that region using Aspose.Pdf's TextFragmentAbsorber.
+// Demonstrates loading a PDF, defining a rectangular region, and extracting the text within that
+// region using Aspose.Pdf's TextAbsorber and TextSearchOptions, then saving the result to a text
+// file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -24,25 +24,26 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Define the region from which to extract text (llx, lly, urx, ury).
+        // Adjust these coordinates as needed.
+        Aspose.Pdf.Rectangle region = new Aspose.Pdf.Rectangle(100, 500, 400, 700);
+
         using (Document doc = new Document(inputPath))
         {
-            // Define the rectangular region (lower‑left x, lower‑left y, upper‑right x, upper‑right y)
-            // Coordinates are in points (1 point = 1/72 inch)
-            Rectangle region = new Rectangle(100, 500, 400, 700);
+            // Set up a TextAbsorber with a search rectangle.
+            TextAbsorber absorber = new TextAbsorber
+            {
+                TextSearchOptions = new TextSearchOptions(true) // "true" enables searching in annotations (required ctor argument)
+                {
+                    Rectangle = region
+                }
+            };
 
-            // Create a TextFragmentAbsorber and limit extraction to the defined rectangle
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
-            absorber.TextSearchOptions = new TextSearchOptions(region);
-
-            // Extract text from all pages within the specified rectangle
+            // Extract text from the specified region.
             doc.Pages.Accept(absorber);
+            string extractedText = absorber.Text;
 
-            // Concatenate the extracted fragments preserving line breaks
-            string extractedText = string.Join(Environment.NewLine,
-                absorber.TextFragments.Select(tf => tf.Text));
-
-            // Save the extracted text to a plain‑text file
+            // Save the extracted text to a file.
             File.WriteAllText(outputPath, extractedText);
         }
 

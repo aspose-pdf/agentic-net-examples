@@ -1,21 +1,19 @@
-// Export PDF Form Fields to JSON
+// Export PDF Form Fields to XFDF
 //
-// Loads a PDF document, enumerates all form fields displaying their names and values, and saves the
-// complete form data to a JSON file.
+// Loads a PDF document, enumerates its form fields, and exports the form data as an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "FormH.pdf";
-        const string outputPath = "FormH_fields.json"; // JSON export of form data
+        const string xfdfPath = "FormH_fields.xfdf";
 
         if (!File.Exists(inputPath))
         {
@@ -25,24 +23,25 @@ class Program
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Enumerate all form fields and display their names and values
-                Console.WriteLine("Form fields in the document:");
-                foreach (var field in doc.Form.Fields)
+                // List all form fields
+                if (doc.Form != null && doc.Form.Fields != null)
                 {
-                    string name = field.PartialName;
-                    string value = field.Value?.ToString() ?? string.Empty;
-                    Console.WriteLine($"- {name}: {value}");
+                    Console.WriteLine("Form fields:");
+                    foreach (var field in doc.Form.Fields)
+                    {
+                        Console.WriteLine($"- {field.FullName}");
+                    }
                 }
 
-                // Export the complete form data to a JSON file (Aspose.Pdf does not provide ExportToXfdf on Form)
-                using (FileStream jsonStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                // Export form field data (as annotations) to XFDF
+                using (FileStream fs = new FileStream(xfdfPath, FileMode.Create, FileAccess.Write))
                 {
-                    doc.Form.ExportToJson(jsonStream);
+                    doc.ExportAnnotationsToXfdf(fs);
                 }
-                Console.WriteLine($"Form data exported to '{outputPath}'.");
+
+                Console.WriteLine($"Field data exported to '{xfdfPath}'.");
             }
         }
         catch (Exception ex)

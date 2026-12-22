@@ -1,62 +1,12 @@
-// Extract Images from PDF Page 8 and Save as JPEG
+// URL-STABILITY STUB
 //
-// The example opens a PDF, accesses page 8, iterates over its XImage resources, and saves each
-// image as a JPEG file in an output folder.
+// Extract images from pdf page 8
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// This example has been consolidated or moved. Current location:
+//   https://github.com/aspose-pdf/agentic-net-examples/blob/release/26.12.0/extraction/AGENTS.md
+//
+// This stub keeps the original URL live for existing bookmarks,
+// search-engine indexes, and blog-post links. See the canonical
+// location above for the current, maintained implementation.
 
-using System;
-using System.IO;
-using System.Drawing.Imaging;
-using Aspose.Pdf;
-
-class Program
-{
-    static void Main()
-    {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "ExtractedImages";
-
-        if (!File.Exists(inputPdfPath))
-        {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
-            return;
-        }
-
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
-
-        // Open the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
-        {
-            // Aspose.Pdf uses 1‑based page indexing
-            if (doc.Pages.Count < 8)
-            {
-                Console.Error.WriteLine("The document has fewer than 8 pages.");
-                return;
-            }
-
-            // Get page 8
-            Page page = doc.Pages[8];
-
-            int imageIndex = 1;
-            // Iterate the XImage collection (it is not a dictionary)
-            foreach (XImage img in page.Resources.Images)
-            {
-                string outputPath = Path.Combine(outputFolder, $"Page8_Image{imageIndex}.jpg");
-
-                // XImage.Save expects a Stream, not a file path.
-                using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-                {
-                    img.Save(fs, ImageFormat.Jpeg);
-                }
-
-                Console.WriteLine($"Saved image {imageIndex} to '{outputPath}'.");
-                imageIndex++;
-            }
-
-            if (imageIndex == 1)
-                Console.WriteLine("No images found on page 8.");
-        }
-    }
-}
+class Program { static void Main() { } }

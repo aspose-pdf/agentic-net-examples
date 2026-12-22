@@ -1,9 +1,9 @@
 // Extract TextBox Field Value from PDF and Save to Text File
 //
-// Loads a PDF using Aspose.Pdf, reads the value of the TextBox form field named "textbox1", and
-// writes that value to a plain text file.
+// Demonstrates how to read the value of a PDF TextBox form field named "textbox1" using Aspose.Pdf
+// and write that value to a plain .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,34 +19,28 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(pdfPath))
+            // Retrieve the TextBox field named "textbox1"
+            TextBoxField textBox = doc.Form["textbox1"] as TextBoxField;
+            if (textBox == null)
             {
-                // Retrieve the TextBox field named "textbox1"
-                TextBoxField textBox = doc.Form["textbox1"] as TextBoxField;
-                if (textBox == null)
-                {
-                    Console.Error.WriteLine("TextBox field 'textbox1' not found.");
-                    return;
-                }
-
-                // Get the field value (null-coalesced to empty string)
-                string fieldValue = textBox.Value ?? string.Empty;
-
-                // Save the value to a plain text file
-                File.WriteAllText(txtPath, fieldValue);
-                Console.WriteLine($"Field value saved to '{txtPath}'.");
+                Console.Error.WriteLine("Textbox field 'textbox1' not found.");
+                return;
             }
+
+            // Get the field's value
+            string fieldValue = textBox.Value;
+
+            // Write the value to a plain text file (avoid Document.Save with .txt extension)
+            File.WriteAllText(txtPath, fieldValue);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Textbox value saved to '{txtPath}'.");
     }
 }

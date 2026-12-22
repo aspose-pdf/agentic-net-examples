@@ -1,9 +1,9 @@
-// Extract Subpaths to Separate SVG Files from a PDF Page
+// Extract Sub‑paths from PDF Page to Separate SVG Files
 //
-// Shows how to enable ExtractEverySubPathToSvg in SvgExtractionOptions and extract each sub‑path of
-// page 2 of a PDF into individual SVG files.
+// Demonstrates how to configure SvgExtractionOptions to enable ExtractEverySubPathToSvg and extract
+// each sub‑path from page 2 of a PDF into individual SVG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,34 +14,29 @@ class Program
 {
     static void Main()
     {
-        // Input PDF file
-        string inputPath = "input.pdf";
-        // Directory where SVG files will be written
-        string outputDir = "SvgOutput";
+        const string inputPdfPath = "input.pdf";
+        const string outputSvgBase = "page2_subpath"; // base name; extractor will add numeric suffixes
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
-
         // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Verify that page 2 exists (Aspose.Pdf uses 1‑based indexing)
+            // Ensure the document has at least two pages
             if (doc.Pages.Count < 2)
             {
-                Console.Error.WriteLine("The document does not contain a page 2.");
+                Console.Error.WriteLine("The PDF does not contain a page 2.");
                 return;
             }
 
-            // Select page 2
+            // Get page 2 (Aspose.Pdf uses 1‑based indexing)
             Page page = doc.Pages[2];
 
-            // Configure SVG extraction options – enable a separate SVG file for each sub‑path
+            // Configure SVG extraction options to create a separate SVG for each sub‑path
             var extractionOptions = new SvgExtractionOptions
             {
                 ExtractEverySubPathToSvg = true
@@ -50,13 +45,16 @@ class Program
             // Create the extractor with the configured options
             var extractor = new SvgExtractor(extractionOptions);
 
-            // Base file name (the extractor will append an index for each sub‑path)
-            string baseFilePath = Path.Combine(outputDir, "page2");
+            // Ensure the output directory exists (if a directory is part of the base path)
+            string outputDir = Path.GetDirectoryName(outputSvgBase);
+            if (!string.IsNullOrEmpty(outputDir) && !Directory.Exists(outputDir))
+                Directory.CreateDirectory(outputDir);
 
-            // Perform the extraction. The method creates files like "page2_1.svg", "page2_2.svg", …
-            extractor.Extract(page, baseFilePath);
+            // Extract sub‑paths from page 2. Each sub‑path will be saved as
+            // "page2_subpath_1.svg", "page2_subpath_2.svg", ...
+            extractor.Extract(page, outputSvgBase);
         }
 
-        Console.WriteLine("SVG extraction completed.");
+        Console.WriteLine("SVG sub‑path extraction completed.");
     }
 }

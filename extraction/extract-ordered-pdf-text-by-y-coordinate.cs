@@ -1,9 +1,10 @@
-// Extract and Order PDF Text by Y-Coordinate per Page
+// Extract Ordered Text from PDF Pages
 //
-// Loads a PDF, extracts text fragments from each page, sorts them top-to-bottom using their Y
-// coordinates, and saves the ordered text to separate .txt files per page.
+// Loads a PDF, extracts individual text fragments per page, sorts them top‑to‑bottom and
+// left‑to‑right based on Y/X coordinates, and saves each page's ordered text to a separate .txt
+// file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,7 +21,7 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
@@ -33,26 +34,28 @@ class Program
             // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
             for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
             {
-                // Extract text fragments from the current page
+                // Use TextFragmentAbsorber to get access to individual fragments
                 var absorber = new TextFragmentAbsorber();
                 absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
+
+                // Extract text from the current page only
                 pdfDoc.Pages[pageNum].Accept(absorber);
 
-                // Sort fragments by Y coordinate (top‑to‑bottom). Higher Y = higher on page.
-                var orderedFragments = absorber.TextFragments
-                                               .Cast<TextFragment>()
-                                               .OrderByDescending(f => f.Rectangle.LLY);
+                // Sort fragments top‑to‑bottom (higher Y first), then left‑to‑right (lower X first)
+                var sortedFragments = absorber.TextFragments
+                    .Cast<TextFragment>()
+                    .OrderByDescending(f => f.Rectangle.LLY)   // higher Y = top of page
+                    .ThenBy(f => f.Rectangle.LLX)               // left‑to‑right
+                    .Select(f => f.Text);
 
-                // Combine the sorted fragment texts into a single string
-                string pageText = string.Join(Environment.NewLine,
-                                              orderedFragments.Select(f => f.Text));
+                // Combine fragments into a single string, preserving line breaks
+                string pageText = string.Join(Environment.NewLine, sortedFragments);
 
                 // Write the ordered text to a per‑page .txt file
                 string outputPath = Path.Combine(outputFolder, $"Page_{pageNum}.txt");
                 File.WriteAllText(outputPath, pageText);
+                Console.WriteLine($"Page {pageNum} extracted to {outputPath}");
             }
         }
-
-        Console.WriteLine("Text extraction and ordering completed.");
     }
 }

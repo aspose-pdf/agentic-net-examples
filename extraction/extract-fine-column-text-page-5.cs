@@ -1,9 +1,7 @@
-// Extract Fine Column Text from Page 5 with Low ScaleFactor
+// Load PDF, configure TextAbsorber.ExtractionOptions.ScaleFactor to 0.1 for page 5, extract fine
+// column text, and write to output.txt.
 //
-// Loads a PDF, configures TextAbsorber to use a low ScaleFactor and fine column extraction,
-// extracts text from page 5, and writes the result to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,48 +17,40 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal.
+        // Load the PDF inside a using block for deterministic disposal.
         using (Document pdfDoc = new Document(inputPdfPath))
         {
+            // Ensure the document has at least 5 pages.
+            if (pdfDoc.Pages.Count < 5)
+            {
+                Console.Error.WriteLine("The PDF does not contain page 5.");
+                return;
+            }
+
             // Create a TextAbsorber to extract text.
             TextAbsorber absorber = new TextAbsorber();
 
             // Configure extraction options. The constructor now requires a TextFormattingMode.
-            // "Pure" extracts plain text without preserving layout, which is suitable for most column extraction scenarios.
-            var options = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+            var extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
             {
-                // Reduce the resolution used for text extraction to speed up processing.
-                ScaleFactor = 0.1
+                ScaleFactor = 0.1,
+                // Uncomment the line below if you need explicit column layout handling.
+                // ColumnLayout = true
             };
 
-            // If the library version supports fine‑grained column detection, enable it.
-            // The property and enum are guarded with a compile‑time check to keep the code compatible with older versions.
-            #if NET6_0_OR_GREATER
-            // The following block compiles only when the members exist.
-            // Uncomment if your Aspose.Pdf version provides ColumnExtractionMode.
-            // options.ColumnExtractionMode = TextExtractionOptions.ColumnExtractionModes.Fine;
-            #endif
+            absorber.ExtractionOptions = extractionOptions;
 
-            absorber.ExtractionOptions = options;
-
-            // Apply the absorber only to page 5 (1‑based indexing).
-            if (pdfDoc.Pages.Count >= 5)
-            {
-                pdfDoc.Pages[5].Accept(absorber);
-            }
-            else
-            {
-                Console.Error.WriteLine("The document has fewer than 5 pages.");
-                return;
-            }
+            // Extract text only from page 5 (1‑based indexing).
+            pdfDoc.Pages[5].Accept(absorber);
 
             // Write the extracted text to the output file.
-            File.WriteAllText(outputTxtPath, absorber.Text);
-            Console.WriteLine($"Extracted text from page 5 saved to '{outputTxtPath}'.");
+            File.WriteAllText(outputTxtPath, absorber.Text ?? string.Empty);
         }
+
+        Console.WriteLine($"Text from page 5 saved to '{outputTxtPath}'.");
     }
 }

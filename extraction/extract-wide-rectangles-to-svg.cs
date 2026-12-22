@@ -1,23 +1,24 @@
-// Extract Wide Rectangles from PDF Page to SVG
+// Extract Wide Graphic Elements from PDF Page to SVG
 //
-// Loads a PDF, uses GraphicsAbsorber via reflection to collect graphics on page 16, filters
-// rectangles whose width exceeds 100 points, and saves the selected shapes as an SVG file.
+// Shows how to use GraphicsAbsorber to collect vector graphics from page 16 of a PDF, filter
+// elements whose bounding rectangle width exceeds 100 points, and export the filtered graphics as a
+// combined SVG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Reflection;
+using System.Linq;
+using System.Text;
 using Aspose.Pdf;
-using Aspose.Pdf.Drawing;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Vector;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "filtered.svg";
+        const string outputPath = "filtered_output.svg";
 
         if (!File.Exists(inputPath))
         {
@@ -25,84 +26,86 @@ class Program
             return;
         }
 
-        // Load source PDF
+        // Load the source PDF
         using (Document srcDoc = new Document(inputPath))
         {
-            const int targetPageNumber = 16;
-            if (srcDoc.Pages.Count < targetPageNumber)
+            // Verify that page 16 exists (Aspose.Pdf uses 1‑based indexing)
+            if (srcDoc.Pages.Count < 16)
             {
-                Console.Error.WriteLine($"Document has only {srcDoc.Pages.Count} pages; page {targetPageNumber} is unavailable.");
+                Console.Error.WriteLine("The document contains fewer than 16 pages.");
                 return;
             }
 
-            Page srcPage = srcDoc.Pages[targetPageNumber];
-            // PageInfo.Height returns double – cast to float for later calculations
-            float pageHeight = (float)srcPage.PageInfo.Height;
+            Page srcPage = srcDoc.Pages[16];
 
-            // ------------------------------------------------------------
-            // 1. Create a GraphicsAbsorber via reflection (avoids direct
-            //    reference to Aspose.Pdf.Facades namespace which is forbidden).
-            // ------------------------------------------------------------
-            Type absorberType = Type.GetType("Aspose.Pdf.Facades.GraphicsAbsorber, Aspose.Pdf");
-            if (absorberType == null)
+            // Absorb all vector graphics objects from page 16
+            using (var absorber = new GraphicsAbsorber())
             {
-                Console.Error.WriteLine("GraphicsAbsorber type not found. Ensure Aspose.Pdf library version supports it.");
-                return;
-            }
-            object absorber = Activator.CreateInstance(absorberType);
+                absorber.Visit(srcPage);
 
-            // Accept the absorber on the target page.
-            MethodInfo acceptMethod = typeof(Page).GetMethod("Accept", new[] { absorberType });
-            acceptMethod.Invoke(srcPage, new[] { absorber });
+                // Filter elements whose bounding rectangle width exceeds 100 points
+                var wideElements = absorber.Elements
+                    .Where(el => el.Rectangle != null && (el.Rectangle.URX - el.Rectangle.LLX) > 100)
+                    .ToList();
 
-            // ------------------------------------------------------------
-            // 2. Prepare the output PDF (will be saved as SVG).
-            // ------------------------------------------------------------
-            using (Document outDoc = new Document())
-            {
-                Page outPage = outDoc.Pages.Add();
-
-                // Retrieve the collection of absorbed graphics objects via reflection.
-                PropertyInfo graphicsProp = absorberType.GetProperty("GraphicsObjects");
-                var graphicsCollection = graphicsProp.GetValue(absorber) as System.Collections.IEnumerable;
-
-                foreach (var graphic in graphicsCollection)
+                if (!wideElements.Any())
                 {
-                    // We are interested only in rectangle shapes.
-                    if (graphic is Aspose.Pdf.Drawing.Rectangle rect && rect.Width > 100)
+                    Console.WriteLine("No graphic elements with width > 100 points were found on page 16.");
+                    return;
+                }
+
+                // Export each filtered element to an individual SVG file (Windows only – SaveToSvg uses GDI)
+                string tempDir = Path.Combine(Path.GetTempPath(), "AsposeGraphicsSvg");
+                Directory.CreateDirectory(tempDir);
+                var svgFiles = new System.Collections.Generic.List<string>();
+
+                if (OperatingSystem.IsWindows())
+                {
+                    int idx = 0;
+                    foreach (GraphicElement el in wideElements)
                     {
-                        // ------------------------------------------------
-                        // 3. Transfer the rectangle to the output page.
-                        //    A rectangle cannot be drawn directly; it must be
-                        //    placed inside a Graph container.
-                        // ------------------------------------------------
-                        // Create a Graph whose size matches the rectangle (cast to float).
-                        Graph graph = new Graph((float)rect.Width, (float)rect.Height);
+                        string tempSvg = Path.Combine(tempDir, $"element_{idx}.svg");
+                        el.SaveToSvg(tempSvg);
+                        svgFiles.Add(tempSvg);
+                        idx++;
+                    }
+                }
+                else
+                {
+                    Console.Error.WriteLine("SVG export via GraphicElement.SaveToSvg is only supported on Windows platforms.");
+                    return;
+                }
 
-                        // Position the graph on the page so that it matches the
-                        // original rectangle location.
-                        // Graph.Top is measured from the top of the page.
-                        graph.Left = (float)rect.Left;
-                        // pageHeight is from bottom, so we convert to top‑based coordinate.
-                        graph.Top = pageHeight - (float)rect.Bottom - (float)rect.Height;
+                // Combine the individual SVG files into a single SVG document
+                var combinedBuilder = new StringBuilder();
+                combinedBuilder.AppendLine("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+                combinedBuilder.AppendLine("<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\">");
 
-                        // Create a rectangle shape inside the graph (origin 0,0).
-                        var shape = new Aspose.Pdf.Drawing.Rectangle(0f, 0f, (float)rect.Width, (float)rect.Height);
-                        shape.GraphInfo.Color = Color.Black;          // stroke color
-                        shape.GraphInfo.LineWidth = 1;                // stroke width
-                        shape.GraphInfo.FillColor = Color.Transparent; // no fill
-
-                        graph.Shapes.Add(shape);
-                        outPage.Paragraphs.Add(graph);
+                foreach (var file in svgFiles)
+                {
+                    string content = File.ReadAllText(file);
+                    // Strip the XML declaration and outer <svg> tags
+                    int start = content.IndexOf("<svg");
+                    if (start >= 0)
+                    {
+                        int end = content.LastIndexOf("</svg>");
+                        if (end > start)
+                        {
+                            // Find the closing '>' of the opening <svg ...> tag
+                            int openTagEnd = content.IndexOf('>', start);
+                            if (openTagEnd >= 0 && openTagEnd + 1 < end)
+                            {
+                                string inner = content.Substring(openTagEnd + 1, end - (openTagEnd + 1));
+                                combinedBuilder.AppendLine(inner);
+                            }
+                        }
                     }
                 }
 
-                // Save the result as SVG.
-                SvgSaveOptions svgOptions = new SvgSaveOptions();
-                outDoc.Save(outputPath, svgOptions);
+                combinedBuilder.AppendLine("</svg>");
+                File.WriteAllText(outputPath, combinedBuilder.ToString());
+                Console.WriteLine($"Filtered SVG saved to '{outputPath}'.");
             }
         }
-
-        Console.WriteLine($"Filtered SVG saved to '{outputPath}'.");
     }
 }

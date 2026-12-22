@@ -1,9 +1,9 @@
 // Extract PDF Text to Markdown
 //
-// Loads a PDF file, extracts all its text using Aspose.Pdf's TextAbsorber, and saves the extracted
-// content as a markdown (.md) file.
+// Shows how to load a PDF with Aspose.Pdf, extract its plain text using TextAbsorber, and save the
+// result as a markdown (.md) file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,27 +14,38 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputMdPath = "output.md";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.md";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // Extract all text from the document using TextAbsorber
-            TextAbsorber absorber = new TextAbsorber();
-            pdfDoc.Pages.Accept(absorber);
-            string extractedText = absorber.Text ?? string.Empty;
+            // Load PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
+            {
+                // Extract all text from the document
+                TextAbsorber absorber = new TextAbsorber
+                {
+                    // Use pure text formatting to avoid layout artifacts
+                    ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+                };
+                doc.Pages.Accept(absorber);
+                string extractedText = absorber.Text;
 
-            // Write the extracted text to a markdown file
-            File.WriteAllText(outputMdPath, extractedText);
+                // Save the extracted text as a markdown file
+                File.WriteAllText(outputPath, extractedText);
+            }
+
+            Console.WriteLine($"Text extracted to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Text extracted and saved to '{outputMdPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

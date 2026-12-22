@@ -1,13 +1,13 @@
 // Count Table Rows in PDF and Save to Text File
 //
-// The example loads a PDF, extracts tables using Aspose.Pdf's TableAbsorber, counts the rows in
-// each table, and writes the row counts to a text file.
+// Loads a PDF, extracts tables using TableAbsorber, counts the rows in each table, and writes the
+// row counts to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -15,45 +15,49 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "TableRows.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "TableRows.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdfPath))
+            // Load the PDF document inside a using block to guarantee disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Use TableAbsorber to extract tables from the document
-                TableAbsorber absorber = new TableAbsorber();
-
-                // Visit each page individually – TableAbsorber.Visit expects a Page, not a PageCollection
+                // -----------------------------------------------------------------
+                // Table extraction
+                // -----------------------------------------------------------------
+                // TableAbsorber works with the Visit(...) method – it cannot be passed to
+                // Page.Accept (that overload expects an AnnotationSelector).  Iterate over
+                // each page and call Visit(page) to collect tables.
+                TableAbsorber tableAbsorber = new TableAbsorber();
                 foreach (Page page in doc.Pages)
                 {
-                    absorber.Visit(page);
+                    tableAbsorber.Visit(page);
                 }
 
-                // Prepare lines to write: one line per table with its row count
-                List<string> resultLines = new List<string>();
+                // -----------------------------------------------------------------
+                // Build the output lines (Table 1: X rows, ...)
+                // -----------------------------------------------------------------
+                List<string> lines = new List<string>();
                 int tableIndex = 1;
-
-                foreach (AbsorbedTable table in absorber.TableList)
+                foreach (AbsorbedTable table in tableAbsorber.TableList)
                 {
                     int rowCount = table.RowList.Count;
-                    resultLines.Add($"Table {tableIndex}: {rowCount} rows");
+                    lines.Add($"Table {tableIndex}: {rowCount} rows");
                     tableIndex++;
                 }
 
-                // Write the collected information to a text file
-                File.WriteAllLines(outputTxtPath, resultLines);
+                // Write the result to a text file
+                File.WriteAllLines(outputPath, lines);
             }
 
-            Console.WriteLine($"Row counts per table have been saved to '{outputTxtPath}'.");
+            Console.WriteLine($"Row counts saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

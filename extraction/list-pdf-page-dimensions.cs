@@ -1,9 +1,9 @@
 // List PDF Page Dimensions
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and output each page's width
-// and height (in points).
+// The example opens a PDF file with Aspose.Pdf, iterates through each page, and prints the page
+// index together with its width and height as a plain‑text table.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -21,20 +21,21 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Open the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Print table header
-            Console.WriteLine("{0,5} {1,10} {2,10}", "Page", "Width", "Height");
+            // Header for the plain‑text table
+            Console.WriteLine("Page\tWidth\tHeight");
 
-            // Pages are 1‑based; iterate accordingly
+            // Aspose.Pdf uses 1‑based page indexing (see page-indexing-one-based rule)
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
                 Page page = doc.Pages[i];
-                // Width and Height are measured in points (1/72 inch) via PageInfo
                 double width = page.PageInfo.Width;
                 double height = page.PageInfo.Height;
-                Console.WriteLine("{0,5} {1,10:F2} {2,10:F2}", i, width, height);
+
+                // Output a row: page index, width, height
+                Console.WriteLine($"{i}\t{width}\t{height}");
             }
         }
     }

@@ -1,13 +1,12 @@
-// Extract Text from a Specific PDF Page
+// Extract Paragraph‑like Text from a Specific PDF Page
 //
-// Loads a PDF, checks that it contains at least eight pages, extracts the text of page 8 using
-// Aspose.Pdf's TextAbsorber, and writes the extracted content to a UTF‑8 text file.
+// Loads a PDF, verifies it has at least eight pages, uses a TextFragmentAbsorber to collect
+// paragraph‑style text fragments from page 8, and writes the extracted text to a .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -24,31 +23,30 @@ class Program
             return;
         }
 
-        try
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Verify the document has at least 8 pages (Aspose.Pdf uses 1‑based indexing)
+            if (doc.Pages.Count < 8)
             {
-                // Ensure the document has at least 8 pages (Aspose.Pdf uses 1‑based indexing)
-                if (doc.Pages.Count < 8)
-                {
-                    Console.Error.WriteLine("The document has fewer than 8 pages.");
-                    return;
-                }
-
-                // Use TextAbsorber to extract the textual content of page 8
-                TextAbsorber absorber = new TextAbsorber();
-                absorber.Visit(doc.Pages[8]);
-
-                // Write the extracted text to the output file
-                File.WriteAllText(outputPath, absorber.Text, Encoding.UTF8);
+                Console.Error.WriteLine("The document contains fewer than 8 pages.");
+                return;
             }
 
-            Console.WriteLine($"Text from page 8 has been written to '{outputPath}'.");
+            // Use TextFragmentAbsorber to collect text fragments (paragraph‑like structures)
+            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
+            doc.Pages[8].Accept(absorber);
+
+            // Write each extracted fragment (treated as a paragraph) to the output text file
+            using (StreamWriter writer = new StreamWriter(outputPath, false))
+            {
+                foreach (TextFragment fragment in absorber.TextFragments)
+                {
+                    string text = fragment.Text ?? string.Empty;
+                    writer.WriteLine(text);
+                }
+            }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Paragraph‑like text from page 8 has been saved to '{outputPath}'.");
     }
 }

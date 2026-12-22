@@ -1,9 +1,9 @@
-// Extract Text from Page 8 and Reduce Font Size by 30%
+// Extract Text from Page 8 and Reduce Font Size
 //
-// Demonstrates loading a PDF, extracting text only from page 8 using a TextFragmentAbsorber,
-// decreasing each fragment's font size by 30%, and saving the resulting text to a plain‑text file.
+// Loads a PDF, extracts text fragments from page 8 using TextFragmentAbsorber, reduces each
+// fragment's font size by 30 %, and saves the resulting text to a file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,32 +25,28 @@ class Program
 
         using (Document doc = new Document(inputPath))
         {
-            // Verify that page 8 exists (pages are 1‑based)
             if (doc.Pages.Count < 8)
             {
-                Console.Error.WriteLine("The document has fewer than 8 pages.");
+                Console.Error.WriteLine("Document has fewer than 8 pages.");
                 return;
             }
 
-            // Create a TextFragmentAbsorber to collect text fragments
-            TextFragmentAbsorber absorber = new TextFragmentAbsorber
-            {
-                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-            };
+            // Use TextFragmentAbsorber to access individual fragments.
+            TextFragmentAbsorber absorber = new TextFragmentAbsorber();
+            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
 
-            // Apply the absorber only to page 8
+            // Extract fragments from page 8 only.
             doc.Pages[8].Accept(absorber);
 
-            // Reduce each fragment's font size by 30% (keep 70%)
+            // Reduce each fragment's font size by 30% (multiply by 0.7f).
             foreach (TextFragment fragment in absorber.TextFragments)
             {
-                fragment.TextState.FontSize *= 0.7f; // FontSize is a float, use float literal
+                fragment.TextState.FontSize = fragment.TextState.FontSize * 0.7f; // FontSize is a float.
             }
 
-            // Extract the text content
+            // Retrieve the combined text after the size adjustment.
             string extractedText = absorber.Text;
 
-            // Write the extracted text to a plain‑text file
             File.WriteAllText(outputPath, extractedText);
         }
 

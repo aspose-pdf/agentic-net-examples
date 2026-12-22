@@ -1,15 +1,15 @@
-// Extract Table Coordinates to CSV from PDF
+// Extract Table Coordinates from PDF to CSV
 //
-// The example loads a PDF, uses Aspose.Pdf's TableAbsorber to locate tables on each page, and
-// writes each table's bounding rectangle (LLX, LLY, URX, URY) together with its page number to a
-// CSV file.
+// Opens a tagged PDF, uses TableAbsorber to locate tables on each page, retrieves their rectangle
+// coordinates (LLX, LLY, URX, URY) and writes them along with the page index to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // TableAbsorber lives here
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -24,38 +24,40 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal.
+        // Open the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPdfPath))
         {
-            // Use TableAbsorber to locate tables. It returns AbsorbedTable objects that expose
-            // PageNum (1‑based) and Rectangle (coordinates) – the correct members for this task.
-            TableAbsorber absorber = new TableAbsorber();
-
-            // TableAbsorber.Visit expects a single Page instance, not a PageCollection.
-            // Iterate over all pages and feed them to the absorber.
-            foreach (Page page in doc.Pages)
+            // Verify that the PDF contains a structure tree (tagged PDF). The TaggedContent property is null for non‑tagged PDFs.
+            if (doc.TaggedContent == null)
             {
-                absorber.Visit(page);
+                Console.Error.WriteLine("The PDF is not a tagged PDF. Table structure information is unavailable.");
+                return;
             }
 
-            // Prepare CSV file.
-            using (StreamWriter writer = new StreamWriter(outputCsvPath))
+            // Prepare CSV writer
+            using (StreamWriter writer = new StreamWriter(outputCsvPath, false, Encoding.UTF8))
             {
-                // Write CSV header.
+                // CSV header
                 writer.WriteLine("PageIndex,LLX,LLY,URX,URY");
 
-                foreach (AbsorbedTable table in absorber.TableList)
+                // Iterate through each page and absorb tables
+                foreach (Page page in doc.Pages)
                 {
-                    // PageNum is 1‑based.
-                    int pageIndex = table.PageNum;
-                    // Fully‑qualified rectangle type to avoid ambiguity with drawing rectangles.
-                    Aspose.Pdf.Rectangle rect = table.Rectangle;
+                    TableAbsorber absorber = new TableAbsorber();
+                    absorber.Visit(page);
 
-                    writer.WriteLine($"{pageIndex},{rect.LLX},{rect.LLY},{rect.URX},{rect.URY}");
+                    foreach (AbsorbedTable table in absorber.TableList)
+                    {
+                        // The rectangle is expressed in points (LLX, LLY, URX, URY)
+                        Aspose.Pdf.Rectangle rect = table.Rectangle;
+                        int pageIndex = page.Number; // 1‑based page index
+
+                        writer.WriteLine($"{pageIndex},{rect.LLX},{rect.LLY},{rect.URX},{rect.URY}");
+                    }
                 }
             }
 
-            Console.WriteLine($"Table coordinates have been written to '{outputCsvPath}'.");
+            Console.WriteLine($"CSV file with table coordinates has been saved to '{outputCsvPath}'.");
         }
     }
 }

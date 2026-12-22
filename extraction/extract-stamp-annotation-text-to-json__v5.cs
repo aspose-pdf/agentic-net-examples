@@ -1,9 +1,7 @@
-// Extract Stamp Annotation Text from PDF and Save as JSON
+// Load FormD.pdf, get first StampAnnotation on page one, extract its text, and save to
+// FormD_stamp.json.
 //
-// Loads a PDF, finds the first StampAnnotation on the first page, extracts its text content, and
-// writes it to a JSON file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,7 +25,7 @@ class Program
         // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(pdfPath))
         {
-            // Pages are 1‑based in Aspose.Pdf
+            // Page indexing in Aspose.Pdf is 1‑based
             Page page = doc.Pages[1];
 
             // Find the first StampAnnotation on the page
@@ -47,19 +45,20 @@ class Program
                 return;
             }
 
-            // Extract the text (Contents) of the stamp annotation
+            // Extract the textual content of the annotation (Contents property)
             string stampText = stamp.Contents ?? string.Empty;
 
-            // Prepare a simple object to serialize as JSON
-            var jsonObject = new { text = stampText };
+            // Prepare an object to serialize as JSON
+            var jsonObject = new
+            {
+                StampText = stampText
+            };
 
-            // Serialize to JSON with indentation for readability
+            // Serialize to JSON and write to file
             string json = JsonSerializer.Serialize(jsonObject, new JsonSerializerOptions { WriteIndented = true });
-
-            // Write JSON to file
             File.WriteAllText(jsonPath, json);
-        }
 
-        Console.WriteLine($"Stamp text saved to '{jsonPath}'.");
+            Console.WriteLine($"Stamp text extracted and saved to '{jsonPath}'.");
+        }
     }
 }

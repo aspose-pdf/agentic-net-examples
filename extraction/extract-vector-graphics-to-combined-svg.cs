@@ -1,32 +1,39 @@
-// Extract Vector Graphics from PDF Page to Combined SVG
+// Extract Vector Elements from PDF Page and Combine into SVG
 //
-// Demonstrates how to absorb all vector graphics from page 3 of a PDF and export them as a single
-// combined SVG file using Aspose.Pdf.
+// Loads a PDF, uses GraphicsAbsorber to collect vector graphic elements on page 3, exports each
+// element to an individual SVG file, and merges them into a single combined SVG document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
-using Aspose.Pdf.Vector; // GraphicsAbsorber and SvgExtractor live here
+using Aspose.Pdf.Vector;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputSvgPath = "combined.svg";
+        const string pdfPath = "input.pdf";
+        const string outputSvg = "page3_combined.svg";
+        const string tempFolder = "svg_temp";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
+        // Ensure a clean temporary folder for per‑element SVG files
+        if (Directory.Exists(tempFolder))
+            Directory.Delete(tempFolder, true);
+        Directory.CreateDirectory(tempFolder);
+
         // Load the PDF document
-        using (Document pdfDoc = new Document(inputPdfPath))
+        using (Document pdfDoc = new Document(pdfPath))
         {
-            // Ensure the requested page exists
+            // Validate that page 3 exists
             if (pdfDoc.Pages.Count < 3)
             {
                 Console.Error.WriteLine("The document does not contain a page 3.");
@@ -35,20 +42,52 @@ class Program
 
             Page page = pdfDoc.Pages[3];
 
-            // Absorb all vector graphics on the page
+            // GraphicsAbsorber (core API) collects all vector graphic elements on the page
             using (GraphicsAbsorber absorber = new GraphicsAbsorber())
             {
                 absorber.Visit(page);
+                Console.WriteLine($"Page 3 contains {absorber.Elements.Count} vector elements.");
 
-                // Filter that selects every graphic element (i.e., no filtering)
-                Predicate<GraphicElement> selectAll = _ => true;
+                // Export each element to an individual SVG file (only works on Windows because it uses GDI)
+                if (!OperatingSystem.IsWindows())
+                {
+                    Console.Error.WriteLine("SVG export via SaveToSvg is only supported on Windows platforms.");
+                    return;
+                }
 
-                // Extract the selected graphics to a single combined SVG file
-                SvgExtractor extractor = new SvgExtractor();
-                extractor.Extract(absorber, selectAll, page, outputSvgPath);
+                int index = 0;
+                foreach (GraphicElement element in absorber.Elements)
+                {
+                    string elementPath = Path.Combine(tempFolder, $"el_{index}.svg");
+                    element.SaveToSvg(elementPath);
+                    index++;
+                }
             }
         }
 
-        Console.WriteLine($"Vector elements from page 3 have been saved to '{outputSvgPath}'.");
+        // Combine the individual SVG files into a single SVG document
+        var combinedBuilder = new StringBuilder();
+        combinedBuilder.AppendLine("<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\">");
+
+        foreach (string file in Directory.GetFiles(tempFolder, "*.svg"))
+        {
+            string content = File.ReadAllText(file);
+            // Extract the inner markup (remove the outer <svg> tags)
+            int start = content.IndexOf('>'); // first closing '>' of the opening tag
+            int end = content.LastIndexOf("</svg>", StringComparison.Ordinal);
+            if (start >= 0 && end > start)
+            {
+                string inner = content.Substring(start + 1, end - start - 1).Trim();
+                combinedBuilder.AppendLine(inner);
+            }
+        }
+
+        combinedBuilder.AppendLine("</svg>");
+        File.WriteAllText(outputSvg, combinedBuilder.ToString());
+
+        // Clean up temporary files
+        Directory.Delete(tempFolder, true);
+
+        Console.WriteLine($"Combined SVG saved to '{outputSvg}'.");
     }
 }

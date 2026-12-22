@@ -1,9 +1,9 @@
-// Find Duplicate Font Names in a PDF
+// Identify Duplicate Font Names in a PDF
 //
-// The example loads a PDF, extracts all font names using Aspose.Pdf, identifies names that appear
-// more than once, and writes the duplicate font names to a text file.
+// The example loads a PDF, extracts all used fonts, detects font names that appear more than once,
+// and writes those duplicate names to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -11,65 +11,48 @@ using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
-class DuplicateFontFinder
+class Program
 {
     static void Main()
     {
-        // Path to the source PDF file
-        const string inputPdfPath = "input.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "DuplicateFonts.txt";
 
-        // Path for the output text file containing duplicate font names
-        const string outputTxtPath = "DuplicateFonts.txt";
-
-        // Verify that the input PDF exists
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Error: File not found – {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        // Ensure the Document is disposed deterministically
+        using (Document doc = new Document(inputPath))
         {
-            // Collect all font names used in the document via FontUtilities
-            List<string> fontNames = new List<string>();
-            Aspose.Pdf.Text.Font[] fonts = doc.FontUtilities.GetAllFonts();
-            foreach (Aspose.Pdf.Text.Font font in fonts)
-            {
-                if (!string.IsNullOrEmpty(font.FontName))
-                {
-                    fontNames.Add(font.FontName);
-                }
-            }
+            // Retrieve all fonts used in the document via FontUtilities
+            Font[] fonts = doc.FontUtilities.GetAllFonts();
 
             // Count occurrences of each font name (case‑insensitive)
-            Dictionary<string, int> nameCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            foreach (string name in fontNames)
+            var fontCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (Font font in fonts)
             {
-                if (nameCounts.ContainsKey(name))
-                    nameCounts[name]++;
+                string name = font.FontName ?? string.Empty;
+                if (fontCounts.ContainsKey(name))
+                    fontCounts[name]++;
                 else
-                    nameCounts[name] = 1;
+                    fontCounts[name] = 1;
             }
 
-            // Extract names that appear more than once (duplicates)
-            List<string> duplicateNames = new List<string>();
-            foreach (KeyValuePair<string, int> kvp in nameCounts)
+            // Collect names that appear more than once
+            var duplicates = new List<string>();
+            foreach (var kvp in fontCounts)
             {
                 if (kvp.Value > 1)
-                    duplicateNames.Add(kvp.Key);
+                    duplicates.Add(kvp.Key);
             }
 
-            // Write duplicate font names to the output text file
-            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
-            {
-                foreach (string dup in duplicateNames)
-                {
-                    writer.WriteLine(dup);
-                }
-            }
-
-            Console.WriteLine($"Duplicate font names written to '{outputTxtPath}'.");
+            // Write the duplicate font names to a text file
+            File.WriteAllLines(outputPath, duplicates);
         }
+
+        Console.WriteLine($"Duplicate font names written to '{outputPath}'.");
     }
 }

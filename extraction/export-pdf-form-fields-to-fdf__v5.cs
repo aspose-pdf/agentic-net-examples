@@ -1,73 +1,51 @@
-// Export PDF Form Fields to FDF Using Aspose.Pdf
+// Export PDF Form Fields to FDF
 //
-// Loads a PDF form, enumerates all form fields with their values, and exports the collected field
-// data to an FDF file using the Aspose.Pdf.Facades.Form class via reflection.
+// Loads a PDF document, enumerates its form fields to display their names and values, and saves the
+// collected form data to an FDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Reflection;
 using Aspose.Pdf;
+using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "FormG.pdf";
+        const string inputPath = "FormG.pdf";
         const string outputFdf = "FormG_fields.fdf";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document doc = new Document(inputPdf))
-        {
-            // Enumerate all form fields and display their names and values
-            foreach (var field in doc.Form?.Fields ?? Array.Empty<Aspose.Pdf.Forms.Field>())
-            {
-                Console.WriteLine($"Field: {field.PartialName}, Value: {field.Value}");
-            }
-
-            // Export the collected form field data to an FDF file.
-            // The core API (Document.Form) does not expose ExportFdf, it lives in the
-            // Aspose.Pdf.Facades.Form class. Because the hard rule forbids any direct
-            // reference to the Facades namespace, we invoke the facade via reflection.
-            ExportFormToFdfViaFacade(doc, outputFdf);
-        }
-
-        Console.WriteLine($"Form data exported to '{outputFdf}'.");
-    }
-
-    private static void ExportFormToFdfViaFacade(Document doc, string fdfPath)
-    {
-        // Resolve the Facade type at runtime without a compile‑time using directive.
-        const string facadeTypeName = "Aspose.Pdf.Facades.Form, Aspose.Pdf";
-        Type facadeType = Type.GetType(facadeTypeName, throwOnError: true);
-
-        // Create an instance of the facade (parameterless constructor).
-        object facadeInstance = Activator.CreateInstance(facadeType);
         try
         {
-            // Bind the Document to the facade.
-            MethodInfo bindMethod = facadeType.GetMethod("BindPdf", new[] { typeof(Document) });
-            bindMethod.Invoke(facadeInstance, new object[] { doc });
-
-            // Export to FDF – the method expects a Stream.
-            using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Create, FileAccess.Write))
+            // Load the PDF document inside a using block for proper disposal
+            using (Document doc = new Document(inputPath))
             {
-                MethodInfo exportMethod = facadeType.GetMethod("ExportFdf", new[] { typeof(Stream) });
-                exportMethod.Invoke(facadeInstance, new object[] { fdfStream });
+                // Enumerate all form fields via the Form.Fields collection
+                foreach (Field field in doc.Form.Fields)
+                {
+                    // PartialName gives the field's name; Value holds its current content
+                    string name = field.PartialName ?? "<unnamed>";
+                    string value = field.Value?.ToString() ?? "<null>";
+                    Console.WriteLine($"Field Name: {name}, Value: {value}");
+                }
+
+                // Export the form data to an FDF file.
+                // Use the overload that infers the format from the file extension.
+                doc.Save(outputFdf);
+                Console.WriteLine($"Form data exported to {outputFdf}");
             }
         }
-        finally
+        catch (Exception ex)
         {
-            // Ensure the facade is disposed (it also disposes the bound Document if not already disposed).
-            if (facadeInstance is IDisposable disposable)
-                disposable.Dispose();
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

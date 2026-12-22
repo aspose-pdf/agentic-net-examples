@@ -1,12 +1,8 @@
-// Extract Cells from Second Table in Tagged PDF
+// Save the text of each cell from the second table to a plain-text file named SecondTableCells.txt.
 //
-// Shows how to locate the second table in a tagged PDF document and write each cell's text to a
-// plain‑text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
@@ -16,76 +12,96 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "SecondTableCells.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "SecondTableCells.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Open the PDF document
-        using (Document doc = new Document(inputPdf))
+        using (Document doc = new Document(inputPath))
         {
-            // Verify that the PDF is tagged by checking TaggedContent (IsTagged does not exist)
+            // Verify that the PDF contains a tagged structure
             if (doc.TaggedContent == null)
             {
-                Console.Error.WriteLine("The PDF is not a tagged document; table structures cannot be accessed.");
+                Console.Error.WriteLine("Document is not tagged. Table extraction requires a tagged PDF.");
                 return;
             }
 
-            ITaggedContent taggedContent = doc.TaggedContent;
+            ITaggedContent tagged = doc.TaggedContent;
 
-            // Find all table elements in the document (recursive search)
-            IList<TableElement> tables = taggedContent.RootElement.FindElements<TableElement>(true);
+            // Retrieve all tables in document order
+            var tables = tagged.RootElement.FindElements<TableElement>(true);
 
             if (tables.Count < 2)
             {
-                Console.Error.WriteLine("The document does not contain a second table.");
+                Console.Error.WriteLine("Less than two tables found in the document.");
                 return;
             }
 
-            // Get the second table (zero‑based index)
+            // The second table (zero‑based index)
             TableElement secondTable = tables[1];
 
-            // Collect cell texts
-            List<string> cellTexts = new List<string>();
-
-            // Helper local function to process a table section (thead, tbody, tfoot)
-            void ProcessSection(StructureElement section)
+            using (StreamWriter writer = new StreamWriter(outputPath, false))
             {
-                foreach (Element rowElem in section.ChildElements)
+                // Helper to write a cell's text to the file
+                void WriteCellText(StructureElement cell)
                 {
-                    if (rowElem is TableTRElement row)
+                    string text = cell.ActualText ?? string.Empty;
+                    writer.WriteLine(text);
+                }
+
+                // Process possible table sections: header, body, footer
+                foreach (Element section in secondTable.ChildElements)
+                {
+                    if (section is TableTHeadElement thead)
                     {
-                        foreach (Element cellElem in row.ChildElements)
+                        foreach (Element rowEl in thead.ChildElements)
                         {
-                            // Both TH and TD inherit from StructureElement
-                            if (cellElem is StructureElement cell)
+                            if (rowEl is TableTRElement row)
                             {
-                                // ActualText holds the cell's displayed text
-                                string text = cell.ActualText ?? string.Empty;
-                                cellTexts.Add(text);
+                                foreach (Element cellEl in row.ChildElements)
+                                {
+                                    if (cellEl is TableTHElement th)
+                                        WriteCellText(th);
+                                }
+                            }
+                        }
+                    }
+                    else if (section is TableTBodyElement tbody)
+                    {
+                        foreach (Element rowEl in tbody.ChildElements)
+                        {
+                            if (rowEl is TableTRElement row)
+                            {
+                                foreach (Element cellEl in row.ChildElements)
+                                {
+                                    if (cellEl is TableTDElement td)
+                                        WriteCellText(td);
+                                }
+                            }
+                        }
+                    }
+                    else if (section is TableTFootElement tfoot)
+                    {
+                        foreach (Element rowEl in tfoot.ChildElements)
+                        {
+                            if (rowEl is TableTRElement row)
+                            {
+                                foreach (Element cellEl in row.ChildElements)
+                                {
+                                    if (cellEl is TableTDElement td)
+                                        WriteCellText(td);
+                                }
                             }
                         }
                     }
                 }
             }
 
-            // Process possible sections of the table
-            foreach (Element child in secondTable.ChildElements)
-            {
-                // Sections are TableTHeadElement, TableTBodyElement, TableTFootElement
-                if (child is StructureElement section)
-                {
-                    ProcessSection(section);
-                }
-            }
-
-            // Write all cell texts to the output file, one per line
-            File.WriteAllLines(outputTxt, cellTexts);
-            Console.WriteLine($"Extracted {cellTexts.Count} cell texts to '{outputTxt}'.");
+            Console.WriteLine($"Cell texts from the second table saved to '{outputPath}'.");
         }
     }
 }

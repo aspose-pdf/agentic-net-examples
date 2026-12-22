@@ -1,21 +1,21 @@
-// Extract Table Borders from Odd Pages as PNG
+// Save Odd-Numbered PDF Pages as PNG
 //
-// Shows how to load a PDF with Aspose.Pdf, render only odd‑numbered pages to PNG images using
-// PngDevice, and save the resulting files containing table borders.
+// Loads a PDF document, iterates over odd‑numbered pages, and renders each page to a PNG image
+// using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;   // needed for PngDevice (image conversion)
+using Aspose.Pdf.Devices; // for PngDevice and Resolution
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputFolder = "TableBorders";
+        const string outputDir = "TableBorders";
 
         if (!File.Exists(inputPath))
         {
@@ -23,48 +23,29 @@ class Program
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputFolder);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputDir);
 
-        try
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Document must be wrapped in a using block (lifecycle rule)
-            using (Document doc = new Document(inputPath))
+            // Define the resolution for the PNG output (300 DPI gives clear graphics)
+            Resolution resolution = new Resolution(300);
+            PngDevice pngDevice = new PngDevice(resolution);
+
+            // Iterate over odd‑numbered pages (Aspose.Pdf uses 1‑based indexing)
+            for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber += 2)
             {
-                // Pages are 1‑based (page-indexing-one-based rule)
-                for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+                string pngPath = Path.Combine(outputDir, $"Page_{pageNumber}.png");
+
+                // Render the specific page to a PNG file
+                using (FileStream imageStream = new FileStream(pngPath, FileMode.Create))
                 {
-                    // Process only odd‑numbered pages
-                    if (pageNum % 2 == 0) continue;
-
-                    // Render the page to PNG. The PngDevice rasterizes the page,
-                    // which includes table borders as part of the graphics.
-                    // Resolution 300 DPI gives good quality for borders.
-                    PngDevice pngDevice = new PngDevice(new Resolution(300));
-
-                    using (MemoryStream ms = new MemoryStream())
-                    {
-                        // Convert the page to PNG and write to memory stream
-                        pngDevice.Process(doc.Pages[pageNum], ms);
-                        ms.Position = 0;
-
-                        // Save PNG file with a name that reflects the source page
-                        string outputPath = Path.Combine(outputFolder, $"Page_{pageNum}_TableBorders.png");
-                        File.WriteAllBytes(outputPath, ms.ToArray());
-
-                        Console.WriteLine($"Saved borders of page {pageNum} to '{outputPath}'.");
-                    }
+                    pngDevice.Process(doc.Pages[pageNumber], imageStream);
                 }
+
+                Console.WriteLine($"Saved table borders (page {pageNumber}) to: {pngPath}");
             }
-        }
-        // HTML‑to‑image and PDF‑to‑image conversions require GDI+ (Windows only)
-        catch (TypeInitializationException)
-        {
-            Console.WriteLine("Image conversion requires Windows (GDI+). Operation skipped on this platform.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

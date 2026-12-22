@@ -1,9 +1,6 @@
-// Extract Text from First PDF Page (Pure Mode)
+// Load PDF, process page 1 with TextDevice in Pure mode, extract text, and save to output.txt.
 //
-// Demonstrates loading a PDF, using TextAbsorber with Pure formatting to extract text from page 1,
-// and saving the result to a UTF-8 text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,33 +12,38 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Create a TextAbsorber to extract text
-            var absorber = new TextAbsorber();
-            // Configure extraction to use Pure formatting mode
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
+            // Ensure the document has at least one page
+            if (doc.Pages.Count < 1)
+            {
+                Console.Error.WriteLine("The PDF does not contain any pages.");
+                return;
+            }
 
-            // Process only page 1 (Aspose.Pdf uses 1‑based page indexing)
+            // Prepare TextAbsorber with Pure formatting mode
+            var absorber = new TextAbsorber
+            {
+                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+            };
+
+            // Process only the first page
             doc.Pages[1].Accept(absorber);
 
-            // Retrieve the extracted text
-            string extractedText = absorber.Text;
-
-            // Save the text to a plain .txt file using UTF‑8 encoding
-            File.WriteAllText(outputTxt, extractedText, Encoding.UTF8);
+            // Write extracted text to file using UTF‑8 encoding
+            File.WriteAllText(outputPath, absorber.Text, Encoding.UTF8);
         }
 
-        Console.WriteLine($"Text from page 1 saved to '{outputTxt}'.");
+        Console.WriteLine($"Text extracted to '{outputPath}'.");
     }
 }

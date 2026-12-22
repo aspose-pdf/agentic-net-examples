@@ -1,10 +1,9 @@
-// Extract Images from PDF and Generate Report
+// Extract Images from PDF and Generate Page Mapping Report
 //
-// Demonstrates loading a PDF with Aspose.Pdf, iterating through its pages to extract embedded
-// images, saving each as a JPEG file, and creating a text report that maps image filenames to their
-// source pages.
+// Loads a PDF, extracts each image on every page as a JPEG file, and creates a text report that
+// maps each saved image filename to its source page number.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,43 +13,61 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputDir = "ExtractedImages";
-        const string reportPath = "image_report.txt";
+        const string inputPdf   = "input.pdf";          // source PDF
+        const string imagesDir  = "ExtractedImages";    // folder for JPEG files
+        const string reportPath = "image_report.txt";   // mapping report
 
-        if (!File.Exists(pdfPath))
+        // Verify input file exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        // Ensure output directory exists
+        Directory.CreateDirectory(imagesDir);
 
-        using (Document doc = new Document(pdfPath))
-        using (StreamWriter report = new StreamWriter(reportPath, false))
+        try
         {
-            int imageCounter = 0;
-            // Pages are 1‑based
-            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            // Load PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdf))
             {
-                Page page = doc.Pages[pageNum];
-                // Iterate over XImage collection (not a dictionary)
-                foreach (XImage img in page.Resources.Images)
+                // Open report file for writing
+                using (StreamWriter report = new StreamWriter(reportPath, false))
                 {
-                    imageCounter++;
-                    string imageFileName = $"image_page{pageNum}_{imageCounter}.jpg";
-                    string imagePath = Path.Combine(outputDir, imageFileName);
-                    // Save the image; XImage.Save expects a Stream, not a file path.
-                    using (FileStream fs = new FileStream(imagePath, FileMode.Create, FileAccess.Write))
+                    // Pages are 1‑based in Aspose.Pdf
+                    for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
                     {
-                        img.Save(fs);
+                        Page page = doc.Pages[pageNum];
+                        int imgIndex = 1;
+
+                        // Iterate over all images on the page
+                        foreach (XImage img in page.Resources.Images)
+                        {
+                            // Build a unique JPEG filename per page and image index
+                            string fileName = $"image_page{pageNum}_{imgIndex}.jpg";
+                            string filePath = Path.Combine(imagesDir, fileName);
+
+                            // Save the image as JPEG – XImage.Save expects a Stream
+                            using (FileStream fs = new FileStream(filePath, FileMode.Create, FileAccess.Write))
+                            {
+                                img.Save(fs);
+                            }
+
+                            // Write mapping entry to the report
+                            report.WriteLine($"{fileName} -> Page {pageNum}");
+
+                            imgIndex++;
+                        }
                     }
-                    // Write mapping to report
-                    report.WriteLine($"{imageFileName} -> Page {pageNum}");
                 }
             }
-        }
 
-        Console.WriteLine("Image extraction completed. Report written to image_report.txt");
+            Console.WriteLine($"Images extracted to '{imagesDir}'. Report written to '{reportPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

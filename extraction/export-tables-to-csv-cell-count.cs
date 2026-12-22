@@ -1,22 +1,36 @@
 // Export PDF Tables to CSV with Cell Count
 //
-// Loads a tagged PDF, extracts all table structures, iterates through each row and its cells, and
-// writes the data to a CSV file while adding a column that records the number of cells in each row.
+// Extracts tables from a tagged PDF using Aspose.Pdf, writes each row to a CSV file and appends a
+// column that records the number of cells in that row.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
+using System.Collections.Generic;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
 
-class ExportTablesToCsv
+class Program
 {
+    // Helper to escape CSV fields according to RFC 4180
+    static string EscapeCsv(string field)
+    {
+        if (field == null) return "";
+        bool mustQuote = field.Contains(',') || field.Contains('"') || field.Contains('\n') || field.Contains('\r');
+        if (mustQuote)
+        {
+            field = field.Replace("\"", "\"\"");
+            return $"\"{field}\"";
+        }
+        return field;
+    }
+
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
+        const string inputPdfPath  = "input.pdf";
         const string outputCsvPath = "tables.csv";
 
         if (!File.Exists(inputPdfPath))
@@ -25,81 +39,87 @@ class ExportTablesToCsv
             return;
         }
 
-        // Load the PDF document inside a using block (deterministic disposal)
-        using (Document doc = new Document(inputPdfPath))
+        try
         {
-            // Ensure the PDF is tagged; otherwise table structure is not accessible
-            if (doc.TaggedContent == null)
+            // Load the PDF document
+            using (Document doc = new Document(inputPdfPath))
             {
-                Console.WriteLine("The PDF is not a tagged document; no table structure can be extracted.");
-                return;
-            }
-
-            // Access the tagged content
-            ITaggedContent taggedContent = doc.TaggedContent;
-
-            // Root element of the structure tree
-            StructureElement root = taggedContent.RootElement;
-
-            // Find all table elements recursively
-            var tables = root.FindElements<TableElement>(true);
-
-            using (StreamWriter writer = new StreamWriter(outputCsvPath, false, Encoding.UTF8))
-            {
-                // Optional header line
-                writer.WriteLine("TableIndex,RowIndex,Cell1,Cell2,Cell3,...,CellCount");
-
-                int tableIndex = 0;
-                foreach (TableElement table in tables)
+                // Check if the PDF is tagged by verifying TaggedContent is not null
+                if (doc.TaggedContent == null)
                 {
-                    tableIndex++;
+                    Console.Error.WriteLine("The PDF is not a tagged document; table extraction is not possible.");
+                    return;
+                }
 
-                    // Iterate over each table row (TableTRElement)
-                    int rowIndex = 0;
-                    foreach (Element rowElement in table.ChildElements)
+                ITaggedContent taggedContent = doc.TaggedContent;
+
+                // Find all table elements in the structure tree (recursive search)
+                var tables = taggedContent.RootElement.FindElements<TableElement>(true);
+
+                using (StreamWriter writer = new StreamWriter(outputCsvPath))
+                {
+                    int tableIndex = 0;
+                    foreach (TableElement table in tables)
                     {
-                        if (rowElement is TableTRElement row)
+                        tableIndex++;
+
+                        // Collect all row elements from the table (thead, tbody, tfoot)
+                        var rowElements = new List<TableTRElement>();
+
+                        // Helper to add rows from a specific section element
+                        void AddRowsFromSection(Element section)
+                        {
+                            if (section is TableTHeadElement thead)
+                                rowElements.AddRange(thead.ChildElements.OfType<TableTRElement>());
+                            else if (section is TableTBodyElement tbody)
+                                rowElements.AddRange(tbody.ChildElements.OfType<TableTRElement>());
+                            else if (section is TableTFootElement tfoot)
+                                rowElements.AddRange(tfoot.ChildElements.OfType<TableTRElement>());
+                        }
+
+                        // Iterate over direct children of the table (sections)
+                        foreach (Element child in table.ChildElements)
+                        {
+                            AddRowsFromSection(child);
+                        }
+
+                        int rowIndex = 0;
+                        foreach (TableTRElement row in rowElements)
                         {
                             rowIndex++;
 
-                            // Collect cell texts for the current row
-                            var cellTexts = new System.Collections.Generic.List<string>();
-                            foreach (Element cellElement in row.ChildElements)
+                            // Extract cell texts (TH and TD elements)
+                            var cellTexts = new List<string>();
+                            foreach (Element cell in row.ChildElements)
                             {
-                                // Table header cells (TH) and data cells (TD) share the same base type
-                                if (cellElement is TableTHElement th)
+                                if (cell is TableTHElement th)
                                     cellTexts.Add(th.ActualText ?? string.Empty);
-                                else if (cellElement is TableTDElement td)
+                                else if (cell is TableTDElement td)
                                     cellTexts.Add(td.ActualText ?? string.Empty);
                             }
 
-                            // Number of cells in this row
                             int cellCount = cellTexts.Count;
 
-                            // Build CSV line: TableIndex,RowIndex,cell1,cell2,...,CellCount
-                            StringBuilder csvLine = new StringBuilder();
-                            csvLine.Append(tableIndex).Append(',');
-                            csvLine.Append(rowIndex);
-                            foreach (string txt in cellTexts)
+                            // Build CSV line: TableIndex,RowIndex,Cell1,Cell2,...,CellCount
+                            var csvFields = new List<string>
                             {
-                                // Simple CSV escaping: wrap in double quotes if it contains a comma or quote
-                                string escaped = txt;
-                                if (escaped.Contains("\""))
-                                    escaped = escaped.Replace("\"", "\"\"");
-                                if (escaped.Contains(",") || escaped.Contains("\""))
-                                    escaped = $"\"{escaped}\"";
+                                EscapeCsv(tableIndex.ToString()),
+                                EscapeCsv(rowIndex.ToString())
+                            };
+                            csvFields.AddRange(cellTexts.Select(EscapeCsv));
+                            csvFields.Add(EscapeCsv(cellCount.ToString()));
 
-                                csvLine.Append(',').Append(escaped);
-                            }
-                            csvLine.Append(',').Append(cellCount);
-
-                            writer.WriteLine(csvLine.ToString());
+                            writer.WriteLine(string.Join(",", csvFields));
                         }
                     }
                 }
-            }
 
-            Console.WriteLine($"Tables exported to CSV: {outputCsvPath}");
+                Console.WriteLine($"Table data exported to CSV: {outputCsvPath}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

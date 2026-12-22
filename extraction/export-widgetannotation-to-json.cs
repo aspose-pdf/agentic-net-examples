@@ -1,90 +1,95 @@
 // Export WidgetAnnotation to JSON using MemoryStream
 //
-// Loads a PDF, locates a specific WidgetAnnotation by name, extracts its properties and page
-// number, and serializes the information to JSON via a MemoryStream.
+// Loads a PDF, locates a specific WidgetAnnotation by name, extracts its properties and field
+// value, serializes the data to JSON, and writes it into a MemoryStream.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string widgetName = "myWidget"; // name of the WidgetAnnotation to export
+        const string inputPdfPath = "input.pdf";
+        const string targetFieldName = "MyWidgetField"; // name of the WidgetAnnotation to export
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            WidgetAnnotation targetWidget = null;
-            int targetPageNumber = -1; // will hold the 1‑based page number where the widget resides
-
-            // Pages are 1‑based (see global rule)
-            for (int i = 1; i <= doc.Pages.Count; i++)
+            // Locate the desired WidgetAnnotation by its Name property and keep its page reference
+            WidgetAnnotation widget = null;
+            Page widgetPage = null;
+            foreach (Page page in pdfDoc.Pages)
             {
-                Page page = doc.Pages[i];
                 foreach (Annotation annot in page.Annotations)
                 {
-                    if (annot is WidgetAnnotation widget && widget.Name == widgetName)
+                    if (annot is WidgetAnnotation wa && wa.Name == targetFieldName)
                     {
-                        targetWidget = widget;
-                        targetPageNumber = i; // capture the page number
+                        widget = wa;
+                        widgetPage = page;
                         break;
                     }
                 }
-                if (targetWidget != null) break;
+                if (widget != null) break;
             }
 
-            if (targetWidget == null)
+            if (widget == null || widgetPage == null)
             {
-                Console.Error.WriteLine($"WidgetAnnotation named '{widgetName}' not found.");
+                Console.Error.WriteLine($"WidgetAnnotation with name '{targetFieldName}' not found.");
                 return;
             }
 
-            // Create a DTO for JSON serialization
+            // Retrieve the corresponding form field to get its value (if any)
+            // The Form indexer returns a WidgetAnnotation, so we must cast it to Field.
+            Field? formField = pdfDoc.Form[targetFieldName] as Field;
+            string? fieldValue = formField?.Value?.ToString();
+
+            // Prepare a simple DTO with the properties we want to export
             var widgetInfo = new
             {
-                Name = targetWidget.Name,
+                widget.Name,
                 Rect = new
                 {
-                    LLX = targetWidget.Rect.LLX,
-                    LLY = targetWidget.Rect.LLY,
-                    URX = targetWidget.Rect.URX,
-                    URY = targetWidget.Rect.URY
+                    widget.Rect.LLX,
+                    widget.Rect.LLY,
+                    widget.Rect.URX,
+                    widget.Rect.URY
                 },
-                // For form fields the value is stored in the Contents property
-                Value = targetWidget.Contents,
-                Flags = targetWidget.Flags,
-                PageNumber = targetPageNumber // use the captured page number instead of a non‑existent property
+                widget.Flags,
+                PageNumber = widgetPage.Number,
+                AnnotationType = widget.AnnotationType.ToString(),
+                FieldValue = fieldValue
             };
 
-            // Serialize to JSON using a MemoryStream
+            // Serialize the DTO to JSON
+            string jsonString = JsonSerializer.Serialize(widgetInfo, new JsonSerializerOptions { WriteIndented = true });
+
+            // Write JSON to a MemoryStream
             using (MemoryStream ms = new MemoryStream())
             {
-                JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
-                JsonSerializer.Serialize(ms, widgetInfo, options);
-                ms.Position = 0; // rewind for reading
+                // Convert the JSON string to bytes (UTF-8) and write to the stream
+                byte[] jsonBytes = Encoding.UTF8.GetBytes(jsonString);
+                ms.Write(jsonBytes, 0, jsonBytes.Length);
 
-                // Example: output JSON string to console
-                using (StreamReader reader = new StreamReader(ms))
-                {
-                    string json = reader.ReadToEnd();
-                    Console.WriteLine(json);
-                }
+                // Reset position to the beginning if the stream needs to be read later
+                ms.Position = 0;
 
-                // If needed, raw JSON bytes are available via ms.ToArray()
-                // byte[] jsonBytes = ms.ToArray();
+                // For demonstration, output the JSON string to console
+                Console.WriteLine("Exported WidgetAnnotation JSON:");
+                Console.WriteLine(jsonString);
             }
         }
     }

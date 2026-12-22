@@ -1,9 +1,9 @@
 // Extract PDF Fonts and Save to XML
 //
-// Loads a PDF file, retrieves all embedded fonts using Aspose.Pdf, and writes each font name into
-// an XML document.
+// Demonstrates loading a PDF with Aspose.Pdf, retrieving all fonts via FontUtilities, and creating
+// an XML file that lists each font name.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,31 +20,30 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Load PDF inside a using block for deterministic disposal
+        // Load the PDF document
         using (Document doc = new Document(pdfPath))
         {
-            // Root element for the XML document
-            XElement root = new XElement("Fonts");
-
-            // Retrieve all fonts via FontUtilities (Document.Fonts and FontInfo do not exist)
+            // Retrieve all fonts used in the PDF via FontUtilities
             Font[] fonts = doc.FontUtilities.GetAllFonts();
 
-            foreach (Font font in fonts)
+            // Create the root XML element
+            XElement root = new XElement("Fonts");
+
+            // Iterate over the fonts and add their names to the XML
+            foreach (var font in fonts)
             {
-                // Create <Font><FontName>...</FontName></Font> element
+                string name = font.FontName ?? "Unnamed";
                 XElement fontElement = new XElement("Font",
-                    new XElement("FontName", font.FontName));
+                    new XElement("FontName", name));
                 root.Add(fontElement);
             }
 
             // Build the XML document and save it
-            XDocument xmlDoc = new XDocument(
-                new XDeclaration("1.0", "utf-8", "yes"),
-                root);
+            XDocument xmlDoc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), root);
             xmlDoc.Save(xmlPath);
         }
 

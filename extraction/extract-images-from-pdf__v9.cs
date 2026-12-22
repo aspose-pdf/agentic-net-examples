@@ -1,58 +1,67 @@
-// Extract Images from PDF and Save with Order Number
+// Extract Images from PDF with Ordered Filenames
 //
-// Loads a PDF using Aspose.Pdf, iterates through each page's image resources, and saves each image
-// to disk with a filename that reflects its extraction order.
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through each page to extract embedded
+// images, and saving each image to disk using a zero‑padded sequential filename.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Drawing;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputDir = "ExtractedImages";
 
-        if (!File.Exists(inputPath))
+        // Verify input file exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
+        // Ensure output directory exists
         Directory.CreateDirectory(outputDir);
 
-        int imageIndex = 1;
-
         // Load PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        using (Document doc = new Document(inputPdf))
         {
-            // Pages are 1‑based (Aspose.Pdf)
-            for (int i = 1; i <= doc.Pages.Count; i++)
-            {
-                Page page = doc.Pages[i];
+            int imageIndex = 1; // extraction order counter
 
-                // Iterate the XImage collection directly (not as a dictionary)
+            // Aspose.Pdf uses 1‑based page indexing
+            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            {
+                Page page = doc.Pages[pageNum];
+
+                // Iterate over images on the page
                 foreach (XImage img in page.Resources.Images)
                 {
-                    // Build a filename that includes the extraction order number
-                    string fileName = System.IO.Path.Combine(outputDir, $"image_{imageIndex}.png");
+                    // Determine a file extension – XImage does not expose format, default to png
+                    string ext = GetExtension(img);
 
-                    // Save the image to disk using a FileStream (XImage.Save expects a Stream)
-                    using (FileStream fs = new FileStream(fileName, FileMode.Create, FileAccess.Write))
+                    // Build filename with zero‑padded order number
+                    string filePath = Path.Combine(outputDir, $"image_{imageIndex:D4}.{ext}");
+
+                    // XImage.Save expects a Stream, not a file path
+                    using (FileStream fs = new FileStream(filePath, FileMode.Create, FileAccess.Write))
                     {
                         img.Save(fs);
                     }
 
-                    Console.WriteLine($"Saved {fileName}");
+                    Console.WriteLine($"Saved image #{imageIndex} to '{filePath}'");
                     imageIndex++;
                 }
             }
         }
+    }
 
-        Console.WriteLine("Image extraction completed.");
+    // Helper that returns a safe default extension for extracted images.
+    // XImage in the core Aspose.Pdf API does not expose its original format, so we use PNG.
+    private static string GetExtension(XImage img)
+    {
+        return "png";
     }
 }

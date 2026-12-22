@@ -1,9 +1,9 @@
-// Extract Text from First PDF Page
+// Extract Text from First PDF Page to TXT
 //
-// Shows how to load a PDF with Aspose.Pdf, extract plain text from the first page using
-// TextAbsorber, and write the result to a .txt file.
+// Shows how to load a PDF, use TextAbsorber to extract plain text from page 1, and write the result
+// to a .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +14,31 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "output.txt";
+        const string pdfPath = "input.pdf";
+        const string txtPath = "page1.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        using (Document doc = new Document(pdfPath))
         {
-            // Verify that the document has at least one page (pages are 1‑based)
-            if (doc.Pages.Count < 1)
-            {
-                Console.Error.WriteLine("The PDF contains no pages.");
-                return;
-            }
+            // TextAbsorber extracts text; it works on the whole document or a specific page
+            TextAbsorber absorber = new TextAbsorber();
 
-            // Create a TextAbsorber to extract plain text
-            TextAbsorber absorber = new TextAbsorber
-            {
-                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-            };
-
-            // Apply the absorber to the first page
+            // Apply absorber only to page 1 (Aspose.Pdf uses 1‑based indexing)
             doc.Pages[1].Accept(absorber);
 
-            // Retrieve the extracted text (empty string if null)
+            // Retrieve extracted text
             string extractedText = absorber.Text ?? string.Empty;
 
             // Write the text to a .txt file
-            File.WriteAllText(outputTxt, extractedText);
+            File.WriteAllText(txtPath, extractedText);
         }
 
-        Console.WriteLine($"Extracted text from page 1 saved to '{outputTxt}'.");
+        Console.WriteLine($"Text from page 1 saved to '{txtPath}'.");
     }
 }

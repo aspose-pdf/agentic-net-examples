@@ -1,65 +1,67 @@
 // Extract Graphic Element Rectangles from PDF Page to CSV
 //
 // Loads a PDF, uses GraphicsAbsorber to collect graphic elements on page 6, extracts each element's
-// bounding rectangle, and writes the coordinates to a CSV report.
+// rectangle coordinates, and writes them to a CSV report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Vector; // GraphicsAbsorber lives in this namespace
+using Aspose.Pdf.Vector; // GraphicsAbsorber lives here
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string csvReportPath = "graphics_report.csv";
+        const string inputPdf = "input.pdf";
+        const string csvReport = "page6_graphics.csv";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document inside a using block (lifecycle rule)
-        using (Document doc = new Document(inputPdfPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Ensure the document has at least 6 pages (page-indexing-one-based rule)
+            // Ensure the document has at least 6 pages (1‑based indexing)
             if (doc.Pages.Count < 6)
             {
                 Console.Error.WriteLine("Document does not contain page 6.");
                 return;
             }
 
-            // Get page 6 (1‑based indexing)
-            Page pageSix = doc.Pages[6];
+            // Get page 6
+            Page page6 = doc.Pages[6];
 
-            // Use GraphicsAbsorber from Aspose.Pdf.Vector to collect graphic elements on the page
+            // Absorb graphic elements from the page using the Vector API
             using (GraphicsAbsorber graphicsAbsorber = new GraphicsAbsorber())
             {
-                graphicsAbsorber.Visit(pageSix);
+                graphicsAbsorber.Visit(page6); // Page.Accept does not have an overload for GraphicsAbsorber
 
                 // Prepare CSV writer
-                using (StreamWriter writer = new StreamWriter(csvReportPath, false))
+                using (StreamWriter writer = new StreamWriter(csvReport))
                 {
-                    // CSV header
-                    writer.WriteLine("ElementIndex,LLX,LLY,URX,URY");
+                    // Write CSV header
+                    writer.WriteLine("Index,LLX,LLY,URX,URY");
 
                     // Iterate through each graphic element
-                    for (int i = 0; i < graphicsAbsorber.Elements.Count; i++)
+                    int index = 0;
+                    foreach (GraphicElement element in graphicsAbsorber.Elements)
                     {
-                        // Each element is a GraphicElement; its bounding rectangle is Aspose.Pdf.Rectangle
-                        Rectangle rect = graphicsAbsorber.Elements[i].Rectangle;
+                        // Each graphic element exposes a Rectangle (Aspose.Pdf.Rectangle)
+                        Aspose.Pdf.Rectangle rect = element.Rectangle;
 
-                        // Write coordinates to CSV (comma‑separated)
-                        writer.WriteLine($"{i + 1},{rect.LLX},{rect.LLY},{rect.URX},{rect.URY}");
+                        // Write coordinates to CSV
+                        writer.WriteLine($"{index},{rect.LLX},{rect.LLY},{rect.URX},{rect.URY}");
+                        index++;
                     }
                 }
             }
 
-            Console.WriteLine($"Graphics report saved to '{csvReportPath}'.");
+            Console.WriteLine($"Graphics report for page 6 saved to '{csvReport}'.");
         }
     }
 }

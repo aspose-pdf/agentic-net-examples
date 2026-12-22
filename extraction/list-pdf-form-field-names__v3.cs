@@ -1,9 +1,9 @@
 // List PDF Form Field Names
 //
-// Shows how to open a PDF with Aspose.Pdf, access its interactive form, and output the names of all
-// form fields present in the document.
+// Loads a PDF document, accesses its AcroForm, and prints the full hierarchical names of all form
+// fields.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,24 +22,24 @@ class Program
             return;
         }
 
-        // Open the PDF document inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Access the interactive form (if any)
-            Form form = doc.Form;
+            // Access the form (AcroForm) of the document
+            var form = doc.Form;
 
-            // Check whether the document contains any form fields
-            if (form == null || form.Fields == null || form.Fields.Length == 0)
+            // If there are no form fields, inform the user
+            if (form == null || form.Count == 0)
             {
                 Console.WriteLine("No form fields found in the document.");
                 return;
             }
 
-            // Iterate over each field and output its name
-            foreach (Field field in form.Fields)
+            // Iterate over all fields and output their full names
+            foreach (Field field in form)
             {
-                // The Name property holds the identifier of the form field
-                Console.WriteLine(field.Name);
+                // FullName includes the hierarchical name of the field
+                Console.WriteLine(field.FullName);
             }
         }
     }

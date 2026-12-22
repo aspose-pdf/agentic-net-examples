@@ -1,14 +1,14 @@
 // Extract Images from PDF and Save as JPEG
 //
-// Loads a PDF, iterates through each page, extracts embedded images and saves them as JPEG files in
-// an images folder.
+// Loads a PDF with Aspose.Pdf, iterates through each page, extracts all embedded images, and saves
+// them as JPEG files in a designated folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices; // retained for potential future image rendering
 
 class Program
 {
@@ -19,7 +19,7 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
@@ -29,28 +29,27 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(pdfPath))
         {
-            int imageCounter = 1; // simple sequential naming
-
-            // Iterate pages using 1‑based indexing (Aspose.Pdf rule)
-            for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
+            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
+            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
             {
-                Page page = doc.Pages[pageIndex];
+                Page page = doc.Pages[pageNum];
+                int imageIndex = 1;
 
-                // XImageCollection is not a dictionary – iterate directly
+                // Iterate over all images on the current page
                 foreach (XImage img in page.Resources.Images)
                 {
-                    // Build a unique file name for each extracted image
-                    string imagePath = Path.Combine(imagesFolder, $"image_{imageCounter:D4}.jpg");
+                    // Build a unique file name per page and image
+                    string fileName = $"page{pageNum}_img{imageIndex}.jpg";
+                    string outputPath = Path.Combine(imagesFolder, fileName);
 
-                    // XImage.Save expects a Stream, not a file path.
-                    // Write the image data to a FileStream; the original format is preserved.
-                    using (FileStream fs = new FileStream(imagePath, FileMode.Create, FileAccess.Write))
+                    // Save the image as JPEG using XImage.Save(stream, ImageFormat)
+                    using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
                     {
-                        img.Save(fs);
+                        img.Save(fs, ImageFormat.Jpeg);
                     }
 
-                    Console.WriteLine($"Extracted image {imageCounter} to '{imagePath}'");
-                    imageCounter++;
+                    Console.WriteLine($"Saved image: {outputPath}");
+                    imageIndex++;
                 }
             }
         }

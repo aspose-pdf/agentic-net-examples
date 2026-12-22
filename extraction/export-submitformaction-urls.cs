@@ -1,67 +1,60 @@
-// Export SubmitFormAction URLs from PDF Form Fields
+// Export SubmitFormAction URLs from PDF Form Buttons
 //
-// Loads a PDF, iterates over its form fields, extracts the URL from any SubmitFormAction attached
-// to button fields, and writes the collected URLs to a JSON file.
+// Loads a PDF, scans its form fields for button fields that have an OnActivated SubmitFormAction,
+// and writes the field names with their target URLs to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using Aspose.Pdf;
+using Aspose.Pdf.Annotations; // SubmitFormAction lives here
 using Aspose.Pdf.Forms;
-using Aspose.Pdf.Annotations; // required for SubmitFormAction
 
-class Program
+class ExportSubmitFormUrls
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string jsonPath  = "field_urls.json";
+        const string inputPdfPath = "input.pdf";
+        const string outputJsonPath = "submit_actions.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        var urls = new List<string>();
-
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Iterate over all form fields in the document
-            foreach (Field field in doc.Form)
+            // Prepare a list to hold field name and URL pairs
+            var submitActions = new List<object>();
+
+            // Iterate over all form fields (if any)
+            foreach (var field in doc.Form?.Fields ?? Enumerable.Empty<Field>())
             {
-                // Only button fields can have an OnActivated action
+                // Only ButtonField (and its subclasses) expose the OnActivated property.
                 if (field is ButtonField button && button.OnActivated is SubmitFormAction submitAction)
                 {
-                    // The Url property type varies between Aspose.Pdf versions:
-                    //   * Newer versions: string
-                    //   * Older versions: FileSpecification
-                    // To handle both safely, cast to object first and then pattern‑match.
-                    object urlObj = submitAction.Url;
-                    if (urlObj is string urlString)
+                    submitActions.Add(new
                     {
-                        if (!string.IsNullOrEmpty(urlString))
-                            urls.Add(urlString);
-                    }
-                    else if (urlObj is FileSpecification fileSpec)
-                    {
-                        // For FileSpecification we use the Name property which holds the original URL or file name.
-                        string extracted = fileSpec.Name;
-                        if (!string.IsNullOrEmpty(extracted))
-                            urls.Add(extracted);
-                    }
+                        FieldName = button.FullName,
+                        Url = submitAction.Url
+                    });
                 }
             }
+
+            // Serialize the collected data to pretty‑printed JSON
+            var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+            string json = JsonSerializer.Serialize(submitActions, jsonOptions);
+
+            // Write the JSON to the output file
+            File.WriteAllText(outputJsonPath, json);
         }
 
-        // Serialize the list of URLs to a pretty‑printed JSON file
-        string json = JsonSerializer.Serialize(urls, new JsonSerializerOptions { WriteIndented = true });
-        File.WriteAllText(jsonPath, json);
-
-        Console.WriteLine($"Exported {urls.Count} URL(s) to '{jsonPath}'.");
+        Console.WriteLine($"Export completed. JSON saved to '{outputJsonPath}'.");
     }
 }

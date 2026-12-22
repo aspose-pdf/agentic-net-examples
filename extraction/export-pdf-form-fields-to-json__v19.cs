@@ -1,59 +1,94 @@
 // Export PDF Form Fields to Indented JSON
 //
-// Loads a PDF document, iterates through all form fields, and writes their name, type, and value to
-// a formatted JSON file with indentation enabled.
+// Loads a PDF document, extracts all form field names, types, and values, and writes them to a
+// formatted JSON file using Aspose.Pdf and System.Text.Json.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
-using System.Text.Json;
 
 class Program
 {
+    // DTO with nullable properties to satisfy non‑nullable warnings
+    private class FormFieldInfo
+    {
+        public string? Name { get; set; }
+        public string? FieldType { get; set; }
+        public string? Value { get; set; }
+    }
+
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "form_fields.json";
+        const string inputPdfPath = "input.pdf";
+        const string outputJsonPath = "form_fields.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Error: File not found – {inputPdfPath}");
             return;
         }
 
-        try
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Ensure the Document is disposed properly
-            using (Document doc = new Document(inputPath))
+            // Guard against missing or empty form collections
+            if (pdfDoc.Form == null || pdfDoc.Form.Fields == null || pdfDoc.Form.Fields.Length == 0)
             {
-                var fieldList = new List<object>();
-
-                // Iterate over all form fields in the PDF
-                foreach (Field field in doc.Form)
-                {
-                    string name = field.FullName;
-                    string type = field.GetType().Name;
-                    string value = field.Value?.ToString() ?? string.Empty;
-
-                    fieldList.Add(new { Name = name, Type = type, Value = value });
-                }
-
-                // Serialize to JSON with indentation
-                JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-                string json = JsonSerializer.Serialize(fieldList, jsonOptions);
-
-                // Write JSON to file
-                File.WriteAllText(outputPath, json);
-                Console.WriteLine($"Form fields exported to '{outputPath}'.");
+                Console.WriteLine("No form fields found in the PDF.");
+                return;
             }
+
+            List<FormFieldInfo> fieldsInfo = new List<FormFieldInfo>();
+
+            foreach (Field field in pdfDoc.Form.Fields)
+            {
+                string fieldType = field.GetType().Name;
+                string value = GetFieldValue(field);
+
+                fieldsInfo.Add(new FormFieldInfo
+                {
+                    Name = field.FullName,
+                    FieldType = fieldType,
+                    Value = value
+                });
+            }
+
+            var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+            string json = JsonSerializer.Serialize(fieldsInfo, jsonOptions);
+            File.WriteAllText(outputJsonPath, json);
+            Console.WriteLine($"Form fields exported to '{outputJsonPath}'.");
         }
-        catch (Exception ex)
+    }
+
+    // Centralised extraction of a field's string representation
+    private static string GetFieldValue(Field field) => field switch
+    {
+        TextBoxField txt => txt.Value ?? string.Empty,
+        CheckboxField chk => chk.Checked ? "Checked" : "Unchecked",
+        RadioButtonField rad => GetRadioButtonValue(rad),
+        ListBoxField lst => lst.SelectedItems != null ? string.Join(", ", lst.SelectedItems) : string.Empty,
+        ComboBoxField cmb => cmb.Value ?? string.Empty,
+        SignatureField sig => sig.Value?.ToString() ?? string.Empty,
+        _ => string.Empty
+    };
+
+    // Helper for RadioButtonField – returns the option name if available
+    private static string GetRadioButtonValue(RadioButtonField radio)
+    {
+        // Selected is 1‑based; 0 means nothing selected
+        if (radio.Selected <= 0 || radio.Options == null)
+            return string.Empty;
+
+        foreach (var opt in radio.Options)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            if (opt.Index == radio.Selected)
+                return opt.Name ?? string.Empty;
         }
+        // Fallback to the numeric index when the name cannot be resolved
+        return radio.Selected.ToString();
     }
 }

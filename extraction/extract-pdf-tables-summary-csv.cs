@@ -1,9 +1,9 @@
-// Extract PDF Tables and Generate Summary CSV
+// Extract Tables from PDF and Summarize to CSV
 //
-// Demonstrates loading a PDF with Aspose.Pdf, using TableAbsorber to detect tables on each page,
-// counting the cells, and writing a CSV file that lists table index, page number, and cell count.
+// Loads a PDF, uses Aspose.Pdf's TableAbsorber to detect tables, counts the cells in each table,
+// and writes a CSV file containing table index, page number, and cell count.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,55 +14,50 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string csvPath   = "tables_summary.csv";
+        const string inputPdf = "input.pdf";
+        const string outputCsv = "tables_summary.csv";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         try
         {
-            // Load PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdf))
             {
+                // Extract tables from the whole document
+                TableAbsorber absorber = new TableAbsorber();
+                absorber.Visit(doc); // populate absorber.TableList
+
                 // Create CSV file and write header
-                using (StreamWriter writer = new StreamWriter(csvPath, false))
+                using (StreamWriter writer = new StreamWriter(outputCsv))
                 {
                     writer.WriteLine("TableIndex,PageNumber,CellCount");
 
-                    int tableIndex = 0;
-
-                    // Pages are 1‑based in Aspose.Pdf
-                    for (int i = 1; i <= doc.Pages.Count; i++)
+                    int tableIndex = 1;
+                    // Iterate over each detected table
+                    foreach (AbsorbedTable table in absorber.TableList)
                     {
-                        Page page = doc.Pages[i];
+                        int pageNumber = table.PageNum; // Correct property name
+                        int cellCount = 0;
 
-                        // Extract tables from the current page
-                        TableAbsorber absorber = new TableAbsorber();
-                        absorber.Visit(page);
-
-                        // Iterate over all tables found on this page
-                        foreach (var absorbedTable in absorber.TableList)
+                        // Count cells in all rows of the table
+                        foreach (var row in table.RowList)
                         {
-                            tableIndex++;
-
-                            // Count cells: sum of cells in each row
-                            int cellCount = 0;
-                            foreach (var row in absorbedTable.RowList)
-                            {
-                                cellCount += row.CellList.Count;
-                            }
-
-                            writer.WriteLine($"{tableIndex},{i},{cellCount}");
+                            cellCount += row.CellList.Count;
                         }
+
+                        // Write summary line for the current table
+                        writer.WriteLine($"{tableIndex},{pageNumber},{cellCount}");
+                        tableIndex++;
                     }
                 }
-            }
 
-            Console.WriteLine($"Table summary CSV saved to '{csvPath}'.");
+                Console.WriteLine($"Table summary CSV saved to '{outputCsv}'.");
+            }
         }
         catch (Exception ex)
         {

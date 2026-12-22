@@ -1,44 +1,24 @@
-// Extract Graphic Element Info from PDF Page
+// Extract Graphic Elements from PDF Page to JSON
 //
-// Demonstrates how to use Aspose.Pdf to retrieve the operators, bounding rectangle, and position of
-// a vector graphic element on a specific PDF page and serialize the data to JSON.
+// Demonstrates how to use Aspose.Pdf to collect vector graphic elements from page 5 of a PDF,
+// retrieve their operators, bounding rectangle and position, and serialize the data to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Vector; // for GraphicsAbsorber and GraphicElement
-
-class GraphicInfo
-{
-    public List<string> Operators { get; set; } = new();
-    public RectangleDto Rectangle { get; set; } = new();
-    public PointDto Position { get; set; } = new();
-}
-
-class RectangleDto
-{
-    public double LLX { get; set; }
-    public double LLY { get; set; }
-    public double URX { get; set; }
-    public double URY { get; set; }
-}
-
-class PointDto
-{
-    public double X { get; set; }
-    public double Y { get; set; }
-}
+using Aspose.Pdf.Operators; // operator types used by GraphicElement
+using Aspose.Pdf.Vector;   // GraphicsAbsorber and GraphicElement live here
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputJson = "graphic_info.json";
+        const string outputPath = "output.json";
 
         if (!File.Exists(inputPath))
         {
@@ -46,59 +26,62 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Load the document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Pages are 1‑based; retrieve page 5
-            Page page = doc.Pages[5];
-
-            // Use GraphicsAbsorber to obtain vector graphic elements on the page
-            GraphicsAbsorber absorber = new GraphicsAbsorber();
-            absorber.Visit(page);
-
-            if (absorber.Elements.Count == 0)
+            // Ensure the document has at least 5 pages (Aspose.Pdf pages are 1‑based)
+            if (doc.Pages.Count < 5)
             {
-                Console.Error.WriteLine("No GraphicElement found on page 5.");
+                Console.Error.WriteLine("The document has fewer than 5 pages.");
                 return;
             }
 
-            // Take the first graphic element
-            GraphicElement graphic = absorber.Elements[0];
+            Page page = doc.Pages[5];
 
-            // Extract operators as strings (Operator objects implement ToString())
-            var ops = new List<string>();
-            foreach (var op in graphic.Operators)
-                ops.Add(op.ToString());
-
-            // Extract rectangle and position (fully qualified types)
-            Aspose.Pdf.Rectangle rect = graphic.Rectangle;
-            Aspose.Pdf.Point pos = graphic.Position;
-
-            // Prepare DTO for JSON serialization
-            GraphicInfo info = new GraphicInfo
+            // Use GraphicsAbsorber (in Aspose.Pdf.Vector) to collect vector graphic elements
+            var graphicInfoList = new List<object>();
+            using (var absorber = new GraphicsAbsorber())
             {
-                Operators = ops,
-                Rectangle = new RectangleDto
+                absorber.Visit(page); // extracts all GraphicElement objects on the page
+
+                foreach (GraphicElement element in absorber.Elements)
                 {
-                    LLX = rect.LLX,
-                    LLY = rect.LLY,
-                    URX = rect.URX,
-                    URY = rect.URY
-                },
-                Position = new PointDto
-                {
-                    X = pos.X,
-                    Y = pos.Y
+                    // Extract operator type names
+                    var operatorNames = new List<string>();
+                    foreach (var op in element.Operators)
+                    {
+                        operatorNames.Add(op.GetType().Name);
+                    }
+
+                    // Rectangle and Position are part of the core Aspose.Pdf model
+                    Aspose.Pdf.Rectangle rect = element.Rectangle;
+                    Aspose.Pdf.Point pos = element.Position;
+
+                    var graphicInfo = new
+                    {
+                        Operators = operatorNames,
+                        Rectangle = new
+                        {
+                            LLX = rect.LLX,
+                            LLY = rect.LLY,
+                            URX = rect.URX,
+                            URY = rect.URY
+                        },
+                        Position = new
+                        {
+                            X = pos.X,
+                            Y = pos.Y
+                        }
+                    };
+
+                    graphicInfoList.Add(graphicInfo);
                 }
-            };
+            }
 
-            // Serialize to indented JSON
-            string json = JsonSerializer.Serialize(info, new JsonSerializerOptions { WriteIndented = true });
-
-            // Write JSON to file
-            File.WriteAllText(outputJson, json);
-
-            Console.WriteLine($"Graphic element information saved to '{outputJson}'.");
+            // Serialize the collected data to indented JSON
+            string json = JsonSerializer.Serialize(graphicInfoList, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(outputPath, json);
+            Console.WriteLine($"Graphic element data saved to '{outputPath}'.");
         }
     }
 }

@@ -1,9 +1,7 @@
-// Extract Raw Text from a Specific PDF Page
+// Load PDF, process page 20 with TextDevice in Raw mode, extract raw page content, and save to
+// output.txt.
 //
-// Loads a PDF, verifies that page 20 exists, extracts the raw text content of that page using
-// Aspose.Pdf's TextAbsorber with Raw formatting, and writes the result to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,41 +21,28 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Aspose.Pdf.Document doc = new Aspose.Pdf.Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // Ensure the document has at least 20 pages (Aspose.Pdf uses 1‑based indexing)
+            if (doc.Pages.Count < 20)
             {
-                // Verify that page 20 exists (Aspose.Pdf uses 1‑based indexing)
-                if (doc.Pages.Count < 20)
-                {
-                    Console.Error.WriteLine("The document contains fewer than 20 pages.");
-                    return;
-                }
-
-                Page page = doc.Pages[20];
-
-                // Configure extraction options to retrieve raw content
-                TextExtractionOptions extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Raw);
-
-                // Use TextAbsorber (core API) instead of the removed TextDevice class
-                TextAbsorber absorber = new TextAbsorber
-                {
-                    ExtractionOptions = extractionOptions
-                };
-
-                // Process the specific page
-                absorber.Visit(page);
-
-                // Save the raw text to a file
-                File.WriteAllText(outputPath, absorber.Text);
+                Console.Error.WriteLine("The document does not contain page 20.");
+                return;
             }
 
-            Console.WriteLine($"Raw content of page 20 saved to '{outputPath}'.");
+            // Configure TextAbsorber to extract raw page content
+            Aspose.Pdf.Text.TextAbsorber absorber = new Aspose.Pdf.Text.TextAbsorber();
+            absorber.ExtractionOptions = new Aspose.Pdf.Text.TextExtractionOptions(
+                Aspose.Pdf.Text.TextExtractionOptions.TextFormattingMode.Raw);
+
+            // Apply the absorber to page 20 only
+            doc.Pages[20].Accept(absorber);
+
+            // Write the extracted raw content to a text file
+            File.WriteAllText(outputPath, absorber.Text);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Raw content of page 20 saved to '{outputPath}'.");
     }
 }

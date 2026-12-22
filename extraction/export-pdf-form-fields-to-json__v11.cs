@@ -1,9 +1,9 @@
 // Export PDF Form Fields to JSON
 //
-// Loads a PDF document, iterates over its form fields, and writes each field's partial name and
+// Loads a PDF document, iterates through all form fields, and writes each field's partial name and
 // value to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,37 +16,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "FormD.pdf";
-        const string outputPath = "FormD_fields.json";
+        const string pdfPath = "FormD.pdf";
+        const string jsonPath = "FormD_fields.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for proper disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF and ensure deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // Collect field names and values
-            var fields = new Dictionary<string, string>();
+            // Prepare a list to hold field name/value pairs
+            var fields = new List<Dictionary<string, string>>();
 
-            // Iterate over all form fields in the document
-            foreach (Field field in doc.Form)
+            // Enumerate all form fields via the Form.Fields collection
+            foreach (Field field in doc.Form.Fields)
             {
+                // Field implements Aspose.Pdf.Forms.Field; retrieve PartialName and Value
                 string name = field.PartialName ?? string.Empty;
                 string value = field.Value?.ToString() ?? string.Empty;
-                fields[name] = value;
+
+                fields.Add(new Dictionary<string, string>
+                {
+                    { "PartialName", name },
+                    { "Value", value }
+                });
             }
 
-            // Serialize the dictionary to JSON with indentation
-            JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(fields, options);
+            // Serialize the list to JSON with indentation for readability
+            var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+            string json = JsonSerializer.Serialize(fields, jsonOptions);
 
-            // Write the JSON output to a file
-            File.WriteAllText(outputPath, json);
+            // Write JSON to the output file
+            File.WriteAllText(jsonPath, json);
         }
 
-        Console.WriteLine($"Form fields exported to '{outputPath}'.");
+        Console.WriteLine($"Form fields exported to '{jsonPath}'.");
     }
 }

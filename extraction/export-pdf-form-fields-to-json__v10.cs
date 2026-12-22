@@ -1,62 +1,53 @@
-// Export PDF Form Fields to JSON
+// Load FormC.pdf, enumerate Document.Form fields, and export all PartialName and Value pairs to
+// FormC_fields.json.
 //
-// Loads a PDF document, iterates through all form fields, and writes each field's partial name and
-// value to a JSON file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "FormC.pdf";
-        const string outputPath = "FormC_fields.json";
+        const string pdfPath = "FormC.pdf";
+        const string jsonPath = "FormC_fields.json";
 
-        if (!File.Exists(inputPath))
+        // Verify the PDF exists before proceeding
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Prepare a collection to hold PartialName/Value pairs
+        var fieldData = new List<Dictionary<string, string>>();
+
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // Prepare a list to hold field name/value pairs
-            var fields = new List<Dictionary<string, string>>();
-
             // Enumerate all form fields in the document
-            foreach (var item in doc.Form)
+            foreach (var field in doc.Form.Fields)
             {
-                // The collection returns objects of type Field (abstract) – cast safely
-                var field = item as Field;
-                if (field == null) continue;
-
-                // Some fields may have null values; handle gracefully
-                string value = field.Value?.ToString() ?? string.Empty;
-
-                // Store the partial name and its value
-                fields.Add(new Dictionary<string, string>
+                var entry = new Dictionary<string, string>
                 {
-                    { "PartialName", field.PartialName },
-                    { "Value", value }
-                });
+                    ["PartialName"] = field.PartialName,
+                    // Convert the field value to string; handle nulls gracefully
+                    ["Value"] = field.Value?.ToString() ?? string.Empty
+                };
+                fieldData.Add(entry);
             }
-
-            // Serialize the list to JSON with indentation for readability
-            var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(fields, jsonOptions);
-
-            // Write JSON to the output file
-            File.WriteAllText(outputPath, json);
         }
 
-        Console.WriteLine($"Form fields exported to '{outputPath}'.");
+        // Serialize the collection to pretty‑printed JSON
+        JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+        string json = JsonSerializer.Serialize(fieldData, jsonOptions);
+
+        // Write the JSON to the output file
+        File.WriteAllText(jsonPath, json);
+        Console.WriteLine($"Exported {fieldData.Count} form fields to '{jsonPath}'.");
     }
 }

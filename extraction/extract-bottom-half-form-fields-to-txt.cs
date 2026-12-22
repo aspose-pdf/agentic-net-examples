@@ -1,9 +1,9 @@
 // Extract Bottom-Half Form Field Values to Text File
 //
-// The example opens a PDF, identifies form fields that are completely located in the bottom half of
-// each page, and writes their names and values to a TXT file.
+// The example loads a PDF, iterates through its pages and form fields, and writes the values of
+// fields located in the lower half of each page to a TXT file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,62 +14,44 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "fields_bottom_half.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "fields_bottom.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Open the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        using (Document doc = new Document(inputPath))
+        using (StreamWriter writer = new StreamWriter(outputPath))
         {
-            // Prepare a writer for the output text file
-            using (StreamWriter writer = new StreamWriter(outputTxt, false))
+            // Iterate through all pages (1‑based indexing)
+            for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
             {
-                // Iterate over all pages (1‑based indexing)
-                for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
+                Page page = doc.Pages[pageIndex];
+                // Height of the page (upper‑right Y coordinate of MediaBox)
+                double pageHeight = page.MediaBox?.URY ?? 0;
+
+                // Examine each form field on the document
+                foreach (Field field in doc.Form.Fields)
                 {
-                    Page page = doc.Pages[pageIndex];
+                    // The field's page is given by PageIndex (0‑based). Convert to 1‑based for comparison.
+                    if (field.PageIndex + 1 != pageIndex) continue;
 
-                    // Determine page dimensions
-                    double pageWidth = page.PageInfo.Width;
-                    double pageHeight = page.PageInfo.Height;
+                    // Rectangle of the field
+                    Aspose.Pdf.Rectangle rect = field.Rect;
 
-                    // Define the bottom‑half rectangle (origin is bottom‑left)
-                    Rectangle bottomHalf = new Rectangle(
-                        llx: 0,
-                        lly: 0,
-                        urx: pageWidth,
-                        ury: pageHeight / 2);
-
-                    // Iterate over all form fields in the document
-                    foreach (Field field in doc.Form.Fields)
+                    // Bottom‑half check: lower‑left Y coordinate is below half the page height
+                    if (rect != null && rect.LLY < pageHeight / 2)
                     {
-                        // The Field class exposes the zero‑based PageIndex property.
-                        // Convert it to 1‑based to compare with the current pageIndex.
-                        if (field.PageIndex + 1 != pageIndex)
-                            continue;
-
-                        // Check if the field lies completely within the bottom half
-                        Rectangle fieldRect = field.Rect;
-                        bool insideBottomHalf = fieldRect.LLY >= bottomHalf.LLY &&
-                                                fieldRect.URY <= bottomHalf.URY;
-
-                        if (insideBottomHalf)
-                        {
-                            // Retrieve the field's value as a string (handles different field types)
-                            string value = field.Value?.ToString() ?? string.Empty;
-                            // Write a line: PageNumber, FieldName, Value
-                            writer.WriteLine($"Page {pageIndex}, Field \"{field.FullName}\": {value}");
-                        }
+                        string value = field.Value?.ToString() ?? string.Empty;
+                        writer.WriteLine($"Page {pageIndex}, Field '{field.FullName}': {value}");
                     }
                 }
             }
         }
 
-        Console.WriteLine($"Field values from bottom half saved to '{outputTxt}'.");
+        Console.WriteLine($"Field values from bottom half saved to '{outputPath}'.");
     }
 }

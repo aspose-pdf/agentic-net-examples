@@ -1,55 +1,61 @@
 // Count Total Cells in PDF Tables
 //
-// Demonstrates extracting tables from a PDF with Aspose.Pdf's TableAbsorber, counting all cells
-// across the tables, and saving the total to a text file.
+// Demonstrates how to traverse a tagged PDF's structure tree with Aspose.Pdf to locate all table
+// elements and sum the number of header and data cells, then write the total to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Tagged;
+using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "TotalCellCount.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "TotalCellCount.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
+        int totalCellCount = 0;
+
         // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        using (Document doc = new Document(inputPdfPath))
         {
-            // TableAbsorber extracts tables from the document
-            TableAbsorber absorber = new TableAbsorber();
-
-            // Visit the document (or each page) to populate TableList
-            absorber.Visit(doc);
-
-            int totalCellCount = 0;
-
-            // Iterate over each extracted table
-            foreach (var table in absorber.TableList)
+            // Tagged PDFs contain a structure tree that can be traversed.
+            // The Document.IsTagged property does not exist; use TaggedContent null‑check instead.
+            if (doc.TaggedContent != null)
             {
-                // Iterate over each row in the table
-                foreach (var row in table.RowList)
+                ITaggedContent taggedContent = doc.TaggedContent;
+                StructureElement root = taggedContent.RootElement;
+
+                // Find all Table elements recursively
+                var tables = root.FindElements<TableElement>(true);
+                foreach (TableElement table in tables)
                 {
-                    // CellList contains the cells of the current row
-                    totalCellCount += row.CellList.Count;
+                    // Count header cells (TH) and data cells (TD) within each table
+                    int thCount = table.FindElements<TableTHElement>(true).Count;
+                    int tdCount = table.FindElements<TableTDElement>(true).Count;
+                    totalCellCount += thCount + tdCount;
                 }
             }
-
-            // Write the total cell count to the text file
-            File.WriteAllText(outputTxt, totalCellCount.ToString());
-
-            Console.WriteLine($"Total cells across all tables: {totalCellCount}");
-            Console.WriteLine($"Result saved to '{outputTxt}'.");
+            else
+            {
+                // If the document is not tagged, no structured tables are available
+                totalCellCount = 0;
+            }
         }
+
+        // Write the total cell count to a text file
+        File.WriteAllText(outputTxtPath, totalCellCount.ToString());
+        Console.WriteLine($"Total cells across all tables: {totalCellCount}");
+        Console.WriteLine($"Result saved to '{outputTxtPath}'.");
     }
 }

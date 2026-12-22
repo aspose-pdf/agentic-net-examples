@@ -1,12 +1,13 @@
 // Export Empty PDF Form Fields to Text File
 //
-// The example opens a PDF, checks its form fields, and writes the names of fields that have no
-// value (null or empty) to a text file for review.
+// Loads a PDF, scans all form fields, collects those whose Value is empty or null, and writes the
+// field names to a TXT file for review.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
 
@@ -14,47 +15,40 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "empty_fields.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "empty_fields.txt";
 
-        // Verify input PDF exists
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Document disposal with using (lifecycle rule)
-            using (Document doc = new Document(inputPdf))
+            // Load PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Check if the PDF contains a form with fields
-                if (doc.Form == null || doc.Form.Count == 0)
-                {
-                    Console.WriteLine("No form fields found in the PDF.");
-                    return;
-                }
+                List<string> emptyFieldNames = new List<string>();
 
-                // Create/overwrite the output TXT file
-                using (StreamWriter writer = new StreamWriter(outputTxt, false))
+                // Iterate over all form fields in the document
+                foreach (Field field in doc.Form)
                 {
-                    // Iterate over all form fields using the Forms API
-                    foreach (Field field in doc.Form.Fields)
+                    // Some fields may have null Value; treat null as empty string
+                    string value = field.Value?.ToString() ?? string.Empty;
+
+                    if (string.IsNullOrEmpty(value))
                     {
-                        // Field value may be null; treat null or empty as "empty"
-                        string value = field.Value?.ToString() ?? string.Empty;
-
-                        if (string.IsNullOrEmpty(value))
-                        {
-                            // Write the field's full name (or name if full name is unavailable) to the TXT file
-                            writer.WriteLine(field.FullName ?? field.Name);
-                        }
+                        // Use field.Name as identifier; FullName may be null for some field types
+                        emptyFieldNames.Add(field.Name);
                     }
                 }
 
-                Console.WriteLine($"Empty form fields exported to '{outputTxt}'.");
+                // Write the list of empty field names to a text file
+                File.WriteAllLines(outputPath, emptyFieldNames);
             }
+
+            Console.WriteLine($"Empty fields exported to '{outputPath}'.");
         }
         catch (Exception ex)
         {

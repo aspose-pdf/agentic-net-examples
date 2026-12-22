@@ -1,9 +1,9 @@
 // Extract Unique Font Names from PDF
 //
-// Shows how to load a PDF with Aspose.Pdf, retrieve all fonts, collect distinct font names
-// (case‑insensitive), and write them to a plain‑text file.
+// Loads a PDF document, gathers all distinct font names used in the file, and writes them to a
+// plain‑text file. Demonstrates basic use of Aspose.Pdf to inspect document fonts.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,26 +20,27 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
+            // Load the PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Retrieve all fonts used in the PDF via FontUtilities
-                Font[] fonts = doc.FontUtilities.GetAllFonts();
-
                 // Collect unique font names (case‑insensitive)
                 HashSet<string> uniqueFonts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                foreach (var font in fonts)
+
+                // Document.FontUtilities.GetAllFonts() returns an array of Aspose.Pdf.Text.Font objects
+                Font[] fonts = doc.FontUtilities.GetAllFonts();
+                foreach (Font font in fonts)
                 {
                     if (!string.IsNullOrEmpty(font.FontName))
                         uniqueFonts.Add(font.FontName);
                 }
 
-                // Write each unique font name to a plain‑text file, one per line
+                // Write the distinct font names to a plain‑text file
                 File.WriteAllLines(outputPath, uniqueFonts);
             }
 

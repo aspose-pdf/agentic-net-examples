@@ -1,9 +1,9 @@
-// Adjust Font Size of Text Fragments on a PDF Page and Extract Text
+// Adjust Font Size of PDF Text Fragments and Extract Text
 //
-// Loads a PDF, uses TextFragmentAbsorber to capture text fragments on page 9, reduces each
-// fragment's font size by 20 %, and writes the concatenated adjusted text to a plain‑text file.
+// The example loads a PDF, uses a TextFragmentAbsorber to capture text on page 9, reduces each
+// fragment's font size by 20 %, and writes the resulting text to a .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,51 +14,49 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "output.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Verify that page 9 exists (Aspose.Pdf uses 1‑based indexing)
+            // Ensure the document has at least 9 pages (Aspose.Pdf uses 1‑based indexing)
             if (doc.Pages.Count < 9)
             {
-                Console.Error.WriteLine("The document contains fewer than 9 pages.");
+                Console.Error.WriteLine("The document does not contain page 9.");
                 return;
             }
 
-            // Create a TextFragmentAbsorber to capture fragments with formatting information
+            // Create a TextFragmentAbsorber to capture text fragments on page 9
             TextFragmentAbsorber absorber = new TextFragmentAbsorber();
 
-            // Extract fragments from page 9
+            // Accept the absorber only on page 9
             doc.Pages[9].Accept(absorber);
 
-            // Reduce each fragment's font size by 20%
+            // Adjust each fragment's font size by reducing it to 80% of its original value
             foreach (TextFragment fragment in absorber.TextFragments)
             {
-                if (fragment.TextState != null && fragment.TextState.FontSize > 0)
-                {
-                    // FontSize is a float; use a float literal to avoid double‑to‑float conversion error
-                    fragment.TextState.FontSize = fragment.TextState.FontSize * 0.8f;
-                }
+                // FontSize is a float; use a float literal for the multiplier
+                fragment.TextState.FontSize = fragment.TextState.FontSize * 0.8f;
             }
 
-            // Concatenate the adjusted text
-            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            // Concatenate the adjusted text from all fragments
+            string adjustedText = string.Empty;
             foreach (TextFragment fragment in absorber.TextFragments)
             {
-                sb.Append(fragment.Text);
+                adjustedText += fragment.Text;
             }
 
-            // Write the result to a plain‑text file
-            File.WriteAllText(outputPath, sb.ToString());
+            // Write the adjusted text to the output file
+            File.WriteAllText(outputTxtPath, adjustedText);
         }
 
-        Console.WriteLine($"Adjusted text saved to '{outputPath}'.");
+        Console.WriteLine($"Adjusted text saved to '{outputTxtPath}'.");
     }
 }

@@ -1,9 +1,10 @@
-// Extract Graphic Element Positions from PDF Page 12
+// Extract Graphic Element Positions from PDF Page
 //
-// Demonstrates applying GraphicsAbsorber to a specific PDF page, retrieving each graphic element's
-// bounding rectangle, and saving an ID‑to‑position map as JSON.
+// Demonstrates how to apply Aspose.Pdf's GraphicsAbsorber to page 12 of a PDF, retrieve each
+// graphic element's bounding rectangle, and output a JSON map of element identifiers to their
+// positions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
@@ -17,7 +18,7 @@ class Program
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
-        const string outputJsonPath = "page12_graphics.json";
+        const string outputJsonPath = "graphics_positions.json";
 
         if (!File.Exists(inputPdfPath))
         {
@@ -38,44 +39,48 @@ class Program
             // Get page 12
             Page page12 = doc.Pages[12];
 
-            // Apply GraphicsAbsorber to collect all graphic objects on the page
+            // Apply GraphicsAbsorber to extract graphic objects (Vector API)
             using (GraphicsAbsorber absorber = new GraphicsAbsorber())
             {
-                // GraphicsAbsorber does not have an overload for Page.Accept; use Visit()
-                absorber.Visit(page12);
+                absorber.Visit(page12); // Page.Accept does not support GraphicsAbsorber; use Visit
 
                 // Prepare a dictionary to hold ID → position mapping
-                var idToPosition = new Dictionary<string, object>();
+                var idToPosition = new Dictionary<string, PositionInfo>();
 
-                int index = 0;
+                // Iterate over each extracted graphic element
                 foreach (GraphicElement element in absorber.Elements)
                 {
-                    // Bounds are provided via the Rectangle property
-                    Rectangle rect = element.Rectangle;
+                    // GraphicElement does not expose an Id property. Use a deterministic fallback identifier.
+                    // Here we combine the element's type name with its hash code to get a reasonably unique key.
+                    string id = $"{element.GetType().Name}_{element.GetHashCode()}";
+                    Aspose.Pdf.Rectangle bounds = element.Rectangle;
 
-                    var position = new
+                    idToPosition[id] = new PositionInfo
                     {
-                        llx = rect.LLX,
-                        lly = rect.LLY,
-                        urx = rect.URX,
-                        ury = rect.URY
+                        Llx = bounds.LLX,
+                        Lly = bounds.LLY,
+                        Urx = bounds.URX,
+                        Ury = bounds.URY
                     };
-
-                    // GraphicElement does not expose an Id property. Use a stable identifier.
-                    // Here we combine the element's hash code with the loop index to minimise collisions.
-                    string key = element.GetHashCode().ToString() + "_" + index;
-                    idToPosition[key] = position;
-                    index++;
                 }
 
                 // Serialize the dictionary to pretty‑printed JSON
-                string json = JsonSerializer.Serialize(idToPosition, new JsonSerializerOptions { WriteIndented = true });
+                JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+                string json = JsonSerializer.Serialize(idToPosition, jsonOptions);
 
                 // Write JSON to the output file
                 File.WriteAllText(outputJsonPath, json);
+                Console.WriteLine($"Graphics positions saved to '{outputJsonPath}'.");
             }
-
-            Console.WriteLine($"Graphics positions from page 12 have been saved to '{outputJsonPath}'.");
         }
+    }
+
+    // Simple POCO representing rectangle coordinates
+    private class PositionInfo
+    {
+        public double Llx { get; set; }
+        public double Lly { get; set; }
+        public double Urx { get; set; }
+        public double Ury { get; set; }
     }
 }

@@ -1,9 +1,9 @@
-// Extract PDF Vector Elements as Individual SVG Files
+// Extract Vector Elements from PDF Page as SVG Files
 //
-// Demonstrates how to use GraphicsAbsorber to collect vector graphics from the first page of a PDF
-// and save each element as a separate SVG file.
+// Demonstrates using GraphicsAbsorber to collect vector graphics from the first page of a PDF and
+// save each element as an individual SVG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,64 +14,57 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "GraphicsSvg";
+        const string inputPath = "input.pdf";
+        const string outputDir = "Page1Elements";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
         // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (var doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdf))
+            // Aspose.Pdf uses 1‑based page indexing
+            if (doc.Pages.Count < 1)
             {
-                if (doc.Pages.Count < 1)
-                {
-                    Console.Error.WriteLine("Document contains no pages.");
-                    return;
-                }
-
-                // Get the first page (pages are 1‑based)
-                Page page = doc.Pages[1];
-
-                // GraphicsAbsorber lives in Aspose.Pdf.Vector and implements IDisposable
-                using (GraphicsAbsorber absorber = new GraphicsAbsorber())
-                {
-                    // Collect vector graphics from the page
-                    absorber.Visit(page);
-
-                    int elementIndex = 1;
-                    foreach (GraphicElement element in absorber.Elements)
-                    {
-                        string svgPath = Path.Combine(outputDir, $"element_{elementIndex}.svg");
-
-                        // SaveToSvg uses GDI+ internally, so it works only on Windows.
-                        if (OperatingSystem.IsWindows())
-                        {
-                            element.SaveToSvg(svgPath);
-                            Console.WriteLine($"Saved SVG #{elementIndex} to '{svgPath}'");
-                        }
-                        else
-                        {
-                            Console.WriteLine($"Skipping SVG export for element #{elementIndex} – not running on Windows.");
-                        }
-
-                        elementIndex++;
-                    }
-                }
+                Console.Error.WriteLine("The document does not contain any pages.");
+                return;
             }
 
-            Console.WriteLine("All vector elements have been processed.");
+            Page page = doc.Pages[1];
+
+            // Vector graphics extraction lives in Aspose.Pdf.Vector
+            using (var absorber = new GraphicsAbsorber())
+            {
+                // Page.Accept does not have an overload for GraphicsAbsorber – use Visit()
+                absorber.Visit(page);
+
+                int elementIndex = 1;
+                foreach (GraphicElement element in absorber.Elements)
+                {
+                    string elementPath = Path.Combine(outputDir, $"element_{elementIndex}.svg");
+
+                    // SVG export uses GDI and is only supported on Windows platforms
+                    if (OperatingSystem.IsWindows())
+                    {
+                        element.SaveToSvg(elementPath);
+                        Console.WriteLine($"Saved element {elementIndex} to '{elementPath}'");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Skipping element {elementIndex}: SVG export is only supported on Windows.");
+                    }
+
+                    elementIndex++;
+                }
+            }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine("Processing completed.");
     }
 }

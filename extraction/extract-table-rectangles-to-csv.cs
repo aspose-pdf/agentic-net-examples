@@ -1,9 +1,6 @@
-// Extract Table Rectangles to CSV
+// Save the rectangle coordinates of each extracted table to a CSV file named TableRectangles.csv.
 //
-// Shows how to use Aspose.Pdf's TableAbsorber to detect tables in a PDF and write each table's
-// bounding rectangle coordinates (LLX, LLY, URX, URY) along with the page number to a CSV file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,40 +16,40 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
         // Open the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPdfPath))
         {
-            // Prepare the CSV file (overwrite if it exists)
+            // Prepare CSV file (overwrite if exists)
             using (StreamWriter csvWriter = new StreamWriter(csvPath, false))
             {
                 // Write CSV header
-                csvWriter.WriteLine("PageNumber,LLX,LLY,URX,URY");
+                csvWriter.WriteLine("PageNumber,TableIndex,LLX,LLY,URX,URY");
 
-                // Pages are 1‑based in Aspose.Pdf
-                for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber++)
+                // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
+                for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
                 {
-                    // TableAbsorber does NOT implement IDisposable, so instantiate directly
+                    // Use TableAbsorber (core API) to find tables on the current page
                     TableAbsorber absorber = new TableAbsorber();
-                    absorber.Visit(doc.Pages[pageNumber]);
+                    absorber.Visit(doc.Pages[pageNum]);
 
+                    int tableIndex = 0;
                     foreach (AbsorbedTable absorbed in absorber.TableList)
                     {
                         // Page number is stored in AbsorbedTable.PageNum
-                        int page = absorbed.PageNum; // should be the same as pageNumber
-                        // Bounding rectangle of the detected table
+                        int actualPage = absorbed.PageNum; // should equal pageNum
                         Aspose.Pdf.Rectangle rect = absorbed.Rectangle;
 
-                        // Write the coordinates to CSV
-                        csvWriter.WriteLine($"{page},{rect.LLX},{rect.LLY},{rect.URX},{rect.URY}");
+                        csvWriter.WriteLine($"{actualPage},{tableIndex},{rect.LLX},{rect.LLY},{rect.URX},{rect.URY}");
+                        tableIndex++;
                     }
                 }
             }
         }
 
-        Console.WriteLine($"Table rectangle data saved to '{csvPath}'.");
+        Console.WriteLine($"Table rectangles saved to '{csvPath}'.");
     }
 }

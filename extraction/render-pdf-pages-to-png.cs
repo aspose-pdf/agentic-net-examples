@@ -1,9 +1,9 @@
 // Render PDF Pages to PNG Images
 //
-// Shows how to load a PDF with Aspose.Pdf, render each page to a high‑resolution PNG bitmap, and
-// save the images to a specified folder.
+// Loads a PDF document, iterates through each page, renders each page as a 300 DPI PNG bitmap (with
+// optional transparent background), and saves the images to an output folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,38 +14,40 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputFolder = "PagesPng";
+        const string inputPath = "input.pdf";
+        const string outputDir = "PagesPng";
 
         // Verify input file exists
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         // Ensure output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdf))
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Concrete PNG device (does NOT implement IDisposable)
-            // Set desired resolution and enable transparent background if needed
-            var pngDevice = new PngDevice(new Resolution(300))
+            // Aspose.Pdf uses 1‑based page indexing (rule: page-indexing-one-based)
+            for (int i = 1; i <= pdfDoc.Pages.Count; i++)
             {
-                TransparentBackground = true
-            };
+                Page page = pdfDoc.Pages[i];
 
-            // Aspose.Pdf uses 1‑based page indexing
-            for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
-            {
-                string outPath = Path.Combine(outputFolder, $"Page_{pageNum}.png");
+                // Use constructor to set DPI; Resolution property is read‑only
+                var pngDevice = new PngDevice(new Resolution(300))
+                {
+                    TransparentBackground = true // optional: keep background transparent
+                };
+
+                string outputPath = Path.Combine(outputDir, $"Page_{i}.png");
+
                 // Render the current page to the PNG file
-                pngDevice.Process(pdfDoc.Pages[pageNum], outPath);
+                pngDevice.Process(page, outputPath);
             }
         }
 
-        Console.WriteLine($"All pages have been rendered to PNG files in '{outputFolder}'.");
+        Console.WriteLine("All pages have been rendered to PNG files.");
     }
 }

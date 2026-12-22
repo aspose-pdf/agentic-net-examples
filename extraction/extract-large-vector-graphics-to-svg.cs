@@ -1,78 +1,75 @@
-// Extract Large Vector Graphics from PDF Page to SVG
+// Extract and Filter Vector Graphics from a PDF Page to SVG
 //
-// Loads a PDF, extracts form XObjects (vector graphics) from page 21 whose bounding box height is
-// greater than 200 points, and saves the filtered graphics as an SVG file.
+// Loads a PDF, extracts XForm vector graphics from page 21, keeps only those taller than 200
+// points, and saves the filtered graphics as an SVG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Operators;
 
-class ExtractVectorGraphics
+class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputSvgPath = "page21_vectors.svg";
+        const string inputPath = "input.pdf";
+        const string outputPath = "extracted.svg";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the source PDF inside a using block (lifecycle rule)
-        using (Document sourceDoc = new Document(inputPdfPath))
+        // Load source PDF
+        using (Document srcDoc = new Document(inputPath))
         {
-            // Aspose.Pdf uses 1‑based page indexing (global rule)
-            const int pageNumber = 21;
-            if (pageNumber > sourceDoc.Pages.Count)
+            const int targetPageNumber = 21; // 1‑based index
+            if (targetPageNumber > srcDoc.Pages.Count)
             {
-                Console.Error.WriteLine($"Document has only {sourceDoc.Pages.Count} pages.");
+                Console.Error.WriteLine($"Document has only {srcDoc.Pages.Count} pages.");
                 return;
             }
 
-            // Get page 21
-            Page sourcePage = sourceDoc.Pages[pageNumber];
+            Page srcPage = srcDoc.Pages[targetPageNumber];
 
             // Create a new PDF that will contain only the filtered vector graphics
-            using (Document targetDoc = new Document())
+            using (Document outDoc = new Document())
             {
-                // Add a blank page to the target document
-                Page targetPage = targetDoc.Pages.Add();
+                // Add a blank page to host the graphics
+                Page outPage = outDoc.Pages.Add();
 
-                int xObjectCounter = 1;
-
-                // Iterate over Form XObjects (vector graphics) via Resources.Forms
-                foreach (Aspose.Pdf.XForm form in sourcePage.Resources.Forms)
+                // Iterate over XForms (vector graphics stored as Form XObjects)
+                foreach (XForm form in srcPage.Resources.Forms)
                 {
-                    // Ensure the form has a bounding box
-                    if (form.BBox != null)
+                    // Bounding box of the XForm
+                    Rectangle bbox = form.BBox;
+                    double height = bbox.URY - bbox.LLY; // height in points
+
+                    // Keep only elements taller than 200 points
+                    if (height > 200)
                     {
-                        // Calculate height of the bounding box (URY - LLY)
-                        double height = form.BBox.URY - form.BBox.LLY;
+                        // Register the XForm in the destination page resources
+                        outPage.Resources.Forms.Add(form); // assigns a name to the form
+                        string formName = form.Name;
 
-                        // Filter: keep only elements with height > 200 points
-                        if (height > 200)
-                        {
-                            // Assign a unique name to the XForm (required for later reference)
-                            string xObjectName = $"FXO{xObjectCounter++}";
-                            form.Name = xObjectName;
-
-                            // Add the filtered XForm to the target page's resources (Add takes a single argument)
-                            targetPage.Resources.Forms.Add(form);
-                        }
+                        // Draw the XForm on the page using PDF operators
+                        outPage.Contents.Add(new GSave());
+                        // Position at (0,0); modify matrix if you need a different location
+                        outPage.Contents.Add(new ConcatenateMatrix(1, 0, 0, 1, 0, 0));
+                        outPage.Contents.Add(new Do(formName));
+                        outPage.Contents.Add(new GRestore());
                     }
                 }
 
-                // Save the target document as SVG using explicit SvgSaveOptions
-                // (save-to-non-pdf-always-use-save-options rule)
-                SvgSaveOptions svgOptions = new SvgSaveOptions();
-                targetDoc.Save(outputSvgPath, svgOptions);
+                // Save the resulting page as SVG
+                SvgSaveOptions svgOpts = new SvgSaveOptions();
+                outDoc.Save(outputPath, svgOpts);
             }
         }
 
-        Console.WriteLine($"Vector graphics extracted and saved to '{outputSvgPath}'.");
+        Console.WriteLine($"Filtered vector graphics saved to '{outputPath}'.");
     }
 }

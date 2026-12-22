@@ -1,9 +1,9 @@
-// Export Widget Annotation Field to JSON from PDF
+// Export Widget Annotation Field to JSON
 //
-// Loads a PDF via FileStream, locates a specific WidgetAnnotation form field by name, and writes
-// its key properties (name, rectangle, value) to a JSON file.
+// Loads a PDF, locates a specific widget annotation (form field) by its name, and writes the
+// field's properties to a JSON file using a FileStream.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,63 +15,62 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string jsonPath = "widget.json";
-        const string widgetName = "myWidget"; // name of the form field to export
+        const string inputPdfPath = "input.pdf";
+        const string outputJsonPath = "widgetAnnotation.json";
+        const string targetFieldName = "MyWidgetField"; // change to the desired field name
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF via FileStream and ensure deterministic disposal
-        using (FileStream pdfStream = new FileStream(pdfPath, FileMode.Open, FileAccess.Read))
+        // Load PDF via FileStream inside a using block (document-disposal-with-using rule)
+        using (FileStream pdfStream = File.OpenRead(inputPdfPath))
         using (Document doc = new Document(pdfStream))
         {
-            // Locate the form field (WidgetAnnotation) by its name/partial name
-            Field targetField = null;
+            // Iterate over form fields (iterate-form-fields-using-field-type rule)
+            Field foundField = null;
             foreach (Field field in doc.Form.Fields)
             {
-                // Some fields expose Name, others expose PartialName – check both
-                if (string.Equals(field.Name, widgetName, StringComparison.Ordinal) ||
-                    string.Equals(field.PartialName, widgetName, StringComparison.Ordinal))
+                // Field.PartialName holds the widget name used in the PDF form
+                if (string.Equals(field.PartialName, targetFieldName, StringComparison.Ordinal))
                 {
-                    targetField = field;
+                    foundField = field;
                     break;
                 }
             }
 
-            if (targetField == null)
+            if (foundField == null)
             {
-                Console.Error.WriteLine($"Form field named '{widgetName}' not found.");
+                Console.Error.WriteLine($"Form field with name '{targetFieldName}' not found.");
                 return;
             }
 
-            // Prepare a DTO for JSON serialization
-            var widgetInfo = new
+            // Prepare a simple DTO for JSON serialization
+            var fieldDto = new
             {
-                Name = targetField.Name ?? targetField.PartialName,
-                Rect = new
+                Name = foundField.PartialName,
+                Rectangle = new
                 {
-                    LLX = targetField.Rect?.LLX ?? 0,
-                    LLY = targetField.Rect?.LLY ?? 0,
-                    URX = targetField.Rect?.URX ?? 0,
-                    URY = targetField.Rect?.URY ?? 0
+                    LowerLeftX = foundField.Rect?.LLX ?? 0,
+                    LowerLeftY = foundField.Rect?.LLY ?? 0,
+                    UpperRightX = foundField.Rect?.URX ?? 0,
+                    UpperRightY = foundField.Rect?.URY ?? 0
                 },
-                Value = targetField.Value?.ToString()
+                PageIndex = foundField.PageIndex,
+                Flags = (int)foundField.Flags,
+                Value = foundField.Value?.ToString()
             };
 
-            string json = JsonSerializer.Serialize(widgetInfo, new JsonSerializerOptions { WriteIndented = true });
-
-            // Write JSON using a FileStream
-            using (FileStream jsonStream = new FileStream(jsonPath, FileMode.Create, FileAccess.Write))
-            using (StreamWriter writer = new StreamWriter(jsonStream))
+            // Serialize to JSON and write via FileStream
+            using (FileStream jsonStream = new FileStream(outputJsonPath, FileMode.Create, FileAccess.Write))
             {
-                writer.Write(json);
+                var options = new JsonSerializerOptions { WriteIndented = true };
+                JsonSerializer.Serialize(jsonStream, fieldDto, options);
             }
 
-            Console.WriteLine($"Form field exported to {jsonPath}");
+            Console.WriteLine($"Form field exported to JSON: {outputJsonPath}");
         }
     }
 }

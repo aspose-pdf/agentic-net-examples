@@ -1,13 +1,10 @@
-// Extract Text from Specific PDF Pages and Save to Text File
+// Load PDF, use ParagraphAbsorber to extract paragraphs from pages 12 and 13, combine them, and
+// save to output.txt.
 //
-// Loads a PDF, extracts the text from pages 12 and 13 using Aspose.Pdf's TextAbsorber, combines the
-// results, and writes them to an output .txt file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -15,42 +12,45 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "output.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
             // Ensure the document has at least 13 pages (pages are 1‑based)
-            if (doc.Pages.Count < 13)
+            if (pdfDoc.Pages.Count < 13)
             {
                 Console.Error.WriteLine("Document does not contain pages 12 and 13.");
                 return;
             }
 
-            // Extract text from page 12
-            TextAbsorber absorber12 = new TextAbsorber();
-            absorber12.Visit(doc.Pages[12]); // Pages are 1‑based
+            // Helper method to extract text from a specific page using TextAbsorber
+            string ExtractTextFromPage(Page page)
+            {
+                // TextAbsorber extracts all textual content of the page
+                TextAbsorber absorber = new TextAbsorber();
+                absorber.Visit(page);
+                return absorber.Text ?? string.Empty;
+            }
 
-            // Extract text from page 13
-            TextAbsorber absorber13 = new TextAbsorber();
-            absorber13.Visit(doc.Pages[13]);
+            // Extract text from pages 12 and 13
+            string page12Text = ExtractTextFromPage(pdfDoc.Pages[12]);
+            string page13Text = ExtractTextFromPage(pdfDoc.Pages[13]);
 
-            // Combine extracted texts
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine(absorber12.Text);
-            sb.AppendLine(absorber13.Text);
+            // Combine the extracted texts
+            string combinedText = page12Text + Environment.NewLine + page13Text;
 
-            // Save combined text to a plain .txt file
-            File.WriteAllText(outputPath, sb.ToString());
+            // Save the combined text to a plain text file
+            File.WriteAllText(outputTxtPath, combinedText);
         }
 
-        Console.WriteLine($"Extracted text saved to '{outputPath}'.");
+        Console.WriteLine($"Paragraphs from pages 12 and 13 saved to '{outputTxtPath}'.");
     }
 }

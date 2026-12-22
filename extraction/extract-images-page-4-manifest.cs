@@ -1,9 +1,9 @@
-// Extract Images from Page 4 and Write Manifest
+// Extract Images from Page Four and Generate a Manifest
 //
-// Shows how to load a PDF with Aspose.Pdf, retrieve images from the fourth page, and generate a
-// text manifest listing each image's index.
+// Loads a PDF, extracts all images from the fourth page, saves them as PNG files, and writes a text
+// manifest that records the page number, image index, and file path.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,49 +13,52 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string manifestPath = "image_manifest.txt";
+        const string inputPath = "input.pdf";
+        const string outputDir = "ExtractedImages";
+        const string manifestPath = "manifest.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        Directory.CreateDirectory(outputDir);
+
+        // Wrap Document in a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Verify the document has at least four pages (page indexing is 1‑based)
+            // Pages are 1‑based; ensure page 4 exists
             if (doc.Pages.Count < 4)
             {
-                Console.Error.WriteLine("Document contains fewer than 4 pages.");
+                Console.Error.WriteLine("The document has fewer than 4 pages.");
                 return;
             }
 
-            // Access page 4 (1‑based index)
             Page page = doc.Pages[4];
+            int imageIndex = 0;
 
-            // Create a manifest file that lists each image on page 4
-            using (StreamWriter writer = new StreamWriter(manifestPath, false))
+            // Create or overwrite the manifest file
+            using (StreamWriter manifest = new StreamWriter(manifestPath, false))
             {
-                int imageIndex = 0;
-
-                // Iterate over the image collection; XImageCollection is not a dictionary
+                // Iterate over images directly (XImageCollection is not a dictionary)
                 foreach (XImage img in page.Resources.Images)
                 {
                     imageIndex++;
-                    // Write page number and image index (both 1‑based) to the manifest
-                    writer.WriteLine($"Page: 4, ImageIndex: {imageIndex}");
-                }
+                    string imageFile = Path.Combine(outputDir, $"page4_image_{imageIndex}.png");
 
-                // If no images were found, note it in the manifest
-                if (imageIndex == 0)
-                {
-                    writer.WriteLine("Page: 4, No images found.");
+                    // Save the image to disk – XImage.Save expects a Stream, not a file path
+                    using (FileStream fs = new FileStream(imageFile, FileMode.Create, FileAccess.Write))
+                    {
+                        img.Save(fs);
+                    }
+
+                    // Record page, index and file name in the manifest
+                    manifest.WriteLine($"Page: 4, Index: {imageIndex}, File: {imageFile}");
                 }
             }
-
-            Console.WriteLine($"Image manifest written to '{manifestPath}'.");
         }
+
+        Console.WriteLine("Image extraction completed. Manifest written to manifest.txt");
     }
 }

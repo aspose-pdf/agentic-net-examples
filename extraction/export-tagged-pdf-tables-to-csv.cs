@@ -1,128 +1,105 @@
-// Export Tagged PDF Tables to CSV
+// Write each table's cell contents to a CSV file, preserving the original row and column order.
 //
-// The example reads a tagged PDF, locates all table elements, and writes each table's rows and
-// cells to separate CSV files while preserving the original order.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
+using System.Linq;
+using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Tagged;
 using Aspose.Pdf.LogicalStructure;
 
 class Program
 {
-    // Escapes a CSV field according to RFC 4180
-    static string EscapeCsv(string field)
-    {
-        if (field == null) return "";
-        bool mustQuote = field.Contains(",") || field.Contains("\"") || field.Contains("\r") || field.Contains("\n");
-        if (mustQuote)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.Append('"');
-            foreach (char c in field)
-            {
-                if (c == '"')
-                    sb.Append("\"\""); // escape double quote by doubling it
-                else
-                    sb.Append(c);
-            }
-            sb.Append('"');
-            return sb.ToString();
-        }
-        return field;
-    }
-
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputFolder = "TablesCsv";
+        // Paths – adjust as needed
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "ExtractedTables";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            using (Document doc = new Document(inputPath))
+            // Access tagged content – required to locate table structures
+            ITaggedContent taggedContent = doc.TaggedContent;
+
+            // Root element of the structure tree
+            StructureElement root = taggedContent.RootElement;
+
+            // Find all TableElement instances recursively
+            var tables = root.FindElements<TableElement>(true);
+
+            int tableIndex = 1;
+            foreach (TableElement table in tables)
             {
-                // The Document.IsTagged property does not exist. Use TaggedContent null‑check instead.
-                if (doc.TaggedContent == null)
+                // Prepare CSV file for the current table
+                string csvPath = Path.Combine(outputFolder, $"table{tableIndex}.csv");
+                using (StreamWriter writer = new StreamWriter(csvPath))
                 {
-                    Console.WriteLine("Document is not tagged. No table structure available.");
-                    return;
-                }
+                    // Collect all rows from the table (thead, tbody, tfoot)
+                    List<TableTRElement> rows = new List<TableTRElement>();
 
-                ITaggedContent taggedContent = doc.TaggedContent;
-                StructureElement root = taggedContent.RootElement;
-
-                // Find all TableElement objects recursively
-                var tables = root.FindElements<TableElement>(true);
-                int tableIndex = 1;
-
-                foreach (TableElement table in tables)
-                {
-                    string csvPath = Path.Combine(outputFolder, $"table_{tableIndex}.csv");
-                    using (StreamWriter writer = new StreamWriter(csvPath, false, Encoding.UTF8))
+                    foreach (Element section in table.ChildElements)
                     {
-                        // Process Table Header, Body, Footer in order
-                        ProcessTableSection(table, writer, typeof(TableTHeadElement));
-                        ProcessTableSection(table, writer, typeof(TableTBodyElement));
-                        ProcessTableSection(table, writer, typeof(TableTFootElement));
-                    }
-
-                    Console.WriteLine($"Table {tableIndex} exported to '{csvPath}'.");
-                    tableIndex++;
-                }
-
-                if (tables.Count == 0)
-                {
-                    Console.WriteLine("No tables found in the tagged PDF.");
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
-    }
-
-    // Writes rows of a specific section (thead, tbody, tfoot) to the CSV writer
-    static void ProcessTableSection(TableElement table, StreamWriter writer, Type sectionType)
-    {
-        foreach (Element child in table.ChildElements)
-        {
-            if (child.GetType() == sectionType)
-            {
-                // Section element (e.g., TableTHeadElement)
-                foreach (Element rowElem in child.ChildElements)
-                {
-                    if (rowElem is TableTRElement row)
-                    {
-                        var cellValues = new System.Collections.Generic.List<string>();
-                        foreach (Element cellElem in row.ChildElements)
+                        switch (section)
                         {
-                            // Cells can be TH or TD elements
-                            if (cellElem is TableTHElement th)
-                            {
-                                cellValues.Add(EscapeCsv(th.ActualText ?? ""));
-                            }
-                            else if (cellElem is TableTDElement td)
-                            {
-                                cellValues.Add(EscapeCsv(td.ActualText ?? ""));
-                            }
+                            case TableTHeadElement thead:
+                                rows.AddRange(thead.ChildElements.OfType<TableTRElement>());
+                                break;
+                            case TableTBodyElement tbody:
+                                rows.AddRange(tbody.ChildElements.OfType<TableTRElement>());
+                                break;
+                            case TableTFootElement tfoot:
+                                rows.AddRange(tfoot.ChildElements.OfType<TableTRElement>());
+                                break;
                         }
-                        writer.WriteLine(string.Join(",", cellValues));
+                    }
+
+                    // Write each row to the CSV, preserving column order
+                    foreach (TableTRElement row in rows)
+                    {
+                        // Cells can be TH (header) or TD (data) elements
+                        var cells = row.ChildElements
+                                       .OfType<StructureElement>()
+                                       .Where(c => c is TableTHElement || c is TableTDElement);
+
+                        List<string> cellTexts = new List<string>();
+                        foreach (StructureElement cell in cells)
+                        {
+                            // ActualText holds the cell's displayed text
+                            string text = cell.ActualText ?? string.Empty;
+
+                            // Escape CSV special characters
+                            if (text.Contains("\""))
+                                text = text.Replace("\"", "\"\"");
+
+                            if (text.Contains(",") || text.Contains("\"") || text.Contains("\n"))
+                                text = $"\"{text}\"";
+
+                            cellTexts.Add(text);
+                        }
+
+                        // Join cells with commas and write the line
+                        writer.WriteLine(string.Join(",", cellTexts));
                     }
                 }
+
+                Console.WriteLine($"Table {tableIndex} extracted to: {csvPath}");
+                tableIndex++;
             }
+
+            if (tables.Count == 0)
+                Console.WriteLine("No tables were found in the PDF.");
         }
     }
 }

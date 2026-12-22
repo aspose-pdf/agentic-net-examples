@@ -1,9 +1,9 @@
-// Extract Selected Dropdown Value to CSV
+// Extract Selected DropDown Value to CSV
 //
-// Loads a PDF, reads the selected option of a ComboBox (dropdown) form field named "dropdown1", and
-// writes the field name and value to a CSV file.
+// Opens a PDF, reads the selected option of a ComboBox (drop‑down) field named "dropdown1", and
+// writes that value to a CSV file with a header.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +14,44 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputCsvPath = "output.csv";
+        // Path to the source PDF containing the DropDown field
+        const string pdfPath = "input.pdf";
 
-        if (!File.Exists(inputPdfPath))
+        // Path to the CSV file where the selected option will be written
+        const string csvPath = "selected_option.csv";
+
+        // Ensure the PDF file exists before proceeding
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        // Open the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // Retrieve the dropdown field named "dropdown1"
-            // It is typically a ComboBoxField; cast accordingly
+            // Retrieve the ComboBox (drop‑down) field named "dropdown1"
+            // The Form collection returns a generic Field; cast it to ComboBoxField
             ComboBoxField dropdown = doc.Form["dropdown1"] as ComboBoxField;
 
             if (dropdown == null)
             {
-                Console.Error.WriteLine("Dropdown field 'dropdown1' not found or is not a ComboBoxField.");
+                Console.Error.WriteLine("DropDown field 'dropdown1' not found.");
                 return;
             }
 
-            // The selected option is available via the Value property
-            string selectedOption = dropdown.Value ?? string.Empty;
+            // Get the selected value; if nothing is selected, use an empty string
+            string selectedValue = dropdown.Value ?? string.Empty;
 
-            // Write the selected option to a CSV file
-            using (StreamWriter writer = new StreamWriter(outputCsvPath, false))
+            // Write the selected value to a CSV file
+            // First line is a header, second line contains the value (quoted to handle commas)
+            using (StreamWriter writer = new StreamWriter(csvPath, false, System.Text.Encoding.UTF8))
             {
-                // CSV header
-                writer.WriteLine("FieldName,SelectedValue");
-                // CSV data row
-                writer.WriteLine($"{dropdown.FullName},{selectedOption}");
+                writer.WriteLine("SelectedOption");
+                writer.WriteLine($"\"{selectedValue}\"");
             }
 
-            Console.WriteLine($"Selected option written to '{outputCsvPath}'.");
+            Console.WriteLine($"Selected option written to '{csvPath}'.");
         }
     }
 }

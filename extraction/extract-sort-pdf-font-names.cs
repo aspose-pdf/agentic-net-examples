@@ -1,13 +1,12 @@
 // Extract and Sort Font Names from PDF
 //
-// Loads a PDF, retrieves all fonts used, removes duplicates, sorts the font names alphabetically,
-// and writes the list to a text file.
+// Shows how to retrieve all fonts used in a PDF with Aspose.Pdf, sort the font names
+// alphabetically, and write the sorted list to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Collections.Generic;
 using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
@@ -25,19 +24,19 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        using (var doc = new Document(inputPdfPath))
         {
-            // Retrieve all fonts used in the document via FontUtilities
-            Aspose.Pdf.Text.Font[] allFonts = doc.FontUtilities.GetAllFonts();
+            // Retrieve all fonts via FontUtilities (Document.Fonts does not exist)
+            Font[] fonts = doc.FontUtilities.GetAllFonts();
 
-            // Extract the font names, filter out empty entries, remove duplicates, and sort alphabetically (case‑insensitive)
-            List<string> fontNames = allFonts
+            var fontNames = fonts
                 .Select(f => f.FontName)
                 .Where(name => !string.IsNullOrEmpty(name))
                 .Distinct()
-                .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
                 .ToList();
+
+            // Sort alphabetically, case‑insensitive
+            fontNames.Sort(StringComparer.OrdinalIgnoreCase);
 
             // Write the sorted list to a text file
             File.WriteAllLines(outputTxtPath, fontNames);

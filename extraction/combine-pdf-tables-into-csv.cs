@@ -1,13 +1,13 @@
-// Combine Extracted PDF Tables into a Single CSV
+// Combine PDF Tables into a Single CSV
 //
-// Shows how to use Aspose.Pdf's TableAbsorber to extract all tables from a PDF in document order
-// and merge them into one CSV file.
+// Shows how to extract all tables from a PDF using Aspose.Pdf's TableAbsorber and write them
+// sequentially into one combined CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -15,63 +15,58 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputCsvPath = "AllTables.csv";
+        const string inputPath = "input.pdf";
+        const string outputCsv = "AllTables.csv";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // TableAbsorber extracts tables in the default (document order) sequence
-            TableAbsorber absorber = new TableAbsorber();
-            absorber.Visit(pdfDoc); // <-- correct way to run the absorber
-
-            // Prepare a StreamWriter for the CSV output
-            using (StreamWriter writer = new StreamWriter(outputCsvPath, false, Encoding.UTF8))
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Iterate over each extracted table
-                foreach (var absorbedTable in absorber.TableList)
+                // Extract all tables using the default TableAbsorber ordering
+                TableAbsorber absorber = new TableAbsorber();
+                absorber.Visit(doc); // Populate TableList
+
+                // Write combined tables to a CSV file
+                using (StreamWriter writer = new StreamWriter(outputCsv))
                 {
-                    // Iterate over rows
-                    foreach (var row in absorbedTable.RowList)
+                    foreach (var table in absorber.TableList)
                     {
-                        // Build a CSV line from the cells
-                        StringBuilder lineBuilder = new StringBuilder();
-                        for (int i = 0; i < row.CellList.Count; i++)
+                        foreach (var row in table.RowList)
                         {
-                            var cell = row.CellList[i];
-                            // Concatenate all text fragments inside the cell
-                            StringBuilder cellTextBuilder = new StringBuilder();
-                            if (cell.TextFragments != null)
+                            // Build a CSV line for the current row
+                            string line = string.Empty;
+                            for (int i = 0; i < row.CellList.Count; i++)
                             {
-                                foreach (var fragment in cell.TextFragments)
-                                {
-                                    cellTextBuilder.Append(fragment.Text);
-                                }
+                                var cell = row.CellList[i];
+                                // Concatenate all text fragments inside the cell
+                                string cellText = string.Concat(cell.TextFragments.Select(tf => tf.Text));
+                                cellText = cellText?.Replace("\"", "\"\"") ?? string.Empty;
+                                // Enclose in quotes if the cell contains commas, quotes, or newlines
+                                if (cellText.Contains(",") || cellText.Contains("\"") || cellText.Contains("\n"))
+                                    cellText = $"\"{cellText}\"";
+
+                                line += (i == 0 ? "" : ",") + cellText;
                             }
-                            string cellText = cellTextBuilder.ToString();
-                            // Escape double quotes by doubling them and wrap the field in quotes
-                            cellText = cellText?.Replace("\"", "\"\"") ?? string.Empty;
-                            lineBuilder.Append('"').Append(cellText).Append('"');
-
-                            if (i < row.CellList.Count - 1)
-                                lineBuilder.Append(','); // column separator
+                            writer.WriteLine(line);
                         }
-
-                        writer.WriteLine(lineBuilder.ToString());
+                        // Add an empty line to separate tables (optional)
+                        writer.WriteLine();
                     }
-
-                    // Insert an empty line to separate tables (optional)
-                    writer.WriteLine();
                 }
+
+                Console.WriteLine($"All tables have been combined into '{outputCsv}'.");
             }
         }
-
-        Console.WriteLine($"All tables have been combined into '{outputCsvPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

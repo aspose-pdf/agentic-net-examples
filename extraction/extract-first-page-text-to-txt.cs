@@ -1,9 +1,9 @@
 // Extract First Page Text from PDF to TXT
 //
-// Shows how to open a PDF with Aspose.Pdf, extract the text from the first page using TextAbsorber,
-// and write it to a .txt file.
+// Shows how to open a PDF with Aspose.Pdf, extract the text of the first page using TextAbsorber,
+// and write the result to a .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,31 +14,38 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "output.txt";
+        const string inputPdfPath  = "input.pdf";
+        const string outputTxtPath = "page1.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Open the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdf))
+        try
         {
-            // Set up a TextAbsorber to extract text
-            TextAbsorber absorber = new TextAbsorber
+            // Open the PDF document inside a using block for deterministic disposal.
+            using (Document pdfDoc = new Document(inputPdfPath))
             {
-                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-            };
+                // TextAbsorber extracts text; configure if needed.
+                TextAbsorber absorber = new TextAbsorber();
 
-            // Extract text from only the first page (1‑based indexing)
-            pdfDoc.Pages[1].Accept(absorber);
+                // Aspose.Pdf uses 1‑based page indexing. Extract text from the first page only.
+                pdfDoc.Pages[1].Accept(absorber);
 
-            // Save the extracted text to a .txt file
-            File.WriteAllText(outputTxt, absorber.Text);
+                // Retrieve the extracted text.
+                string pageText = absorber.Text ?? string.Empty;
+
+                // Write the text to a .txt file.
+                File.WriteAllText(outputTxtPath, pageText);
+            }
+
+            Console.WriteLine($"Text from page 1 saved to '{outputTxtPath}'.");
         }
-
-        Console.WriteLine($"Text from first page saved to '{outputTxt}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

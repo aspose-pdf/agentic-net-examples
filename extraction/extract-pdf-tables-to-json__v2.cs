@@ -1,13 +1,13 @@
-// Extract Tables from PDF to JSON
+// Extract PDF Tables to JSON
 //
-// The example loads a PDF file, uses Aspose.Pdf's TableAbsorber to extract tables from all pages,
-// and writes the table data as a nested JSON array of rows and cells.
+// Shows how to use Aspose.Pdf's TableAbsorber to extract tables from a PDF, convert them into a
+// nested list of cell texts, and serialize the structure to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
@@ -16,57 +16,64 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string jsonOutput = "tables.json";
+        const string inputPdfPath = "input.pdf";
+        const string outputJsonPath = "tables.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF with deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // List to hold all tables from the document.
+        // Each table -> list of rows -> list of cell texts.
+        var allTables = new List<List<List<string>>>();
+
+        // Open the PDF inside a using block for deterministic disposal.
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Extract tables from all pages using TableAbsorber
-            TableAbsorber absorber = new TableAbsorber();
-            absorber.Visit(doc); // populate absorber.TableList
-
-            // Build JSON‑friendly structure: List of tables -> rows -> cells
-            List<List<List<string>>> tablesJson = new List<List<List<string>>>();
-
-            foreach (AbsorbedTable absorbedTable in absorber.TableList)
+            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement).
+            for (int pageIndex = 1; pageIndex <= pdfDoc.Pages.Count; pageIndex++)
             {
-                List<List<string>> rowsJson = new List<List<string>>();
+                Page page = pdfDoc.Pages[pageIndex];
 
-                foreach (AbsorbedRow absorbedRow in absorbedTable.RowList)
+                // TableAbsorber extracts tables from a page.
+                TableAbsorber absorber = new TableAbsorber();
+                absorber.Visit(page); // <-- correct method
+
+                // Process each extracted (absorbed) table.
+                foreach (var absorbedTable in absorber.TableList)
                 {
-                    List<string> cellsJson = new List<string>();
+                    var rows = new List<List<string>>();
 
-                    foreach (AbsorbedCell absorbedCell in absorbedRow.CellList)
+                    foreach (var absorbedRow in absorbedTable.RowList)
                     {
-                        // Concatenate all text fragments inside the cell
-                        string cellText = string.Empty;
-                        foreach (TextFragment fragment in absorbedCell.TextFragments)
+                        var cells = new List<string>();
+
+                        foreach (var absorbedCell in absorbedRow.CellList)
                         {
-                            cellText += fragment.Text;
+                            // Concatenate all text fragments inside the cell.
+                            string cellText = string.Empty;
+                            foreach (var fragment in absorbedCell.TextFragments)
+                            {
+                                cellText += fragment.Text;
+                            }
+                            cells.Add(cellText?.Trim() ?? string.Empty);
                         }
-                        cellsJson.Add(cellText?.Trim() ?? string.Empty);
+
+                        rows.Add(cells);
                     }
 
-                    rowsJson.Add(cellsJson);
+                    allTables.Add(rows);
                 }
-
-                tablesJson.Add(rowsJson);
             }
-
-            // Serialize to pretty‑printed JSON
-            JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-            string jsonString = JsonSerializer.Serialize(tablesJson, jsonOptions);
-
-            // Save JSON to file
-            File.WriteAllText(jsonOutput, jsonString);
-            Console.WriteLine($"Extracted {tablesJson.Count} tables to '{jsonOutput}'.");
         }
+
+        // Serialize the table structure to JSON (indented for readability).
+        string json = JsonSerializer.Serialize(allTables, new JsonSerializerOptions { WriteIndented = true });
+
+        // Write JSON to the output file.
+        File.WriteAllText(outputJsonPath, json);
+        Console.WriteLine($"Extracted tables saved to '{outputJsonPath}'.");
     }
 }

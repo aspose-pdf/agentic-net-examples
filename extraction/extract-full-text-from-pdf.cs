@@ -1,9 +1,9 @@
 // Extract Full Text from PDF and Save to File
 //
-// Demonstrates loading a PDF with Aspose.Pdf, extracting all its text using a TextAbsorber, and
-// writing the extracted content to a plain‑text file.
+// Demonstrates loading a PDF with Aspose.Pdf, extracting all plain text using TextAbsorber, and
+// writing the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,30 +14,35 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputPath = "FullText.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTextPath = "FullText.txt";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document doc = new Document(pdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Extract all text from the document
+            // Use TextAbsorber to extract all text from the document
             TextAbsorber absorber = new TextAbsorber
             {
+                // Optional: configure extraction options (e.g., pure text without formatting)
                 ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
             };
-            doc.Pages.Accept(absorber);
-            string fullText = absorber.Text;
 
-            // Save the extracted text to a file
-            File.WriteAllText(outputPath, fullText);
+            // Apply the absorber to all pages
+            pdfDoc.Pages.Accept(absorber);
+
+            // Retrieve the extracted text
+            string fullText = absorber.Text ?? string.Empty;
+
+            // Write the extracted text to the output file
+            File.WriteAllText(outputTextPath, fullText);
         }
 
-        Console.WriteLine($"Extracted text saved to '{outputPath}'.");
+        Console.WriteLine($"Text extracted and saved to '{outputTextPath}'.");
     }
 }

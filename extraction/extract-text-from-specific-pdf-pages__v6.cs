@@ -1,9 +1,9 @@
 // Extract Text from Specific PDF Pages
 //
-// Demonstrates loading a PDF with Aspose.Pdf, using TextAbsorber to extract text from pages 18 and
-// 19, and saving the combined result to a text file.
+// Demonstrates loading a PDF with Aspose.Pdf, extracting the text from pages 18 and 19 using
+// TextAbsorber, and saving the combined result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.txt";
 
         if (!File.Exists(inputPath))
@@ -26,19 +26,27 @@ class Program
         // Load the PDF inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Prepare a TextAbsorber to collect text
+            // TextAbsorber will collect text from the specified pages
             TextAbsorber absorber = new TextAbsorber();
 
-            // Extract text from page 18 (1‑based indexing)
-            doc.Pages[18].Accept(absorber);
+            // Pages are 1‑based; extract pages 18 and 19
+            for (int pageNum = 18; pageNum <= 19; pageNum++)
+            {
+                // Ensure the page exists before accessing it
+                if (pageNum <= doc.Pages.Count)
+                {
+                    doc.Pages[pageNum].Accept(absorber);
+                }
+                else
+                {
+                    Console.Error.WriteLine($"Page {pageNum} does not exist in the document.");
+                }
+            }
 
-            // Extract text from page 19 and append to the same absorber
-            doc.Pages[19].Accept(absorber);
-
-            // Write the combined text to the output file
+            // Write the combined extracted text to a text file
             File.WriteAllText(outputPath, absorber.Text);
         }
 
-        Console.WriteLine($"Extracted text from pages 18 and 19 saved to '{outputPath}'.");
+        Console.WriteLine($"Extracted text from pages 18‑19 saved to '{outputPath}'.");
     }
 }

@@ -1,73 +1,87 @@
-// Extract PDF Tables to CSV with Page Numbers
+// Extract tables and generate a CSV file that includes a column indicating the source page number
+// for each row.
 //
-// Shows how to use Aspose.Pdf's TableAbsorber to extract tables from each page of a PDF and write
-// the cell contents to a CSV file, including the source page number for each cell.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
-class Program
+class PdfTableToCsv
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputCsv = "tables.csv";
+        const string inputPdfPath = "input.pdf";
+        const string outputCsvPath = "tables.csv";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Open the PDF document inside a using block (deterministic disposal)
-        using (Document doc = new Document(inputPdf))
+        // Open the PDF document inside a using block for deterministic disposal.
+        using (Document pdfDoc = new Document(inputPdfPath))
+        using (StreamWriter csvWriter = new StreamWriter(outputCsvPath, false, Encoding.UTF8))
         {
-            // Create a CSV writer
-            using (StreamWriter writer = new StreamWriter(outputCsv))
+            // Write a simple header. The exact number of columns is unknown at compile time,
+            // so we provide a placeholder that can be edited later if needed.
+            csvWriter.WriteLine("PageNumber,Column1,Column2,Column3,...");
+
+            // Pages are 1‑based in Aspose.Pdf.
+            for (int pageIndex = 1; pageIndex <= pdfDoc.Pages.Count; pageIndex++)
             {
-                // CSV header: include a column for the source page number
-                writer.WriteLine("PageNumber,TableIndex,RowIndex,ColumnIndex,CellText");
+                Page page = pdfDoc.Pages[pageIndex];
 
-                // Pages are 1‑based (Aspose.Pdf rule)
-                for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+                // TableAbsorber extracts tables from the current page.
+                TableAbsorber absorber = new TableAbsorber();
+                absorber.Visit(page);
+
+                // Iterate over each detected (absorbed) table.
+                foreach (AbsorbedTable absorbedTable in absorber.TableList)
                 {
-                    Page page = doc.Pages[pageNum];
-
-                    // Extract tables from the current page using TableAbsorber
-                    TableAbsorber absorber = new TableAbsorber();
-                    absorber.Visit(page);
-
-                    // Iterate over each absorbed table found on the page
-                    for (int t = 0; t < absorber.TableList.Count; t++)
+                    // Iterate over rows of the absorbed table.
+                    foreach (AbsorbedRow absorbedRow in absorbedTable.RowList)
                     {
-                        var absorbedTable = absorber.TableList[t];
+                        StringBuilder lineBuilder = new StringBuilder();
+                        // Start the CSV line with the source page number.
+                        lineBuilder.Append(pageIndex);
 
-                        // Iterate rows
-                        for (int r = 0; r < absorbedTable.RowList.Count; r++)
+                        // Iterate over cells of the row.
+                        foreach (AbsorbedCell absorbedCell in absorbedRow.CellList)
                         {
-                            var absorbedRow = absorbedTable.RowList[r];
-
-                            // Iterate cells
-                            for (int c = 0; c < absorbedRow.CellList.Count; c++)
+                            // Concatenate all text fragments inside the cell.
+                            string cellText = string.Empty;
+                            if (absorbedCell.TextFragments != null && absorbedCell.TextFragments.Count > 0)
                             {
-                                var absorbedCell = absorbedRow.CellList[c];
-                                // Concatenate all text fragments inside the cell
-                                string cellText = string.Concat(absorbedCell.TextFragments.Select(tf => tf.Text ?? string.Empty));
-                                // Escape double quotes and wrap text in quotes to handle commas
-                                cellText = cellText.Replace("\"", "\"\"");
-                                writer.WriteLine($"{pageNum},{t + 1},{r + 1},{c + 1},\"{cellText}\"");
+                                StringBuilder cellBuilder = new StringBuilder();
+                                foreach (TextFragment tf in absorbedCell.TextFragments)
+                                {
+                                    cellBuilder.Append(tf.Text);
+                                }
+                                cellText = cellBuilder.ToString();
                             }
+
+                            // Escape double quotes.
+                            if (cellText.Contains("\""))
+                                cellText = cellText.Replace("\"", "\"\"");
+
+                            // Quote the field if it contains a comma, quote, or newline.
+                            bool mustQuote = cellText.Contains(",") || cellText.Contains("\"") || cellText.Contains("\n") || cellText.Contains("\r");
+                            if (mustQuote)
+                                cellText = $"\"{cellText}\"";
+
+                            lineBuilder.Append(',').Append(cellText);
                         }
+
+                        csvWriter.WriteLine(lineBuilder.ToString());
                     }
                 }
             }
         }
 
-        Console.WriteLine($"Table data exported to '{outputCsv}'.");
+        Console.WriteLine($"Table data extracted to CSV: {outputCsvPath}");
     }
 }

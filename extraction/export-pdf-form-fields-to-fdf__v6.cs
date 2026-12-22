@@ -1,15 +1,15 @@
 // Export PDF Form Fields to FDF
 //
-// Loads a PDF form, enumerates its fields, prints their names and values, and saves the form data
-// to an FDF file.
+// Loads a PDF document, enumerates all form fields with their values, and saves the form data to an
+// FDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 
-class ExportFormFieldsToFdf
+class Program
 {
     static void Main()
     {
@@ -22,23 +22,30 @@ class ExportFormFieldsToFdf
             return;
         }
 
-        // Load the PDF and ensure deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        try
         {
-            // Enumerate all form fields and output their names/values
-            Console.WriteLine("Form fields in the document:");
-            foreach (var field in doc.Form.Fields)
+            // Load the PDF document inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPdf))
             {
-                // field.FullName gives the hierarchical name, field.Value holds the current data
-                Console.WriteLine($"{field.FullName}: {field.Value}");
+                // Enumerate all form fields and output their names and values
+                Console.WriteLine("Form fields found:");
+                foreach (var field in doc.Form.Fields)
+                {
+                    // Each field implements IFormField; use its Name and Value properties
+                    Console.WriteLine($"- {field.Name}: {field.Value}");
+                }
+
+                // Export the form data to an FDF file.
+                // Use the overload that infers the format from the file extension.
+                // This works even when SaveFormat.Fdf is not defined in the referenced Aspose.Pdf version.
+                doc.Save(outputFdf);
             }
 
-            // Export the entire form data to an FDF file.
-            // The SaveFormat enum does not contain an Fdf member in older Aspose.Pdf versions.
-            // Using the overload that takes only the file name lets the library infer the format from the .fdf extension.
-            doc.Save(outputFdf);
+            Console.WriteLine($"Form data exported to '{outputFdf}'.");
         }
-
-        Console.WriteLine($"Form data exported to: {outputFdf}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

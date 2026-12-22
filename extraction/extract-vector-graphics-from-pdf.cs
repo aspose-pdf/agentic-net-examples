@@ -1,61 +1,70 @@
-// Extract Vector Graphics from PDF Pages as SVG
+// Extract Vector Graphics from PDF Pages as SVG Files
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and save each page's vector
-// graphics as a separate SVG file.
+// Loads a PDF document and extracts each vector graphic on every page into separate SVG files using
+// Aspose.Pdf's SVG extraction capabilities.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // All SaveOptions subclasses are in this namespace
+using Aspose.Pdf;
+using Aspose.Pdf.Vector;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputFolder  = "ExtractedVectors";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "ExtractedSVG";
 
+        // Verify input file exists
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure the output directory exists
+        // Ensure output directory exists
         Directory.CreateDirectory(outputFolder);
 
         try
         {
-            // Load the source PDF (wrapped in a using block for deterministic disposal)
-            using (Document srcDoc = new Document(inputPdfPath))
+            // Load the PDF document
+            using (Document pdfDoc = new Document(inputPdfPath))
             {
-                // Iterate pages using 1‑based indexing (Aspose.Pdf uses 1‑based page numbers)
-                for (int pageIndex = 1; pageIndex <= srcDoc.Pages.Count; pageIndex++)
+                // Options for SVG extraction – create a separate SVG for every sub‑path (vector element)
+                var extractionOptions = new SvgExtractionOptions
                 {
-                    // Create a temporary document that will contain only the current page
-                    using (Document singlePageDoc = new Document())
+                    // Extract each sub‑path as its own SVG file
+                    ExtractEverySubPathToSvg = true,
+                    // Optional: include very thin strokes as vectors
+                    MinStrokeWidth = 0.5
+                };
+
+                var extractor = new SvgExtractor(extractionOptions);
+
+                // Iterate through all pages and extract vector graphics
+                for (int pageNo = 1; pageNo <= pdfDoc.Pages.Count; pageNo++)
+                {
+                    Page page = pdfDoc.Pages[pageNo];
+
+                    // The extractor writes files into a folder named after the supplied base path.
+                    // We give a unique base path per page to keep files separated.
+                    string pageBasePath = Path.Combine(outputFolder, $"page_{pageNo}");
+
+                    // Extraction is performed only on Windows because it relies on GDI for bounds/SVG generation.
+                    if (OperatingSystem.IsWindows())
                     {
-                        // Add a copy of the current page to the temporary document
-                        singlePageDoc.Pages.Add(srcDoc.Pages[pageIndex]);
-
-                        // Prepare SVG save options (no extra options required for basic extraction)
-                        SvgSaveOptions svgOptions = new SvgSaveOptions();
-
-                        // Build the output file name (one SVG per page)
-                        string outputSvgPath = Path.Combine(
-                            outputFolder,
-                            $"Page_{pageIndex}_vector.svg");
-
-                        // Save the single‑page document as SVG
-                        singlePageDoc.Save(outputSvgPath, svgOptions);
-
-                        Console.WriteLine($"Extracted vectors from page {pageIndex} to '{outputSvgPath}'.");
+                        extractor.Extract(page, pageBasePath);
+                    }
+                    else
+                    {
+                        Console.Error.WriteLine("SVG extraction requires Windows (GDI) and was skipped for this page.");
                     }
                 }
             }
 
-            Console.WriteLine("Vector graphic extraction completed.");
+            Console.WriteLine("Vector graphics extracted to separate SVG files.");
         }
         catch (Exception ex)
         {

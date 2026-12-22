@@ -1,76 +1,76 @@
-// Extract Table Row and Column Counts from Tagged PDF
+// Extract Table Row and Column Counts from PDF
 //
-// Demonstrates how to read a tagged PDF with Aspose.Pdf, locate all TableElements, and compute the
-// number of rows and the maximum column count for each table, then output the results to a JSON
-// file.
+// Demonstrates how to use Aspose.Pdf's TableAbsorber to locate tables in a PDF, count their rows
+// and columns, and write the statistics to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Tagged;
-using Aspose.Pdf.LogicalStructure;
+using Aspose.Pdf.Text; // TableAbsorber lives here
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputJson = "tables.json";
+        const string inputPdfPath = "input.pdf";
+        const string outputJsonPath = "tables.json";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Check if the PDF is tagged by verifying TaggedContent is not null
-            if (doc.TaggedContent == null)
+            // TableAbsorber works on any PDF (tagged or not). If no tables are found we write an empty array.
+            var result = new List<object>();
+            int tableIndex = 1;
+
+            // Iterate through all pages because tables can be on any page.
+            foreach (Page page in doc.Pages)
             {
-                Console.WriteLine("The document is not a tagged PDF. No table structure can be extracted.");
-                return;
-            }
+                var absorber = new TableAbsorber();
+                absorber.Visit(page);
 
-            ITaggedContent taggedContent = doc.TaggedContent;
-            StructureElement root = taggedContent.RootElement;
-
-            var tablesInfo = new List<object>();
-            int tableIndex = 0;
-
-            // Find all tables recursively
-            foreach (TableElement table in root.FindElements<TableElement>(true))
-            {
-                // Count rows: each TableTRElement represents a row
-                IList<TableTRElement> rows = table.FindElements<TableTRElement>(true);
-                int rowCount = rows.Count;
-
-                // Determine the maximum number of columns across all rows
-                int maxColumnCount = 0;
-                foreach (TableTRElement row in rows)
+                foreach (AbsorbedTable table in absorber.TableList)
                 {
-                    int cellCount = row.FindElements<TableTHElement>(true).Count +
-                                    row.FindElements<TableTDElement>(true).Count;
-                    if (cellCount > maxColumnCount)
-                        maxColumnCount = cellCount;
+                    // Row count is straightforward.
+                    int rowCount = table.RowList.Count;
+                    // Column count: find the maximum number of cells in any row (handles colspan).
+                    int maxColCount = 0;
+                    foreach (var row in table.RowList)
+                    {
+                        // CellList may contain null entries for spanned cells; count non‑null cells.
+                        int cellCount = 0;
+                        foreach (var cell in row.CellList)
+                        {
+                            if (cell != null)
+                                cellCount++;
+                        }
+                        if (cellCount > maxColCount)
+                            maxColCount = cellCount;
+                    }
+
+                    result.Add(new
+                    {
+                        TableIndex = tableIndex++,
+                        Rows = rowCount,
+                        Columns = maxColCount,
+                        Page = page.Number
+                    });
                 }
-
-                tablesInfo.Add(new
-                {
-                    TableIndex = tableIndex++,
-                    RowCount = rowCount,
-                    ColumnCount = maxColumnCount
-                });
             }
 
-            // Serialize the result to JSON (indented for readability)
-            string json = JsonSerializer.Serialize(tablesInfo, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(outputJson, json);
-            Console.WriteLine($"Table information written to '{outputJson}'.");
+            // Serialize the result to JSON with indentation
+            string json = JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(outputJsonPath, json);
+            Console.WriteLine($"Table statistics written to '{outputJsonPath}'.");
         }
     }
 }

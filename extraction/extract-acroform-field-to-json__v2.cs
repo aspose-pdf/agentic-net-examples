@@ -1,21 +1,21 @@
-// Extract AcroForm Field Value to JSON
+// Extract CustomerName Field from PDF and Save as JSON
 //
-// Loads a PDF, reads the value of the AcroForm text box named 'CustomerName', and writes the value
-// to a JSON file.
+// Loads a PDF document, reads the value of the AcroForm text box named 'CustomerName', and writes
+// that value to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
-using System.Text.Json;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "FormB.pdf";
+        const string pdfPath  = "FormB.pdf";
         const string jsonPath = "FormB_CustomerName.json";
 
         if (!File.Exists(pdfPath))
@@ -24,32 +24,28 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            using (Document doc = new Document(pdfPath))
+            // Retrieve the AcroForm field named "CustomerName"
+            var field = doc.Form["CustomerName"] as TextBoxField;
+            if (field == null)
             {
-                // Retrieve the AcroForm field named "CustomerName"
-                var field = doc.Form["CustomerName"] as TextBoxField;
-                if (field == null)
-                {
-                    Console.Error.WriteLine("Field 'CustomerName' not found or is not a text box.");
-                    return;
-                }
-
-                string value = field.Value;
-
-                // Serialize the value to JSON
-                string json = JsonSerializer.Serialize(
-                    new { CustomerName = value },
-                    new JsonSerializerOptions { WriteIndented = true });
-
-                File.WriteAllText(jsonPath, json);
-                Console.WriteLine($"Customer name saved to {jsonPath}");
+                Console.Error.WriteLine("Field 'CustomerName' not found or is not a text box.");
+                return;
             }
+
+            string customerName = field.Value;
+
+            // Serialize the value to JSON
+            string json = JsonSerializer.Serialize(
+                new { CustomerName = customerName },
+                new JsonSerializerOptions { WriteIndented = true });
+
+            // Write JSON to file
+            File.WriteAllText(jsonPath, json);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Customer name saved to '{jsonPath}'.");
     }
 }

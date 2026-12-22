@@ -1,9 +1,9 @@
-// Extract JPEG Images from Page 3 and Create Manifest
+// Extract Images from PDF Page 3 and Generate Manifest
 //
-// Loads a PDF, extracts JPEG images located on the third page, saves them to a folder, and writes a
-// manifest text file listing the saved image filenames.
+// Loads a PDF, extracts all images from the third page, saves them as JPEG files, and writes a
+// manifest text file listing the generated filenames.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,76 +14,62 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string imagesFolder = "Page3Images";
+        const string pdfPath = "input.pdf";
+        const string imagesFolder = "ExtractedImages";
         const string manifestPath = "manifest.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
         // Ensure the output folder exists
         Directory.CreateDirectory(imagesFolder);
 
-        // Load the PDF inside a using block (document-disposal-with-using rule)
-        using (Document doc = new Document(inputPdfPath))
+        // List to hold generated JPEG filenames
+        var jpegFiles = new List<string>();
+
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // Verify that page 3 exists (page-indexing-one-based rule)
+            // Aspose.Pdf uses 1‑based page indexing
             if (doc.Pages.Count < 3)
             {
                 Console.Error.WriteLine("The document has fewer than 3 pages.");
                 return;
             }
 
-            // Access page 3 (1‑based indexing)
-            Page page = doc.Pages[3];
+            Page pageThree = doc.Pages[3];
 
-            var jpegFileNames = new List<string>();
-            int imageIndex = 1;
-
-            // Iterate over images on the page
-            foreach (XImage img in page.Resources.Images)
+            // Iterate over all images on page three
+            foreach (XImage img in pageThree.Resources.Images)
             {
-                // Save image to a memory stream first
-                using (var ms = new MemoryStream())
+                // Generate a unique JPEG filename
+                string fileName = $"image_{Guid.NewGuid():N}.jpg";
+                string filePath = Path.Combine(imagesFolder, fileName);
+
+                // Save the image as JPEG (Aspose.Pdf will convert if needed)
+                using (FileStream fs = new FileStream(filePath, FileMode.Create, FileAccess.Write))
                 {
-                    img.Save(ms);
-                    byte[] data = ms.ToArray();
-
-                    // Detect JPEG by inspecting the first two bytes (0xFF 0xD8)
-                    if (IsJpeg(data))
-                    {
-                        string fileName = $"image_{imageIndex:D3}.jpg";
-                        string filePath = System.IO.Path.Combine(imagesFolder, fileName);
-
-                        // Write the JPEG bytes to disk
-                        File.WriteAllBytes(filePath, data);
-
-                        jpegFileNames.Add(fileName);
-                        imageIndex++;
-                    }
+                    img.Save(fs);
                 }
-            }
 
-            // Write the manifest file listing the JPEG filenames
-            using (StreamWriter writer = new StreamWriter(manifestPath, false))
-            {
-                foreach (string name in jpegFileNames)
-                {
-                    writer.WriteLine(name);
-                }
+                // Record the filename for the manifest
+                jpegFiles.Add(fileName);
             }
-
-            Console.WriteLine($"Extracted {jpegFileNames.Count} JPEG image(s) from page 3.");
-            Console.WriteLine($"Manifest written to: {manifestPath}");
         }
-    }
 
-    // Helper method to identify JPEG files via header bytes
-    private static bool IsJpeg(byte[] data)
-    {
-        return data != null && data.Length >= 2 && data[0] == 0xFF && data[1] == 0xD8;
+        // Write the manifest file (one JPEG filename per line)
+        using (StreamWriter writer = new StreamWriter(manifestPath, false))
+        {
+            foreach (string name in jpegFiles)
+            {
+                writer.WriteLine(name);
+            }
+        }
+
+        Console.WriteLine($"Extracted {jpegFiles.Count} JPEG image(s) to '{imagesFolder}'.");
+        Console.WriteLine($"Manifest written to '{manifestPath}'.");
     }
 }

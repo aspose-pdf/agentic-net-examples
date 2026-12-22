@@ -1,12 +1,13 @@
 // Extract Text and Images from a Specific PDF Page
 //
-// Loads a PDF, extracts the text of page 4 to a .txt file and saves each image on that page as a
-// JPEG file.
+// Demonstrates loading a PDF with Aspose.Pdf, extracting the plain text of page 4 to a .txt file,
+// and saving any images on that page as JPEG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -14,64 +15,54 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "page4.txt";
-        const string imagesDir = "Page4Images";
+        const string pdfPath = "input.pdf";
+        const string textOutput = "page4.txt";
+        const string imageOutputPrefix = "page4_image_";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Ensure the output folder for images exists
-        Directory.CreateDirectory(imagesDir);
-
-        try
+        // Load PDF with deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // Load the PDF inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdf))
+            // Verify that page 4 exists (Aspose.Pdf uses 1‑based indexing)
+            if (doc.Pages.Count < 4)
             {
-                // Verify that the document has at least four pages (1‑based indexing)
-                if (doc.Pages.Count < 4)
-                {
-                    Console.Error.WriteLine("The document contains fewer than 4 pages.");
-                    return;
-                }
-
-                // Access page 4 (Aspose.Pdf uses 1‑based page indexing)
-                Page page = doc.Pages[4];
-
-                // -------------------------
-                // Extract text from page 4
-                // -------------------------
-                TextAbsorber absorber = new TextAbsorber();
-                page.Accept(absorber);                     // Apply absorber to the specific page
-                File.WriteAllText(outputTxt, absorber.Text);
-                Console.WriteLine($"Text from page 4 saved to '{outputTxt}'.");
-
-                // ---------------------------------
-                // Extract embedded images as JPEGs
-                // ---------------------------------
-                int imageIndex = 1;
-                foreach (XImage img in page.Resources.Images)
-                {
-                    string imgPath = Path.Combine(imagesDir, $"image_{imageIndex}.jpg");
-
-                    // XImage.Save works with a Stream, not a file path.
-                    using (FileStream fs = new FileStream(imgPath, FileMode.Create, FileAccess.Write))
-                    {
-                        img.Save(fs); // Saves the image in its original format (JPEG for typical PDF images)
-                    }
-
-                    Console.WriteLine($"Image {imageIndex} saved to '{imgPath}'.");
-                    imageIndex++;
-                }
+                Console.Error.WriteLine("The document contains fewer than 4 pages.");
+                return;
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+
+            // ---------- Extract text from page 4 ----------
+            TextAbsorber absorber = new TextAbsorber
+            {
+                // Pure text extraction (no formatting)
+                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+            };
+            // Apply absorber to the specific page
+            doc.Pages[4].Accept(absorber);
+            // Write the extracted text to a .txt file
+            File.WriteAllText(textOutput, absorber.Text);
+            Console.WriteLine($"Text from page 4 saved to '{textOutput}'.");
+
+            // ---------- Extract images from page 4 ----------
+            int imgIndex = 1;
+            foreach (XImage img in doc.Pages[4].Resources.Images)
+            {
+                string imgPath = $"{imageOutputPrefix}{imgIndex}.jpg";
+                // XImage.Save expects a Stream, not a file path.
+                using (FileStream fs = File.Create(imgPath))
+                {
+                    img.Save(fs, ImageFormat.Jpeg);
+                }
+                Console.WriteLine($"Image {imgIndex} from page 4 saved to '{imgPath}'.");
+                imgIndex++;
+            }
+
+            if (imgIndex == 1)
+                Console.WriteLine("No images were found on page 4.");
         }
     }
 }

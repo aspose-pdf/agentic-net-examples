@@ -1,21 +1,21 @@
-// Extract Line Coordinates from PDF
+// Extract PDF Line Drawing Coordinates to JSON
 //
-// Shows how to iterate through PDF pages, locate Graph objects, extract the coordinates of Line
-// shapes, and serialize the results to a JSON file.
+// Demonstrates how to parse a PDF with Aspose.Pdf, collect MoveTo and LineTo operators, and
+// serialize the line start/end coordinates to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Drawing; // Graph, Line, Shape, etc.
+using Aspose.Pdf.Operators; // for MoveTo, LineTo, ClosePath, etc.
 
 class Program
 {
     // Simple DTO for JSON serialization
-    private class LineInfo
+    public class LineInfo
     {
         public int PageNumber { get; set; }
         public double X1 { get; set; }
@@ -26,59 +26,79 @@ class Program
 
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputJsonPath = "lines.json";
+        const string pdfPath = "input.pdf";
+        const string jsonPath = "lines.json";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Wrap Document in a using block (lifecycle rule)
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Use a using block for deterministic disposal (document-disposal-with-using rule)
+        using (Document doc = new Document(pdfPath))
         {
             var lines = new List<LineInfo>();
 
             // Pages are 1‑based (page-indexing-one-based rule)
-            for (int pageIdx = 1; pageIdx <= pdfDoc.Pages.Count; pageIdx++)
+            for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
             {
-                Page page = pdfDoc.Pages[pageIdx];
+                Page page = doc.Pages[pageIndex];
 
-                // Iterate over page paragraphs; Graph objects contain drawing shapes
-                foreach (var paragraph in page.Paragraphs)
+                // Current point is needed to build line start/end pairs
+                double currentX = 0;
+                double currentY = 0;
+                bool hasCurrent = false;
+
+                // Each page may contain multiple content operators
+                foreach (Operator op in page.Contents)
                 {
-                    if (paragraph is Graph graph)
+                    switch (op)
                     {
-                        // Graph.Shapes holds Shape objects (Line, Rectangle, Curve, etc.)
-                        foreach (var shape in graph.Shapes)
-                        {
-                            if (shape is Line lineShape)
+                        case MoveTo move:
+                            // Move sets the current point without drawing
+                            currentX = move.X;
+                            currentY = move.Y;
+                            hasCurrent = true;
+                            break;
+
+                        case LineTo line:
+                            // Line draws from the current point to the line's point
+                            if (hasCurrent)
                             {
-                                // Line stores its coordinates in PositionArray: {x1, y1, x2, y2, ...}
-                                float[] pts = lineShape.PositionArray;
-                                if (pts != null && pts.Length >= 4)
+                                double x2 = line.X;
+                                double y2 = line.Y;
+
+                                lines.Add(new LineInfo
                                 {
-                                    lines.Add(new LineInfo
-                                    {
-                                        PageNumber = pageIdx,
-                                        X1 = pts[0],
-                                        Y1 = pts[1],
-                                        X2 = pts[2],
-                                        Y2 = pts[3]
-                                    });
-                                }
+                                    PageNumber = pageIndex,
+                                    X1 = currentX,
+                                    Y1 = currentY,
+                                    X2 = x2,
+                                    Y2 = y2
+                                });
+
+                                // Update current point to the end of the line
+                                currentX = x2;
+                                currentY = y2;
                             }
-                        }
+                            break;
+
+                        case ClosePath _:
+                            // ClosePath does not affect current point for line extraction
+                            hasCurrent = false;
+                            break;
+
+                        // Other operator types (CurveTo, etc.) are ignored for this task
                     }
                 }
             }
 
             // Serialize the collected line information to JSON
-            var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+            JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
             string json = JsonSerializer.Serialize(lines, jsonOptions);
-            File.WriteAllText(outputJsonPath, json);
-            Console.WriteLine($"Extracted {lines.Count} line(s) to '{outputJsonPath}'.");
+            File.WriteAllText(jsonPath, json);
+            Console.WriteLine($"Extracted {lines.Count} line(s) to '{jsonPath}'.");
         }
     }
 }

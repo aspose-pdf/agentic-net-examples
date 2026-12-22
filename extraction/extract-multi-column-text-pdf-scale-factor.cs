@@ -1,9 +1,7 @@
-// Extract Multi-Column Text from PDF Using ScaleFactor
+// Load PDF, set TextAbsorber.ExtractionOptions.ScaleFactor to 0.5 for multi-column extraction,
+// accept all pages, and write to output.txt.
 //
-// The example loads a PDF, configures a TextAbsorber with a reduced ScaleFactor to improve
-// multi‑column detection, extracts text from all pages, and writes the result to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,24 +21,25 @@ class Program
             return;
         }
 
-        // Load the PDF document
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Configure text extraction for multi‑column layout
+            // Create extraction options – a formatting mode must be supplied (e.g., Pure)
             var extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
             {
-                ScaleFactor = 0.5f // Reduce scale to improve column detection
+                ScaleFactor = 0.5
             };
 
-            TextAbsorber absorber = new TextAbsorber
+            // Create a TextAbsorber and assign the configured options
+            var absorber = new TextAbsorber
             {
                 ExtractionOptions = extractionOptions
             };
 
-            // Extract text from all pages
+            // Apply the absorber to all pages of the document
             doc.Pages.Accept(absorber);
 
-            // Write extracted text to a file
+            // Write the extracted text to the output file
             File.WriteAllText(outputPath, absorber.Text);
         }
 

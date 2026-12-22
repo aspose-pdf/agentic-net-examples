@@ -1,21 +1,23 @@
 // Export PDF Form Fields to Indented JSON
 //
-// Shows how to extract all form fields from a PDF document and write them to a pretty‑printed JSON
-// file using Aspose.Pdf's ExportToJson method with indented output.
+// Demonstrates how to export all form fields from a PDF document to a pretty‑printed JSON file
+// using Aspose.Pdf's ExportFieldsToJsonOptions with WriteIndented enabled.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text.Json;
 using Aspose.Pdf;
+using Aspose.Pdf.Forms; // Required for form‑related export options
 
 class Program
 {
     static void Main()
     {
+        // Input PDF containing form fields
         const string inputPdfPath = "input.pdf";
-        const string outputJsonPath = "form_fields.json";
+        // Output JSON file that will contain the exported fields
+        const string outputJsonPath = "fields.json";
 
         if (!File.Exists(inputPdfPath))
         {
@@ -26,23 +28,20 @@ class Program
         // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPdfPath))
         {
-            // Export the form fields to a JSON string using the core ExportToJson method
-            using (MemoryStream rawJsonStream = new MemoryStream())
+            // Configure export options – enable indented (pretty‑printed) JSON
+            ExportFieldsToJsonOptions jsonOptions = new ExportFieldsToJsonOptions
             {
-                doc.Form.ExportToJson(rawJsonStream);
-                rawJsonStream.Position = 0;
-                string rawJson = new StreamReader(rawJsonStream).ReadToEnd();
+                WriteIndented = true // Only this option is set as required
+            };
 
-                // Re‑format the JSON with indented (pretty) output – the only option required
-                var jsonElement = JsonDocument.Parse(rawJson).RootElement;
-                var indentedOptions = new JsonSerializerOptions { WriteIndented = true };
-                string indentedJson = JsonSerializer.Serialize(jsonElement, indentedOptions);
-
-                // Write the indented JSON to the output file
-                File.WriteAllText(outputJsonPath, indentedJson);
+            // Export all form fields to the specified JSON file using the Form API
+            using (FileStream jsonStream = new FileStream(outputJsonPath, FileMode.Create, FileAccess.Write))
+            {
+                // The correct method is Form.ExportToJson which accepts a stream and the options object
+                doc.Form.ExportToJson(jsonStream, jsonOptions);
             }
         }
 
-        Console.WriteLine($"Form fields exported to '{outputJsonPath}'.");
+        Console.WriteLine($"Form fields exported to JSON file: {outputJsonPath}");
     }
 }

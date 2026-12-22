@@ -1,86 +1,89 @@
 // Export PDF Form Fields to JSON
 //
-// Loads a PDF document, extracts all form field values (handling different field types), and writes
-// the data to a JSON file using a FileStream.
+// Loads a PDF document, extracts all interactive form fields and their values, and writes the data
+// as a formatted JSON file using a FileStream.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms; // required for form field types
+using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "formfields.json";
+        const string inputPdfPath = "input.pdf";
+        const string outputJsonPath = "form_fields.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
         // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            var fieldData = new Dictionary<string, object>();
+            // Collect information about each form field
+            var fieldsInfo = new List<object>();
 
-            // Ensure the document contains a form with fields
-            if (doc.Form != null && doc.Form.Fields != null)
+            // The Form object holds all interactive fields
+            foreach (Field field in pdfDoc.Form.Fields)
             {
-                foreach (Field field in doc.Form.Fields)
+                // Basic properties common to all field types
+                var fieldData = new
                 {
-                    object value = null;
+                    Name = field.FullName,
+                    Type = field.GetType().Name,
+                    Value = GetFieldValue(field)
+                };
 
-                    // Extract the value based on the concrete field type
-                    switch (field)
-                    {
-                        case TextBoxField txt:
-                            value = txt.Value;
-                            break;
-                        case CheckboxField chk:
-                            value = chk.Checked;
-                            break;
-                        case RadioButtonField rad:
-                            // Selected is 1‑based index of the chosen option; 0 means none selected
-                            value = rad.Selected;
-                            break;
-                        case ListBoxField list:
-                            // Returns an array of selected indices (1‑based)
-                            value = list.SelectedItems;
-                            break;
-                        case ComboBoxField combo:
-                            // The selected value is exposed via the Value property (string).
-                            // If you need the 1‑based index you can use combo.Selected.
-                            value = combo.Value;
-                            break;
-                        case SignatureField sig:
-                            value = sig.Signature != null ? "Signed" : "Unsigned";
-                            break;
-                        default:
-                            // Generic fallback – many fields expose a Value property
-                            value = field.Value;
-                            break;
-                    }
-
-                    // Use the field's partial name as the JSON key (full name can be used as well)
-                    fieldData[field.PartialName] = value;
-                }
+                fieldsInfo.Add(fieldData);
             }
 
-            // Write the collected field data to JSON using a FileStream
-            using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write, FileShare.None))
+            // Serialize the collection to JSON
+            string json = JsonSerializer.Serialize(fieldsInfo, new JsonSerializerOptions { WriteIndented = true });
+
+            // Write JSON to a file using a FileStream
+            using (FileStream fs = new FileStream(outputJsonPath, FileMode.Create, FileAccess.Write))
+            using (StreamWriter writer = new StreamWriter(fs))
             {
-                JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-                JsonSerializer.Serialize(fs, fieldData, jsonOptions);
+                writer.Write(json);
             }
-        }
 
-        Console.WriteLine($"Form fields exported to '{outputPath}'.");
+            Console.WriteLine($"Form fields exported to '{outputJsonPath}'.");
+        }
+    }
+
+    // Helper method to extract the value of a field based on its concrete type
+    private static object GetFieldValue(Field field)
+    {
+        switch (field)
+        {
+            case TextBoxField txt:
+                return txt.Value; // TextBox uses Value property
+            case CheckboxField chk:
+                return chk.Checked; // true/false
+            case RadioButtonField rad:
+                // RadioButtonField represents the whole group; its Value holds the selected export value
+                // If you need the numeric index, use rad.Selected (1‑based)
+                // Use null‑coalescing with string conversion for the int fallback
+                return rad.Value ?? rad.Selected.ToString(); // Prefer export value, fallback to index as string
+            case ListBoxField list:
+                // Returns the 1‑based indices of selected items (int[])
+                return list.SelectedItems;
+            case ComboBoxField combo:
+                // ComboBox uses Value for the selected item; Selected (int) is also available
+                return combo.Value ?? combo.Selected.ToString();
+            case ButtonField btn:
+                // Buttons have a caption but no user‑editable value; expose the caption
+                return btn.NormalCaption;
+            default:
+                return null;
+        }
     }
 }

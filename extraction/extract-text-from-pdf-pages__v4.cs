@@ -1,9 +1,9 @@
-// Extract Text from Specific PDF Pages
+// Extract Text from First Three PDF Pages
 //
-// Demonstrates loading a PDF with Aspose.Pdf, extracting text from the first three pages using
-// TextAbsorber, concatenating the result, and saving it to a text file.
+// Demonstrates loading a PDF with Aspose.Pdf, extracting text from pages 1‑3 using TextAbsorber,
+// and saving the concatenated result to a .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,34 +14,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "extracted.txt";
+        const string pdfPath = "input.pdf";
+        const string txtPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(pdfPath))
         {
-            // TextAbsorber extracts text; it works on a per‑page basis
-            TextAbsorber absorber = new TextAbsorber();
-
-            // Extract text from pages 1 through 3 (1‑based indexing)
-            for (int pageNum = 1; pageNum <= 3 && pageNum <= pdfDoc.Pages.Count; pageNum++)
+            // Ensure the document has at least three pages
+            if (doc.Pages.Count < 3)
             {
-                pdfDoc.Pages[pageNum].Accept(absorber);
+                Console.Error.WriteLine("The PDF contains fewer than three pages.");
+                return;
             }
 
-            // Concatenated text from the selected pages
-            string extractedText = absorber.Text;
+            // TextAbsorber extracts text; configure if needed
+            TextAbsorber absorber = new TextAbsorber
+            {
+                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+            };
 
-            // Save the concatenated text to a .txt file using standard I/O
-            File.WriteAllText(outputTxtPath, extractedText);
+            // Pages are 1‑based in Aspose.Pdf
+            for (int i = 1; i <= 3; i++)
+            {
+                doc.Pages[i].Accept(absorber);
+            }
+
+            // Concatenated text from pages 1‑3
+            string extractedText = absorber.Text ?? string.Empty;
+
+            // Write the text to a .txt file
+            File.WriteAllText(txtPath, extractedText);
+            Console.WriteLine($"Extracted text saved to '{txtPath}'.");
         }
-
-        Console.WriteLine($"Text from pages 1‑3 saved to '{outputTxtPath}'.");
     }
 }

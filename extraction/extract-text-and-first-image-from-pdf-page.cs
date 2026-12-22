@@ -1,9 +1,9 @@
 // Extract Text and First Image from PDF Page
 //
-// Shows how to load a PDF with Aspose.Pdf, extract the text of the first page using TextAbsorber,
-// and save the first image resource from that page as a JPEG file.
+// Demonstrates loading a PDF with Aspose.Pdf, extracting plain text from the first page, and saving
+// the first image on that page as a JPEG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,9 +14,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "page1.txt";
-        const string outputImg = "page1_image1.jpg";
+        const string inputPdf   = "input.pdf";
+        const string txtOutput  = "page1.txt";
+        const string imgOutput  = "image1.jpg";
 
         if (!File.Exists(inputPdf))
         {
@@ -24,39 +24,42 @@ class Program
             return;
         }
 
-        // Load PDF with deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal
         using (Document doc = new Document(inputPdf))
         {
-            // Verify at least one page exists (pages are 1‑based)
-            if (doc.Pages.Count < 1)
-            {
-                Console.Error.WriteLine("PDF contains no pages.");
-                return;
-            }
-
-            // ----- Extract text from page 1 -----
+            // ---------- Extract text from page 1 ----------
             TextAbsorber absorber = new TextAbsorber();
-            // Apply absorber to the first page
+            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
+            // Apply absorber to the first page (1‑based indexing)
             doc.Pages[1].Accept(absorber);
             // Save extracted text to a .txt file
-            File.WriteAllText(outputTxt, absorber.Text);
+            File.WriteAllText(txtOutput, absorber.Text);
+            Console.WriteLine($"Text from page 1 saved to '{txtOutput}'.");
 
-            // ----- Extract first image from page 1 -----
+            // ---------- Extract the first image from page 1 ----------
             Page firstPage = doc.Pages[1];
-            // Iterate over the image resources of the page
+            XImage firstImage = null;
+
+            // Iterate over the image collection (not a dictionary)
             foreach (XImage img in firstPage.Resources.Images)
             {
-                // Save the image to a file. XImage.Save expects a Stream, not a file path.
-                using (FileStream fs = File.Create(outputImg))
+                firstImage = img;
+                break; // we only need the first image
+            }
+
+            if (firstImage != null)
+            {
+                // XImage.Save expects a Stream, not a file path.
+                using (FileStream fs = File.Create(imgOutput))
                 {
-                    img.Save(fs);
+                    firstImage.Save(fs);
                 }
-                // Only the first image is required
-                break;
+                Console.WriteLine($"First image saved to '{imgOutput}'.");
+            }
+            else
+            {
+                Console.WriteLine("No images found on page 1.");
             }
         }
-
-        Console.WriteLine($"Text extracted to: {outputTxt}");
-        Console.WriteLine($"First image extracted to: {outputImg}");
     }
 }

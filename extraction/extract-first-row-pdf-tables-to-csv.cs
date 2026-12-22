@@ -1,13 +1,12 @@
-// Extract First Row of PDF Tables to CSV
+// Extract First Row of Each PDF Table to CSV
 //
-// The example loads a PDF, uses Aspose.Pdf's TableAbsorber to locate tables on each page, extracts
-// the text of the first row of each table, and saves it as a single‑row CSV file.
+// Loads a PDF, detects tables using Aspose.Pdf's TableAbsorber, and writes only the first row of
+// each table to a CSV file with proper escaping.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -15,58 +14,67 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "CsvTables";
+        const string inputPath = "input.pdf";
+        const string outputCsv = "tables_first_rows.csv";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputFolder);
-
-        // Load the PDF document
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            int tableIndex = 1;
-
-            // Iterate through each page because TableAbsorber works per page
-            foreach (Page page in pdfDoc.Pages)
+            // Load PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                // Absorb tables on the current page
+                // Extract tables from the document
                 TableAbsorber absorber = new TableAbsorber();
-                absorber.Visit(page);
+                absorber.Visit(doc);
 
-                foreach (AbsorbedTable absorbedTable in absorber.TableList)
+                // Write CSV output
+                using (StreamWriter writer = new StreamWriter(outputCsv))
                 {
-                    // Ensure the table has at least one row
-                    if (absorbedTable.RowList == null || absorbedTable.RowList.Count == 0)
-                        continue;
-
-                    // Extract text from the first row cells
-                    var firstRow = absorbedTable.RowList[0];
-                    var cellTexts = firstRow.CellList.Select(cell =>
+                    // Iterate each detected table
+                    foreach (var table in absorber.TableList) // AbsorbedTable
                     {
-                        // A cell may contain multiple TextFragments; concatenate them
-                        if (cell.TextFragments == null || cell.TextFragments.Count == 0)
-                            return string.Empty;
-                        return string.Join(" ", cell.TextFragments.Select(tf => tf.Text));
-                    });
+                        // Process only if the table has at least one row
+                        if (table.RowList.Count > 0)
+                        {
+                            var firstRow = table.RowList[0]; // AbsorbedRow
+                            bool firstCell = true;
 
-                    // Build CSV line (simple comma‑separated, values are not escaped for brevity)
-                    string csvLine = string.Join(",", cellTexts);
+                            // Iterate cells of the first row
+                            foreach (var cell in firstRow.CellList) // AbsorbedCell
+                            {
+                                // Concatenate all text fragments inside the cell
+                                string cellText = string.Empty;
+                                foreach (var fragment in cell.TextFragments)
+                                {
+                                    cellText += fragment.Text;
+                                }
 
-                    // Write the CSV file for this table (single‑row CSV)
-                    string csvPath = Path.Combine(outputFolder, $"Table_{tableIndex}.csv");
-                    File.WriteAllText(csvPath, csvLine + Environment.NewLine);
+                                // Escape for CSV
+                                string text = cellText?.Replace("\"", "\"\"");
+                                if (!string.IsNullOrEmpty(text) && (text.Contains(",") || text.Contains("\"")))
+                                    text = $"\"{text}\"";
 
-                    Console.WriteLine($"Saved first row of table {tableIndex} to '{csvPath}'");
-                    tableIndex++;
+                                if (!firstCell) writer.Write(",");
+                                writer.Write(text ?? string.Empty);
+                                firstCell = false;
+                            }
+
+                            writer.WriteLine(); // End of CSV line for this table
+                        }
+                    }
                 }
+
+                Console.WriteLine($"CSV saved to '{outputCsv}'.");
             }
         }
-
-        Console.WriteLine("Processing completed.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

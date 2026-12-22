@@ -1,62 +1,61 @@
 // Export PDF Form Fields to JSON
 //
-// Loads a PDF document, iterates over all form fields, captures each field's name, type, and value,
-// and writes the collected information to a JSON file.
+// Loads a PDF document, iterates through its form fields, and writes each field's name, value, and
+// type to a JSON file using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Collections.Generic;
-using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms;
+using System.Text.Json;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputJsonPath = "form_fields.json";
+        const string inputPath = "input.pdf";
+        const string outputPath = "form_fields.json";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document inside a using block for proper disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            using (Document doc = new Document(inputPath))
             {
-                // Prepare a list to hold field information
-                var fieldsInfo = new List<object>();
+                var fieldsInfo = new List<FormFieldInfo>();
 
-                // Iterate over all form fields in the document
-                foreach (Field field in pdfDoc.Form)
+                foreach (var field in doc.Form.Fields)
                 {
-                    // Capture basic properties: name, type, and current value
-                    fieldsInfo.Add(new
-                    {
-                        Name  = field.FullName,
-                        Type  = field.GetType().Name,
-                        Value = field.Value?.ToString()
-                    });
+                    FormFieldInfo info = new FormFieldInfo {
+                        Name = field.FullName,
+                        Value = field.Value?.ToString(),
+                        Type = field.GetType().Name
+                    };
+                    fieldsInfo.Add(info);
                 }
 
-                // Serialize the list to JSON with indentation
-                JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-                string json = JsonSerializer.Serialize(fieldsInfo, jsonOptions);
-
-                // Write JSON to the output file
-                File.WriteAllText(outputJsonPath, json);
-                Console.WriteLine($"Form fields exported to '{outputJsonPath}'.");
+                string json = JsonSerializer.Serialize(fieldsInfo);
+                File.WriteAllText(outputPath, json);
             }
+
+            Console.WriteLine($"Form fields exported to '{outputPath}'.");
         }
         catch (Exception ex)
         {
             Console.Error.WriteLine($"Error: {ex.Message}");
         }
+    }
+
+    class FormFieldInfo
+    {
+        public string Name { get; set; }
+        public string Value { get; set; }
+        public string Type { get; set; }
     }
 }

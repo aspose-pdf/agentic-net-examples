@@ -1,12 +1,11 @@
-// Extract Highlighted Text from PDF Annotations
+// Load PDF, extract highlighted text from annotations on page 2 using
+// TextMarkupAnnotation.GetMarkedTextFragments, and write to output.txt.
 //
-// Loads a PDF, iterates over the annotations on page 2, extracts the text marked by highlight
-// annotations using GetMarkedTextFragments, and writes the collected text to an output file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Text;
@@ -15,52 +14,49 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPdf))
+            // Verify that page 2 exists (Aspose.Pdf uses 1‑based indexing)
+            if (doc.Pages.Count < 2)
             {
-                // Page indexing in Aspose.Pdf is 1‑based; page 2 is accessed via Pages[2]
-                Page page = doc.Pages[2];
+                Console.Error.WriteLine("The document contains fewer than 2 pages.");
+                return;
+            }
 
-                // StringBuilder to accumulate highlighted text
-                System.Text.StringBuilder highlightedText = new System.Text.StringBuilder();
+            Page page = doc.Pages[2]; // page 2
 
-                // Iterate over all annotations on the page
-                foreach (Annotation annotation in page.Annotations)
+            StringBuilder sb = new StringBuilder();
+
+            // Iterate over all annotations on the page
+            foreach (Annotation annotation in page.Annotations)
+            {
+                // Use Annotation.AnnotationType to identify highlight annotations
+                if (annotation.AnnotationType == AnnotationType.Highlight && annotation is TextMarkupAnnotation markup)
                 {
-                    // Process only TextMarkupAnnotation (e.g., Highlight)
-                    if (annotation is TextMarkupAnnotation markup)
-                    {
-                        // Get the text fragments that are marked by this annotation
-                        TextFragmentCollection fragments = markup.GetMarkedTextFragments();
+                    // Retrieve the text fragments covered by the highlight
+                    TextFragmentCollection fragments = markup.GetMarkedTextFragments();
 
-                        // Concatenate the text of each fragment
-                        foreach (TextFragment fragment in fragments)
-                        {
-                            highlightedText.AppendLine(fragment.Text);
-                        }
+                    foreach (TextFragment fragment in fragments)
+                    {
+                        sb.AppendLine(fragment.Text);
                     }
                 }
-
-                // Write the collected highlighted text to the output file
-                File.WriteAllText(outputTxt, highlightedText.ToString());
-
-                Console.WriteLine($"Extracted highlighted text saved to '{outputTxt}'.");
             }
+
+            // Write the collected highlighted text to the output file
+            File.WriteAllText(outputPath, sb.ToString());
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Highlighted text extracted to '{outputPath}'.");
     }
 }

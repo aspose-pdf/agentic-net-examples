@@ -1,9 +1,9 @@
-// Extract Header Text from PDF Using TextAbsorber and Rectangle
+// Extract PDF Header Text with TextAbsorber
 //
-// Shows how to load a PDF, limit text extraction to a header area with TextSearchOptions and a
-// Rectangle, and write the extracted header text to a text file.
+// Demonstrates loading a PDF, configuring TextSearchOptions to a header rectangle, enabling
+// page‑bounds limiting, extracting the header text with TextAbsorber, and saving it to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,45 +14,38 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        // Load the PDF inside a using block for deterministic disposal.
+        using (Document doc = new Document(inputPdf))
         {
-            // Define the rectangle that covers the header area.
-            // Adjust the coordinates (llx, lly, urx, ury) as needed for your PDF.
-            // Example assumes A4 size (595 x 842 points) with a header at the top.
-            Aspose.Pdf.Rectangle headerRect = new Aspose.Pdf.Rectangle(0, 750, 595, 842);
-
-            // Configure text search options to limit extraction to the header rectangle.
-            // TextSearchOptions now requires a constructor argument (e.g., searchInAnnotations).
-            TextSearchOptions searchOptions = new TextSearchOptions(true)
-            {
-                Rectangle = headerRect,
-                LimitToPageBounds = true
-            };
-
-            // Set up the TextAbsorber with the search options
+            // Create a TextAbsorber with search options that limit extraction to the header rectangle.
             TextAbsorber absorber = new TextAbsorber
             {
-                TextSearchOptions = searchOptions
+                TextSearchOptions = new TextSearchOptions(true) // true => enable searching in annotations (required constructor argument)
+                {
+                    Rectangle = new Aspose.Pdf.Rectangle(0, 700, 595, 842),
+                    LimitToPageBounds = true
+                }
             };
 
-            // Extract text from all pages within the defined rectangle
+            // Apply the absorber to all pages; the rectangle is applied per page.
             doc.Pages.Accept(absorber);
+
+            // Retrieve the extracted header text.
             string headerText = absorber.Text ?? string.Empty;
 
-            // Write the extracted header text to the output file
-            File.WriteAllText(outputTxtPath, headerText);
+            // Write the result to a text file.
+            File.WriteAllText(outputTxt, headerText);
         }
 
-        Console.WriteLine($"Header text extracted to '{outputTxtPath}'.");
+        Console.WriteLine($"Header text extracted to '{outputTxt}'.");
     }
 }

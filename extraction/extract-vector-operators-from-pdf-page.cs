@@ -1,57 +1,56 @@
 // Extract Vector Operators from PDF Page
 //
-// Shows how to load a PDF with Aspose.Pdf, access page 15, retrieve its content operators, and
-// write each operator sequence to a plain‑text file.
+// Demonstrates how to load a PDF, access page 15, and write the sequence of vector drawing
+// operators (MoveTo, LineTo, CurveTo, etc.) to a plain‑text file using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Operators; // Operator types are defined here
+using Aspose.Pdf.Operators; // Operator classes like MoveTo, LineTo, CurveTo, ClosePath, etc.
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "vector_operators.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "vector_operators.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        // Wrap Document in a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Ensure the document has at least 15 pages (Aspose.Pdf uses 1‑based indexing)
+            // Verify that page 15 exists (pages are 1‑based)
             if (doc.Pages.Count < 15)
             {
-                Console.Error.WriteLine("The document does not contain page 15.");
+                Console.Error.WriteLine("The document contains fewer than 15 pages.");
                 return;
             }
 
-            // Get page 15
+            // Access page 15
             Page page = doc.Pages[15];
 
-            // Open a StreamWriter to write the plain‑text output
-            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
+            // Prepare the output text file
+            using (StreamWriter writer = new StreamWriter(outputPath, false))
             {
-                // The page's content stream is represented by an OperatorCollection
-                OperatorCollection ops = page.Contents;
+                // The page's content stream is exposed via OperatorCollection
+                OperatorCollection operators = page.Contents;
 
-                // Iterate over each operator in the collection (1‑based indexing)
-                for (int i = 1; i <= ops.Count; i++)
+                // Iterate over each operator in the content stream
+                foreach (var op in operators)
                 {
-                    Operator op = ops[i];
-                    // Operator.ToString() returns the PDF operator name and its operands
-                    writer.WriteLine($"Operator {i}: {op}");
+                    // Write the operator class name (e.g., MoveTo, LineTo, CurveTo, ClosePath, etc.)
+                    writer.WriteLine(op.GetType().Name);
                 }
             }
-        }
 
-        Console.WriteLine($"Vector operator sequences have been written to '{outputTxtPath}'.");
+            Console.WriteLine($"Vector operators from page 15 have been written to '{outputPath}'.");
+        }
     }
 }

@@ -1,9 +1,7 @@
-// Extract Scaled Text from a Specific PDF Page
+// Load PDF, configure TextAbsorber.ExtractionOptions.ScaleFactor to 2.0 for page 13, extract
+// widened column text, and save to output.txt.
 //
-// Shows how to load a PDF, set TextAbsorber's ScaleFactor to 2.0 for a given page, extract the
-// widened column text, and write the result to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +14,6 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.txt";
-        const int targetPage = 13;
 
         if (!File.Exists(inputPath))
         {
@@ -24,29 +21,34 @@ class Program
             return;
         }
 
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document with deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            if (targetPage < 1 || targetPage > doc.Pages.Count)
+            // Configure extraction options – use constructor to set the formatting mode
+            var extractionOpts = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
             {
-                Console.Error.WriteLine($"Page {targetPage} out of range. Document has {doc.Pages.Count} pages.");
-                return;
-            }
-
-            TextAbsorber absorber = new TextAbsorber();
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-            {
-                ScaleFactor = 2.0
-                // Uncomment if column detection is needed:
+                // Increase the scale factor to 2.0 for better column detection on the target page
+                ScaleFactor = 2.0f
+                // Uncomment the following line if column layout handling is required
                 // ColumnLayout = true
             };
 
-            // Extract text from the specified page
-            doc.Pages[targetPage].Accept(absorber);
+            // Create a TextAbsorber and assign the configured options
+            TextAbsorber absorber = new TextAbsorber
+            {
+                ExtractionOptions = extractionOpts
+            };
 
+            // Apply the absorber to page 13 (Aspose.Pdf uses 1‑based indexing)
+            pdfDoc.Pages[13].Accept(absorber);
+
+            // Retrieve the extracted text
             string extractedText = absorber.Text ?? string.Empty;
+
+            // Save the extracted text to a plain‑text file
             File.WriteAllText(outputPath, extractedText);
         }
 
-        Console.WriteLine($"Extracted text from page {targetPage} saved to '{outputPath}'.");
+        Console.WriteLine($"Extracted text from page 13 saved to '{outputPath}'.");
     }
 }

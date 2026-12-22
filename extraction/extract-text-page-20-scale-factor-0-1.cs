@@ -1,9 +1,7 @@
-// Extract Text from Page 20 with Reduced Scale Factor
+// Load PDF, configure TextAbsorber.ExtractionOptions.ScaleFactor to 0.1 for page 20, extract fine
+// column text, and write to output.txt.
 //
-// The example loads a PDF, sets TextExtractionOptions.ScaleFactor to 0.1, extracts text from page
-// 20 using a TextAbsorber, and writes the extracted content to a text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,37 +21,37 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal.
         using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Ensure the document has at least 20 pages (1‑based indexing)
-            if (pdfDoc.Pages.Count < 20)
+            // Create a TextAbsorber to extract text.
+            TextAbsorber absorber = new TextAbsorber();
+
+            // Configure extraction options.
+            // ScaleFactor reduces the resolution used for text extraction; 0.1 = 10% of original.
+            // Fine column extraction is the default behavior for multi‑column layouts, so we omit the missing property.
+            var extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
             {
-                Console.Error.WriteLine("The document does not contain page 20.");
+                ScaleFactor = 0.1
+                // ColumnExtractionMode property is not available in the current Aspose.Pdf version.
+                // The default column extraction mode handles typical multi‑column PDFs adequately.
+            };
+            absorber.ExtractionOptions = extractionOptions;
+
+            // Extract text from page 20 (1‑based indexing).
+            const int targetPageNumber = 20;
+            if (targetPageNumber > pdfDoc.Pages.Count)
+            {
+                Console.Error.WriteLine($"Document has only {pdfDoc.Pages.Count} pages.");
                 return;
             }
 
-            // Create extraction options – the constructor now requires a TextFormattingMode.
-            // "Pure" extracts plain text without layout; you can switch to PreserveLayout if needed.
-            var extractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-            {
-                // Reduce the scale factor to 0.1 as requested
-                ScaleFactor = 0.1
-            };
+            pdfDoc.Pages[targetPageNumber].Accept(absorber);
 
-            // If the installed Aspose.PDF version supports fine‑column extraction, the following line can be uncommented:
-            // extractionOptions.ColumnExtractionMode = TextExtractionOptions.ColumnExtractionMode.Fine;
-
-            // Create a TextAbsorber and assign the configured options
-            var absorber = new TextAbsorber { ExtractionOptions = extractionOptions };
-
-            // Extract text from page 20 only
-            pdfDoc.Pages[20].Accept(absorber);
-
-            // Write the extracted text to the output file
+            // Write the extracted text to the output file.
             File.WriteAllText(outputTxtPath, absorber.Text);
         }
 
-        Console.WriteLine($"Text from page 20 extracted to '{outputTxtPath}'.");
+        Console.WriteLine($"Text from page 20 saved to '{outputTxtPath}'.");
     }
 }

@@ -1,55 +1,70 @@
-// Extract Table Dimensions from PDF to CSV
+// Extract Table Dimensions to CSV from PDF
 //
-// Shows how to locate tables in a PDF using TableAbsorber, calculate each table's width and height,
-// and write the page number and dimensions to a CSV file.
+// Shows how to load a PDF, use TableAbsorber to locate tables, calculate each table's width and
+// height, and write the dimensions with page numbers to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // Added for TableAbsorber and AbsorbedTable
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputCsvPath = "tables_dimensions.csv";
+        const string inputPdf = "input.pdf";
+        const string outputCsv = "tables_dimensions.csv";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Open the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Use TableAbsorber to locate tables and obtain their bounding rectangles
-            TableAbsorber absorber = new TableAbsorber();
-            absorber.Visit(doc);
-
-            // Prepare the CSV file (header row)
-            using (StreamWriter csvWriter = new StreamWriter(outputCsvPath, false))
+            // The Document.IsTagged property does not exist. Use the TaggedContent API to
+            // determine whether the PDF is tagged. If TaggedContent is null the document
+            // has no logical structure and we cannot extract tables.
+            if (doc.TaggedContent == null)
             {
-                csvWriter.WriteLine("PageNumber,Width,Height");
+                Console.WriteLine("The PDF is not a tagged document; no table structure can be extracted.");
+                return;
+            }
 
-                foreach (AbsorbedTable absorbedTable in absorber.TableList)
+            // Use TableAbsorber (core API) to locate tables on each page.
+            var absorber = new TableAbsorber();
+            foreach (Page page in doc.Pages)
+            {
+                absorber.Visit(page); // Visit expects a single Page, not a collection
+            }
+
+            using (var writer = new StreamWriter(outputCsv))
+            {
+                // CSV header
+                writer.WriteLine("PageNumber,Width,Height");
+
+                foreach (AbsorbedTable table in absorber.TableList)
                 {
-                    // Page number is 1‑based (AbsorbedTable.PageNum)
-                    int pageNumber = absorbedTable.PageNum;
+                    // Rectangle defines the bounding box of the table (in points)
+                    Aspose.Pdf.Rectangle rect = table.Rectangle;
 
-                    // Rectangle provides LLX, LLY, URX, URY (lower‑left and upper‑right corners)
-                    Aspose.Pdf.Rectangle rect = absorbedTable.Rectangle;
+                    // Calculate width and height from rectangle coordinates
                     double width = rect.URX - rect.LLX;
                     double height = rect.URY - rect.LLY;
 
-                    csvWriter.WriteLine($"{pageNumber},{width},{height}");
+                    // PageNum indicates on which page the table resides (correct property name)
+                    int pageNumber = table.PageNum;
+
+                    // Write a CSV line
+                    writer.WriteLine($"{pageNumber},{width},{height}");
                 }
             }
-        }
 
-        Console.WriteLine($"Table dimensions have been written to '{outputCsvPath}'.");
+            Console.WriteLine($"CSV file with table dimensions saved to '{outputCsv}'.");
+        }
     }
 }

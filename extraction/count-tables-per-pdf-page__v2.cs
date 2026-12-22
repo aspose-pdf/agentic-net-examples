@@ -1,15 +1,15 @@
-// Count Tables per PDF Page
+// Count Tables on Each PDF Page
 //
-// Demonstrates loading a PDF with Aspose.Pdf, iterating through each page, using TableAbsorber to
-// detect tables, and reporting the number of tables found on each page.
+// Shows how to open a PDF with Aspose.Pdf, iterate through its pages, use TableAbsorber to detect
+// tables, and record the number of tables found on each page.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // TableAbsorber lives here
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -23,30 +23,32 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Dictionary to hold page number (1‑based) -> table count
+        var pageTableCounts = new Dictionary<int, int>();
+
+        // Wrap Document in a using block for deterministic disposal
         using (Document doc = new Document(inputPath))
         {
-            // Mapping of page number (1‑based) to detected table count
-            Dictionary<int, int> pageTableCounts = new Dictionary<int, int>();
-
-            // Aspose.Pdf uses 1‑based page indexing
-            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
+            for (int i = 1; i <= doc.Pages.Count; i++)
             {
-                // Create a TableAbsorber and visit the current page
-                TableAbsorber absorber = new TableAbsorber();
-                absorber.Visit(doc.Pages[pageNum]);
+                Page page = doc.Pages[i];
 
-                // The number of tables found on the page is the count of the TableList collection
-                int tableCount = absorber.TableList.Count;
+                // TableAbsorber extracts tables from a page (it does NOT implement IDisposable)
+                TableAbsorber tableAbsorber = new TableAbsorber();
+                tableAbsorber.Visit(page);
 
-                pageTableCounts[pageNum] = tableCount;
+                // Number of tables detected on this page
+                int tableCount = tableAbsorber.TableList.Count;
+                pageTableCounts[i] = tableCount;
             }
+        }
 
-            // Output the mapping
-            foreach (var kvp in pageTableCounts)
-            {
-                Console.WriteLine($"Page {kvp.Key}: {kvp.Value} table(s) detected");
-            }
+        // Output the mapping
+        Console.WriteLine("Page Number -> Table Count");
+        foreach (var kvp in pageTableCounts)
+        {
+            Console.WriteLine($"{kvp.Key} -> {kvp.Value}");
         }
     }
 }

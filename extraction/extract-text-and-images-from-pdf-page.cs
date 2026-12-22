@@ -1,12 +1,13 @@
-// Extract Text and Images from a Specific PDF Page
+// Extract Text and Images from PDF Page
 //
-// Demonstrates loading a PDF with Aspose.Pdf, extracting the plain text from page 2, and saving
-// each image on that page as JPEG files.
+// Demonstrates loading a PDF, extracting the text of page two using a TextAbsorber, and saving all
+// images on that page as JPEG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -14,61 +15,57 @@ class Program
 {
     static void Main()
     {
-        // Input PDF path
-        const string inputPdfPath = "input.pdf";
+        const string inputPath = "input.pdf";
+        const string outputTextPath = "page2.txt";
+        const string imagesOutputDir = "Page2Images";
 
-        // Output paths
-        const string outputTextPath = "page2_text.txt";
-        const string imagesOutputDir = "Page2_Images";
-
-        // Verify input file exists
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure the images output directory exists
+        // Ensure the output directory for images exists
         Directory.CreateDirectory(imagesOutputDir);
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
+        try
         {
-            // Page indexing in Aspose.Pdf is 1‑based; page 2 is at index 2
-            if (pdfDoc.Pages.Count < 2)
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine("The document has fewer than 2 pages.");
-                return;
-            }
-
-            Page pageTwo = pdfDoc.Pages[2];
-
-            // ---------- Extract text from page 2 ----------
-            TextAbsorber absorber = new TextAbsorber();
-            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
-            pageTwo.Accept(absorber);
-            string extractedText = absorber.Text ?? string.Empty;
-
-            // Save extracted text to a .txt file
-            File.WriteAllText(outputTextPath, extractedText);
-            Console.WriteLine($"Text from page 2 saved to '{outputTextPath}'.");
-
-            // ---------- Extract images from page 2 ----------
-            int imageIndex = 1;
-            foreach (XImage img in pageTwo.Resources.Images)
-            {
-                string imagePath = Path.Combine(imagesOutputDir, $"page2_image_{imageIndex}.jpg");
-                // XImage.Save expects a Stream, not a file path.
-                using (FileStream fs = new FileStream(imagePath, FileMode.Create, FileAccess.Write))
+                // Verify that the document has at least two pages (1‑based indexing)
+                if (doc.Pages.Count < 2)
                 {
-                    img.Save(fs);
+                    Console.Error.WriteLine("The document contains fewer than 2 pages.");
+                    return;
                 }
-                Console.WriteLine($"Image {imageIndex} saved to '{imagePath}'.");
-                imageIndex++;
+
+                // ----- Extract text from page 2 -----
+                Page page2 = doc.Pages[2]; // 1‑based index
+                TextAbsorber absorber = new TextAbsorber();
+                page2.Accept(absorber);
+                File.WriteAllText(outputTextPath, absorber.Text);
+
+                // ----- Extract all images from page 2 -----
+                int imageIndex = 1;
+                foreach (XImage img in page2.Resources.Images)
+                {
+                    string imgPath = Path.Combine(imagesOutputDir, $"image_{imageIndex}.jpg");
+                    // XImage.Save works with a Stream and a System.Drawing.Imaging.ImageFormat
+                    using (FileStream fs = new FileStream(imgPath, FileMode.Create, FileAccess.Write))
+                    {
+                        img.Save(fs, ImageFormat.Jpeg);
+                    }
+                    imageIndex++;
+                }
             }
 
-            if (imageIndex == 1)
-                Console.WriteLine("No images found on page 2.");
+            Console.WriteLine($"Text from page 2 saved to '{outputTextPath}'.");
+            Console.WriteLine($"Images from page 2 saved to folder '{imagesOutputDir}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

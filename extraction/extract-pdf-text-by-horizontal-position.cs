@@ -1,14 +1,11 @@
-// Extract PDF Text by Horizontal Position to Per-Page Files
+// Load the PDF, extract text, sort fragments by X coordinate, and save ordered text to per-page txt
+// files.
 //
-// Loads a PDF, extracts text fragments from each page, sorts them by their X coordinate, and writes
-// the ordered text to separate .txt files per page.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Linq;
-using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -16,42 +13,48 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPdfPath = "input.pdf";
         const string outputFolder = "ExtractedPages";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure output directory exists
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Load PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Iterate pages using 1‑based indexing (Aspose.Pdf requirement)
-            for (int pageIndex = 1; pageIndex <= doc.Pages.Count; pageIndex++)
+            // Iterate using 1‑based page indexing (Aspose.Pdf uses 1‑based indexes)
+            for (int pageNum = 1; pageNum <= pdfDoc.Pages.Count; pageNum++)
             {
-                // Extract text fragments from the current page using TextFragmentAbsorber
-                var absorber = new TextFragmentAbsorber();
-                absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure);
-                doc.Pages[pageIndex].Accept(absorber);
+                // Create a TextFragmentAbsorber to extract text fragments from the current page
+                TextFragmentAbsorber absorber = new TextFragmentAbsorber
+                {
+                    ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+                };
 
-                // Sort fragments by their horizontal (X) position – use the lower‑left X coordinate of the fragment rectangle
-                List<TextFragment> sortedFragments = absorber.TextFragments
-                    .OrderBy(f => f.Rectangle?.LLX ?? 0)
-                    .ToList();
+                // Apply the absorber to the specific page
+                pdfDoc.Pages[pageNum].Accept(absorber);
 
-                // Concatenate fragment texts preserving the sorted order
-                string pageText = string.Join(" ", sortedFragments.Select(f => f.Text));
+                // Retrieve the collection of TextFragment objects, sort by X coordinate, and trim each fragment
+                var fragments = absorber.TextFragments
+                                        .Cast<TextFragment>()
+                                        .OrderBy(f => f.Position.XIndent)
+                                        .Select(f => f.Text.Trim());
+
+                // Combine the sorted fragments into a single string (space‑separated)
+                string pageText = string.Join(" ", fragments);
 
                 // Write the ordered text to a per‑page .txt file
-                string outputPath = Path.Combine(outputFolder, $"Page_{pageIndex}.txt");
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNum}.txt");
                 File.WriteAllText(outputPath, pageText);
-                Console.WriteLine($"Page {pageIndex} extracted to {outputPath}");
             }
         }
+
+        Console.WriteLine("Text extraction and ordering completed.");
     }
 }

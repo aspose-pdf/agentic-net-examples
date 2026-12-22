@@ -1,13 +1,13 @@
 // Extract Tables from PDF Pages 5‑7 to CSV
 //
-// Demonstrates how to use Aspose.Pdf to absorb tables from specific PDF pages (5‑7) and write the
-// extracted data to a single CSV file.
+// Demonstrates how to use Aspose.Pdf to absorb tables from a PDF, filter them by page range (pages
+// 5 to 7), and combine the rows into a single CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -16,7 +16,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string csvPath   = "Pages5to7.csv";
+        const string outputCsv = "Pages5to7.csv";
 
         if (!File.Exists(inputPath))
         {
@@ -24,68 +24,51 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document doc = new Document(inputPath))
+            // TableAbsorber extracts tables from the whole document; we will filter by page number later
+            TableAbsorber absorber = new TableAbsorber();
+            absorber.Visit(doc);
+
+            using (StreamWriter writer = new StreamWriter(outputCsv))
             {
-                // Determine the actual range (pages are 1‑based)
-                int startPage = 5;
-                int endPage   = Math.Min(7, doc.Pages.Count);
-
-                // Open the CSV file for writing
-                using (StreamWriter writer = new StreamWriter(csvPath, false))
+                // Iterate over each absorbed table
+                foreach (AbsorbedTable table in absorber.TableList)
                 {
-                    // Iterate through pages 5 to 7
-                    for (int pageIndex = startPage; pageIndex <= endPage; pageIndex++)
+                    // Keep only tables that are on pages 5‑7 (AbsorbedTable.PageNum is 1‑based)
+                    if (table.PageNum < 5 || table.PageNum > 7)
+                        continue;
+
+                    // Iterate over rows of the current table
+                    foreach (AbsorbedRow row in table.RowList)
                     {
-                        Page page = doc.Pages[pageIndex];
+                        // Prepare an array to hold cell values for the current row
+                        string[] cells = new string[row.CellList.Count];
 
-                        // Extract tables from the current page using TableAbsorber
-                        TableAbsorber absorber = new TableAbsorber();
-                        absorber.Visit(page);
-
-                        // Walk through each absorbed table
-                        foreach (AbsorbedTable absorbedTable in absorber.TableList)
+                        for (int i = 0; i < row.CellList.Count; i++)
                         {
-                            // Walk through each row of the absorbed table
-                            foreach (AbsorbedRow absorbedRow in absorbedTable.RowList)
-                            {
-                                List<string> cellValues = new List<string>();
+                            var cell = row.CellList[i];
+                            // Concatenate all text fragments inside the cell (if any)
+                            string cellText = string.Join(" ", cell.TextFragments.Select(tf => tf.Text ?? string.Empty));
 
-                                // Walk through each cell of the row
-                                foreach (AbsorbedCell absorbedCell in absorbedRow.CellList)
-                                {
-                                    // Concatenate all text fragments inside the cell
-                                    string cellText = string.Empty;
-                                    foreach (TextFragment fragment in absorbedCell.TextFragments)
-                                    {
-                                        cellText += fragment.Text;
-                                    }
+                            // Escape double quotes by doubling them
+                            cellText = cellText.Replace("\"", "\"\"");
 
-                                    // Escape CSV special characters
-                                    cellText = cellText?.Replace("\"", "\"\"") ?? string.Empty;
-                                    if (cellText.Contains(",") || cellText.Contains("\"") || cellText.Contains("\n"))
-                                        cellText = $"\"{cellText}\"";
+                            // Enclose the field in quotes if it contains a comma or a quote
+                            if (cellText.Contains(",") || cellText.Contains("\""))
+                                cellText = $"\"{cellText}\"";
 
-                                    cellValues.Add(cellText);
-                                }
-
-                                // Write the CSV line for the current row
-                                writer.WriteLine(string.Join(",", cellValues));
-                            }
-                            // Optional blank line between tables
-                            writer.WriteLine();
+                            cells[i] = cellText;
                         }
+
+                        // Write the CSV line for the current row
+                        writer.WriteLine(string.Join(",", cells));
                     }
                 }
-
-                Console.WriteLine($"Tables from pages {startPage}-{endPage} saved to '{csvPath}'.");
             }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Tables from pages 5‑7 have been combined into '{outputCsv}'.");
     }
 }

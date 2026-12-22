@@ -1,9 +1,9 @@
-// Extract Text from PDF with Fine Column Extraction
+// Extract Text from PDF with Fine Column Detection
 //
-// Shows how to load a PDF, configure a TextAbsorber with a low ScaleFactor for fine column
-// extraction, extract text from all pages, and save the result to a .txt file.
+// Demonstrates loading a PDF, configuring TextAbsorber with a low ScaleFactor for better column
+// separation, extracting text from all pages, and saving the result to a plain text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.txt";
 
         if (!File.Exists(inputPath))
@@ -23,30 +23,25 @@ class Program
             return;
         }
 
-        // Load the PDF document; using ensures deterministic disposal
+        // Load the PDF document inside a using block for deterministic disposal.
         using (Document doc = new Document(inputPath))
         {
-            // Create a TextAbsorber for text extraction
+            // Create a TextAbsorber to extract text.
             TextAbsorber absorber = new TextAbsorber();
 
-            // Configure extraction options: fine column extraction with ScaleFactor = 0.1
-            // The TextFormattingMode must be supplied via the constructor (no parameterless ctor in recent versions)
-            TextExtractionOptions extractOpts = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+            // Configure extraction options for fine column detection.
+            absorber.ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
             {
-                ScaleFactor = 0.1
+                ScaleFactor = 0.1 // Smaller scale factor improves column separation.
             };
-            absorber.ExtractionOptions = extractOpts;
 
-            // Accept all pages in the document
+            // Apply the absorber to all pages of the document.
             doc.Pages.Accept(absorber);
 
-            // Retrieve the extracted text
-            string extractedText = absorber.Text;
-
-            // Write the text to a .txt file
-            File.WriteAllText(outputPath, extractedText);
+            // Write the extracted text to a plain text file.
+            File.WriteAllText(outputPath, absorber.Text);
         }
 
-        Console.WriteLine($"Text extracted and saved to '{outputPath}'.");
+        Console.WriteLine($"Text extracted to '{outputPath}'.");
     }
 }

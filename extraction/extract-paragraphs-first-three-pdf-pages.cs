@@ -1,12 +1,13 @@
-// Extract Paragraphs from First Three PDF Pages
+// Extract Paragraphs from PDF Pages 1‑3
 //
-// Shows how to load a PDF, extract the text (treated as paragraphs) from pages 1‑3 using
-// TextAbsorber, and write the extracted content to a text file.
+// Loads a PDF document, extracts the text (treated as paragraphs) from the first three pages using
+// Aspose.Pdf's TextAbsorber, and writes the combined result to an output text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -14,38 +15,48 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "output.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Determine how many pages to process (up to 3)
-            int pagesToProcess = Math.Min(3, doc.Pages.Count);
-
-            // Open the output text file for writing
-            using (StreamWriter writer = new StreamWriter(outputPath, false))
+            // Load the PDF inside a using block for deterministic disposal
+            using (Document pdfDoc = new Document(inputPdfPath))
             {
-                // Iterate over pages 1 through pagesToProcess (1‑based indexing)
-                for (int pageNumber = 1; pageNumber <= pagesToProcess; pageNumber++)
-                {
-                    // Use TextAbsorber to extract the textual content of the page.
-                    // TextAbsorber works across all Aspose.Pdf versions and does not rely on a non‑existent Paragraphs collection.
-                    TextAbsorber absorber = new TextAbsorber();
-                    absorber.Visit(doc.Pages[pageNumber]);
+                // StringBuilder to accumulate extracted paragraph texts
+                StringBuilder extractedText = new StringBuilder();
 
-                    // Write the extracted text (which represents the page's paragraphs) to the output file.
-                    writer.WriteLine(absorber.Text);
+                // Pages are 1‑based; iterate pages 1 through 3 (or fewer if the document has less pages)
+                int lastPage = Math.Min(3, pdfDoc.Pages.Count);
+                for (int pageNum = 1; pageNum <= lastPage; pageNum++)
+                {
+                    // TextAbsorber extracts the raw text of a page. Paragraphs are separated by line breaks.
+                    TextAbsorber absorber = new TextAbsorber();
+                    absorber.Visit(pdfDoc.Pages[pageNum]);
+
+                    // The Text property contains the page's text. Append it directly – the caller can treat
+                    // each line break as a paragraph delimiter.
+                    if (!string.IsNullOrEmpty(absorber.Text))
+                    {
+                        extractedText.AppendLine(absorber.Text.TrimEnd());
+                    }
                 }
+
+                // Write the accumulated text to the output file
+                File.WriteAllText(outputTxtPath, extractedText.ToString());
+
+                Console.WriteLine($"Text from pages 1‑{lastPage} written to '{outputTxtPath}'.");
             }
         }
-
-        Console.WriteLine($"Paragraphs from pages 1‑3 have been written to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
+        }
     }
 }

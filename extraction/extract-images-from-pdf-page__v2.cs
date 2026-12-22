@@ -1,9 +1,9 @@
-// Extract Images from PDF Page 5 and Generate a Manifest
+// Extract Images from PDF Page 5 and Generate Manifest
 //
-// Loads a PDF, extracts all images from page five, saves each image as a JPEG file, and writes a
-// manifest text file listing the saved image names.
+// The example loads a PDF with Aspose.Pdf, extracts all images from the fifth page, saves each as a
+// JPEG file, and creates a text manifest listing the saved image filenames.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,9 +14,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "ExtractedImages";
-        const string manifestPath = "manifest.txt";
+        const string inputPdfPath   = "input.pdf";
+        const string outputFolder   = "ExtractedImages";
+        const string manifestPath   = "manifest.txt";
 
         if (!File.Exists(inputPdfPath))
         {
@@ -24,56 +24,45 @@ class Program
             return;
         }
 
-        // Ensure output directory exists
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Load PDF inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(inputPdfPath))
+            // Verify that page 5 exists (Aspose.Pdf uses 1‑based indexing)
+            if (doc.Pages.Count < 5)
             {
-                // Verify that page 5 exists (Aspose.Pdf uses 1‑based indexing)
-                if (pdfDoc.Pages.Count < 5)
-                {
-                    Console.Error.WriteLine("The document has fewer than 5 pages.");
-                    return;
-                }
-
-                // Get page 5
-                Page pageFive = pdfDoc.Pages[5];
-
-                // Counter for naming images
-                int imageIndex = 1;
-
-                // Open manifest file for writing
-                using (StreamWriter manifestWriter = new StreamWriter(manifestPath, false))
-                {
-                    // Iterate over all images on page 5
-                    foreach (XImage img in pageFive.Resources.Images)
-                    {
-                        // Build a unique file name
-                        string imageFileName = $"page5_image_{imageIndex}.jpg";
-                        string imageFullPath = Path.Combine(outputFolder, imageFileName);
-
-                        // Save the embedded image as JPEG using a FileStream (XImage.Save expects a Stream)
-                        using (FileStream fs = new FileStream(imageFullPath, FileMode.Create, FileAccess.Write))
-                        {
-                            img.Save(fs, ImageFormat.Jpeg);
-                        }
-
-                        // Write entry to manifest
-                        manifestWriter.WriteLine(imageFileName);
-
-                        imageIndex++;
-                    }
-                }
-
-                Console.WriteLine($"Extraction complete. Manifest written to '{manifestPath}'.");
+                Console.Error.WriteLine("The document has fewer than 5 pages.");
+                return;
             }
+
+            Page pageFive = doc.Pages[5];
+            int imageIndex = 1;
+            var manifestLines = new System.Collections.Generic.List<string>();
+
+            // Iterate over the image collection; it yields XImage objects directly
+            foreach (XImage img in pageFive.Resources.Images)
+            {
+                // Build a file name for each extracted image
+                string imageFileName = $"page5_image_{imageIndex}.jpg";
+                string imagePath     = Path.Combine(outputFolder, imageFileName);
+
+                // Save the image as JPEG. XImage.Save expects a Stream, not a file path.
+                using (FileStream fs = new FileStream(imagePath, FileMode.Create, FileAccess.Write))
+                {
+                    img.Save(fs, ImageFormat.Jpeg);
+                }
+
+                // Record the saved file in the manifest
+                manifestLines.Add(imageFileName);
+                imageIndex++;
+            }
+
+            // Write the manifest file (one file name per line)
+            File.WriteAllLines(manifestPath, manifestLines);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine("Image extraction complete. Manifest written to " + manifestPath);
     }
 }

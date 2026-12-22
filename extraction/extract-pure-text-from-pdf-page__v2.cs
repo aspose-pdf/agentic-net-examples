@@ -1,9 +1,7 @@
-// Extract Pure Text from a Specific PDF Page
+// Load PDF, process page 32 with TextDevice in Pure mode, extract clean formatted text, and save to
+// output.txt.
 //
-// Loads a PDF, extracts clean unstyled text from page 32 using TextAbsorber in Pure formatting
-// mode, and saves the result to a UTF-8 text file.
-//
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,31 +18,45 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        using (Document doc = new Document(inputPath))
+        try
         {
-            if (doc.Pages.Count < 32)
+            // Load the PDF document inside a using block for deterministic disposal.
+            using (Document doc = new Document(inputPath))
             {
-                Console.Error.WriteLine("The document does not contain page 32.");
-                return;
+                // Ensure the document has at least 32 pages (Aspose.Pdf uses 1‑based indexing).
+                if (doc.Pages.Count < 32)
+                {
+                    Console.Error.WriteLine("The document does not contain page 32.");
+                    return;
+                }
+
+                // Get page 32.
+                Page page = doc.Pages[32];
+
+                // Configure text extraction to use Pure formatting mode.
+                var absorber = new TextAbsorber();
+                absorber.ExtractionOptions = new TextExtractionOptions(
+                    TextExtractionOptions.TextFormattingMode.Pure);
+
+                // Process only the selected page.
+                page.Accept(absorber);
+
+                // Retrieve the extracted clean formatted text.
+                string extractedText = absorber.Text;
+
+                // Save the extracted text to a plain .txt file using UTF‑8 encoding.
+                File.WriteAllText(outputPath, extractedText, Encoding.UTF8);
             }
 
-            // Configure extraction to use Pure formatting mode (clean, unstyled text).
-            var absorber = new TextAbsorber
-            {
-                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
-            };
-
-            // Extract text from only page 32.
-            doc.Pages[32].Accept(absorber);
-
-            // Save the extracted text to a UTF‑8 encoded file.
-            File.WriteAllText(outputPath, absorber.Text, Encoding.UTF8);
+            Console.WriteLine($"Text from page 32 saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Extracted text from page 32 saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

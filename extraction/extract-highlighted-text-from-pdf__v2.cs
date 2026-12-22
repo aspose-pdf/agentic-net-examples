@@ -1,15 +1,16 @@
 // Extract Highlighted Text from PDF
 //
-// Loads a PDF, iterates through all pages and highlight annotations, extracts the marked text
-// fragments, concatenates them, and saves the result to a text file.
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through highlight annotations on each page,
+// retrieving the marked text fragments, concatenating them, and saving the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -29,28 +30,27 @@ class Program
         {
             StringBuilder allHighlightedText = new StringBuilder();
 
-            // Pages are 1‑based in Aspose.Pdf
+            // Iterate pages (1‑based indexing)
             for (int i = 1; i <= doc.Pages.Count; i++)
             {
                 Page page = doc.Pages[i];
 
-                // Iterate over all annotations on the page
-                foreach (Annotation annot in page.Annotations)
+                // Iterate all annotations on the page
+                foreach (Annotation annotation in page.Annotations)
                 {
-                    // We are interested only in TextMarkupAnnotation of type Highlight
-                    if (annot is TextMarkupAnnotation textMarkup &&
-                        annot.AnnotationType == AnnotationType.Highlight)
+                    // Process only highlight annotations (derived from TextMarkupAnnotation)
+                    if (annotation is HighlightAnnotation highlight)
                     {
-                        // Get the text fragments that are marked by this highlight annotation
-                        var fragments = textMarkup.GetMarkedTextFragments();
+                        // Get the text fragments that were marked by the highlight
+                        TextFragmentCollection fragments = highlight.GetMarkedTextFragments();
 
                         // Concatenate the text of each fragment
-                        foreach (var fragment in fragments)
+                        foreach (TextFragment fragment in fragments)
                         {
                             if (!string.IsNullOrEmpty(fragment.Text))
                             {
                                 allHighlightedText.Append(fragment.Text);
-                                allHighlightedText.Append(' ');
+                                allHighlightedText.Append(' '); // optional separator
                             }
                         }
                     }

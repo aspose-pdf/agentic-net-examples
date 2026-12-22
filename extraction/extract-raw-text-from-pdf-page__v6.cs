@@ -1,13 +1,12 @@
 // Extract Raw Text from a Specific PDF Page
 //
-// Loads a PDF, extracts the raw text stream of a given page using TextAbsorber with Raw formatting,
-// and writes the result to a UTF‑8 text file.
+// Shows how to load a PDF, extract the raw text of page 34 using TextAbsorber in Raw formatting
+// mode, and write the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Text;
 
@@ -17,7 +16,6 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.txt";
-        const int pageNumber = 34; // 1‑based index
 
         if (!File.Exists(inputPath))
         {
@@ -25,32 +23,34 @@ class Program
             return;
         }
 
-        // Load PDF inside a using block for deterministic disposal
+        // Load the PDF document
         using (Document doc = new Document(inputPath))
         {
-            // Verify that the requested page exists
-            if (pageNumber < 1 || pageNumber > doc.Pages.Count)
+            // Verify that page 34 exists (pages are 1‑based)
+            if (doc.Pages.Count < 34)
             {
-                Console.Error.WriteLine($"Page {pageNumber} out of range (1‑{doc.Pages.Count}).");
+                Console.Error.WriteLine("The document contains fewer than 34 pages.");
                 return;
             }
 
-            // Configure extraction to Raw mode (preserves the original PDF text stream)
-            var extractionOpts = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Raw);
+            // Configure extraction options for raw text mode
+            TextExtractionOptions extractionOptions = new TextExtractionOptions(
+                TextExtractionOptions.TextFormattingMode.Raw);
 
-            // Use TextAbsorber (TextDevice does not exist in the core API)
-            var absorber = new TextAbsorber
-            {
-                ExtractionOptions = extractionOpts
-            };
+            // Use TextAbsorber (core API) instead of the non‑existent TextDevice
+            TextAbsorber absorber = new TextAbsorber(extractionOptions);
 
-            // Process only the requested page
-            doc.Pages[pageNumber].Accept(absorber);
+            // Process page 34
+            Page page = doc.Pages[34];
+            absorber.Visit(page);
 
-            // Write the raw page content to the output text file (UTF‑8 encoding)
-            File.WriteAllText(outputPath, absorber.Text, Encoding.UTF8);
+            // Retrieve the raw page content
+            string rawContent = absorber.Text;
+
+            // Write the extracted content to a text file
+            File.WriteAllText(outputPath, rawContent);
         }
 
-        Console.WriteLine($"Raw content of page {pageNumber} saved to '{outputPath}'.");
+        Console.WriteLine($"Raw content of page 34 saved to '{outputPath}'.");
     }
 }

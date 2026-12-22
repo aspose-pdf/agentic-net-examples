@@ -1,9 +1,9 @@
-// Extract Images from PDF with Page and Index Prefix
+// Extract Images from PDF with Indexed Filenames
 //
-// Loads a PDF with Aspose.Pdf, iterates through each page, extracts embedded images, and saves them
-// to a folder using filenames prefixed by page number and image index.
+// Loads a PDF using Aspose.Pdf, iterates through each page's image resources, and saves each image
+// to disk with a sequential index prefixed to the filename.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,44 +14,51 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputDir = "ExtractedImages";
+        const string outputFolder = "ExtractedImages";
 
-        // Verify input file exists
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // Load PDF inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdf))
+        // Load the PDF inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdf))
         {
-            // Pages are 1‑based in Aspose.Pdf
-            for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
-            {
-                Page page = pdfDoc.Pages[pageNumber];
-                int imageIndex = 1;
+            int imageCounter = 1; // Global counter to preserve original order across pages
 
-                // Iterate over images; XImageCollection is not a dictionary
+            // Pages are 1‑based in Aspose.Pdf
+            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            {
+                Page page = doc.Pages[pageNum];
+
+                // Iterate over the XImage collection (not a dictionary)
                 foreach (XImage img in page.Resources.Images)
                 {
-                    // Build filename with page and image indices prefixed
-                    string fileName = $"{pageNumber:D3}_{imageIndex:D3}.png";
-                    string outPath = Path.Combine(outputDir, fileName);
+                    // Determine a file extension – fall back to .png if we cannot infer one
+                    string ext = Path.GetExtension(img.Name ?? string.Empty);
+                    if (string.IsNullOrEmpty(ext))
+                        ext = ".png";
 
-                    // Save the image to a file via a FileStream (XImage.Save expects a Stream)
-                    using (FileStream fs = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                    // Build a filename with the original index prefixed
+                    string fileName = $"img_{imageCounter:D4}{ext}";
+                    string outputPath = Path.Combine(outputFolder, fileName);
+
+                    // Save the image to disk – XImage.Save expects a Stream, not a file path
+                    using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
                     {
                         img.Save(fs);
                     }
 
-                    Console.WriteLine($"Saved image: {outPath}");
-                    imageIndex++;
+                    Console.WriteLine($"Saved image {imageCounter} to '{outputPath}'");
+                    imageCounter++;
                 }
             }
         }
+
+        Console.WriteLine("Image extraction completed.");
     }
 }

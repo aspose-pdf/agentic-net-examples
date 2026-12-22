@@ -1,9 +1,9 @@
 // Extract Text from Specific PDF Pages
 //
-// Demonstrates loading a PDF with Aspose.Pdf, using TextAbsorber to extract text from pages 2
-// through 4, and saving the result to a plain‑text file.
+// Demonstrates loading a PDF with Aspose.Pdf, extracting text from pages 2 to 4 using TextAbsorber,
+// and saving the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,36 +14,34 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "output.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal.
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document with deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // TextAbsorber will collect extracted text.
-            TextAbsorber absorber = new TextAbsorber();
-
-            // Pages are 1‑based. Extract text from pages 2 through 4 (if they exist).
-            int startPage = 2;
-            int endPage   = 4;
-            int maxPage   = pdfDoc.Pages.Count;
-
-            for (int i = startPage; i <= endPage && i <= maxPage; i++)
+            // Create a TextAbsorber for extracting text
+            TextAbsorber absorber = new TextAbsorber
             {
-                // Accept the absorber on each page to accumulate its text.
+                ExtractionOptions = new TextExtractionOptions(TextExtractionOptions.TextFormattingMode.Pure)
+            };
+
+            // Extract text from pages 2 through 4 (1‑based indexing)
+            for (int i = 2; i <= 4 && i <= pdfDoc.Pages.Count; i++)
+            {
                 pdfDoc.Pages[i].Accept(absorber);
             }
 
-            // Write the accumulated text to a plain‑text file.
-            File.WriteAllText(outputTxtPath, absorber.Text);
+            // Save the extracted text to a plain text file
+            File.WriteAllText(outputPath, absorber.Text);
         }
 
-        Console.WriteLine($"Extracted text saved to '{outputTxtPath}'.");
+        Console.WriteLine($"Extracted text saved to '{outputPath}'.");
     }
 }
