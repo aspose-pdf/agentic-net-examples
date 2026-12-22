@@ -1,16 +1,16 @@
-// Flatten PDF Annotations and Hide Buttons
+// Flatten PDF Form Annotations and Hide Buttons
 //
-// Loads a PDF, configures flatten settings to suppress form events and hide buttons, flattens all
-// annotations using PdfAnnotationEditor, and saves the resulting PDF.
+// Demonstrates how to load a PDF, configure flatten settings to disable call events and hide form
+// buttons, flatten the form annotations using PdfAnnotationEditor, and save the resulting PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Forms;
-// Alias the nested FlattenSettings type to avoid ambiguity with Aspose.Pdf.Facades.Form
+// Alias to avoid ambiguity between Aspose.Pdf.Facades.Form and Aspose.Pdf.Forms.Form
 using FlattenSettings = Aspose.Pdf.Forms.Form.FlattenSettings;
 
 class Program
@@ -26,27 +26,19 @@ class Program
             return;
         }
 
-        // Create an instance of the flatten settings and configure it
+        // Configure flatten settings: disable call events and hide form buttons
         var settings = new FlattenSettings
         {
-            CallEvents = false,   // Do not invoke form events while flattening
-            HideButtons = true    // Hide form buttons after flattening
+            CallEvents = false,
+            HideButtons = true
         };
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        // Bind the PDF, flatten annotations with the settings, and save the result
+        using (var editor = new PdfAnnotationEditor())
         {
-            // Bind the document to the annotation editor
-            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
-            {
-                editor.BindPdf(doc);
-
-                // Flatten all annotations using the configured settings
-                editor.FlatteningAnnotations(settings);
-
-                // Save the resulting PDF
-                editor.Save(outputPath);
-            }
+            editor.BindPdf(inputPath);
+            editor.FlatteningAnnotations(settings);
+            editor.Save(outputPath);
         }
 
         Console.WriteLine($"Flattened PDF saved to '{outputPath}'.");

@@ -1,14 +1,15 @@
-// Update PDF Annotation Subject
+// Update Annotation Subject Using PdfAnnotationEditor
 //
-// Loads a PDF, accesses a specific annotation on page 2, changes its Subject property to "Updated",
-// and saves the modified document.
+// Demonstrates loading a PDF with PdfAnnotationEditor, accessing a markup annotation on a specific
+// page, updating its Subject property, and saving the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -23,54 +24,48 @@ class Program
             return;
         }
 
-        try
+        // PdfAnnotationEditor does NOT implement IDisposable in older versions, so we use explicit Close().
+        var editor = new PdfAnnotationEditor();
+        editor.BindPdf(inputPath);
+
+        // Page numbers are 1‑based in Aspose.Pdf.Facades.
+        int pageNumber = 2;
+        int annotationIndex = 1; // zero‑based index within the page's Annotations collection.
+
+        // Access the page through the underlying Document.
+        Page page = editor.Document.Pages[pageNumber];
+        if (page == null)
         {
-            // Load the PDF document.
-            using (Document pdf = new Document(inputPath))
-            {
-                // Page numbers are 1‑based in Aspose.Pdf.
-                int pageNumber = 2;
-                int annotationIndex = 1; // zero‑based index on the page.
-
-                // Validate the requested page.
-                if (pageNumber < 1 || pageNumber > pdf.Pages.Count)
-                {
-                    Console.Error.WriteLine($"Page {pageNumber} does not exist.");
-                    return;
-                }
-
-                Page page = pdf.Pages[pageNumber];
-
-                // Validate the annotation index.
-                if (annotationIndex < 0 || annotationIndex >= page.Annotations.Count)
-                {
-                    Console.Error.WriteLine($"Annotation index {annotationIndex} does not exist on page {pageNumber}.");
-                    return;
-                }
-
-                // Retrieve the annotation.
-                Annotation annotation = page.Annotations[annotationIndex];
-
-                // The Subject property is defined on MarkupAnnotation (and its derived types).
-                if (annotation is MarkupAnnotation markup)
-                {
-                    markup.Subject = "Updated";
-                }
-                else
-                {
-                    Console.Error.WriteLine("The selected annotation does not support the Subject property.");
-                    return;
-                }
-
-                // Save the modified PDF.
-                pdf.Save(outputPath);
-            }
-
-            Console.WriteLine($"Annotation updated and saved to '{outputPath}'.");
+            Console.Error.WriteLine($"Page {pageNumber} does not exist.");
+            editor.Close();
+            return;
         }
-        catch (Exception ex)
+
+        if (page.Annotations == null || page.Annotations.Count <= annotationIndex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Annotation index {annotationIndex} does not exist on page {pageNumber}.");
+            editor.Close();
+            return;
         }
+
+        // Modify the selected annotation.
+        Annotation annotation = page.Annotations[annotationIndex];
+        if (annotation is MarkupAnnotation markup)
+        {
+            // Subject is defined on MarkupAnnotation, not on the base Annotation class.
+            markup.Subject = "Updated";
+        }
+        else
+        {
+            Console.Error.WriteLine("Selected annotation is not a markup annotation and cannot have a Subject.");
+            editor.Close();
+            return;
+        }
+
+        // Save the updated PDF.
+        editor.Save(outputPath);
+        editor.Close();
+
+        Console.WriteLine($"Annotation updated and saved to '{outputPath}'.");
     }
 }

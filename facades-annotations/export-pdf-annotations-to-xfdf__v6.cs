@@ -1,13 +1,12 @@
-// Export PDF Annotations to XFDF using PdfAnnotationEditor
+// Export PDF Annotations to XFDF Using PdfAnnotationEditor
 //
-// Loads a PDF, binds it to a PdfAnnotationEditor, exports all annotations to an XFDF memory stream,
-// writes the XFDF to a file, and saves the PDF.
+// Shows how to load a PDF, bind it to a PdfAnnotationEditor, export all annotations to an XFDF
+// MemoryStream, and save the PDF back to disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -15,44 +14,42 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string xfdfPath      = "annotations.xfdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal.
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Create the annotation editor (facade). It does NOT implement IDisposable,
-            // so we do NOT wrap it in a using statement.
-            PdfAnnotationEditor annotationEditor = new PdfAnnotationEditor();
+            // PdfAnnotationEditor does NOT implement IDisposable, so we manage its lifetime manually
+            PdfAnnotationEditor annotEditor = new PdfAnnotationEditor();
 
-            // Bind the loaded PDF to the editor.
-            annotationEditor.BindPdf(pdfDoc);
+            // Bind the loaded document to the editor
+            annotEditor.BindPdf(pdfDoc);
 
-            // Export all annotations to XFDF using a MemoryStream.
+            // Export all annotations to XFDF using a MemoryStream
             using (MemoryStream xfdfStream = new MemoryStream())
             {
-                // NOTE: The correct method name is ExportAnnotationsToXfdf (case‑sensitive).
-                annotationEditor.ExportAnnotationsToXfdf(xfdfStream);
+                // ExportAnnotationsToXfdf exports every annotation when only the stream is supplied
+                annotEditor.ExportAnnotationsToXfdf(xfdfStream);
 
-                // Reset stream position to read the content.
+                // Reset stream position if you need to read the XFDF data later
                 xfdfStream.Position = 0;
-                string xfdfContent = Encoding.UTF8.GetString(xfdfStream.ToArray());
-
-                // Optionally write the XFDF to a file for inspection.
-                File.WriteAllText(xfdfPath, xfdfContent, Encoding.UTF8);
-                Console.WriteLine($"Annotations exported to XFDF file: {xfdfPath}");
+                Console.WriteLine($"Exported XFDF size: {xfdfStream.Length} bytes");
             }
 
-            // Save the (potentially unchanged) PDF document.
-            pdfDoc.Save(outputPdfPath);
-            Console.WriteLine($"PDF saved to: {outputPdfPath}");
+            // Save the (potentially modified) PDF back to disk
+            pdfDoc.Save(outputPath);
+
+            // Release resources held by the editor
+            annotEditor.Close();
         }
+
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

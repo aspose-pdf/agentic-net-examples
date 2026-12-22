@@ -1,9 +1,9 @@
 // Import Form Field Values from FDF into PDF
 //
-// Demonstrates how to load a PDF, import form field values from an FDF file using the Form facade,
-// and save the updated PDF.
+// Shows how to load a PDF, import form data from an FDF file using the Form facade, and save the
+// resulting filled PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,7 @@ class Program
     {
         const string pdfPath = "input.pdf";   // source PDF with form fields
         const string fdfPath = "data.fdf";    // FDF file containing field values
-        const string outPath = "filled_output.pdf";
+        const string outputPath = "filled_output.pdf";
 
         // Verify input files exist
         if (!File.Exists(pdfPath))
@@ -30,33 +30,24 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(pdfPath))
         {
-            // Load the PDF document inside a using block for deterministic disposal
-            using (Document pdfDoc = new Document(pdfPath))
+            // Form facade works on an existing Document; also wrap in using
+            using (Form form = new Form(pdfDoc))
             {
-                // Use the Form facade to import FDF data into the PDF
-                using (Form form = new Form())
+                // Import field values from the FDF file into the PDF form.
+                // ImportFdf expects a Stream, so open the file as a FileStream.
+                using (FileStream fdfStream = File.OpenRead(fdfPath))
                 {
-                    // Bind the PDF document to the Form object
-                    form.BindPdf(pdfDoc);
-
-                    // Import field values from the FDF file (ImportFdf expects a Stream)
-                    using (FileStream fdfStream = File.OpenRead(fdfPath))
-                    {
-                        form.ImportFdf(fdfStream);
-                    }
+                    form.ImportFdf(fdfStream);
                 }
-
-                // Save the updated PDF
-                pdfDoc.Save(outPath);
             }
 
-            Console.WriteLine($"Form fields imported from '{fdfPath}' and saved to '{outPath}'.");
+            // Save the updated PDF; Document.Save(string) writes PDF regardless of extension
+            pdfDoc.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Form fields imported from '{fdfPath}' and saved to '{outputPath}'.");
     }
 }

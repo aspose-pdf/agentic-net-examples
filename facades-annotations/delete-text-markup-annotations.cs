@@ -1,9 +1,9 @@
 // Delete Text Markup Annotations from PDF
 //
-// Demonstrates how to load a PDF with PdfAnnotationEditor, remove all text markup annotations
-// (highlights, underlines, etc.), and save the cleaned document.
+// Demonstrates how to load a PDF with PdfAnnotationEditor, remove all text markup annotations, and
+// save the cleaned document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,22 +18,29 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // PdfAnnotationEditor does not implement IDisposable; instantiate directly.
-        PdfAnnotationEditor editor = new PdfAnnotationEditor();
+        try
+        {
+            // PdfAnnotationEditor does not implement IDisposable, so no using block.
+            PdfAnnotationEditor editor = new PdfAnnotationEditor();
 
-        // Load the PDF to be processed.
-        editor.BindPdf(inputPath);
+            // Load the PDF document.
+            editor.BindPdf(inputPath);
 
-        // Remove all text markup annotations (e.g., highlights, underlines, strikeouts).
-        editor.DeleteAnnotations("TextMarkup");
+            // Remove all text markup annotations.
+            editor.DeleteAnnotations("TextMarkup");
 
-        // Save the resulting PDF without the markup annotations.
-        editor.Save(outputPath);
+            // Save the cleaned PDF.
+            editor.Save(outputPath);
 
-        Console.WriteLine($"Clean PDF saved to '{outputPath}'.");
+            Console.WriteLine($"Clean PDF saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
 // Recolor Free Text Annotations to Gray
 //
-// Shows how to load a PDF, iterate over its pages, locate Free Text annotations, change their color
-// to gray, and save the modified document.
+// Loads a PDF, iterates through each page, finds all Free Text annotations and changes their color
+// to gray, then saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,8 +14,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output_gray_free_text.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,28 +23,28 @@ class Program
             return;
         }
 
-        // Load the PDF document using the high‑level Document API.
-        Document pdfDoc = new Document(inputPath);
+        // Load the PDF with the high‑level Document API (facade classes like PdfContentEditor do not expose annotation helpers).
+        Document doc = new Document(inputPath);
 
-        // Iterate through all pages and their annotations.
-        foreach (Page page in pdfDoc.Pages)
+        // Iterate through all pages (Aspose.Pdf uses 1‑based indexing).
+        for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
         {
-            if (page.Annotations == null) continue;
+            Page page = doc.Pages[pageNum];
 
+            // Iterate over the annotations collection. Modifying the collection while iterating is safe because we only change properties.
             foreach (Annotation annot in page.Annotations)
             {
                 // Process only Free Text annotations.
-                if (annot is FreeTextAnnotation freeText)
+                if (annot.AnnotationType == AnnotationType.FreeText)
                 {
-                    // Set the annotation's color to gray.
-                    freeText.Color = Color.Gray;
+                    // Change the annotation's color to gray.
+                    annot.Color = Color.Gray;
                 }
             }
         }
 
         // Save the modified PDF.
-        pdfDoc.Save(outputPath);
-
-        Console.WriteLine($"Free Text annotations recolored to gray and saved to '{outputPath}'.");
+        doc.Save(outputPath);
+        Console.WriteLine($"Free Text annotations recolored and saved to '{outputPath}'.");
     }
 }

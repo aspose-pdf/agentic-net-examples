@@ -1,15 +1,14 @@
-// Change Line Annotation Style to Dashed using PdfContentEditor
+// Change Line Annotation Border to Dashed
 //
-// Shows how to load a PDF with PdfContentEditor, iterate over line annotations, apply a dashed
-// border, and save the updated document.
+// Loads a PDF, finds the first Line annotation, sets its border style to a dashed pattern, and
+// saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -24,33 +23,46 @@ class Program
             return;
         }
 
-        // Load the PDF using PdfContentEditor (does not implement IDisposable)
-        PdfContentEditor editor = new PdfContentEditor();
-        editor.BindPdf(inputPath);
-
-        // Iterate through all pages and their annotations
-        for (int i = 1; i <= editor.Document.Pages.Count; i++)
+        // Load the PDF and locate the first Line annotation.
+        using (Document doc = new Document(inputPath))
         {
-            Page page = editor.Document.Pages[i];
-            foreach (Annotation annot in page.Annotations)
+            LineAnnotation lineAnno = null;
+
+            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
             {
-                // Process only Line annotations
-                if (annot is LineAnnotation lineAnnot)
+                var annotations = doc.Pages[pageNum].Annotations;
+                foreach (var annot in annotations)
                 {
-                    // Create a new Border for the annotation (requires the parent annotation)
-                    Border border = new Border(lineAnnot);
-
-                    // Set a dashed pattern: 3 units on, 3 units off
-                    border.Dash = new Dash(new int[] { 3, 3 });
-
-                    // Apply the new border to the line annotation
-                    lineAnnot.Border = border;
+                    if (annot is LineAnnotation la)
+                    {
+                        lineAnno = la;
+                        break;
+                    }
                 }
+                if (lineAnno != null) break;
             }
+
+            if (lineAnno == null)
+            {
+                Console.WriteLine("No Line annotation found. Saving original PDF.");
+                doc.Save(outputPath);
+                return;
+            }
+
+            // Change the line style to a dashed pattern by setting the border style.
+            if (lineAnno.Border != null)
+            {
+                lineAnno.Border.Style = BorderStyle.Dashed;
+            }
+            else
+            {
+                lineAnno.Border = new Border(lineAnno) { Style = BorderStyle.Dashed };
+            }
+
+            // Save the updated PDF.
+            doc.Save(outputPath);
         }
 
-        // Save the modified PDF
-        editor.Save(outputPath);
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Line annotation style updated and saved to '{outputPath}'.");
     }
 }

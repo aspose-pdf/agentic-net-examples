@@ -1,14 +1,16 @@
-// Add Free Text Annotation to PDF Page
+// Add Free Text Annotation to PDF
 //
-// Shows how to load a PDF, create a free‑text annotation with custom appearance and border, add it
-// to the first page, and save the modified document.
+// Shows how to load a PDF, create a free‑text annotation with a custom appearance, place it on the
+// first page, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;               // for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -23,30 +25,35 @@ class Program
             return;
         }
 
-        // Load the PDF with the high‑level Document API (PdfContentEditor does not expose annotation creation methods).
-        Document pdf = new Document(inputPath);
-
-        // Define the rectangle for the free‑text annotation (llx, lly, urx, ury).
-        Rectangle rect = new Rectangle(100, 500, 300, 550);
-
-        // Define the default appearance (font, size, colour) for the annotation.
-        DefaultAppearance appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
-
-        // Create the free‑text annotation on page 1.
-        FreeTextAnnotation freeText = new FreeTextAnnotation(pdf.Pages[1], rect, appearance)
+        try
         {
-            Contents = "This is a free‑text annotation.",
-            Color = Color.Yellow // optional background colour
-        };
-        // Optional border for the annotation.
-        freeText.Border = new Border(freeText) { Width = 1 };
+            // Load the PDF using the high‑level Document API.
+            Document doc = new Document(inputPath);
 
-        // Add the annotation to the page's annotation collection.
-        pdf.Pages[1].Annotations.Add(freeText);
+            // Define the rectangle for the free‑text annotation (lower‑left X/Y, upper‑right X/Y).
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 600, 300, 650);
 
-        // Save the modified PDF.
-        pdf.Save(outputPath);
+            // Create a DefaultAppearance that defines font, size and colour for the annotation text.
+            // NOTE: The constructor expects System.Drawing.Color, not Aspose.Pdf.Color.
+            var appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
 
-        Console.WriteLine($"Free‑text annotation added and saved to '{outputPath}'.");
+            // Create the FreeTextAnnotation and set its properties.
+            var freeText = new FreeTextAnnotation(doc.Pages[1], rect, appearance)
+            {
+                Contents = "Sample free text annotation",
+                // Set the border colour of the annotation using Aspose.Pdf.Color.
+                Color = Aspose.Pdf.Color.Yellow
+            };
+
+            // Add the annotation to page 1.
+            doc.Pages[1].Annotations.Add(freeText);
+
+            // Save the modified PDF.
+            doc.Save(outputPath);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

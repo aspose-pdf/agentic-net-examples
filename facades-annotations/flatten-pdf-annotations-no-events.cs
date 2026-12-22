@@ -1,15 +1,15 @@
-// Flatten PDF Annotations Without Triggering Events
+// Flatten PDF Annotations without Triggering Events
 //
-// Demonstrates how to load a PDF, bind it to PdfAnnotationEditor, flatten all annotations while
-// disabling event calls, and save the result.
+// Shows how to disable CallEvents, flatten all annotations in a PDF using PdfAnnotationEditor, and
+// save the flattened document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-// Alias the nested FlattenSettings class to avoid ambiguity between Facades.Form and Forms.Form
+using Aspose.Pdf.Forms;
+// Alias the nested FlattenSettings type to avoid ambiguity with Aspose.Pdf.Facades.Form
 using FlattenSettings = Aspose.Pdf.Forms.Form.FlattenSettings;
 
 class Program
@@ -25,24 +25,18 @@ class Program
             return;
         }
 
-        // Create an instance of FlattenSettings and set the desired options
+        // Create flatten settings with CallEvents disabled
         var settings = new FlattenSettings
         {
-            CallEvents = false // disable calling events during flattening
+            CallEvents = false
         };
 
-        // PdfAnnotationEditor implements IDisposable, so use a using block
-        using (var editor = new PdfAnnotationEditor())
-        {
-            // Bind the PDF file to the editor
-            editor.BindPdf(inputPath);
-
-            // Flatten all annotations using the custom settings
-            editor.FlatteningAnnotations(settings);
-
-            // Save the flattened PDF
-            editor.Save(outputPath);
-        }
+        // Bind the PDF, flatten annotations using the settings, and save
+        var editor = new PdfAnnotationEditor();
+        editor.BindPdf(inputPath);
+        editor.FlatteningAnnotations(settings); // correct method name and overload
+        editor.Save(outputPath);
+        editor.Close();
 
         Console.WriteLine($"Annotations flattened and saved to '{outputPath}'.");
     }

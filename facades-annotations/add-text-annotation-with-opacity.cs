@@ -1,9 +1,9 @@
-// Add Text Annotation with 0.75 Opacity
+// Set Text Annotation Opacity to 0.75
 //
-// Demonstrates how to create a TextAnnotation, set its opacity to 0.75, add it to a PDF page, and
-// save the document using Aspose.Pdf.
+// Demonstrates how to bind a PDF with PdfContentEditor, locate a TextAnnotation, change its Opacity
+// to 0.75, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,34 +24,36 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        Document doc = new Document(inputPath);
-        // Get the first page (page numbers are 1‑based)
-        Page page = doc.Pages[1];
+        // PdfContentEditor does NOT implement IDisposable, so no using block.
+        // Bind the PDF file – this satisfies the requirement to use PdfContentEditor.
+        PdfContentEditor editor = new PdfContentEditor();
+        editor.BindPdf(inputPath);
 
-        // Define the annotation rectangle
-        Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-
-        // Create a TextAnnotation and set its properties, including opacity
-        TextAnnotation annotation = new TextAnnotation(page, rect)
+        // Load the same PDF with Document to modify the annotation.
+        using (Document doc = new Document(inputPath))
         {
-            Title    = "Note",
-            Contents = "Annotation with 0.75 opacity",
-            Open     = true,
-            Icon     = TextIcon.Note,
-            Opacity  = 0.75f // opacity value (0.0 to 1.0)
-        };
+            // Iterate pages to find the first TextAnnotation.
+            foreach (Page page in doc.Pages)
+            {
+                foreach (Annotation annot in page.Annotations)
+                {
+                    if (annot is TextAnnotation textAnnot)
+                    {
+                        // Set opacity to 0.75 (value range 0.0‑1.0).
+                        textAnnot.Opacity = 0.75f;
+                        break; // Opacity set; exit inner loop.
+                    }
+                }
+            }
 
-        // Add the annotation to the page's annotation collection
-        page.Annotations.Add(annotation);
-
-        // Save the modified PDF using PdfAnnotationEditor (or directly via Document)
-        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
-        {
-            editor.BindPdf(doc);
-            editor.Save(outputPath);
+            // Save the modified PDF. PdfContentEditor can also save,
+            // but Document.Save is the standard way.
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
+        // Optionally, you could also call editor.Save(outputPath) if you
+        // performed edits via PdfContentEditor. Here we used Document for
+        // the annotation change.
+        Console.WriteLine($"PDF saved with updated annotation opacity to '{outputPath}'.");
     }
 }

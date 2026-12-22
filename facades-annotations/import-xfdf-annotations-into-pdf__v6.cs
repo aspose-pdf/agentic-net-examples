@@ -1,12 +1,13 @@
 // Import XFDF Annotations into PDF using PdfAnnotationEditor
 //
-// Shows how to load a PDF, bind it to a PdfAnnotationEditor, import annotations from an XFDF string
-// via a temporary file, and save the updated PDF.
+// Shows how to load a PDF, write XFDF annotation data to a temporary file, import those annotations
+// with PdfAnnotationEditor, and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -14,54 +15,51 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        // Paths for input PDF, output PDF and temporary XFDF file
+        const string inputPdfPath = "input.pdf";
+        const string outputPdfPath = "output.pdf";
+        const string tempXfdfPath = "temp_annotations.xfdf";
 
-        // Sample XFDF content; replace with actual XFDF as needed
-        const string xfdfContent = @"<?xml version='1.0' encoding='UTF-8'?>
-<xfdf xmlns='http://ns.adobe.com/xfdf/'>
+        // Example XFDF content – replace with actual XFDF data as needed
+        string xfdfContent = @"<?xml version=""1.0"" encoding=""UTF-8""?>
+<xfdf xmlns=""http://ns.adobe.com/xfdf/"" xml:space=""preserve"">
   <annots>
-    <text page='1' rect='100,500,200,550' name='Comment1' flags='print' title='John Doe' subject='Note' contents='This is a note.'/>
+    <highlight page=""1"" color=""255 255 0"" />
   </annots>
 </xfdf>";
 
-        if (!File.Exists(pdfPath))
+        // Ensure the input PDF exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document; using ensures deterministic disposal
-        using (Document pdfDoc = new Document(pdfPath))
+        // Write XFDF content to a temporary file because PdfAnnotationEditor.ImportAnnotations expects file paths
+        File.WriteAllText(tempXfdfPath, xfdfContent, Encoding.UTF8);
+
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // PdfAnnotationEditor does NOT implement IDisposable, so no using block
+            // Create the annotation editor (does NOT implement IDisposable, so no using)
             PdfAnnotationEditor annotEditor = new PdfAnnotationEditor();
 
-            // Bind the PDF document to the annotation editor
+            // Bind the loaded PDF document to the editor
             annotEditor.BindPdf(pdfDoc);
 
-            // Write XFDF content to a temporary file because ImportAnnotations expects a file path array
-            string tempXfdfPath = Path.GetTempFileName();
-            try
-            {
-                File.WriteAllText(tempXfdfPath, xfdfContent);
+            // Import annotations from the temporary XFDF file (method expects string[])
+            annotEditor.ImportAnnotations(new string[] { tempXfdfPath });
 
-                // Import annotations from the XFDF file (array overload)
-                annotEditor.ImportAnnotations(new[] { tempXfdfPath });
-            }
-            finally
-            {
-                // Clean up the temporary XFDF file
-                if (File.Exists(tempXfdfPath))
-                {
-                    File.Delete(tempXfdfPath);
-                }
-            }
-
-            // Save the modified PDF
-            pdfDoc.Save(outputPath);
+            // Save the modified PDF with the imported annotations
+            annotEditor.Save(outputPdfPath);
         }
 
-        Console.WriteLine($"PDF saved with imported annotations to '{outputPath}'.");
+        // Clean up the temporary XFDF file
+        if (File.Exists(tempXfdfPath))
+        {
+            try { File.Delete(tempXfdfPath); } catch { /* ignore cleanup errors */ }
+        }
+
+        Console.WriteLine($"PDF saved with imported annotations to '{outputPdfPath}'.");
     }
 }

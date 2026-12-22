@@ -1,9 +1,9 @@
 // Remove Underline Annotations from PDF
 //
 // Demonstrates how to bind a PDF with PdfAnnotationEditor, delete all underline annotations, and
-// save the result as a new file.
+// save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "handbook_v2.pdf";
+        const string inputPath = "handbook_v2.pdf";
         const string outputPath = "UnderlineRemoved.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,19 +23,18 @@ class Program
             return;
         }
 
-        // PdfAnnotationEditor implements IDisposable, so wrap it in a using block.
-        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
-        {
-            // Bind the source PDF.
-            editor.BindPdf(inputPath);
+        // PdfAnnotationEditor does not implement IDisposable; no using block needed.
+        PdfAnnotationEditor editor = new PdfAnnotationEditor();
 
-            // Delete all underline annotations. The DeleteAnnotations method expects the
-            // annotation type name (or an array of names) as a string, not an enum array.
-            editor.DeleteAnnotations("Underline");
+        // Load the PDF into the editor.
+        editor.BindPdf(inputPath);
 
-            // Save the modified PDF.
-            editor.Save(outputPath);
-        }
+        // Remove all underline annotations. The DeleteAnnotations overload expects a string
+        // representing the annotation type name (e.g., "Underline").
+        editor.DeleteAnnotations("Underline");
+
+        // Save the resulting PDF.
+        editor.Save(outputPath);
 
         Console.WriteLine($"Underline annotations removed. Saved to '{outputPath}'.");
     }

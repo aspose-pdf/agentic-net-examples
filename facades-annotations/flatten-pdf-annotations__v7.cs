@@ -1,19 +1,23 @@
-// Flatten PDF Annotations with PdfAnnotationEditor
+// Flatten PDF Form Annotations with Redactions and Hidden Buttons
 //
-// Loads a PDF, binds it to PdfAnnotationEditor, flattens all annotations (including redactions and
-// hidden buttons) without triggering form events, and saves the flattened document.
+// Demonstrates how to flatten form fields and other annotations in a PDF while applying redactions,
+// hiding form buttons, and disabling call events using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
+// Alias the nested FlattenSettings class to avoid ambiguity between Facades.Form and Forms.Form
+using FlattenSettings = Aspose.Pdf.Forms.Form.FlattenSettings;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "flattened.pdf";
 
         if (!File.Exists(inputPath))
@@ -22,16 +26,20 @@ class Program
             return;
         }
 
-        // Bind the PDF to the annotation editor and flatten annotations
+        // Create an instance of FlattenSettings and configure it as required
+        var flattenSettings = new FlattenSettings
+        {
+            CallEvents = false,          // required setting
+            ApplyRedactions = true,      // enable redaction flattening
+            HideButtons = true,          // hide form buttons after flattening
+            UpdateAppearances = true    // optional but usually desired
+        };
+
+        // Bind the PDF to PdfAnnotationEditor, flatten annotations with the settings, and save
         using (var editor = new PdfAnnotationEditor())
         {
             editor.BindPdf(inputPath);
-
-            // Flatten all remaining annotations (does not trigger form events,
-            // applies redactions and hides button annotations internally)
-            editor.FlatteningAnnotations();
-
-            // Save the flattened PDF
+            editor.FlatteningAnnotations(flattenSettings);
             editor.Save(outputPath);
         }
 

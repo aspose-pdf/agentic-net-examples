@@ -1,13 +1,14 @@
-// Import and Export PDF Annotations Using XFDF
+// Import and Export PDF Annotations with PdfAnnotationEditor
 //
-// Demonstrates how to bind a PDF, import annotations from an XFDF file, and export annotations from
-// a specific page range back to XFDF using PdfAnnotationEditor.
+// Shows how to bind a PDF, import annotations from an XFDF file, and export annotations from a
+// specific page range to a new XFDF file using Aspose.Pdf's PdfAnnotationEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Annotations; // needed for AnnotationType
 
 class Program
 {
@@ -22,7 +23,7 @@ class Program
         // Verify input files exist
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
         if (!File.Exists(importXfdfPath))
@@ -31,24 +32,30 @@ class Program
             return;
         }
 
-        // PdfAnnotationEditor implements IDisposable, so wrap it in a using block
-        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+        try
         {
-            // Bind the PDF document to the editor
-            editor.BindPdf(pdfPath);
-
-            // Import annotations from the XFDF file into the bound PDF
-            editor.ImportAnnotationsFromXfdf(importXfdfPath);
-
-            // Export annotations from pages 2 through 6 to a new XFDF file
-            // Use the overload that accepts a string[] of annotation type names.
-            // An empty array means "export all annotation types".
-            using (FileStream fs = File.Create(exportXfdfPath))
+            // PdfAnnotationEditor implements IDisposable, so wrap it in a using block
+            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
             {
-                editor.ExportAnnotationsXfdf(fs, startPage, endPage, new string[0]);
-            }
-        }
+                // Bind the PDF document to the editor
+                editor.BindPdf(pdfPath);
 
-        Console.WriteLine($"Annotations exported to '{exportXfdfPath}'.");
+                // Import annotations from the XFDF file into the bound PDF
+                editor.ImportAnnotationsFromXfdf(importXfdfPath);
+
+                // Export annotations from pages 2 through 6 to a new XFDF file
+                // Disambiguate the overload by casting null to string[] (export all types)
+                using (FileStream exportStream = File.Create(exportXfdfPath))
+                {
+                    editor.ExportAnnotationsXfdf(exportStream, startPage, endPage, (string[])null);
+                }
+            }
+
+            Console.WriteLine($"Annotations exported to '{exportXfdfPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

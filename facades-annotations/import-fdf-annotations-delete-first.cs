@@ -1,25 +1,24 @@
-// Import FDF Annotations and Delete First Annotation on Page 1
+// Import Annotations from FDF, Delete First Annotation, and Save PDF
 //
-// Demonstrates how to import annotations from an FDF file into a PDF using PdfAnnotationEditor,
-// remove the first annotation on the first page, and save the updated document.
+// Shows how to import annotations from an FDF file into a PDF using PdfAnnotationEditor, remove the
+// first annotation on page one, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Annotations;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath    = "input.pdf";        // source PDF
-        const string fdfPath    = "annotations.fdf"; // FDF containing annotations
-        const string outputPath = "output.pdf";      // result PDF
+        const string pdfPath = "input.pdf";
+        const string fdfPath = "annotations.fdf";
+        const string outputPath = "output.pdf";
 
-        // Verify input files exist
         if (!File.Exists(pdfPath))
         {
             Console.Error.WriteLine($"PDF not found: {pdfPath}");
@@ -31,40 +30,28 @@ class Program
             return;
         }
 
-        try
+        // Bind the PDF document.
+        var editor = new PdfAnnotationEditor();
+        editor.BindPdf(pdfPath);
+
+        // Import annotations from the FDF file.
+        editor.ImportAnnotationsFromFdf(fdfPath);
+
+        // Delete the first annotation on page 1, if any exist.
+        const int pageNumber = 1; // Aspose.Pdf uses 1‑based page numbers.
+        Page page = editor.Document.Pages[pageNumber];
+        if (page != null && page.Annotations.Count > 0)
         {
-            // PdfAnnotationEditor implements IDisposable – use using for deterministic disposal
-            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
-            {
-                // Bind the existing PDF document
-                editor.BindPdf(pdfPath);
-
-                // Import annotations from the FDF file into the bound PDF
-                // Correct method name is ImportAnnotationsFromFdf (not ImportFdf)
-                editor.ImportAnnotationsFromFdf(fdfPath);
-
-                // Retrieve all annotations on page 1
-                // ExtractAnnotations returns IList<Annotation>. Passing null for types gets all types.
-                var pageAnnotations = editor.ExtractAnnotations(1, 1, (AnnotationType[])null);
-                if (pageAnnotations != null && pageAnnotations.Count > 0)
-                {
-                    // Delete the first annotation – DeleteAnnotation expects the annotation's Name.
-                    var firstAnnotation = pageAnnotations[0];
-                    if (!string.IsNullOrEmpty(firstAnnotation.Name))
-                    {
-                        editor.DeleteAnnotation(firstAnnotation.Name);
-                    }
-                }
-
-                // Save the modified PDF to the output path
-                editor.Save(outputPath);
-            }
-
-            Console.WriteLine($"Annotations imported, first annotation removed, saved to '{outputPath}'.");
+            Annotation first = page.Annotations[0];
+            // DeleteAnnotation expects the annotation's Name, not the object itself.
+            if (!string.IsNullOrEmpty(first.Name))
+                editor.DeleteAnnotation(first.Name);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        // Save the modified PDF.
+        editor.Save(outputPath);
+        editor.Close();
+
+        Console.WriteLine($"Annotations imported, first annotation removed, saved to '{outputPath}'.");
     }
 }

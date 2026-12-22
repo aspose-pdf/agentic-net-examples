@@ -1,9 +1,9 @@
-// Add Text Annotation to PDF Page
+// Add Text Annotation to a PDF Page
 //
-// Shows how to load a PDF, create a TextAnnotation titled "Comment" on page 2, and save the
-// modified document.
+// Demonstrates loading a PDF, creating a TextAnnotation (sticky‑note) on page 2, and saving the
+// modified document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,28 +23,28 @@ class Program
             return;
         }
 
-        // Load the PDF document using the high‑level API
+        // Load the PDF using the high‑level Document API (PdfContentEditor does not expose AddTextAnnotation)
         Document pdf = new Document(inputPath);
 
-        // Define the annotation rectangle (coordinates in points)
+        // Define rectangle coordinates for the annotation (lower‑left X/Y, upper‑right X/Y)
         double llx = 100; // lower‑left X
         double lly = 500; // lower‑left Y
-        double urx = 300; // upper‑right X
+        double urx = 200; // upper‑right X
         double ury = 550; // upper‑right Y
 
-        // Create a TextAnnotation with title "Comment" and contents "Comment"
-        TextAnnotation textAnnot = new TextAnnotation(pdf.Pages[2], new Rectangle(llx, lly, urx, ury))
+        // Create a TextAnnotation (a sticky‑note style comment)
+        TextAnnotation txtAnnot = new TextAnnotation(pdf.Pages[2], new Rectangle(llx, lly, urx, ury))
         {
             Title = "Comment",
             Contents = "Comment"
         };
 
         // Add the annotation to page 2
-        pdf.Pages[2].Annotations.Add(textAnnot);
+        pdf.Pages[2].Annotations.Add(txtAnnot);
 
         // Save the modified PDF
         pdf.Save(outputPath);
 
-        Console.WriteLine($"Text annotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"Annotation added and saved to '{outputPath}'.");
     }
 }

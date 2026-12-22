@@ -1,9 +1,9 @@
 // Import XFDF Annotations into PDF using PdfAnnotationEditor
 //
-// Demonstrates loading a PDF, binding it to a PdfAnnotationEditor, importing annotations from an
-// XFDF file, and saving the updated PDF.
+// Shows how to load a PDF, bind it to a PdfAnnotationEditor, import annotations from an XFDF file,
+// and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,35 +16,44 @@ class Program
     {
         const string pdfPath = "input.pdf";
         const string xfdfPath = "annotations.xfdf";
-        const string outputPath = "output.pdf";
+        const string outputPdfPath = "output.pdf";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
+
         if (!File.Exists(xfdfPath))
         {
-            Console.Error.WriteLine($"XFDF not found: {xfdfPath}");
+            Console.Error.WriteLine($"XFDF file not found: {xfdfPath}");
             return;
         }
 
-        // Load the PDF document (wrapped in using for proper disposal)
-        using (Document doc = new Document(pdfPath))
+        try
         {
-            // Create the annotation editor
-            PdfAnnotationEditor annotEditor = new PdfAnnotationEditor();
+            // Load the PDF document inside a using block for deterministic disposal.
+            using (Document pdfDoc = new Document(pdfPath))
+            {
+                // Create the annotation editor (does NOT implement IDisposable, so no using).
+                PdfAnnotationEditor annotEditor = new PdfAnnotationEditor();
 
-            // Bind the PDF to the editor
-            annotEditor.BindPdf(doc);
+                // Bind the loaded PDF to the editor.
+                annotEditor.BindPdf(pdfDoc);
 
-            // Import annotations from XFDF – the method expects a string[]
-            annotEditor.ImportAnnotations(new[] { xfdfPath });
+                // Import annotations from the XFDF file. The ImportAnnotations overload expects a string[]
+                // (an array of XFDF file paths), so we wrap the single path in an array.
+                annotEditor.ImportAnnotations(new[] { xfdfPath });
 
-            // Save the PDF with the imported annotations
-            annotEditor.Save(outputPath);
+                // Save the modified PDF.
+                pdfDoc.Save(outputPdfPath);
+            }
+
+            Console.WriteLine($"Annotations imported and PDF saved to '{outputPdfPath}'.");
         }
-
-        Console.WriteLine($"PDF saved with imported annotations to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

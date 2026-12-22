@@ -1,9 +1,9 @@
-// Update Annotation Author and Title on a PDF Page
+// Update Annotation Author and Title on PDF Page
 //
-// Demonstrates loading a PDF, accessing a specific annotation on page 2, updating its author
-// (Subject) and title, and saving the modified document.
+// Loads a PDF, accesses the second annotation on page 2, sets its author (Subject) and title, and
+// saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,43 +17,46 @@ class Program
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document (Aspose.Pdf.Document provides full annotation access)
+        // Load the PDF document.
         Document doc = new Document(inputPath);
 
-        // Page numbers and annotation indexes are 1‑based in Aspose.Pdf
-        int pageNumber = 2;      // second page
-        int annotationIndex = 1; // first annotation on that page (1‑based index)
-
-        // Retrieve the annotation from the specified page
-        Annotation ann = doc.Pages[pageNumber].Annotations[annotationIndex];
-        if (ann != null)
+        // Pages are 1‑based. Get page 2.
+        Page page = doc.Pages[2];
+        if (page == null)
         {
-            // The Title property exists only on markup annotations, so cast accordingly
-            if (ann is MarkupAnnotation markup)
-            {
-                // Use Subject to store the author (Author property does not exist)
-                markup.Subject = "Dave";
-                markup.Title = "Review";
-            }
-            else
-            {
-                // For non‑markup annotations you can still modify generic properties such as Contents
-                ann.Contents = "Review";
-            }
+            Console.Error.WriteLine("Page 2 does not exist.");
+            return;
+        }
+
+        // Ensure there is an annotation at index 1 (second annotation).
+        if (page.Annotations == null || page.Annotations.Count <= 1)
+        {
+            Console.Error.WriteLine("Annotation at index 1 on page 2 not found.");
         }
         else
         {
-            Console.Error.WriteLine($"No annotation found at page {pageNumber}, index {annotationIndex}.");
+            // Retrieve the annotation.
+            Annotation ann = page.Annotations[1];
+
+            // The author information is stored in the Subject property of markup annotations.
+            if (ann is MarkupAnnotation markup)
+            {
+                markup.Subject = "Dave";   // set author equivalent
+                markup.Title   = "Review"; // set title
+            }
+            else
+            {
+                Console.Error.WriteLine("The annotation is not a markup annotation; author and title cannot be set.");
+            }
         }
 
-        // Save the modified PDF to a new file
+        // Save the modified PDF.
         doc.Save(outputPath);
         Console.WriteLine($"PDF saved to '{outputPath}'.");
     }

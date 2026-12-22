@@ -1,9 +1,9 @@
 // Add Comment and Highlight Annotations to PDF
 //
-// Demonstrates loading a PDF, adding a text (sticky‑note) comment and a yellow highlight
-// annotation, then saving the annotated document.
+// Demonstrates how to load a PDF with Aspose.Pdf, add a text (sticky‑note) annotation and a
+// highlight annotation to a page, and save the annotated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,32 +23,29 @@ class Program
             return;
         }
 
-        // Load the PDF document using the high‑level Document API.
-        Document doc = new Document(sourcePath);
+        // Load the PDF document.
+        Document pdf = new Document(sourcePath);
 
-        // Define rectangles for the annotations (llx, lly, urx, ury).
-        // Adjust the coordinates to match your PDF layout.
-        Rectangle commentRect   = new Rectangle(100, 500, 300, 550);
-        Rectangle highlightRect = new Rectangle(100, 400, 300, 450);
-
-        // ----- Comment (Text) Annotation -----
-        // In Aspose.PDF the comment/sticky‑note annotation is called TextAnnotation.
-        TextAnnotation comment = new TextAnnotation(doc.Pages[1], commentRect)
+        // Add a comment (sticky‑note) annotation on page 1.
+        // Rectangle is defined as (llx, lly, urx, ury).
+        Aspose.Pdf.Rectangle commentRect = new Aspose.Pdf.Rectangle(100, 500, 200, 550);
+        TextAnnotation comment = new TextAnnotation(pdf.Pages[1], commentRect)
         {
-            Contents = "This is a comment added via Aspose.Pdf.",
-            Title    = "Comment"
+            Contents = "Sample comment",
+            Title = "Note"
         };
-        doc.Pages[1].Annotations.Add(comment);
+        pdf.Pages[1].Annotations.Add(comment);
 
-        // ----- Highlight Annotation -----
-        HighlightAnnotation highlight = new HighlightAnnotation(doc.Pages[1], highlightRect)
+        // Add a highlight annotation on page 1.
+        Aspose.Pdf.Rectangle highlightRect = new Aspose.Pdf.Rectangle(100, 400, 300, 420);
+        HighlightAnnotation highlight = new HighlightAnnotation(pdf.Pages[1], highlightRect)
         {
-            Color = Color.Yellow
+            Color = Aspose.Pdf.Color.Yellow // Highlight colour.
         };
-        doc.Pages[1].Annotations.Add(highlight);
+        pdf.Pages[1].Annotations.Add(highlight);
 
-        // Save the annotated PDF.
-        doc.Save(outputPath);
+        // Save the modified PDF.
+        pdf.Save(outputPath);
 
         Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
     }

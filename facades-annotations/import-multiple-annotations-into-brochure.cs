@@ -1,9 +1,9 @@
-// Import Annotations from Multiple PDFs into a Brochure
+// Merge Annotations from Multiple PDFs into a Brochure
 //
-// Shows how to bind a target PDF with PdfAnnotationEditor, import annotations from several source
-// PDFs in one operation, and save the combined document.
+// Shows how to bind a target PDF, import annotations from several source PDFs, and save the
+// combined document using Aspose.Pdf.Facades.PdfAnnotationEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,36 +14,62 @@ class Program
     static void Main()
     {
         const string brochurePath = "brochure.pdf";
-        const string outputPath = "CombinedBrochure.pdf";
+        const string outputPath   = "CombinedBrochure.pdf";
+
+        // List of PDFs that contain annotations to be merged into the brochure
         string[] annotationSources = { "ann1.pdf", "ann2.pdf", "ann3.pdf" };
 
+        // Verify the main brochure PDF exists
         if (!File.Exists(brochurePath))
         {
-            Console.Error.WriteLine($"Brochure file not found: {brochurePath}");
+            Console.Error.WriteLine($"Error: brochure file not found: {brochurePath}");
             return;
         }
 
+        // Verify at least one source PDF exists
+        bool anySourceExists = false;
         foreach (var src in annotationSources)
         {
-            if (!File.Exists(src))
+            if (File.Exists(src))
             {
-                Console.Error.WriteLine($"Annotation source not found: {src}");
-                return;
+                anySourceExists = true;
+                break;
             }
         }
+        if (!anySourceExists)
+        {
+            Console.Error.WriteLine("Error: none of the annotation source PDFs were found.");
+            return;
+        }
 
-        // PdfAnnotationEditor does not implement IDisposable, so no using block is needed
-        PdfAnnotationEditor editor = new PdfAnnotationEditor();
+        try
+        {
+            // PdfAnnotationEditor does not implement IDisposable, so no using block is needed
+            PdfAnnotationEditor editor = new PdfAnnotationEditor();
 
-        // Bind the target PDF (brochure)
-        editor.BindPdf(brochurePath);
+            // Bind the target brochure PDF
+            editor.BindPdf(brochurePath);
 
-        // Import annotations from all source PDFs in one call (expects a string[])
-        editor.ImportAnnotations(annotationSources);
+            // Import annotations from each source PDF
+            foreach (string srcPdf in annotationSources)
+            {
+                if (!File.Exists(srcPdf))
+                {
+                    Console.Error.WriteLine($"Warning: source PDF not found, skipping: {srcPdf}");
+                    continue;
+                }
 
-        // Save the combined PDF with all imported annotations
-        editor.Save(outputPath);
+                // ImportAnnotations expects a string[]; pass a single‑element array
+                editor.ImportAnnotations(new[] { srcPdf });
+            }
 
-        Console.WriteLine($"Annotations merged and saved to '{outputPath}'.");
+            // Save the combined result
+            editor.Save(outputPath);
+            Console.WriteLine($"Combined brochure saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"An error occurred: {ex.Message}");
+        }
     }
 }

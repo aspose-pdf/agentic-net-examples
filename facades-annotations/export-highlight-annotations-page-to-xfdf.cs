@@ -1,9 +1,9 @@
 // Export Highlight Annotations from a Specific PDF Page to XFDF
 //
 // Shows how to bind a PDF with PdfAnnotationEditor and export only highlight annotations from a
-// given page into an XFDF file.
+// chosen page into an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,37 +13,28 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "brochure2022.pdf";
-        const string outputXfdf = "page4Highlight.xfdf";
+        const string pdfPath = "brochure2022.pdf";
+        const string xfdfPath = "page4Highlight.xfdf";
         const int pageNumber = 4;
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        try
-        {
-            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
-            {
-                // Bind the PDF document
-                editor.BindPdf(inputPdf);
+        // Create the editor and bind the PDF.
+        PdfAnnotationEditor editor = new PdfAnnotationEditor();
+        editor.BindPdf(pdfPath);
 
-                // Export only Highlight annotations from the specified page
-                string[] annotationTypes = new[] { "Highlight" };
-                using (FileStream xfdfStream = File.Create(outputXfdf))
-                {
-                    // startPage and endPage are both the page we are interested in
-                    editor.ExportAnnotationsXfdf(xfdfStream, pageNumber, pageNumber, annotationTypes);
-                }
-            }
-
-            Console.WriteLine($"Highlight annotations from page {pageNumber} exported to '{outputXfdf}'.");
-        }
-        catch (Exception ex)
+        // Export only Highlight annotations from the specified page.
+        string[] annotTypes = new[] { "Highlight" };
+        using (FileStream xfdfStream = File.Create(xfdfPath))
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // ExportAnnotationsXfdf(FileStream, startPage, endPage, string[] annotationTypes)
+            editor.ExportAnnotationsXfdf(xfdfStream, pageNumber, pageNumber, annotTypes);
         }
+
+        Console.WriteLine($"Highlight annotations from page {pageNumber} exported to '{xfdfPath}'.");
     }
 }

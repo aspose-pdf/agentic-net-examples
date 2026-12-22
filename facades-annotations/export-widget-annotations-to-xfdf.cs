@@ -1,9 +1,9 @@
-// Export Widget Annotations from PDF to XFDF
+// Export Widget Annotations to XFDF from Specific Pages
 //
-// Demonstrates how to bind a PDF file with PdfAnnotationEditor and export widget (form field)
-// annotations from a specific page range to an XFDF file.
+// Shows how to bind a PDF with PdfAnnotationEditor and export widget annotations from pages 10‑15
+// to an XFDF file using ExportAnnotationsXfdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,28 +25,20 @@ class Program
             return;
         }
 
-        try
+        // PdfAnnotationEditor does NOT implement IDisposable, so no using block is required.
+        PdfAnnotationEditor editor = new PdfAnnotationEditor();
+        editor.BindPdf(pdfPath);
+
+        // Annotation type names to export – widget annotations are identified by the string "Widget"
+        string[] annotationTypes = new[] { "Widget" };
+
+        // Export widget annotations from the specified page range to XFDF.
+        using (FileStream xfdfStream = File.Create(xfdfPath))
         {
-            // PdfAnnotationEditor does NOT implement IDisposable, so no using block for it
-            PdfAnnotationEditor editor = new PdfAnnotationEditor();
-
-            // Bind the PDF document to the editor
-            editor.BindPdf(pdfPath);
-
-            // Export widget annotations (form fields) from the specified page range to XFDF
-            // The ExportAnnotationsXfdf overload requires a destination stream, page range, and an array of annotation type names.
-            // "Widget" is the type name for form field annotations.
-            using (FileStream xfdfStream = File.Create(xfdfPath))
-            {
-                string[] annotationTypes = new[] { "Widget" };
-                editor.ExportAnnotationsXfdf(xfdfStream, startPage, endPage, annotationTypes);
-            }
-
-            Console.WriteLine($"Widget annotations from pages {startPage}-{endPage} exported to '{xfdfPath}'.");
+            // Overload: ExportAnnotationsXfdf(Stream output, int startPage, int endPage, string[] annotationTypes)
+            editor.ExportAnnotationsXfdf(xfdfStream, startPage, endPage, annotationTypes);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Widget annotations from pages {startPage}-{endPage} exported to '{xfdfPath}'.");
     }
 }

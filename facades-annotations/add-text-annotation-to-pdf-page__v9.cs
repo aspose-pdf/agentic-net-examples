@@ -1,14 +1,13 @@
-// Add Text Annotation to PDF Page
+// Add Blue Text Annotation to PDF Page 6
 //
-// Demonstrates loading a PDF, binding it to a PdfAnnotationEditor, creating a blue text annotation
-// with a subject on page 6, and saving the updated document.
+// Demonstrates loading a PDF with Aspose.Pdf, creating a blue TextAnnotation on page 6, setting its
+// subject, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 using Aspose.Pdf.Annotations;
 
 class Program
@@ -16,41 +15,42 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_annotated.pdf";
+        const string outputPath = "output.pdf";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document.
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document
+        Document doc = new Document(inputPath);
+
+        // Ensure page 6 exists
+        if (doc.Pages.Count < 6)
         {
-            // Bind the document to the annotation editor.
-            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
-            {
-                editor.BindPdf(doc);
-
-                // Define the annotation rectangle (llx, lly, urx, ury) in points.
-                var rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-
-                // Get the target page (page numbers are 1‑based).
-                Page targetPage = doc.Pages[6];
-
-                // Create a text annotation for the target page.
-                var textAnno = new TextAnnotation(targetPage, rect)
-                {
-                    Subject = "Note",
-                    Color = Aspose.Pdf.Color.Blue
-                };
-
-                // Add the annotation to page 6 using ModifyAnnotations.
-                editor.ModifyAnnotations(6, 6, textAnno);
-            }
-
-            // Save the modified PDF.
-            doc.Save(outputPath);
+            Console.Error.WriteLine("The document has fewer than 6 pages.");
+            return;
         }
+
+        // Define the annotation rectangle (coordinates are in points)
+        Rectangle rect = new Rectangle(100, 500, 200, 550);
+
+        // Create a TextAnnotation on page 6
+        Page page = doc.Pages[6];
+        TextAnnotation textAnno = new TextAnnotation(page, rect)
+        {
+            Subject = "Note",
+            Color   = Color.Blue
+        };
+
+        // Add the annotation to page 6
+        page.Annotations.Add(textAnno);
+
+        // Save the modified PDF
+        doc.Save(outputPath);
+
+        Console.WriteLine($"PDF saved with annotation to '{outputPath}'.");
     }
 }

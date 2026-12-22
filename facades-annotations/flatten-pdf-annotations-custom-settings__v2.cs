@@ -1,22 +1,22 @@
 // Flatten PDF Annotations with Custom Settings
 //
-// Demonstrates how to configure FlattenSettings, bind a PDF with PdfAnnotationEditor, flatten its
-// annotations, and save the result.
+// Shows how to disable form events, hide annotation toolbar buttons, update appearances, and
+// flatten all annotations in a PDF using Aspose.Pdf's PdfAnnotationEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-// Alias the correct FlattenSettings type to avoid ambiguity with Aspose.Pdf.Facades.Form
+// Alias the nested FlattenSettings class to avoid ambiguity with Aspose.Pdf.Facades.Form
 using FlattenSettings = Aspose.Pdf.Forms.Form.FlattenSettings;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "flattened.pdf";
 
         if (!File.Exists(inputPath))
@@ -25,21 +25,21 @@ class Program
             return;
         }
 
-        // Configure flatten settings as required
+        // Configure flatten settings: disable form events, hide annotation toolbar buttons, and update appearances
         var settings = new FlattenSettings
         {
-            CallEvents        = false,
-            HideButtons       = true,
+            CallEvents = false,
+            HideButtons = true,
             UpdateAppearances = true,
-            // ApplyRedactions can be left false unless redaction flattening is needed
-            ApplyRedactions   = false
+            // ApplyRedactions can be set if needed; leaving false keeps original redaction behavior
+            ApplyRedactions = false
         };
 
-        // Use PdfAnnotationEditor to bind, flatten and save the PDF
+        // Use PdfAnnotationEditor to bind, flatten, and save the PDF
         using (var editor = new PdfAnnotationEditor())
         {
             editor.BindPdf(inputPath);
-            // Flatten annotations with the explicit settings
+            // Flatten all annotations using the configured settings
             editor.FlatteningAnnotations(settings);
             editor.Save(outputPath);
         }

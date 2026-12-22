@@ -1,9 +1,9 @@
-// Remove a Named Annotation from PDF Using PdfAnnotationEditor
+// Import XFDF Annotations, Delete Specific Annotation, and Save PDF
 //
-// Demonstrates how to bind a PDF, import annotations from an XFDF file, delete a specific
-// annotation by name, and save the updated document.
+// This example shows how to bind a PDF with PdfAnnotationEditor, import annotations from an XFDF
+// file, delete a specific annotation by its name, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,37 +13,39 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "minutes.pdf";
-        const string xfdfPath = "minutes.xfdf";
-        const string outputPath = "UpdatedMinutes.pdf";
+        // Input files
+        const string pdfPath   = "minutes.pdf";
+        const string xfdfPath  = "minutes.xfdf";
+        const string outputPdf = "UpdatedMinutes.pdf";
 
+        // Verify that source files exist
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
-
         if (!File.Exists(xfdfPath))
         {
-            Console.Error.WriteLine($"XFDF not found: {xfdfPath}");
+            Console.Error.WriteLine($"XFDF file not found: {xfdfPath}");
             return;
         }
 
-        // PdfAnnotationEditor does not implement IDisposable (as of current Aspose.PDF version)
-        PdfAnnotationEditor editor = new PdfAnnotationEditor();
+        // Create the annotation editor (does NOT implement IDisposable)
+        PdfAnnotationEditor annotationEditor = new PdfAnnotationEditor();
 
-        // Bind the PDF document
-        editor.BindPdf(pdfPath);
+        // Bind the PDF document to the editor
+        annotationEditor.BindPdf(pdfPath);
 
-        // Import annotations from the XFDF file (ImportAnnotations expects a string[] of file paths)
-        editor.ImportAnnotations(new[] { xfdfPath });
+        // Import annotations from the XFDF file.
+        // ImportAnnotations expects a string array, so wrap the path accordingly.
+        annotationEditor.ImportAnnotations(new[] { xfdfPath });
 
-        // Delete the annotation named "Note5" (DeleteAnnotation expects a single annotation name)
-        editor.DeleteAnnotation("Note5");
+        // Delete the annotation named "Note5"
+        annotationEditor.DeleteAnnotation("Note5");
 
         // Save the updated PDF
-        editor.Save(outputPath);
+        annotationEditor.Save(outputPdf);
 
-        Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Updated PDF saved to '{outputPdf}'.");
     }
 }

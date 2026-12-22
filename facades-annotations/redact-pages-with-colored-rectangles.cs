@@ -1,21 +1,23 @@
-// Redact Specific Pages with Colored Rectangles using PdfAnnotationEditor
+// Redact Overlapping Rectangles on PDF Pages
 //
-// The example loads a PDF, creates redaction annotations with specific fill colors on pages 2 and
-// 3, and saves the redacted document.
+// Shows how to load a PDF, add colored redaction annotations to pages 2 and 3, flatten them to
+// apply the redactions, and save the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;
+// Alias the nested FlattenSettings class for clarity
+using FlattenSettings = Aspose.Pdf.Forms.Form.FlattenSettings;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "redacted_output.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,35 +26,57 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Create the annotation editor and bind the document
-            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+            // Bind the PDF to the annotation editor (PdfAnnotationEditor is not IDisposable)
+            var editor = new PdfAnnotationEditor();
+            editor.BindPdf(inputPath);
+
+            // Helper to add a redaction annotation with a fill color
+            void AddRedaction(int pageNumber, Rectangle rect, Color fillColor)
             {
-                editor.BindPdf(doc);
-
-                // ---------- Page 2 redaction ----------
-                // Define rectangle area (llx, lly, urx, ury)
-                Aspose.Pdf.Rectangle rectPage2 = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-                // Create redaction annotation for page 2
-                RedactionAnnotation redaction2 = new RedactionAnnotation(doc.Pages[2], rectPage2);
-                // Set fill color (use Aspose.Pdf.Color, not System.Drawing.Color)
-                redaction2.FillColor = Aspose.Pdf.Color.Yellow;
-                // Apply the annotation to page 2 (startPage = endPage = 2)
-                editor.ModifyAnnotations(2, 2, redaction2);
-
-                // ---------- Page 3 redaction ----------
-                Aspose.Pdf.Rectangle rectPage3 = new Aspose.Pdf.Rectangle(150, 400, 350, 450);
-                RedactionAnnotation redaction3 = new RedactionAnnotation(doc.Pages[3], rectPage3);
-                redaction3.FillColor = Aspose.Pdf.Color.LightGray;
-                editor.ModifyAnnotations(3, 3, redaction3);
+                // Pages collection is 1‑based
+                Page page = editor.Document.Pages[pageNumber];
+                var redaction = new RedactionAnnotation(page, rect)
+                {
+                    FillColor = fillColor,
+                    // Optional: you can set OverlayText, BorderColor, etc.
+                };
+                page.Annotations.Add(redaction);
             }
 
-            // Save the modified PDF
-            doc.Save(outputPath);
-        }
+            // Define overlapping rectangles for page 2
+            Rectangle rect2a = new Rectangle(100, 500, 200, 600); // llx, lly, urx, ury
+            Rectangle rect2b = new Rectangle(150, 550, 250, 650);
+            AddRedaction(2, rect2a, Color.Yellow);
+            AddRedaction(2, rect2b, Color.LightGray);
 
-        Console.WriteLine($"Redacted PDF saved to '{outputPath}'.");
+            // Define overlapping rectangles for page 3
+            Rectangle rect3a = new Rectangle(120, 400, 220, 500);
+            Rectangle rect3b = new Rectangle(170, 450, 270, 550);
+            AddRedaction(3, rect3a, Color.Cyan);
+            AddRedaction(3, rect3b, Color.Pink);
+
+            // Prepare flatten settings – enable redaction application
+            var settings = new FlattenSettings
+            {
+                ApplyRedactions = true,
+                // The other flags can stay false (default) unless you need them
+                CallEvents = false,
+                HideButtons = false,
+                UpdateAppearances = false
+            };
+
+            // Flatten annotations – this will apply the redactions and remove them from the page content
+            editor.FlatteningAnnotations(settings);
+
+            // Save the modified PDF
+            editor.Save(outputPath);
+            Console.WriteLine($"Redacted PDF saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

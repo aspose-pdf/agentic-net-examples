@@ -1,9 +1,9 @@
 // Remove All Annotations from a PDF
 //
-// Demonstrates how to bind a PDF document, delete all its annotations using PdfAnnotationEditor,
-// and save the cleaned file.
+// Demonstrates how to load a PDF with PdfAnnotationEditor, delete every annotation, and save the
+// cleaned document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,22 +18,22 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // PdfAnnotationEditor does not implement IDisposable, so we instantiate it directly.
+        // PdfAnnotationEditor does not implement IDisposable, so no using block is needed.
         PdfAnnotationEditor editor = new PdfAnnotationEditor();
 
-        // Bind the source PDF.
+        // Load the PDF into the editor.
         editor.BindPdf(inputPath);
 
-        // Remove all annotations from the document.
+        // Delete all annotations from the document.
         editor.DeleteAnnotations();
 
         // Save the cleaned PDF.
         editor.Save(outputPath);
 
-        Console.WriteLine($"Annotations removed. Saved to '{outputPath}'.");
+        Console.WriteLine($"All annotations removed. Cleaned PDF saved as '{outputPath}'.");
     }
 }

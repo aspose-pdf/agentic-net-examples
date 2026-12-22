@@ -3,7 +3,7 @@
 // Demonstrates how to bind a PDF with PdfAnnotationEditor and export only stamp annotations from a
 // specific page (page 7) to an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,9 +14,9 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath   = "manual_v2.pdf";
-        const string xfdfPath  = "stampPage7.xfdf";
-        const int    pageNumber = 7;
+        const string pdfPath = "manual_v2.pdf";
+        const string xfdfPath = "stampPage7.xfdf";
+        const int pageNumber = 7;
 
         if (!File.Exists(pdfPath))
         {
@@ -24,32 +24,24 @@ class Program
             return;
         }
 
-        try
+        // PdfAnnotationEditor implements IDisposable, so wrap it in a using block.
+        using (var editor = new PdfAnnotationEditor())
         {
-            // PdfAnnotationEditor implements IDisposable – use a using block for deterministic disposal
-            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+            // Bind the source PDF.
+            editor.BindPdf(pdfPath);
+
+            // Export only stamp annotations from page 7 to an XFDF file.
+            using (FileStream xfdfStream = File.Create(xfdfPath))
             {
-                // Bind the source PDF document
-                editor.BindPdf(pdfPath);
-
-                // Export only stamp annotations from the specified page to XFDF format.
-                // ExportAnnotationsXfdf overload accepts a stream, start page, end page and an array of annotation type names.
-                using (FileStream xfdfStream = File.Create(xfdfPath))
-                {
-                    editor.ExportAnnotationsXfdf(
-                        xfdfStream,
-                        pageNumber,          // start page
-                        pageNumber,          // end page (same as start to limit to one page)
-                        new[] { "Stamp" }  // annotation type filter – "Stamp" is the XFDF name for stamp annotations
-                    );
-                }
+                editor.ExportAnnotationsXfdf(
+                    xfdfStream,
+                    pageNumber,          // start page
+                    pageNumber,          // end page (same as start for a single page)
+                    new[] { AnnotationType.Stamp } // annotation types to export
+                );
             }
+        }
 
-            Console.WriteLine($"Stamp annotations from page {pageNumber} exported to '{xfdfPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Stamp annotations from page {pageNumber} exported to '{xfdfPath}'.");
     }
 }

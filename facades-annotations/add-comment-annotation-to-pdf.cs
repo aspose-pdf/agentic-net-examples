@@ -1,9 +1,9 @@
 // Add Comment Annotation to PDF
 //
-// Demonstrates how to load a PDF, create a text (comment) annotation on a page, and save the
-// modified document using Aspose.Pdf.
+// Shows how to load a PDF, create a text (comment) annotation on the first page, and save the
+// updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,6 @@ class Program
     {
         const string sourcePath = "source.pdf";
         const string outputPath = "commented.pdf";
-        const string commentText = "This is a comment annotation.";
 
         if (!File.Exists(sourcePath))
         {
@@ -24,35 +23,28 @@ class Program
             return;
         }
 
-        try
+        // Load the source PDF document
+        using (Document doc = new Document(sourcePath))
         {
-            // Load the PDF document.
-            Document pdf = new Document(sourcePath);
+            // Define the rectangle for the comment annotation (coordinates in points)
+            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 700, 200, 750);
 
-            // Define the annotation rectangle (llx, lly, urx, ury).
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 550);
-
-            // Create a Text (comment) annotation on page 1.
-            TextAnnotation textAnnot = new TextAnnotation(pdf.Pages[1], rect)
+            // Create a text (comment) annotation on the first page
+            TextAnnotation comment = new TextAnnotation(doc.Pages[1], rect)
             {
-                Title = "Comment",
-                Contents = commentText,
-                // Optional: set the icon or open state if desired.
-                // Icon = TextAnnotationIcon.Comment,
-                // IsOpen = true
+                Title = "Review",
+                Contents = "Please check this section.",
+                Open = true,
+                Icon = TextIcon.Comment
             };
 
-            // Add the annotation to the page.
-            pdf.Pages[1].Annotations.Add(textAnnot);
+            // Add the annotation to the page
+            doc.Pages[1].Annotations.Add(comment);
 
-            // Save the modified PDF.
-            pdf.Save(outputPath);
+            // Save the modified PDF
+            doc.Save(outputPath);
+        }
 
-            Console.WriteLine($"Comment annotation added and saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Comment annotation added and saved to '{outputPath}'.");
     }
 }
