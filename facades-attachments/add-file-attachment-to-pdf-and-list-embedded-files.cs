@@ -1,57 +1,74 @@
-// Add File Attachment to PDF and List Embedded Files
+// Add Stream Attachment to PDF and List Embedded Files
 //
-// The example loads an existing PDF, attaches a text file as an embedded file with a description,
-// saves the modified PDF, and then enumerates all embedded attachments.
+// Demonstrates how to embed a file from a memory stream into a PDF using Aspose.Pdf, enumerate the
+// embedded files, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
-        const string attachmentName = "sample.txt";
-        const string attachmentDescription = "Sample text attachment";
+        const string inputPdfPath = "input.pdf";
+        const string outputPdfPath = "output_with_attachment.pdf";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF using the high‑level Document API
-        Document pdf = new Document(inputPath);
+        // Load the PDF document
+        Document pdf = new Document(inputPdfPath);
 
-        // Prepare the attachment content in a memory stream
-        using (MemoryStream attachmentStream = new MemoryStream())
-        using (StreamWriter writer = new StreamWriter(attachmentStream))
+        // Create a sample attachment in memory
+        byte[] attachmentData = Encoding.UTF8.GetBytes("This is a sample attachment.");
+        using (MemoryStream attachmentStream = new MemoryStream(attachmentData))
         {
-            writer.Write("This is the content of the attachment.");
-            writer.Flush();
-            attachmentStream.Position = 0; // reset for reading
-
-            // Create a FileSpecification and add it to the document's EmbeddedFiles collection
-            var fileSpec = new FileSpecification(attachmentName)
+            // Build a FileSpecification from the stream, file name and description
+            var fileSpec = new FileSpecification(attachmentStream, "sample.txt", "Sample text file attachment")
             {
-                Description = attachmentDescription,
-                Contents = attachmentStream
+                // Optional: set the MIME type of the attachment
+                MIMEType = "text/plain"
             };
+
+            // Add the attachment to the PDF's EmbeddedFiles collection
             pdf.EmbeddedFiles.Add(fileSpec);
         }
 
-        // Save the modified PDF
-        pdf.Save(outputPath);
-
-        // Enumerate embedded files in the PDF
-        Console.WriteLine("Embedded files:");
-        foreach (FileSpecification spec in pdf.EmbeddedFiles)
+        // Enumerate all embedded files in the PDF
+        Console.WriteLine($"Embedded files count: {pdf.EmbeddedFiles.Count}");
+        foreach (FileSpecification fs in pdf.EmbeddedFiles)
         {
-            Console.WriteLine($"- {spec.Name}");
+            Console.WriteLine($"Name: {fs.Name}");
+            Console.WriteLine($"Description: {fs.Description}");
+
+            long size = 0;
+            // Preferred way – size is stored in Params.Size when available
+            if (fs.Params != null && fs.Params.Size != null)
+            {
+                size = (long)fs.Params.Size;
+            }
+            // Fallback – read the Contents stream to determine size
+            else if (fs.Contents != null)
+            {
+                using (var ms = new MemoryStream())
+                {
+                    fs.Contents.CopyTo(ms);
+                    size = ms.Length;
+                }
+            }
+            Console.WriteLine($"Size (bytes): {size}");
+            Console.WriteLine(new string('-', 30));
         }
+
+        // Save the modified PDF
+        pdf.Save(outputPdfPath);
+        Console.WriteLine($"PDF saved with attachment to '{outputPdfPath}'.");
     }
 }

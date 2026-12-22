@@ -1,60 +1,67 @@
 // Add File Attachment to PDF and Verify Embedded Files
 //
-// Demonstrates how to embed a file attachment into a PDF using Aspose.Pdf, save the document, and
-// then enumerate the EmbeddedFiles collection to confirm the attachment.
+// Demonstrates how to bind a PDF to PdfContentEditor, add a file attachment via the EmbeddedFiles
+// collection, enumerate the embedded files to confirm the addition, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string attachmentFile = "attachment.txt";
-        const string outputPdf = "output_with_attachment.pdf";
+        const string inputPdf   = "input.pdf";
+        const string attachment = "sample.txt";
+        const string outputPdf  = "output_with_attachment.pdf";
 
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
-        if (!File.Exists(attachmentFile))
+        if (!File.Exists(attachment))
         {
-            Console.Error.WriteLine($"Attachment file not found: {attachmentFile}");
+            Console.Error.WriteLine($"Attachment file not found: {attachment}");
             return;
         }
 
-        // Load the PDF with the high‑level Document API.
-        Document doc = new Document(inputPdf);
-
-        // Create a file specification for the attachment.
-        var fileSpec = new FileSpecification(Path.GetFileName(attachmentFile))
+        try
         {
-            Description = "Sample attachment",
-            // Load the file contents.
-            Contents = new MemoryStream(File.ReadAllBytes(attachmentFile))
-        };
-
-        // Add the attachment to the EmbeddedFiles collection.
-        doc.EmbeddedFiles.Add(fileSpec);
-
-        // Save the modified PDF.
-        doc.Save(outputPdf);
-
-        // Verify the attachment by enumerating the EmbeddedFiles collection.
-        using (Document checkDoc = new Document(outputPdf))
-        {
-            Console.WriteLine($"Embedded files in '{outputPdf}':");
-            foreach (FileSpecification spec in checkDoc.EmbeddedFiles)
+            // Load the PDF document
+            using (Document doc = new Document(inputPdf))
             {
-                string name = spec.Name;
-                string description = spec.Description ?? "(no description)";
-                Console.WriteLine($"- {name}: {description}");
+                // Bind the document to PdfContentEditor (editor itself does not provide attachment APIs)
+                PdfContentEditor editor = new PdfContentEditor();
+                editor.BindPdf(doc);
+
+                // Create a FileSpecification for the attachment and add it to the document's EmbeddedFiles collection
+                FileSpecification fileSpec = new FileSpecification(attachment, Path.GetFileName(attachment));
+                // Set modification date (optional, for PDF/A compliance)
+                fileSpec.Params.ModDate = DateTime.UtcNow;
+
+                doc.EmbeddedFiles.Add(fileSpec);
+
+                // Enumerate embedded files to verify the attachment was added
+                Console.WriteLine("Embedded files in the PDF:");
+                foreach (FileSpecification ef in doc.EmbeddedFiles)
+                {
+                    // Use the Name property – FileName does not exist
+                    Console.WriteLine($"- {ef.Name}");
+                }
+
+                // Save the modified PDF (editor.Save works because it operates on the bound document)
+                editor.Save(outputPdf);
             }
+
+            Console.WriteLine($"PDF saved with attachment: {outputPdf}");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

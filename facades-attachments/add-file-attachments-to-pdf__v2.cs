@@ -1,9 +1,9 @@
-// Add File Attachments to PDF Using Aspose.Pdf
+// Add File Attachments to PDF from Streams
 //
-// Shows how to load a PDF, create file specifications from streams with distinct descriptions,
-// embed them as attachments, and save the updated document.
+// Shows how to load a PDF, create FileSpecification objects from file streams with distinct
+// descriptions, embed them as attachments, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,37 +15,56 @@ class Program
     {
         const string inputPdfPath = "input.pdf";
         const string outputPdfPath = "output.pdf";
-        const string attachPath1 = "attachment1.txt";
-        const string attachPath2 = "attachment2.jpg";
+        const string attachPath1 = "attachment1.pdf";
+        const string attachPath2 = "attachment2.docx";
 
-        // Verify that the source PDF exists
+        // Verify that all required files exist
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Source PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
-
-        // Verify that the attachment files exist
-        if (!File.Exists(attachPath1) || !File.Exists(attachPath2))
+        if (!File.Exists(attachPath1))
         {
-            Console.Error.WriteLine("One or both attachment files are missing.");
+            Console.Error.WriteLine($"First attachment not found: {attachPath1}");
+            return;
+        }
+        if (!File.Exists(attachPath2))
+        {
+            Console.Error.WriteLine($"Second attachment not found: {attachPath2}");
             return;
         }
 
-        // Load the PDF using the Document API
+        // Load the PDF document (high‑level API)
         Document pdf = new Document(inputPdfPath);
 
-        // ----- First attachment -------------------------------------------------
-        var fileSpec1 = new FileSpecification(attachPath1, "First attachment description");
-        fileSpec1.Contents = new MemoryStream(File.ReadAllBytes(attachPath1));
-        pdf.EmbeddedFiles.Add(fileSpec1);
+        // Add first attachment from a stream with a distinct description
+        using (FileStream stream1 = File.OpenRead(attachPath1))
+        {
+            var fileSpec1 = new FileSpecification(
+                Path.GetFileName(attachPath1),               // displayed file name
+                "First attachment: PDF document")          // description
+            {
+                Contents = new MemoryStream()
+            };
+            stream1.CopyTo(fileSpec1.Contents);
+            pdf.EmbeddedFiles.Add(fileSpec1);
+        }
 
-        // ----- Second attachment ------------------------------------------------
-        var fileSpec2 = new FileSpecification(attachPath2, "Second attachment description");
-        fileSpec2.Contents = new MemoryStream(File.ReadAllBytes(attachPath2));
-        pdf.EmbeddedFiles.Add(fileSpec2);
+        // Add second attachment from a stream with a distinct description
+        using (FileStream stream2 = File.OpenRead(attachPath2))
+        {
+            var fileSpec2 = new FileSpecification(
+                Path.GetFileName(attachPath2),
+                "Second attachment: Word document")
+            {
+                Contents = new MemoryStream()
+            };
+            stream2.CopyTo(fileSpec2.Contents);
+            pdf.EmbeddedFiles.Add(fileSpec2);
+        }
 
-        // Save the modified PDF containing the attachments
+        // Save the modified PDF with the new attachments
         pdf.Save(outputPdfPath);
 
         Console.WriteLine($"PDF saved with attachments to '{outputPdfPath}'.");

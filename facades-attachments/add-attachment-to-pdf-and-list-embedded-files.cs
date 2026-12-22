@@ -1,9 +1,9 @@
-// Add Attachment to PDF and List Embedded Files
+// Add File Attachment to PDF and List Embedded Files
 //
-// Shows how to open an existing PDF, embed a file as an attachment using FileSpecification,
-// enumerate all embedded files, and save the updated document.
+// Demonstrates how to open a PDF, attach a file using a FileSpecification, enumerate all embedded
+// files, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,6 +17,7 @@ class Program
         const string attachmentFile = "attachment.txt";
         const string outputPdf = "output.pdf";
 
+        // Verify input files exist.
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
@@ -28,28 +29,29 @@ class Program
             return;
         }
 
-        // Load the existing PDF document.
-        Document pdf = new Document(inputPdf);
-
-        // Create a file specification for the attachment and add it to the document.
-        var fileSpec = new FileSpecification(attachmentFile)
+        // Load the PDF using the high‑level Document API.
+        using (var pdf = new Document(inputPdf))
         {
-            Description = "Sample attachment",
-            // Load the file bytes into a memory stream.
-            Contents = new MemoryStream(File.ReadAllBytes(attachmentFile))
-        };
-        pdf.EmbeddedFiles.Add(fileSpec);
+            // Create a file specification for the attachment.
+            var fileSpec = new FileSpecification(Path.GetFileName(attachmentFile), "Sample attachment")
+            {
+                // The file contents are supplied as a stream.
+                Contents = new MemoryStream(File.ReadAllBytes(attachmentFile))
+            };
+            // Add the attachment to the PDF.
+            pdf.EmbeddedFiles.Add(fileSpec);
 
-        // Enumerate and display all embedded files (attachments) in the PDF.
-        Console.WriteLine("Embedded files in the PDF:");
-        foreach (FileSpecification spec in pdf.EmbeddedFiles)
-        {
-            // Use the Name property – FileName does not exist in Aspose.Pdf.
-            Console.WriteLine($"- {spec.Name}");
+            // Enumerate and display all embedded files.
+            Console.WriteLine("Embedded files in the PDF:");
+            foreach (var ef in pdf.EmbeddedFiles)
+            {
+                Console.WriteLine($"- {ef.Name}");
+            }
+
+            // Save the modified PDF.
+            pdf.Save(outputPdf);
         }
 
-        // Save the modified PDF with the new attachment.
-        pdf.Save(outputPdf);
         Console.WriteLine($"PDF saved with attachment to '{outputPdf}'.");
     }
 }

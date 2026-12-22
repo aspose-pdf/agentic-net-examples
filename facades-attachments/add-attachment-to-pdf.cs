@@ -1,9 +1,9 @@
-// Add Attachment to PDF with Aspose.Pdf
+// Add File Attachment to PDF using Aspose.Pdf
 //
-// Demonstrates loading a PDF, creating a file specification from a stream, embedding the file as an
-// attachment, and saving the updated document using Aspose.Pdf.
+// Shows how to load a PDF, create a FileSpecification from a stream, add it to the document's
+// EmbeddedFiles collection, and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,39 +13,45 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPdfPath = "output.pdf";
+        const string inputPdfPath   = "input.pdf";
+        const string outputPdfPath  = "output_with_attachment.pdf";
         const string attachmentPath = "attachment.txt";
 
-        // Verify required files exist
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
+
         if (!File.Exists(attachmentPath))
         {
             Console.Error.WriteLine($"Attachment file not found: {attachmentPath}");
             return;
         }
 
-        // Load the PDF using the high‑level Document API
+        // Load the PDF using the high‑level Document API (PdfContentEditor does not expose AddAttachment)
         Document pdf = new Document(inputPdfPath);
 
-        // Create a file specification for the attachment
-        var fileSpec = new FileSpecification(Path.GetFileName(attachmentPath))
+        // Create a FileSpecification for the attachment. The file data is read into a MemoryStream.
+        using (FileStream attachmentStream = File.OpenRead(attachmentPath))
+        using (MemoryStream ms = new MemoryStream())
         {
-            Description = "Embedded attachment",
-            // Load the attachment bytes into a memory stream
-            Contents = new MemoryStream(File.ReadAllBytes(attachmentPath))
-        };
+            attachmentStream.CopyTo(ms);
+            ms.Position = 0; // reset stream position
 
-        // Add the attachment to the PDF's EmbeddedFiles collection
-        pdf.EmbeddedFiles.Add(fileSpec);
+            var fileSpec = new FileSpecification(Path.GetFileName(attachmentPath), "Attachment added via Aspose.Pdf")
+            {
+                // The file content is supplied via the Contents property as a stream.
+                Contents = ms
+            };
 
-        // Save the updated PDF
+            // Add the attachment to the PDF's EmbeddedFiles collection.
+            pdf.EmbeddedFiles.Add(fileSpec);
+        }
+
+        // Save the updated PDF.
         pdf.Save(outputPdfPath);
 
-        Console.WriteLine($"PDF saved with attachment to '{outputPdfPath}'.");
+        Console.WriteLine($"PDF saved with attachment: {outputPdfPath}");
     }
 }

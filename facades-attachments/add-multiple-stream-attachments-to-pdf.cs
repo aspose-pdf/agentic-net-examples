@@ -1,9 +1,9 @@
-// Add Multiple Stream Attachments to PDF and List Embedded Files
+// Add Stream Attachments to PDF and List Embedded Files
 //
-// Demonstrates how to embed several in‑memory text files into a PDF using Aspose.Pdf, save the
-// document, and then enumerate the embedded files to display a summary.
+// The example opens an existing PDF, embeds five text files as stream attachments, saves the
+// document, and then enumerates the embedded files to display their name, description, and size.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,49 +14,56 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "output_with_attachments.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output_with_attachments.pdf";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF with the high‑level Document API (PdfContentEditor does not support attachments)
-        Document pdf = new Document(inputPdf);
-
-        // Add five in‑memory text file attachments
-        for (int i = 1; i <= 5; i++)
+        // Open the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            string attachmentName = $"Attachment{i}.txt";
-            string content = $"This is the content of {attachmentName}";
-            byte[] bytes = Encoding.UTF8.GetBytes(content);
-
-            // Create a FileSpecification that represents the attachment
-            var fileSpec = new FileSpecification(attachmentName)
+            // Add five stream attachments using Document.EmbeddedFiles
+            for (int i = 1; i <= 5; i++)
             {
-                Description = $"Sample attachment {i}",
-                // The stream must stay alive until the document is saved, so we create it here
-                Contents = new MemoryStream(bytes)
-            };
+                string attachmentName = $"attachment{i}.txt";
+                string attachmentContent = $"This is the content of attachment {i}.";
+                byte[] bytes = Encoding.UTF8.GetBytes(attachmentContent);
 
-            pdf.EmbeddedFiles.Add(fileSpec);
+                var fileSpec = new FileSpecification(attachmentName, "Sample attachment")
+                {
+                    // The Contents property expects a stream containing the file data
+                    Contents = new MemoryStream(bytes)
+                };
+                // Optional: set modification date
+                fileSpec.Params.ModDate = DateTime.UtcNow;
+
+                doc.EmbeddedFiles.Add(fileSpec);
+            }
+
+            // Save the modified PDF
+            doc.Save(outputPath);
         }
 
-        // Save the modified PDF
-        pdf.Save(outputPdf);
-        Console.WriteLine($"PDF saved with attachments: {outputPdf}");
-
-        // Enumerate embedded files and output a simple summary
-        Console.WriteLine("Embedded files summary:");
-        foreach (FileSpecification file in pdf.EmbeddedFiles)
+        // Load the saved PDF to enumerate embedded files
+        using (Document resultDoc = new Document(outputPath))
         {
-            // Size is the length of the underlying stream (if available)
-            long size = 0;
-            if (file.Contents != null && file.Contents.CanSeek)
-                size = file.Contents.Length;
-            Console.WriteLine($"- Name: {file.Name}, Size: {size} bytes");
+            Console.WriteLine("Embedded files summary:");
+            foreach (FileSpecification spec in resultDoc.EmbeddedFiles)
+            {
+                string description = string.IsNullOrEmpty(spec.Description) ? "(no description)" : spec.Description;
+                long size;
+                // Determine the size of the embedded stream
+                using (var ms = new MemoryStream())
+                {
+                    spec.Contents.CopyTo(ms);
+                    size = ms.Length;
+                }
+                Console.WriteLine($"- Name: {spec.Name}, Description: {description}, Size: {size} bytes");
+            }
         }
     }
 }

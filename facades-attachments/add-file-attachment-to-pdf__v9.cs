@@ -1,9 +1,9 @@
 // Add File Attachment to PDF using Aspose.Pdf
 //
-// Shows how to load a PDF, create a FileSpecification for an external file, embed it as an
+// Shows how to load a PDF, create a file specification with a description, embed the file as an
 // attachment, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,8 +16,8 @@ class Program
         const string inputPdf = "input.pdf";
         const string attachmentFile = "attachment.txt";
         const string outputPdf = "output.pdf";
+        const string description = "Sample attachment description";
 
-        // Verify required files exist
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
@@ -31,24 +31,22 @@ class Program
 
         try
         {
-            // Load the PDF using the high‑level Document API (PdfContentEditor does not support file attachments)
+            // Load the PDF document
             Document pdf = new Document(inputPdf);
 
             // Create a file specification for the attachment
-            var fileSpec = new FileSpecification(attachmentFile)
+            var fileSpec = new FileSpecification(Path.GetFileName(attachmentFile), description)
             {
-                Description = "Sample attachment description",
-                // Load the attachment content into a memory stream
                 Contents = new MemoryStream(File.ReadAllBytes(attachmentFile))
             };
 
-            // Add the attachment to the PDF's EmbeddedFiles collection
+            // Add the attachment to the PDF
             pdf.EmbeddedFiles.Add(fileSpec);
 
-            // Save the modified PDF
+            // Save the updated PDF
             pdf.Save(outputPdf);
 
-            Console.WriteLine($"PDF saved with attachment: {outputPdf}");
+            Console.WriteLine($"Attachment added and saved to '{outputPdf}'.");
         }
         catch (Exception ex)
         {

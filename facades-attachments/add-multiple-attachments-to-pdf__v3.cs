@@ -1,9 +1,9 @@
 // Add Multiple Attachments to PDF using Aspose.Pdf
 //
-// Shows how to load a PDF, embed three files from streams as attachments, and save the modified
-// document.
+// Demonstrates opening an existing PDF, embedding three files from streams as attachments, and
+// saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,55 +13,58 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf  = "input.pdf";
-        const string outputPdf = "output_with_attachments.pdf";
+        const string inputPdfPath = "input.pdf";
+        const string outputPdfPath = "output.pdf";
 
-        // Files to be attached – replace with your actual paths or streams
-        const string attachPath1 = "attachment1.txt";
-        const string attachPath2 = "attachment2.jpg";
-        const string attachPath3 = "attachment3.pdf";
-
-        if (!File.Exists(inputPdf))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Source PDF not found: {inputPdfPath}");
             return;
         }
 
-        if (!File.Exists(attachPath1) || !File.Exists(attachPath2) || !File.Exists(attachPath3))
+        // Prepare three attachment streams (replace with real data as needed)
+        // Here we create simple in‑memory streams for demonstration.
+        using (MemoryStream attachment1 = new MemoryStream())
+        using (MemoryStream attachment2 = new MemoryStream())
+        using (MemoryStream attachment3 = new MemoryStream())
         {
-            Console.Error.WriteLine("One or more attachment files not found.");
-            return;
-        }
+            // Example: write some text into each stream
+            using (StreamWriter writer = new StreamWriter(attachment1, leaveOpen: true))
+                writer.Write("First attachment content");
+            attachment1.Position = 0;
 
-        try
-        {
-            // Load the PDF with the high‑level Document API
-            Document pdf = new Document(inputPdf);
+            using (StreamWriter writer = new StreamWriter(attachment2, leaveOpen: true))
+                writer.Write("Second attachment content");
+            attachment2.Position = 0;
 
-            // Helper local function to add a single attachment
-            void AddAttachment(string filePath)
+            using (StreamWriter writer = new StreamWriter(attachment3, leaveOpen: true))
+                writer.Write("Third attachment content");
+            attachment3.Position = 0;
+
+            // Load the PDF using the high‑level Document API
+            Document pdf = new Document(inputPdfPath);
+
+            // Helper to add a stream as an embedded file
+            void AddAttachment(string fileName, Stream dataStream)
             {
-                var fileSpec = new FileSpecification(Path.GetFileName(filePath))
+                var fileSpec = new FileSpecification(fileName, "Embedded attachment")
                 {
-                    // The file content is supplied via a stream (MemoryStream in this case)
-                    Contents = new MemoryStream(File.ReadAllBytes(filePath))
+                    // The Contents property accepts a Stream containing the file bytes
+                    Contents = dataStream
                 };
                 pdf.EmbeddedFiles.Add(fileSpec);
             }
 
             // Add the three attachments
-            AddAttachment(attachPath1);
-            AddAttachment(attachPath2);
-            AddAttachment(attachPath3);
+            AddAttachment("Attachment1.txt", attachment1);
+            AddAttachment("Attachment2.txt", attachment2);
+            AddAttachment("Attachment3.txt", attachment3);
 
-            // Save the modified PDF
-            pdf.Save(outputPdf);
+            // Save the modified PDF with the new attachments
+            pdf.Save(outputPdfPath);
 
-            Console.WriteLine($"PDF saved with attachments to '{outputPdf}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.WriteLine($"PDF saved with attachments to '{outputPdfPath}'.");
         }
     }
 }
