@@ -1,9 +1,9 @@
-// Remove All Attachments from PDF
+// Remove All Attachments from a PDF
 //
-// Demonstrates how to open a PDF with Aspose.Pdf.Facades, delete every embedded attachment, and
-// save the cleaned document.
+// Shows how to open a PDF with Aspose.Pdf.Facades.PdfContentEditor, delete every embedded
+// attachment, and save the cleaned document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,16 +24,16 @@ class Program
 
         try
         {
-            // PdfContentEditor does not implement IDisposable, so no using block is needed.
+            // PdfContentEditor does not implement IDisposable; instantiate directly.
             PdfContentEditor editor = new PdfContentEditor();
 
             // Load the PDF file.
             editor.BindPdf(inputPath);
 
-            // Remove all embedded file attachments.
+            // Remove all file attachments from the PDF.
             editor.DeleteAttachments();
 
-            // Save the PDF without attachments.
+            // Save the resulting PDF without attachments.
             editor.Save(outputPath);
 
             Console.WriteLine($"Attachments removed. Saved to '{outputPath}'.");

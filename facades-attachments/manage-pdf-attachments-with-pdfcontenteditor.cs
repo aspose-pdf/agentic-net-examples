@@ -1,84 +1,52 @@
-// Manage PDF Attachments with PdfContentEditor
+// Delete Existing Attachments and Add a Stream Attachment to PDF
 //
-// The example demonstrates binding a PDF with PdfContentEditor, removing all existing embedded file
-// attachments, adding a new attachment from a file stream, and saving the updated PDF.
+// The example loads a PDF, removes all embedded file attachments, creates a new attachment from a
+// memory stream, adds it to the document, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades; // PdfContentEditor resides here
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath   = "input.pdf";
-        const string outputPdfPath  = "output.pdf";
-        const string attachmentName = "sample.txt";          // name that will appear in the PDF
-        const string attachmentFile = "sample.txt";          // local file to be attached
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
 
-        // Verify input files exist
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
-            return;
-        }
-        if (!File.Exists(attachmentFile))
-        {
-            Console.Error.WriteLine($"Attachment file not found: {attachmentFile}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        try
+        // Load the PDF document
+        Document pdf = new Document(inputPath);
+
+        // Remove all existing embedded file attachments
+        if (pdf.EmbeddedFiles != null && pdf.EmbeddedFiles.Count > 0)
         {
-            // ------------------------------------------------------------
-            // 1. Bind the PDF with PdfContentEditor (as required by the task)
-            // ------------------------------------------------------------
-            var editor = new PdfContentEditor();
-            editor.BindPdf(inputPdfPath);
-
-            // ------------------------------------------------------------
-            // 2. Work with the high‑level Document API to manage attachments
-            // ------------------------------------------------------------
-            // The PdfContentEditor facade exposes the underlying Document via the
-            // "Document" property.
-            Document pdfDoc = editor.Document;
-
-            // Remove all existing attachments (if any)
-            if (pdfDoc.EmbeddedFiles != null && pdfDoc.EmbeddedFiles.Count > 0)
-            {
-                // EmbeddedFileCollection uses 1‑based indexing.
-                for (int i = pdfDoc.EmbeddedFiles.Count; i >= 1; i--)
-                {
-                    FileSpecification spec = pdfDoc.EmbeddedFiles[i];
-                    if (spec != null && !string.IsNullOrEmpty(spec.Name))
-                    {
-                        pdfDoc.EmbeddedFiles.Delete(spec.Name);
-                    }
-                }
-            }
-
-            // Add a new attachment from a stream
-            using (FileStream attStream = File.OpenRead(attachmentFile))
-            {
-                // NOTE: The constructor expects the stream first, then the name.
-                var fileSpec = new FileSpecification(attStream, attachmentName);
-                pdfDoc.EmbeddedFiles.Add(fileSpec);
-            }
-
-            // ------------------------------------------------------------
-            // 3. Save the modified PDF
-            // ------------------------------------------------------------
-            // Using the editor to save ensures any facade‑specific state is persisted.
-            editor.Save(outputPdfPath);
-
-            Console.WriteLine($"PDF processed successfully. Saved to '{outputPdfPath}'.");
+            // EmbeddedFileCollection does not have Clear(); use Delete() to remove all items
+            pdf.EmbeddedFiles.Delete();
         }
-        catch (Exception ex)
+
+        // Prepare a new attachment as a memory stream
+        byte[] attachmentData = System.Text.Encoding.UTF8.GetBytes("This is a sample attachment.");
+        using (MemoryStream ms = new MemoryStream(attachmentData))
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Create a FileSpecification for the attachment and assign the stream as its contents
+            var fileSpec = new FileSpecification("sample.txt", "Sample attachment")
+            {
+                Contents = ms
+            };
+            // Add the attachment to the PDF
+            pdf.EmbeddedFiles.Add(fileSpec);
         }
+
+        // Save the modified PDF
+        pdf.Save(outputPath);
+        Console.WriteLine($"PDF processed and saved to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Replace PDF Attachments with New Files
+// Remove Existing Attachments and Add New File Attachments to PDF
 //
-// The example loads a PDF, removes any existing embedded file attachments, adds three new file
-// attachments, and saves the updated document.
+// The example loads a PDF, deletes all embedded file attachments, adds three new file attachments,
+// and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,64 +13,65 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "output.pdf";
+        const string inputPdfPath = "input.pdf";
+        const string outputPdfPath = "output.pdf";
 
-        // Paths of the three files to attach
-        string[] filesToAttach = { "attachment1.txt", "attachment2.jpg", "attachment3.pdf" };
+        const string attachFile1 = "attachment1.txt";
+        const string attachFile2 = "attachment2.jpg";
+        const string attachFile3 = "attachment3.docx";
 
-        // Verify the source PDF exists
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Verify each attachment file exists
-        foreach (string f in filesToAttach)
+        if (!File.Exists(attachFile1) || !File.Exists(attachFile2) || !File.Exists(attachFile3))
         {
-            if (!File.Exists(f))
-            {
-                Console.Error.WriteLine($"Attachment file not found: {f}");
-                return;
-            }
+            Console.Error.WriteLine("One or more attachment files are missing.");
+            return;
         }
 
         // Load the PDF document
-        Document pdfDoc = new Document(inputPdf);
+        Document pdf = new Document(inputPdfPath);
 
-        // -------------------------------------------------
-        // Delete all existing embedded files (if any)
-        // -------------------------------------------------
-        if (pdfDoc.EmbeddedFiles != null && pdfDoc.EmbeddedFiles.Count > 0)
+        // Delete all existing embedded files (attachments)
+        DeleteAllEmbeddedFiles(pdf);
+
+        // Helper to add a file attachment
+        void AddAttachment(string filePath)
         {
-            // EmbeddedFileCollection uses 1‑based indexing. Iterate backwards and delete by name.
-            for (int i = pdfDoc.EmbeddedFiles.Count; i >= 1; i--)
+            var fileSpec = new FileSpecification(Path.GetFileName(filePath), "Attachment")
             {
-                FileSpecification spec = pdfDoc.EmbeddedFiles[i];
-                if (spec != null && !string.IsNullOrEmpty(spec.Name))
+                Contents = new MemoryStream(File.ReadAllBytes(filePath))
+            };
+            pdf.EmbeddedFiles.Add(fileSpec);
+        }
+
+        // Add the three new attachments
+        AddAttachment(attachFile1);
+        AddAttachment(attachFile2);
+        AddAttachment(attachFile3);
+
+        // Save the modified PDF
+        pdf.Save(outputPdfPath);
+        Console.WriteLine($"PDF saved with new attachments to '{outputPdfPath}'.");
+    }
+
+    // Removes every embedded file from the document using the supported API
+    private static void DeleteAllEmbeddedFiles(Document doc)
+    {
+        if (doc.EmbeddedFiles != null && doc.EmbeddedFiles.Count > 0)
+        {
+            // EmbeddedFileCollection uses 1‑based indexing; iterate backwards to avoid index shift
+            for (int i = doc.EmbeddedFiles.Count; i >= 1; i--)
+            {
+                var fileSpec = doc.EmbeddedFiles[i];
+                if (fileSpec != null && !string.IsNullOrEmpty(fileSpec.Name))
                 {
-                    pdfDoc.EmbeddedFiles.Delete(spec.Name);
+                    doc.EmbeddedFiles.Delete(fileSpec.Name);
                 }
             }
         }
-
-        // -------------------------------------------------
-        // Add the three new file attachments
-        // -------------------------------------------------
-        foreach (string filePath in filesToAttach)
-        {
-            // The constructor loads the file content and sets the name automatically.
-            var fileSpec = new FileSpecification(filePath, Path.GetFileName(filePath))
-            {
-                Description = Path.GetFileName(filePath)
-            };
-            pdfDoc.EmbeddedFiles.Add(fileSpec);
-        }
-
-        // Save the modified PDF to the output path
-        pdfDoc.Save(outputPdf);
-
-        Console.WriteLine($"PDF saved with new attachments to '{outputPdf}'.");
     }
 }

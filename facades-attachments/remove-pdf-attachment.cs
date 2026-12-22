@@ -1,9 +1,9 @@
 // Remove PDF Attachment Using Aspose.Pdf
 //
-// Shows how to load a PDF, detect embedded file attachments, delete the first attachment, and save
-// the cleaned document with Aspose.Pdf.
+// Shows how to load a PDF, check for embedded files, delete the first attachment, and save the
+// cleaned document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,39 +13,33 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "source.pdf";
+        const string sourcePath = "source.pdf";
         const string outputPath = "cleaned.pdf";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(sourcePath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {sourcePath}");
             return;
         }
 
-        // Load the PDF document using the high‑level Document API (attachments are managed here)
-        Document pdf = new Document(inputPath);
+        // Load the PDF with the high‑level Document API. Attachments are accessed via the EmbeddedFiles collection.
+        Document pdf = new Document(sourcePath);
 
-        // Remove the first attachment if any exist
-        try
+        // Remove the first attachment if any exist.
+        if (pdf.EmbeddedFiles != null && pdf.EmbeddedFiles.Count > 0)
         {
-            if (pdf.EmbeddedFiles != null && pdf.EmbeddedFiles.Count > 0)
-            {
-                // Delete the first attachment by its name (Delete expects a string, not an index)
-                string firstAttachmentName = pdf.EmbeddedFiles[0].Name;
-                pdf.EmbeddedFiles.Delete(firstAttachmentName);
-                Console.WriteLine("Attachment removed.");
-            }
-            else
-            {
-                Console.WriteLine("No attachments found – nothing to remove.");
-            }
+            // The EmbeddedFiles collection is 1‑based for indexing.
+            string attachmentName = pdf.EmbeddedFiles[1].Name;
+            // Delete expects the attachment name (string), not an index.
+            pdf.EmbeddedFiles.Delete(attachmentName);
+            Console.WriteLine($"Deleted attachment: {attachmentName}");
         }
-        catch (Exception ex)
+        else
         {
-            Console.WriteLine($"Attachment removal skipped: {ex.Message}");
+            Console.WriteLine("No attachments found to delete.");
         }
 
-        // Save the cleaned PDF
+        // Save the cleaned PDF.
         pdf.Save(outputPath);
         Console.WriteLine($"Cleaned PDF saved to '{outputPath}'.");
     }

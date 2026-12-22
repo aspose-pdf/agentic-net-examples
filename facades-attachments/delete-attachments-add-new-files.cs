@@ -1,9 +1,9 @@
-// Delete All PDF Attachments and Add New Files
+// Refresh PDF Attachments by Deleting and Adding Files
 //
-// Demonstrates how to remove every attachment from a PDF using PdfContentEditor, then add new file
-// attachments with the Document API and save the result.
+// Demonstrates how to remove all existing attachments from a PDF using PdfContentEditor, then add
+// new file attachments with the high‑level Document API, and save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -36,37 +36,36 @@ class Program
             return;
         }
 
-        // Use PdfContentEditor only for the DeleteAttachments operation (as required).
-        using (PdfContentEditor editor = new PdfContentEditor())
+        // ------------------------------------------------------------
+        // 1. Delete all existing attachments using PdfContentEditor
+        // ------------------------------------------------------------
+        var editor = new PdfContentEditor();
+        editor.BindPdf(inputPdf);
+        editor.DeleteAttachments();
+        // Save the intermediate result (attachments removed)
+        editor.Save(outputPdf);
+        editor.Close();
+
+        // ------------------------------------------------------------
+        // 2. Add the two new attachments using the high‑level API
+        // ------------------------------------------------------------
+        var pdfDoc = new Document(outputPdf);
+
+        var fileSpec1 = new FileSpecification(Path.GetFileName(attachmentPath1), "First attachment")
         {
-            editor.BindPdf(inputPdf);
-            editor.DeleteAttachments();
-        }
+            Contents = new MemoryStream(File.ReadAllBytes(attachmentPath1))
+        };
+        pdfDoc.EmbeddedFiles.Add(fileSpec1);
 
-        // Load the PDF with the Document class to add new attachments.
-        Document pdf = new Document(inputPdf);
-
-        // Remove any embedded files that may still be present in the in‑memory model.
-        // EmbeddedFileCollection does not have a Clear() method; use Delete() to remove all.
-        pdf.EmbeddedFiles.Delete();
-
-        // Helper to create a FileSpecification from a file on disk.
-        FileSpecification CreateFileSpec(string filePath, string description)
+        var fileSpec2 = new FileSpecification(Path.GetFileName(attachmentPath2), "Second attachment")
         {
-            return new FileSpecification(Path.GetFileName(filePath))
-            {
-                Description = description,
-                Contents = new MemoryStream(File.ReadAllBytes(filePath))
-            };
-        }
+            Contents = new MemoryStream(File.ReadAllBytes(attachmentPath2))
+        };
+        pdfDoc.EmbeddedFiles.Add(fileSpec2);
 
-        // Add the two new attachments.
-        pdf.EmbeddedFiles.Add(CreateFileSpec(attachmentPath1, "First attachment"));
-        pdf.EmbeddedFiles.Add(CreateFileSpec(attachmentPath2, "Second attachment"));
+        // Save the final PDF with the new attachments
+        pdfDoc.Save(outputPdf);
 
-        // Save the modified PDF.
-        pdf.Save(outputPdf);
-
-        Console.WriteLine($"Attachments updated and saved to '{outputPdf}'.");
+        Console.WriteLine($"All attachments refreshed and saved to '{outputPdf}'.");
     }
 }

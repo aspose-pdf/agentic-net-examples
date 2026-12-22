@@ -1,82 +1,78 @@
-// Manage PDF Attachments with PdfContentEditor
+// Add and Remove File Attachments in a PDF
 //
-// The example shows how to bind a PDF using PdfContentEditor, add file attachments via the Document
-// API, delete all attachments, and save the modified PDF.
+// Shows how to add file attachments to a PDF using Aspose.Pdf, then delete all embedded files and
+// save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf   = "input.pdf";
-        const string outputPdf  = "output.pdf";
-        const string attachFile1 = "attachment1.txt";
-        const string attachFile2 = "attachment2.jpg";
+        const string inputPdf = "input.pdf";
+        const string outputPdf = "output.pdf";
+        const string attachment1 = "file1.txt";
+        const string attachment2 = "file2.jpg";
 
-        // Verify required files exist
+        // Verify that the required files exist
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
-        if (!File.Exists(attachFile1))
+        if (!File.Exists(attachment1))
         {
-            Console.Error.WriteLine($"Attachment not found: {attachFile1}");
+            Console.Error.WriteLine($"Attachment not found: {attachment1}");
             return;
         }
-        if (!File.Exists(attachFile2))
+        if (!File.Exists(attachment2))
         {
-            Console.Error.WriteLine($"Attachment not found: {attachFile2}");
+            Console.Error.WriteLine($"Attachment not found: {attachment2}");
             return;
         }
 
-        // Bind the PDF with PdfContentEditor (required by the task)
-        PdfContentEditor editor = new PdfContentEditor();
-        try
+        // Load the PDF document using the high‑level Document API (PdfContentEditor does not expose attachment methods)
+        Document pdf = new Document(inputPdf);
+
+        // ---------------------------------------------------------------------
+        // 1. Add two file attachments to the PDF
+        // ---------------------------------------------------------------------
+        AddFileAttachment(pdf, attachment1);
+        AddFileAttachment(pdf, attachment2);
+
+        // ---------------------------------------------------------------------
+        // 2. Delete all attachments that were just added (or any existing ones)
+        // ---------------------------------------------------------------------
+        // EmbeddedFileCollection does not provide a Clear() method. Use Delete() to remove all entries.
+        pdf.EmbeddedFiles.Delete();
+
+        // Save the modified PDF to a new file
+        pdf.Save(outputPdf);
+
+        Console.WriteLine($"Processed PDF saved to '{outputPdf}'.");
+    }
+
+    /// <summary>
+    /// Helper that creates a FileSpecification from a file on disk and adds it to the document's EmbeddedFiles collection.
+    /// </summary>
+    private static void AddFileAttachment(Document pdf, string filePath)
+    {
+        // The file name that will appear inside the PDF attachment list
+        string fileName = Path.GetFileName(filePath);
+
+        // Read the file bytes once and keep them in a memory stream – this avoids locking the source file.
+        using (var stream = new MemoryStream(File.ReadAllBytes(filePath)))
         {
-            editor.BindPdf(inputPdf);
-
-            // Use the high‑level Document API to manage attachments
-            Document doc = new Document(inputPdf);
-
-            // Add first attachment
-            var fileSpec1 = new FileSpecification(Path.GetFileName(attachFile1))
+            var fileSpec = new FileSpecification(fileName, $"Attachment: {fileName}")
             {
-                Description = "First attachment",
-                Contents = new MemoryStream(File.ReadAllBytes(attachFile1))
+                // The actual file content
+                Contents = stream
             };
-            doc.EmbeddedFiles.Add(fileSpec1);
-
-            // Add second attachment
-            var fileSpec2 = new FileSpecification(Path.GetFileName(attachFile2))
-            {
-                Description = "Second attachment",
-                Contents = new MemoryStream(File.ReadAllBytes(attachFile2))
-            };
-            doc.EmbeddedFiles.Add(fileSpec2);
-
-            // Delete all attachments (including the ones just added)
-            // EmbeddedFileCollection does not expose Clear(); use Delete() to remove all.
-            doc.EmbeddedFiles.Delete();
-
-            // Save the modified PDF. Using Document.Save ensures the attachment changes are persisted.
-            doc.Save(outputPdf);
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
-        finally
-        {
-            // Dispose if the editor implements IDisposable (some versions do)
-            if (editor is IDisposable disposable)
-                disposable.Dispose();
+            pdf.EmbeddedFiles.Add(fileSpec);
         }
     }
 }

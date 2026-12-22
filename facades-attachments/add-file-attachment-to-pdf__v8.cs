@@ -1,9 +1,9 @@
-// Add File Attachment to PDF with Aspose.Pdf
+// Add File Attachment to PDF using Aspose.Pdf
 //
-// Shows how to load a PDF, create a FileSpecification for an external file, embed it as an
-// attachment, and save the updated document.
+// Shows how to embed an external file into a PDF document and save the modified PDF with
+// Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades attachments), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades attachments), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,39 +13,40 @@ class Program
 {
     static void Main()
     {
-        const string sourcePdf = "source.pdf";
-        const string attachmentFile = "attachment.txt";
-        const string outputPdf = "attached.pdf";
+        const string sourcePath = "source.pdf";
+        const string attachmentPath = "attachment.txt";
+        const string outputPath = "attached.pdf";
 
-        if (!File.Exists(sourcePdf))
+        if (!File.Exists(sourcePath))
         {
-            Console.Error.WriteLine($"Source PDF not found: {sourcePdf}");
+            Console.Error.WriteLine($"Source PDF not found: {sourcePath}");
             return;
         }
 
-        if (!File.Exists(attachmentFile))
+        if (!File.Exists(attachmentPath))
         {
-            Console.Error.WriteLine($"Attachment file not found: {attachmentFile}");
+            Console.Error.WriteLine($"Attachment file not found: {attachmentPath}");
             return;
         }
 
-        // Load the PDF document.
-        Document pdf = new Document(sourcePdf);
+        // Load the PDF with the high‑level Document API.
+        Document pdf = new Document(sourcePath);
 
         // Create a file specification for the attachment.
-        var fileSpec = new FileSpecification(attachmentFile)
+        var fileSpec = new FileSpecification(
+            Path.GetFileName(attachmentPath),          // display name in the attachment list
+            "File attached via Aspose.Pdf")          // optional description
         {
-            Description = Path.GetFileName(attachmentFile),
-            // Load the file contents into a memory stream.
-            Contents = new MemoryStream(File.ReadAllBytes(attachmentFile))
+            // The file content must be provided as a stream.
+            Contents = new MemoryStream(File.ReadAllBytes(attachmentPath))
         };
 
-        // Add the attachment to the PDF.
+        // Add the file specification to the PDF's embedded files collection.
         pdf.EmbeddedFiles.Add(fileSpec);
 
-        // Save the PDF with the attached file.
-        pdf.Save(outputPdf);
+        // Save the modified PDF.
+        pdf.Save(outputPath);
 
-        Console.WriteLine($"Attachment added and saved to '{outputPdf}'.");
+        Console.WriteLine($"Attachment added successfully. Saved to '{outputPath}'.");
     }
 }
