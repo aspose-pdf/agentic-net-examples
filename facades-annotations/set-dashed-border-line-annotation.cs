@@ -1,9 +1,8 @@
-// Set Dashed Border for a Line Annotation
+// Change Dash Pattern of Line Annotation
 //
-// Loads a PDF, locates the first line annotation, changes its border style to dashed (default dash
-// pattern), and saves the updated document.
+// Shows how to modify a line annotation's border dash pattern to a 5‑2 sequence using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,45 +22,32 @@ class Program
             return;
         }
 
-        // Load the document
+        // Load the PDF with the high‑level Document API (PdfContentEditor does not expose annotation helpers directly)
         Document doc = new Document(inputPath);
-        LineAnnotation lineAnnot = null;
-        int pageNumber = 0;
 
-        // Locate the first Line annotation in the document (1‑based page indexing)
-        for (int i = 1; i <= doc.Pages.Count; i++)
+        // Iterate through all pages and their annotations
+        foreach (Page page in doc.Pages)
         {
-            Page page = doc.Pages[i];
-            foreach (Annotation annot in page.Annotations)
+            for (int i = 0; i < page.Annotations.Count; i++)
             {
-                if (annot is LineAnnotation la)
+                Annotation annotation = page.Annotations[i];
+
+                // Process only Line annotations
+                if (annotation is LineAnnotation lineAnn)
                 {
-                    lineAnnot = la;
-                    pageNumber = i;
-                    break;
+                    // Ensure a Border object exists
+                    if (lineAnn.Border == null)
+                        lineAnn.Border = new Border(lineAnn);
+
+                    // Change dash pattern to 5‑2 (array of dash lengths)
+                    // Dash has a constructor that accepts the dash array directly.
+                    lineAnn.Border.Dash = new Dash(new int[] { 5, 2 });
                 }
             }
-            if (lineAnnot != null) break;
         }
 
-        if (lineAnnot == null)
-        {
-            Console.Error.WriteLine("No line annotation found in the PDF.");
-            return;
-        }
-
-        // The Border class for annotations does not expose a DashArray property.
-        // To create a dashed line we set the Border.Style to Dashed. The exact dash
-        // pattern (e.g., 5‑2) cannot be customized via the public API in Aspose.PDF
-        // 26.10.0, so we use the default dash pattern provided by the library.
-        lineAnnot.Border = new Border(lineAnnot)
-        {
-            Width = 1,
-            Style = BorderStyle.Dashed // results in a dashed line (default dash pattern)
-        };
-
-        // Save the modified document
+        // Save the modified PDF
         doc.Save(outputPath);
-        Console.WriteLine($"Dash pattern updated and saved to '{outputPath}'.");
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

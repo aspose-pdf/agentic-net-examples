@@ -1,9 +1,9 @@
-// Set Annotation Open Flag on PDF Page
+// Set Annotation Open Flag Using PdfAnnotationEditor
 //
-// Demonstrates loading a PDF, binding it to PdfAnnotationEditor, locating a specific annotation on
-// page 4, setting its Open property to true, and saving the updated document.
+// Demonstrates loading a PDF with PdfAnnotationEditor, locating a specific annotation on page 4,
+// setting its Open property, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,60 +24,45 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        Document pdfDoc = new Document(inputPath);
-
-        // Bind the document to PdfAnnotationEditor (required by the task)
-        PdfAnnotationEditor editor = new PdfAnnotationEditor();
-        editor.BindPdf(pdfDoc);
-
-        // Page numbers are 1‑based in Aspose.Pdf
-        int pageNumber = 4;          // target page (1‑based)
-        int annotationIndex = 2;     // zero‑based index within the page's annotation collection
-
-        // Validate page number
-        if (pageNumber < 1 || pageNumber > editor.Document.Pages.Count)
+        // Bind the PDF to the annotation editor (using ensures proper disposal)
+        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
         {
-            Console.Error.WriteLine($"Page {pageNumber} does not exist in the document.");
-            return;
+            editor.BindPdf(inputPath);
+
+            // Pages are 1‑based in Aspose.Pdf
+            const int pageNumber = 4;
+            Page page = editor.Document.Pages[pageNumber];
+            AnnotationCollection annotations = page.Annotations;
+
+            if (annotations != null && annotations.Count > 2)
+            {
+                // Index 2 = third annotation on the page (0‑based indexing)
+                Annotation ann = annotations[2];
+
+                // The Open flag exists only on markup‑type annotations (e.g., TextAnnotation, PopupAnnotation)
+                if (ann is TextAnnotation textAnn)
+                {
+                    textAnn.Open = true;
+                }
+                else if (ann is PopupAnnotation popupAnn)
+                {
+                    popupAnn.Open = true;
+                }
+                else
+                {
+                    Console.WriteLine("The selected annotation does not support the Open flag.");
+                }
+                // No explicit ModifyAnnotation call is required – the object is already part of the document.
+            }
+            else
+            {
+                Console.WriteLine("The specified annotation was not found.");
+            }
+
+            // Save the updated PDF
+            editor.Save(outputPath);
         }
 
-        // Retrieve the target page
-        Page page = editor.Document.Pages[pageNumber];
-        AnnotationCollection annotations = page.Annotations;
-
-        // Validate annotation index
-        if (annotationIndex < 0 || annotationIndex >= annotations.Count)
-        {
-            Console.Error.WriteLine($"Annotation index {annotationIndex} not found on page {pageNumber}.");
-            return;
-        }
-
-        // Retrieve the target annotation
-        Annotation annotation = annotations[annotationIndex];
-
-        // The Open flag exists only on specific markup annotation types (e.g., TextAnnotation, PopupAnnotation)
-        bool openFlagSet = false;
-        if (annotation is TextAnnotation textAnn)
-        {
-            textAnn.Open = true;
-            openFlagSet = true;
-        }
-        else if (annotation is PopupAnnotation popupAnn)
-        {
-            popupAnn.Open = true;
-            openFlagSet = true;
-        }
-        else
-        {
-            Console.Error.WriteLine("The selected annotation type does not support the Open property.");
-            return;
-        }
-
-        // No explicit UpdateAnnotation call is required – the modification is made directly on the page's annotation collection.
-        // Save the updated PDF via the editor
-        editor.Save(outputPath);
-
-        Console.WriteLine($"Annotation updated and saved to '{outputPath}'.");
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

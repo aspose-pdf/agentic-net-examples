@@ -1,9 +1,9 @@
-// Remove Stamp Annotations from PDF
+// Remove Stamp Annotations from a PDF
 //
-// Shows how to bind a PDF using PdfAnnotationEditor, delete all stamp annotations, and save the
-// resulting file.
+// Demonstrates how to load a PDF with PdfAnnotationEditor, delete all stamp annotations, and save
+// the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "agenda.pdf";
+        const string inputPath  = "agenda.pdf";
         const string outputPath = "StampsRemoved.pdf";
 
         if (!File.Exists(inputPath))
@@ -22,18 +22,25 @@ class Program
             return;
         }
 
-        // PdfAnnotationEditor does not implement IDisposable, so we instantiate it directly.
-        PdfAnnotationEditor editor = new PdfAnnotationEditor();
+        try
+        {
+            // PdfAnnotationEditor does NOT implement IDisposable, so no using block.
+            PdfAnnotationEditor editor = new PdfAnnotationEditor();
 
-        // Load the PDF document.
-        editor.BindPdf(inputPath);
+            // Load the PDF to be edited.
+            editor.BindPdf(inputPath);
 
-        // Remove all annotations of type "Stamp".
-        editor.DeleteAnnotations("Stamp");
+            // Remove all stamp annotations.
+            editor.DeleteAnnotations("Stamp");
 
-        // Save the resulting PDF.
-        editor.Save(outputPath);
+            // Save the modified PDF.
+            editor.Save(outputPath);
 
-        Console.WriteLine($"Stamp annotations removed. Saved to '{outputPath}'.");
+            Console.WriteLine($"Stamp annotations removed. Saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,15 +1,14 @@
-// Modify PDF Annotation Author and Title with PdfAnnotationEditor
+// Update PDF Annotation Author and Title
 //
-// The example loads a PDF, binds it to PdfAnnotationEditor, extracts annotations on page 6, updates
-// the second annotation's author and title (or contents), and saves the modified document.
+// The example loads a PDF, accesses a specific markup annotation on page 6, changes its author (via
+// Subject) and title, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -24,44 +23,55 @@ class Program
             return;
         }
 
-        // PdfAnnotationEditor implements IDisposable in recent Aspose.PDF versions.
-        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+        try
         {
-            // Bind the PDF document to the editor.
-            editor.BindPdf(inputPath);
+            // Load the PDF document
+            Document doc = new Document(inputPath);
 
-            // Extract all annotations on page 6 (pages are 1‑based).
-            // Passing null for the annotation types returns every type.
-            // Cast null to the specific overload to avoid ambiguity.
-            var pageAnnotations = editor.ExtractAnnotations(6, 6, (AnnotationType[])null);
+            // Page numbers are 1‑based; annotation indexes are zero‑based
+            int pageNumber = 6;
+            int annotationIndex = 1;
 
-            // Modify the second annotation (index 1) if it exists.
-            if (pageAnnotations != null && pageAnnotations.Count > 1)
+            // Ensure the requested page exists
+            if (doc.Pages.Count < pageNumber)
             {
-                // Most annotation types expose a Title/Subject (e.g., TextAnnotation).
-                // Cast to TextAnnotation to access those properties.
-                if (pageAnnotations[1] is TextAnnotation textAnn)
-                {
-                    // "Author" in a PDF Text annotation maps to the Subject field.
-                    textAnn.Subject = "Bob";   // Author
-                    textAnn.Title   = "Draft"; // Title
-                }
-                else
-                {
-                    // For non‑text annotations we can still set generic properties if needed.
-                    // As a fallback, set the Contents field to convey the same information.
-                    pageAnnotations[1].Contents = "Bob - Draft";
-                }
+                Console.Error.WriteLine($"Page {pageNumber} does not exist in the document.");
+                return;
+            }
+
+            Page page = doc.Pages[pageNumber];
+
+            // Ensure the annotation index is valid for the page
+            if (page.Annotations == null || page.Annotations.Count <= annotationIndex)
+            {
+                Console.Error.WriteLine($"Annotation index {annotationIndex} does not exist on page {pageNumber}.");
+                return;
+            }
+
+            // Retrieve the target annotation
+            Annotation annotation = page.Annotations[annotationIndex];
+
+            // Title is defined only on markup annotations, so cast accordingly
+            if (annotation is MarkupAnnotation markup)
+            {
+                // Use Subject to store the author information (Author property does not exist)
+                markup.Subject = "Bob";
+                markup.Title = "Draft";
             }
             else
             {
-                Console.WriteLine("Annotation at page 6 index 1 not found.");
+                Console.Error.WriteLine("The selected annotation does not support Title/Author properties.");
+                return;
             }
 
-            // Save the updated PDF.
-            editor.Save(outputPath);
-        }
+            // Save the modified PDF
+            doc.Save(outputPath);
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+            Console.WriteLine($"Annotation updated and PDF saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

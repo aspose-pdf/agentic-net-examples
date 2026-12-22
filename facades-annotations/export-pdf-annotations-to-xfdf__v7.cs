@@ -1,43 +1,34 @@
 // Export PDF Annotations to XFDF
 //
-// Shows how to bind a PDF with PdfAnnotationEditor and export all its annotations to an XFDF file.
+// Shows how to load a PDF using Aspose.Pdf and export all its annotations to an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputXfdf = "annotations.xfdf";
+        const string pdfPath = "input.pdf";   // source PDF
+        const string xfdfPath = "annotations.xfdf"; // output XFDF file
 
-        if (!File.Exists(inputPdf))
+        // Verify input file exists
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Error: PDF file not found – {pdfPath}");
             return;
         }
 
-        try
-        {
-            // Bind the PDF to the editor.
-            var editor = new PdfAnnotationEditor();
-            editor.BindPdf(inputPdf);
+        // Load the PDF document using the high‑level Aspose.Pdf API
+        using var document = new Document(pdfPath);
 
-            // Export all annotations to an XFDF file.
-            using (var fs = File.Create(outputXfdf))
-            {
-                editor.ExportAnnotationsToXfdf(fs);
-            }
+        // Export all annotations to the specified XFDF file
+        using var xfdfStream = new FileStream(xfdfPath, FileMode.Create, FileAccess.Write);
+        document.ExportAnnotationsToXfdf(xfdfStream);
 
-            Console.WriteLine($"Annotations successfully exported to '{outputXfdf}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during annotation export: {ex.Message}");
-        }
+        Console.WriteLine($"Annotations exported to '{xfdfPath}'.");
     }
 }

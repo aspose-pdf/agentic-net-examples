@@ -3,7 +3,7 @@
 // Shows how to bind a PDF with PdfAnnotationEditor and export only popup annotations from page 6
 // into an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,9 +13,9 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath   = "policy_update.pdf";
-        const string xfdfPath  = "popupPage6.xfdf";
-        const int    pageNumber = 6;
+        const string pdfPath = "policy_update.pdf";
+        const string xfdfPath = "popupPage6.xfdf";
+        const int pageNum = 6;
 
         if (!File.Exists(pdfPath))
         {
@@ -23,18 +23,29 @@ class Program
             return;
         }
 
-        // PdfAnnotationEditor does NOT implement IDisposable, so we instantiate it directly.
-        PdfAnnotationEditor editor = new PdfAnnotationEditor();
-        editor.BindPdf(pdfPath);
-
-        // Export only Popup annotations from the specified page.
-        // Use ExportAnnotationsXfdf overload that accepts a stream, page range and an array of annotation type names.
-        string[] popupTypes = new[] { "Popup" };
-        using (FileStream xfdfStream = File.Create(xfdfPath))
+        try
         {
-            editor.ExportAnnotationsXfdf(xfdfStream, pageNumber, pageNumber, popupTypes);
-        }
+            // PdfAnnotationEditor implements IDisposable – wrap in using
+            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+            {
+                // Bind the source PDF
+                editor.BindPdf(pdfPath);
 
-        Console.WriteLine($"Popup annotations from page {pageNumber} exported to '{xfdfPath}'.");
+                // Export only popup annotations from the specified page to XFDF
+                // Use the overload that accepts (Stream, int startPage, int endPage, string[] annotationTypes)
+                // Annotation type names are passed as strings, e.g., "Popup".
+                using (FileStream fs = File.Create(xfdfPath))
+                {
+                    string[] annotTypes = new[] { "Popup" };
+                    editor.ExportAnnotationsXfdf(fs, pageNum, pageNum, annotTypes);
+                }
+            }
+
+            Console.WriteLine($"Popup annotations from page {pageNum} exported to '{xfdfPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

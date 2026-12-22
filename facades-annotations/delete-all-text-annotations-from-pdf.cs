@@ -1,9 +1,9 @@
-// Delete All Text Annotations from a PDF
+// Remove All Text Annotations from a PDF
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through each page's annotations, remove any Text
-// annotations, and save the resulting document.
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, delete any TextAnnotation
+// objects, and save the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,28 +23,32 @@ class Program
             return;
         }
 
-        // Load the PDF document.
-        Document pdfDocument = new Document(inputPath);
-
-        // Iterate over all pages (1‑based indexing used by Aspose.Pdf).
-        foreach (Page page in pdfDocument.Pages)
+        // Load the PDF with the high‑level Document API
+        using (Document doc = new Document(inputPath))
         {
-            // Walk the annotations collection backwards so that removal does not affect the loop index.
-            for (int i = page.Annotations.Count; i >= 1; i--)
-            {
-                Annotation annotation = page.Annotations[i];
+            bool anyRemoved = false;
 
-                // Use AnnotationType property to identify a Text annotation.
-                if (annotation.AnnotationType == AnnotationType.Text)
+            // Pages are 1‑based in Aspose.Pdf
+            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            {
+                Page page = doc.Pages[pageNum];
+
+                // Delete annotations while iterating backwards to keep indices valid
+                for (int i = page.Annotations.Count - 1; i >= 0; i--)
                 {
-                    page.Annotations.Delete(i);
+                    if (page.Annotations[i] is TextAnnotation)
+                    {
+                        page.Annotations.Delete(i);
+                        anyRemoved = true;
+                    }
                 }
             }
+
+            // If nothing was removed we can still save the original content (or just copy the file)
+            doc.Save(outputPath);
+            Console.WriteLine(anyRemoved
+                ? $"All text annotations removed. Result saved to '{outputPath}'."
+                : "No text annotations found. File saved unchanged.");
         }
-
-        // Save the cleaned PDF.
-        pdfDocument.Save(outputPath);
-
-        Console.WriteLine($"All text annotations removed. Saved to '{outputPath}'.");
     }
 }

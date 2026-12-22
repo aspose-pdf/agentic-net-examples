@@ -1,14 +1,15 @@
-// Add Text Annotation to PDF Page
+// Create Text Annotation and Save PDF
 //
-// Shows how to load a PDF, create a TextAnnotation on the first page, set its Subject, and save the
-// updated document.
+// The example loads an existing PDF, creates a TextAnnotation on page 1 with the subject "Review",
+// and saves the updated document using PdfAnnotationEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -26,27 +27,29 @@ class Program
         // Load the PDF document
         Document doc = new Document(inputPath);
 
-        // Define the annotation rectangle (coordinates in points)
-        // lower‑left (100, 500), upper‑right (300, 550)
-        Rectangle rect = new Rectangle(100, 500, 300, 550);
+        // Define the annotation rectangle (lower‑left x, lower‑left y, upper‑right x, upper‑right y)
+        Rectangle rect = new Rectangle(100, 500, 200, 550);
 
-        // Get the first page (pages are 1‑based)
-        Page page = doc.Pages[1];
-
-        // Create a TextAnnotation and set its properties
-        TextAnnotation txtAnno = new TextAnnotation(page, rect)
+        // Create a text annotation on page 1 and set its properties
+        TextAnnotation textAnn = new TextAnnotation(doc.Pages[1], rect)
         {
+            Title = "Note",
             Subject = "Review",
             Contents = "Please review this section.",
-            Title = "Reviewer"
+            // Optional: make the annotation open when the PDF is opened
+            Open = true
         };
 
         // Add the annotation to the page
-        page.Annotations.Add(txtAnno);
+        doc.Pages[1].Annotations.Add(textAnn);
 
-        // Save the modified PDF
-        doc.Save(outputPath);
+        // Use PdfAnnotationEditor only for saving (bind to the Document instance)
+        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+        {
+            editor.BindPdf(doc);
+            editor.Save(outputPath);
+        }
 
-        Console.WriteLine($"Annotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
     }
 }

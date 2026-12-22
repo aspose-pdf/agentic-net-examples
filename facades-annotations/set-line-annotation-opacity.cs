@@ -1,9 +1,9 @@
 // Set Opacity of Line Annotations in PDF
 //
-// Shows how to load a PDF, iterate through its pages, locate line annotations, set their opacity to
-// 30%, and save the document using Aspose.Pdf.
+// Loads a PDF, iterates through its pages, finds line annotations and sets their opacity to 30%,
+// then saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,28 +23,27 @@ class Program
             return;
         }
 
-        // Load the PDF document using the high‑level Document API (PdfContentEditor does not expose annotation methods).
+        // Load the PDF document using the core Document API (not PdfContentEditor)
         Document doc = new Document(inputPath);
 
-        // Iterate through all pages.
-        for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber++)
+        // Iterate through all pages and adjust opacity of Line annotations
+        foreach (Page page in doc.Pages)
         {
-            var page = doc.Pages[pageNumber];
-            if (page.Annotations == null) continue;
-
-            foreach (var annot in page.Annotations)
+            // Annotations collection is 0‑based
+            for (int i = 0; i < page.Annotations.Count; i++)
             {
-                // Process only line annotations.
+                Annotation annot = page.Annotations[i];
                 if (annot is LineAnnotation lineAnnot)
                 {
-                    // Set opacity to 30% (0.3).
-                    lineAnnot.Opacity = 0.3f;
+                    // Set opacity to 30% (0.3)
+                    lineAnnot.Opacity = 0.3;
                 }
             }
         }
 
-        // Save the modified PDF.
+        // Save the modified PDF
         doc.Save(outputPath);
-        Console.WriteLine($"Line annotation opacity set to 0.3 and saved to '{outputPath}'.");
+
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

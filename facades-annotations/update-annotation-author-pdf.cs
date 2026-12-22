@@ -1,9 +1,9 @@
-// Update Annotation Author in PDF
+// Change Annotation Author on PDF Page
 //
-// Loads a PDF, accesses the first annotation on page 1, changes its author (Title) to "Carol", and
-// saves the modified document.
+// Loads a PDF, retrieves the first annotation on page 1, updates its author (using the Subject
+// property for markup annotations), and saves the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,45 +17,45 @@ class Program
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
 
-        // Verify the source file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document
-        Document doc = new Document(inputPath);
-
-        // Aspose.Pdf uses 1‑based page indexing
-        int pageNumber = 1;
-        Page page = doc.Pages[pageNumber];
-
-        // Ensure the page contains at least one annotation
-        if (page.Annotations == null || page.Annotations.Count == 0)
+        // Load the PDF document.
+        using (var document = new Document(inputPath))
         {
-            Console.WriteLine("No annotations found on page 1.");
-        }
-        else
-        {
-            // The first annotation (index 0)
-            Annotation annotation = page.Annotations[0];
+            // Pages are 1‑based in Aspose.Pdf, so page 1 is index 1.
+            var page = document.Pages[1];
 
-            // The Author/Title property is defined on MarkupAnnotation (e.g., TextAnnotation)
-            if (annotation is MarkupAnnotation markup)
+            // Ensure the page contains at least one annotation.
+            if (page.Annotations != null && page.Annotations.Count > 0)
             {
-                // Change the author (Title) to "Carol"
-                markup.Title = "Carol";
-                Console.WriteLine("Annotation author changed to 'Carol'.");
+                // Get the first annotation on the page.
+                Annotation annotation = page.Annotations[0];
+
+                // Change the author of the annotation.
+                // The base Annotation class does not expose an Author property.
+                // For markup‑type annotations the author information is stored in the Subject property.
+                if (annotation is MarkupAnnotation markup)
+                {
+                    markup.Subject = "Carol"; // use Subject as the author field
+                }
+                else
+                {
+                    Console.WriteLine("The first annotation is not a markup annotation; cannot set author.");
+                }
             }
             else
             {
-                Console.WriteLine("First annotation is not a markup annotation; cannot set author.");
+                Console.WriteLine("No annotations found on page 1.");
             }
+
+            // Save the modified PDF.
+            document.Save(outputPath);
         }
 
-        // Save the updated PDF
-        doc.Save(outputPath);
         Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

@@ -1,23 +1,23 @@
-// Import XFDF Annotations into PDF
+// Import XFDF Annotations into PDF using PdfAnnotationEditor
 //
-// Demonstrates how to load a PDF with Aspose.Pdf, import annotations from an XFDF file, and save
+// Shows how to bind a PDF, import annotations from an XFDF file with PdfAnnotationEditor, and save
 // the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath    = "input.pdf";
-        const string xfdfPath   = "annotations.xfdf";
-        const string outputPath = "output.pdf";
+        const string pdfPath = "input.pdf";
+        const string xfdfPath = "annotations.xfdf";
+        const string outputPdfPath = "output.pdf";
 
-        // Verify that source files exist.
+        // Verify input files exist
         if (!File.Exists(pdfPath))
         {
             Console.Error.WriteLine($"PDF file not found: {pdfPath}");
@@ -29,19 +29,21 @@ class Program
             return;
         }
 
-        // Load the PDF document using the high‑level Document API.
-        Document doc = new Document(pdfPath);
-
-        // Import annotations from the XFDF file.
-        // Document provides ImportAnnotationsFromXfdf (path or stream).
-        using (FileStream xfdfStream = File.OpenRead(xfdfPath))
+        try
         {
-            doc.ImportAnnotationsFromXfdf(xfdfStream);
+            // PdfAnnotationEditor provides XFDF import functionality.
+            var editor = new PdfAnnotationEditor();
+            editor.BindPdf(pdfPath);
+            // Correct method name for importing XFDF annotations.
+            editor.ImportAnnotationsFromXfdf(xfdfPath);
+            editor.Save(outputPdfPath);
+            editor.Close();
+
+            Console.WriteLine($"Annotations imported and saved to '{outputPdfPath}'.");
         }
-
-        // Save the updated PDF with the imported annotations.
-        doc.Save(outputPath);
-
-        Console.WriteLine($"Annotations imported and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

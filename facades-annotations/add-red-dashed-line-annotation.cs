@@ -1,13 +1,14 @@
 // Add Red Dashed Line Annotation to PDF Page
 //
-// Shows how to load a PDF, create a red dashed line annotation on page 2, and save the modified
-// document using Aspose.Pdf.
+// Demonstrates loading a PDF with PdfContentEditor, creating a red dashed line annotation on page
+// 2, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 using Aspose.Pdf.Annotations;
 
 class Program
@@ -23,44 +24,39 @@ class Program
             return;
         }
 
-        // Load the PDF document.
-        Document pdf = new Document(inputPath);
+        // Bind the PDF with PdfContentEditor.
+        PdfContentEditor editor = new PdfContentEditor();
+        editor.BindPdf(inputPath);
 
-        // Ensure the document has at least 2 pages.
-        if (pdf.Pages.Count < 2)
-        {
-            Console.Error.WriteLine("The PDF does not contain a page 2.");
-            return;
-        }
+        // Get the target page (pages are 1‑based).
+        Page page2 = editor.Document.Pages[2];
 
-        // Page on which the annotation will be placed.
-        Page page = pdf.Pages[2];
+        // Define the annotation rectangle (llx, lly, urx, ury).
+        Rectangle rect = new Rectangle(100, 500, 300, 500);
 
-        // Rectangle that encloses the line (coordinates are in points).
-        var rect = new Rectangle(100, 500, 300, 500);
+        // Create the line annotation. The constructor needs the page, rectangle,
+        // and the start/end points.
+        LineAnnotation line = new LineAnnotation(
+            page2,
+            rect,
+            new Point(100, 500),   // start point
+            new Point(300, 500)    // end point
+        );
 
-        // Create the line annotation.
-        var line = new LineAnnotation(page, rect,
-                                      new Point(100, 500),   // start point
-                                      new Point(300, 500))   // end point
-        {
-            Color = Color.Red,
-            StartingStyle = LineEnding.None,
-            EndingStyle = LineEnding.None
-        };
-
-        // Set line width and dash style via the Border object.
+        // Set visual appearance – red colour, 2 pt thickness, dashed pattern.
+        line.Color = Aspose.Pdf.Color.Red;
         line.Border = new Border(line)
         {
             Width = 2,
-            Style = BorderStyle.Dashed
+            Style = BorderStyle.Dashed // use BorderStyle instead of non‑existent Dash class
         };
 
-        // Add the annotation to the page.
-        page.Annotations.Add(line);
+        // Add the annotation to page 2 via the editor's underlying Document.
+        editor.Document.Pages[2].Annotations.Add(line);
 
-        // Save the modified PDF.
-        pdf.Save(outputPath);
+        // Save and close.
+        editor.Save(outputPath);
+        editor.Close();
 
         Console.WriteLine($"Line annotation added and saved to '{outputPath}'.");
     }

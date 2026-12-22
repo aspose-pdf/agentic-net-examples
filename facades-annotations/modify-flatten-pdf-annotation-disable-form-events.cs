@@ -1,16 +1,15 @@
-// Modify and Flatten PDF Annotation with Disabled Form Events
+// Modify Annotation Color and Flatten PDF Annotations with Custom Settings
 //
-// Loads a PDF, binds it to PdfAnnotationEditor, changes the color of the first annotation on page 7
-// to orange, disables form event calls during flattening, and saves the flattened PDF.
+// Loads a PDF, changes the color of a specific annotation on page 7, configures flatten settings to
+// suppress form events and hide buttons, flattens the annotations, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Facades;
-// Alias the nested FlattenSettings class to avoid ambiguity with Aspose.Pdf.Facades.Form
 using FlattenSettings = Aspose.Pdf.Forms.Form.FlattenSettings;
 
 class Program
@@ -26,40 +25,57 @@ class Program
             return;
         }
 
-        // Create flatten settings instance and disable form events
-        var flattenSettings = new FlattenSettings { CallEvents = false };
-
-        // Bind the PDF to the annotation editor
-        using (var editor = new PdfAnnotationEditor())
+        // Load the PDF document
+        using (var doc = new Document(inputPath))
         {
-            editor.BindPdf(inputPath);
-
-            // Retrieve the first annotation on page 7 (pages and annotation collections are 1‑based)
-            if (editor.Document.Pages.Count < 7)
+            // Bind the document to the annotation editor
+            using (var annotEditor = new PdfAnnotationEditor())
             {
-                Console.Error.WriteLine("The document does not contain page 7.");
-                return;
+                annotEditor.BindPdf(doc);
+
+                // Access the first annotation on page 7 (pages and annotations are 1‑based)
+                if (annotEditor.Document.Pages.Count >= 7)
+                {
+                    var page = annotEditor.Document.Pages[7];
+                    if (page.Annotations != null && page.Annotations.Count >= 1)
+                    {
+                        // 1‑based index for the annotation collection
+                        Annotation annotation = page.Annotations[1];
+                        annotation.Color = Color.Orange;
+
+                        // Example: if it is a TextAnnotation we can also modify its Open property
+                        if (annotation is TextAnnotation textAnn)
+                        {
+                            textAnn.Open = false;
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("No annotations found on page 7.");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("The document has fewer than 7 pages.");
+                }
+
+                // Prepare flatten settings: do not trigger form events and hide annotation buttons
+                var settings = new FlattenSettings
+                {
+                    CallEvents = false,
+                    HideButtons = true,
+                    UpdateAppearances = true,
+                    ApplyRedactions = false
+                };
+
+                // Flatten annotations using the prepared settings
+                annotEditor.FlatteningAnnotations(settings);
+
+                // Save the resulting PDF
+                annotEditor.Save(outputPath);
             }
-
-            var page = editor.Document.Pages[7];
-            if (page.Annotations.Count < 1)
-            {
-                Console.Error.WriteLine("Annotation not found on page 7, index 1.");
-                return;
-            }
-
-            Annotation annotation = page.Annotations[1]; // 1‑based index
-
-            // Change the annotation colour to orange
-            annotation.Color = Color.Orange;
-
-            // Flatten annotations using the explicit settings (CallEvents = false)
-            editor.FlatteningAnnotations(flattenSettings);
-
-            // Save the modified PDF
-            editor.Save(outputPath);
         }
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

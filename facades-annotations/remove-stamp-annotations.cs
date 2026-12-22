@@ -1,19 +1,20 @@
-// Remove Stamp Annotations from PDF
+// Delete Stamp Annotations from PDF using PdfAnnotationEditor
 //
-// Shows how to bind a PDF with PdfAnnotationEditor, delete all stamp‑type annotations, and save the
-// cleaned document.
+// Demonstrates how to bind a PDF with PdfAnnotationEditor, remove all stamp annotations, and save
+// the cleaned document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Annotations;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "draft_v2.pdf";
+        const string inputPath = "draft_v2.pdf";
         const string outputPath = "NoStamps.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,16 +25,16 @@ class Program
 
         try
         {
-            // PdfAnnotationEditor does NOT implement IDisposable, so no using block.
-            PdfAnnotationEditor editor = new PdfAnnotationEditor();
+            // Create the annotation editor (does not implement IDisposable)
+            var editor = new PdfAnnotationEditor();
 
-            // Load the PDF document.
+            // Load the PDF to be edited
             editor.BindPdf(inputPath);
 
-            // Delete all annotations of type "Stamp".
+            // Remove all stamp annotations – DeleteAnnotations expects the annotation type name as a string
             editor.DeleteAnnotations("Stamp");
 
-            // Save the modified PDF.
+            // Save the resulting PDF without stamps
             editor.Save(outputPath);
 
             Console.WriteLine($"Stamps removed. Saved to '{outputPath}'.");

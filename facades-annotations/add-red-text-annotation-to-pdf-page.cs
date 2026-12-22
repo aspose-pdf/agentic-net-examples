@@ -1,9 +1,8 @@
 // Add Red Text Annotation to PDF Page
 //
-// Demonstrates loading a PDF, creating a red text annotation on page 2, and saving the modified
-// document.
+// Loads an existing PDF, creates a red text annotation on page 2, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "annotated.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,28 +22,30 @@ class Program
             return;
         }
 
-        // Load the PDF document.
+        // Load the existing PDF document
         Document doc = new Document(inputPath);
 
-        // Define the annotation rectangle (lower‑left X,Y and upper‑right X,Y) in points.
+        // Define the rectangle where the annotation will appear (llx, lly, urx, ury)
+        // Coordinates are in points (1/72 inch).
         Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 200, 550);
 
-        // Get the target page (pages are 1‑based).
-        Page page = doc.Pages[2];
-
-        // Create a text annotation on page 2 using the (Page, Rectangle) constructor.
-        TextAnnotation textAnn = new TextAnnotation(page, rect)
+        // Create a TextAnnotation on page 2
+        // The TextAnnotation constructor expects the target Page and the bounds rectangle.
+        TextAnnotation textAnno = new TextAnnotation(doc.Pages[2], rect)
         {
-            Contents = "Sample note",
-            Color = Aspose.Pdf.Color.Red
+            Title    = "Note",
+            Contents = "This is a red text annotation on page 2.",
+            Color    = Aspose.Pdf.Color.Red, // Set annotation color to red
+            Open     = true,                  // Open the annotation by default
+            Icon     = TextIcon.Note           // Optional icon
         };
 
-        // Add the annotation to the page.
-        page.Annotations.Add(textAnn);
+        // Add the annotation to page 2
+        doc.Pages[2].Annotations.Add(textAnno);
 
-        // Save the modified PDF.
+        // Save the modified PDF
         doc.Save(outputPath);
 
-        Console.WriteLine($"Text annotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
     }
 }

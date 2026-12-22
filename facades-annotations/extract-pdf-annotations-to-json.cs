@@ -1,17 +1,25 @@
 // Extract PDF Annotations to JSON Report
 //
-// Loads a PDF, iterates through each page, extracts annotation details such as type, title,
-// contents, and rectangle coordinates, and saves the collected information as a formatted JSON
-// file.
+// Loads a PDF, iterates through each page's annotations, gathers details such as type, rectangle,
+// title and contents, and writes the collected information to a formatted JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
+using System.Collections.Generic;
 using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+
+class AnnotationInfo
+{
+    public int PageNumber { get; set; }
+    public string AnnotationType { get; set; } = string.Empty;
+    public string Rectangle { get; set; } = string.Empty;
+    public string Title { get; set; } = string.Empty;
+    public string Contents { get; set; } = string.Empty;
+}
 
 class Program
 {
@@ -26,62 +34,38 @@ class Program
             return;
         }
 
-        // Load the PDF document.
-        Document doc = new Document(inputPdfPath);
-
-        // Prepare a list to hold annotation details.
-        var annotationsInfo = new List<object>();
-
-        // Get total number of pages.
-        int pageCount = doc.Pages.Count;
-
-        // Iterate through all pages (Aspose.Pdf uses 1‑based indexing).
-        for (int pageNumber = 1; pageNumber <= pageCount; pageNumber++)
+        // Load the PDF with Document – it provides page count and annotation access.
+        List<AnnotationInfo> annotations = new List<AnnotationInfo>();
+        using (Document doc = new Document(inputPdfPath))
         {
-            Page page = doc.Pages[pageNumber];
-            // Retrieve annotations on the current page.
-            var pageAnnotations = page.Annotations;
-            if (pageAnnotations == null) continue;
+            int pageCount = doc.Pages.Count; // 1‑based indexing
 
-            foreach (Annotation annotation in pageAnnotations)
+            for (int i = 1; i <= pageCount; i++)
             {
-                // Common rectangle coordinates. Use the correct property name "Rect".
-                Aspose.Pdf.Rectangle rect = annotation.Rect;
-
-                // Title is only available on markup annotations.
-                string title = null;
-                if (annotation is MarkupAnnotation markup)
+                Page page = doc.Pages[i];
+                foreach (Annotation annot in page.Annotations)
                 {
-                    title = markup.Title;
-                }
+                    // Title is defined only on markup‑type annotations (e.g., TextAnnotation).
+                    string title = (annot as MarkupAnnotation)?.Title ?? string.Empty;
 
-                // Build a simple anonymous object with the needed details.
-                var info = new
-                {
-                    Page = pageNumber,
-                    Type = annotation.GetType().Name,
-                    AnnotationType = annotation.AnnotationType.ToString(),
-                    Title = title,
-                    Contents = annotation.Contents,
-                    Rectangle = new
+                    AnnotationInfo info = new AnnotationInfo
                     {
-                        LLX = rect.LLX,
-                        LLY = rect.LLY,
-                        URX = rect.URX,
-                        URY = rect.URY
-                    }
-                };
-
-                annotationsInfo.Add(info);
+                        PageNumber = i,
+                        AnnotationType = annot.AnnotationType.ToString(),
+                        Rectangle = $"{annot.Rect.LLX},{annot.Rect.LLY},{annot.Rect.URX},{annot.Rect.URY}",
+                        Title = title,
+                        Contents = annot.Contents ?? string.Empty
+                    };
+                    annotations.Add(info);
+                }
             }
         }
 
-        // Serialize the list to formatted JSON.
-        var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-        string json = JsonSerializer.Serialize(annotationsInfo, jsonOptions);
-
-        // Write the JSON report to disk.
+        // Serialize the collected annotation details to JSON.
+        JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+        string json = JsonSerializer.Serialize(annotations, jsonOptions);
         File.WriteAllText(jsonReportPath, json);
+
         Console.WriteLine($"Annotation report saved to '{jsonReportPath}'.");
     }
 }

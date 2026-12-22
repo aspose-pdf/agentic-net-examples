@@ -1,16 +1,16 @@
-// Set Opacity of a Free Text Annotation in a PDF
+// Set Free Text Annotation Opacity with PdfContentEditor
 //
-// Demonstrates how to create a FreeText annotation, set its opacity to 50 % and save the modified
-// PDF using Aspose.Pdf.
+// Demonstrates how to create a Free Text annotation, set its opacity to 50 % and save the PDF using
+// PdfContentEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // needed for System.Drawing.Color used by DefaultAppearance
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text;
+using System.Drawing; // for System.Drawing.Color used in DefaultAppearance
 
 class Program
 {
@@ -25,32 +25,31 @@ class Program
             return;
         }
 
-        // Load the source PDF
+        // Load the document first – we need a Page object to create the annotation.
         Document doc = new Document(inputPath);
-        Page page = doc.Pages[1];
+        Page page = doc.Pages[1]; // first page (1‑based index)
 
-        // Define the annotation rectangle (Aspose.Pdf.Rectangle) and appearance
+        // Rectangle defining the annotation bounds (llx, lly, urx, ury).
         Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-        // DefaultAppearance expects System.Drawing.Color, so use the fully‑qualified type
-        var defaultAppearance = new DefaultAppearance("Arial", 12, System.Drawing.Color.Black);
 
-        // Create the FreeText annotation with 50 % opacity
-        FreeTextAnnotation freeText = new FreeTextAnnotation(page, rect, defaultAppearance)
+        // FreeTextAnnotation requires a DefaultAppearance (font, size, colour).
+        DefaultAppearance appearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
+        FreeTextAnnotation freeText = new FreeTextAnnotation(page, rect, appearance)
         {
-            Contents = "Sample free text",
-            // Background colour of the annotation (Aspose.Pdf.Color)
-            Color = Aspose.Pdf.Color.LightGray,
-            // Opacity (0‑1 range)
-            Opacity = 0.5f
+            Title = "Note",
+            Contents = "Sample free text annotation",
+            Opacity = 0.5f,               // 50 % opacity
+            Color = Aspose.Pdf.Color.LightGray // background colour (fully qualified to avoid ambiguity)
         };
 
-        // Optional thin border around the annotation
-        freeText.Border = new Border(freeText) { Width = 1 };
-
-        // Add the annotation to the page and save
+        // Add the annotation to the page.
         page.Annotations.Add(freeText);
-        doc.Save(outputPath);
 
-        Console.WriteLine($"FreeText annotation with 50 % opacity saved to '{outputPath}'.");
+        // Use PdfContentEditor to bind the modified document and save it.
+        PdfContentEditor editor = new PdfContentEditor();
+        editor.BindPdf(doc); // overload accepts a Document instance
+        editor.Save(outputPath);
+
+        Console.WriteLine($"Free Text annotation with 0.5 opacity saved to '{outputPath}'.");
     }
 }

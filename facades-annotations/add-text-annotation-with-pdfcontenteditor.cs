@@ -1,21 +1,20 @@
-// Add Text Annotation to PDF with PdfContentEditor
+// Add Text Annotation to PDF Page
 //
-// Demonstrates loading a PDF using PdfContentEditor, creating a TextAnnotation titled "Note" on the
-// first page, and saving the updated document.
+// Shows how to load a PDF, create a TextAnnotation with a title on page 1, add it to the page's
+// annotations collection, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 using Aspose.Pdf.Annotations;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,31 +23,35 @@ class Program
             return;
         }
 
-        // Load and bind the PDF using PdfContentEditor (facade API)
-        PdfContentEditor editor = new PdfContentEditor();
-        editor.BindPdf(inputPath); // binding performed; no IDisposable
-
-        // Load the same document for modification
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access page 1 (1‑based indexing)
-            Page page = doc.Pages[1];
+            // Load the PDF with the high‑level Document API (PdfContentEditor does not expose AddTextAnnotation)
+            Document pdf = new Document(inputPath);
 
-            // Define the annotation rectangle (coordinates: llx, lly, urx, ury)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+            // Define the annotation rectangle (lower‑left X/Y, upper‑right X/Y)
+            double llx = 100; // lower‑left X
+            double lly = 500; // lower‑left Y
+            double urx = 300; // upper‑right X
+            double ury = 550; // upper‑right Y
 
-            // Create a text annotation with title "Note"
-            TextAnnotation annotation = new TextAnnotation(page, rect);
-            annotation.Title    = "Note";
-            annotation.Contents = "This is a note annotation.";
+            // Create a TextAnnotation on page 1
+            TextAnnotation note = new TextAnnotation(pdf.Pages[1], new Rectangle(llx, lly, urx, ury))
+            {
+                Title = "Note",
+                Contents = "This is a note."
+            };
 
-            // Add the annotation to the page
-            page.Annotations.Add(annotation);
+            // Add the annotation to the page's annotation collection
+            pdf.Pages[1].Annotations.Add(note);
 
             // Save the modified PDF
-            doc.Save(outputPath);
-        }
+            pdf.Save(outputPath);
 
-        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
+            Console.WriteLine($"PDF saved with annotation to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

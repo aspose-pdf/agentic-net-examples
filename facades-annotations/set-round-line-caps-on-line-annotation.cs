@@ -1,22 +1,22 @@
-// Set Round Line Caps on a Line Annotation
+// Set Rounded Line Caps for Line Annotations
 //
-// Demonstrates how to create a line annotation with round (circle) caps at both ends using
-// PdfContentEditor and save the modified PDF.
+// Demonstrates how to iterate through PDF pages, locate LineAnnotation objects, and change their
+// start and end caps to a round (circle) style using Aspose.Pdf. The modified document is then
+// saved.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // Annotation types and LineEnding
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output_rounded_line.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,40 +24,31 @@ class Program
             return;
         }
 
-        // Load the PDF with PdfContentEditor
-        using (PdfContentEditor editor = new PdfContentEditor())
+        // Load the PDF with the high‑level Document API to access and modify annotations.
+        Document doc = new Document(inputPath);
+
+        // Iterate through all pages.
+        for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber++)
         {
-            editor.BindPdf(inputPath);
+            // Retrieve annotations from the current page.
+            Annotation[] annotations = doc.Pages[pageNumber].Annotations.ToArray();
 
-            // Define the annotation rectangle (fully‑qualified type)
-            Aspose.Pdf.Rectangle annRect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-
-            // Get the first page from the underlying Document
-            Page page = editor.Document.Pages[1];
-
-            // Create a line annotation – modern API requires start/end points in the constructor
-            LineAnnotation line = new LineAnnotation(
-                page,
-                annRect,
-                new Aspose.Pdf.Point(100, 500),   // start point
-                new Aspose.Pdf.Point(300, 500)    // end point
-            );
-
-            // Set line colour and width (optional, but demonstrates full usage)
-            line.Color = Aspose.Pdf.Color.Blue;
-            line.Border = new Border(line) { Width = 2 };
-
-            // Set line caps (both start and end) to round (circle)
-            line.StartingStyle = LineEnding.Circle; // round cap at the start
-            line.EndingStyle   = LineEnding.Circle; // round cap at the end
-
-            // Add the annotation to the page
-            page.Annotations.Add(line);
-
-            // Save the modified PDF
-            editor.Save(outputPath);
+            foreach (Annotation annotation in annotations)
+            {
+                // Process only LineAnnotation instances.
+                if (annotation is LineAnnotation lineAnno)
+                {
+                    // Set both start and end line caps to round (circle).
+                    lineAnno.StartingStyle = LineEnding.Circle;
+                    lineAnno.EndingStyle   = LineEnding.Circle;
+                    // No extra call is required – the annotation is already part of the document.
+                }
+            }
         }
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        // Save the modified PDF.
+        doc.Save(outputPath);
+
+        Console.WriteLine($"Saved PDF with rounded line caps to '{outputPath}'.");
     }
 }

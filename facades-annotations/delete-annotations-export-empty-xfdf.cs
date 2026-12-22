@@ -1,9 +1,9 @@
 // Delete All Annotations and Export Empty XFDF
 //
-// Demonstrates binding a PDF with PdfAnnotationEditor, removing all annotations, and exporting the
-// resulting empty annotation set to an XFDF file.
+// Demonstrates how to bind a PDF with PdfAnnotationEditor, remove all its annotations, and export
+// the resulting empty annotation set to an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,24 +24,18 @@ class Program
 
         try
         {
-            // PdfAnnotationEditor does not implement IDisposable, so we instantiate it directly.
-            PdfAnnotationEditor editor = new PdfAnnotationEditor();
-
-            // Bind the PDF document to the editor.
-            editor.BindPdf(pdfPath);
-
-            // Delete all annotations from the bound document.
-            editor.DeleteAnnotations();
-
-            // Export the (now empty) annotation set to an XFDF file.
-            using (FileStream fs = File.Create(xfdfPath))
+            // Bind the PDF, delete all annotations, and export the empty set to XFDF
+            using (var editor = new PdfAnnotationEditor())
             {
-                // ExportAnnotationsToXfdf writes all annotations (none after deletion).
-                editor.ExportAnnotationsToXfdf(fs);
-            }
+                editor.BindPdf(pdfPath);
+                editor.DeleteAnnotations();
 
-            // Optionally close the editor to release resources.
-            editor.Close();
+                // Export the (now empty) annotation collection to XFDF
+                using (var xfdfStream = File.Create(xfdfPath))
+                {
+                    editor.ExportAnnotationsToXfdf(xfdfStream);
+                }
+            }
 
             Console.WriteLine($"Empty XFDF exported to '{xfdfPath}'.");
         }

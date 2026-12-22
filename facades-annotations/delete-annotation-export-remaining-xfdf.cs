@@ -1,46 +1,54 @@
-// Delete an Annotation and Export Remaining Annotations to XFDF
+// Delete Specific Annotation and Export Remaining to XFDF
 //
-// Shows how to bind a PDF with PdfAnnotationEditor, remove a specific annotation by name, and
-// export the remaining annotations from selected pages to an XFDF file.
+// Shows how to bind a PDF with PdfAnnotationEditor, delete an annotation by its name, and export
+// the remaining annotations from pages 1‑3 to an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // for AnnotationType
 
 class Program
 {
     static void Main()
     {
         const string pdfPath = "presentation_v1.pdf";
-        const string xfdfPath = "remaining.xfdf";
+        const string outputXfdf = "remaining.xfdf";
+        const string annotationName = "Arrow1";
 
-        // Verify input PDF exists
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        // PdfAnnotationEditor implements IDisposable, so we use a using block.
-        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+        try
         {
-            // Bind the PDF to the editor
-            editor.BindPdf(pdfPath);
-
-            // Delete the annotation with the specified name
-            editor.DeleteAnnotation("Arrow1");
-
-            // Export the remaining annotations from pages 1‑3 to XFDF.
-            // Passing null for the annotation type array exports all types.
-            using (FileStream xfdfStream = File.Create(xfdfPath))
+            // Bind the PDF, delete the specified annotation, and export the rest.
+            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
             {
-                editor.ExportAnnotationsXfdf(xfdfStream, 1, 3, (string[])null);
-            }
-        }
+                // Bind the source PDF
+                editor.BindPdf(pdfPath);
 
-        Console.WriteLine($"Annotations exported to '{xfdfPath}'.");
+                // Delete the annotation named "Arrow1"
+                editor.DeleteAnnotation(annotationName);
+
+                // Export remaining annotations from pages 1‑3 to XFDF.
+                // ExportAnnotationsXfdf is the correct method; passing null for the types array
+                // means "export all annotation types".
+                using (FileStream xfdfStream = File.Create(outputXfdf))
+                {
+                    editor.ExportAnnotationsXfdf(xfdfStream, 1, 3, (AnnotationType[])null);
+                }
+            }
+
+            Console.WriteLine($"Remaining annotations exported to '{outputXfdf}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,20 +1,21 @@
-// Set Opacity of Text Annotations in PDF
+// Modify Text Annotation Opacity in PDF
 //
-// Loads a PDF, iterates through each page to find TextAnnotation objects, sets their opacity to
-// 0.4, and saves the modified document.
+// Demonstrates how to change the opacity of all Text annotations in a PDF to 0.4 using Aspose.Pdf's
+// PdfContentEditor facade together with the Document API, and then save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 using Aspose.Pdf.Annotations;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,27 +24,37 @@ class Program
             return;
         }
 
-        // Load the PDF document.
-        Document doc = new Document(inputPath);
+        // Bind the PDF with PdfContentEditor (facade API)
+        PdfContentEditor editor = new PdfContentEditor();
+        editor.BindPdf(inputPath);
 
-        // Iterate through all pages (Aspose.Pdf uses 1‑based indexing).
-        for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+        // Load the same PDF with Document to modify annotations
+        using (Document doc = new Document(inputPath))
         {
-            Page page = doc.Pages[pageNum];
-            // Annotations collection is zero‑based.
-            for (int annIdx = 0; annIdx < page.Annotations.Count; annIdx++)
+            // Iterate through all pages (1‑based indexing)
+            for (int i = 1; i <= doc.Pages.Count; i++)
             {
-                Annotation ann = page.Annotations[annIdx];
-                if (ann is TextAnnotation txtAnn)
+                Page page = doc.Pages[i];
+
+                // Iterate all annotations on the page
+                foreach (Annotation ann in page.Annotations)
                 {
-                    // Set the required opacity.
-                    txtAnn.Opacity = 0.4f;
+                    // Process only Text annotations
+                    if (ann is TextAnnotation txtAnn)
+                    {
+                        // Set opacity to 0.4 (range 0.0‑1.0)
+                        txtAnn.Opacity = 0.4f;
+                    }
                 }
             }
+
+            // Overwrite the original file with the updated annotations
+            doc.Save(inputPath);
         }
 
-        // Save the modified PDF.
-        doc.Save(outputPath);
+        // Save the edited PDF to the desired output using the facade
+        editor.Save(outputPath);
+
         Console.WriteLine($"All Text annotations opacity set to 0.4 and saved to '{outputPath}'.");
     }
 }

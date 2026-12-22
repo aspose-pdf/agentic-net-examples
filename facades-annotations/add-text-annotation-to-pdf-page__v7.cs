@@ -1,9 +1,9 @@
-// Add Text Annotation to PDF Page with Open Flag
+// Add Open Text Annotation to PDF Page
 //
-// Shows how to load a PDF, bind it to PdfAnnotationEditor, create a TextAnnotation on page 3 with
-// the Open property set to true, and save the annotated document.
+// Demonstrates loading a PDF with PdfAnnotationEditor, creating a TextAnnotation on page 3, setting
+// its Open flag to true, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_annotated.pdf";
+        const string outputPath = "annotated.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,37 +24,33 @@ class Program
             return;
         }
 
-        // Load the PDF document.
-        using (Document doc = new Document(inputPath))
+        // Bind the PDF using PdfAnnotationEditor (Facades API)
+        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
         {
-            // Bind the document to the annotation editor.
-            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+            editor.BindPdf(inputPath);
+
+            // Get page 3 (pages are 1‑based)
+            Page page = editor.Document.Pages[3];
+
+            // Define the annotation rectangle (coordinates in points)
+            Rectangle rect = new Rectangle(100, 500, 300, 550);
+
+            // Create a TextAnnotation on page 3
+            TextAnnotation txtAnn = new TextAnnotation(page, rect)
             {
-                editor.BindPdf(doc);
+                Title    = "Note",
+                Contents = "This is a text annotation.",
+                Open     = true,          // Open flag set to true
+                Name     = "NoteOnPage3"   // optional, helps identify the annotation
+            };
 
-                // Define the annotation rectangle (coordinates in points).
-                // Rectangle(left, bottom, right, top)
-                Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+            // Add the annotation to the page's annotation collection
+            page.Annotations.Add(txtAnn);
 
-                // Get the target page (pages are 1‑based).
-                Page targetPage = doc.Pages[3];
-
-                // Create the text annotation for the specific page.
-                TextAnnotation annotation = new TextAnnotation(targetPage, rect)
-                {
-                    Title    = "Note",
-                    Contents = "This is a text annotation on page 3.",
-                    Open     = true // Open the annotation by default.
-                };
-
-                // Add/modify the annotation on page 3 using the editor.
-                editor.ModifyAnnotations(3, 3, annotation);
-            }
-
-            // Save the modified PDF.
-            doc.Save(outputPath);
+            // Save the modified PDF
+            editor.Save(outputPath);
         }
 
-        Console.WriteLine($"Annotated PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Annotation added and saved to '{outputPath}'.");
     }
 }

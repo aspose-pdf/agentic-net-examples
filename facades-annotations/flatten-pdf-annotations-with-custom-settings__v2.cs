@@ -1,16 +1,16 @@
 // Flatten PDF Annotations with Custom Settings
 //
-// Demonstrates loading a PDF, binding it to PdfAnnotationEditor, configuring FlattenSettings to
-// disable call events, update appearances, and apply redactions, then flattening all annotations
-// and saving the result.
+// Demonstrates how to load a PDF, bind it to a PdfAnnotationEditor, configure flatten settings
+// (disable CallEvents, preserve appearances, apply redactions), flatten all annotations, and save
+// the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations;
+// Alias the nested FlattenSettings type for readability
 using FlattenSettings = Aspose.Pdf.Forms.Form.FlattenSettings;
 
 class Program
@@ -18,7 +18,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "flattened.pdf";
+        const string outputPath = "flattened_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -26,37 +26,30 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document
+        using (var doc = new Document(inputPath))
         {
-            // Load the PDF document
-            using (var doc = new Document(inputPath))
+            // Bind the document to the annotation editor
+            using (var editor = new PdfAnnotationEditor())
             {
-                // Bind the document to the annotation editor
-                using (var annotEditor = new PdfAnnotationEditor())
+                editor.BindPdf(doc);
+
+                // Create flatten settings – CallEvents disabled, keep appearance, apply redactions
+                var settings = new FlattenSettings
                 {
-                    annotEditor.BindPdf(doc);
+                    CallEvents = false,
+                    UpdateAppearances = true,   // preserve appearance streams
+                    ApplyRedactions = true      // apply redaction flattening
+                };
 
-                    // Create flatten settings: disable call events, apply appearance and redaction
-                    var flattenSettings = new FlattenSettings
-                    {
-                        CallEvents = false,
-                        UpdateAppearances = true,
-                        ApplyRedactions = true
-                    };
+                // Flatten all annotations using the specified settings
+                editor.FlatteningAnnotations(settings);
 
-                    // Flatten annotations with the specified settings
-                    annotEditor.FlatteningAnnotations(flattenSettings);
-
-                    // Save the resulting PDF
-                    annotEditor.Save(outputPath);
-                }
+                // Save the flattened PDF
+                editor.Save(outputPath);
             }
+        }
 
-            Console.WriteLine($"Flattened PDF saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Flattened PDF saved to '{outputPath}'.");
     }
 }

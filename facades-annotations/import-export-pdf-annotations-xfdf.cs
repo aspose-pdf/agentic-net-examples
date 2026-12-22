@@ -1,67 +1,57 @@
 // Import and Export PDF Annotations via XFDF
 //
-// Demonstrates how to load a PDF, import annotations from an XFDF file, and then export the
-// combined annotations back to a new XFDF file using Aspose.Pdf.
+// Shows how to bind a PDF with PdfAnnotationEditor, import annotations from an XFDF file, and
+// export the updated annotations back to a new XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations;
 
 class Program
 {
     static void Main()
     {
         const string pdfPath = "proposal.pdf";
-        const string importXfdf = "proposal.xfdf";
-        const string exportXfdf = "roundtrip.xfdf";
+        const string importXfdfPath = "proposal.xfdf";
+        const string exportXfdfPath = "roundtrip.xfdf";
 
-        // Verify input files exist
         if (!File.Exists(pdfPath))
         {
             Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
-        if (!File.Exists(importXfdf))
+
+        if (!File.Exists(importXfdfPath))
         {
-            Console.Error.WriteLine($"XFDF not found: {importXfdf}");
+            Console.Error.WriteLine($"XFDF to import not found: {importXfdfPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document
-            Document pdfDoc = new Document(pdfPath);
-
-            // ------------------------------------------------------------
-            // Import annotations from the XFDF file into the PDF document
-            // ------------------------------------------------------------
-            using (FileStream xfdfIn = File.OpenRead(importXfdf))
-            {
-                // XfdfReader reads the XFDF and adds the annotations to the document
-                XfdfReader.ReadAnnotations(xfdfIn, pdfDoc);
-            }
-
-            // ------------------------------------------------------------
-            // Export the (now imported) annotations back to an XFDF file
-            // ------------------------------------------------------------
+            // PdfAnnotationEditor does not implement IDisposable, so no using block is required
             PdfAnnotationEditor editor = new PdfAnnotationEditor();
-            // Bind the in‑memory Document (no need for a file path)
-            editor.BindPdf(pdfDoc);
 
-            using (FileStream xfdfOut = File.Create(exportXfdf))
+            // Bind the PDF document to the editor
+            editor.BindPdf(pdfPath);
+
+            // Import annotations from the XFDF file into the bound PDF
+            // Correct method name is ImportAnnotationsFromXfdf
+            editor.ImportAnnotationsFromXfdf(importXfdfPath);
+
+            // Export the current annotations to a new XFDF file (round‑trip)
+            // ExportAnnotationsXfdf requires a stream, page range and an array of annotation type names.
+            int startPage = 1;
+            int endPage = editor.Document.Pages.Count; // get total pages from the bound document
+            string[] annotationTypes = null; // null means export all annotation types
+            using (FileStream xfdfStream = File.Create(exportXfdfPath))
             {
-                int startPage = 1;
-                int endPage   = pdfDoc.Pages.Count;
-                // Pass null (or an empty string array) to export all annotation types
-                string[] annotationTypes = null;
-                editor.ExportAnnotationsXfdf(xfdfOut, startPage, endPage, annotationTypes);
+                editor.ExportAnnotationsXfdf(xfdfStream, startPage, endPage, annotationTypes);
             }
 
-            Console.WriteLine($"Annotations imported from '{importXfdf}' and exported to '{exportXfdf}'.");
+            Console.WriteLine($"Annotations imported from '{importXfdfPath}' and exported to '{exportXfdfPath}'.");
         }
         catch (Exception ex)
         {

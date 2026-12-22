@@ -1,15 +1,15 @@
-// Change Annotation Color on PDF Page
+// Modify Annotation Color on a Specific PDF Page
 //
-// Demonstrates how to load a PDF with PdfAnnotationEditor, access the first annotation on page 3,
-// set its color to green, and save the modified document.
+// Demonstrates loading a PDF with PdfAnnotationEditor, locating an annotation on page 3, changing
+// its color to green, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -18,45 +18,47 @@ class Program
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
 
+        // Verify the source file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // PdfAnnotationEditor does not implement IDisposable, so no using block.
-        var editor = new PdfAnnotationEditor();
-
-        // Bind the existing PDF file.
-        editor.BindPdf(inputPath);
-
-        // Ensure the document has at least 3 pages.
-        if (editor.Document.Pages.Count < 3)
+        // Bind the PDF to the annotation editor
+        using (var editor = new PdfAnnotationEditor())
         {
-            Console.WriteLine("Document has fewer than 3 pages.");
-            return;
+            editor.BindPdf(inputPath);
+
+            // Page numbers in Aspose.Pdf are 1‑based
+            const int targetPageNumber = 3;
+            const int targetAnnotationOneBasedIndex = 1; // first annotation on the page
+
+            // Ensure the page exists
+            if (editor.Document.Pages.Count < targetPageNumber)
+            {
+                Console.Error.WriteLine($"Page {targetPageNumber} does not exist in the document.");
+                return;
+            }
+
+            Page page = editor.Document.Pages[targetPageNumber];
+
+            // Ensure the annotation exists
+            if (page.Annotations.Count < targetAnnotationOneBasedIndex)
+            {
+                Console.Error.WriteLine($"No annotation found at index {targetAnnotationOneBasedIndex} on page {targetPageNumber}.");
+                return;
+            }
+
+            // Retrieve the annotation (Aspose.Pdf uses 1‑based indexing for Annotations collection as well)
+            Annotation annotation = page.Annotations[targetAnnotationOneBasedIndex];
+
+            // Change the annotation colour to green
+            annotation.Color = Color.Green; // Aspose.Pdf.Color
+
+            // Save the modified PDF
+            editor.Save(outputPath);
         }
-
-        // Get page 3 (Aspose.Pdf pages are 1‑based).
-        Page page = editor.Document.Pages[3];
-
-        if (page.Annotations == null || page.Annotations.Count == 0)
-        {
-            Console.WriteLine("No annotations found on page 3.");
-        }
-        else
-        {
-            // First annotation on the page (collection is zero‑based).
-            Annotation annotation = page.Annotations[0];
-
-            // Set annotation color to green.
-            annotation.Color = Color.Green;
-            // The Document is already updated; no extra call is required.
-        }
-
-        // Save the updated PDF to a new file.
-        editor.Save(outputPath);
-        editor.Close();
 
         Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }

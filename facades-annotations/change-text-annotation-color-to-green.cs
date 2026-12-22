@@ -1,21 +1,23 @@
-// Change Text Annotation Color to Green
+// Recolor Text Annotation to Green with PdfContentEditor
 //
-// Shows how to load a PDF, locate a TextAnnotation on a page, set its color to green, and save the
-// updated document.
+// Demonstrates how to use PdfContentEditor together with the core Document API to change the color
+// of a specific TextAnnotation to green and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
+        const int annotationIndex = 0; // zero‑based index of the text annotation to modify
 
         if (!File.Exists(inputPath))
         {
@@ -23,26 +25,40 @@ class Program
             return;
         }
 
-        // Load the PDF with the high‑level Document API (PdfContentEditor does not expose page access)
-        Document pdf = new Document(inputPath);
-
-        // Retrieve the page that contains the annotation (example: first page). Pages are 1‑based.
-        Page page = pdf.Pages[1];
-
-        // Locate the specific Text annotation and change its color to green
-        foreach (Annotation annot in page.Annotations)
+        // Load the PDF with PdfContentEditor (facade API)
+        using (PdfContentEditor editor = new PdfContentEditor())
         {
-            if (annot is TextAnnotation textAnnot)
+            editor.BindPdf(inputPath);
+
+            // Modify the annotation color using the core Document API
+            using (Document doc = new Document(inputPath))
             {
-                // Use Aspose.Pdf.Color for cross‑platform compatibility
-                textAnnot.Color = Aspose.Pdf.Color.Green;
-                break; // stop after modifying the first matching annotation
+                // Ensure the page and annotation exist
+                if (doc.Pages.Count == 0 || doc.Pages[1].Annotations.Count <= annotationIndex)
+                {
+                    Console.Error.WriteLine("Specified annotation not found.");
+                    return;
+                }
+
+                // Cast to TextAnnotation (the type we want to recolor)
+                if (doc.Pages[1].Annotations[annotationIndex] is TextAnnotation textAnno)
+                {
+                    // Set the annotation border/color to green
+                    textAnno.Color = Aspose.Pdf.Color.Green;
+                }
+
+                // Save the modified document to a temporary file
+                string tempPath = Path.GetTempFileName();
+                doc.Save(tempPath);
+
+                // Re‑bind the editor to the updated file before final save
+                editor.BindPdf(tempPath);
             }
+
+            // Save the final PDF using the facade
+            editor.Save(outputPath);
         }
 
-        // Save the modified PDF
-        pdf.Save(outputPath);
-
-        Console.WriteLine($"Annotation color changed to green and saved to '{outputPath}'.");
+        Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
     }
 }

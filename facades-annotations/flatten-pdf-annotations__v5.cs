@@ -1,14 +1,17 @@
-// Flatten PDF Annotations with PdfAnnotationEditor
+// Flatten PDF Annotations with Redactions Using Aspose.Pdf
 //
-// Shows how to load a PDF, bind it to PdfAnnotationEditor, flatten all annotations (including
-// redactions) without triggering form events, and save the flattened document.
+// Demonstrates how to bind a PDF to PdfAnnotationEditor, configure FlattenSettings to disable
+// CallEvents and apply redactions, flatten all annotations, and save the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
+
+// Alias to avoid the ambiguous "Form" type between Facades and Forms namespaces
+using FlattenSettings = Aspose.Pdf.Forms.Form.FlattenSettings;
 
 class Program
 {
@@ -23,29 +26,25 @@ class Program
             return;
         }
 
-        try
+        // Bind the PDF to the annotation editor and flatten annotations with custom settings
+        using (var editor = new PdfAnnotationEditor())
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
+            editor.BindPdf(inputPath);
+
+            // Configure flatten settings: disable CallEvents and enable redaction application
+            var settings = new FlattenSettings
             {
-                // Bind the document to PdfAnnotationEditor and flatten annotations
-                using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
-                {
-                    editor.BindPdf(doc);
-                    // Flatten all annotations (redactions are applied automatically)
-                    // The method does not trigger form events, matching the intended CallEvents = false behavior.
-                    editor.FlatteningAnnotations();
-                }
+                CallEvents = false,
+                ApplyRedactions = true
+            };
 
-                // Save the flattened PDF
-                doc.Save(outputPath);
-            }
+            // Flatten all annotations (including form fields) using the configured settings
+            editor.FlatteningAnnotations(settings);
 
-            Console.WriteLine($"Flattened PDF saved to '{outputPath}'.");
+            // Save the resulting PDF
+            editor.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Flattened PDF saved to '{outputPath}'.");
     }
 }

@@ -1,15 +1,15 @@
-// Remove All Annotations and Add a New Text Annotation
+// Delete All Annotations and Add a Text Annotation
 //
-// The example loads a PDF, clears all existing annotations using PdfAnnotationEditor, creates a new
-// TextAnnotation on the first page, and saves the updated document.
+// The example shows how to bind a PDF with PdfAnnotationEditor, remove all existing annotations,
+// create a new TextAnnotation on the first page, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -24,36 +24,39 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        Document doc = new Document(inputPath);
-
-        // Bind the PDF to the annotation editor
-        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+        try
         {
-            editor.BindPdf(doc);
+            // Bind the PDF to the annotation editor.
+            var editor = new PdfAnnotationEditor();
+            editor.BindPdf(inputPath);
 
-            // Remove all existing annotations
-            editor.DeleteAnnotations();
+            // Remove all existing annotations.
+            editor.DeleteAnnotations(); // correct method name
 
-            // Define a rectangle for the new annotation (llx, lly, urx, ury)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+            // Get the first page (pages are 1‑based).
+            Page page = editor.Document.Pages[1];
 
-            // Get the first page (pages are 1‑based)
-            Page page = doc.Pages[1];
+            // Define the rectangle for the new annotation.
+            var rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Create a TextAnnotation on page 1 with the specified rectangle
-            TextAnnotation newAnno = new TextAnnotation(page, rect)
+            // Create a new text annotation using the (Page, Rectangle) constructor.
+            var newAnno = new TextAnnotation(page, rect)
             {
                 Subject = "New"
             };
 
-            // Add the new annotation directly to the page's annotation collection
+            // Add the annotation to the page.
             page.Annotations.Add(newAnno);
 
-            // Save the modified PDF
+            // Save the modified PDF.
             editor.Save(outputPath);
-        }
+            editor.Close();
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+            Console.WriteLine($"PDF saved with new annotation to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,14 +1,14 @@
-// Export Specific Annotation Types to XFDF
+// Export Specific Annotation Types from PDF to XFDF
 //
-// Demonstrates how to bind a PDF with PdfAnnotationEditor and export only Text and Highlight
-// annotations from pages 3 to 7 into an XFDF file.
+// Shows how to bind a PDF, select pages 3‑7, filter for Text and Highlight annotations, and export
+// those annotations to an XFDF file using PdfAnnotationEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // for AnnotationType enum
 
 class Program
 {
@@ -23,31 +23,37 @@ class Program
             return;
         }
 
-        // Page range to export (inclusive)
+        // Pages 3 through 7 (inclusive)
         int startPage = 3;
         int endPage   = 7;
 
-        // Annotation types to export (e.g., Text and Highlight)
-        AnnotationType[] types = new AnnotationType[]
+        // Desired annotation types – Text and Highlight
+        AnnotationType[] desiredTypes = new AnnotationType[]
         {
             AnnotationType.Text,
             AnnotationType.Highlight
         };
 
-        // PdfAnnotationEditor implements IDisposable; ensure proper disposal
-        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+        try
         {
-            // Bind the source PDF document
-            editor.BindPdf(pdfPath);
-
-            // Export the specified annotation types from the selected page range to XFDF
-            using (FileStream xfdfStream = File.Create(xfdfPath))
+            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
             {
-                // Correct method name and overload
-                editor.ExportAnnotationsXfdf(xfdfStream, startPage, endPage, types);
-            }
-        }
+                // Bind the source PDF document
+                editor.BindPdf(pdfPath);
 
-        Console.WriteLine($"Annotations exported to '{xfdfPath}'.");
+                // Export only the selected annotation types from the page range to XFDF.
+                // The correct method name is ExportAnnotationsXfdf (note the trailing "Xfdf").
+                using (FileStream xfdfStream = File.Create(xfdfPath))
+                {
+                    editor.ExportAnnotationsXfdf(xfdfStream, startPage, endPage, desiredTypes);
+                }
+            }
+
+            Console.WriteLine($"Annotations exported to '{xfdfPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

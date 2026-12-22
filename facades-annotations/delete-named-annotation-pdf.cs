@@ -3,7 +3,7 @@
 // Demonstrates how to bind a PDF file with PdfAnnotationEditor, remove a specific annotation by its
 // name, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,27 +13,28 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "draft.pdf";
+        const string inputPath = "draft.pdf";
         const string outputPath = "ModifiedDraft.pdf";
+        const string annotationName = "Comment1";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // PdfAnnotationEditor does NOT implement IDisposable; do not use a using block.
+        // PdfAnnotationEditor does not implement IDisposable, so a using block is not required.
         PdfAnnotationEditor editor = new PdfAnnotationEditor();
 
-        // Bind the source PDF.
+        // Bind the source PDF document.
         editor.BindPdf(inputPath);
 
-        // Delete the annotation with the specified name.
-        editor.DeleteAnnotation("Comment1");
+        // Delete the annotation identified by its name.
+        editor.DeleteAnnotation(annotationName);
 
-        // Save the modified PDF.
+        // Save the modified PDF to a new file.
         editor.Save(outputPath);
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Annotation \"{annotationName}\" deleted. Saved as \"{outputPath}\".");
     }
 }

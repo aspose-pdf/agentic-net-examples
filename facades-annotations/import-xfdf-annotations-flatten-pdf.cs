@@ -1,24 +1,23 @@
 // Import XFDF Annotations and Flatten PDF
 //
-// Demonstrates loading a PDF, importing annotations from an XFDF file, flattening those annotations
-// into the page content, and saving the resulting PDF using Aspose.Pdf.
+// Shows how to load a PDF, import annotations from an XFDF file using PdfAnnotationEditor, flatten
+// those annotations into the page content, and save the resulting PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Facades; // PdfAnnotationEditor resides here
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string xfdfPath = "annotations.xfdf";
-        const string outputPath = "flattened.pdf";
+        const string pdfPath = "input.pdf";          // source PDF
+        const string xfdfPath = "annotations.xfdf"; // XFDF file containing annotations
+        const string outputPath = "flattened_output.pdf";
 
-        // Verify input files exist.
+        // Verify input files exist
         if (!File.Exists(pdfPath))
         {
             Console.Error.WriteLine($"PDF not found: {pdfPath}");
@@ -30,21 +29,23 @@ class Program
             return;
         }
 
-        // Load the PDF document.
-        Document doc = new Document(pdfPath);
+        // PdfAnnotationEditor provides annotation‑related operations.
+        // It does not implement IDisposable, so we use a plain instance.
+        var editor = new PdfAnnotationEditor();
 
-        // Import annotations from the XFDF file.
-        // The high‑level Document API provides ImportAnnotationsFromXfdf.
-        doc.ImportAnnotationsFromXfdf(xfdfPath);
+        // Load the PDF document
+        editor.BindPdf(pdfPath);
 
-        // Flatten the imported annotations so they become part of the page content.
-        // PdfAnnotationEditor (not PdfContentEditor) provides the FlatteningAnnotations method.
-        using (PdfAnnotationEditor annotEditor = new PdfAnnotationEditor())
-        {
-            annotEditor.BindPdf(doc);
-            annotEditor.FlatteningAnnotations(); // correct method name
-            annotEditor.Save(outputPath);
-        }
+        // Import annotations from the XFDF file (single‑file overload)
+        editor.ImportAnnotationsFromXfdf(xfdfPath);
+
+        // Flatten all annotations so they become part of the page content
+        editor.FlatteningAnnotations();
+
+        // Save the modified PDF
+        editor.Save(outputPath);
+        // Optional: release resources explicitly
+        editor.Close();
 
         Console.WriteLine($"Annotations imported and flattened. Saved to '{outputPath}'.");
     }

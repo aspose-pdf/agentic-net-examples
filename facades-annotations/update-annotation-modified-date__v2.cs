@@ -1,14 +1,15 @@
-// Update Annotation Modified Date on a PDF Page
+// Update Annotation Modified Date Using PdfAnnotationEditor
 //
-// Loads a PDF, selects a specific annotation on page 5, updates its Modified date to the current
-// time, and saves the document.
+// Demonstrates how to bind a PDF with PdfAnnotationEditor, locate a specific markup annotation on a
+// given page, set its Modified date to the current time, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -16,6 +17,8 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
+        const int pageNumber = 5;          // 1‑based page number
+        const int targetIndex = 3;         // zero‑based annotation index on the page
 
         if (!File.Exists(inputPath))
         {
@@ -23,45 +26,41 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        Document doc = new Document(inputPath);
-
-        // Page numbers are 1‑based; annotation index is zero‑based
-        int pageNumber = 5;
-        int annotationIndex = 3;
-
-        // Validate page number
-        if (pageNumber < 1 || pageNumber > doc.Pages.Count)
+        // Bind the PDF to the annotation editor.
+        using (var annotEditor = new PdfAnnotationEditor())
         {
-            Console.Error.WriteLine($"Page number {pageNumber} is out of range. Document has {doc.Pages.Count} pages.");
-            return;
-        }
+            annotEditor.BindPdf(inputPath);
 
-        // Retrieve the page and its annotations
-        Page page = doc.Pages[pageNumber];
-        Annotation[] annotations = page.Annotations.ToArray();
+            // Retrieve the requested page (pages collection is 1‑based).
+            if (annotEditor.Document.Pages.Count < pageNumber)
+            {
+                Console.Error.WriteLine($"Page {pageNumber} does not exist in the document.");
+                return;
+            }
+            Page page = annotEditor.Document.Pages[pageNumber];
 
-        if (annotations == null || annotations.Length <= annotationIndex)
-        {
-            Console.Error.WriteLine($"Annotation index {annotationIndex} does not exist on page {pageNumber}.");
-            return;
-        }
+            // Validate the annotation index.
+            if (page.Annotations == null || page.Annotations.Count <= targetIndex)
+            {
+                Console.Error.WriteLine($"Annotation index {targetIndex} does not exist on page {pageNumber}.");
+                return;
+            }
 
-        // Modify the selected annotation's Modified date (use MarkupAnnotation.Modified)
-        Annotation target = annotations[annotationIndex];
-        if (target is MarkupAnnotation markup)
-        {
-            markup.Modified = DateTime.Now;
-        }
-        else
-        {
-            // For non‑markup annotations the Modified property is not available; skip or handle accordingly
-            Console.Error.WriteLine("Selected annotation is not a markup annotation; Modified date cannot be set.");
-            return;
-        }
+            // Get the annotation and, if it is a markup annotation, update its Modified date.
+            Annotation annotation = page.Annotations[targetIndex];
+            if (annotation is MarkupAnnotation markup)
+            {
+                markup.Modified = DateTime.Now; // Correct property for modification date.
+            }
+            else
+            {
+                Console.Error.WriteLine("The selected annotation is not a markup annotation; cannot set Modified date.");
+                return;
+            }
 
-        // Save the updated PDF
-        doc.Save(outputPath);
+            // Save the updated PDF.
+            annotEditor.Save(outputPath);
+        }
 
         Console.WriteLine($"Annotation updated and PDF saved to '{outputPath}'.");
     }

@@ -1,17 +1,16 @@
-// Flatten PDF Annotations with Custom Settings and Modify Text Annotation
+// Flatten PDF Annotations and Disable CallEvents
 //
-// The example loads a PDF, binds it to a PdfAnnotationEditor, changes the Open flag of a specific
-// TextAnnotation, configures flatten settings (disabling CallEvents and enabling ApplyRedactions),
-// flattens the annotations, and saves the result.
+// Loads a PDF, modifies the Open flag of a specific text annotation, disables
+// Form.FlattenSettings.CallEvents, applies redactions, flattens the annotations, and saves the
+// result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 using Aspose.Pdf.Facades;
-// Alias the nested FlattenSettings class to avoid the ambiguous Form type
 using FlattenSettings = Aspose.Pdf.Forms.Form.FlattenSettings;
 
 class Program
@@ -27,53 +26,60 @@ class Program
             return;
         }
 
-        // Bind the PDF to the annotation editor
-        using (var editor = new PdfAnnotationEditor())
+        // Load the PDF document
+        using (var doc = new Document(inputPath))
         {
-            editor.BindPdf(inputPath);
-
-            // Page numbers are 1‑based in Aspose.Pdf. We need page 8.
-            const int pageNumber = 8;
-            // Zero‑based index of the annotation on that page (the third annotation).
-            const int annotationIndex = 2;
-
-            // Ensure the page and annotation exist
-            if (editor.Document.Pages.Count < pageNumber)
+            // Bind the document to the annotation editor
+            using (var editor = new PdfAnnotationEditor())
             {
-                Console.Error.WriteLine($"Page {pageNumber} does not exist in the document.");
-                return;
+                editor.BindPdf(doc);
+
+                // Page numbers are 1‑based
+                int pageNumber = 8;
+                int annotationZeroBasedIndex = 2; // zero‑based index inside the page's annotation collection
+
+                // Validate that the page exists
+                if (pageNumber < 1 || pageNumber > editor.Document.Pages.Count)
+                {
+                    Console.Error.WriteLine($"Page {pageNumber} does not exist.");
+                    return;
+                }
+
+                var page = editor.Document.Pages[pageNumber];
+
+                // Annotations collection is also 1‑based, so we add 1 to the zero‑based index
+                if (annotationZeroBasedIndex < 0 || annotationZeroBasedIndex >= page.Annotations.Count)
+                {
+                    Console.Error.WriteLine($"Annotation index {annotationZeroBasedIndex} out of range on page {pageNumber}.");
+                    return;
+                }
+
+                // Retrieve the annotation
+                var annotation = page.Annotations[annotationZeroBasedIndex + 1];
+
+                // If the annotation is a TextAnnotation we can set its Open flag
+                if (annotation is TextAnnotation textAnnot)
+                {
+                    textAnnot.Open = false;
+                }
+                else
+                {
+                    Console.WriteLine("Selected annotation is not a TextAnnotation; Open flag not applicable.");
+                }
+
+                // Prepare flatten settings: disable CallEvents and apply redactions
+                var settings = new FlattenSettings
+                {
+                    CallEvents = false,
+                    ApplyRedactions = true
+                };
+
+                // Flatten the annotations using the settings
+                editor.FlatteningAnnotations(settings);
+
+                // Save the modified PDF
+                editor.Save(outputPath);
             }
-
-            var page = editor.Document.Pages[pageNumber];
-            if (page.Annotations.Count <= annotationIndex)
-            {
-                Console.Error.WriteLine($"Annotation index {annotationIndex} does not exist on page {pageNumber}.");
-                return;
-            }
-
-            // Retrieve the annotation and set its Open flag to false (only TextAnnotation has this property)
-            var annotation = page.Annotations[annotationIndex];
-            if (annotation is TextAnnotation textAnnot)
-            {
-                textAnnot.Open = false;
-            }
-            else
-            {
-                Console.Error.WriteLine("Target annotation is not a TextAnnotation; Open flag cannot be set.");
-            }
-
-            // Prepare flatten settings: disable CallEvents and enable ApplyRedactions
-            var settings = new FlattenSettings
-            {
-                CallEvents = false,
-                ApplyRedactions = true
-            };
-
-            // Flatten the annotations with the specified settings
-            editor.FlatteningAnnotations(settings);
-
-            // Save the modified PDF
-            editor.Save(outputPath);
         }
 
         Console.WriteLine($"PDF saved to '{outputPath}'.");

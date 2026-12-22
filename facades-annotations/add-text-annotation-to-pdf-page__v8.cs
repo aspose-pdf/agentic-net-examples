@@ -1,9 +1,9 @@
-// Add Text Annotation to PDF Page
+// Add Text Annotation with Author to PDF Page
 //
-// Demonstrates loading a PDF, binding it to a PdfAnnotationEditor, creating a TextAnnotation on
-// page 5 with an author, and saving the updated document.
+// Demonstrates loading a PDF, binding it with PdfAnnotationEditor, creating a TextAnnotation on
+// page 5, setting the author (Title) to "Alice", and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,29 +24,33 @@ class Program
             return;
         }
 
-        // Load the document and bind it to the annotation editor
+        // Load the PDF document.
         using (Document doc = new Document(inputPath))
-        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
         {
-            editor.BindPdf(doc);
-
-            // Define the annotation rectangle (llx, lly, urx, ury)
-            Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
-
-            // Create a text annotation on page 5 (pages are 1‑based)
-            TextAnnotation annotation = new TextAnnotation(doc.Pages[5], rect)
+            // Create the annotation editor and bind the loaded document.
+            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
             {
-                Title = "Alice",          // author of the annotation
-                Contents = "Sample annotation"
-            };
+                editor.BindPdf(doc);
 
-            // Add the annotation to page 5 using ModifyAnnotations
-            editor.ModifyAnnotations(5, 5, annotation);
+                // Define the annotation rectangle (llx, lly, urx, ury).
+                Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Save the updated PDF
-            editor.Save(outputPath);
+                // Create a TextAnnotation for page 5.
+                // "Title" is the property that represents the author of the annotation.
+                TextAnnotation txtAnn = new TextAnnotation(doc.Pages[5], rect)
+                {
+                    Title    = "Alice",
+                    Contents = "Sample annotation"
+                };
+
+                // Add the annotation only to page 5 using ModifyAnnotations.
+                editor.ModifyAnnotations(5, 5, txtAnn);
+            }
+
+            // Save the modified PDF.
+            doc.Save(outputPath);
         }
 
-        Console.WriteLine($"Annotation added and saved to '{outputPath}'.");
+        Console.WriteLine($"PDF with text annotation saved to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Flatten PDF Annotations with PdfAnnotationEditor
+// Flatten PDF Annotations
 //
-// Shows how to flatten all annotations, including form fields, in a PDF so they become part of the
-// page content and then save the result.
+// Demonstrates how to use Aspose.Pdf.Facades.PdfAnnotationEditor to flatten all annotations in a
+// PDF so they become part of the page content and then save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,20 +22,26 @@ class Program
             return;
         }
 
-        // PdfAnnotationEditor provides the FlatteningAnnotations method.
-        // It implements IDisposable, so we use a using block.
-        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
+        try
         {
-            // Load the source PDF.
-            editor.BindPdf(inputPath);
+            // PdfAnnotationEditor provides the flattening functionality.
+            using (var editor = new PdfAnnotationEditor())
+            {
+                // Bind the source PDF.
+                editor.BindPdf(inputPath);
 
-            // Flatten all annotations (including form fields) into the page content.
-            editor.FlatteningAnnotations();
+                // Flatten all annotations so they become part of the page content.
+                editor.FlatteningAnnotations();
 
-            // Save the result.
-            editor.Save(outputPath);
+                // Save the result.
+                editor.Save(outputPath);
+            }
+
+            Console.WriteLine($"Annotations flattened and saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Annotations have been flattened and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

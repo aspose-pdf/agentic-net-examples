@@ -1,9 +1,9 @@
-// Delete a Named Annotation from PDF Using PdfAnnotationEditor
+// Import XFDF Annotations, Delete a Specific Annotation, and Save PDF
 //
-// Shows how to bind a PDF, import annotations from an XFDF file, delete a specific annotation by
-// its name, and save the cleaned PDF using Aspose.Pdf.Facades.PdfAnnotationEditor.
+// Demonstrates how to bind a PDF with PdfAnnotationEditor, import annotations from an XFDF file,
+// remove a named annotation, and save the cleaned document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,46 +13,38 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "agenda_final.pdf";
-        const string xfdfPath = "agendaAdd.xfdf";
-        const string outputPdf = "AgendaCleanV2.pdf";
+        const string pdfPath    = "agenda_final.pdf";
+        const string xfdfPath   = "agendaAdd.xfdf";
+        const string outputPath = "AgendaCleanV2.pdf";
 
-        if (!File.Exists(inputPdf))
+        // Verify input files exist
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
         if (!File.Exists(xfdfPath))
         {
-            Console.Error.WriteLine($"XFDF file not found: {xfdfPath}");
+            Console.Error.WriteLine($"XFDF not found: {xfdfPath}");
             return;
         }
 
-        try
+        // PdfAnnotationEditor implements IDisposable – use using for deterministic cleanup
+        using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
         {
-            // PdfAnnotationEditor implements IDisposable – use a using block.
-            using (PdfAnnotationEditor editor = new PdfAnnotationEditor())
-            {
-                // Bind the source PDF.
-                editor.BindPdf(inputPdf);
+            // Bind the source PDF document
+            editor.BindPdf(pdfPath);
 
-                // Import annotations from the XFDF file.
-                // The ImportAnnotations overload expects a string[] of file paths.
-                editor.ImportAnnotations(new[] { xfdfPath });
+            // Import annotations from the XFDF file – ImportAnnotations expects a string[] of file paths
+            editor.ImportAnnotations(new[] { xfdfPath });
 
-                // Delete the annotation named "RadioButton5".
-                // DeleteAnnotation expects a single annotation name (string).
-                editor.DeleteAnnotation("RadioButton5");
+            // Delete the annotation named "RadioButton5" – DeleteAnnotation expects a single annotation name (string)
+            editor.DeleteAnnotation("RadioButton5");
 
-                // Save the cleaned PDF.
-                editor.Save(outputPdf);
-            }
-
-            Console.WriteLine($"Clean PDF saved to '{outputPdf}'.");
+            // Save the resulting PDF
+            editor.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Cleaned PDF saved to '{outputPath}'.");
     }
 }

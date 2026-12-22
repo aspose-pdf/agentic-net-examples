@@ -1,13 +1,12 @@
-// Remove All Annotations from a PDF
+// Remove All Annotations from PDF using PdfAnnotationEditor
 //
-// Demonstrates loading a PDF, binding a PdfAnnotationEditor, deleting all annotations, and saving
-// the cleaned document.
+// Shows how to load a PDF, delete every annotation with PdfAnnotationEditor, and save the cleaned
+// document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades annotations), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades annotations), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -19,29 +18,24 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Error: File not found – {inputPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document.
-            using (Document doc = new Document(inputPath))
-            {
-                // PdfAnnotationEditor implements IDisposable, so wrap it in a using block.
-                using (PdfAnnotationEditor annotEditor = new PdfAnnotationEditor())
-                {
-                    // Bind the editor to the loaded document.
-                    annotEditor.BindPdf(doc);
+            // PdfAnnotationEditor does not implement IDisposable, so we instantiate it directly.
+            var editor = new PdfAnnotationEditor();
 
-                    // Delete all annotations from the document.
-                    // The correct method name is DeleteAnnotations (not DeleteAllAnnotations).
-                    annotEditor.DeleteAnnotations();
-                }
+            // Load the PDF into the editor.
+            editor.BindPdf(inputPath);
 
-                // Save the cleaned PDF.
-                doc.Save(outputPath);
-            }
+            // Remove every annotation from the document.
+            editor.DeleteAnnotations(); // correct method – there is no DeleteAllAnnotations()
+
+            // Save the cleaned PDF.
+            editor.Save(outputPath);
+            editor.Close(); // release resources held by the editor
 
             Console.WriteLine($"All annotations removed. Clean PDF saved to '{outputPath}'.");
         }
