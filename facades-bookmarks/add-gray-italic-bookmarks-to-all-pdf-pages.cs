@@ -1,9 +1,9 @@
 // Add Gray Italic Bookmarks to All PDF Pages
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, creating a top‑level bookmark for each page
-// with gray color and italic style, and saving the updated document.
+// Demonstrates how to use PdfBookmarkEditor to bind a PDF, create a bookmark on each page with gray
+// color and italic style, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked_output.pdf";
+        const string outputPath = "bookmarked.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,37 +23,19 @@ class Program
             return;
         }
 
-        // Determine the number of pages in the source PDF.
-        int pageCount;
-        using (var doc = new Document(inputPath))
-        {
-            pageCount = doc.Pages.Count; // 1‑based page count
-        }
+        // PdfBookmarkEditor does not implement IDisposable; no using block needed.
+        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-        // PdfBookmarkEditor does NOT implement IDisposable, so do NOT wrap it in a using block.
-        var bookmarkEditor = new PdfBookmarkEditor();
-
-        // Load (bind) the PDF to the editor.
+        // Bind the source PDF.
         bookmarkEditor.BindPdf(inputPath);
 
-        // Create a top‑level bookmark for each page.
-        for (int i = 1; i <= pageCount; i++)
-        {
-            // Create a new bookmark instance with the required visual style.
-            var bm = new Bookmark
-            {
-                Title       = $"Page {i}",
-                PageNumber  = i,
-                ItalicFlag = true,                     // italic style
-                TitleColor  = System.Drawing.Color.Gray // gray colour for the bookmark text
-            };
+        // Create a bookmark for every page using gray color and italic style.
+        // Use fully qualified System.Drawing.Color to avoid ambiguity with Aspose.Pdf.Color.
+        bookmarkEditor.CreateBookmarks(System.Drawing.Color.Gray, false, true);
 
-            // Add the bookmark to the document.
-            bookmarkEditor.CreateBookmarks(bm);
-        }
-
-        // Save the PDF with the newly added bookmarks.
+        // Save the PDF with the new bookmarks.
         bookmarkEditor.Save(outputPath);
+        bookmarkEditor.Close();
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

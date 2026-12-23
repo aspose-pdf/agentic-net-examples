@@ -1,9 +1,9 @@
-// Add Page Bookmarks to PDF Using PdfBookmarkEditor
+// Add Bookmarks to PDF Pages with PdfBookmarkEditor
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, creating bookmarks for pages 2‑4, and saving
-// the updated document.
+// Demonstrates loading a PDF, creating bookmarks for pages 2‑4 with custom titles, and saving the
+// updated document using Aspose.Pdf.Facades.PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,27 +16,26 @@ class Program
         const string inputPath = "input.pdf";
         const string outputPath = "bookmarked_output.pdf";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Error: File not found – {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
         try
         {
-            // PdfBookmarkEditor does NOT implement IDisposable, so we instantiate it directly
+            // PdfBookmarkEditor does not implement IDisposable, so we instantiate it directly.
             var bookmarkEditor = new PdfBookmarkEditor();
 
-            // Bind the existing PDF file to the editor
+            // Bind the source PDF.
             bookmarkEditor.BindPdf(inputPath);
 
-            // Create bookmarks for pages 2, 3 and 4 using the correct API method
+            // Create bookmarks for pages 2, 3, and 4 with the required titles.
             bookmarkEditor.CreateBookmarkOfPage("Section A", 2);
             bookmarkEditor.CreateBookmarkOfPage("Section B", 3);
             bookmarkEditor.CreateBookmarkOfPage("Section C", 4);
 
-            // Save the modified PDF with the new bookmarks
+            // Save the modified PDF with the new bookmarks.
             bookmarkEditor.Save(outputPath);
             bookmarkEditor.Close();
 

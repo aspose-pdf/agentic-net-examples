@@ -1,9 +1,9 @@
 // Rename and Delete PDF Bookmarks with PdfBookmarkEditor
 //
-// Demonstrates how to bind a PDF, rename a bookmark, delete another bookmark, and save the changes
-// using Aspose.Pdf's PdfBookmarkEditor.
+// Shows how to bind a PDF, rename a bookmark, delete another bookmark, and save the updated
+// document using Aspose.Pdf's PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,18 +22,17 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor does not implement IDisposable, so a using block is not required.
+        // PdfBookmarkEditor does NOT implement IDisposable, so no using block.
         PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
         // Bind the PDF document to the editor.
         bookmarkEditor.BindPdf(inputPath);
 
-        // Rename the bookmark titled "OldSection" to "NewSection".
-        // The correct method for renaming is ModifyBookmarks(sourceTitle, destinationTitle).
+        // Rename bookmark "OldSection" to "NewSection" using ModifyBookmarks.
+        // If the source bookmark does not exist, the method does nothing.
         bookmarkEditor.ModifyBookmarks("OldSection", "NewSection");
 
-        // Delete the bookmark titled "Obsolete".
-        // The overload that accepts a single string deletes by title.
+        // Delete bookmark "Obsolete" if it exists using the one‑argument overload of DeleteBookmarks.
         bookmarkEditor.DeleteBookmarks("Obsolete");
 
         // Save the modified PDF.

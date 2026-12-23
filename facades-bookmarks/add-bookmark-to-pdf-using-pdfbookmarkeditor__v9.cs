@@ -1,9 +1,9 @@
-// Add Bookmark to PDF Using PdfBookmarkEditor
+// Add Bookmark to PDF Page Using PdfBookmarkEditor
 //
-// Shows how to load a PDF with PdfBookmarkEditor, create a "Conclusion" bookmark on page 20, and
-// save the updated PDF.
+// Demonstrates how to load a PDF with PdfBookmarkEditor, create a bookmark titled "Conclusion" on
+// page 20, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,40 +13,32 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "output_with_bookmark.pdf";
-        const string bookmarkTitle = "Conclusion";
-        const int    bookmarkPage  = 20; // page numbers are 1‑based
+        const string inputPath = "input.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Error: File not found – {inputPath}");
             return;
         }
 
         try
         {
-            // PdfBookmarkEditor does NOT implement IDisposable, so we manage it manually.
-            PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
+            // PdfBookmarkEditor does not implement IDisposable, so we instantiate it directly.
+            var bookmarkEditor = new PdfBookmarkEditor();
 
-            // Bind the existing PDF file.
+            // Load the PDF document.
             bookmarkEditor.BindPdf(inputPath);
 
-            // Create a facade Bookmark for the desired page.
-            Bookmark bm = new Bookmark();
-            bm.Title      = bookmarkTitle;
-            bm.PageNumber = bookmarkPage;   // 1‑based page number
-            bm.Action     = "GoTo";        // required action string for a page link
+            // Add a bookmark titled "Conclusion" that points to page 20.
+            // The correct method is CreateBookmarkOfPage (not AddBookmark).
+            bookmarkEditor.CreateBookmarkOfPage("Conclusion", 20);
 
-            // Add the bookmark to the document.
-            bookmarkEditor.CreateBookmarks(bm);
-
-            // Save the modified PDF to a new file.
+            // Save the updated PDF.
             bookmarkEditor.Save(outputPath);
             bookmarkEditor.Close();
 
-            Console.WriteLine($"Bookmark \"{bookmarkTitle}\" added on page {bookmarkPage}.");
-            Console.WriteLine($"Saved updated PDF to \"{outputPath}\".");
+            Console.WriteLine($"Bookmark added and PDF saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

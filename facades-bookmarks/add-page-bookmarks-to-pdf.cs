@@ -1,21 +1,22 @@
 // Add Page Bookmarks to PDF using PdfBookmarkEditor
 //
-// Shows how to load a PDF, bind it with PdfBookmarkEditor, create a bookmark for each page, and
-// save the updated document.
+// Demonstrates loading a PDF, creating a bookmark for each page, and saving the updated document
+// using Aspose.Pdf.Facades.PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf;               // for PdfFileInfo
+using Aspose.Pdf.Facades;      // Bookmark resides here
 
 class Program
 {
     static void Main()
     {
         const string inputPath  = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,30 +24,38 @@ class Program
             return;
         }
 
-        // Load the PDF to obtain the page count.
-        int pageCount;
-        using (Document doc = new Document(inputPath))
+        // PdfBookmarkEditor implements IDisposable – use a using block for deterministic cleanup
+        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
         {
-            pageCount = doc.Pages.Count;
+            // Load the PDF to be edited
+            editor.BindPdf(inputPath);
+
+            // Get the number of pages – PdfBookmarkEditor does not expose GetPageCount.
+            // Use PdfFileInfo (or Document.Pages.Count) instead.
+            int pageCount;
+            using (PdfFileInfo info = new PdfFileInfo(inputPath))
+            {
+                pageCount = info.NumberOfPages;
+            }
+
+            // Pages are 1‑based; create a bookmark for each page.
+            for (int i = 1; i <= pageCount; i++)
+            {
+                // The facade Bookmark uses Title, PageNumber and Action (as strings).
+                var bm = new Bookmark
+                {
+                    Title      = $"Page {i}",
+                    PageNumber = i,
+                    Action     = "GoTo"   // required for a navigation bookmark
+                };
+
+                // Add the bookmark to the document's outline. The method accepts a single Bookmark.
+                editor.CreateBookmarks(bm);
+            }
+
+            // Save the PDF with the new bookmarks
+            editor.Save(outputPath);
         }
-
-        // PdfBookmarkEditor does NOT implement IDisposable.
-        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
-
-        // Bind the editor to the source PDF.
-        bookmarkEditor.BindPdf(inputPath);
-
-        // Create a bookmark for each page using the correct API.
-        for (int i = 1; i <= pageCount; i++)
-        {
-            string title = $"Page {i}";
-            // The method that actually creates a bookmark for a page is CreateBookmarkOfPage.
-            bookmarkEditor.CreateBookmarkOfPage(title, i);
-        }
-
-        // Save the updated PDF with the new bookmarks.
-        bookmarkEditor.Save(outputPath);
-        bookmarkEditor.Close();
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

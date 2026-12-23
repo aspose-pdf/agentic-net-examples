@@ -1,9 +1,9 @@
 // Add Hierarchical Bookmarks to PDF with PdfBookmarkEditor
 //
-// Demonstrates loading a PDF, creating a parent bookmark with three child bookmarks on subsequent
-// pages, and saving the updated document using Aspose.Pdf.Facades.PdfBookmarkEditor.
+// Demonstrates loading a PDF, creating a parent bookmark with three child bookmarks, and saving the
+// updated document using Aspose.Pdf.Facades.PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_bookmarked.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -22,36 +22,45 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor does not implement IDisposable, so we manage its lifetime manually.
-        var editor = new PdfBookmarkEditor();
-        editor.BindPdf(inputPath);
+        // Create the bookmark editor (does not implement IDisposable)
+        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-        // ----- Build the bookmark hierarchy -----
-        // Parent bookmark (page 1)
-        var parent = new Bookmark
-        {
-            Title = "Main Topics",
-            PageNumber = 1,
-            Action = "GoTo" // required for a page‑jump bookmark
-        };
+        // Load the PDF document
+        bookmarkEditor.BindPdf(inputPath);
 
-        // Child bookmarks (pages 2‑4)
-        var childA = new Bookmark { Title = "Topic A", PageNumber = 2, Action = "GoTo" };
-        var childB = new Bookmark { Title = "Topic B", PageNumber = 3, Action = "GoTo" };
-        var childC = new Bookmark { Title = "Topic C", PageNumber = 4, Action = "GoTo" };
+        // Build the bookmark hierarchy using the Bookmark facade class
+        Bookmark parent = new Bookmark();
+        parent.Title = "Main Topics";
+        parent.PageNumber = 1;          // page where the parent points
+        parent.Level = 0;               // top‑level bookmark
+        parent.Open = true;             // expanded by default (optional)
 
-        // Attach children to the parent via the ChildItems collection.
-        parent.ChildItems.Add(childA);
-        parent.ChildItems.Add(childB);
-        parent.ChildItems.Add(childC);
+        Bookmark child1 = new Bookmark();
+        child1.Title = "Topic 1";
+        child1.PageNumber = 2;
+        child1.Level = 1;               // one level deeper than parent
 
-        // Create the bookmarks in the PDF. The overload that accepts a single Bookmark
-        // also handles any nested ChildItems.
-        editor.CreateBookmarks(parent);
+        Bookmark child2 = new Bookmark();
+        child2.Title = "Topic 2";
+        child2.PageNumber = 3;
+        child2.Level = 1;
 
-        // ----- Save the result -----
-        editor.Save(outputPath);
-        editor.Close();
+        Bookmark child3 = new Bookmark();
+        child3.Title = "Topic 3";
+        child3.PageNumber = 4;
+        child3.Level = 1;
+
+        // Attach children to the parent
+        parent.ChildItems.Add(child1);
+        parent.ChildItems.Add(child2);
+        parent.ChildItems.Add(child3);
+
+        // Create the bookmarks in the PDF (single Bookmark instance, not a collection)
+        bookmarkEditor.CreateBookmarks(parent);
+
+        // Save the updated PDF
+        bookmarkEditor.Save(outputPath);
+        bookmarkEditor.Close();
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

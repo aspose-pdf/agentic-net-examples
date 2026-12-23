@@ -1,13 +1,13 @@
 // Add Green Italic Bookmarks to All PDF Pages
 //
-// Demonstrates how to use PdfBookmarkEditor to add a green italic top‑level bookmark for each page
-// of a PDF and save the updated document.
+// Demonstrates using PdfBookmarkEditor to bind a PDF, create a green italic bookmark for each page,
+// and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
+using System.Drawing; // for Color
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -24,37 +24,36 @@ class Program
             return;
         }
 
-        // Obtain the number of pages in the source PDF.
-        int pageCount;
+        // Load the PDF to obtain the page count
         using (Document doc = new Document(inputPath))
         {
-            pageCount = doc.Pages.Count;
-        }
+            int pageCount = doc.Pages.Count;
 
-        // Use PdfBookmarkEditor – the only class that can create / delete bookmarks
-        // via the facade API.
-        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
-        {
-            editor.BindPdf(inputPath);
-
-            for (int i = 1; i <= pageCount; i++)
+            // Create a bookmark editor and bind the document
+            using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
             {
-                Bookmark bm = new Bookmark
+                bookmarkEditor.BindPdf(doc);
+
+                // Add a green italic bookmark for each page
+                for (int i = 1; i <= pageCount; i++)
                 {
-                    Title = $"Page {i}",
-                    PageNumber = i,
-                    Level = 1,               // top‑level bookmark
-                    TitleColor = System.Drawing.Color.Green,
-                    ItalicFlag = true,
-                    BoldFlag = false,
-                    Open = true               // expanded in the outline pane
-                };
+                    Bookmark bm = new Bookmark
+                    {
+                        Title = $"Page {i}",
+                        PageNumber = i,
+                        TitleColor = System.Drawing.Color.Green, // System.Drawing.Color required
+                        ItalicFlag = true,
+                        BoldFlag = false,
+                        Open = true // optional – makes the bookmark visible in the outline pane
+                    };
 
-                // Create a single bookmark – the overload accepts ONE Bookmark instance.
-                editor.CreateBookmarks(bm);
+                    // Create the bookmark in the PDF
+                    bookmarkEditor.CreateBookmarks(bm);
+                }
+
+                // Save the modified PDF
+                bookmarkEditor.Save(outputPath);
             }
-
-            editor.Save(outputPath);
         }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");

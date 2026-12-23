@@ -1,9 +1,9 @@
-// Export, Modify, and Re‑import PDF Bookmarks with PdfBookmarkEditor
+// Export, Modify, and Re‑import PDF Bookmarks using PdfBookmarkEditor
 //
-// Demonstrates how to bind a PDF, export its bookmarks to an XML snapshot, change a bookmark title,
-// import the modified XML back, and export the updated bookmarks.
+// Demonstrates how to bind a PDF, export its bookmarks to an XML snapshot, edit a bookmark title,
+// import the modified XML back, and re‑export the updated bookmarks.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,50 +15,53 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string snapshotXml = "snapshot.xml";
-        const string modifiedXml = "modified_snapshot.xml";
-        const string updatedSnapshotXml = "updated_snapshot.xml";
+        // Paths for the input PDF and the XML snapshots
+        const string inputPdfPath = "input.pdf";
+        const string snapshotXmlPath = "snapshot.xml";
+        const string modifiedXmlPath = "modified_snapshot.xml";
+        const string updatedXmlPath = "updated_snapshot.xml";
 
-        if (!File.Exists(inputPdf))
+        // Ensure the input PDF exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Bind the PDF to the bookmark editor and work within a using block so resources are released.
+        // PdfBookmarkEditor implements IDisposable, so use a using block
         using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
-            bookmarkEditor.BindPdf(inputPdf);
+            // Bind the PDF document to the editor
+            bookmarkEditor.BindPdf(inputPdfPath);
 
-            // Export current bookmarks to snapshot.xml (method name is ExportBookmarksToXML).
-            bookmarkEditor.ExportBookmarksToXML(snapshotXml);
-            Console.WriteLine($"Bookmarks exported to {snapshotXml}");
+            // Export the current bookmarks to snapshot.xml (instance method)
+            bookmarkEditor.ExportBookmarksToXML(snapshotXmlPath);
+            Console.WriteLine($"Bookmarks exported to: {snapshotXmlPath}");
 
-            // Load the exported XML, modify a bookmark title, and save to a temporary file.
-            XDocument xmlDoc = XDocument.Load(snapshotXml);
+            // Load the exported XML, modify the title of the first bookmark
+            XDocument xmlDoc = XDocument.Load(snapshotXmlPath);
             XElement titleElement = xmlDoc.Descendants("Title").FirstOrDefault();
             if (titleElement != null)
             {
                 titleElement.Value = "New Bookmark Title";
-                xmlDoc.Save(modifiedXml);
-                Console.WriteLine($"Modified bookmarks saved to {modifiedXml}");
+                Console.WriteLine("First bookmark title modified.");
             }
             else
             {
-                Console.WriteLine("No bookmark title found to modify.");
-                return;
+                Console.WriteLine("No <Title> element found in the bookmark XML.");
             }
 
-            // Import the modified bookmarks back into the PDF (method name is ImportBookmarksWithXML).
-            bookmarkEditor.ImportBookmarksWithXML(modifiedXml);
+            // Save the modified XML to a temporary file
+            xmlDoc.Save(modifiedXmlPath);
+            Console.WriteLine($"Modified bookmarks saved to: {modifiedXmlPath}");
 
-            // Export the updated bookmarks to updated_snapshot.xml.
-            bookmarkEditor.ExportBookmarksToXML(updatedSnapshotXml);
-            Console.WriteLine($"Updated bookmarks exported to {updatedSnapshotXml}");
+            // Import the modified bookmarks back into the PDF (instance method)
+            bookmarkEditor.ImportBookmarksWithXML(modifiedXmlPath);
+            Console.WriteLine("Modified bookmarks imported back into the PDF.");
 
-            // Optionally persist the changes back to the PDF file.
-            // bookmarkEditor.Save(inputPdf);
+            // Re‑export the updated bookmarks to updated_snapshot.xml
+            bookmarkEditor.ExportBookmarksToXML(updatedXmlPath);
+            Console.WriteLine($"Updated bookmarks exported to: {updatedXmlPath}");
         }
     }
 }

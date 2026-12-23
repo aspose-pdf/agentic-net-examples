@@ -1,21 +1,20 @@
-// Add Magenta Bold Italic Bookmarks to All PDF Pages
+// Create Magenta Bold Italic Bookmarks for All PDF Pages
 //
-// Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating a magenta colored
-// bold‑italic bookmark for each page, and saving the updated document.
+// Demonstrates loading a PDF with PdfBookmarkEditor, generating a magenta colored bold‑italic
+// bookmark for each page, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;               // for Color
-using Aspose.Pdf;
+using System.Drawing;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "bookmarked.pdf";
 
         if (!File.Exists(inputPath))
@@ -24,24 +23,17 @@ class Program
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Bind the PDF to the bookmark editor and create magenta, bold‑italic bookmarks for every page.
+        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
         {
-            // Create a bookmark editor, bind the loaded document and create bookmarks
-            using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
-            {
-                bookmarkEditor.BindPdf(doc);
+            editor.BindPdf(inputPath);
 
-                // Create a magenta, bold‑italic bookmark for each page.
-                // The overload CreateBookmarks(Color, bool boldFlag, bool italicFlag)
-                // generates a bookmark per page with the supplied style.
-                bookmarkEditor.CreateBookmarks(System.Drawing.Color.Magenta, true, true);
+            // Create a bookmark for each page. The overload accepts a System.Drawing.Color and
+            // flags for bold and italic styling.
+            editor.CreateBookmarks(Color.Magenta, true, true);
 
-                // Save the PDF with the new bookmarks
-                bookmarkEditor.Save(outputPath);
-            }
+            // Save the PDF with the new bookmarks.
+            editor.Save(outputPath);
         }
-
-        Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }
 }

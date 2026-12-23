@@ -1,9 +1,9 @@
 // Delete a PDF Bookmark and Export Remaining Bookmarks to XML
 //
-// Demonstrates how to bind a PDF with PdfBookmarkEditor, remove a bookmark named "References", and
+// Shows how to bind a PDF with PdfBookmarkEditor, delete the bookmark named "References", and
 // export the remaining bookmarks to an XML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,32 +13,30 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputXmlPath = "remaining.xml";
+        const string inputPdf  = "input.pdf";
+        const string outputXml = "remaining.xml";
 
-        if (!File.Exists(inputPdfPath))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Error: File not found – {inputPdf}");
             return;
         }
 
-        // PdfBookmarkEditor does NOT implement IDisposable, so no using block is required.
+        // PdfBookmarkEditor does not implement IDisposable, so no using block is required
         PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-        // Bind the PDF document to the editor.
-        bookmarkEditor.BindPdf(inputPdfPath);
+        // Bind the PDF document to the editor
+        bookmarkEditor.BindPdf(inputPdf);
 
-        // Delete the bookmark named "References" if it exists.
-        // Use the correct method name DeleteBookmarks (single‑argument overload deletes by title).
+        // Delete the bookmark titled "References" (if it exists)
+        // The overload with a string deletes by title; missing titles are ignored.
         bookmarkEditor.DeleteBookmarks("References");
 
-        // Export the remaining bookmarks to an XML file.
-        // The correct instance method is ExportBookmarksToXML.
-        bookmarkEditor.ExportBookmarksToXML(outputXmlPath);
+        // Export the remaining bookmarks to an XML file
+        // ExportBookmarksToXML is the correct instance method name.
+        bookmarkEditor.ExportBookmarksToXML(outputXml);
 
-        // Optional: close the editor to release resources.
-        bookmarkEditor.Close();
-
-        Console.WriteLine($"Bookmarks exported to '{outputXmlPath}'.");
+        Console.WriteLine($"Bookmarks exported to '{outputXml}'.");
     }
 }

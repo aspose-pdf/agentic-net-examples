@@ -1,9 +1,9 @@
-// Add a Bookmark to a PDF Using PdfBookmarkEditor
+// Add Bookmark to PDF Using PdfBookmarkEditor
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, adding a "Foreword" bookmark on page 2, and
-// saving the updated document.
+// Demonstrates how to load an existing PDF, create a top‑level bookmark titled "Foreword" on page
+// 2, and save the updated document using Aspose.Pdf.Facades.PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,19 +23,17 @@ class Program
         }
 
         // PdfBookmarkEditor does not implement IDisposable, so we instantiate it directly.
-        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
+        var bookmarkEditor = new PdfBookmarkEditor();
 
         // Load (bind) the existing PDF document.
         bookmarkEditor.BindPdf(inputPath);
 
-        // Add a bookmark titled "Foreword" that points to page 2 (pages are 1‑based).
-        // Use the correct method from PdfBookmarkEditor's surface.
+        // Add a top‑level bookmark titled "Foreword" that points to page 2.
+        // The correct method on PdfBookmarkEditor is CreateBookmarkOfPage.
         bookmarkEditor.CreateBookmarkOfPage("Foreword", 2);
 
         // Save the PDF with the new bookmark.
         bookmarkEditor.Save(outputPath);
-
-        // Release resources.
         bookmarkEditor.Close();
 
         Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");

@@ -1,9 +1,9 @@
-// Add Bookmarks to PDF Pages
+// Add Bookmarks to Specific PDF Pages
 //
-// Demonstrates how to use PdfBookmarkEditor to bind a PDF, create bookmarks for specific pages, and
-// save the updated document.
+// Demonstrates using PdfBookmarkEditor to bind a PDF, create bookmarks on pages 15 and 20, and save
+// the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -22,20 +22,19 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor does not implement IDisposable, so we instantiate it directly.
-        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
+        // PdfBookmarkEditor does not implement IDisposable in older versions, but it can be used in a using block for safety.
+        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+        {
+            // Load the PDF document.
+            bookmarkEditor.BindPdf(inputPath);
 
-        // Bind the source PDF document.
-        bookmarkEditor.BindPdf(inputPath);
+            // Create bookmarks for the specified pages (1‑based indexing).
+            bookmarkEditor.CreateBookmarkOfPage("Summary", 15);
+            bookmarkEditor.CreateBookmarkOfPage("Appendix", 20);
 
-        // Create a bookmark titled "Summary" that points to page 15.
-        bookmarkEditor.CreateBookmarkOfPage("Summary", 15);
-
-        // Create a bookmark titled "Appendix" that points to page 20.
-        bookmarkEditor.CreateBookmarkOfPage("Appendix", 20);
-
-        // Save the PDF with the new bookmarks.
-        bookmarkEditor.Save(outputPath);
+            // Save the PDF with the new bookmarks.
+            bookmarkEditor.Save(outputPath);
+        }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

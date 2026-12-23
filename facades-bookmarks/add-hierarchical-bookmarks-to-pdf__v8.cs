@@ -1,95 +1,82 @@
-// Add Hierarchical Bookmarks to PDF with PdfBookmarkEditor
+// Create Hierarchical Bookmarks with PdfBookmarkEditor
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, creating a parent bookmark whose children each
-// have two sub‑children, and saving the updated document.
+// Loads a PDF, builds a parent bookmark whose children each contain two sub‑children, and saves the
+// document with the hierarchical bookmark structure.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations;
+using System.Drawing; // for TitleColor etc. if needed
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Bind the PDF with PdfBookmarkEditor and work on the underlying Document
+        // Use PdfBookmarkEditor – its surface includes BindPdf, CreateBookmarks, Save, etc.
         using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
         {
             editor.BindPdf(inputPath);
-            Document doc = editor.Document; // underlying Document instance
 
-            // ---------- Build bookmark hierarchy using OutlineItemCollection ----------
-            // Parent bookmark (level 1)
-            OutlineItemCollection parent = new OutlineItemCollection(doc.Outlines)
+            // Build the bookmark hierarchy using the facade Bookmark class.
+            Bookmark parent = new Bookmark
             {
                 Title = "Parent Bookmark",
-                Action = new GoToAction(doc.Pages[1]), // go to first page
-                Open = true
+                PageNumber = 1,
+                Action = "GoTo",
+                // Optional visual settings:
+                // TitleColor = Color.Blue,
+                // BoldFlag = true,
+                // Open = true
             };
 
-            // ----- First child (level 2) -----
-            OutlineItemCollection child1 = new OutlineItemCollection(doc.Outlines)
-            {
-                Title = "Child 1",
-                Action = new GoToAction(doc.Pages[1]),
-                Open = true
-            };
-            // Sub‑children of Child 1 (level 3)
-            OutlineItemCollection child1Sub1 = new OutlineItemCollection(doc.Outlines)
-            {
-                Title = "Child 1 - Sub 1",
-                Action = new GoToAction(doc.Pages[1])
-            };
-            OutlineItemCollection child1Sub2 = new OutlineItemCollection(doc.Outlines)
-            {
-                Title = "Child 1 - Sub 2",
-                Action = new GoToAction(doc.Pages[1])
-            };
-            child1.Add(child1Sub1);
-            child1.Add(child1Sub2);
+            // Initialise the collection that will hold child items.
+            parent.ChildItems = new Bookmarks();
 
-            // ----- Second child (level 2) -----
-            OutlineItemCollection child2 = new OutlineItemCollection(doc.Outlines)
+            for (int i = 1; i <= 2; i++)
             {
-                Title = "Child 2",
-                Action = new GoToAction(doc.Pages[1]),
-                Open = true
-            };
-            // Sub‑children of Child 2 (level 3)
-            OutlineItemCollection child2Sub1 = new OutlineItemCollection(doc.Outlines)
-            {
-                Title = "Child 2 - Sub 1",
-                Action = new GoToAction(doc.Pages[1])
-            };
-            OutlineItemCollection child2Sub2 = new OutlineItemCollection(doc.Outlines)
-            {
-                Title = "Child 2 - Sub 2",
-                Action = new GoToAction(doc.Pages[1])
-            };
-            child2.Add(child2Sub1);
-            child2.Add(child2Sub2);
+                Bookmark child = new Bookmark
+                {
+                    Title = $"Child {i}",
+                    PageNumber = i + 1,
+                    Action = "GoTo"
+                };
+                child.ChildItems = new Bookmarks();
 
-            // Assemble the hierarchy
-            parent.Add(child1);
-            parent.Add(child2);
-            doc.Outlines.Add(parent);
+                for (int j = 1; j <= 2; j++)
+                {
+                    Bookmark subChild = new Bookmark
+                    {
+                        Title = $"Child {i} - Sub {j}",
+                        PageNumber = i + 1,
+                        Action = "GoTo"
+                    };
+                    child.ChildItems.Add(subChild);
+                }
 
-            // Save the PDF with the new bookmark hierarchy
+                parent.ChildItems.Add(child);
+            }
+
+            // Create the bookmark structure in the PDF. The overload that takes a single Bookmark
+            // will recursively add its ChildItems collection.
+            editor.CreateBookmarks(parent);
+
+            // Save the modified PDF.
             editor.Save(outputPath);
+            editor.Close();
         }
 
-        Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
+        Console.WriteLine($"PDF with bookmarks saved to '{outputPath}'.");
     }
 }

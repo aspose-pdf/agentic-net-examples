@@ -1,41 +1,38 @@
-// Add Bookmark to PDF Using PdfBookmarkEditor
+// Add Bookmark to PDF Page with PdfBookmarkEditor
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, binding it, creating a bookmark titled
-// "Methodology" on page 20, and saving the updated document.
+// Demonstrates how to load a PDF, create a bookmark titled "Methodology" on page 20, and save the
+// updated document using Aspose.Pdf.Facades.PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades; // PdfBookmarkEditor
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output_bookmarked.pdf";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Use PdfBookmarkEditor to add a bookmark
-        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
-        {
-            // Bind the PDF document
-            bookmarkEditor.BindPdf(inputPath);
+        // PdfBookmarkEditor does not implement IDisposable, so we instantiate and close manually.
+        var bookmarkEditor = new PdfBookmarkEditor();
+        bookmarkEditor.BindPdf(inputPath);
 
-            // Create a bookmark titled "Methodology" that points to page 20 (1‑based)
-            // The correct API is CreateBookmarkOfPage, not a Bookmark constructor.
-            bookmarkEditor.CreateBookmarkOfPage("Methodology", 20);
+        // Create a bookmark titled "Methodology" that points to page 20 (1‑based indexing).
+        // The facade Bookmark uses the PageNumber property, and the editor creates it via CreateBookmarkOfPage.
+        bookmarkEditor.CreateBookmarkOfPage("Methodology", 20);
 
-            // Save the modified PDF
-            bookmarkEditor.Save(outputPath);
-        }
+        // Save the updated PDF and release resources.
+        bookmarkEditor.Save(outputPath);
+        bookmarkEditor.Close();
 
         Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
     }

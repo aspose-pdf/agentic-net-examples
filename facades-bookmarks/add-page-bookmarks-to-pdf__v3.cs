@@ -1,9 +1,9 @@
-// Add Page Bookmarks to PDF with PdfBookmarkEditor
+// Add Bookmarks to Specific PDF Pages
 //
-// Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating bookmarks for pages 10‑12,
-// and saving the updated document.
+// Demonstrates how to load an existing PDF with PdfBookmarkEditor, create bookmarks for pages
+// 10‑12, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,13 +22,13 @@ class Program
             return;
         }
 
-        // Use a using block to ensure the editor is disposed properly
+        // Initialize the bookmark editor inside a using block to ensure resources are released
         using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
-            // Bind the source PDF document
+            // Bind the existing PDF document
             bookmarkEditor.BindPdf(inputPath);
 
-            // Create bookmarks for pages 10‑12 (PdfBookmarkEditor does not have AddBookmark)
+            // Create bookmarks for pages 10, 11, and 12 using the correct API method
             bookmarkEditor.CreateBookmarkOfPage("Topic X", 10);
             bookmarkEditor.CreateBookmarkOfPage("Topic Y", 11);
             bookmarkEditor.CreateBookmarkOfPage("Topic Z", 12);

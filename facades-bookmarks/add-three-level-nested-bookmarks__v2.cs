@@ -1,14 +1,14 @@
-// Add Three-Level Nested Bookmarks to PDF
+// Create Three-Level Nested Bookmarks with PdfBookmarkEditor
 //
-// Shows how to load a PDF with Aspose.Pdf, create a three‑level bookmark hierarchy (Series A →
-// Episode 1 → Scene 1.1) and save the updated document.
+// Demonstrates loading a PDF, building a three-level bookmark hierarchy (Series A → Episode 1 →
+// Scene 1.1) using PdfBookmarkEditor, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf; // Bookmark class lives in this namespace
 
 class Program
 {
@@ -19,35 +19,60 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document.
-        Document doc = new Document(inputPath);
+        // Use PdfBookmarkEditor to create a three‑level nested bookmark hierarchy
+        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+        {
+            // Load the PDF document
+            editor.BindPdf(inputPath);
 
-        // ----- Create the bookmark hierarchy -----
-        // Top‑level bookmark "Series A" pointing to page 1.
-        OutlineItemCollection seriesA = new OutlineItemCollection(doc.Outlines);
-        seriesA.Title = "Series A";
-        seriesA.Action = new GoToAction(doc.Pages[1]); // page numbers are 1‑based, pass a Page object
-        doc.Outlines.Add(seriesA);
+            // ----- Build the bookmark objects -----
+            // Top‑level bookmark (Series A)
+            Bookmark parent = new Bookmark
+            {
+                Title = "Series A",
+                PageNumber = 1,
+                Action = "GoTo",
+                Level = 1,
+                Open = true,
+                ChildItems = new Bookmarks()
+            };
 
-        // Child bookmark "Episode 1" under "Series A" pointing to page 2.
-        OutlineItemCollection episode1 = new OutlineItemCollection(doc.Outlines);
-        episode1.Title = "Episode 1";
-        episode1.Action = new GoToAction(doc.Pages[2]);
-        seriesA.Add(episode1);
+            // Child bookmark (Episode 1)
+            Bookmark child = new Bookmark
+            {
+                Title = "Episode 1",
+                PageNumber = 2,
+                Action = "GoTo",
+                Level = 2,
+                Open = true,
+                ChildItems = new Bookmarks()
+            };
 
-        // Sub‑child bookmark "Scene 1.1" under "Episode 1" pointing to page 3.
-        OutlineItemCollection scene11 = new OutlineItemCollection(doc.Outlines);
-        scene11.Title = "Scene 1.1";
-        scene11.Action = new GoToAction(doc.Pages[3]);
-        episode1.Add(scene11);
-        // ------------------------------------------
+            // Sub‑child bookmark (Scene 1.1)
+            Bookmark subChild = new Bookmark
+            {
+                Title = "Scene 1.1",
+                PageNumber = 3,
+                Action = "GoTo",
+                Level = 3,
+                Open = true
+            };
 
-        // Save the modified PDF.
-        doc.Save(outputPath);
+            // Assemble the hierarchy
+            child.ChildItems.Add(subChild);
+            parent.ChildItems.Add(child);
+
+            // Add the hierarchy to the PDF
+            editor.CreateBookmarks(parent);
+
+            // Save the updated PDF
+            editor.Save(outputPath);
+        }
+
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }
 }

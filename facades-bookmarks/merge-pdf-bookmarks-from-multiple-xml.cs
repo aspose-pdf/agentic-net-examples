@@ -1,9 +1,9 @@
 // Merge PDF Bookmarks from Multiple XML Files
 //
-// Shows how to bind a PDF, import bookmark structures from two XML files, and save the combined
-// bookmark hierarchy using PdfBookmarkEditor.
+// Shows how to bind a PDF, import bookmarks from two XML batches using PdfBookmarkEditor, and save
+// the resulting PDF with merged bookmarks.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,15 +13,15 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf  = "input.pdf";
-        const string outputPdf = "output.pdf";
+        const string pdfPath = "input.pdf";
+        const string outputPath = "output.pdf";
         const string batch1Xml = "batch1.xml";
         const string batch2Xml = "batch2.xml";
 
         // Verify required files exist
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
         if (!File.Exists(batch1Xml))
@@ -35,28 +35,21 @@ class Program
             return;
         }
 
-        try
-        {
-            // PdfBookmarkEditor does not implement IDisposable, so a plain instance is sufficient
-            PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
+        // PdfBookmarkEditor does not implement IDisposable, so no using block is needed
+        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-            // Bind the source PDF document
-            bookmarkEditor.BindPdf(inputPdf);
+        // Bind the source PDF document
+        bookmarkEditor.BindPdf(pdfPath);
 
-            // Import the first batch of bookmarks (XML format)
-            bookmarkEditor.ImportBookmarksWithXML(batch1Xml);
+        // Import bookmarks from the first XML batch
+        bookmarkEditor.ImportBookmarksWithXML(batch1Xml);
 
-            // Import the second batch of bookmarks (will be appended)
-            bookmarkEditor.ImportBookmarksWithXML(batch2Xml);
+        // Import additional bookmarks from the second XML batch
+        bookmarkEditor.ImportBookmarksWithXML(batch2Xml);
 
-            // Save the PDF with the combined bookmark structure
-            bookmarkEditor.Save(outputPdf);
+        // Save the PDF with the merged bookmarks
+        bookmarkEditor.Save(outputPath);
 
-            Console.WriteLine($"Bookmarks merged and saved to '{outputPdf}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Bookmarks merged and saved to '{outputPath}'.");
     }
 }

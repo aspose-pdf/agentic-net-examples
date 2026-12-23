@@ -1,9 +1,9 @@
 // Add Bookmark to Last Page of PDF
 //
-// Shows how to load a PDF, determine its last page, create a "References" bookmark on that page
-// using PdfBookmarkEditor, and save the modified document.
+// Demonstrates how to load a PDF, determine its last page, and add a "References" bookmark pointing
+// to that page using Aspose.Pdf's PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_with_bookmark.pdf";
+        const string outputPath = "output_bookmarked.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,26 +23,31 @@ class Program
             return;
         }
 
-        // Determine the last page number (1‑based indexing)
+        // Determine the last page number (Aspose.Pdf uses 1‑based indexing)
         int lastPageNumber;
-        using (Document doc = new Document(inputPath))
+        using (var doc = new Document(inputPath))
         {
             lastPageNumber = doc.Pages.Count;
         }
 
-        // Create the bookmark editor, bind the PDF, add the bookmark, and save.
-        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+        // Bind the PDF to the bookmark editor (PdfBookmarkEditor does NOT implement IDisposable)
+        var editor = new PdfBookmarkEditor();
+        editor.BindPdf(inputPath);
+
+        // Create a single bookmark that points to the last page
+        var bookmark = new Bookmark
         {
-            bookmarkEditor.BindPdf(inputPath);
+            Title = "References",
+            PageNumber = lastPageNumber,
+            Action = "GoTo" // required action string for a page‑go‑to bookmark
+        };
 
-            // Create a bookmark titled "References" that points to the last page.
-            bookmarkEditor.CreateBookmarkOfPage("References", lastPageNumber);
+        // Add the bookmark – use CreateBookmarks(Bookmark) (there is no AddBookmark method)
+        editor.CreateBookmarks(bookmark);
 
-            // Save the modified PDF.
-            bookmarkEditor.Save(outputPath);
-            // Optional: close the editor (Dispose will also close).
-            bookmarkEditor.Close();
-        }
+        // Save the modified PDF and close the editor
+        editor.Save(outputPath);
+        editor.Close();
 
         Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
     }

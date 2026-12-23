@@ -1,12 +1,13 @@
-// Create Italic Bookmarks for All PDF Pages
+// Add Italic Bookmarks to All PDF Pages
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, building a root bookmark styled in italic and
-// adding a child bookmark for each page, then saving the updated document.
+// Demonstrates how to use PdfBookmarkEditor to create italic‑styled bookmarks for each page of a
+// PDF and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -23,40 +24,35 @@ class Program
             return;
         }
 
-        // Determine the number of pages in the PDF
         int pageCount;
+        // Obtain the number of pages using Document (wrapped in using)
         using (Document doc = new Document(inputPath))
         {
             pageCount = doc.Pages.Count;
         }
 
-        // Build a root bookmark that will contain a child bookmark for each page.
-        Bookmark rootBookmark = new Bookmark
+        // Use PdfBookmarkEditor to add italic bookmarks for each page
+        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
-            Title = "Pages",
-            ItalicFlag = true,
-            Action = "GoTo",
-            PageNumber = 1 // any existing page can be used for the root
-        };
+            // Bind the PDF file (can also bind a Document instance)
+            bookmarkEditor.BindPdf(inputPath);
 
-        // Add a child bookmark for every page.
-        for (int i = 0; i < pageCount; i++)
-        {
-            Bookmark child = new Bookmark
+            for (int i = 1; i <= pageCount; i++)
             {
-                Title = $"Page {i + 1}",
-                PageNumber = i + 1,
-                ItalicFlag = true,
-                Action = "GoTo"
-            };
-            rootBookmark.ChildItems.Add(child);
-        }
+                // Create a Bookmark object, set its properties and the Italic flag
+                Bookmark bm = new Bookmark();
+                bm.Title = $"Page {i}";
+                bm.PageNumber = i;
+                bm.ItalicFlag = true;               // make the title italic
+                bm.BoldFlag = false;                // optional – ensure not bold
+                bm.Open = true;                     // optional – expanded in the outline pane
+                // Add the bookmark to the PDF via CreateBookmarks overload that accepts a single Bookmark
+                bookmarkEditor.CreateBookmarks(bm);
+            }
 
-        // Bind the PDF and create the bookmarks.
-        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
-        bookmarkEditor.BindPdf(inputPath);
-        bookmarkEditor.CreateBookmarks(rootBookmark);
-        bookmarkEditor.Save(outputPath);
+            // Save the modified PDF
+            bookmarkEditor.Save(outputPath);
+        }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

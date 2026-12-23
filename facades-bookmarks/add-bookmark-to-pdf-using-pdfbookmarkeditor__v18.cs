@@ -1,21 +1,20 @@
 // Add Bookmark to PDF Using PdfBookmarkEditor
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark titled "Introduction" on
+// Demonstrates loading a PDF with PdfBookmarkEditor, adding a bookmark titled "Introduction" on
 // page 5, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output_bookmarked.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,30 +22,29 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor does not implement IDisposable, so we instantiate it directly.
-        PdfBookmarkEditor editor = new PdfBookmarkEditor();
-
-        // Bind the existing PDF file to the editor.
-        editor.BindPdf(inputPath);
-
-        // Create a bookmark that points to page 5.
-        Bookmark intro = new Bookmark
+        try
         {
-            Title = "Introduction",
-            PageNumber = 5,
-            // The Action property must be a string; "GoTo" tells the viewer to navigate to the page.
-            Action = "GoTo"
-        };
+            // PdfBookmarkEditor does NOT implement IDisposable, so we use a plain instance.
+            PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-        // Add the bookmark to the document using the correct method.
-        editor.CreateBookmarks(intro);
+            // Bind the existing PDF document.
+            bookmarkEditor.BindPdf(inputPath);
 
-        // Save the modified PDF with the new bookmark.
-        editor.Save(outputPath);
+            // Create a bookmark titled "Introduction" that points to page 5 (1‑based indexing).
+            // The facade provides CreateBookmarkOfPage for this purpose.
+            bookmarkEditor.CreateBookmarkOfPage("Introduction", 5);
 
-        // Release any resources held by the editor.
-        editor.Close();
+            // Save the modified PDF.
+            bookmarkEditor.Save(outputPath);
 
-        Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
+            // Close the editor (optional but recommended).
+            bookmarkEditor.Close();
+
+            Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

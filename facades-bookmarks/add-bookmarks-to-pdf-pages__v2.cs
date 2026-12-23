@@ -1,21 +1,20 @@
-// Add Bookmarks to PDF Pages Using PdfBookmarkEditor
+// Add Bookmarks to Specific PDF Pages
 //
-// Shows how to load a PDF with PdfBookmarkEditor, create bookmarks for pages 9‑11, and save the
-// updated file.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating bookmarks for pages 9‑11 with custom
+// titles, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf; // Bookmark class lives in the core namespace
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,24 +22,19 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor must be disposed (or used in a using block).
-        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+        // PdfBookmarkEditor implements IDisposable, so wrap it in a using block.
+        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
-            // Bind the source PDF.
-            editor.BindPdf(inputPath);
+            // Load the PDF document.
+            bookmarkEditor.BindPdf(inputPath);
 
-            // Create three bookmark objects – one for each page.
-            Bookmark bm1 = new Bookmark { Title = "Chapter I",   PageNumber = 9,  Action = "GoTo" };
-            Bookmark bm2 = new Bookmark { Title = "Chapter II",  PageNumber = 10, Action = "GoTo" };
-            Bookmark bm3 = new Bookmark { Title = "Chapter III", PageNumber = 11, Action = "GoTo" };
+            // Create bookmarks for pages 9, 10, and 11 with the specified titles.
+            bookmarkEditor.CreateBookmarkOfPage("Chapter I",   9);
+            bookmarkEditor.CreateBookmarkOfPage("Chapter II", 10);
+            bookmarkEditor.CreateBookmarkOfPage("Chapter III",11);
 
-            // Add the bookmarks to the document.  The facade API uses CreateBookmarks(Bookmark).
-            editor.CreateBookmarks(bm1);
-            editor.CreateBookmarks(bm2);
-            editor.CreateBookmarks(bm3);
-
-            // Save the updated PDF.
-            editor.Save(outputPath);
+            // Save the modified PDF with the new bookmarks.
+            bookmarkEditor.Save(outputPath);
         }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");

@@ -1,14 +1,13 @@
-// Add Green Italic Bookmarks to Each PDF Page
+// Add Page Bookmarks with Green Italic Style to PDF
 //
-// Shows how to load a PDF, create a bookmark for every page with green color and italic style using
-// PdfBookmarkEditor, and save the updated file.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark for each page using a
+// green color and italic style, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // retained for other potential System.Drawing types
-using Aspose.Pdf;
+using System.Drawing; // for Color
 using Aspose.Pdf.Facades;
 
 class Program
@@ -24,35 +23,17 @@ class Program
             return;
         }
 
-        // Determine the number of pages in the source PDF.
-        int pageCount;
-        using (Document doc = new Document(inputPath))
-        {
-            pageCount = doc.Pages.Count; // Aspose.Pdf uses 1‑based indexing
-        }
-
-        // Create a PdfBookmarkEditor, bind the PDF, add bookmarks, and save.
+        // PdfBookmarkEditor implements IDisposable, so wrap it in a using block
         using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
-            // Bind the existing PDF file.
+            // Bind the source PDF
             bookmarkEditor.BindPdf(inputPath);
 
-            // Create a bookmark for each page with green color and italic style.
-            for (int i = 1; i <= pageCount; i++)
-            {
-                Bookmark bm = new Bookmark();
-                bm.Title = $"Page {i}";
-                bm.PageNumber = i;
-                // Fully qualify the System.Drawing.Color to avoid ambiguity with Aspose.Pdf.Color
-                bm.TitleColor = System.Drawing.Color.FromArgb(0, 255, 0); // pure green
-                bm.ItalicFlag = true;   // italic style
-                bm.BoldFlag = false;    // not bold
+            // Create a bookmark for each page with green color and italic style
+            // CreateBookmarks(Color, bool boldFlag, bool italicFlag) creates page‑wise bookmarks.
+            bookmarkEditor.CreateBookmarks(Color.Green, false, true);
 
-                // Add the bookmark to the editor.
-                bookmarkEditor.CreateBookmarks(bm);
-            }
-
-            // Save the PDF with the new bookmarks.
+            // Save the PDF with the new bookmarks
             bookmarkEditor.Save(outputPath);
         }
 

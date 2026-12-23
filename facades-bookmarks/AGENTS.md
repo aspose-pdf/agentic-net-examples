@@ -8,7 +8,7 @@ parent: ../agents.md
 
 # AGENTS - facades-bookmarks
 
-> **Facades bookmarks** in PDF using C# / .NET -- **177** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades bookmarks** in PDF using C# / .NET -- **177** verified, compile-tested examples for **Aspose.PDF for .NET** 26.12.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 ## Persona
 
@@ -23,19 +23,18 @@ See the root [agents.md](../agents.md) for repository-wide conventions and bound
 
 ## Required Namespaces
 
-- `using Aspose.Pdf.Facades;` (163/177 files) ← category-specific
-- `using Aspose.Pdf;` (98/177 files) ← category-specific
-- `using Aspose.Pdf.Annotations;` (13/177 files)
+- `using Aspose.Pdf.Facades;` (166/177 files) ← category-specific
+- `using Aspose.Pdf;` (84/177 files)
+- `using Aspose.Pdf.Annotations;` (9/177 files)
 - `using Aspose.Pdf.Text;` (1/177 files)
 - `using System;` (177/177 files)
-- `using System.IO;` (176/177 files)
-- `using System.Drawing;` (32/177 files)
-- `using System.Collections.Generic;` (9/177 files)
-- `using System.Xml;` (4/177 files)
-- `using System.Xml.Linq;` (4/177 files)
+- `using System.IO;` (177/177 files)
+- `using System.Drawing;` (34/177 files)
+- `using System.Collections.Generic;` (10/177 files)
+- `using System.Xml.Linq;` (7/177 files)
 - `using System.Text.Json;` (3/177 files)
-- `using System.Linq;` (2/177 files)
 - `using System.Data;` (1/177 files)
+- `using System.Linq;` (1/177 files)
 - `using System.Text;` (1/177 files)
 - `using System.Text.RegularExpressions;` (1/177 files)
 
@@ -54,36 +53,36 @@ tool.Save("output.pdf");
 
 | File | Title | Key APIs | Description |
 |------|-------|----------|-------------|
-| [add-black-page-bookmarks-to-pdf](./add-black-page-bookmarks-to-pdf.cs) | Add Black Page Bookmarks to PDF with PdfBookmarkEditor | `PdfBookmarkEditor`, `PdfFileInfo`, `Bookmark` | Demonstrates how to load a PDF, create a black‑colored top‑level bookmark for each page, and save... |
-| [add-blue-bold-bookmarks-to-all-pdf-pages](./add-blue-bold-bookmarks-to-all-pdf-pages.cs) | Add Blue Bold Bookmarks to All PDF Pages | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Loads a PDF, iterates through each page, creates a blue, bold bookmark for every page using PdfBo... |
-| [add-blue-bold-bookmarks-to-pdf-pages](./add-blue-bold-bookmarks-to-pdf-pages.cs) | Add Blue Bold Bookmarks to Each PDF Page | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Demonstrates how to load a PDF with PdfBookmarkEditor, create a blue, bold top-level bookmark for... |
-| [add-bold-bookmarks-to-all-pdf-pages](./add-bold-bookmarks-to-all-pdf-pages.cs) | Add Bold Bookmarks to All PDF Pages | `PdfBookmarkEditor`, `BindPdf`, `DeleteBookmarks` | Demonstrates loading a PDF with PdfBookmarkEditor, clearing existing bookmarks, creating a bold‑s... |
-| [add-bold-bookmarks-to-all-pdf-pages__v2](./add-bold-bookmarks-to-all-pdf-pages__v2.cs) | Add Bold Bookmarks to All PDF Pages | `Document`, `PdfBookmarkEditor`, `Bookmark` | Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating a bold bookmark for each pa... |
-| [add-bold-italic-bookmarks-to-all-pdf-pages](./add-bold-italic-bookmarks-to-all-pdf-pages.cs) | Add Bold and Italic Bookmarks to All PDF Pages | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Demonstrates how to bind a PDF with PdfBookmarkEditor, generate a bookmark for each page using bo... |
-| [add-bold-italic-bookmarks-to-all-pdf-pages__v2](./add-bold-italic-bookmarks-to-all-pdf-pages__v2.cs) | Add Bold and Italic Bookmarks to All PDF Pages | `Document`, `Bookmark`, `PdfBookmarkEditor` | Demonstrates using PdfBookmarkEditor to bind a PDF, create a bold and italic bookmark for each pa... |
-| [add-bookmark-to-last-page](./add-bookmark-to-last-page.cs) | Add Bookmark to Last Page Using PdfBookmarkEditor | `Document`, `PdfBookmarkEditor`, `BindPdf` | Demonstrates loading a PDF, obtaining its page count, and adding a bookmark titled "End" on the f... |
-| [add-bookmark-to-last-page__v2](./add-bookmark-to-last-page__v2.cs) | Add Bookmark to Last Page of PDF | `Document`, `PdfBookmarkEditor`, `BindPdf` | Shows how to load a PDF, determine its last page, create a "References" bookmark on that page usi... |
-| [add-bookmark-to-last-page__v3](./add-bookmark-to-last-page__v3.cs) | Add Bookmark to Last Page of PDF | `Document`, `PdfBookmarkEditor`, `BindPdf` | Shows how to load a PDF, find its last page, create a bookmark named "Index" that points to that ... |
-| [add-bookmark-to-pdf-page__v2](./add-bookmark-to-pdf-page__v2.cs) | Add Bookmark to PDF Page Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark titled "Details" on page 9... |
-| [add-bookmark-to-pdf-page__v3](./add-bookmark-to-pdf-page__v3.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading an existing PDF, creating a top‑level bookmark titled "Editor Note" on page ... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor](./add-bookmark-to-pdf-using-pdfbookmarkeditor.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF, adding a bookmark titled "Chapter 1" on page 5, and saving the update... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v10](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v10.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Shows how to load a PDF with PdfBookmarkEditor, create a bookmark titled "Acknowledgements" on pa... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v11](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v11.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark titled "Overview" on page ... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v12](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v12.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF with PdfBookmarkEditor, adding a bookmark titled "Analysis" on page 14... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v13](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v13.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Shows how to load a PDF, bind it to PdfBookmarkEditor, create a bookmark titled "Editor Note" on ... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v14](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v14.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Shows how to bind an existing PDF, create a bookmark titled "Editor Reference" on page 13, and sa... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v15](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v15.cs) | Add a Bookmark to a PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF with PdfBookmarkEditor, adding a "Foreword" bookmark on page 2, and sa... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v16](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v16.cs) | Add a Bookmark to a PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a top‑level bookmark titled "Postscri... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v17](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v17.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark titled "Dedication" on the... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v18](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v18.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark titled "Introduction" on p... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v19](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v19.cs) | Add a Bookmark to a PDF using PdfBookmarkEditor | `PdfBookmarkEditor`, `Bookmark`, `BindPdf` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a "Conclusion" bookmark on page 15, a... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v2](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v2.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF with PdfBookmarkEditor, adding a bookmark titled "Appendix" on page 10... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v20](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v20.cs) | Add a Bookmark to a PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Demonstrates loading a PDF with PdfBookmarkEditor, preserving existing bookmarks, adding a new bo... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v3](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v3.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Shows how to load an existing PDF, create a "Cover" bookmark on the first page with PdfBookmarkEd... |
+| [add-black-page-bookmarks-to-pdf](./add-black-page-bookmarks-to-pdf.cs) | Add Black Bookmarks to Each PDF Page | `Document`, `PdfBookmarkEditor`, `Bookmark` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a regular black-colored bookmark for ... |
+| [add-blue-bold-bookmarks-to-all-pdf-pages](./add-blue-bold-bookmarks-to-all-pdf-pages.cs) | Add Blue Bold Bookmarks to All PDF Pages | `Document`, `PdfBookmarkEditor`, `BindPdf` | Demonstrates loading a PDF, binding a PdfBookmarkEditor, creating blue bold bookmarks for every p... |
+| [add-blue-bold-bookmarks-to-pdf-pages](./add-blue-bold-bookmarks-to-pdf-pages.cs) | Add Blue Bold Bookmarks to Each PDF Page | `Document`, `PdfBookmarkEditor`, `Bookmark` | Demonstrates loading a PDF, using PdfBookmarkEditor to create a blue, bold bookmark for every pag... |
+| [add-bold-bookmarks-to-all-pdf-pages](./add-bold-bookmarks-to-all-pdf-pages.cs) | Add Bold Bookmarks to All PDF Pages | `Document`, `PdfBookmarkEditor`, `Bookmark` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bold bookmark for each page, and sa... |
+| [add-bold-bookmarks-to-all-pdf-pages__v2](./add-bold-bookmarks-to-all-pdf-pages__v2.cs) | Add Bold Bookmarks to All PDF Pages | `BindPdf`, `CreateBookmarks`, `Save` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bold bookmark for each page, and sa... |
+| [add-bold-italic-bookmarks-to-all-pdf-pages](./add-bold-italic-bookmarks-to-all-pdf-pages.cs) | Add Bold and Italic Bookmarks to All PDF Pages | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Loads an existing PDF, creates a bookmark for each page with both bold and italic styling, and sa... |
+| [add-bold-italic-bookmarks-to-all-pdf-pages__v2](./add-bold-italic-bookmarks-to-all-pdf-pages__v2.cs) | Add Bold and Italic Bookmarks to All PDF Pages | `Document`, `PdfBookmarkEditor`, `Bookmark` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bold and italic bookmark for each p... |
+| [add-bookmark-to-last-page](./add-bookmark-to-last-page.cs) | Add Bookmark to Last Page of PDF | `Document`, `PdfBookmarkEditor`, `Count` | Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating a bookmark named "End" on t... |
+| [add-bookmark-to-last-page__v2](./add-bookmark-to-last-page__v2.cs) | Add Bookmark to Last Page of PDF | `Document`, `BindPdf`, `CreateBookmarks` | Demonstrates how to load a PDF, determine its last page, and add a "References" bookmark pointing... |
+| [add-bookmark-to-last-page__v3](./add-bookmark-to-last-page__v3.cs) | Add Bookmark to Last Page of PDF | `Document`, `PdfBookmarkEditor`, `Bookmark` | Shows how to load a PDF with PdfBookmarkEditor, create a bookmark titled "Index" that points to t... |
+| [add-bookmark-to-pdf-page__v2](./add-bookmark-to-pdf-page__v2.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a "Details" bookmark on page 9, and s... |
+| [add-bookmark-to-pdf-page__v3](./add-bookmark-to-pdf-page__v3.cs) | Add Bookmark to PDF Page Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates how to load a PDF, bind it with PdfBookmarkEditor, create a bookmark titled "Editor ... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor](./add-bookmark-to-pdf-using-pdfbookmarkeditor.cs) | Add Bookmark to PDF Page with PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF, creating a bookmark titled "Chapter 1" on page 5 using PdfBookmarkEdi... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v10](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v10.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates how to load an existing PDF, create a bookmark titled "Acknowledgements" on page thr... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v11](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v11.cs) | Add a Bookmark to a PDF using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark titled "Overview" on page ... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v12](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v12.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark titled "Analysis" on page ... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v13](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v13.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Shows how to load an existing PDF, bind it with PdfBookmarkEditor, create a bookmark titled "Edit... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v14](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v14.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Shows how to load a PDF, bind it with PdfBookmarkEditor, create a bookmark titled "Editor Referen... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v15](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v15.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates how to load an existing PDF, create a top‑level bookmark titled "Foreword" on page 2... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v16](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v16.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF with PdfBookmarkEditor, adding a bookmark titled "Postscript" on page ... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v17](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v17.cs) | Add a Bookmark to a PDF using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Shows how to load a PDF, create a "Dedication" bookmark on page 1, and save the file using Aspose... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v18](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v18.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF with PdfBookmarkEditor, adding a bookmark titled "Introduction" on pag... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v19](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v19.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark titled "Conclusion" on pag... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v2](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v2.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Demonstrates loading an existing PDF, creating a bookmark titled "Appendix" on page 10 with PdfBo... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v20](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v20.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark tree, adding a bookmark ti... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v3](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v3.cs) | Add a Cover Bookmark to a PDF using PdfBookmarkEditor | `PdfBookmarkEditor`, `Bookmark`, `BindPdf` | Shows how to load a PDF with PdfBookmarkEditor, create a bookmark titled "Cover" on the first pag... |
 | [add-bookmark-to-pdf-using-pdfbookmarkeditor__v4](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v4.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarks` | Demonstrates loading a PDF with PdfBookmarkEditor, creating a "Summary" bookmark on page 8, and s... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v5](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v5.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading an existing PDF with PdfBookmarkEditor, creating a bookmark titled "Details"... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v5](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v5.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Shows how to load an existing PDF, create a bookmark titled "Details" on page 15 with PdfBookmark... |
 | [add-bookmark-to-pdf-using-pdfbookmarkeditor__v6](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v6.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Demonstrates loading an existing PDF, creating a bookmark titled "Editor Bookmark" on page 7, and... |
-| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v7](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v7.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `PdfBookmarkEditor`, `BindPdf`, `CreateBookmarkOfPage` | Shows how to load a PDF, bind it with PdfBookmarkEditor, create a bookmark titled "Editor Section... |
+| [add-bookmark-to-pdf-using-pdfbookmarkeditor__v7](./add-bookmark-to-pdf-using-pdfbookmarkeditor__v7.cs) | Add Bookmark to PDF Using PdfBookmarkEditor | `Document`, `PdfBookmarkEditor`, `BindPdf` | Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating a bookmark titled "Editor S... |
 | ... | | | *and 147 more files* |
 
 ## Category Statistics
@@ -129,5 +128,5 @@ tool.Save("output.pdf");
 - Review code examples in this folder for facades-bookmarks patterns
 
 <!-- AUTOGENERATED:START -->
-Updated: 2026-11-27 | Run: `20261127_044947_4ffd01`
+Updated: 2026-12-22 | Run: `20261222_203807_f23c37`
 <!-- AUTOGENERATED:END -->

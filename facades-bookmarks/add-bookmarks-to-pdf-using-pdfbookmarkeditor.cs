@@ -1,13 +1,12 @@
-// Add Bookmarks to PDF Using PdfBookmarkEditor
+// Add Hierarchical Bookmarks to PDF
 //
-// Demonstrates how to bind an existing PDF, create a hierarchical bookmark (Chapter 10 with Section
-// 10.1) using PdfBookmarkEditor, and save the updated document.
+// Shows how to load a PDF, create a top‑level bookmark with a child bookmark, and save the updated
+// document using Aspose.Pdf.Facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -19,37 +18,38 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Use PdfBookmarkEditor (Facades) to create bookmarks – PdfContentEditor has no AddBookmark method.
-        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+        // Use PdfBookmarkEditor to manipulate bookmarks (PdfContentEditor has no AddBookmark).
+        using (var bookmarkEditor = new PdfBookmarkEditor())
         {
-            // Bind the source PDF.
             bookmarkEditor.BindPdf(inputPath);
 
-            // Build the bookmark hierarchy.
-            Bookmark parent = new Bookmark
+            // Create the top‑level bookmark "Chapter 10" on page 11.
+            var chapter = new Bookmark
             {
                 Title = "Chapter 10",
                 PageNumber = 11,
                 Level = 1
             };
 
-            Bookmark child = new Bookmark
+            // Create the child bookmark "Section 10.1" on page 12.
+            var section = new Bookmark
             {
                 Title = "Section 10.1",
                 PageNumber = 12,
                 Level = 2
             };
 
-            parent.ChildItems.Add(child);
+            // Build the hierarchy.
+            chapter.ChildItems.Add(section);
 
-            // Create the bookmarks in the document.
-            bookmarkEditor.CreateBookmarks(parent);
+            // Add the bookmark tree to the PDF.
+            bookmarkEditor.CreateBookmarks(chapter);
 
-            // Save the modified PDF.
+            // Save the updated PDF.
             bookmarkEditor.Save(outputPath);
         }
 

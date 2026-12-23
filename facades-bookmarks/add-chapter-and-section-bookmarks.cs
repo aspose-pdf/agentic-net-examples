@@ -1,14 +1,14 @@
-// Add Chapter and Section Bookmarks to PDF
+// Add Hierarchical Bookmarks to PDF Using PdfBookmarkEditor
 //
-// Demonstrates loading a PDF, creating a parent bookmark for Chapter 7 and child bookmarks for
-// Sections 7.1 and 7.2, then saving the updated document.
+// Shows how to load a PDF, create a parent bookmark with child section bookmarks, and save the
+// updated file using Aspose.Pdf.Facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;
+using System.Drawing;
 
 class Program
 {
@@ -23,42 +23,47 @@ class Program
             return;
         }
 
-        // Load the PDF document (IDisposable, so wrap in using)
-        using (Document doc = new Document(inputPath))
+        // Bind the PDF to the bookmark editor (facade API)
+        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
         {
-            // ------------------------------------------------------------
-            // Create a parent bookmark (outline) for "Chapter 7" on page 15
-            // ------------------------------------------------------------
-            OutlineItemCollection chapter = new OutlineItemCollection(doc.Outlines)
+            editor.BindPdf(inputPath);
+
+            // Parent bookmark – Chapter 7 on page 15
+            Bookmark parent = new Bookmark
             {
-                Title = "Chapter 7",
-                Action = new GoToAction(doc.Pages[15]) // Pages are 1‑based
+                Title      = "Chapter 7",
+                PageNumber = 15,
+                Action     = "GoTo",   // facade expects a string action name
+                Level      = 0
             };
 
-            // Add the parent bookmark to the document outline collection
-            doc.Outlines.Add(chapter);
-
-            // ------------------------------------------------------------
-            // Create child bookmarks under the parent
-            // ------------------------------------------------------------
-            // NOTE: child items are also created with the *root* OutlineCollection (doc.Outlines)
-            // and then added to the parent via chapter.Add(child).
-            OutlineItemCollection section71 = new OutlineItemCollection(doc.Outlines)
+            // Child bookmark – Section 7.1 on page 16
+            Bookmark child1 = new Bookmark
             {
-                Title = "Section 7.1",
-                Action = new GoToAction(doc.Pages[16])
+                Title      = "Section 7.1",
+                PageNumber = 16,
+                Action     = "GoTo",
+                Level      = 1
             };
-            chapter.Add(section71);
 
-            OutlineItemCollection section72 = new OutlineItemCollection(doc.Outlines)
+            // Child bookmark – Section 7.2 on page 17
+            Bookmark child2 = new Bookmark
             {
-                Title = "Section 7.2",
-                Action = new GoToAction(doc.Pages[17])
+                Title      = "Section 7.2",
+                PageNumber = 17,
+                Action     = "GoTo",
+                Level      = 1
             };
-            chapter.Add(section72);
+
+            // Attach children to the parent (facade uses ChildItems collection)
+            parent.ChildItems.Add(child1);
+            parent.ChildItems.Add(child2);
+
+            // Create the bookmark hierarchy in the PDF
+            editor.CreateBookmarks(parent);
 
             // Save the modified PDF
-            doc.Save(outputPath);
+            editor.Save(outputPath);
         }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");

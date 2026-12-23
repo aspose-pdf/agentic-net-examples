@@ -1,15 +1,14 @@
-// Extract PDF Bookmarks to XML Report
+// Extract PDF Bookmarks and Export to XML
 //
-// Shows how to bind a PDF with PdfBookmarkEditor, extract its bookmarks, and generate an XML file
-// that lists each bookmark's title and page number.
+// Shows how to bind a PDF with PdfBookmarkEditor, extract its bookmarks, and generate an XML report
+// containing each bookmark's title and page number.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Xml.Linq;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Facades; // Bookmark and Bookmarks are in this namespace
 
 class Program
 {
@@ -24,48 +23,50 @@ class Program
             return;
         }
 
-        // Bind the PDF and extract its bookmarks using the facade API
+        // PdfBookmarkEditor implements IDisposable, so we ensure proper cleanup.
         using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
+            // Bind the PDF document to the editor.
             bookmarkEditor.BindPdf(inputPdf);
-            // ExtractBookmarks returns a *Bookmarks* collection, not an array
-            Bookmarks rootBookmarks = bookmarkEditor.ExtractBookmarks();
 
-            // Build XML document with bookmark titles and page numbers
-            XDocument xmlDoc = new XDocument(new XElement("Bookmarks"));
-            ProcessBookmarks(rootBookmarks, xmlDoc.Root);
-            xmlDoc.Save(outputXml);
+            // Extract the collection of bookmarks.
+            var bookmarks = bookmarkEditor.ExtractBookmarks();
 
-            // Save/close the editor (optional, but good practice)
-            bookmarkEditor.Save(inputPdf); // no changes to PDF, just to close the stream
-            bookmarkEditor.Close();
+            // Create the root XML element.
+            XElement root = new XElement("Bookmarks");
+
+            // Process each top‑level bookmark recursively.
+            foreach (var bm in bookmarks)
+            {
+                ProcessBookmark(bm, root);
+            }
+
+            // Save the XML report.
+            XDocument doc = new XDocument(root);
+            doc.Save(outputXml);
+            Console.WriteLine($"Bookmark report saved to '{outputXml}'.");
         }
-
-        Console.WriteLine($"Bookmark report saved to '{outputXml}'.");
     }
 
-    // Recursively adds bookmarks (and their children) to the XML tree
-    static void ProcessBookmarks(Bookmarks bookmarks, XElement parentElement)
+    // Recursively converts a bookmark and its children into XML elements.
+    static void ProcessBookmark(Aspose.Pdf.Facades.Bookmark bm, XElement parentXml)
     {
-        if (bookmarks == null) return;
+        // In the Facade model the page number is stored in the PageNumber property.
+        int pageNumber = bm.PageNumber;
 
-        foreach (Bookmark bm in bookmarks)
+        XElement bmElement = new XElement("Bookmark",
+            new XAttribute("Title", bm.Title ?? string.Empty),
+            new XAttribute("Page", pageNumber > 0 ? pageNumber.ToString() : "Unknown")
+        );
+
+        parentXml.Add(bmElement);
+
+        // Recurse into child bookmarks, if any.
+        if (bm.ChildItems != null && bm.ChildItems.Count > 0)
         {
-            // In the facade model the page number is exposed via PageNumber
-            int pageNumber = bm.PageNumber;
-
-            XElement bookmarkElement = new XElement(
-                "Bookmark",
-                new XAttribute("Title", bm.Title ?? string.Empty),
-                new XAttribute("Page", pageNumber)
-            );
-
-            parentElement.Add(bookmarkElement);
-
-            // Child bookmarks are accessed through the ChildItems collection
-            if (bm.ChildItems != null && bm.ChildItems.Count > 0)
+            foreach (var child in bm.ChildItems)
             {
-                ProcessBookmarks(bm.ChildItems, bookmarkElement);
+                ProcessBookmark(child, bmElement);
             }
         }
     }

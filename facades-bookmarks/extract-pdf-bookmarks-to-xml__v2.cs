@@ -1,14 +1,14 @@
-// Extract PDF Bookmarks to XML
+// Extract PDF Bookmarks to XML with PdfBookmarkEditor
 //
-// Shows how to bind a PDF with PdfBookmarkEditor, extract its bookmarks, and write each bookmark's
-// title and page number into an XML file.
+// Shows how to bind a PDF using PdfBookmarkEditor, extract its bookmarks, and generate an XML file
+// containing each bookmark's title and page number.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using System.Xml;
+using System.Xml.Linq;
 
 class Program
 {
@@ -23,45 +23,42 @@ class Program
             return;
         }
 
-        try
+        // PdfBookmarkEditor does NOT implement IDisposable, so we do not use a using block.
+        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
+        bookmarkEditor.BindPdf(inputPdfPath);
+
+        // Extract the bookmarks (returns a Bookmarks collection).
+        Bookmarks bookmarks = bookmarkEditor.ExtractBookmarks();
+
+        // Prepare the XML document.
+        XDocument xmlDoc = new XDocument(new XElement("Bookmarks"));
+
+        // Recursive processing of the Facade bookmark model.
+        void ProcessBookmarkCollection(Bookmarks collection, XElement parentElement)
         {
-            // Bind the PDF to the bookmark editor (facade model)
-            using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+            foreach (Bookmark bm in collection)
             {
-                bookmarkEditor.BindPdf(inputPdfPath);
+                // Create an XML element for the current bookmark.
+                XElement bmElement = new XElement(
+                    "Bookmark",
+                    new XAttribute("Title", bm.Title ?? string.Empty),
+                    new XAttribute("PageNumber", bm.PageNumber)
+                );
 
-                // Extract the collection of bookmarks – the facade model returns a "Bookmarks" collection
-                Bookmarks bookmarks = bookmarkEditor.ExtractBookmarks();
+                parentElement.Add(bmElement);
 
-                // Create an XML file with title and page number for each bookmark
-                XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
-                using (XmlWriter writer = XmlWriter.Create(outputXmlPath, settings))
+                // Process child bookmarks, if any (ChildItems is the correct property).
+                if (bm.ChildItems != null && bm.ChildItems.Count > 0)
                 {
-                    writer.WriteStartDocument();
-                    writer.WriteStartElement("Bookmarks");
-
-                    foreach (Bookmark bm in bookmarks)
-                    {
-                        writer.WriteStartElement("Bookmark");
-                        writer.WriteAttributeString("Title", bm.Title ?? string.Empty);
-                        // In the facade model the page number is exposed via the PageNumber property
-                        writer.WriteAttributeString("PageNumber", bm.PageNumber.ToString());
-                        writer.WriteEndElement(); // Bookmark
-                    }
-
-                    writer.WriteEndElement(); // Bookmarks
-                    writer.WriteEndDocument();
+                    ProcessBookmarkCollection(bm.ChildItems, bmElement);
                 }
-
-                // No modifications are made to the PDF, but we close the editor to release resources
-                bookmarkEditor.Close();
             }
+        }
 
-            Console.WriteLine($"Bookmarks extracted to '{outputXmlPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        ProcessBookmarkCollection(bookmarks, xmlDoc.Root);
+
+        // Save the XML file.
+        xmlDoc.Save(outputXmlPath);
+        Console.WriteLine($"Bookmarks extracted to XML: {outputXmlPath}");
     }
 }

@@ -1,12 +1,13 @@
 // Add Bookmark to PDF Using PdfBookmarkEditor
 //
-// Shows how to load a PDF, bind it with PdfBookmarkEditor, create a bookmark titled "Editor
-// Section" on page 12, and save the modified document.
+// Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating a bookmark titled "Editor
+// Section" on page 12, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -15,24 +16,30 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
+        const string bookmarkTitle = "Editor Section";
+        const int bookmarkPage = 12; // 1‑based page index
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // PdfBookmarkEditor provides bookmark manipulation in the Facades API.
-        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+        // Load the PDF document; using ensures deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Bind the existing PDF.
-            editor.BindPdf(inputPath);
+            // PdfBookmarkEditor provides bookmark manipulation in the Facades API
+            using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+            {
+                // Bind the loaded document to the editor
+                editor.BindPdf(doc);
 
-            // Create a bookmark titled "Editor Section" that points to page 12 (1‑based).
-            editor.CreateBookmarkOfPage("Editor Section", 12);
+                // Create a bookmark that points to the specified page
+                editor.CreateBookmarkOfPage(bookmarkTitle, bookmarkPage);
 
-            // Save the modified PDF.
-            editor.Save(outputPath);
+                // Save the modified PDF
+                editor.Save(outputPath);
+            }
         }
 
         Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");

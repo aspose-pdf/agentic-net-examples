@@ -1,13 +1,13 @@
-// Create Cyan Bookmarks for Each PDF Page
+// Create Cyan Bookmarks for All PDF Pages
 //
-// Demonstrates loading a PDF, determining its page count, and adding a cyan‑colored regular
-// bookmark for every page using Aspose.Pdf's PdfBookmarkEditor, then saving the updated document.
+// Shows how to use PdfBookmarkEditor to add regular cyan‑colored bookmarks for each page of a PDF
+// and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // for System.Drawing.Color
+using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -16,7 +16,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,35 +24,35 @@ class Program
             return;
         }
 
-        // Determine the number of pages using a Document (disposed via using)
+        // Determine the number of pages in the source PDF.
         int pageCount;
         using (Document doc = new Document(inputPath))
         {
             pageCount = doc.Pages.Count;
         }
 
-        // Create a PdfBookmarkEditor, bind the PDF and add cyan bookmarks for each page
-        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+        // Create cyan‑colored regular bookmarks for each page using PdfBookmarkEditor.
+        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
         {
-            bookmarkEditor.BindPdf(inputPath);
+            editor.BindPdf(inputPath);
 
             for (int i = 1; i <= pageCount; i++)
             {
-                // Build a single Bookmark instance with the desired properties
                 Bookmark bm = new Bookmark
                 {
                     Title = $"Page {i}",
                     PageNumber = i,
-                    TitleColor = System.Drawing.Color.Cyan, // fully qualified to avoid ambiguity
-                    Action = "GoTo" // required action string for a regular bookmark
+                    TitleColor = System.Drawing.Color.Cyan, // System.Drawing.Color is required
+                    BoldFlag = false,
+                    ItalicFlag = false,
+                    Open = true // optional – makes the bookmark expanded when opened
                 };
 
-                // Create the bookmark in the PDF (CreateBookmarks accepts a single Bookmark)
-                bookmarkEditor.CreateBookmarks(bm);
+                // Create a single bookmark (CreateBookmarks accepts a single Bookmark instance).
+                editor.CreateBookmarks(bm);
             }
 
-            // Save the PDF with the new bookmarks
-            bookmarkEditor.Save(outputPath);
+            editor.Save(outputPath);
         }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");

@@ -1,9 +1,9 @@
 // Add Bookmark to PDF Using PdfBookmarkEditor
 //
-// Shows how to bind an existing PDF, create a bookmark titled "Editor Reference" on page 13, and
-// save the modified file using Aspose.Pdf.Facades.
+// Shows how to load a PDF, bind it with PdfBookmarkEditor, create a bookmark titled "Editor
+// Reference" on page 13, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,10 +13,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
-        const string bookmarkTitle = "Editor Reference";
-        const int bookmarkPage = 13; // 1‑based page number
 
         if (!File.Exists(inputPath))
         {
@@ -24,18 +22,17 @@ class Program
             return;
         }
 
-        // Use PdfBookmarkEditor (the Facades class that supports bookmark operations).
-        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+        // Use PdfBookmarkEditor (the correct facade for bookmark operations).
+        using (var bookmarkEditor = new PdfBookmarkEditor())
         {
-            // Bind the existing PDF.
-            editor.BindPdf(inputPath);
+            // Bind the source PDF.
+            bookmarkEditor.BindPdf(inputPath);
 
-            // Create a bookmark that points to the specified page.
-            // The method name is CreateBookmarkOfPage (not AddBookmark).
-            editor.CreateBookmarkOfPage(bookmarkTitle, bookmarkPage);
+            // Add a bookmark titled "Editor Reference" on page 13 (1‑based indexing).
+            bookmarkEditor.CreateBookmarkOfPage("Editor Reference", 13);
 
             // Save the modified PDF.
-            editor.Save(outputPath);
+            bookmarkEditor.Save(outputPath);
         }
 
         Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");

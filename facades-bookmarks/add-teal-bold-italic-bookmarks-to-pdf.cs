@@ -1,13 +1,13 @@
 // Add Teal Bold Italic Bookmarks to All PDF Pages
 //
-// Shows how to load a PDF with PdfBookmarkEditor, create a teal‑colored bold italic bookmark for
-// each page, and save the updated file.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a teal-colored bold italic bookmark
+// for each page, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // for System.Drawing.Color
+using System.Drawing; // needed for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -16,7 +16,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked_output.pdf";
+        const string outputPath = "bookmarked.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,17 +24,17 @@ class Program
             return;
         }
 
-        // Get page count
         int pageCount;
+        // Determine the number of pages in the PDF
         using (Document doc = new Document(inputPath))
         {
-            pageCount = doc.Pages.Count; // 1‑based indexing
+            pageCount = doc.Pages.Count;
         }
 
-        // Bind PDF and add bookmarks
-        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+        // Create teal colored bold italic bookmarks for each page
+        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
-            editor.BindPdf(inputPath);
+            bookmarkEditor.BindPdf(inputPath);
 
             for (int i = 1; i <= pageCount; i++)
             {
@@ -42,17 +42,18 @@ class Program
                 {
                     Title = $"Page {i}",
                     PageNumber = i,
-                    TitleColor = System.Drawing.Color.Teal,   // fully qualified to avoid ambiguity
+                    // Bookmark.TitleColor expects System.Drawing.Color
+                    TitleColor = System.Drawing.Color.FromArgb(0, 128, 128), // teal
                     BoldFlag = true,
                     ItalicFlag = true
                 };
 
-                // Add a single bookmark
-                editor.CreateBookmarks(bm);
+                // Add the bookmark to the document
+                bookmarkEditor.CreateBookmarks(bm);
             }
 
-            // Save the updated PDF
-            editor.Save(outputPath);
+            // Save the modified PDF with bookmarks
+            bookmarkEditor.Save(outputPath);
         }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");

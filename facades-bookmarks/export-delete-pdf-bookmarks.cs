@@ -1,9 +1,9 @@
-// Export and Delete PDF Bookmarks with PdfBookmarkEditor
+// Export and Delete PDF Bookmarks
 //
-// Shows how to bind a PDF, export its bookmarks to an XML file, remove all bookmarks, and save the
-// resulting PDF using Aspose.Pdf.Facades.PdfBookmarkEditor.
+// Demonstrates how to bind a PDF, export its bookmarks to an XML file, remove all bookmarks, and
+// save the updated PDF using Aspose.Pdf.Facades.PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,36 +13,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "output.pdf";
-        const string bookmarksXml = "export_before.xml";
+        const string inputPdfPath   = "input.pdf";
+        const string exportXmlPath  = "export_before.xml";
+        const string outputPdfPath  = "output.pdf";
 
-        if (!File.Exists(inputPdf))
+        // Verify input file exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
         try
         {
-            // Bind the PDF, export its bookmarks, delete them, and save the result.
-            using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
-            {
-                // Bind the source PDF.
-                editor.BindPdf(inputPdf);
+            // PdfBookmarkEditor does not implement IDisposable, so no using block needed
+            PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-                // Export existing bookmarks to an XML file.
-                // ExportBookmarksToXML is an *instance* method – it works on the bound PDF.
-                editor.ExportBookmarksToXML(bookmarksXml);
-                Console.WriteLine($"Bookmarks exported to '{bookmarksXml}'.");
+            // Bind the PDF document to the editor
+            bookmarkEditor.BindPdf(inputPdfPath);
 
-                // Delete all bookmarks (parameter‑less overload removes everything).
-                editor.DeleteBookmarks();
+            // Export existing bookmarks to an XML file (correct method name)
+            bookmarkEditor.ExportBookmarksToXML(exportXmlPath);
+            Console.WriteLine($"Bookmarks exported to: {exportXmlPath}");
 
-                // Save the PDF without bookmarks.
-                editor.Save(outputPdf);
-                Console.WriteLine($"PDF without bookmarks saved to '{outputPdf}'.");
-            }
+            // Delete all bookmarks from the PDF
+            bookmarkEditor.DeleteBookmarks();
+
+            // Save the modified PDF (bookmarks removed)
+            bookmarkEditor.Save(outputPdfPath);
+            Console.WriteLine($"PDF saved without bookmarks to: {outputPdfPath}");
         }
         catch (Exception ex)
         {

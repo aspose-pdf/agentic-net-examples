@@ -1,69 +1,70 @@
-// Add Nested Bookmarks to PDF with PdfBookmarkEditor
+// Create Three-Level Nested Bookmarks in a PDF
 //
-// Demonstrates loading a PDF, creating a three‑level bookmark hierarchy (Volume 1 → Chapter 1 →
-// Section 1.1) and saving the updated document using PdfBookmarkEditor.
+// Demonstrates loading a PDF with Aspose.Pdf, building a three‑level bookmark hierarchy (volume,
+// chapter, section) and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Facades; // Bookmark resides in this namespace
-using System.Drawing; // for TitleColor if needed
+using Aspose.Pdf;
+using Aspose.Pdf.Annotations;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // PdfBookmarkEditor does not implement IDisposable, so we use a plain instance
-        var editor = new PdfBookmarkEditor();
-        editor.BindPdf(inputPath);
-
-        // Create the top‑level bookmark (Volume 1) pointing to page 1
-        Bookmark volume1 = new Bookmark
+        try
         {
-            Title = "Volume 1",
-            PageNumber = 1,
-            Action = "GoTo",
-            Open = true // expand by default (optional)
-        };
+            // Load the PDF document.
+            Document doc = new Document(inputPath);
 
-        // Create a child bookmark (Chapter 1) pointing to page 2
-        Bookmark chapter1 = new Bookmark
+            // ----- Build the bookmark hierarchy -----
+            // Top‑level bookmark "Volume 1" → page 1.
+            OutlineItemCollection volume = new OutlineItemCollection(doc.Outlines)
+            {
+                Title = "Volume 1",
+                Action = new GoToAction(doc.Pages[1]) // page numbers are 1‑based
+            };
+
+            // Child bookmark "Chapter 1" → page 2.
+            OutlineItemCollection chapter = new OutlineItemCollection(doc.Outlines)
+            {
+                Title = "Chapter 1",
+                Action = new GoToAction(doc.Pages[2])
+            };
+
+            // Sub‑child bookmark "Section 1.1" → page 3.
+            OutlineItemCollection section = new OutlineItemCollection(doc.Outlines)
+            {
+                Title = "Section 1.1",
+                Action = new GoToAction(doc.Pages[3])
+            };
+
+            // Nest the items: section under chapter, chapter under volume.
+            chapter.Add(section);
+            volume.Add(chapter);
+
+            // Add the top‑level item to the document's outline collection.
+            doc.Outlines.Add(volume);
+
+            // Save the modified PDF.
+            doc.Save(outputPath);
+
+            Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
         {
-            Title = "Chapter 1",
-            PageNumber = 2,
-            Action = "GoTo"
-        };
-
-        // Create a sub‑child bookmark (Section 1.1) pointing to page 3
-        Bookmark section11 = new Bookmark
-        {
-            Title = "Section 1.1",
-            PageNumber = 3,
-            Action = "GoTo"
-        };
-
-        // Build the hierarchy using the ChildItems collection
-        chapter1.ChildItems.Add(section11);
-        volume1.ChildItems.Add(chapter1);
-
-        // Add the hierarchy to the PDF – CreateBookmarks accepts a single Bookmark
-        editor.CreateBookmarks(volume1);
-
-        // Save the modified PDF
-        editor.Save(outputPath);
-        editor.Close();
-
-        Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

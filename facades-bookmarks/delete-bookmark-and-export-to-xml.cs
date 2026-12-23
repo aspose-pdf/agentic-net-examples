@@ -1,9 +1,9 @@
 // Delete a PDF Bookmark and Export Remaining Bookmarks to XML
 //
-// Demonstrates binding a PDF with PdfBookmarkEditor, deleting a bookmark by its title, and
-// exporting the remaining bookmarks to an XML file.
+// Shows how to bind a PDF with PdfBookmarkEditor, remove a bookmark named "Glossary", and export
+// the remaining bookmarks to an XML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,40 +13,28 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputXmlPath = "after_delete.xml";
-        const string bookmarkToDelete = "Glossary";
+        const string pdfPath = "input.pdf";
+        const string outputXml = "after_delete.xml";
 
-        if (!File.Exists(inputPdfPath))
+        // Verify the source PDF exists.
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        try
-        {
-            // Use a using block to ensure resources are released.
-            using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
-            {
-                // Bind the PDF document.
-                bookmarkEditor.BindPdf(inputPdfPath);
+        // PdfBookmarkEditor does not implement IDisposable, instantiate directly.
+        var bookmarkEditor = new PdfBookmarkEditor();
 
-                // Delete the bookmark with the specified title.
-                // The one‑argument overload deletes by title.
-                bookmarkEditor.DeleteBookmarks(bookmarkToDelete);
+        // Bind the PDF document to the editor.
+        bookmarkEditor.BindPdf(pdfPath);
 
-                // Export the remaining bookmarks to an XML file.
-                bookmarkEditor.ExportBookmarksToXML(outputXmlPath);
+        // Delete the bookmark titled "Glossary". The method returns void, not a bool.
+        bookmarkEditor.DeleteBookmarks("Glossary");
+        Console.WriteLine("Attempted to delete bookmark 'Glossary'.");
 
-                // Optional: close the editor (Dispose will also close).
-                bookmarkEditor.Close();
-            }
-
-            Console.WriteLine($"Bookmarks exported to '{outputXmlPath}' after deleting '{bookmarkToDelete}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        // Export the remaining bookmarks to an XML file.
+        bookmarkEditor.ExportBookmarksToXML(outputXml);
+        Console.WriteLine($"Remaining bookmarks exported to '{outputXml}'.");
     }
 }

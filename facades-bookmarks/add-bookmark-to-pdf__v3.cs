@@ -1,14 +1,13 @@
-// Add Bookmark to PDF Document
+// Add Bookmark to PDF Using PdfBookmarkEditor
 //
-// Loads a PDF, creates an outline bookmark titled "Editor Reference" that jumps to page 14, and
-// saves the modified file.
+// Demonstrates how to bind an existing PDF, create a bookmark titled "Editor Reference" on page 14
+// with PdfBookmarkEditor, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Annotations; // for explicit destination types
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -16,46 +15,27 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const string bookmarkTitle = "Editor Reference";
-        const int bookmarkPage = 14; // Aspose.Pdf uses 1‑based page numbers
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // PdfContentEditor does not support bookmark creation. Use PdfBookmarkEditor instead.
+        using (var bookmarkEditor = new PdfBookmarkEditor())
         {
-            // Load the PDF with the high‑level Document API.
-            Document pdf = new Document(inputPath);
+            // Bind the existing PDF document
+            bookmarkEditor.BindPdf(inputPath);
 
-            // Ensure the requested page exists.
-            if (bookmarkPage < 1 || bookmarkPage > pdf.Pages.Count)
-            {
-                Console.Error.WriteLine($"Page {bookmarkPage} is out of range. Document has {pdf.Pages.Count} pages.");
-                return;
-            }
+            // Create a bookmark titled "Editor Reference" that points to page 14 (pages are 1‑based)
+            bookmarkEditor.CreateBookmarkOfPage("Editor Reference", 14);
 
-            // Create a bookmark (outline item). In Aspose.Pdf an OutlineItemCollection is both the node and the collection.
-            OutlineItemCollection bookmark = new OutlineItemCollection(pdf.Outlines)
-            {
-                Title = bookmarkTitle,
-                // XYZExplicitDestination(page, left, top, zoom) – jump to the top‑left of the page.
-                Destination = new XYZExplicitDestination(pdf.Pages[bookmarkPage], 0, pdf.Pages[bookmarkPage].PageInfo.Height, 0)
-            };
-
-            // Add the bookmark to the document's outline collection.
-            pdf.Outlines.Add(bookmark);
-
-            // Save the modified PDF.
-            pdf.Save(outputPath);
-
-            Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
+            // Save the modified PDF
+            bookmarkEditor.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
     }
 }

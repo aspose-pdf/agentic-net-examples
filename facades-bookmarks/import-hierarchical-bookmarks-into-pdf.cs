@@ -1,9 +1,9 @@
 // Import Hierarchical Bookmarks into PDF using PdfBookmarkEditor
 //
-// Demonstrates how to bind a PDF file, import hierarchical bookmarks from an XML file, and save the
-// updated PDF using Aspose.Pdf's PdfBookmarkEditor.
+// Shows how to bind a PDF document, import hierarchical bookmarks from an XML file, and save the
+// modified PDF using Aspose.Pdf's PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,34 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf      = "input.pdf";
-        const string bookmarksXml  = "hierarchy.xml";
-        const string outputPdf     = "output.pdf";
+        const string pdfPath = "target.pdf";          // input PDF to which bookmarks will be added
+        const string xmlPath = "hierarchy.xml";       // XML file containing hierarchical bookmarks
+        const string outputPdfPath = "target_with_bookmarks.pdf";
 
-        // Verify that the source files exist.
-        if (!File.Exists(inputPdf))
+        // Verify that required files exist
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
-        if (!File.Exists(bookmarksXml))
+        if (!File.Exists(xmlPath))
         {
-            Console.Error.WriteLine($"Bookmarks XML not found: {bookmarksXml}");
+            Console.Error.WriteLine($"Bookmark XML file not found: {xmlPath}");
             return;
         }
 
-        // PdfBookmarkEditor does not implement IDisposable, so a plain instance is sufficient.
+        // PdfBookmarkEditor does NOT implement IDisposable, so no using block is needed
         PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-        // Bind the target PDF document.
-        bookmarkEditor.BindPdf(inputPdf);
+        // Bind the target PDF document
+        bookmarkEditor.BindPdf(pdfPath);
 
-        // Import hierarchical bookmarks from the XML file.
-        // Correct method name is ImportBookmarksWithXML (not ImportBookmarks).
-        bookmarkEditor.ImportBookmarksWithXML(bookmarksXml);
+        // Import hierarchical bookmarks from the XML file (correct method name)
+        bookmarkEditor.ImportBookmarksWithXML(xmlPath);
 
-        // Save the modified PDF with the imported bookmarks.
-        bookmarkEditor.Save(outputPdf);
+        // Save the modified PDF to a new file
+        bookmarkEditor.Save(outputPdfPath);
 
-        Console.WriteLine($"Bookmarks imported and saved to '{outputPdf}'.");
+        Console.WriteLine($"Bookmarks imported and saved to '{outputPdfPath}'.");
     }
 }

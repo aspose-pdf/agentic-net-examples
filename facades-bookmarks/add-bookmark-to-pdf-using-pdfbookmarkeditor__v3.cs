@@ -1,20 +1,21 @@
-// Add Bookmark to PDF Using PdfBookmarkEditor
+// Add a Cover Bookmark to a PDF using PdfBookmarkEditor
 //
-// Shows how to load an existing PDF, create a "Cover" bookmark on the first page with
-// PdfBookmarkEditor, and save the modified document.
+// Shows how to load a PDF with PdfBookmarkEditor, create a bookmark titled "Cover" on the first
+// page, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf; // Bookmark class lives in the core namespace
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_bookmarked.pdf";
+        const string outputPath = "bookmarked.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -22,15 +23,19 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor does not implement IDisposable, manage its lifetime manually.
-        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
-
-        // Bind the existing PDF document.
+        // PdfBookmarkEditor does not implement IDisposable, so we manage its lifetime manually.
+        var bookmarkEditor = new PdfBookmarkEditor();
         bookmarkEditor.BindPdf(inputPath);
 
-        // Create a bookmark titled "Cover" that points to the first page.
-        // The correct method is CreateBookmarkOfPage (returns void) – it adds the bookmark directly.
-        bookmarkEditor.CreateBookmarkOfPage("Cover", 1);
+        // Create a single bookmark that points to the first page.
+        var coverBookmark = new Bookmark
+        {
+            Title = "Cover",
+            PageNumber = 1,
+            Action = "GoTo" // optional – default action for a page bookmark
+        };
+        // The facade uses CreateBookmarks(Bookmark) to add a bookmark.
+        bookmarkEditor.CreateBookmarks(coverBookmark);
 
         // Save the modified PDF.
         bookmarkEditor.Save(outputPath);

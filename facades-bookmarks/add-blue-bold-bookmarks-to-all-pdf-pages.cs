@@ -1,13 +1,13 @@
 // Add Blue Bold Bookmarks to All PDF Pages
 //
-// Loads a PDF, iterates through each page, creates a blue, bold bookmark for every page using
-// PdfBookmarkEditor, and saves the updated document.
+// Demonstrates loading a PDF, binding a PdfBookmarkEditor, creating blue bold bookmarks for every
+// page, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
-using System.Drawing;
 using System.IO;
+using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -24,37 +24,28 @@ class Program
             return;
         }
 
-        // Use PdfBookmarkEditor inside a using block (it implements IDisposable)
-        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+        try
         {
-            // Bind the source PDF
-            bookmarkEditor.BindPdf(inputPath);
-
-            // Load the document only to get the page count
+            // Load the PDF document and work with PdfBookmarkEditor inside using blocks for deterministic disposal
             using (Document doc = new Document(inputPath))
+            using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
             {
-                int pageCount = doc.Pages.Count; // 1‑based indexing
-                for (int i = 1; i <= pageCount; i++)
-                {
-                    // Build a Bookmark object with the required properties
-                    Bookmark bm = new Bookmark
-                    {
-                        Title = $"Page {i}",
-                        PageNumber = i,
-                        BoldFlag = true,
-                        // Fully qualify the colour to avoid ambiguity with Aspose.Pdf.Color
-                        TitleColor = System.Drawing.Color.Blue
-                    };
+                // Bind the editor to the loaded document
+                editor.BindPdf(doc);
 
-                    // Add the bookmark to the PDF (single‑bookmark overload)
-                    bookmarkEditor.CreateBookmarks(bm);
-                }
+                // Create a blue, bold bookmark for every page in the document
+                // Fully qualify the Color to avoid ambiguity between System.Drawing.Color and Aspose.Pdf.Color
+                editor.CreateBookmarks(System.Drawing.Color.Blue, true, false);
+
+                // Save the modified PDF
+                editor.Save(outputPath);
             }
 
-            // Save the PDF with the newly added bookmarks
-            bookmarkEditor.Save(outputPath);
+            Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

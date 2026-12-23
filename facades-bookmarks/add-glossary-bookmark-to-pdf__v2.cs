@@ -1,9 +1,9 @@
-// Add Glossary Bookmark to PDF Using PdfBookmarkEditor
+// Add Glossary Bookmark to PDF using PdfBookmarkEditor
 //
-// Shows how to load a PDF with PdfBookmarkEditor, create a bookmark named "Glossary" on page 4, and
-// save the modified file.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a "Glossary" bookmark on page 4, and
+// saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,25 +13,31 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
-        // Verify the source PDF exists.
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // PdfBookmarkEditor is a Facades class; it does not implement IDisposable.
-        var bookmarkEditor = new PdfBookmarkEditor();
+        // PdfBookmarkEditor does not implement IDisposable, so we create a plain instance.
+        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
         // Load (bind) the existing PDF document.
         bookmarkEditor.BindPdf(inputPath);
 
-        // Create a bookmark titled "Glossary" that points to page 4 (1‑based indexing).
-        // The correct method is CreateBookmarkOfPage, not AddBookmark.
-        bookmarkEditor.CreateBookmarkOfPage("Glossary", 4);
+        // Create a single Bookmark object for the "Glossary" page (page numbers are 1‑based).
+        Bookmark glossaryBookmark = new Bookmark
+        {
+            Title      = "Glossary",
+            PageNumber = 4,          // target page
+            Action     = "GoTo"      // required action string for a simple page jump
+        };
+
+        // Add the bookmark to the document.  The facade uses CreateBookmarks(Bookmark).
+        bookmarkEditor.CreateBookmarks(glossaryBookmark);
 
         // Save the updated PDF with the new bookmark.
         bookmarkEditor.Save(outputPath);

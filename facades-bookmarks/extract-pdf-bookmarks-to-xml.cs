@@ -1,14 +1,14 @@
 // Extract PDF Bookmarks and Save as XML Summary
 //
-// Shows how to bind a PDF using PdfBookmarkEditor, extract its bookmark hierarchy, and write the
-// details to an XML summary file.
+// Shows how to bind a PDF with PdfBookmarkEditor, extract its flat bookmark collection, and
+// generate an XML file containing each bookmark's title and page number.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml;
-using Aspose.Pdf.Facades; // PdfBookmarkEditor, Bookmark, Bookmarks
+using System.Xml.Linq;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -23,57 +23,35 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor implements IDisposable, so wrap it in a using block.
+        // Use a using‑statement to ensure the editor is closed/disposed
         using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
-            try
+            // Bind the PDF file to the editor
+            bookmarkEditor.BindPdf(pdfPath);
+
+            // Extract the flat collection of bookmarks (facade model)
+            Bookmarks bookmarks = bookmarkEditor.ExtractBookmarks();
+
+            // Build the XML document
+            XElement root = new XElement("Bookmarks");
+
+            foreach (Bookmark bm in bookmarks)
             {
-                // Bind the PDF document to the editor.
-                bookmarkEditor.BindPdf(pdfPath);
+                // Facade Bookmark exposes Title and PageNumber (not DestinationPageNumber)
+                string title = bm.Title ?? string.Empty;
+                int page = bm.PageNumber;
 
-                // Extract the top‑level bookmark collection using the facade model.
-                // The correct return type is Aspose.Pdf.Facades.Bookmarks.
-                Bookmarks rootBookmarks = bookmarkEditor.ExtractBookmarks();
+                XElement bmElement = new XElement("Bookmark",
+                    new XAttribute("Title", title),
+                    new XAttribute("Page", page));
 
-                // Create an XML writer for the summary file.
-                using (XmlWriter writer = XmlWriter.Create(xmlPath, new XmlWriterSettings { Indent = true }))
-                {
-                    writer.WriteStartDocument();
-                    writer.WriteStartElement("Bookmarks");
-
-                    // Recursively write all bookmarks.
-                    WriteBookmarks(writer, rootBookmarks);
-
-                    writer.WriteEndElement(); // </Bookmarks>
-                    writer.WriteEndDocument();
-                }
-
-                Console.WriteLine($"Bookmark summary saved to '{xmlPath}'.");
+                root.Add(bmElement);
             }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine($"Error: {ex.Message}");
-            }
-        }
-    }
 
-    // Recursively writes a collection of Bookmark objects to the XML writer.
-    static void WriteBookmarks(XmlWriter writer, Bookmarks collection)
-    {
-        foreach (Bookmark bm in collection)
-        {
-            writer.WriteStartElement("Bookmark");
-            writer.WriteAttributeString("Title", bm.Title ?? string.Empty);
+            XDocument xmlDoc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), root);
+            xmlDoc.Save(xmlPath);
 
-            // In the facade model the page number is exposed via the PageNumber property.
-            if (bm.PageNumber > 0)
-                writer.WriteAttributeString("Page", bm.PageNumber.ToString());
-
-            // Process child bookmarks, if any. In the facade model the child collection is called ChildItems.
-            if (bm.ChildItems != null && bm.ChildItems.Count > 0)
-                WriteBookmarks(writer, bm.ChildItems);
-
-            writer.WriteEndElement(); // </Bookmark>
+            Console.WriteLine($"Bookmark summary saved to '{xmlPath}'.");
         }
     }
 }
