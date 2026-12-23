@@ -1,13 +1,12 @@
 // Add Navy Italic Bookmarks to All PDF Pages
 //
-// Loads a PDF, binds it with PdfBookmarkEditor, creates a navy‑colored italic top‑level bookmark
-// for each page, and saves the updated document.
+// Demonstrates how to use PdfBookmarkEditor to add navy‑colored italic bookmarks for each page of a
+// PDF and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -24,41 +23,34 @@ class Program
             return;
         }
 
-        try
+        // Determine the number of pages in the PDF
+        int pageCount;
+        using (Document doc = new Document(inputPath))
         {
-            // Load the document to obtain the number of pages.
-            Document pdfDoc = new Document(inputPath);
-            int pageCount = pdfDoc.Pages.Count;
+            pageCount = doc.Pages.Count;
+        }
 
-            // PdfBookmarkEditor does not implement IDisposable.
-            PdfBookmarkEditor editor = new PdfBookmarkEditor();
+        // Bind the PDF to the bookmark editor (PdfBookmarkEditor does not implement IDisposable)
+        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
+        bookmarkEditor.BindPdf(inputPath);
 
-            // Bind the PDF (can bind by path or by Document instance).
-            editor.BindPdf(pdfDoc);
-
-            // Create a navy‑colored italic bookmark for each page.
-            for (int i = 1; i <= pageCount; i++)
+        // Create a navy‑colored italic bookmark for each page
+        for (int i = 1; i <= pageCount; i++)
+        {
+            Bookmark bm = new Bookmark
             {
-                Bookmark bm = new Bookmark
-                {
-                    Title      = $"Page {i}",
-                    PageNumber = i,
-                    ItalicFlag = true,
-                    // Fully qualify the System.Drawing.Color to avoid ambiguity with Aspose.Pdf.Color
-                    TitleColor = System.Drawing.Color.Navy
-                };
-
-                // Add as a top‑level bookmark.
-                editor.CreateBookmarks(bm);
-            }
-
-            // Save the modified PDF.
-            editor.Save(outputPath);
-            Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
+                Title = $"Page {i}",
+                PageNumber = i,
+                TitleColor = System.Drawing.Color.Navy, // System.Drawing.Color is required
+                ItalicFlag = true
+            };
+            bookmarkEditor.CreateBookmarks(bm); // add the bookmark to the document
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        // Save the PDF with the new bookmarks and close the editor
+        bookmarkEditor.Save(outputPath);
+        bookmarkEditor.Close();
+
+        Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }
 }

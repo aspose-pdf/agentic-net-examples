@@ -1,9 +1,9 @@
 // Rename PDF Bookmark Using PdfBookmarkEditor
 //
-// Demonstrates how to bind an existing PDF, rename a specific bookmark from "Chapter1" to
-// "Introduction", and save the updated document using Aspose.Pdf's PdfBookmarkEditor.
+// Shows how to bind a PDF file, rename an existing bookmark from "Chapter1" to "Introduction", and
+// save the modified document using Aspose.Pdf.Facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,27 +22,19 @@ class Program
             return;
         }
 
-        try
-        {
-            // PdfBookmarkEditor implements IDisposable, so wrap it in a using block.
-            using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
-            {
-                // Bind the existing PDF document.
-                editor.BindPdf(inputPath);
+        // Create the bookmark editor (Facades API does NOT implement IDisposable)
+        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-                // Rename the bookmark titled "Chapter1" to "Introduction".
-                // PdfBookmarkEditor provides a ModifyBookmarks(sourceTitle, destinationTitle) method for renaming.
-                editor.ModifyBookmarks("Chapter1", "Introduction");
+        // Bind the existing PDF file
+        bookmarkEditor.BindPdf(inputPath);
 
-                // Save the updated PDF.
-                editor.Save(outputPath);
-            }
+        // Rename the bookmark titled "Chapter1" to "Introduction"
+        // PdfBookmarkEditor provides a Rename‑like operation via ModifyBookmarks(sourceTitle, destinationTitle)
+        bookmarkEditor.ModifyBookmarks("Chapter1", "Introduction");
 
-            Console.WriteLine($"Bookmark updated and saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        // Save the modified PDF
+        bookmarkEditor.Save(outputPath);
+
+        Console.WriteLine($"Bookmark updated and saved to '{outputPath}'.");
     }
 }

@@ -1,71 +1,61 @@
-// Export PDF Bookmarks to XML with PdfBookmarkEditor
+// Extract PDF Bookmarks to XML with PdfBookmarkEditor
 //
-// Demonstrates how to bind a PDF using PdfBookmarkEditor, extract its bookmark hierarchy, and save
-// each bookmark's title and page number to an XML file.
+// Shows how to bind a PDF using PdfBookmarkEditor, extract its bookmarks, and write each bookmark's
+// title and page number into an XML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml;
+using System.Xml.Linq;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputXml = "titles_pages.xml";
+        const string inputPdfPath = "input.pdf";
+        const string outputXmlPath = "titles_pages.xml";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Bind the PDF and extract its bookmarks using the Facade model
+        // Bind the PDF to the bookmark editor and extract the bookmarks
         using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
-            bookmarkEditor.BindPdf(inputPdf);
-            // In the Facade API the collection type is "Bookmarks"
-            Bookmarks bookmarks = bookmarkEditor.ExtractBookmarks();
+            bookmarkEditor.BindPdf(inputPdfPath);
 
-            // Create an XML document to hold the bookmark data
-            XmlDocument xmlDoc = new XmlDocument();
-            XmlElement root = xmlDoc.CreateElement("Bookmarks");
-            xmlDoc.AppendChild(root);
+            // The facade returns a Bookmarks collection (each item is a Bookmark)
+            Bookmarks allBookmarks = bookmarkEditor.ExtractBookmarks();
 
-            // Process each top‑level bookmark (recursively handles children)
-            foreach (Bookmark bm in bookmarks)
-            {
-                ProcessBookmark(bm, root);
-            }
+            // Build XML document
+            XElement root = new XElement("Bookmarks");
+            ProcessBookmarks(allBookmarks, root);
 
-            // Save the XML file
-            xmlDoc.Save(outputXml);
-            Console.WriteLine($"Bookmarks exported to '{outputXml}'.");
+            new XDocument(root).Save(outputXmlPath);
         }
+
+        Console.WriteLine($"Bookmarks saved to '{outputXmlPath}'.");
     }
 
-    // Recursively writes a bookmark and its children to XML
-    static void ProcessBookmark(Bookmark bm, XmlElement parentXmlElement)
+    // Recursively add bookmarks (including children) to the XML tree
+    static void ProcessBookmarks(Bookmarks bookmarks, XElement xmlParent)
     {
-        XmlDocument doc = parentXmlElement.OwnerDocument;
-
-        XmlElement bmElement = doc.CreateElement("Bookmark");
-        bmElement.SetAttribute("Title", bm.Title ?? string.Empty);
-        // In the Facade model the page number is stored in the PageNumber property
-        int pageNumber = bm.PageNumber > 0 ? bm.PageNumber : -1;
-        bmElement.SetAttribute("Page", pageNumber.ToString());
-
-        parentXmlElement.AppendChild(bmElement);
-
-        // Recurse into child bookmarks, if any (ChildItems is the correct collection)
-        if (bm.ChildItems != null && bm.ChildItems.Count > 0)
+        foreach (Bookmark bm in bookmarks)
         {
-            foreach (Bookmark child in bm.ChildItems)
+            XElement bmElement = new XElement("Bookmark",
+                new XElement("Title", bm.Title ?? string.Empty),
+                new XElement("PageNumber", bm.PageNumber));
+
+            xmlParent.Add(bmElement);
+
+            // ChildItems holds nested bookmarks; it may be null or empty
+            if (bm.ChildItems != null && bm.ChildItems.Count > 0)
             {
-                ProcessBookmark(child, bmElement);
+                ProcessBookmarks(bm.ChildItems, bmElement);
             }
         }
     }

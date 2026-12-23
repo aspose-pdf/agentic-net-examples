@@ -1,13 +1,12 @@
-// Add Black Page Bookmarks to PDF with PdfBookmarkEditor
+// Add Black Bookmarks to Each PDF Page
 //
-// Demonstrates how to load a PDF, create a black‑colored top‑level bookmark for each page, and save
-// the updated document using Aspose.Pdf's PdfBookmarkEditor facade.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a regular black-colored bookmark for
+// every page, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -24,36 +23,33 @@ class Program
             return;
         }
 
-        // Obtain the number of pages via PdfFileInfo (or Document.Pages.Count)
+        // Get the number of pages in the source PDF
         int pageCount;
-        using (var info = new PdfFileInfo(inputPath))
+        using (Document doc = new Document(inputPath))
         {
-            pageCount = info.NumberOfPages;
+            pageCount = doc.Pages.Count; // 1‑based indexing
         }
 
-        // PdfBookmarkEditor implements IDisposable, so wrap it in a using block
-        using (var bookmarkEditor = new PdfBookmarkEditor())
-        {
-            // Bind the existing PDF document
-            bookmarkEditor.BindPdf(inputPath);
+        // PdfBookmarkEditor does not implement IDisposable
+        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
+        bookmarkEditor.BindPdf(inputPath);
 
-            // Add a black‑colored regular bookmark for each page (1‑based indexing)
-            for (int i = 1; i <= pageCount; i++)
+        // Create a regular (non‑bold, non‑italic) black bookmark for each page
+        for (int i = 1; i <= pageCount; i++)
+        {
+            Bookmark bm = new Bookmark
             {
-                var bm = new Bookmark
-                {
-                    Title = $"Page {i}",
-                    PageNumber = i,
-                    Level = 1,               // top‑level bookmark
-                    TitleColor = System.Drawing.Color.Black // fully qualified to avoid ambiguity
-                };
-                // Create (add) the bookmark – the facade accepts a single Bookmark instance
-                bookmarkEditor.CreateBookmarks(bm);
-            }
-
-            // Save the PDF with the new bookmarks
-            bookmarkEditor.Save(outputPath);
+                Title = $"Page {i}",
+                PageNumber = i,
+                TitleColor = System.Drawing.Color.Black // System.Drawing.Color is required
+                // BoldFlag and ItalicFlag are false by default
+            };
+            // Add the bookmark to the document
+            bookmarkEditor.CreateBookmarks(bm);
         }
+
+        // Save the PDF with the new bookmarks
+        bookmarkEditor.Save(outputPath);
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

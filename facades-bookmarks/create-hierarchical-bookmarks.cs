@@ -1,98 +1,91 @@
-// Create Hierarchical Bookmarks with PdfBookmarkEditor
+// Add Hierarchical Bookmarks to PDF using PdfBookmarkEditor
 //
-// Shows how to load a PDF, build a parent bookmark with child and sub‑child items using the
-// PdfBookmarkEditor facade, and save the modified document.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a parent bookmark with child and
+// sub‑child items, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
+using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Facades; // Bookmark class lives here
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string outputPath = "output_bookmarked.pdf";
 
-        if (!System.IO.File.Exists(inputPath))
+        if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // PdfBookmarkEditor implements IDisposable – wrap it in a using block
-        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+        // PdfBookmarkEditor does not implement IDisposable.
+        var editor = new PdfBookmarkEditor();
+        editor.BindPdf(inputPath);
+
+        // Build the bookmark hierarchy using the facade Bookmark class.
+        var parent = new Bookmark
         {
-            // Bind the existing PDF
-            editor.BindPdf(inputPath);
+            Title = "Parent Bookmark",
+            PageNumber = 1,
+            Action = "GoTo"
+        };
 
-            // ----- Build the bookmark hierarchy using the facade model -----
-            // Parent (top‑level) bookmark
-            Bookmark parent = new Bookmark
-            {
-                Title = "Parent Bookmark",
-                PageNumber = 1,
-                Level = 1
-            };
+        var child1 = new Bookmark
+        {
+            Title = "Child 1",
+            PageNumber = 2,
+            Action = "GoTo"
+        };
+        var child1Sub1 = new Bookmark
+        {
+            Title = "Child 1 - Sub 1",
+            PageNumber = 3,
+            Action = "GoTo"
+        };
+        var child1Sub2 = new Bookmark
+        {
+            Title = "Child 1 - Sub 2",
+            PageNumber = 4,
+            Action = "GoTo"
+        };
+        child1.ChildItems.Add(child1Sub1);
+        child1.ChildItems.Add(child1Sub2);
 
-            // First child of the parent
-            Bookmark child1 = new Bookmark
-            {
-                Title = "Child 1",
-                PageNumber = 1,
-                Level = 2
-            };
-            // Sub‑children of child1
-            Bookmark sub11 = new Bookmark
-            {
-                Title = "Subchild 1.1",
-                PageNumber = 1,
-                Level = 3
-            };
-            Bookmark sub12 = new Bookmark
-            {
-                Title = "Subchild 1.2",
-                PageNumber = 2,
-                Level = 3
-            };
-            child1.ChildItems.Add(sub11);
-            child1.ChildItems.Add(sub12);
+        var child2 = new Bookmark
+        {
+            Title = "Child 2",
+            PageNumber = 5,
+            Action = "GoTo"
+        };
+        var child2Sub1 = new Bookmark
+        {
+            Title = "Child 2 - Sub 1",
+            PageNumber = 6,
+            Action = "GoTo"
+        };
+        var child2Sub2 = new Bookmark
+        {
+            Title = "Child 2 - Sub 2",
+            PageNumber = 7,
+            Action = "GoTo"
+        };
+        child2.ChildItems.Add(child2Sub1);
+        child2.ChildItems.Add(child2Sub2);
 
-            // Second child of the parent
-            Bookmark child2 = new Bookmark
-            {
-                Title = "Child 2",
-                PageNumber = 3,
-                Level = 2
-            };
-            // Sub‑children of child2
-            Bookmark sub21 = new Bookmark
-            {
-                Title = "Subchild 2.1",
-                PageNumber = 3,
-                Level = 3
-            };
-            Bookmark sub22 = new Bookmark
-            {
-                Title = "Subchild 2.2",
-                PageNumber = 4,
-                Level = 3
-            };
-            child2.ChildItems.Add(sub21);
-            child2.ChildItems.Add(sub22);
+        // Attach children to the parent bookmark.
+        parent.ChildItems.Add(child1);
+        parent.ChildItems.Add(child2);
 
-            // Attach children to the parent
-            parent.ChildItems.Add(child1);
-            parent.ChildItems.Add(child2);
+        // Add the whole hierarchy to the PDF.
+        editor.CreateBookmarks(parent);
 
-            // Create the bookmark hierarchy in the PDF
-            editor.CreateBookmarks(parent);
-
-            // Save the modified PDF
-            editor.Save(outputPath);
-        }
+        // Save the modified PDF.
+        editor.Save(outputPath);
+        editor.Close();
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

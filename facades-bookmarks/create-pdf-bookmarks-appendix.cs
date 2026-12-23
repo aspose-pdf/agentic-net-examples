@@ -1,15 +1,13 @@
-// Create PDF Bookmarks for Specific Pages
+// Add Bookmarks to PDF Pages Using PdfBookmarkEditor
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, adding flat (and optionally hierarchical)
-// bookmarks for pages 22 and 24 titled "Appendix" and "Appendix B", and saving the updated
-// document.
+// Demonstrates how to load a PDF with PdfBookmarkEditor, create bookmarks that point to specific
+// pages, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf; // for Bookmark class
 
 class Program
 {
@@ -20,50 +18,24 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // PdfBookmarkEditor does NOT implement IDisposable, so we instantiate it directly.
-        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
-
-        // Bind the existing PDF file.
-        bookmarkEditor.BindPdf(inputPath);
-
-        // ------------------------------------------------------------
-        // Option 1 – simple flat bookmarks using the dedicated method.
-        // ------------------------------------------------------------
-        // Create a bookmark that points to page 22.
-        bookmarkEditor.CreateBookmarkOfPage("Appendix", 22);
-        // Create a bookmark that points to page 24.
-        bookmarkEditor.CreateBookmarkOfPage("Appendix B", 24);
-
-        // ------------------------------------------------------------
-        // Option 2 – hierarchical bookmarks using a Bookmark object.
-        // (Uncomment the block below if you need a parent/child relationship.)
-        // ------------------------------------------------------------
-        /*
-        Bookmark parent = new Bookmark
+        // Bind the PDF and add bookmarks using the correct PdfBookmarkEditor API
+        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
         {
-            Title      = "Appendix",
-            PageNumber = 22,
-            Level      = 1
-        };
-        Bookmark child = new Bookmark
-        {
-            Title      = "Appendix B",
-            PageNumber = 24,
-            Level      = 2
-        };
-        // Initialise the collection for child items and add the child.
-        parent.ChildItems = new Bookmarks();
-        parent.ChildItems.Add(child);
-        // Add the whole hierarchy in one call.
-        bookmarkEditor.CreateBookmarks(parent);
-        */
+            editor.BindPdf(inputPath);
 
-        // Save the modified PDF with the new bookmarks.
-        bookmarkEditor.Save(outputPath);
+            // Create a bookmark titled "Appendix" that points to page 22
+            editor.CreateBookmarkOfPage("Appendix", 22);
+
+            // Create a bookmark titled "Appendix B" that points to page 24
+            editor.CreateBookmarkOfPage("Appendix B", 24);
+
+            // Save the PDF with the new bookmarks
+            editor.Save(outputPath);
+        }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

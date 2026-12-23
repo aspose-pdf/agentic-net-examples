@@ -1,9 +1,9 @@
-// Export PDF Bookmarks to XML using PdfBookmarkEditor
+// Export PDF Bookmarks to XML without Modifying the PDF
 //
-// Demonstrates how to bind an existing PDF with PdfBookmarkEditor and export its bookmark hierarchy
-// to an XML file while leaving the original PDF unchanged.
+// Shows how to bind a PDF using PdfBookmarkEditor and export its existing bookmark tree to an XML
+// file while keeping the original PDF unchanged.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,32 +13,32 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";          // source PDF (must exist)
-        const string exportXmlPath = "export.xml";   // destination for bookmarks
+        const string inputPdfPath  = "input.pdf";
+        const string exportXmlPath = "export.xml";
 
-        if (!File.Exists(pdfPath))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Error: PDF file not found at '{pdfPath}'.");
+            Console.Error.WriteLine($"Source PDF not found: {inputPdfPath}");
             return;
         }
 
         try
         {
-            // PdfBookmarkEditor does NOT implement IDisposable; do NOT wrap in using.
+            // PdfBookmarkEditor does NOT implement IDisposable, so no using block is required
             PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-            // Bind the existing PDF. This loads the document internally.
-            bookmarkEditor.BindPdf(pdfPath);
+            // Bind the existing PDF (read‑only operation)
+            bookmarkEditor.BindPdf(inputPdfPath);
 
-            // Export the current bookmark tree to an XML file.
-            // The method name is ExportBookmarksToXML (instance method).
+            // Export the current bookmark tree to an XML file using the correct API name
             bookmarkEditor.ExportBookmarksToXML(exportXmlPath);
 
-            Console.WriteLine($"Bookmarks exported successfully to '{exportXmlPath}'.");
+            Console.WriteLine($"Bookmarks exported to '{exportXmlPath}'. Original PDF remains unchanged.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"An error occurred: {ex.Message}");
+            Console.Error.WriteLine($"Error during bookmark export: {ex.Message}");
         }
     }
 }

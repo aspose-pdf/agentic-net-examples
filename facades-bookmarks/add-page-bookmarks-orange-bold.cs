@@ -1,9 +1,9 @@
 // Add Page Bookmarks with Orange Color and Bold Style
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark for every page using
-// orange color and bold formatting, and saving the updated PDF.
+// Demonstrates using PdfBookmarkEditor to bind a PDF, create a bookmark for each page with orange
+// color and bold formatting, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,19 +23,19 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor implements IDisposable, so wrap it in a using block.
-        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+        // PdfBookmarkEditor works as a facade; it does not require a Document instance.
+        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
         {
-            // Bind the PDF file to the editor.
-            bookmarkEditor.BindPdf(inputPath);
+            // Bind the source PDF.
+            editor.BindPdf(inputPath);
 
-            // Create a bookmark for every page with orange color and bold style.
-            // The overload CreateBookmarks(Color, bool boldFlag, bool italicFlag) generates
-            // a bookmark for each page in the document.
-            bookmarkEditor.CreateBookmarks(Color.Orange, true, false);
+            // Create a bookmark for every page using the overload that accepts
+            // a System.Drawing.Color and style flags. This generates one bookmark
+            // per page, sets the title color to orange and makes the text bold.
+            editor.CreateBookmarks(System.Drawing.Color.Orange, boldFlag: true, italicFlag: false);
 
-            // Save the PDF with the new bookmarks.
-            bookmarkEditor.Save(outputPath);
+            // Save the modified PDF.
+            editor.Save(outputPath);
         }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");

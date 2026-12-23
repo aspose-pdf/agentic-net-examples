@@ -1,15 +1,15 @@
 // Add Orange Bold Bookmarks to All PDF Pages
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, creating bold orange bookmarks for each page,
-// and saving the updated document.
+// Demonstrates loading a PDF, creating an orange-colored bold bookmark for each page using
+// PdfBookmarkEditor, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing; // for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using System.Drawing; // for System.Drawing.Color
 
 class Program
 {
@@ -24,26 +24,39 @@ class Program
             return;
         }
 
-        try
+        // Load the document first to obtain the page count.
+        Document doc = new Document(inputPath);
+        int pageCount = doc.Pages.Count;
+
+        // PdfBookmarkEditor implements IDisposable, so wrap it in a using block.
+        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
         {
-            // PdfBookmarkEditor does not implement IDisposable, so we instantiate it directly.
-            var bookmarkEditor = new PdfBookmarkEditor();
+            // Bind the PDF document (can bind by path or by Document instance).
+            editor.BindPdf(inputPath);
 
-            // Bind the source PDF file.
-            bookmarkEditor.BindPdf(inputPath);
+            // Create a bookmark for each page.
+            for (int i = 1; i <= pageCount; i++)
+            {
+                // Build a Bookmark object with the required visual style.
+                Bookmark bm = new Bookmark
+                {
+                    Title = $"Page {i}",
+                    PageNumber = i,
+                    // Fully qualify System.Drawing.Color to avoid ambiguity with Aspose.Pdf.Color.
+                    TitleColor = System.Drawing.Color.Orange,
+                    // BoldFlag makes the bookmark text bold.
+                    BoldFlag = true
+                };
 
-            // Create orange‑colored bold bookmarks for every page.
-            // The CreateBookmarks overload expects a System.Drawing.Color.
-            bookmarkEditor.CreateBookmarks(System.Drawing.Color.Orange, boldFlag: true, italicFlag: false);
+                // Add the bookmark to the document. The overload that accepts a single Bookmark
+                // appends it as a top‑level entry.
+                editor.CreateBookmarks(bm);
+            }
 
-            // Save the PDF with the new bookmarks.
-            bookmarkEditor.Save(outputPath);
-
-            Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
+            // Save the PDF with the newly added bookmarks.
+            editor.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }
 }

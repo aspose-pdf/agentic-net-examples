@@ -1,21 +1,20 @@
-// Add Page Bookmarks to PDF Using PdfBookmarkEditor
+// Add Page Bookmarks to PDF with PdfBookmarkEditor
 //
-// Shows how to load a PDF, create a simple bookmark for each page with PdfBookmarkEditor, and save
-// the document with the new bookmarks.
+// Shows how to load a PDF, create a bookmark for each page without any visual style, and save the
+// updated document using Aspose.Pdf.Facades.PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,35 +22,28 @@ class Program
             return;
         }
 
-        try
+        // Obtain the number of pages via PdfFileInfo (PdfBookmarkEditor has no GetPageCount).
+        var fileInfo = new PdfFileInfo(inputPath);
+        int pageCount = fileInfo.NumberOfPages;
+        fileInfo.Close();
+
+        // PdfBookmarkEditor implements IDisposable, so wrap it in a using block.
+        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
-            // PdfBookmarkEditor implements IDisposable, so wrap it in a using block
-            using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+            // Bind the source PDF file.
+            bookmarkEditor.BindPdf(inputPath);
+
+            // Create a bookmark for each page using CreateBookmarkOfPage.
+            for (int pageNumber = 1; pageNumber <= pageCount; pageNumber++)
             {
-                // Bind the source PDF file
-                bookmarkEditor.BindPdf(inputPath);
-
-                // Determine the number of pages using a Document instance
-                using (Document doc = new Document(inputPath))
-                {
-                    // Aspose.Pdf uses 1‑based page indexing
-                    for (int i = 1; i <= doc.Pages.Count; i++)
-                    {
-                        // Create a simple bookmark for each page; no visual style is specified
-                        string title = $"Page {i}";
-                        bookmarkEditor.CreateBookmarkOfPage(title, i);
-                    }
-                }
-
-                // Save the PDF with the newly added bookmarks
-                bookmarkEditor.Save(outputPath);
+                string title = $"Page {pageNumber}";
+                bookmarkEditor.CreateBookmarkOfPage(title, pageNumber);
             }
 
-            Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
+            // Save the PDF with the new bookmarks.
+            bookmarkEditor.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }
 }

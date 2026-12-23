@@ -1,9 +1,9 @@
 // Add Bookmark to PDF Using PdfBookmarkEditor
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, adding a bookmark titled "Appendix" on page
-// 10, and saving the updated document.
+// Demonstrates loading an existing PDF, creating a bookmark titled "Appendix" on page 10 with
+// PdfBookmarkEditor, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -22,17 +22,24 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor does not implement IDisposable, so we instantiate it directly.
+        // PdfBookmarkEditor does not implement IDisposable, so we use a plain instance.
         PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-        // Load the PDF document into the editor.
+        // Bind the existing PDF document.
         bookmarkEditor.BindPdf(inputPath);
 
-        // Add a bookmark titled "Appendix" that points to page 10.
-        // The correct method on PdfBookmarkEditor is CreateBookmarkOfPage.
-        bookmarkEditor.CreateBookmarkOfPage("Appendix", 10);
+        // Create a facade Bookmark for page 10.
+        Bookmark bm = new Bookmark
+        {
+            Title = "Appendix",
+            PageNumber = 10,
+            Action = "GoTo" // optional, indicates a navigation action
+        };
 
-        // Save the modified PDF to a new file.
+        // Add the bookmark to the document.
+        bookmarkEditor.CreateBookmarks(bm);
+
+        // Save the modified PDF.
         bookmarkEditor.Save(outputPath);
         bookmarkEditor.Close();
 

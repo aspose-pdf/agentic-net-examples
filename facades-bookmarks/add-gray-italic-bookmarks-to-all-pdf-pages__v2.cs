@@ -1,14 +1,13 @@
-// Add Gray Italic Bookmarks to All PDF Pages
+// Create Gray Italic Bookmarks for All PDF Pages
 //
-// Demonstrates loading a PDF, determining its page count, and using PdfBookmarkEditor to create
-// gray italic bookmarks for each page before saving the modified document.
+// Demonstrates how to load a PDF with PdfBookmarkEditor, generate gray-colored italic bookmarks for
+// every page, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
-using System.Drawing;
+using System.Drawing; // for Color
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -24,32 +23,16 @@ class Program
             return;
         }
 
-        // Determine the number of pages using the core Document API.
-        int pageCount;
-        using (Document doc = new Document(inputPath))
-        {
-            pageCount = doc.Pages.Count; // 1‑based indexing
-        }
-
-        // Create and bind the PdfBookmarkEditor.
+        // Bind the PDF and create gray italic bookmarks for every page.
         using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
             bookmarkEditor.BindPdf(inputPath);
 
-            // Add a gray, italic bookmark for each page.
-            for (int i = 1; i <= pageCount; i++)
-            {
-                Bookmark bm = new Bookmark();
-                bm.Title = $"Page {i}";
-                bm.PageNumber = i;
-                bm.ItalicFlag = true;               // italic style
-                bm.BoldFlag = false;                // not bold
-                bm.TitleColor = System.Drawing.Color.Gray; // fully qualified to avoid ambiguity
-                // Create the bookmark in the PDF.
-                bookmarkEditor.CreateBookmarks(bm);
-            }
+            // Create bookmarks for all pages with gray color, non‑bold, italic.
+            // Overload: CreateBookmarks(System.Drawing.Color color, bool boldFlag, bool italicFlag)
+            bookmarkEditor.CreateBookmarks(Color.Gray, false, true);
 
-            // Save the modified PDF with the new bookmarks.
+            // Save the updated PDF.
             bookmarkEditor.Save(outputPath);
         }
 

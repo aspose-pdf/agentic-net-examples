@@ -1,9 +1,9 @@
 // Add Bookmarks to Specific PDF Pages
 //
-// Demonstrates how to load a PDF with PdfBookmarkEditor, create bookmarks for pages 7‑9 with custom
-// titles, and save the updated document.
+// Demonstrates how to use PdfBookmarkEditor to bind a PDF, create page bookmarks for pages 7‑9 with
+// custom titles, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -22,20 +22,18 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor does not implement IDisposable, instantiate directly.
-        var bookmarkEditor = new PdfBookmarkEditor();
+        // PdfBookmarkEditor does not implement IDisposable, so we instantiate it directly.
+        var editor = new PdfBookmarkEditor();
+        editor.BindPdf(inputPath);
 
-        // Bind the source PDF document.
-        bookmarkEditor.BindPdf(inputPath);
+        // Create bookmarks for pages 7, 8, and 9 using the correct API.
+        editor.CreateBookmarkOfPage("Block X", 7);
+        editor.CreateBookmarkOfPage("Block Y", 8);
+        editor.CreateBookmarkOfPage("Block Z", 9);
 
-        // Create bookmarks for pages 7, 8, and 9 with the required titles.
-        bookmarkEditor.CreateBookmarkOfPage("Block X", 7);
-        bookmarkEditor.CreateBookmarkOfPage("Block Y", 8);
-        bookmarkEditor.CreateBookmarkOfPage("Block Z", 9);
-
-        // Save the PDF with the new bookmarks.
-        bookmarkEditor.Save(outputPath);
-        bookmarkEditor.Close();
+        // Save the PDF with the new bookmarks and close the editor.
+        editor.Save(outputPath);
+        editor.Close();
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

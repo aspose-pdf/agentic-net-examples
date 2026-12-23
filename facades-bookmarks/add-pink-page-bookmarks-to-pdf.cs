@@ -1,13 +1,13 @@
-// Add Pink Page Bookmarks to PDF using PdfBookmarkEditor
+// Add Pink Bookmarks to Each PDF Page
 //
-// Shows how to load a PDF, create a pink‑colored regular bookmark for each page with
-// PdfBookmarkEditor, and save the updated document.
+// Shows how to load a PDF, bind it with PdfBookmarkEditor, create a regular pink‑colored bookmark
+// for every page, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Drawing;
+using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -16,7 +16,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,32 +24,40 @@ class Program
             return;
         }
 
-        // Get page count using Document (lifecycle rule: wrap in using)
-        int pageCount;
+        // Load the PDF to obtain page count
         using (Document doc = new Document(inputPath))
         {
-            pageCount = doc.Pages.Count; // 1‑based indexing
+            int pageCount = doc.Pages.Count;
+
+            // Create bookmark editor and bind the document
+            using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+            {
+                bookmarkEditor.BindPdf(doc);
+
+                // Define pink color for bookmarks (System.Drawing.Color)
+                System.Drawing.Color pink = System.Drawing.Color.FromArgb(255, 255, 191, 204); // light pink
+
+                // Add a regular bookmark for each page
+                for (int i = 1; i <= pageCount; i++)
+                {
+                    Bookmark bm = new Bookmark
+                    {
+                        Title = $"Page {i}",
+                        PageNumber = i,
+                        TitleColor = pink,
+                        BoldFlag = false,
+                        ItalicFlag = false,
+                        Open = false
+                    };
+
+                    // Create the bookmark in the PDF (single‑bookmark overload)
+                    bookmarkEditor.CreateBookmarks(bm);
+                }
+
+                // Save the PDF with the new bookmarks
+                bookmarkEditor.Save(outputPath);
+            }
         }
-
-        // PdfBookmarkEditor does not implement IDisposable
-        PdfBookmarkEditor editor = new PdfBookmarkEditor();
-        editor.BindPdf(inputPath);
-
-        // Create a pink colored regular bookmark for each page
-        for (int i = 1; i <= pageCount; i++)
-        {
-            Bookmark bm = new Bookmark();
-            bm.Title = $"Page {i}";
-            bm.PageNumber = i;
-            // Fully qualify the System.Drawing.Color to avoid ambiguity with Aspose.Pdf.Color
-            bm.TitleColor = System.Drawing.Color.Pink;
-            // CreateBookmarks takes a single Bookmark instance
-            editor.CreateBookmarks(bm);
-        }
-
-        // Save the modified PDF and close the editor
-        editor.Save(outputPath);
-        editor.Close();
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

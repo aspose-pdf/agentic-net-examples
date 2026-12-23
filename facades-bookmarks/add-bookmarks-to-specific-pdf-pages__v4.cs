@@ -1,9 +1,9 @@
 // Add Bookmarks to Specific PDF Pages
 //
-// Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating bookmarks for pages 4‑6
-// with custom titles, and saving the updated document.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating bookmarks for pages 4‑6 with custom
+// titles, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,38 +23,20 @@ class Program
             return;
         }
 
-        try
-        {
-            // Load the PDF document
-            using (Document doc = new Document(inputPath))
-            {
-                // Create the bookmark editor (does not implement IDisposable)
-                PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
+        // PdfBookmarkEditor does not implement IDisposable.
+        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-                // Bind the loaded document to the editor
-                bookmarkEditor.BindPdf(doc);
+        // Load and bind the source PDF.
+        bookmarkEditor.BindPdf(inputPath);
 
-                // Create individual Bookmark objects for the required pages
-                Bookmark bmA = new Bookmark { Title = "Segment A", PageNumber = 4 };
-                Bookmark bmB = new Bookmark { Title = "Segment B", PageNumber = 5 };
-                Bookmark bmC = new Bookmark { Title = "Segment C", PageNumber = 6 };
+        // Create bookmarks for pages 4, 5 and 6.
+        bookmarkEditor.CreateBookmarkOfPage("Segment A", 4);
+        bookmarkEditor.CreateBookmarkOfPage("Segment B", 5);
+        bookmarkEditor.CreateBookmarkOfPage("Segment C", 6);
 
-                // Add the bookmarks to the document via the editor
-                bookmarkEditor.CreateBookmarks(bmA);
-                bookmarkEditor.CreateBookmarks(bmB);
-                bookmarkEditor.CreateBookmarks(bmC);
+        // Save the PDF with the new bookmarks.
+        bookmarkEditor.Save(outputPath);
 
-                // Save the modified PDF with the new bookmarks
-                bookmarkEditor.Save(outputPath);
-                // Optional: release resources held by the editor
-                bookmarkEditor.Close();
-            }
-
-            Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }
 }

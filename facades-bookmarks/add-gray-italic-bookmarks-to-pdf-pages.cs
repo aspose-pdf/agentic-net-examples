@@ -1,22 +1,22 @@
 // Add Gray Italic Bookmarks to All PDF Pages
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, creating a gray-colored italic bookmark for
-// each page, and saving the updated document.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a gray italic bookmark for each page,
+// and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked_output.pdf";
+        const string outputPath = "output_bookmarked.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,36 +24,38 @@ class Program
             return;
         }
 
-        // Determine the number of pages in the source PDF.
+        // Obtain the number of pages using a Document (wrapped in using)
         int pageCount;
         using (Document doc = new Document(inputPath))
         {
             pageCount = doc.Pages.Count;
         }
 
-        // Use PdfBookmarkEditor to add bookmarks.
-        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+        // PdfBookmarkEditor does not implement IDisposable, so no using block
+        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
+
+        // Bind the source PDF
+        bookmarkEditor.BindPdf(inputPath);
+
+        // Create a gray italic bookmark for each page
+        for (int i = 1; i <= pageCount; i++)
         {
-            editor.BindPdf(inputPath);
-
-            for (int i = 1; i <= pageCount; i++)
+            // Build a Bookmark object (facade model)
+            Bookmark bm = new Bookmark
             {
-                // Build a single Bookmark instance with the required style.
-                Bookmark bm = new Bookmark
-                {
-                    Title = $"Page {i}",
-                    PageNumber = i,
-                    ItalicFlag = true,               // italic style
-                    TitleColor = System.Drawing.Color.Gray // fully qualified to avoid ambiguity
-                };
+                Title = $"Page {i}",
+                PageNumber = i,
+                ItalicFlag = true,          // italic style
+                TitleColor = System.Drawing.Color.Gray // gray color – System.Drawing.Color required
+            };
 
-                // Add the bookmark to the document.
-                editor.CreateBookmarks(bm);
-            }
-
-            // Save the PDF with the new bookmarks.
-            editor.Save(outputPath);
+            // Add the bookmark to the PDF via CreateBookmarks overload that accepts a Bookmark
+            bookmarkEditor.CreateBookmarks(bm);
         }
+
+        // Save the modified PDF
+        bookmarkEditor.Save(outputPath);
+        bookmarkEditor.Close();
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

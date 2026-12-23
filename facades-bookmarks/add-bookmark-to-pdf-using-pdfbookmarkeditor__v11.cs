@@ -1,13 +1,12 @@
-// Add Bookmark to PDF Using PdfBookmarkEditor
+// Add a Bookmark to a PDF using PdfBookmarkEditor
 //
 // Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark titled "Overview" on page
 // 4, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -23,29 +22,29 @@ class Program
             return;
         }
 
-        try
+        // Create the bookmark editor (does not implement IDisposable)
+        var editor = new PdfBookmarkEditor();
+
+        // Bind the existing PDF file
+        editor.BindPdf(inputPath);
+
+        // Define a new bookmark titled "Overview" that points to page 4
+        var overview = new Bookmark
         {
-            // PdfBookmarkEditor does not implement IDisposable, so we use a plain instance.
-            PdfBookmarkEditor editor = new PdfBookmarkEditor();
+            Title = "Overview",
+            PageNumber = 4,          // use PageNumber, not DestinationPageNumber
+            Action = "GoTo"        // required action string for a page link
+        };
 
-            // Load (bind) the existing PDF document.
-            editor.BindPdf(inputPath);
+        // Add the bookmark to the PDF – use CreateBookmarks which accepts a single Bookmark
+        editor.CreateBookmarks(overview);
 
-            // Create a bookmark titled "Overview" that points to page 4 (1‑based indexing).
-            // The facade provides CreateBookmarkOfPage for this purpose.
-            editor.CreateBookmarkOfPage("Overview", 4);
+        // Save the modified PDF
+        editor.Save(outputPath);
 
-            // Save the updated PDF to the specified output path.
-            editor.Save(outputPath);
+        // Close the editor (optional but good practice)
+        editor.Close();
 
-            // Close the editor (optional but recommended to release resources).
-            editor.Close();
-
-            Console.WriteLine($"Bookmark added and PDF saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
     }
 }

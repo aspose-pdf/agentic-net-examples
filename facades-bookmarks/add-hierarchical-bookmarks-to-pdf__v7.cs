@@ -1,13 +1,13 @@
-// Add Hierarchical Bookmarks to PDF with PdfBookmarkEditor
+// Add Hierarchical Bookmarks to PDF using PdfBookmarkEditor
 //
-// Shows how to load an existing PDF, create a parent bookmark with three child bookmarks, and save
-// the updated file using Aspose.Pdf's PdfBookmarkEditor facade.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a parent bookmark with three child
+// bookmarks, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Drawing;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,30 +23,29 @@ class Program
             return;
         }
 
-        // Instantiate the bookmark editor (does not implement IDisposable).
+        // PdfBookmarkEditor does NOT implement IDisposable, so we use a plain instance.
         var bookmarkEditor = new PdfBookmarkEditor();
-
-        // Bind the existing PDF document.
         bookmarkEditor.BindPdf(inputPath);
 
-        // Build the bookmark hierarchy using the facade Bookmark class.
-        var parent = new Bookmark
+        // Create a parent bookmark that points to page 1.
+        Bookmark parent = new Bookmark
         {
             Title = "Parent Bookmark",
             PageNumber = 1,
-            Open = true // optional – expands the parent when opened
+            Action = "GoTo" // Facade expects the action name as a string.
         };
 
-        var child1 = new Bookmark { Title = "Child 1", PageNumber = 2 };
-        var child2 = new Bookmark { Title = "Child 2", PageNumber = 3 };
-        var child3 = new Bookmark { Title = "Child 3", PageNumber = 4 };
+        // Create three child bookmarks pointing to pages 2, 3 and 4.
+        Bookmark child1 = new Bookmark { Title = "Child Bookmark 1", PageNumber = 2, Action = "GoTo" };
+        Bookmark child2 = new Bookmark { Title = "Child Bookmark 2", PageNumber = 3, Action = "GoTo" };
+        Bookmark child3 = new Bookmark { Title = "Child Bookmark 3", PageNumber = 4, Action = "GoTo" };
 
-        // Nest children under the parent via the ChildItems collection.
+        // Attach children to the parent. ChildItems is a Bookmarks collection.
         parent.ChildItems.Add(child1);
         parent.ChildItems.Add(child2);
         parent.ChildItems.Add(child3);
 
-        // Create the bookmarks in the PDF.
+        // Add the whole hierarchy to the PDF. CreateBookmarks accepts a SINGLE Bookmark.
         bookmarkEditor.CreateBookmarks(parent);
 
         // Save the updated PDF.

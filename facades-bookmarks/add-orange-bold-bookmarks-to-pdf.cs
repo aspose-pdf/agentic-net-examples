@@ -1,9 +1,9 @@
 // Add Orange Bold Bookmarks to Each PDF Page
 //
-// Demonstrates loading a PDF, binding it to PdfBookmarkEditor, creating orange-colored bold
-// bookmarks for every page, and saving the updated document.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a bold orange bookmark for every
+// page, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,32 +23,36 @@ class Program
             return;
         }
 
-        // Load the PDF document (Document implements IDisposable)
+        // Determine the number of pages (Aspose.Pdf uses 1‑based indexing)
+        int pageCount;
         using (Document doc = new Document(inputPath))
         {
-            // PdfBookmarkEditor also implements IDisposable
-            using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+            pageCount = doc.Pages.Count;
+        }
+
+        // Bind the PDF and add orange bold bookmarks for each page
+        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+        {
+            bookmarkEditor.BindPdf(inputPath);
+
+            for (int i = 1; i <= pageCount; i++)
             {
-                // Bind the loaded document to the editor
-                bookmarkEditor.BindPdf(doc);
-
-                // Create a bookmark for each page with orange color and bold style
-                for (int i = 1; i <= doc.Pages.Count; i++)
+                // Create a Bookmark instance, configure its appearance, then add it
+                Bookmark bm = new Bookmark
                 {
-                    Bookmark bm = new Bookmark();
-                    bm.Title = $"Page {i}";
-                    bm.PageNumber = i;
-                    // Fully qualify System.Drawing.Color to avoid ambiguity with Aspose.Pdf.Color
-                    bm.TitleColor = System.Drawing.Color.FromArgb(255, 255, 128, 0); // orange (R=255,G=128,B=0)
-                    bm.BoldFlag = true; // make the title bold
+                    Title = $"Page {i}",
+                    PageNumber = i,
+                    // TitleColor expects System.Drawing.Color, not Aspose.Pdf.Color
+                    TitleColor = System.Drawing.Color.FromArgb(255, 165, 0), // orange
+                    BoldFlag = true
+                };
 
-                    // Add the bookmark to the document via the editor
-                    bookmarkEditor.CreateBookmarks(bm);
-                }
-
-                // Save the PDF with the new bookmarks
-                bookmarkEditor.Save(outputPath);
+                // CreateBookmarks adds a single Bookmark to the document
+                bookmarkEditor.CreateBookmarks(bm);
             }
+
+            // Save the updated PDF
+            bookmarkEditor.Save(outputPath);
         }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");

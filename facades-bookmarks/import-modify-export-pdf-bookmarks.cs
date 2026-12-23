@@ -1,10 +1,9 @@
-// Import, Modify, and Export PDF Bookmarks using PdfBookmarkEditor
+// Import, Delete, and Export PDF Bookmarks with PdfBookmarkEditor
 //
-// Demonstrates binding a PDF, importing bookmarks from an XML hierarchy, deleting a specific
-// bookmark, and exporting the updated bookmark list to a new XML file using Aspose.Pdf's
-// PdfBookmarkEditor.
+// Demonstrates how to bind a PDF, import a bookmark hierarchy from XML, remove a specific bookmark,
+// and export the updated list back to XML using Aspose.Pdf's PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,48 +13,39 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string importXml = "hierarchy.xml";
-        const string exportXml = "final.xml";
-        const string bookmarkToDelete = "Draft";
+        const string pdfPath = "input.pdf";          // PDF to which bookmarks will be applied
+        const string importXmlPath = "hierarchy.xml"; // Source bookmark hierarchy
+        const string exportXmlPath = "final.xml";     // Destination for the updated bookmark list
+        const string bookmarkToDelete = "Draft";      // Title of the bookmark to remove
 
-        // Verify required files exist
+        // Verify that required files exist
         if (!File.Exists(pdfPath))
         {
             Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
-        if (!File.Exists(importXml))
+        if (!File.Exists(importXmlPath))
         {
-            Console.Error.WriteLine($"Bookmark XML not found: {importXml}");
+            Console.Error.WriteLine($"Import XML not found: {importXmlPath}");
             return;
         }
 
-        try
+        // PdfBookmarkEditor implements IDisposable, so wrap it in a using block
+        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
         {
-            // PdfBookmarkEditor does NOT implement IDisposable, so we instantiate directly
-            var bookmarkEditor = new PdfBookmarkEditor();
-
             // Bind the PDF document to the editor
             bookmarkEditor.BindPdf(pdfPath);
 
-            // Import bookmark hierarchy from the XML file (correct method name)
-            bookmarkEditor.ImportBookmarksWithXML(importXml);
+            // Import bookmarks from the provided XML hierarchy (correct method name)
+            bookmarkEditor.ImportBookmarksWithXML(importXmlPath);
 
-            // Delete the bookmark with the specified title (overload that accepts a title)
+            // Delete the bookmark with the specified title (single‑argument overload)
             bookmarkEditor.DeleteBookmarks(bookmarkToDelete);
 
-            // Export the resulting bookmark list to a new XML file (correct method name)
-            bookmarkEditor.ExportBookmarksToXML(exportXml);
-
-            // Release resources held by the editor
-            bookmarkEditor.Close();
-
-            Console.WriteLine($"Bookmarks processed successfully. Output saved to '{exportXml}'.");
+            // Export the resulting bookmark structure to the final XML file (correct method name)
+            bookmarkEditor.ExportBookmarksToXML(exportXmlPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Bookmarks processed. Final list saved to '{exportXmlPath}'.");
     }
 }

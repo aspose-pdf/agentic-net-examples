@@ -1,22 +1,22 @@
 // Add Blue Bold Bookmarks to Each PDF Page
 //
-// Demonstrates how to load a PDF with PdfBookmarkEditor, create a blue, bold top-level bookmark for
-// every page, and save the updated document.
+// Demonstrates loading a PDF, using PdfBookmarkEditor to create a blue, bold bookmark for every
+// page, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using System.Drawing;
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,36 +24,36 @@ class Program
             return;
         }
 
-        // Bind the source PDF to the bookmark editor.
-        PdfBookmarkEditor editor = new PdfBookmarkEditor();
-        editor.BindPdf(inputPath);
-
-        // Determine the number of pages.
-        int pageCount;
+        // Load the PDF to obtain the page count (Document must be disposed via using)
         using (Document doc = new Document(inputPath))
         {
-            pageCount = doc.Pages.Count;
-        }
+            int pageCount = doc.Pages.Count;
 
-        // Create a blue, bold bookmark for each page.
-        for (int i = 1; i <= pageCount; i++)
-        {
-            Bookmark bm = new Bookmark
+            // PdfBookmarkEditor is a Facade; it implements IDisposable, so wrap it in using
+            using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
             {
-                Title = $"Page {i}",
-                PageNumber = i,
-                // Fully qualify the Color to avoid ambiguity with Aspose.Pdf.Color
-                TitleColor = System.Drawing.Color.Blue,
-                BoldFlag = true
-            };
+                // Bind the existing PDF file (can bind by path or by Document instance)
+                bookmarkEditor.BindPdf(inputPath);
 
-            // Add the bookmark as a top‑level entry.
-            editor.CreateBookmarks(bm);
+                // Create a blue, bold bookmark for each page with a custom title
+                for (int i = 1; i <= pageCount; i++)
+                {
+                    Bookmark bm = new Bookmark();
+                    bm.Title = $"Page {i}";
+                    bm.PageNumber = i;
+                    // TitleColor expects System.Drawing.Color, not Aspose.Pdf.Color
+                    bm.TitleColor = System.Drawing.Color.Blue;
+                    bm.BoldFlag = true; // make the title bold
+                    // Add the bookmark to the PDF via the facade
+                    bookmarkEditor.CreateBookmarks(bm);
+                }
+
+                // Save the PDF with the new bookmarks
+                bookmarkEditor.Save(outputPath);
+                // Optional: close the editor explicitly (Dispose will also close)
+                bookmarkEditor.Close();
+            }
         }
-
-        // Save the PDF with the new bookmarks.
-        editor.Save(outputPath);
-        editor.Close();
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

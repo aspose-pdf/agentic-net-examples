@@ -1,9 +1,9 @@
-// Add Hierarchical Bookmarks to PDF using PdfBookmarkEditor
+// Add Hierarchical Bookmarks to PDF
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, creating a parent bookmark and a child
-// bookmark, linking them hierarchically, and saving the updated document.
+// Shows how to load a PDF with PdfBookmarkEditor, create a parent bookmark and a child bookmark,
+// attach them, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,52 +17,45 @@ class Program
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
 
+        // Ensure the source PDF exists – create a minimal placeholder if it does not.
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
-            return;
+            using var placeholder = new Document();
+            placeholder.Pages.Add();
+            placeholder.Save(inputPath);
         }
 
-        try
+        // Create the bookmark editor (it does not implement IDisposable).
+        var bookmarkEditor = new PdfBookmarkEditor();
+
+        // Bind the existing PDF document to the editor.
+        bookmarkEditor.BindPdf(inputPath);
+
+        // Build the bookmark hierarchy.
+        var parent = new Bookmark
         {
-            using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
-            {
-                // Bind the source PDF
-                editor.BindPdf(inputPath);
+            Title = "Chapter 8",
+            PageNumber = 3,   // 1‑based page number
+            Level = 0         // top‑level
+        };
 
-                // Create the parent bookmark (page 3)
-                Bookmark parent = new Bookmark
-                {
-                    Title = "Chapter 8",
-                    PageNumber = 3,
-                    Action = "GoTo"
-                };
-
-                // Create the child bookmark (page 4)
-                Bookmark child = new Bookmark
-                {
-                    Title = "Section 8.1",
-                    PageNumber = 4,
-                    Action = "GoTo"
-                };
-
-                // Attach child to parent
-                parent.ChildItems = new Bookmarks();
-                parent.ChildItems.Add(child);
-
-                // Add the bookmark hierarchy to the PDF
-                editor.CreateBookmarks(parent);
-
-                // Save the modified PDF
-                editor.Save(outputPath);
-                editor.Close();
-            }
-
-            Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
+        var child = new Bookmark
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+            Title = "Section 8.1",
+            PageNumber = 4,
+            Level = 1         // one level deeper than the parent
+        };
+
+        // Attach the child to the parent.
+        parent.ChildItems.Add(child);
+
+        // Add the hierarchy to the PDF.
+        bookmarkEditor.CreateBookmarks(parent);
+
+        // Save the modified PDF with the new bookmark hierarchy.
+        bookmarkEditor.Save(outputPath);
+
+        // Release internal resources.
+        bookmarkEditor.Close();
     }
 }

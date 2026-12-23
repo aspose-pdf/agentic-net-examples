@@ -1,9 +1,9 @@
-// Add Bookmark to PDF Using PdfBookmarkEditor
+// Add Bookmark to PDF Page with PdfBookmarkEditor
 //
-// Demonstrates loading a PDF, adding a bookmark titled "Chapter 1" on page 5, and saving the
-// updated document using Aspose.Pdf.Facades.PdfBookmarkEditor.
+// Demonstrates loading a PDF, creating a bookmark titled "Chapter 1" on page 5 using
+// PdfBookmarkEditor, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_bookmarked.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -22,26 +22,17 @@ class Program
             return;
         }
 
-        try
-        {
-            // PdfBookmarkEditor does not implement IDisposable.
-            var bookmarkEditor = new PdfBookmarkEditor();
+        // PdfBookmarkEditor does not implement IDisposable, but we must close it explicitly.
+        var bookmarkEditor = new PdfBookmarkEditor();
+        bookmarkEditor.BindPdf(inputPath);
 
-            // Load (bind) the existing PDF document.
-            bookmarkEditor.BindPdf(inputPath);
+        // Correct method to create a single bookmark on a specific page.
+        bookmarkEditor.CreateBookmarkOfPage("Chapter 1", 5);
 
-            // Create a bookmark titled "Chapter 1" that points to page 5 (1‑based indexing).
-            bookmarkEditor.CreateBookmarkOfPage("Chapter 1", 5);
+        // Save the updated PDF.
+        bookmarkEditor.Save(outputPath);
+        bookmarkEditor.Close();
 
-            // Save the PDF with the new bookmark.
-            bookmarkEditor.Save(outputPath);
-            bookmarkEditor.Close();
-
-            Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
     }
 }

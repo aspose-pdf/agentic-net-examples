@@ -1,13 +1,12 @@
 // Add Red Bookmarks to All PDF Pages
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, creating a regular red-colored bookmark for
-// each page, and saving the updated document.
+// Shows how to use PdfBookmarkEditor to create regular red-colored bookmarks for every page of an
+// existing PDF and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -16,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked_output.pdf";
+        const string outputPath = "bookmarked.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,16 +23,36 @@ class Program
             return;
         }
 
-        // Bind the PDF to the editor
-        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
-        bookmarkEditor.BindPdf(inputPath);
+        // Determine the number of pages in the PDF
+        int pageCount;
+        using (Document doc = new Document(inputPath))
+        {
+            pageCount = doc.Pages.Count; // 1‑based indexing
+        }
 
-        // Create regular (non‑outline) bookmarks for all pages, red colour, not bold, not italic
-        // The overload CreateBookmarks(Color, bool boldFlag, bool italicFlag) generates a bookmark per page.
-        bookmarkEditor.CreateBookmarks(System.Drawing.Color.Red, false, false);
+        // Create a PdfBookmarkEditor to manipulate bookmarks
+        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+        {
+            // Bind the existing PDF file
+            bookmarkEditor.BindPdf(inputPath);
 
-        // Save the PDF with the new bookmarks
-        bookmarkEditor.Save(outputPath);
+            // Add a regular (non‑bold, non‑italic) red bookmark for each page
+            for (int i = 1; i <= pageCount; i++)
+            {
+                Bookmark bm = new Bookmark();
+                bm.Title = $"Page {i}";
+                bm.PageNumber = i;
+                // TitleColor expects System.Drawing.Color, not Aspose.Pdf.Color
+                bm.TitleColor = System.Drawing.Color.Red;
+                bm.BoldFlag = false;
+                bm.ItalicFlag = false;
+                // Create the bookmark in the PDF
+                bookmarkEditor.CreateBookmarks(bm);
+            }
+
+            // Save the PDF with the new bookmarks
+            bookmarkEditor.Save(outputPath);
+        }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

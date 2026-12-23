@@ -1,13 +1,13 @@
-// Create Lime-Colored Bold Bookmarks for PDF Pages
+// Add Lime Colored Bold Bookmarks to All PDF Pages
 //
-// Loads a PDF, determines its page count, and uses PdfBookmarkEditor to add a lime‑colored bold
-// bookmark for each page before saving the updated document.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating page‑level bookmarks for every page
+// using a lime color and bold style, and saving the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // for System.Drawing.Color
+using System.Drawing; // needed for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -16,7 +16,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,36 +24,18 @@ class Program
             return;
         }
 
-        // Determine the number of pages in the source PDF
-        int pageCount;
-        using (Document doc = new Document(inputPath))
-        {
-            pageCount = doc.Pages.Count;
-        }
-
-        // Use PdfBookmarkEditor to add bookmarks
+        // PdfBookmarkEditor implements IDisposable, so wrap it in a using block.
         using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
         {
+            // Bind the existing PDF file.
             editor.BindPdf(inputPath);
 
-            // Create a lime‑colored bold bookmark for each page
-            for (int i = 1; i <= pageCount; i++)
-            {
-                Bookmark bm = new Bookmark
-                {
-                    Title = $"Page {i}",
-                    PageNumber = i,
-                    TitleColor = System.Drawing.Color.Lime, // fully qualified to avoid ambiguity
-                    BoldFlag = true,
-                    ItalicFlag = false,
-                    Open = true // optional – make the bookmark expanded
-                };
+            // Create a bookmark for every page.
+            // The overload (System.Drawing.Color, bool boldFlag, bool italicFlag) creates page‑level bookmarks.
+            // We use lime color and bold style as required.
+            editor.CreateBookmarks(System.Drawing.Color.Lime, boldFlag: true, italicFlag: false);
 
-                // Add the single bookmark to the document
-                editor.CreateBookmarks(bm);
-            }
-
-            // Save the PDF with the new bookmarks
+            // Save the modified PDF with bookmarks.
             editor.Save(outputPath);
         }
 

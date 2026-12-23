@@ -1,13 +1,12 @@
-// Create Blue Bold Bookmarks for All Pages with a Child Bookmark
+// Create Blue Bold Bookmarks with Child on Page 6
 //
-// Demonstrates loading a PDF, binding it to PdfBookmarkEditor, adding blue bold bookmarks for each
-// page, inserting a child bookmark under page six, and saving the updated document.
+// Shows how to load a PDF using PdfBookmarkEditor, add a blue bold bookmark for each page, insert a
+// child bookmark under page 6, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -24,49 +23,52 @@ class Program
             return;
         }
 
-        // Load the PDF to obtain page count (Document implements IDisposable)
+        // Determine the number of pages in the source PDF.
+        int pageCount;
         using (Document doc = new Document(inputPath))
         {
-            // Instantiate the bookmark editor and bind it to the loaded document
-            using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
-            {
-                editor.BindPdf(doc);
+            pageCount = doc.Pages.Count;
+        }
 
-                // Create a blue, bold bookmark for each page.
-                // For page 6 we also add a child bookmark titled "Details".
-                for (int i = 1; i <= doc.Pages.Count; i++)
+        // Create the bookmark editor and bind the source PDF.
+        using (PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor())
+        {
+            bookmarkEditor.BindPdf(inputPath);
+
+            // Add a blue, bold bookmark for each page.
+            for (int i = 1; i <= pageCount; i++)
+            {
+                // Create a bookmark for the current page.
+                Bookmark pageBookmark = new Bookmark
                 {
-                    // Top‑level bookmark for the current page
-                    Bookmark pageBookmark = new Bookmark
+                    Title = $"Page {i}",
+                    PageNumber = i,
+                    TitleColor = System.Drawing.Color.Blue, // System.Drawing.Color is required
+                    BoldFlag = true,
+                    ItalicFlag = false
+                };
+
+                // If this is page six, add a child bookmark titled "Details".
+                if (i == 6)
+                {
+                    Bookmark child = new Bookmark
                     {
-                        Title = $"Page {i}",
-                        PageNumber = i,
-                        TitleColor = System.Drawing.Color.Blue, // fully qualified to avoid ambiguity
+                        Title = "Details",
+                        PageNumber = 6,
+                        TitleColor = System.Drawing.Color.Blue,
                         BoldFlag = true,
                         ItalicFlag = false
                     };
-
-                    // If this is page 6, add a child bookmark under it
-                    if (i == 6)
-                    {
-                        Bookmark child = new Bookmark
-                        {
-                            Title = "Details",
-                            PageNumber = 6,
-                            TitleColor = System.Drawing.Color.Blue,
-                            BoldFlag = true,
-                            ItalicFlag = false
-                        };
-                        pageBookmark.ChildItems.Add(child);
-                    }
-
-                    // Add the constructed bookmark (with any children) to the document
-                    editor.CreateBookmarks(pageBookmark);
+                    // Add the child to the parent’s collection.
+                    pageBookmark.ChildItems.Add(child);
                 }
 
-                // Save the PDF with the new bookmark structure
-                editor.Save(outputPath);
+                // Add the (possibly hierarchical) bookmark to the PDF.
+                bookmarkEditor.CreateBookmarks(pageBookmark);
             }
+
+            // Save the modified PDF with the new bookmark structure.
+            bookmarkEditor.Save(outputPath);
         }
 
         Console.WriteLine($"Bookmarked PDF saved to '{outputPath}'.");

@@ -1,13 +1,12 @@
 // Add Page Bookmarks to PDF Using PdfBookmarkEditor
 //
-// Demonstrates loading a PDF, binding it with PdfBookmarkEditor, creating a simple bookmark for
-// each page, and saving the updated document.
+// Shows how to load a PDF with PdfBookmarkEditor, create a simple bookmark for each page without
+// any visual style, and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -15,7 +14,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked_output.pdf";
+        const string outputPath = "bookmarked.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,28 +22,25 @@ class Program
             return;
         }
 
-        // Determine the number of pages in the source PDF.
-        int pageCount;
-        using (Document doc = new Document(inputPath))
-        {
-            pageCount = doc.Pages.Count;
-        }
-
         // PdfBookmarkEditor does not implement IDisposable, so we instantiate it directly.
-        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
-        // Bind the existing PDF file.
-        bookmarkEditor.BindPdf(inputPath);
+        var editor = new PdfBookmarkEditor();
 
-        // Create a simple bookmark for each page. The facade provides CreateBookmarkOfPage
-        // which internally builds the required GoTo action – no need to reference GoToAction
-        // or use an AddBookmark method (which does not exist).
+        // Bind the existing PDF file.
+        editor.BindPdf(inputPath);
+
+        // Retrieve the number of pages via the underlying Document object.
+        int pageCount = editor.Document.Pages.Count; // pages are 1‑based
+
+        // Create a simple bookmark for each page with no visual style.
         for (int i = 1; i <= pageCount; i++)
         {
-            bookmarkEditor.CreateBookmarkOfPage($"Page {i}", i);
+            // CreateBookmarkOfPage adds the bookmark directly; no style parameters are needed.
+            editor.CreateBookmarkOfPage($"Page {i}", i);
         }
 
-        // Persist the changes.
-        bookmarkEditor.Save(outputPath);
+        // Save the PDF with the new bookmarks.
+        editor.Save(outputPath);
+        editor.Close();
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

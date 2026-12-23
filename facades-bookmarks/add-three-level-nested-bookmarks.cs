@@ -1,9 +1,9 @@
-// Add Three-Level Nested Bookmarks with PdfBookmarkEditor
+// Add Nested Bookmarks to PDF with PdfBookmarkEditor
 //
-// Shows how to load a PDF using PdfBookmarkEditor, create a parent bookmark with child and
-// sub‑child items, and save the document with the new bookmark hierarchy.
+// Shows how to bind a PDF, build a three‑level bookmark hierarchy (Part A → Chapter A1 → Section
+// A1.1) using PdfBookmarkEditor, and save the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,55 +15,61 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked.pdf";
+        const string outputPath = "bookmarked_output.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // PdfBookmarkEditor does NOT implement IDisposable, so we use a plain instance.
-        var bookmarkEditor = new PdfBookmarkEditor();
-        bookmarkEditor.BindPdf(inputPath);
-
-        // Build the bookmark hierarchy using the facade Bookmark class.
-        // Parent bookmark "Part A" on page 2.
-        var partABookmark = new Bookmark
+        try
         {
-            Title = "Part A",
-            PageNumber = 2,
-            Action = "GoTo",   // default action for a page link
-            Open = true
-        };
+            // Bind the PDF to the bookmark editor
+            using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+            {
+                editor.BindPdf(inputPath);
 
-        // Child bookmark "Chapter A1" on page 3.
-        var chapterA1Bookmark = new Bookmark
+                // Build the bookmark hierarchy
+                Bookmark partA = new Bookmark
+                {
+                    Title = "Part A",
+                    PageNumber = 2,
+                    Level = 1,
+                    ChildItems = new Bookmarks()
+                };
+
+                Bookmark chapterA1 = new Bookmark
+                {
+                    Title = "Chapter A1",
+                    PageNumber = 3,
+                    Level = 2,
+                    ChildItems = new Bookmarks()
+                };
+
+                Bookmark sectionA11 = new Bookmark
+                {
+                    Title = "Section A1.1",
+                    PageNumber = 4,
+                    Level = 3
+                };
+
+                // Assemble hierarchy
+                chapterA1.ChildItems.Add(sectionA11);
+                partA.ChildItems.Add(chapterA1);
+
+                // Create the bookmarks in the PDF (recursively adds children)
+                editor.CreateBookmarks(partA);
+
+                // Save the result
+                editor.Save(outputPath);
+            }
+
+            Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
         {
-            Title = "Chapter A1",
-            PageNumber = 3,
-            Action = "GoTo"
-        };
-
-        // Sub‑child bookmark "Section A1.1" on page 4.
-        var sectionA11Bookmark = new Bookmark
-        {
-            Title = "Section A1.1",
-            PageNumber = 4,
-            Action = "GoTo"
-        };
-
-        // Nest the bookmarks.
-        chapterA1Bookmark.ChildItems.Add(sectionA11Bookmark);
-        partABookmark.ChildItems.Add(chapterA1Bookmark);
-
-        // Add the whole hierarchy to the PDF.
-        bookmarkEditor.CreateBookmarks(partABookmark);
-
-        // Save the modified PDF.
-        bookmarkEditor.Save(outputPath);
-        bookmarkEditor.Close();
-
-        Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

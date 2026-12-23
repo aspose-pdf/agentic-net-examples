@@ -1,9 +1,9 @@
-// Replace PDF Bookmarks Using PdfBookmarkEditor
+// Replace PDF Bookmarks from XML using PdfBookmarkEditor
 //
-// Shows how to bind a PDF with PdfBookmarkEditor, delete all existing bookmarks, import a new
-// bookmark set from an XML file, and save the updated PDF.
+// Shows how to bind a PDF, delete all existing bookmarks, import new bookmarks from an XML file,
+// and save the updated PDF using Aspose.Pdf's PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,14 +13,14 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";      // source PDF
-        const string outputPath = "output.pdf"; // PDF after bookmark update
-        const string bookmarksXml = "new_set.xml"; // XML file with new bookmarks
+        const string inputPdf = "input.pdf";
+        const string bookmarksXml = "new_set.xml";
+        const string outputPdf = "output.pdf";
 
         // Verify required files exist
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
         if (!File.Exists(bookmarksXml))
@@ -29,22 +29,28 @@ class Program
             return;
         }
 
-        // PdfBookmarkEditor implements IDisposable, so we can use a using block.
-        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+        try
         {
-            // Bind the PDF document to the editor
-            editor.BindPdf(pdfPath);
+            // PdfBookmarkEditor does not implement IDisposable, so no using block is needed
+            PdfBookmarkEditor editor = new PdfBookmarkEditor();
 
-            // Remove all existing bookmarks (no‑argument overload deletes everything)
+            // Bind the existing PDF file
+            editor.BindPdf(inputPdf);
+
+            // Remove all existing bookmarks
             editor.DeleteBookmarks();
 
-            // Import the new set of bookmarks from the XML file (method name includes "WithXML")
+            // Import new bookmarks from the XML file (correct method name)
             editor.ImportBookmarksWithXML(bookmarksXml);
 
             // Save the modified PDF to a new file
-            editor.Save(outputPath);
-        }
+            editor.Save(outputPdf);
 
-        Console.WriteLine($"Bookmarks updated and saved to '{outputPath}'.");
+            Console.WriteLine($"Bookmarks updated and saved to '{outputPdf}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

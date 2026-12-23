@@ -1,51 +1,70 @@
 // Import and Modify PDF Bookmarks with PdfBookmarkEditor
 //
-// Shows how to bind a PDF, import bookmarks from an XML file, rename a specific bookmark, and save
-// the updated PDF using Aspose.Pdf's PdfBookmarkEditor.
+// Demonstrates how to bind an existing PDF, import bookmarks from an XML file, rename a specific
+// bookmark, and save the updated document using Aspose.Pdf's PdfBookmarkEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf; // Bookmark class resides here
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath   = "input.pdf";
-        const string importXml = "import1.xml";
-        const string outputPdf = "output.pdf";
+        const string pdfPath = "input.pdf";
+        const string xmlPath = "import1.xml";
+        const string outputPdfPath = "output.pdf";
 
-        // Verify input files exist
+        // ------------------------------------------------------------
+        // 1. Ensure a source PDF exists – create a minimal one with a bookmark.
+        // ------------------------------------------------------------
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
-            return;
+            using var seedDoc = new Document();
+            seedDoc.Pages.Add();
+            // Add an initial bookmark that will be present before import.
+            var outline = new OutlineItemCollection(seedDoc.Outlines) { Title = "SectionA" };
+            seedDoc.Outlines.Add(outline);
+            seedDoc.Save(pdfPath);
         }
-        if (!File.Exists(importXml))
+
+        // ------------------------------------------------------------
+        // 2. Ensure an import XML file exists – create a simple bookmark XML.
+        // ------------------------------------------------------------
+        if (!File.Exists(xmlPath))
         {
-            Console.Error.WriteLine($"Bookmark XML not found: {importXml}");
-            return;
+            // The XML schema expected by PdfBookmarkEditor is the same as the one
+            // produced by PdfBookmarkEditor.ExportBookmarksToXML. A minimal example:
+            string xmlContent = @"<?xml version=""1.0"" encoding=""utf-8""?>
+<Bookmark>
+  <Title>SectionA</Title>
+  <Action>GoTo</Action>
+  <PageNumber>1</PageNumber>
+</Bookmark>";
+            File.WriteAllText(xmlPath, xmlContent);
         }
 
-        // PdfBookmarkEditor does NOT implement IDisposable, so we instantiate it directly
-        PdfBookmarkEditor editor = new PdfBookmarkEditor();
+        // ------------------------------------------------------------
+        // 3. Perform the bookmark edit operations.
+        // ------------------------------------------------------------
+        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+        {
+            // Bind the existing PDF.
+            editor.BindPdf(pdfPath);
 
-        // Bind the existing PDF file
-        editor.BindPdf(pdfPath);
+            // Import bookmarks from the XML file.
+            editor.ImportBookmarksWithXML(xmlPath);
 
-        // Import bookmarks from the XML file (correct method name)
-        editor.ImportBookmarksWithXML(importXml);
+            // Rename the bookmark "SectionA" to "SectionAlpha".
+            editor.ModifyBookmarks("SectionA", "SectionAlpha");
 
-        // Rename the bookmark titled "SectionA" to "SectionAlpha"
-        // The facade provides ModifyBookmarks(sourceTitle, destinationTitle)
-        editor.ModifyBookmarks("SectionA", "SectionAlpha");
+            // Save the updated PDF.
+            editor.Save(outputPdfPath);
+        }
 
-        // Save the updated PDF
-        editor.Save(outputPdf);
-
-        Console.WriteLine($"PDF saved with updated bookmarks to '{outputPdf}'.");
+        Console.WriteLine($"Bookmarks updated and saved to '{outputPdfPath}'.");
     }
 }

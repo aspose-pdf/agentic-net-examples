@@ -1,13 +1,13 @@
-// Add Magenta Bookmarks to All PDF Pages
+// Create Magenta Page Bookmarks with PdfBookmarkEditor
 //
-// Shows how to bind a PDF with PdfBookmarkEditor, create regular magenta‑colored bookmarks for
-// every page, and save the updated file.
+// Demonstrates loading a PDF, creating a level‑1 magenta colored bookmark for each page using
+// PdfBookmarkEditor, and saving the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
+using System.Drawing;
 using System.IO;
-using System.Drawing; // for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -16,7 +16,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked_output.pdf";
+        const string outputPath = "bookmarked.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,17 +24,38 @@ class Program
             return;
         }
 
-        // Bind the source PDF to the bookmark editor
-        PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
-        bookmarkEditor.BindPdf(inputPath);
+        // Get page count
+        int pageCount;
+        using (Document doc = new Document(inputPath))
+        {
+            pageCount = doc.Pages.Count; // 1‑based count
+        }
 
-        // Create magenta coloured regular (non‑bold, non‑italic) bookmarks for every page
-        // The overload CreateBookmarks(System.Drawing.Color, bool, bool) generates a bookmark per page.
-        bookmarkEditor.CreateBookmarks(System.Drawing.Color.Magenta, false, false);
+        // Bind the PDF to the bookmark editor
+        using (PdfBookmarkEditor editor = new PdfBookmarkEditor())
+        {
+            editor.BindPdf(inputPath);
 
-        // Save the PDF with the new bookmarks
-        bookmarkEditor.Save(outputPath);
-        bookmarkEditor.Close();
+            // Create a magenta coloured level‑1 bookmark for each page
+            for (int i = 1; i <= pageCount; i++)
+            {
+                Bookmark bm = new Bookmark
+                {
+                    Title = $"Page {i}",
+                    PageNumber = i,
+                    Level = 1,
+                    // Fully qualify the colour to avoid ambiguity with Aspose.Pdf.Color
+                    TitleColor = System.Drawing.Color.Magenta
+                };
+
+                // Add the single bookmark to the document
+                editor.CreateBookmarks(bm);
+            }
+
+            // Save the updated PDF
+            editor.Save(outputPath);
+            // editor.Close() is optional because the using statement disposes it
+        }
 
         Console.WriteLine($"Bookmarks added and saved to '{outputPath}'.");
     }

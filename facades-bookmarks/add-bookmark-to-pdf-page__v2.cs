@@ -1,9 +1,9 @@
-// Add Bookmark to PDF Page Using PdfBookmarkEditor
+// Add Bookmark to PDF Using PdfBookmarkEditor
 //
-// Demonstrates loading a PDF with PdfBookmarkEditor, creating a bookmark titled "Details" on page
-// 9, and saving the updated document.
+// Demonstrates loading a PDF with PdfBookmarkEditor, creating a "Details" bookmark on page 9, and
+// saving the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades bookmarks), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades bookmarks), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,30 +13,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "bookmarked_output.pdf";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output.pdf";
 
-        // Verify the source file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // PdfBookmarkEditor does NOT implement IDisposable, so we manage it manually
-        var bookmarkEditor = new PdfBookmarkEditor();
+        try
+        {
+            // PdfBookmarkEditor does NOT implement IDisposable, so we instantiate it directly.
+            PdfBookmarkEditor bookmarkEditor = new PdfBookmarkEditor();
 
-        // Load (bind) the PDF document
-        bookmarkEditor.BindPdf(inputPath);
+            // Bind the existing PDF file.
+            bookmarkEditor.BindPdf(inputPath);
 
-        // Create a bookmark titled "Details" that points to page 9 (1‑based indexing)
-        // Use the correct method provided by PdfBookmarkEditor
-        bookmarkEditor.CreateBookmarkOfPage("Details", 9);
+            // Create a new bookmark titled "Details" that points to page 9.
+            // The Bookmark class in Aspose.Pdf.Facades uses Title, PageNumber, and Action (string).
+            Bookmark bookmark = new Bookmark
+            {
+                Title  = "Details",
+                PageNumber = 9,
+                Action = "GoTo" // string value, not an enum.
+            };
 
-        // Save the modified PDF
-        bookmarkEditor.Save(outputPath);
-        bookmarkEditor.Close();
+            // Add the bookmark to the document using the correct API surface.
+            bookmarkEditor.CreateBookmarks(bookmark);
 
-        Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
+            // Save the modified PDF.
+            bookmarkEditor.Save(outputPath);
+
+            Console.WriteLine($"Bookmark added and saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }
