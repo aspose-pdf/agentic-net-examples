@@ -1,22 +1,21 @@
 // Convert PDF Pages to JPEG with Font Substitutions
 //
-// The example loads a PDF, registers missing‑font substitutions via FontRepository, and converts
-// the first three pages to JPEG images using JpegDevice.
+// The example loads a PDF, registers font substitution rules via FontRepository, and converts the
+// first three pages to JPEG images using JpegDevice.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;                     // Document class
-using Aspose.Pdf.Text;                // FontRepository & SimpleFontSubstitution
-using Aspose.Pdf.Devices;             // JpegDevice and Resolution
+using Aspose.Pdf;
+using Aspose.Pdf.Devices;
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath   = "input.pdf";
-        const string outputDir = "Images";
+        const string pdfPath = "input.pdf";
 
         if (!File.Exists(pdfPath))
         {
@@ -24,31 +23,28 @@ class Program
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
-
-        // Register font substitutions (missing font name -> substitute font name)
-        // SimpleFontSubstitution replaces a missing font with an existing one.
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("MissingFont1", "Arial"));
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("MissingFont2", "Times New Roman"));
-        // Add more substitutions as needed:
-        // FontRepository.Substitutions.Add(new SimpleFontSubstitution("MissingFont3", "Calibri"));
+        // Register font substitutions – use SimpleFontSubstitution (the correct type)
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Helvetica"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Times-Roman"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Courier New", "Courier"));
 
         // Load the PDF document
         Document pdfDocument = new Document(pdfPath);
 
-        // Convert pages 1‑3 to JPEG images using JpegDevice (cross‑platform, no System.Drawing)
-        for (int pageNumber = 1; pageNumber <= 3 && pageNumber <= pdfDocument.Pages.Count; pageNumber++)
-        {
-            string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
-            using (FileStream imageStream = new FileStream(outPath, FileMode.Create))
-            {
-                // Set desired resolution (e.g., 150 DPI)
-                JpegDevice jpegDevice = new JpegDevice(new Resolution(150));
-                jpegDevice.Process(pdfDocument.Pages[pageNumber], imageStream);
-            }
+        // Convert pages 1‑3 to JPEG images using JpegDevice
+        // JpegDevice constructor: (resolution DPI, quality 0‑100)
+        JpegDevice jpegDevice = new JpegDevice(150, 90);
 
-            Console.WriteLine($"Saved page {pageNumber} as JPEG to '{outPath}'.");
+        int maxPage = Math.Min(3, pdfDocument.Pages.Count);
+        for (int pageNumber = 1; pageNumber <= maxPage; pageNumber++)
+        {
+            string outPath = $"page_{pageNumber}.jpg";
+            using (FileStream outStream = new FileStream(outPath, FileMode.Create))
+            {
+                // Process the specific page of the document
+                jpegDevice.Process(pdfDocument.Pages[pageNumber], outStream);
+            }
+            Console.WriteLine($"Saved page {pageNumber} as {outPath}");
         }
     }
 }

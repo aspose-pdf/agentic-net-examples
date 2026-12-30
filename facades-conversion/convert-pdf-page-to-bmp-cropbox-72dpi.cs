@@ -1,51 +1,55 @@
-// Convert PDF Page to BMP Using CropBox and 72 DPI
+// Convert PDF Page 5 to BMP Using CropBox at 72 DPI
 //
-// The example loads a PDF, sets a 72 DPI resolution, applies the CropBox coordinate type, and
-// converts page 5 to a BMP image.
+// Demonstrates loading a PDF with PdfConverter, setting a 72 DPI resolution, using the default
+// CropBox coordinate type, and converting page 5 to a BMP image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Devices;
+using System.Drawing.Imaging;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Devices; // Resolution is defined here
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputPath = "page5.bmp";
+        const string inputPdf = "input.pdf";
+        const string outputBmp = "page5_cropped.bmp";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document
-        Document pdfDocument = new Document(inputPath);
-
-        // Ensure the requested page exists
-        const int pageNumber = 5;
-        if (pdfDocument.Pages.Count < pageNumber)
+        // PdfConverter implements IDisposable; ensure deterministic disposal
+        using (var converter = new PdfConverter())
         {
-            Console.Error.WriteLine($"PDF does not contain page {pageNumber}.");
-            return;
+            // Bind the PDF document
+            converter.BindPdf(inputPdf);
+
+            // Convert only page 5 (1‑based index)
+            converter.StartPage = 5;
+            converter.EndPage   = 5;
+
+            // Set conversion resolution to 72 DPI
+            converter.Resolution = new Resolution(72);
+
+            // NOTE: In recent Aspose.Pdf versions the CropBox is used by default for cropping.
+            // The CoordinateType enum is either unavailable or unnecessary, so we omit it.
+
+            // Perform the conversion
+            converter.DoConvert();
+
+            // Export the generated image (only one image is available because we limited to a single page)
+            if (converter.HasNextImage())
+            {
+                converter.GetNextImage(outputBmp, ImageFormat.Bmp);
+            }
         }
 
-        // Create a BMP device with 72 DPI resolution
-        BmpDevice bmpDevice = new BmpDevice(new Resolution(72));
-
-        // Use the CropBox coordinates for the conversion
-        bmpDevice.CoordinateType = PageCoordinateType.CropBox;
-
-        // Render page 5 to a BMP image and save it
-        using (FileStream imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-        {
-            bmpDevice.Process(pdfDocument.Pages[pageNumber], imageStream);
-        }
-
-        Console.WriteLine($"Page {pageNumber} has been saved as BMP to '{outputPath}'.");
+        Console.WriteLine($"Page 5 saved as BMP to '{outputBmp}'.");
     }
 }

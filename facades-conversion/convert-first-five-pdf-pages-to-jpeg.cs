@@ -1,69 +1,56 @@
 // Convert First Five PDF Pages to JPEG Images
 //
-// Shows how to load a PDF with PdfConverter, limit conversion to pages 1‑5, set a custom
-// resolution, and save each page as a JPEG file.
+// Demonstrates loading a PDF with PdfConverter, limiting the conversion to the first five pages,
+// and saving each page as a JPEG image using default settings.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;          // Resolution
-using System.Drawing.Imaging;      // ImageFormat
+using Aspose.Pdf.Devices;
+using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputFolder = "Images";
+        const string inputPath = "input.pdf";
+        const string outputDir = "Images";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        try
+        using (PdfConverter converter = new PdfConverter())
         {
-            // PdfConverter implements IDisposable, so wrap it in a using block
-            using (PdfConverter converter = new PdfConverter())
+            // Bind the PDF document
+            converter.BindPdf(inputPath);
+
+            // Configure conversion – page range and resolution
+            converter.StartPage = 1;
+            converter.EndPage   = 5;
+            converter.Resolution = new Resolution(150); // optional, default is 96 DPI
+
+            // Prepare the conversion (no arguments)
+            converter.DoConvert();
+
+            // Write each page as a JPEG image
+            int pageNumber = converter.StartPage;
+            while (converter.HasNextImage())
             {
-                // Load the PDF document
-                converter.BindPdf(inputPdf);
-
-                // Define the page range: first five pages
-                converter.StartPage = 1;
-                converter.EndPage   = 5;
-
-                // Optional: set a resolution (dots per inch). Default is 96 DPI.
-                converter.Resolution = new Resolution(150);
-
-                // Prepare the conversion – no arguments are required.
-                converter.DoConvert();
-
-                // Convert each page in the range to a JPEG image.
-                int pageNumber = converter.StartPage;
-                while (converter.HasNextImage())
-                {
-                    string outPath = Path.Combine(outputFolder, $"Page_{pageNumber}.jpg");
-                    // GetNextImage writes the current page to the specified file using the given ImageFormat.
-                    converter.GetNextImage(outPath, ImageFormat.Jpeg);
-                    Console.WriteLine($"Saved: {outPath}");
-                    pageNumber++;
-                }
+                string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
+                converter.GetNextImage(outPath, ImageFormat.Jpeg);
+                pageNumber++;
             }
+
+            converter.Close();
         }
-        // PdfConverter may still rely on GDI+ for image encoding; handle platform‑specific issues gracefully.
-        catch (TypeInitializationException)
-        {
-            Console.WriteLine("Image conversion requires Windows (GDI+). Skipped on this platform.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine("First five pages have been converted to JPEG images.");
     }
 }

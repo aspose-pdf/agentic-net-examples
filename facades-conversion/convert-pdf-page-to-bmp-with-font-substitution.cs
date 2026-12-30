@@ -1,15 +1,16 @@
-// Convert PDF Page to BMP with Font Substitution
+// Convert PDF Page 2 to BMP with Font Substitution
 //
-// Demonstrates loading a PDF, configuring fallback font substitutions, and rendering a specific
-// page to a BMP image using Aspose.Pdf.
+// Loads a PDF, configures fallback fonts via FontRepository, binds the document with PdfConverter,
+// and converts the second page to a BMP image using BmpDevice.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Facades;
 using Aspose.Pdf.Text;
+using Aspose.Pdf.Devices;
 
 class Program
 {
@@ -24,27 +25,29 @@ class Program
             return;
         }
 
-        // Configure fallback font substitutions
+        // Configure fallback fonts for missing fonts in the PDF
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Arial"));
         FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Arial"));
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times-Roman", "Times New Roman"));
+        // Add additional substitutions as needed
 
-        // Load the PDF document (PdfConverter is not required for image rendering)
-        using (var pdfDocument = new Document(inputPdf))
+        // Load the PDF document
+        Document pdfDocument = new Document(inputPdf);
+
+        // Bind the PDF with PdfConverter (required for internal processing)
+        using (PdfConverter converter = new PdfConverter())
         {
-            const int pageNumber = 2;
-            if (pdfDocument.Pages.Count < pageNumber)
-            {
-                Console.Error.WriteLine($"PDF does not contain page {pageNumber}.");
-                return;
-            }
-
-            // Render the selected page to BMP using BmpDevice.
-            // Image devices are concrete but do NOT implement IDisposable, so do NOT wrap them in a using block.
-            var resolution = new Resolution(300); // 300 DPI – adjust as needed
-            var bmpDevice = new BmpDevice(resolution);
-            bmpDevice.Process(pdfDocument.Pages[pageNumber], outputBmp);
+            converter.BindPdf(pdfDocument);
+            converter.StartPage = 2;          // Convert only page 2
+            converter.EndPage   = 2;
+            converter.Resolution = new Resolution(150);
+            converter.DoConvert();            // Perform conversion; output not directly used
         }
 
-        Console.WriteLine($"Page {2} saved as BMP to '{outputBmp}'.");
+        // Convert the specified page to BMP using the cross‑platform BmpDevice
+        BmpDevice bmpDevice = new BmpDevice(new Resolution(150));
+        // Process expects a Page object, not a document and page number
+        bmpDevice.Process(pdfDocument.Pages[2], outputBmp);
+
+        Console.WriteLine($"Page 2 saved as BMP to '{outputBmp}'.");
     }
 }

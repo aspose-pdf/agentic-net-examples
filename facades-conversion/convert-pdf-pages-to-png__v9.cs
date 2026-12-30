@@ -1,51 +1,60 @@
-// Convert PDF Pages to PNG Images
+// Convert PDF Pages to PNG Images using PdfConverter
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and convert each page to a
-// PNG image using PngDevice, then clean up resources.
+// Shows how to load a PDF with Aspose.Pdf.Facades.PdfConverter, set conversion options, export each
+// page as a PNG image, and properly release resources.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Drawing.Imaging;
+using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Drawing;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputDir = "Images";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "Images";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(pdfPath))
+        // PdfConverter implements IDisposable, so wrap it in a using block.
+        using (var converter = new PdfConverter())
         {
-            // Set the desired resolution (DPI) for the PNG images
-            var resolution = new Resolution(150);
+            // Bind the source PDF file.
+            converter.BindPdf(inputPdfPath);
 
-            // PngDevice does NOT implement IDisposable, so we instantiate it once and reuse it
-            var pngDevice = new PngDevice(resolution);
+            // Configure conversion settings.
+            converter.StartPage = 1;
+            converter.EndPage = converter.PageCount; // convert all pages
+            converter.Resolution = new Resolution(150); // DPI – adjust as needed
+            // converter.CoordinateType = PageCoordinateType.CropBox; // optional
 
-            // Iterate over each page (Aspose.Pdf pages are 1‑based)
-            for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber++)
+            // Prepare the conversion.
+            converter.DoConvert();
+
+            // Export each page as a PNG image.
+            int pageNumber = converter.StartPage;
+            while (converter.HasNextImage())
             {
-                string outPath = System.IO.Path.Combine(outputDir, $"page_{pageNumber}.png");
-                using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
-                {
-                    // Convert the page to PNG and write directly to the file stream
-                    pngDevice.Process(doc.Pages[pageNumber], outStream);
-                }
-                Console.WriteLine($"Saved page {pageNumber} → {outPath}");
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
+                converter.GetNextImage(outputPath, ImageFormat.Png);
+                Console.WriteLine($"Saved page {pageNumber} as PNG to '{outputPath}'.");
+                pageNumber++;
             }
+
+            // Release resources held by the converter.
+            converter.Close();
         }
+
+        Console.WriteLine("All pages have been converted to PNG images.");
     }
 }

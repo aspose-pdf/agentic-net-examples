@@ -1,9 +1,9 @@
-// Convert PDF to JPEG Images with PdfConverter
+// Convert PDF Pages to JPEG Images with PdfConverter
 //
-// Shows how to load a PDF using PdfConverter, set a 96 dpi resolution, and export every page as a
-// JPEG file.
+// Demonstrates loading a PDF with PdfConverter, setting a 96 dpi resolution, and converting every
+// page to separate JPEG files using default settings.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,37 +14,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPattern = "page_{0}.jpg"; // {0} will be replaced by page number
+        const string inputPdf = "input.pdf";
+        const string outputDir = "Images";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // PdfConverter implements IDisposable – wrap it in a using block.
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputDir);
+
+        // PdfConverter implements IDisposable, so wrap it in a using block
         using (PdfConverter converter = new PdfConverter())
         {
-            // Bind the source PDF document.
-            converter.BindPdf(inputPdfPath);
+            // Bind the PDF document to the converter
+            converter.BindPdf(inputPdf);
 
-            // Set the desired resolution (dots per inch).
+            // Set the range of pages to convert (all pages)
+            converter.StartPage = 1;
+            converter.EndPage   = converter.PageCount;
+
+            // Set the resolution (dots per inch) for image conversion
             converter.Resolution = new Resolution(96);
 
-            // Convert the whole document.
-            converter.StartPage = 1;
-            converter.EndPage   = converter.PageCount; // all pages
+            // Prepare the conversion
             converter.DoConvert();
 
-            // Save each page as a JPEG image using the file‑extension inference overload.
-            for (int page = 1; page <= converter.PageCount; page++)
+            // Iterate over all pages and save each as a JPEG image
+            for (int pageNumber = 1; pageNumber <= converter.PageCount; pageNumber++)
             {
-                string outputPath = string.Format(outputPattern, page);
-                // GetNextImage infers the image format from the file extension (".jpg" → JPEG).
+                string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
+                // GetNextImage saves the next page in the sequence; the format is inferred from the file extension
                 converter.GetNextImage(outputPath);
-                Console.WriteLine($"Saved page {page} as {outputPath}");
             }
         }
+
+        Console.WriteLine("All pages have been converted to JPEG images.");
     }
 }

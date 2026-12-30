@@ -1,61 +1,60 @@
-// Convert PDF to GIF Images with Custom Font Mapping
+// Convert PDF Pages to GIF with Custom Font Mapping
 //
-// Shows how to bind a PDF with PdfConverter, register custom font substitutions, set a 180 DPI
-// resolution, and rasterize each page to separate GIF files.
+// Shows how to load a PDF with PdfConverter, add custom font substitutions, set a 180 DPI
+// resolution, and convert each page to separate GIF images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // for Resolution
-using Aspose.Pdf.Text;   // for FontRepository and SimpleFontSubstitution
+using Aspose.Pdf.Devices;
+using Aspose.Pdf.Text; // required for FontRepository and SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputFolder = "GifPages";
+        const string pdfPath   = "input.pdf";
+        const string outputDir = "GifPages";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // PdfConverter implements IDisposable – wrap in using for deterministic cleanup
+        // Register custom fonts – PdfConverter will use the fonts that are loaded into the FontRepository
+        // In recent Aspose.PDF versions AddFont was removed; use Substitutions with SimpleFontSubstitution.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("CustomFont1", @"C:\Fonts\CustomFont1.ttf"));
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("CustomFont2", @"C:\Fonts\CustomFont2.otf"));
+        // If you also need to map PDF‑internal font names to the above fonts, add additional substitutions as required.
+
         using (PdfConverter converter = new PdfConverter())
         {
-            // Bind the PDF document to the converter
+            // Bind the source PDF file
             converter.BindPdf(pdfPath);
 
-            // Register custom fonts (PDF font name -> local TTF/OTF file)
-            // Use FontRepository.Substitutions with SimpleFontSubstitution (AddFontFile was removed in newer versions)
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("CustomFont1", @"C:\Fonts\CustomFont1.ttf"));
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("CustomFont2", @"C:\Fonts\CustomFont2.otf"));
+            // Set the page range – convert the whole document
+            converter.StartPage = 1;
+            converter.EndPage   = converter.PageCount; // PageCount is 1‑based after BindPdf
 
-            // Set the resolution for rasterization (dots per inch)
+            // Set the rendering resolution (DPI)
             converter.Resolution = new Resolution(180);
 
-            // Convert the whole document (all pages)
-            converter.StartPage = 1;
-            converter.EndPage   = converter.PageCount; // after BindPdf the PageCount is known
+            // Prepare the conversion
             converter.DoConvert();
 
-            // Save each page as a GIF image. GetNextImage writes the file whose format is inferred from the extension.
-            for (int pageNumber = 1; pageNumber <= converter.PageCount; pageNumber++)
+            // Convert each page to a GIF image using GetNextImage (format inferred from file extension)
+            for (int i = 1; i <= converter.PageCount; i++)
             {
-                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.gif");
-                converter.GetNextImage(outputPath);
-                Console.WriteLine($"Saved page {pageNumber} as GIF → {outputPath}");
+                string outPath = Path.Combine(outputDir, $"page_{i}.gif");
+                converter.GetNextImage(outPath); // saves the current page as GIF
+                Console.WriteLine($"Saved page {i} as GIF: {outPath}");
             }
-
-            // Optional explicit close (Dispose will also handle it)
-            converter.Close();
         }
     }
 }

@@ -1,63 +1,69 @@
-// Convert Specific PDF Pages to High‑Quality TIFF with Custom Font Mapping
+// Convert PDF Pages 5‑6 to High‑Quality TIFF with Custom Font Mapping
 //
-// Demonstrates loading a PDF, adding a custom TrueType font substitution, setting a 300 DPI
-// resolution, and converting pages 5‑6 to separate high‑quality TIFF images using PdfConverter.
+// Demonstrates loading a PDF with Aspose.Pdf.Facades.PdfConverter, registering a custom font for
+// substitution, setting a 300 DPI resolution, and converting pages 5‑6 to separate TIFF images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices; // for Resolution struct
-using Aspose.Pdf.Text;   // for FontRepository and SimpleFontSubstitution
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Devices; // for Resolution
+using Aspose.Pdf.Text;   // required for FontRepository and SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath   = "input.pdf";
-        const string outputDir = "output_images";
-        const string fontPath  = @"C:\Fonts\CustomFont.ttf"; // full path to the TrueType font
+        const string pdfPath = "input.pdf";
+        const string customFont = "customfont.ttf";
+        const string outputFolder = "TiffPages";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
-
-        // Register the custom TrueType font so that the converter can use it when the PDF references it.
-        // In recent Aspose.PDF versions FontRepository.AddFont was removed; use a substitution instead.
-        // The wildcard "*" maps any missing font name to the supplied custom font.
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", fontPath));
-
-        // Convert pages 5 and 6 to separate high‑quality TIFF files (300 DPI).
-        for (int pageNumber = 5; pageNumber <= 6; pageNumber++)
+        if (!File.Exists(customFont))
         {
-            string outPath = Path.Combine(outputDir, $"page_{pageNumber}.tiff");
+            Console.Error.WriteLine($"Font file not found: {customFont}");
+            return;
+        }
 
-            using (PdfConverter converter = new PdfConverter())
+        Directory.CreateDirectory(outputFolder);
+
+        // Register the custom font for substitution (FontRepository.AddFontFile was removed in newer versions).
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", customFont));
+
+        // Create a PdfConverter instance.
+        using (PdfConverter converter = new PdfConverter())
+        {
+            // Load the source PDF.
+            converter.BindPdf(pdfPath);
+
+            // Define the page range we want to convert (pages 5‑6).
+            converter.StartPage = 5;
+            converter.EndPage   = 6;
+
+            // Set rasterization resolution to 300 DPI for high‑quality output.
+            converter.Resolution = new Resolution(300);
+
+            // Prepare the conversion.
+            converter.DoConvert();
+
+            // Convert each page to a separate TIFF file.
+            for (int pageNumber = converter.StartPage; pageNumber <= converter.EndPage; pageNumber++)
             {
-                // Load the source PDF.
-                converter.BindPdf(pdfPath);
-
-                // Restrict conversion to a single page.
-                converter.StartPage = pageNumber;
-                converter.EndPage   = pageNumber;
-
-                // Set rasterization resolution to 300 DPI.
-                converter.Resolution = new Resolution(300);
-
-                // Perform the conversion.
-                converter.DoConvert();
-
-                // Save the page as a TIFF image. The output is a lossless, high‑quality TIFF.
-                converter.SaveAsTIFF(outPath);
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.tiff");
+                // GetNextImage infers the format from the file extension.
+                converter.GetNextImage(outputPath);
+                Console.WriteLine($"Page {pageNumber} saved as TIFF: {outputPath}");
             }
 
-            Console.WriteLine($"Page {pageNumber} saved to {outPath}");
+            // Release resources.
+            converter.Close();
         }
     }
 }

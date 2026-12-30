@@ -1,23 +1,22 @@
 // Convert FDF Form Data to XML
 //
-// Demonstrates how to convert an FDF file containing form data into an XML file using Aspose.Pdf's
+// Shows how to read an FDF file and convert its form data into an XML file using Aspose.Pdf's
 // FormDataConverter.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Facades; // FormDataConverter resides in this namespace
 
 class Program
 {
     static void Main()
     {
-        // Paths to the input FDF file and the desired output XML file
         const string fdfPath = "input.fdf";
         const string xmlPath = "output.xml";
 
-        // Verify that the FDF file exists before attempting conversion
+        // Verify that the source FDF file exists
         if (!File.Exists(fdfPath))
         {
             Console.Error.WriteLine($"FDF file not found: {fdfPath}");
@@ -26,18 +25,19 @@ class Program
 
         try
         {
-            // ConvertFdfToXml is a static method – call it on the type, not on an instance
-            using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Open, FileAccess.Read))
-            using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
+            // FormDataConverter works with streams via its static ConvertFdfToXml method.
+            // Open the FDF for reading and the target XML for writing.
+            using (FileStream fdfStream = File.OpenRead(fdfPath))
+            using (FileStream xmlStream = File.Create(xmlPath))
             {
                 FormDataConverter.ConvertFdfToXml(fdfStream, xmlStream);
             }
 
-            Console.WriteLine($"Conversion successful. XML saved to: {xmlPath}");
+            Console.WriteLine($"FDF successfully converted to XML: {xmlPath}");
         }
         catch (Exception ex)
         {
-            // Output any errors that occur during conversion
+            // Handle any errors that may occur during conversion
             Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }

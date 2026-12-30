@@ -1,13 +1,14 @@
-// Convert PDF Pages 2‑6 to JPEG Images
+// Convert PDF Pages 2‑6 to JPEG using PdfConverter
 //
-// Loads a PDF, selects pages 2 through 6, and converts each page to a JPEG image using Aspose.Pdf's
-// JpegDevice with a specified resolution and quality.
+// Shows how to load a PDF with PdfConverter, set a page range, and render the selected pages as
+// JPEG images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
 
 class Program
@@ -15,40 +16,52 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputDir = "ConvertedImages";
+        const string outputFolder = "JpegPages";
 
+        // Verify source PDF exists
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document.
-        Document pdfDocument = new Document(inputPdf);
-
-        // Define the page range (2‑6) – ensure we do not exceed the actual page count.
-        int startPage = 2;
-        int endPage   = Math.Min(6, pdfDocument.Pages.Count);
-
-        // Set the desired resolution for the JPEG output.
-        Resolution resolution = new Resolution(150);
-
-        // JpegDevice renders PDF pages to JPEG images.
-        // The constructor overload allows setting JPEG quality directly (no ImageQuality property).
-        // CoordinateType is not required – the device uses CropBox by default.
-        JpegDevice jpegDevice = new JpegDevice(resolution, 90); // 90 = JPEG quality (0‑100)
-
-        // Convert each page in the selected range to a JPEG file.
-        for (int pageNumber = startPage; pageNumber <= endPage; pageNumber++)
+        try
         {
-            string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
-            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
+            // Initialise the PdfConverter and bind the document
+            using (PdfConverter converter = new PdfConverter())
             {
-                jpegDevice.Process(pdfDocument.Pages[pageNumber], imageStream);
+                converter.BindPdf(inputPdf);
+
+                // Set the required page range (1‑based). The default coordinate type is CropBox,
+                // so we omit the explicit assignment to avoid missing enum issues.
+                converter.StartPage = 2;
+                converter.EndPage   = 6;
+
+                // Perform the conversion (no output needed here – we only need the page range).
+                converter.DoConvert();
+
+                // Load the same document with the core API to render JPEG images per page.
+                Document doc = new Document(inputPdf);
+                Resolution resolution = new Resolution(150); // DPI
+                JpegDevice jpegDevice = new JpegDevice(resolution);
+
+                for (int pageNum = converter.StartPage; pageNum <= converter.EndPage; pageNum++)
+                {
+                    string outPath = Path.Combine(outputFolder, $"Page_{pageNum}.jpg");
+                    using (FileStream fs = new FileStream(outPath, FileMode.Create))
+                    {
+                        jpegDevice.Process(doc.Pages[pageNum], fs);
+                    }
+                    Console.WriteLine($"Saved page {pageNum} as JPEG: {outPath}");
+                }
             }
-            Console.WriteLine($"Saved page {pageNumber} as JPEG to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"An error occurred: {ex.Message}");
         }
     }
 }

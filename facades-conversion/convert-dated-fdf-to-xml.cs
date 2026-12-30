@@ -1,10 +1,9 @@
-// Convert Dated FDF Files to XML with FormDataConverter
+// Convert FDF to XML Preserving Date Stamp
 //
-// The example scans an input folder for FDF files that contain a date stamp in their names, then
-// uses Aspose.Pdf.Facades.FormDataConverter to transform each file into an XML document while
-// preserving the original filename.
+// Demonstrates how to use Aspose.Pdf's FormDataConverter to transform an FDF file into XML while
+// keeping the original date stamp in the output filename.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,46 +13,33 @@ class Program
 {
     static void Main()
     {
-        // Determine the input folder relative to the executable location.
-        // If it does not exist, create it so the sample can run out‑of‑the‑box.
-        string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-        string inputDirectory = Path.Combine(baseDir, "Input");
-        if (!Directory.Exists(inputDirectory))
-        {
-            Directory.CreateDirectory(inputDirectory);
-            Console.WriteLine($"Input directory not found. Created at: {inputDirectory}");
-        }
+        // Input FDF file – assumed to contain a date stamp in its name, e.g., "form_20231130.fdf"
+        const string inputFdfPath = "form_20231130.fdf";
 
-        // Retrieve all FDF files in the input folder.
-        string[] fdfFiles = Directory.GetFiles(inputDirectory, "*.fdf");
-        if (fdfFiles.Length == 0)
+        if (!File.Exists(inputFdfPath))
         {
-            Console.WriteLine($"No FDF files found in '{inputDirectory}'.");
+            Console.Error.WriteLine($"Input file not found: {inputFdfPath}");
             return;
         }
 
-        foreach (string fdfPath in fdfFiles)
+        // Preserve the original base name (including the date stamp) and change the extension to .xml
+        string baseName = Path.GetFileNameWithoutExtension(inputFdfPath);
+        string outputXmlPath = $"{baseName}.xml";
+
+        try
         {
-            // Preserve the original file name (including the date stamp) and change only the extension to .xml
-            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(fdfPath);
-            string xmlPath = Path.Combine(Path.GetDirectoryName(fdfPath) ?? inputDirectory,
-                                          fileNameWithoutExt + ".xml");
-
-            try
+            // ConvertFdfToXml is a static method – call it on the type directly
+            using (FileStream inputStream = new FileStream(inputFdfPath, FileMode.Open, FileAccess.Read))
+            using (FileStream outputStream = new FileStream(outputXmlPath, FileMode.Create, FileAccess.Write))
             {
-                // Convert the FDF file to XML using Aspose.Pdf.Facades.FormDataConverter
-                using (FileStream fdfStream = File.OpenRead(fdfPath))
-                using (FileStream xmlStream = File.Create(xmlPath))
-                {
-                    FormDataConverter.ConvertFdfToXml(fdfStream, xmlStream);
-                }
+                FormDataConverter.ConvertFdfToXml(inputStream, outputStream);
+            }
 
-                Console.WriteLine($"Converted '{fdfPath}' to '{xmlPath}'.");
-            }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine($"Failed to convert '{fdfPath}': {ex.Message}");
-            }
+            Console.WriteLine($"Conversion successful. XML saved to '{outputXmlPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }
 }

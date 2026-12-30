@@ -1,86 +1,59 @@
-// Convert PDF to High-Resolution PNG with Custom Fonts
+// Convert PDF Pages to High‑DPI PNG Images with Custom Fonts
 //
-// Demonstrates loading a PDF with PdfConverter, registering custom fonts, setting a 300 DPI
-// resolution, and converting each page to a PNG image.
+// The example loads a PDF using Aspose.Pdf, optionally registers custom fonts, sets a 300 DPI
+// resolution, and converts each page to a PNG file with PngDevice.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging; // for ImageFormat
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text;               // FontRepository, SimpleFontSubstitution
-using Aspose.Pdf.Devices;            // Resolution
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        // Paths
-        const string inputPdf = "input.pdf";
-        const string outputFolder = "Images";
+        // Paths – adjust as needed
+        const string pdfPath = "input.pdf";
+        const string outputFolder = "PagesAsPng";
 
-        // Custom font files to be added (adjust paths as needed)
-        string[] customFonts = { "fonts/CustomFont1.ttf", "fonts/CustomFont2.otf" };
-
-        // Validate input PDF
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Ensure the output directory exists
+        // Ensure output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Register custom fonts using FontRepository.Substitutions (Aspose.Pdf 26+)
-        foreach (string fontPath in customFonts)
+        // Register custom fonts (optional – add any font files you need)
+        // Example: FontRepository.AddFontFile(@"C:\Fonts\MyCustomFont.ttf");
+        // FontRepository.AddFontFolder(@"C:\MyFonts", true); // true = include subfolders
+
+        // Load the PDF document
+        var document = new Document(pdfPath);
+
+        // Create a PNG device with the desired DPI (Resolution)
+        var resolution = new Resolution(300); // 300 DPI – high quality
+        var pngDevice = new PngDevice(resolution)
         {
-            if (File.Exists(fontPath))
+            // Use the CropBox to avoid extra white margins (optional but common)
+            CoordinateType = PageCoordinateType.CropBox
+        };
+
+        // Iterate over all pages (Aspose.Pdf uses 1‑based indexing)
+        for (int pageNumber = 1; pageNumber <= document.Pages.Count; pageNumber++)
+        {
+            string outPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
+            // Process the page directly into a file stream – Process does not return an Image.
+            using (var outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
             {
-                // Use the font file name (without extension) as the logical font name
-                string fontName = Path.GetFileNameWithoutExtension(fontPath);
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution(fontName, fontPath));
+                pngDevice.Process(document.Pages[pageNumber], outStream);
             }
-            else
-            {
-                Console.Error.WriteLine($"Font file not found: {fontPath}");
-            }
+            Console.WriteLine($"Saved page {pageNumber} as PNG → {outPath}");
         }
 
-        // Load the PDF document (needed for page count)
-        Document doc = new Document(inputPdf);
-
-        // Use PdfConverter (implements IDisposable) to convert pages to PNG images
-        using (PdfConverter converter = new PdfConverter())
-        {
-            // Bind the PDF to the converter
-            converter.BindPdf(inputPdf);
-
-            // Set the desired resolution (DPI) for rasterisation
-            converter.Resolution = new Resolution(300);
-
-            // Convert all pages
-            converter.StartPage = 1;
-            converter.EndPage   = doc.Pages.Count;
-
-            // Prepare the conversion
-            converter.DoConvert();
-
-            int pageNumber = converter.StartPage;
-            while (converter.HasNextImage())
-            {
-                string outPath = Path.Combine(outputFolder, $"page_{pageNumber}.png");
-                using (FileStream fs = new FileStream(outPath, FileMode.Create))
-                {
-                    // Write the next rasterised page as PNG
-                    converter.GetNextImage(fs, ImageFormat.Png);
-                }
-                pageNumber++;
-            }
-        }
-
-        Console.WriteLine("PDF conversion to PNG images completed successfully.");
+        Console.WriteLine("All pages have been converted to high‑DPI PNG images.");
     }
 }

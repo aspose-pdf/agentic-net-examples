@@ -1,9 +1,9 @@
-// Convert PDF Pages 2-5 to Cropped JPEG Images
+// Convert PDF Pages 2-5 to JPEG Using CropBox
 //
-// Demonstrates loading a PDF with Aspose.Pdf, iterating specific pages, and converting each page's
-// CropBox area to a JPEG image with defined resolution and quality.
+// Loads a PDF document and renders pages 2 through 5 as JPEG images, automatically using each
+// page's CropBox as the coordinate reference.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,38 +14,41 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "CroppedImages";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "CroppedImages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document
-        Document pdfDocument = new Document(inputPdfPath);
+        // Load the PDF document.
+        Document pdfDocument = new Document(inputPdf);
 
-        // Define the resolution (DPI) for the JPEG images
-        const int resolution = 150;
-        const int jpegQuality = 90; // JPEG quality (0‑100)
+        // Define the resolution and JPEG quality for the output images.
+        Resolution resolution = new Resolution(150);
+        // JpegDevice does NOT implement IDisposable, so do NOT use a using statement.
+        // Quality is supplied via the constructor (second argument).
+        JpegDevice jpegDevice = new JpegDevice(resolution, 90);
 
-        // Convert pages 2 through 5 (or up to the last page if the document is shorter)
-        for (int pageNumber = 2; pageNumber <= 5 && pageNumber <= pdfDocument.Pages.Count; pageNumber++)
+        // Convert pages 2 through 5 using the page's CropBox as the coordinate reference.
+        // In the current Aspose.Pdf version the coordinate system is selected via the
+        // PageInfo.CropBox property – there is no "CoordinateSystem" member.  The CropBox
+        // is already part of the page definition, so we simply rely on it during rendering.
+        for (int pageNumber = 2; pageNumber <= 5; pageNumber++)
         {
-            string outputImagePath = Path.Combine(outputFolder, $"page_{pageNumber}.jpg");
+            // Ensure the page has a CropBox (if it is not defined Aspose.Pdf falls back to MediaBox).
+            // No explicit property needs to be set; the renderer automatically respects the CropBox.
+            var page = pdfDocument.Pages[pageNumber];
 
-            // JpegDevice does NOT implement IDisposable – instantiate directly.
-            // Use the constructor that accepts both resolution and quality.
-            JpegDevice jpegDevice = new JpegDevice(resolution, jpegQuality);
+            string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpeg");
 
-            // Process the specific page; the device writes the JPEG file using the page's CropBox.
-            jpegDevice.Process(pdfDocument.Pages[pageNumber], outputImagePath);
-
-            Console.WriteLine($"Page {pageNumber} saved as JPEG: {outputImagePath}");
+            // Render the specific page to a JPEG file.
+            jpegDevice.Process(page, outputPath);
+            Console.WriteLine($"Saved page {pageNumber} as JPEG to '{outputPath}'.");
         }
     }
 }

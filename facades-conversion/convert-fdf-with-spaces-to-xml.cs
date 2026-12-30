@@ -1,9 +1,9 @@
-// Convert FDF File with Spaces to XML
+// Convert FDF to XML with FormDataConverter and Stream Handling
 //
-// Demonstrates how to use Aspose.Pdf's FormDataConverter to convert an FDF file whose name contains
-// spaces into an XML file, with proper stream handling via using blocks.
+// Demonstrates converting an FDF file whose name contains spaces to XML using Aspose.Pdf's
+// FormDataConverter while correctly managing file streams.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,25 +13,32 @@ class Program
 {
     static void Main()
     {
-        // Path to the FDF file; spaces are handled correctly by using the string directly
-        const string fdfPath = "input file with spaces.fdf";
-        const string xmlPath = "output.xml";
+        // Paths – the FDF file name contains spaces, so use a verbatim string.
+        string inputFdfPath = @"C:\Temp\My Form Data.fdf";
+        string outputXmlPath = @"C:\Temp\My Form Data.xml";
 
-        if (!File.Exists(fdfPath))
+        if (!File.Exists(inputFdfPath))
         {
-            Console.Error.WriteLine($"FDF file not found: {fdfPath}");
+            Console.Error.WriteLine($"Input FDF not found: {inputFdfPath}");
             return;
         }
 
-        // Open the FDF file for reading and the XML file for writing.
-        // Using blocks ensure streams are closed/disposed even if an exception occurs.
-        using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Open, FileAccess.Read))
-        using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
+        try
         {
-            // ConvertFdfToXml is a static method; call it via the type name.
-            FormDataConverter.ConvertFdfToXml(fdfStream, xmlStream);
-        }
+            // Open streams for the source FDF and the destination XML.
+            // Only the streams need deterministic disposal; FormDataConverter does not implement IDisposable.
+            using (FileStream fdfStream = File.OpenRead(inputFdfPath))
+            using (FileStream xmlStream = File.Create(outputXmlPath))
+            {
+                // Convert using the static method overload that works with streams.
+                FormDataConverter.ConvertFdfToXml(fdfStream, xmlStream);
+            }
 
-        Console.WriteLine($"Conversion completed. XML saved to '{xmlPath}'.");
+            Console.WriteLine($"Conversion successful: {outputXmlPath}");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
     }
 }

@@ -1,63 +1,51 @@
-// Convert PDF Pages to TIFF Images Using PdfConverter
+// Convert PDF Pages 1-2 to Multi‑Page TIFF with Form Appearances
 //
-// Loads a PDF, binds it to the PdfConverter facade, sets rendering resolution, and converts pages
-// 1‑2 to separate TIFF files while preserving form appearances.
+// Shows how to load a PDF, bind it to PdfConverter, set the page range and resolution, and convert
+// pages 1‑2 into a multi‑page TIFF image that preserves form field appearances.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Devices; // for Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "TiffPages";
+        const string inputPath = "input.pdf";
+        const string outputPath = "pages_1_2.tiff";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
-
-        // Load the PDF document (FormPresentationMode property does not exist in current API)
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Initialize the PdfConverter facade
+            // Create a PdfConverter to render pages as images
             using (PdfConverter converter = new PdfConverter())
             {
-                // Bind the loaded document to the converter
+                // Bind the document to the converter
                 converter.BindPdf(doc);
 
-                // Set the resolution for rendering (96 DPI as in the original example)
-                converter.Resolution = new Resolution(96);
+                // Set the page range and resolution. The default conversion renders form field appearances.
+                converter.StartPage = 1;
+                converter.EndPage   = 2;
+                converter.Resolution = new Resolution(300); // 300 DPI
 
-                // Convert pages 1 and 2 to individual TIFF images
-                for (int pageNumber = 1; pageNumber <= 2; pageNumber++)
-                {
-                    // Configure the page range for this iteration (single page)
-                    converter.StartPage = pageNumber;
-                    converter.EndPage   = pageNumber;
+                // Perform the conversion
+                converter.DoConvert();
 
-                    // Perform the conversion
-                    converter.DoConvert();
-
-                    // Save the rendered page as a TIFF file
-                    string tiffPath = Path.Combine(outputDir, $"Page_{pageNumber}.tiff");
-                    converter.SaveAsTIFF(tiffPath);
-
-                    Console.WriteLine($"Page {pageNumber} saved as TIFF: {tiffPath}");
-                }
+                // Save the selected pages as a multi‑page TIFF file
+                converter.SaveAsTIFF(outputPath);
             }
         }
 
-        Console.WriteLine("Conversion completed.");
+        Console.WriteLine($"Pages 1‑2 saved as TIFF to '{outputPath}'.");
     }
 }

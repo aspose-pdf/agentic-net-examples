@@ -1,9 +1,9 @@
 // Convert FDF to XML using FormDataConverter
 //
-// Demonstrates how to use Aspose.Pdf.Facades.FormDataConverter to transform an FDF file into an XML
+// Shows how to use Aspose.Pdf.Facades.FormDataConverter to transform an FDF file into an XML
 // document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,11 +13,9 @@ class Program
 {
     static void Main()
     {
-        // Paths for the source FDF file and the target XML file
         const string fdfPath = "input.fdf";
         const string xmlPath = "output.xml";
 
-        // Verify that the FDF file exists before attempting conversion
         if (!File.Exists(fdfPath))
         {
             Console.Error.WriteLine($"FDF file not found: {fdfPath}");
@@ -26,19 +24,19 @@ class Program
 
         try
         {
-            // ConvertFdfToXml is a static method; call it via the class name.
+            // Open the source FDF and destination XML streams.
             using (FileStream fdfStream = File.OpenRead(fdfPath))
             using (FileStream xmlStream = File.Create(xmlPath))
             {
+                // Transform the FDF file into XML using the static method.
                 FormDataConverter.ConvertFdfToXml(fdfStream, xmlStream);
             }
 
-            Console.WriteLine($"Conversion successful. XML saved to: {xmlPath}");
+            Console.WriteLine($"FDF successfully converted to XML: {xmlPath}");
         }
         catch (Exception ex)
         {
-            // Handle any errors that occur during conversion.
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Conversion error: {ex.Message}");
         }
     }
 }

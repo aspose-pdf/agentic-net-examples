@@ -1,21 +1,22 @@
-// Convert PDF Pages to PNG at 72 DPI
+// Convert PDF Pages to PNG with 72 DPI
 //
-// Loads a PDF document, sets a low resolution of 72 DPI, and renders the first two pages as PNG
-// images saved to an output folder.
+// Shows how to load a PDF with PdfConverter, set a 72 DPI resolution, convert pages 1‑2 to PNG
+// images and save them to disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
+using System.Drawing.Imaging;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Devices; // Resolution is defined here
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "Images";
+        const string inputPdf  = "input.pdf";
+        const string outputDir = "PngPages";
 
         if (!File.Exists(inputPdf))
         {
@@ -25,26 +26,33 @@ class Program
 
         Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document
-        Document pdfDocument = new Document(inputPdf);
-
-        // Define the resolution (72 DPI) – this reduces the image size
-        Resolution resolution = new Resolution(72);
-
-        // Convert the first two pages (or fewer if the document has less pages) to PNG
-        int pagesToConvert = Math.Min(2, pdfDocument.Pages.Count);
-        for (int pageNumber = 1; pageNumber <= pagesToConvert; pageNumber++)
+        // PdfConverter implements IDisposable – wrap it in a using block.
+        using (PdfConverter converter = new PdfConverter())
         {
-            string outPath = Path.Combine(outputDir, $"page_{pageNumber}.png");
+            // Bind the source PDF.
+            converter.BindPdf(inputPdf);
 
-            using (FileStream imageStream = new FileStream(outPath, FileMode.Create))
+            // Set conversion range and resolution.
+            converter.StartPage = 1;                     // first page to convert
+            converter.EndPage   = 2;                     // last page to convert
+            converter.Resolution = new Resolution(72);   // 72 DPI
+            // Note: CoordinateType is not required for PdfConverter – CropBox is the default.
+
+            // Prepare the conversion.
+            converter.DoConvert();
+
+            int pageNumber = converter.StartPage;
+            while (converter.HasNextImage())
             {
-                // PngDevice renders a PDF page to a PNG image using the specified resolution
-                PngDevice pngDevice = new PngDevice(resolution);
-                pngDevice.Process(pdfDocument.Pages[pageNumber], imageStream);
+                string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.png");
+                // Export the current page as PNG. The PNG format is loss‑less; the file size is reduced by the low DPI (72).
+                converter.GetNextImage(outPath, ImageFormat.Png);
+                Console.WriteLine($"Saved page {pageNumber} as PNG → {outPath}");
+                pageNumber++;
             }
 
-            Console.WriteLine($"Page {pageNumber} saved as {outPath}");
+            // Release the PDF file.
+            converter.Close();
         }
     }
 }

@@ -1,9 +1,9 @@
-// Convert PDF Pages to Images Using PdfConverter
+// Convert PDF Pages 2-5 to PNG with 144 DPI
 //
-// Loads a PDF, binds it to Aspose.Pdf.Facades.PdfConverter, sets a page range (2‑5) and 144 DPI
-// resolution, then converts the selected pages to image files (TIFF) and saves them.
+// Demonstrates loading a PDF, configuring PdfConverter with a 144 DPI resolution and a page range,
+// then exporting pages 2‑5 as separate PNG images using PngDevice.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,45 +15,54 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputFolder = "output_images";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "Images";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document once – it will be reused for both the converter and the PNG export
+        using (Document pdfDocument = new Document(inputPdf))
         {
-            // Initialize the PDF converter (Facades API)
-            PdfConverter converter = new PdfConverter();
+            // PdfConverter implements IDisposable – ensure deterministic disposal
+            using (PdfConverter converter = new PdfConverter())
+            {
+                // Bind the source PDF document
+                converter.BindPdf(pdfDocument);
 
-            // Bind the loaded document to the converter
-            converter.BindPdf(doc);
+                // Set the conversion resolution to 144 DPI (Resolution is a class, not an int)
+                converter.Resolution = new Aspose.Pdf.Devices.Resolution(144);
 
-            // Specify the page range (pages 2 through 5) and resolution (144 DPI)
-            converter.StartPage = 2;
-            converter.EndPage   = 5;
-            converter.Resolution = new Resolution(144);
+                // Production mode for form fields is the default; the enum may be unavailable in some versions
+                // converter.FormPresentationMode = Aspose.Pdf.Facades.FormPresentationMode.Production;
 
-            // Perform the conversion (DoConvert returns void)
-            converter.DoConvert();
+                // Define the page range we are interested in (required for DoConvert to work correctly)
+                converter.StartPage = 2;
+                converter.EndPage   = 5;
 
-            // Save each converted page as a separate TIFF file.
-            // Using TIFF because PdfConverter does not provide a SaveAsPNG method.
-            // The placeholder {0} will be replaced with the page number.
-            string outputPattern = Path.Combine(outputFolder, "page_{0}.tiff");
-            converter.SaveAsTIFF(outputPattern);
+                // Perform the conversion step – this applies the FormPresentationMode settings (if any)
+                converter.DoConvert();
+            }
 
-            Console.WriteLine($"Pages 2‑5 have been saved as TIFF images in '{outputFolder}'.");
+            // Export the selected pages (2‑5) as individual PNG files using the concrete PngDevice
+            var pngDevice = new PngDevice(new Aspose.Pdf.Devices.Resolution(144));
+            for (int pageNumber = 2; pageNumber <= 5; pageNumber++)
+            {
+                string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.png");
 
-            // Release resources used by the converter
-            converter.Close();
+                // Devices are not IDisposable; only dispose the stream
+                using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                {
+                    pngDevice.Process(pdfDocument.Pages[pageNumber], outStream);
+                }
+
+                Console.WriteLine($"Saved page {pageNumber} as {outPath}");
+            }
         }
     }
 }

@@ -1,23 +1,22 @@
-// Convert PDF Pages to JPEG Images using PdfConverter
+// Convert PDF Pages to JPEG Images with PdfConverter
 //
-// Demonstrates loading a PDF with PdfConverter, converting each page to an image, and saving the
-// pages as JPEG files.
+// Demonstrates loading a PDF with Aspose.Pdf.Facades.PdfConverter, converting each page to an
+// image, and saving the pages as JPEG files using a while loop.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf.Facades;
 using System.Drawing;
 using System.Drawing.Imaging;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputFolder = "ExtractedImages";
+        const string outputDir = "Images";
 
         if (!File.Exists(inputPdf))
         {
@@ -25,42 +24,42 @@ class Program
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // PdfConverter implements IDisposable, so wrap it in a using block
-        using (PdfConverter converter = new PdfConverter())
+        try
         {
-            // Bind the source PDF file
-            converter.BindPdf(inputPdf);
-
-            // Set the desired resolution (DPI). Use the Resolution struct from Aspose.Pdf.Devices.
-            converter.Resolution = new Resolution(300);
-
-            // Initialise the conversion process
-            converter.DoConvert();
-
-            int pageNumber = 1;
-            // Use HasNextImage() to check for remaining pages and GetNextImage(Stream) to retrieve them.
-            while (converter.HasNextImage())
+            using (PdfConverter converter = new PdfConverter())
             {
-                using (var ms = new MemoryStream())
+                // Load and bind the PDF document
+                converter.BindPdf(inputPdf);
+                // Start the conversion process
+                converter.DoConvert();
+
+                int pageNumber = 1;
+                // Loop while there are more page images available
+                while (converter.HasNextImage())
                 {
-                    // Write the next page image into the memory stream.
-                    converter.GetNextImage(ms);
-
-                    // Reset the stream position before creating the Image.
-                    ms.Position = 0;
-                    using (Image pageImage = Image.FromStream(ms))
+                    // Write the current page image to a memory stream
+                    using (var ms = new MemoryStream())
                     {
-                        string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.jpg");
-                        pageImage.Save(outputPath, ImageFormat.Jpeg);
+                        // GetNextImage requires a destination stream (or file path)
+                        converter.GetNextImage(ms);
+                        ms.Position = 0; // reset for reading
+                        using (Image img = Image.FromStream(ms))
+                        {
+                            string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
+                            img.Save(outPath, ImageFormat.Jpeg);
+                        }
                     }
+                    pageNumber++;
                 }
-                pageNumber++;
             }
-        }
 
-        Console.WriteLine("Image extraction completed.");
+            Console.WriteLine("PDF successfully converted to JPEG images.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

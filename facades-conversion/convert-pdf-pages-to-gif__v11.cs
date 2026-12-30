@@ -1,72 +1,74 @@
-// Convert PDF Pages 1-5 to GIF Using PdfConverter
+// Convert PDF Pages 1-5 to GIF using PdfConverter
 //
-// Shows how to load a PDF, bind it with PdfConverter, set the CropBox resolution to 72 DPI, and
-// convert the first five pages into GIF images.
+// Demonstrates loading a PDF with PdfConverter, setting the CropBox coordinate type and 72 DPI
+// resolution, then converting pages 1‑5 to GIF images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Imaging;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Devices; // for Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputDir = "GifPages";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
         Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document – required for the device‑based conversion
-        Document pdfDocument = new Document(inputPath);
-
-        // ------------------------------------------------------------
-        // PdfConverter usage (as required by the task)
-        // ------------------------------------------------------------
+        // PdfConverter implements IDisposable – wrap it in a using block.
         using (PdfConverter converter = new PdfConverter())
         {
-            // Bind the already loaded document (or you could bind the file path directly)
-            converter.BindPdf(pdfDocument);
+            // Bind the source PDF file.
+            converter.BindPdf(inputPdf);
 
-            // Define the page range we are interested in (1‑5 or less if the PDF is shorter)
-            converter.StartPage = 1;
-            converter.EndPage   = Math.Min(5, pdfDocument.Pages.Count);
+            // Use the CropBox as the coordinate reference.
+            converter.CoordinateType = PageCoordinateType.CropBox;
 
-            // Set the resolution – 72 DPI as requested
+            // Set the desired resolution (72 DPI).
             converter.Resolution = new Resolution(72);
 
-            // Perform the internal conversion step.  This call is mandatory before any
-            // SaveAs* methods are used, even though we will later use a device class for GIF output.
-            converter.DoConvert();
-        }
-
-        // ------------------------------------------------------------
-        // Convert each selected page to a GIF image using GifDevice.
-        // GifDevice works with the CropBox by default, so no extra
-        // ImageSaveOptions are needed.
-        // ------------------------------------------------------------
-        int lastPage = Math.Min(5, pdfDocument.Pages.Count);
-        for (int pageNumber = 1; pageNumber <= lastPage; pageNumber++)
-        {
-            string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.gif");
-
-            using (FileStream outStream = new FileStream(outPath, FileMode.Create))
+            // Convert pages 1 through 5.
+            for (int pageNumber = 1; pageNumber <= 5; pageNumber++)
             {
-                // The device respects the resolution set in its constructor.
-                GifDevice gifDevice = new GifDevice(new Resolution(72));
-                gifDevice.Process(pdfDocument.Pages[pageNumber], outStream);
-            }
+                // Ensure the requested page exists.
+                if (pageNumber > converter.PageCount)
+                {
+                    Console.WriteLine($"Page {pageNumber} does not exist. Stopping conversion.");
+                    break;
+                }
 
-            Console.WriteLine($"Saved page {pageNumber} as GIF to {outPath}");
+                // Convert the current page to a temporary TIFF file.
+                converter.StartPage = pageNumber;
+                converter.EndPage   = pageNumber;
+                converter.DoConvert();
+
+                string tiffPath = Path.Combine(outputDir, $"page_{pageNumber}.tiff");
+                converter.SaveAsTIFF(tiffPath);
+
+                // Load the TIFF and save it as GIF.
+                using (System.Drawing.Image img = System.Drawing.Image.FromFile(tiffPath))
+                {
+                    string gifPath = Path.Combine(outputDir, $"page_{pageNumber}.gif");
+                    img.Save(gifPath, ImageFormat.Gif);
+                    Console.WriteLine($"Saved page {pageNumber} as GIF to '{gifPath}'.");
+                }
+
+                // Clean up the temporary TIFF.
+                File.Delete(tiffPath);
+            }
         }
     }
 }

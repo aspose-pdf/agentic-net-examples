@@ -1,46 +1,60 @@
-// Convert XML Form Data to FDF
+// Convert XML Form Data to FDF Using Form Facade
 //
-// Shows how to read an XML file containing PDF form data and convert it to an FDF file using
-// Aspose.Pdf's FormDataConverter.
+// Demonstrates how to load a PDF form, import XML form data into it, and export the populated data
+// as an FDF file using Aspose.Pdf's Form facade.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;   // FormDataConverter resides here
+using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        // Paths to the source XML file and the target FDF file
-        const string xmlPath = "formData.xml";
+        const string pdfPath = "template.pdf"; // PDF form template required for conversion
+        const string xmlPath = "formdata.xml";
         const string fdfPath = "output.fdf";
 
-        // Validate input file existence
+        if (!File.Exists(pdfPath))
+        {
+            Console.Error.WriteLine($"PDF template not found: {pdfPath}");
+            return;
+        }
         if (!File.Exists(xmlPath))
         {
-            Console.Error.WriteLine($"Error: XML file not found at '{xmlPath}'.");
+            Console.Error.WriteLine($"XML file not found: {xmlPath}");
             return;
         }
 
         try
         {
-            // Open the XML input stream for reading
-            using (FileStream xmlStream = File.OpenRead(xmlPath))
-            // Create the FDF output stream for writing
-            using (FileStream fdfStream = File.Create(fdfPath))
+            // Load the PDF document that contains the form fields.
+            Document pdfDoc = new Document(pdfPath);
+
+            // The Form facade works with a Document (or a stream) and provides XML/FDF import/export.
+            using (Form formFacade = new Form(pdfDoc))
             {
-                // Convert XML form data to FDF.
-                // ConvertXmlToFdf is a static method, so call it via the type name.
-                FormDataConverter.ConvertXmlToFdf(xmlStream, fdfStream);
+                // Import the XML data into the PDF form.
+                using (FileStream xmlStream = File.OpenRead(xmlPath))
+                {
+                    formFacade.ImportXml(xmlStream);
+                }
+
+                // Export the populated form data to an FDF file.
+                using (FileStream fdfStream = File.Create(fdfPath))
+                {
+                    formFacade.ExportFdf(fdfStream);
+                }
             }
 
-            Console.WriteLine($"Successfully converted '{xmlPath}' to FDF file '{fdfPath}'.");
+            Console.WriteLine($"FDF file successfully created at '{fdfPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
         }
     }
 }

@@ -1,70 +1,73 @@
 // Convert PDF Pages to TIFF with Custom Font Mapping
 //
-// Demonstrates loading a PDF with PdfConverter, adding a custom font substitution, setting a page
-// range (5‑7) and resolution (150 DPI), and converting each page to separate TIFF images.
+// Demonstrates loading a PDF, registering a custom font substitution, setting a page range and
+// resolution, and converting the selected pages to separate TIFF images using PdfConverter.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;          // for Resolution
-using Aspose.Pdf.Text;            // for font substitution
+using Aspose.Pdf.Text;
+using Aspose.Pdf.Devices; // needed for Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "TiffPages";
-        const string customFontName = "MyCustomFont";               // logical name used in PDF
-        const string customFontPath = @"C:\Fonts\MyCustomFont.ttf"; // physical TTF/OTF file
+        const string pdfPath = "input.pdf";
+        const string customFontPath = "customfont.ttf"; // path to the custom TrueType/OpenType font file
+        const string outputPattern = "page_{0}.tiff";   // pattern for output TIFF files
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputFolder);
-
-        // Register the custom font for substitution.
-        // In recent Aspose.PDF versions AddFont was removed; use Substitutions instead.
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution(customFontName, customFontPath));
-
-        // PdfConverter does not implement IDisposable, so we manage its lifetime manually.
-        PdfConverter converter = new PdfConverter();
-
-        // Load the source PDF.
-        converter.BindPdf(inputPdfPath);
-
-        // Define the page range to be converted.
-        converter.StartPage = 5;
-        converter.EndPage   = 7;
-
-        // Set the resolution (DPI) for the output images.
-        converter.Resolution = new Resolution(150);
-
-        // Convert each page in the defined range to a separate single‑page TIFF image.
-        for (int pageNum = converter.StartPage; pageNum <= converter.EndPage; pageNum++)
+        if (!File.Exists(customFontPath))
         {
-            // Restrict conversion to a single page.
-            converter.StartPage = pageNum;
-            converter.EndPage   = pageNum;
-
-            // Prepare the conversion for the current page.
-            converter.DoConvert();
-
-            string outputPath = Path.Combine(outputFolder, $"Page_{pageNum}.tiff");
-            // Save the current page as a TIFF file. SaveAsTIFF creates a single‑page TIFF when the
-            // page range contains only one page.
-            converter.SaveAsTIFF(outputPath);
-            Console.WriteLine($"Page {pageNum} saved as TIFF: {outputPath}");
+            Console.Error.WriteLine($"Font file not found: {customFontPath}");
+            return;
         }
 
-        // Release resources held by the converter.
-        converter.Close();
-        Console.WriteLine("Conversion completed.");
+        // Register the custom font by adding a substitution entry.
+        // The first argument is the font name used inside the PDF.
+        // The second argument can be the font file path or the family name of the font.
+        // Here we use the full path to ensure the custom font is found.
+        FontRepository.Substitutions.Add(
+            new SimpleFontSubstitution(
+                "CustomFontNameInPdf", // <-- replace with the exact font name used in the PDF
+                customFontPath));
+
+        // Load the PDF document
+        Document pdfDocument = new Document(pdfPath);
+
+        // Initialise the PdfConverter with the loaded document
+        using (PdfConverter converter = new PdfConverter())
+        {
+            converter.BindPdf(pdfDocument);
+
+            // Define the page range and rendering resolution
+            converter.StartPage = 5;
+            converter.EndPage   = 7;
+            converter.Resolution = new Resolution(150); // DPI
+
+            // Prepare the conversion (required before calling GetNextImage/SaveAs*)
+            converter.DoConvert();
+
+            // Convert each page in the specified range to a separate TIFF image.
+            for (int page = converter.StartPage; page <= converter.EndPage; page++)
+            {
+                string outFile = string.Format(outputPattern, page);
+                // GetNextImage infers the image format from the file extension, so we use ".tiff".
+                converter.GetNextImage(outFile);
+                Console.WriteLine($"Saved page {page} as {outFile}");
+            }
+
+            // Release resources held by the converter
+            converter.Close();
+        }
     }
 }

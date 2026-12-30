@@ -1,9 +1,9 @@
-// Convert PDF Page 4 to TIFF Image
+// Convert PDF Page 4 to TIFF with Form Fields Rendered
 //
-// Loads a PDF document and uses Aspose.Pdf's PdfConverter to convert only page 4 into a
-// high‑resolution TIFF image, preserving form field rendering.
+// Demonstrates loading a PDF, configuring PdfConverter to convert only page 4 at 300 dpi, and
+// saving the result as a TIFF image while automatically rendering form fields.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,36 +15,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTiff = "page4.tiff";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page4.tiff";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF document (no FormPresentationMode property in current Aspose.Pdf versions)
+        using (Document doc = new Document(inputPath))
         {
-            // Initialize the PDF converter
+            // Initialize the PdfConverter facade and bind the document
             PdfConverter converter = new PdfConverter();
             converter.BindPdf(doc);
 
-            // Limit conversion to page 4 only
+            // Convert only page 4, set resolution, and let the converter render form fields by default
             converter.StartPage = 4;
-            converter.EndPage   = 4;
-
-            // Set the resolution (higher = better quality)
+            converter.EndPage = 4;
             converter.Resolution = new Resolution(300);
+            // The ConvertFormFields property no longer exists; form fields are rendered automatically.
 
             // Perform the conversion
             converter.DoConvert();
 
-            // Save the selected page(s) as a TIFF image
-            converter.SaveAsTIFF(outputTiff);
+            // Save the resulting page as a TIFF image
+            converter.SaveAsTIFF(outputPath);
         }
 
-        Console.WriteLine($"Page 4 converted to TIFF: {outputTiff}");
+        Console.WriteLine($"Page 4 converted to TIFF: {outputPath}");
     }
 }

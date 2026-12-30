@@ -1,51 +1,53 @@
-// Convert PDF Pages to TIFF Images
+// Convert PDF Pages to TIFF Images with PdfConverter
 //
-// Demonstrates loading a PDF with PdfConverter, binding it, and converting each page to separate
-// TIFF files using the default conversion settings.
+// Shows how to load a PDF using PdfConverter, bind it, and convert every page to a TIFF file using
+// the converter's default settings.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
+using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputFolder = "TiffPages";
+        const string pdfPath   = "input.pdf";
+        const string outputDir = "TiffPages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // PdfConverter implements IDisposable, so wrap it in a using block
+        // PdfConverter implements IDisposable; ensure deterministic disposal
         using (PdfConverter converter = new PdfConverter())
         {
-            // Bind the PDF document to the converter
-            converter.BindPdf(inputPdf);
+            // Bind the PDF file to the converter
+            converter.BindPdf(pdfPath);
 
-            // Prepare the conversion (uses default settings)
+            // Start the conversion process with default settings
             converter.DoConvert();
 
-            // Convert each page to a separate TIFF file using the default settings
             int pageNumber = 1;
+            // Iterate through all generated images
             while (converter.HasNextImage())
             {
-                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.tiff");
-                // GetNextImage writes the image to the specified path in the requested format
-                converter.GetNextImage(outputPath, ImageFormat.Tiff);
+                string outPath = Path.Combine(outputDir, $"page_{pageNumber}.tiff");
+                // GetNextImage requires a destination stream and an ImageFormat.
+                // Write the image directly to a file stream to avoid loading it into memory.
+                using (FileStream fs = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                {
+                    converter.GetNextImage(fs, ImageFormat.Tiff);
+                }
+                Console.WriteLine($"Saved page {pageNumber} as TIFF: {outPath}");
                 pageNumber++;
             }
         }
-
-        Console.WriteLine($"All pages converted to TIFF images in folder: {outputFolder}");
     }
 }

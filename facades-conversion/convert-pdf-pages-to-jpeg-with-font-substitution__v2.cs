@@ -1,70 +1,61 @@
 // Convert PDF Pages to JPEG with Font Substitution
 //
-// Loads a PDF, registers font substitutions, and uses PdfConverter to convert pages 3‑6 into JPEG
-// images at 72 DPI.
+// Demonstrates loading a PDF, registering font substitutions, setting a page range and resolution,
+// and converting the selected pages to JPEG images using PdfConverter.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text; // for SimpleFontSubstitution
+using Aspose.Pdf.Devices; // for Resolution
+using Aspose.Pdf.Text;   // for SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputDir = "JpegPages";
+        const string pdfPath = "input.pdf";
+        const string outputFolder = "Images";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        try
+        // Load the PDF document (required for conversion)
+        using var pdfDocument = new Document(pdfPath);
+
+        // Register font substitutions via FontRepository (Document.FontSubstitutes no longer exists)
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", @"C:\Fonts\arial.ttf"));
+        // Add more substitutions as required, e.g.:
+        // FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", @"C:\Fonts\times.ttf"));
+
+        // Initialise PdfConverter and bind the document
+        using var converter = new PdfConverter();
+        converter.BindPdf(pdfDocument);
+
+        // Set the page range and resolution (Resolution object, not an int)
+        converter.StartPage = 3;               // start from page 3 (1‑based indexing)
+        converter.EndPage   = 6;               // end at page 6
+        converter.Resolution = new Resolution(72); // DPI
+
+        // Prepare the conversion
+        converter.DoConvert();
+
+        // Convert each page in the specified range to JPEG images
+        for (int page = converter.StartPage; page <= converter.EndPage; page++)
         {
-            // Load the PDF document
-            using (Document pdfDoc = new Document(inputPdfPath))
-            {
-                // Register font substitutions (original font name -> substitute font name)
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Arial"));
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Arial"));
-
-                // PdfConverter implements IDisposable – wrap in using for deterministic disposal
-                using (PdfConverter converter = new PdfConverter())
-                {
-                    // Bind the already‑loaded document (with font substitutions applied)
-                    converter.BindPdf(pdfDoc);
-
-                    // Set the page range and resolution (Resolution is an Aspose.Pdf.Devices.Resolution object)
-                    converter.StartPage = 3;
-                    converter.EndPage = 6;
-                    converter.Resolution = new Resolution(72);
-
-                    // Perform the conversion – this prepares the internal image iterator
-                    converter.DoConvert();
-
-                    int currentPage = converter.StartPage;
-                    while (converter.HasNextImage())
-                    {
-                        string outPath = Path.Combine(outputDir, $"page_{currentPage}.jpg");
-                        // GetNextImage saves the image; the format is inferred from the file extension
-                        converter.GetNextImage(outPath);
-                        Console.WriteLine($"Saved page {currentPage} as JPEG to '{outPath}'.");
-                        currentPage++;
-                    }
-                }
-            }
+            string outPath = Path.Combine(outputFolder, $"page_{page}.jpg");
+            // GetNextImage infers the format from the file extension (".jpg" => JPEG)
+            converter.GetNextImage(outPath);
+            Console.WriteLine($"Saved page {page} as JPEG to '{outPath}'.");
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        // Resources are released automatically by the using statements
     }
 }

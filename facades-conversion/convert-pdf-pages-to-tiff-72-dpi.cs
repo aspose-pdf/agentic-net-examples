@@ -1,14 +1,15 @@
 // Convert PDF Pages to TIFF Images with 72 DPI
 //
-// Demonstrates loading a PDF with PdfConverter, setting a 72 DPI resolution, and saving each page
-// as an individual TIFF file for reduced file size.
+// Demonstrates loading a PDF using PdfConverter, configuring a 72 DPI resolution, and converting
+// each page to separate TIFF files for reduced file size.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // for Resolution
+using Aspose.Pdf.Devices;
 
 class Program
 {
@@ -23,40 +24,36 @@ class Program
             return;
         }
 
-        // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        try
+        // PdfConverter implements IDisposable; ensure deterministic disposal
+        using (PdfConverter converter = new PdfConverter())
         {
-            // PdfConverter implements IDisposable – wrap it in a using block
-            using (PdfConverter converter = new PdfConverter())
+            // Bind the source PDF file
+            converter.BindPdf(inputPdf);
+
+            // Load the document to obtain the page count (required for EndPage)
+            Document doc = new Document(inputPdf);
+
+            // Configure the page range and resolution (72 DPI for smaller images)
+            converter.StartPage = 1;
+            converter.EndPage   = doc.Pages.Count; // convert all pages
+            converter.Resolution = new Resolution(72);
+
+            // Prepare the conversion
+            converter.DoConvert();
+
+            // Convert each page to a separate TIFF file
+            for (int page = converter.StartPage; page <= converter.EndPage; page++)
             {
-                // Bind the source PDF file
-                converter.BindPdf(inputPdf);
-
-                // Set the desired resolution (72 DPI) for smaller image size
-                converter.Resolution = new Resolution(72);
-
-                // Convert all pages
-                converter.StartPage = 1;
-                converter.EndPage   = converter.PageCount; // total pages after binding
-                converter.DoConvert();
-
-                // Save each page as an individual TIFF file
-                for (int pageNumber = 1; pageNumber <= converter.PageCount; pageNumber++)
-                {
-                    string outPath = Path.Combine(outputDir, $"page_{pageNumber}.tiff");
-                    // GetNextImage infers the format from the file extension
-                    converter.GetNextImage(outPath);
-                    Console.WriteLine($"Saved page {pageNumber} as TIFF → {outPath}");
-                }
+                string outPath = Path.Combine(outputDir, $"Page_{page}.tiff");
+                // GetNextImage infers the format from the file extension
+                converter.GetNextImage(outPath);
+                Console.WriteLine($"Saved page {page} as TIFF → {outPath}");
             }
 
-            Console.WriteLine("All pages have been converted to TIFF images.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Release any resources held by the converter
+            converter.Close();
         }
     }
 }

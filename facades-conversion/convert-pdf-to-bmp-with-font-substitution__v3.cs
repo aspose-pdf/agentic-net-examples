@@ -1,67 +1,51 @@
 // Convert PDF Pages to BMP Images with Font Substitution
 //
-// Demonstrates loading a PDF, applying font substitution, setting rasterization resolution, and
-// converting each page to BMP images using Aspose.Pdf.
+// Loads a PDF, registers a font substitution, sets a rasterization resolution, and converts each
+// page to a separate BMP image using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text;
-using Aspose.Pdf.Devices; // for Resolution, BmpDevice
+using Aspose.Pdf.Text; // SimpleFontSubstitution
+using Aspose.Pdf.Devices; // Resolution, BmpDevice
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "Images";
+        const string inputPath = "input.pdf";
+        const string outputDir = "BmpPages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
-        // PdfConverter also implements IDisposable, so wrap it as well
-        using (PdfConverter converter = new PdfConverter())
+        // Load the PDF document to obtain page count.
+        Document pdfDoc = new Document(inputPath);
+
+        // Add a font substitution before any rendering takes place.
+        FontRepository.Substitutions.Add(
+            new SimpleFontSubstitution("Times New Roman", "Arial"));
+
+        // Define the resolution for rasterization.
+        Resolution resolution = new Resolution(300);
+        // Devices (BmpDevice, JpegDevice, etc.) are not IDisposable – instantiate directly.
+        BmpDevice bmpDevice = new BmpDevice(resolution);
+
+        // Convert each page to a separate BMP image.
+        for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
         {
-            // Bind the loaded document to the converter
-            converter.BindPdf(pdfDoc);
-
-            // Add font substitution BEFORE setting the resolution
-            // SimpleFontSubstitution replaces missing fonts with the specified alternative
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Helvetica"));
-
-            // Set the desired resolution for rasterization (e.g., 300 DPI)
-            converter.Resolution = new Resolution(300);
-
-            // Define the page range to convert (all pages in this case)
-            converter.StartPage = 1;
-            converter.EndPage   = pdfDoc.Pages.Count;
-
-            // Perform the conversion – this prepares the internal image buffers
-            converter.DoConvert();
-
-            // Use BmpDevice (from Aspose.Pdf.Devices) to save each page as BMP
-            // BmpDevice works with the same resolution that was set on the converter
-            var bmpDevice = new BmpDevice(new Resolution(300));
-            for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
-            {
-                string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.bmp");
-                // Process takes a Page object and an output path (or stream)
-                bmpDevice.Process(pdfDoc.Pages[pageNumber], outputPath);
-                Console.WriteLine($"Saved page {pageNumber} as BMP to '{outputPath}'.");
-            }
-
-            // Close the converter (optional, but good practice)
-            converter.Close();
+            string bmpPath = Path.Combine(outputDir, $"page_{pageNumber}.bmp");
+            // BmpDevice renders a single page to BMP.
+            bmpDevice.Process(pdfDoc.Pages[pageNumber], bmpPath);
         }
+
+        Console.WriteLine($"PDF pages have been converted to BMP images in '{outputDir}'.");
     }
 }

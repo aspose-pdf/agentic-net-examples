@@ -1,9 +1,9 @@
 // Convert PDF Pages to PNG Images
 //
-// Loads a PDF document, iterates through each page, and saves every page as a PNG image using
-// Aspose.Pdf's conversion devices.
+// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and render each page as a PNG
+// file using the device‑based API.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,35 +15,40 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputDir = "Images";
+        const string outputFolder = "PagesAsPng";
 
-        // Verify input file exists
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document (FormPresentationMode does not exist in this version)
+        // Load the PDF document. The FormPresentationMode property does not exist in the
+        // current Aspose.Pdf versions, so we simply load the document.
         using (Document doc = new Document(inputPdf))
         {
-            // Set up a PNG device with desired resolution
+            // Use a PngDevice (device‑based API) to render each page to PNG.
+            // The device works on all supported platforms and does not rely on System.Drawing.
             var resolution = new Resolution(150); // 150 DPI – adjust as needed
             var pngDevice = new PngDevice(resolution);
 
-            // Iterate over all pages (Aspose.Pdf uses 1‑based indexing)
-            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber++)
             {
-                string outPath = Path.Combine(outputDir, $"page_{pageNum}.png");
-                using (FileStream imageStream = new FileStream(outPath, FileMode.Create))
+                using (MemoryStream imgStream = new MemoryStream())
                 {
-                    pngDevice.Process(doc.Pages[pageNum], imageStream);
+                    // Render the current page into the memory stream as PNG.
+                    pngDevice.Process(doc.Pages[pageNumber], imgStream);
+                    imgStream.Position = 0; // reset for reading
+
+                    string outPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
+                    File.WriteAllBytes(outPath, imgStream.ToArray());
+                    Console.WriteLine($"Saved page {pageNumber} as PNG → {outPath}");
                 }
-                Console.WriteLine($"Saved page {pageNum} as PNG to {outPath}");
             }
         }
+
+        Console.WriteLine("All pages have been converted to PNG images.");
     }
 }

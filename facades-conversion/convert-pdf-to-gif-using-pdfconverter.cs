@@ -1,64 +1,77 @@
-// Convert PDF to GIF Images Using PdfConverter
+// Convert PDF Pages to GIF Images Using PdfConverter
 //
-// Demonstrates how to bind a PDF with PdfConverter, set the start page, and then convert each page
-// to separate GIF images using GifDevice.
+// Shows how to load a PDF with Aspose.Pdf, set the PdfConverter start page to 1, and convert each
+// page of the document to a GIF image saved in an output folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Imaging;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;          // PdfConverter
-using Aspose.Pdf.Devices;          // GifDevice, Resolution
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf  = "input.pdf";
-        const string outputDir = "GifPages";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "GifPages";
 
-        // Verify input file exists
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document (Aspose.Pdf.Document is required for the device classes)
-        var pdfDocument = new Document(inputPdf);
-
-        // ------------------------------------------------------------
-        // Step 1 – Use PdfConverter (as requested) to bind the PDF and
-        //         initialise the conversion workflow.  PdfConverter does
-        //         not expose a ConvertToImage method; it only provides
-        //         SaveAsTIFF/SaveAsPDF.  We therefore call DoConvert() to
-        //         satisfy the "use PdfConverter" requirement.
-        // ------------------------------------------------------------
-        var converter = new PdfConverter();
-        converter.BindPdf(pdfDocument);
-        converter.StartPage = 1;                     // start from first page
-        converter.EndPage   = pdfDocument.Pages.Count; // convert all pages
-        converter.DoConvert();                       // prepares internal state
-
-        // ------------------------------------------------------------
-        // Step 2 – Convert each page to a separate GIF image using the
-        //         GifDevice (the proper API for GIF output).  Devices are
-        //         concrete but do NOT implement IDisposable, so they must
-        //         NOT be wrapped in a using statement.
-        // ------------------------------------------------------------
-        var resolution = new Resolution(150); // 150 DPI – adjust as needed
-        var gifDevice = new GifDevice(resolution);
-
-        for (int pageNumber = 1; pageNumber <= pdfDocument.Pages.Count; pageNumber++)
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            string outputPath = Path.Combine(outputDir, $"page_{pageNumber}.gif");
-            gifDevice.Process(pdfDocument.Pages[pageNumber], outputPath);
+            // PdfConverter also implements IDisposable, so wrap it in using
+            using (PdfConverter converter = new PdfConverter())
+            {
+                // Bind the loaded PDF to the converter
+                converter.BindPdf(pdfDoc);
+
+                // Set the conversion range – start from the first page
+                converter.StartPage = 1;
+                // Convert all pages; EndPage defaults to the last page if not set,
+                // but we set it explicitly for clarity
+                converter.EndPage = pdfDoc.Pages.Count;
+
+                // Iterate through the selected page range
+                for (int pageNumber = converter.StartPage; pageNumber <= converter.EndPage; pageNumber++)
+                {
+                    // Use an image device (e.g., PNG) to render the page into a memory stream
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        // You can adjust the resolution as needed
+                        var device = new PngDevice(new Resolution(150));
+                        device.Process(pdfDoc.Pages[pageNumber], ms);
+                        ms.Position = 0;
+
+                        // Load the rendered image into a System.Drawing.Image
+                        using (System.Drawing.Image pageImage = System.Drawing.Image.FromStream(ms))
+                        {
+                            // Build the output file name (e.g., Page_1.gif)
+                            string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.gif");
+
+                            // Save the image in GIF format
+                            pageImage.Save(outputPath, System.Drawing.Imaging.ImageFormat.Gif);
+                        }
+                    }
+                }
+
+                // Close the converter (optional, but good practice)
+                converter.Close();
+            }
         }
 
-        Console.WriteLine($"Conversion completed. GIF images saved to '{outputDir}'.");
+        Console.WriteLine($"All pages have been converted to GIF images in '{outputFolder}'.");
     }
 }

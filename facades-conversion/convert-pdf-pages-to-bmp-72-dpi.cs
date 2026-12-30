@@ -1,58 +1,58 @@
-// Convert PDF Pages 3-6 to BMP at 72 DPI
+// Convert PDF Pages 3-6 to BMP Images at 72 DPI
 //
-// Shows how to use Aspose.Pdf.Facades.PdfConverter to load a PDF, set a 72 DPI resolution, select
-// pages 3 through 6, and convert each page to a BMP image while rendering form appearances.
+// Loads a PDF, sets a 72 DPI resolution, and converts pages 3 through 6 to BMP images while
+// automatically rendering form fields.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
 using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
-        const string outputDir  = "ConvertedPages";
+        const string inputPdf = "input.pdf";
+        const string outputFolder = "BmpPages";
 
-        // Verify input file exists
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        // Initialize the PdfConverter facade
-        PdfConverter converter = new PdfConverter();
-
-        // Bind the source PDF
-        converter.BindPdf(inputPath);
-
-        // Set the page range to convert (pages 3 to 6, inclusive)
-        converter.StartPage = 3;
-        converter.EndPage   = 6;
-
-        // Set the rendering resolution to 72 DPI
-        converter.Resolution = new Resolution(72);
-
-        // Perform the conversion
-        converter.DoConvert();
-
-        // Retrieve each rendered page as a BMP image
-        int pageNumber = converter.StartPage;
-        while (converter.HasNextImage())
+        // Load the PDF document
+        using (Document doc = new Document(inputPdf))
         {
-            string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.bmp");
-            // Use fully qualified ImageFormat to avoid ambiguity with System.Drawing.Image
-            converter.GetNextImage(outputPath, System.Drawing.Imaging.ImageFormat.Bmp);
-            pageNumber++;
-        }
+            // NOTE: FormPresentationMode property was removed in recent Aspose.PDF versions.
+            // Form fields are rendered automatically when the document is processed by an image device.
+            // If you need to flatten the form (make fields part of the page content), you can set:
+            // doc.FormFlattening = true;
 
-        Console.WriteLine("Pages 3‑6 have been converted to BMP images.");
+            // Set the resolution to 72 DPI (used by the image device)
+            var resolution = new Resolution(72);
+
+            // BmpDevice does NOT implement IDisposable, so instantiate it once and reuse.
+            var bmpDevice = new BmpDevice(resolution);
+
+            // Convert pages 3 through 6 to BMP images
+            for (int pageNumber = 3; pageNumber <= 6; pageNumber++)
+            {
+                using (var imageStream = new MemoryStream())
+                {
+                    // Render the page (form fields are rendered automatically)
+                    bmpDevice.Process(doc.Pages[pageNumber], imageStream);
+
+                    string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.bmp");
+                    File.WriteAllBytes(outputPath, imageStream.ToArray());
+                    Console.WriteLine($"Saved page {pageNumber} as BMP to '{outputPath}'.");
+                }
+            }
+        }
     }
 }

@@ -1,63 +1,62 @@
 // Convert PDF Pages to GIF Images using PdfConverter
 //
-// Shows how to bind a PDF with Aspose.Pdf.Facades.PdfConverter, configure conversion settings,
-// export each page as a GIF file, and properly close the converter.
+// Shows how to bind a PDF with Aspose.Pdf.Facades.PdfConverter, set conversion parameters, export
+// each page as a GIF file, and properly close the converter.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
-using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "GifPages";
+        const string pdfPath = "input.pdf";
+        const string outputFolder = "GifPages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
+
+        var converter = new PdfConverter();
 
         try
         {
-            // Initialize the PdfConverter facade and bind the PDF document
-            using (PdfConverter converter = new PdfConverter())
+            // Bind the PDF document.
+            converter.BindPdf(pdfPath);
+
+            // Configure conversion parameters.
+            converter.StartPage = 1;
+            converter.EndPage = converter.PageCount; // convert all pages
+            converter.Resolution = new Resolution(150); // DPI – adjust as needed
+            // Optional: choose which box to use for rendering
+            // converter.CoordinateType = PageCoordinateType.CropBox;
+
+            // Prepare the conversion.
+            converter.DoConvert();
+
+            int pageNumber = converter.StartPage;
+            while (converter.HasNextImage())
             {
-                converter.BindPdf(inputPdf);
-
-                // Configure conversion parameters
-                converter.StartPage = 1;
-                converter.EndPage   = converter.PageCount; // convert all pages
-                converter.Resolution = new Resolution(150); // DPI – adjust as needed
-
-                // Prepare the conversion
-                converter.DoConvert();
-
-                // Export each page as a GIF image
-                int pageNumber = converter.StartPage;
-                while (converter.HasNextImage())
-                {
-                    string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.gif");
-                    converter.GetNextImage(outPath, ImageFormat.Gif);
-                    Console.WriteLine($"Saved page {pageNumber} as GIF → {outPath}");
-                    pageNumber++;
-                }
-
-                // Release all resources held by the converter
-                converter.Close();
+                string outPath = Path.Combine(outputFolder, $"Page_{pageNumber}.gif");
+                // Write the current page as a GIF image.
+                converter.GetNextImage(outPath, ImageFormat.Gif);
+                Console.WriteLine($"Saved GIF: {outPath}");
+                pageNumber++;
             }
         }
-        catch (Exception ex)
+        finally
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Release all resources used by the converter.
+            converter.Close();
         }
     }
 }

@@ -1,9 +1,9 @@
 // Convert PDF Pages 1-3 to GIF Images with 150 DPI
 //
-// Demonstrates loading a PDF with PdfConverter, setting a 150 DPI resolution, and converting pages
-// 1‑3 to separate GIF files.
+// Demonstrates using Aspose.Pdf.Facades.PdfConverter to load a PDF, set a 150 DPI resolution, and
+// convert the first three pages to GIF images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,49 +14,40 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputDir = "GifPages";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         Directory.CreateDirectory(outputDir);
 
-        try
+        // PdfConverter implements IDisposable
+        using (PdfConverter converter = new PdfConverter())
         {
-            using (PdfConverter converter = new PdfConverter())
+            // Load and bind the PDF document
+            converter.BindPdf(inputPdf);
+
+            // Define the page range to convert (pages 1‑3)
+            converter.StartPage = 1;
+            converter.EndPage   = 3;
+
+            // Set conversion resolution to 150 DPI (Resolution object, not int)
+            converter.Resolution = new Resolution(150);
+
+            // Prepare the conversion
+            converter.DoConvert();
+
+            // Convert each page to a GIF image – format is inferred from the file extension
+            for (int page = 1; page <= 3; page++)
             {
-                // Load and bind the PDF document
-                converter.BindPdf(pdfPath);
-
-                // Define the page range to convert (pages 1‑3)
-                converter.StartPage = 1;
-                converter.EndPage   = 3;
-
-                // Set conversion resolution to 150 DPI (Resolution object required)
-                converter.Resolution = new Resolution(150);
-
-                // Prepare the conversion
-                converter.DoConvert();
-
-                // Convert each page to a GIF image. GetNextImage infers the format from the file extension.
-                for (int page = 1; page <= 3; page++)
-                {
-                    string outPath = Path.Combine(outputDir, $"Page_{page}.gif");
-                    converter.GetNextImage(outPath); // saves the current page as GIF
-                    Console.WriteLine($"Saved page {page} as GIF: {outPath}");
-                }
-
-                // Release any internal resources
-                converter.Close();
+                string outPath = Path.Combine(outputDir, $"Page_{page}.gif");
+                converter.GetNextImage(outPath);
+                Console.WriteLine($"Saved page {page} as GIF: {outPath}");
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

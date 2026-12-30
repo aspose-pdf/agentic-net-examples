@@ -1,57 +1,45 @@
-// Convert PDF Pages to BMP Images with PdfConverter
+// Convert PDF Pages to BMP Images
 //
-// Shows how to load a PDF using PdfConverter, set page range and resolution, and convert each page
-// into separate BMP image files.
+// Demonstrates loading a PDF with Aspose.Pdf, applying standard conversion options, and converting
+// each page into separate BMP image files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
 using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "BmpPages";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "PagesBmp";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         Directory.CreateDirectory(outputDir);
 
-        // Create and configure the PdfConverter
-        var converter = new PdfConverter();
-        converter.BindPdf(inputPath);
+        // Load the PDF document
+        Document pdfDocument = new Document(inputPdf);
 
-        // Convert all pages (1‑based indexing)
-        converter.StartPage = 1;
-        converter.EndPage = converter.PageCount;
+        // Standard conversion options – 150 DPI resolution (you can adjust as needed)
+        Resolution resolution = new Resolution(150);
+        BmpDevice bmpDevice = new BmpDevice(resolution);
 
-        // Set DPI resolution – use a Resolution object, not an int property
-        converter.Resolution = new Resolution(300);
-
-        // Prepare the conversion (no arguments)
-        converter.DoConvert();
-
-        // Write each page as a BMP image using the HasNextImage/GetNextImage loop
-        int pageNumber = converter.StartPage;
-        while (converter.HasNextImage())
+        // Convert each page to a separate BMP image
+        for (int pageNumber = 1; pageNumber <= pdfDocument.Pages.Count; pageNumber++)
         {
-            string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.bmp");
-            converter.GetNextImage(outputPath, ImageFormat.Bmp);
-            pageNumber++;
+            string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.bmp");
+            // The Process method writes the bitmap for the specified page
+            bmpDevice.Process(pdfDocument.Pages[pageNumber], outPath);
         }
 
-        // Release resources
-        converter.Close();
-
-        Console.WriteLine("Conversion completed: BMP images saved to " + outputDir);
+        Console.WriteLine("All pages have been converted to BMP images.");
     }
 }

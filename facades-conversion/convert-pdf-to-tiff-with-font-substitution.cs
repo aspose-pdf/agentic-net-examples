@@ -1,61 +1,69 @@
-// Convert PDF to TIFF with Custom Font Substitution
+// Convert PDF Pages to PNG with Custom Font Substitution
 //
-// Shows how to add a custom font substitution, bind a PDF using PdfConverter, and convert all pages
-// into a multi‑page TIFF image.
+// Demonstrates loading a PDF, adding a font substitution mapping, binding it to PdfConverter, and
+// converting each page to PNG images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging; // for ImageFormat
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Text;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Devices; // Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "output_images";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "PageImages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // --------------------------------------------------------------------
-        // Add a custom font substitution.
-        // Map a missing font name (e.g., "MyMissingFont") to an existing font.
-        // FontRepository.Substitutions expects SimpleFontSubstitution objects.
-        // --------------------------------------------------------------------
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("MyMissingFont", "Arial"));
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPdfPath))
+        {
+            // Add custom font substitution mapping
+            // Example: map a missing font named "MyCustomFont" to the system font "Arial"
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("MyCustomFont", "Arial"));
 
-        // --------------------------------------------------------------------
-        // Initialize PdfConverter, bind the PDF, and configure conversion.
-        // --------------------------------------------------------------------
-        PdfConverter converter = new PdfConverter();
-        converter.BindPdf(inputPdf);
+            // Initialize PdfConverter facade and bind it to the loaded document
+            using (PdfConverter converter = new PdfConverter())
+            {
+                converter.BindPdf(doc);
 
-        // Convert all pages.
-        converter.StartPage = 1;
-        converter.EndPage   = converter.PageCount;
-        converter.Resolution = new Resolution(300); // DPI
+                // Configure conversion parameters
+                converter.StartPage = 1;
+                converter.EndPage = doc.Pages.Count;
+                converter.Resolution = new Resolution(150); // DPI
 
-        // Perform the conversion.
-        converter.DoConvert();
+                // Prepare the converter for image extraction
+                converter.DoConvert();
 
-        // --------------------------------------------------------------------
-        // Save the result as a multi‑page TIFF file (cross‑platform).
-        // --------------------------------------------------------------------
-        string outputPath = Path.Combine(outputDir, "output.tiff");
-        converter.SaveAsTIFF(outputPath);
-        converter.Close();
+                // Iterate through all pages using the HasNextImage / GetNextImage pattern
+                int pageNumber = converter.StartPage;
+                while (converter.HasNextImage())
+                {
+                    string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.png");
+                    // Convert the current page to PNG and save to file
+                    converter.GetNextImage(outputPath, ImageFormat.Png);
+                    pageNumber++;
+                }
 
-        Console.WriteLine($"Conversion completed. TIFF file saved at '{outputPath}'.");
+                // Unbind the document (optional, done automatically on disposal)
+                converter.Close();
+            }
+        }
+
+        Console.WriteLine($"All pages have been converted to PNG images in '{outputFolder}'.");
     }
 }

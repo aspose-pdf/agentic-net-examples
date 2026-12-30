@@ -1,14 +1,14 @@
-// Convert PDF Pages 2-4 to High-Resolution PNG
+// Convert PDF Pages to High-Resolution PNG Images
 //
-// Shows how to load a PDF with PdfConverter, set a page range and 300 DPI resolution, and convert
-// the selected pages to PNG images.
+// Demonstrates loading a PDF with PdfConverter, setting a page range and 300 DPI resolution, and
+// converting pages 2‑4 to PNG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Devices; // for Resolution
 
 class Program
 {
@@ -19,36 +19,36 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure output directory exists
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // PdfConverter implements IDisposable – wrap it in a using block
+        // PdfConverter implements IDisposable, so wrap it in a using block
         using (PdfConverter converter = new PdfConverter())
         {
-            // Bind the source PDF file
+            // Load the PDF document
             converter.BindPdf(inputPdfPath);
 
-            // Set the page range to convert (pages 2‑4)
+            // Set the page range to convert (pages 2 through 4)
             converter.StartPage = 2;
             converter.EndPage   = 4;
 
-            // High‑resolution output (300 DPI)
+            // Set high resolution (300 DPI) for image conversion
             converter.Resolution = new Resolution(300);
 
-            // Prepare the conversion
+            // Perform the conversion preparation
             converter.DoConvert();
 
-            // Save each selected page as a PNG image
+            // Save each page in the range as a PNG image. The file extension determines the format.
             for (int pageNumber = converter.StartPage; pageNumber <= converter.EndPage; pageNumber++)
             {
                 string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
-                // GetNextImage infers the format from the file extension
+                // GetNextImage writes the current page to the specified file; format is inferred from extension.
                 converter.GetNextImage(outputPath);
-                Console.WriteLine($"Saved page {pageNumber} as PNG → {outputPath}");
+                Console.WriteLine($"Page {pageNumber} saved as {outputPath}");
             }
         }
 

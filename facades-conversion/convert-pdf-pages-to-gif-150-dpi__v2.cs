@@ -1,60 +1,64 @@
-// Convert PDF Pages 2-4 to GIF Images at 150 DPI
+// Convert PDF Pages 2‑4 to GIF with 150 DPI
 //
-// Shows how to load a PDF with PdfConverter, set a 150 DPI resolution, specify a page range (2‑4),
-// and export each page as a GIF image.
+// Demonstrates loading a PDF with PdfConverter, setting the CropBox (default), configuring a 150
+// DPI resolution, and converting pages 2 through 4 to separate GIF images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // Resolution struct
-using System.Drawing.Imaging; // ImageFormat enum
+using Aspose.Pdf.Devices; // For Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputDir = "GifPages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        // PdfConverter implements IDisposable – wrap it in a using block
-        using (PdfConverter converter = new PdfConverter())
+        try
         {
-            // Load the PDF file
-            converter.BindPdf(inputPdf);
-
-            // Convert pages 2 through 4 (inclusive)
-            converter.StartPage = 2;
-            converter.EndPage   = 4;
-
-            // Set the conversion resolution to 150 DPI (moderate resolution)
-            converter.Resolution = new Resolution(150);
-
-            // Perform the conversion – this prepares the internal image stream
-            converter.DoConvert();
-
-            int pageNumber = converter.StartPage;
-            while (converter.HasNextImage())
+            // PdfConverter implements IDisposable, so wrap it in a using block
+            using (PdfConverter converter = new PdfConverter())
             {
-                string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.gif");
-                // Save the next page image as GIF
-                converter.GetNextImage(outPath, ImageFormat.Gif);
-                Console.WriteLine($"Saved page {pageNumber} as GIF to {outPath}");
-                pageNumber++;
+                // Load the source PDF
+                converter.BindPdf(inputPath);
+
+                // NOTE: In recent Aspose.Pdf versions the CoordinateType property has been removed.
+                // The converter now uses the CropBox by default, which matches the original intent.
+
+                // Convert only pages 2‑4
+                converter.StartPage = 2;
+                converter.EndPage   = 4;
+
+                // Set resolution to 150 DPI (moderate quality)
+                converter.Resolution = new Resolution(150);
+
+                // Perform the conversion – this prepares the internal image stream
+                converter.DoConvert();
+
+                // Save each page as a GIF image. GetNextImage infers the format from the file extension.
+                for (int page = 2; page <= 4; page++)
+                {
+                    string outPath = Path.Combine(outputDir, $"Page_{page}.gif");
+                    converter.GetNextImage(outPath);
+                }
             }
 
-            // Release any internal resources held by the converter
-            converter.Close();
+            Console.WriteLine("Pages 2‑4 have been converted to GIF images.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

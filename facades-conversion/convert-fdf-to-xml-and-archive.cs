@@ -1,9 +1,9 @@
 // Convert FDF to XML and Archive the Result
 //
-// Demonstrates converting an FDF file to XML using Aspose.Pdf's FormDataConverter and then moving
-// the generated XML file to an archive folder.
+// Shows how to use Aspose.Pdf's FormDataConverter to transform an FDF file into XML and then move
+// the generated XML file into an archive folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,6 @@ class Program
 {
     static void Main()
     {
-        // Paths – adjust as needed
         const string fdfPath = "input.fdf";
         const string xmlPath = "output.xml";
         const string archiveFolder = "Archive";
@@ -25,32 +24,38 @@ class Program
             return;
         }
 
-        // Ensure the archive folder exists
+        // Ensure the archive directory exists
         if (!Directory.Exists(archiveFolder))
+        {
             Directory.CreateDirectory(archiveFolder);
-
-        // Convert the FDF file to XML using the static method
-        using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Open, FileAccess.Read))
-        using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
-        {
-            FormDataConverter.ConvertFdfToXml(fdfStream, xmlStream);
         }
 
-        // Verify the XML file was created
-        if (!File.Exists(xmlPath))
+        try
         {
-            Console.Error.WriteLine($"Conversion failed, XML not created: {xmlPath}");
-            return;
+            // Convert the FDF file to XML – the method is static, so call it on the type
+            using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Open, FileAccess.Read))
+            using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
+            {
+                FormDataConverter.ConvertFdfToXml(fdfStream, xmlStream);
+            }
+
+            // Build the destination path inside the archive folder
+            string destPath = Path.Combine(archiveFolder, Path.GetFileName(xmlPath));
+
+            // If a file with the same name already exists in the archive, replace it
+            if (File.Exists(destPath))
+            {
+                File.Delete(destPath);
+            }
+
+            // Move the generated XML file to the archive folder
+            File.Move(xmlPath, destPath);
+
+            Console.WriteLine($"FDF successfully converted to XML and archived at: {destPath}");
         }
-
-        // Build destination path inside the archive folder
-        string destPath = Path.Combine(archiveFolder, Path.GetFileName(xmlPath));
-
-        // Move the XML file to the archive folder (overwrite if exists)
-        if (File.Exists(destPath))
-            File.Delete(destPath);
-        File.Move(xmlPath, destPath);
-
-        Console.WriteLine($"FDF converted to XML and moved to archive: {destPath}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

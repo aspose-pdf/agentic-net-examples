@@ -1,52 +1,57 @@
 // Convert PDF Pages to JPEG Images
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and convert each page to a
-// JPEG file with sequentially numbered filenames.
+// Demonstrates loading a PDF with Aspose.Pdf, creating a JPEG device, and converting each page to a
+// separate JPEG file with sequential naming.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using System.Drawing.Imaging; // optional, kept for completeness
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputDir = "Images";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document (Document implements IDisposable, so we can use a using statement)
-        using var pdfDocument = new Document(pdfPath);
+        // Load the PDF document
+        Document pdfDocument = new Document(inputPdf);
 
-        // Define the resolution (dots per inch) for the output images
-        var resolution = new Resolution(150);
+        // Set desired resolution (DPI) for the output images
+        Resolution resolution = new Resolution(150); // 150 DPI – adjust as needed
 
-        // JpegDevice does NOT implement IDisposable – instantiate it directly
-        var jpegDevice = new JpegDevice(resolution, 90); // 90% quality
+        // Create a JPEG device – this handles conversion without System.Drawing
+        JpegDevice jpegDevice = new JpegDevice(resolution)
+        {
+            // Optional: control JPEG quality (0‑100) – property not available in all versions,
+            // so it is omitted for compatibility. If your version supports it, you can set it here.
+            // ImageQuality = 90
+        };
 
         // Iterate through all pages (Aspose.Pdf uses 1‑based indexing)
         for (int pageNumber = 1; pageNumber <= pdfDocument.Pages.Count; pageNumber++)
         {
-            // Build a sequential file name, e.g., page_001.jpg
-            string outPath = Path.Combine(outputDir, $"page_{pageNumber:D3}.jpg");
+            string outputPath = Path.Combine(outputDir, $"page_{pageNumber}.jpg");
 
             // Convert the current page to JPEG and write directly to a file stream
-            using var outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write);
-            jpegDevice.Process(pdfDocument.Pages[pageNumber], outStream);
+            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+            {
+                jpegDevice.Process(pdfDocument.Pages[pageNumber], imageStream);
+            }
 
-            Console.WriteLine($"Saved {outPath}");
+            Console.WriteLine($"Saved: {outputPath}");
         }
     }
 }

@@ -1,59 +1,57 @@
-// Convert FDF File to XML using FormDataConverter
+// Convert FDF to XML using FormDataConverter
 //
-// Shows how to convert an FDF form data file into an XML representation by using
-// Aspose.Pdf.Facades.FormDataConverter.
+// Shows how to convert an FDF file to XML with Aspose.Pdf.Facades.FormDataConverter, including path
+// validation and stream handling.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
 
-class FdfToXmlConverter
+public class FdfXmlConverter
 {
-    /// <summary>
-    /// Converts an FDF file to an XML representation using Aspose.Pdf.Facades.FormDataConverter.
-    /// </summary>
-    /// <param name="sourceFdfPath">Full path to the source .fdf file.</param>
-    /// <param name="destinationXmlPath">Full path where the resulting .xml file will be saved.</param>
-    public static void ConvertFdfToXml(string sourceFdfPath, string destinationXmlPath)
+    // Converts an FDF file to XML using Aspose.Pdf.Facades.FormDataConverter.
+    // sourcePath: path to the input .fdf file.
+    // destinationPath: path where the resulting .xml will be saved.
+    public static void ConvertFdfToXml(string sourcePath, string destinationPath)
     {
-        // Validate arguments
-        if (string.IsNullOrWhiteSpace(sourceFdfPath))
-            throw new ArgumentException("Source path is null or empty.", nameof(sourceFdfPath));
-        if (string.IsNullOrWhiteSpace(destinationXmlPath))
-            throw new ArgumentException("Destination path is null or empty.", nameof(destinationXmlPath));
+        // Validate source path.
+        if (string.IsNullOrWhiteSpace(sourcePath))
+            throw new ArgumentException("Source path must be provided.", nameof(sourcePath));
 
-        // Ensure the source file exists
-        if (!File.Exists(sourceFdfPath))
-            throw new FileNotFoundException("FDF file not found.", sourceFdfPath);
+        if (!File.Exists(sourcePath))
+            throw new FileNotFoundException("FDF source file not found.", sourcePath);
 
-        // Ensure the output directory exists
-        string outDir = Path.GetDirectoryName(destinationXmlPath);
-        if (!string.IsNullOrEmpty(outDir) && !Directory.Exists(outDir))
-            Directory.CreateDirectory(outDir);
+        // Ensure destination directory exists.
+        string destDir = Path.GetDirectoryName(destinationPath);
+        if (!string.IsNullOrEmpty(destDir) && !Directory.Exists(destDir))
+            Directory.CreateDirectory(destDir);
 
-        // FormDataConverter.ConvertFdfToXml is a static method – call it directly.
-        using (FileStream srcStream = new FileStream(sourceFdfPath, FileMode.Open, FileAccess.Read))
-        using (FileStream dstStream = new FileStream(destinationXmlPath, FileMode.Create, FileAccess.Write))
+        // ConvertFdfToXml is a static method – call it on the type directly.
+        using (FileStream srcStream = new FileStream(sourcePath, FileMode.Open, FileAccess.Read))
+        using (FileStream dstStream = new FileStream(destinationPath, FileMode.Create, FileAccess.Write))
         {
             FormDataConverter.ConvertFdfToXml(srcStream, dstStream);
         }
     }
+}
 
-    // Simple entry point to make the project executable
-    static void Main(string[] args)
+// Simple entry point for a console application.
+public class Program
+{
+    public static void Main(string[] args)
     {
         if (args.Length != 2)
         {
-            Console.WriteLine("Usage: FdfToXmlConverter <sourceFdfPath> <destinationXmlPath>");
+            Console.WriteLine("Usage: FdfXmlConverter <source.fdf> <destination.xml>");
             return;
         }
 
         try
         {
-            ConvertFdfToXml(args[0], args[1]);
-            Console.WriteLine($"Conversion succeeded: '{args[0]}' -> '{args[1]}'");
+            FdfXmlConverter.ConvertFdfToXml(args[0], args[1]);
+            Console.WriteLine("Conversion completed successfully.");
         }
         catch (Exception ex)
         {

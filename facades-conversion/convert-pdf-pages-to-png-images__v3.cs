@@ -1,51 +1,43 @@
-// Convert PDF Pages to PNG Images with PdfConverter
+// Convert PDF Pages to PNG Images
 //
-// The example loads a PDF, binds it with PdfConverter to obtain the page count, and then converts
-// each page to a PNG file using the default PngDevice settings.
+// Loads a PDF document with Aspose.Pdf, creates a PNG device, and converts each page to a PNG file
+// using the default 300 DPI resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputDir = "Images";
 
-        // Verify the source PDF exists
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        // Load the PDF document (required for page access)
-        using var pdfDocument = new Document(pdfPath);
+        // Load the PDF document (Document implements IDisposable, so using is fine)
+        using var pdfDocument = new Document(inputPdf);
 
-        // Use PdfConverter only to obtain the page count (optional, demonstrates binding)
-        int pageCount;
-        var converter = new PdfConverter();
-        converter.BindPdf(pdfDocument);
-        pageCount = converter.PageCount; // 1‑based page count
-        // No using block for PdfConverter – it does not implement IDisposable
+        // Create a PNG device – devices are concrete but NOT IDisposable, so no using block.
+        // The constructor can be used to set the resolution (default 300 DPI).
+        var pngDevice = new PngDevice(new Resolution(300));
 
-        // Convert each page to a PNG image using the PngDevice with default settings
-        for (int i = 1; i <= pageCount; i++)
+        // Convert each page to PNG using the device
+        for (int pageNumber = 1; pageNumber <= pdfDocument.Pages.Count; pageNumber++)
         {
-            string outputPath = Path.Combine(outputDir, $"page_{i}.png");
-            // PngDevice is a concrete image device and does NOT implement IDisposable → no using block
-            var pngDevice = new PngDevice(); // defaults: 300 DPI, no compression options needed
-            pngDevice.Process(pdfDocument.Pages[i], outputPath);
-            Console.WriteLine($"Page {i} saved as {outputPath}");
+            string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.png");
+            pngDevice.Process(pdfDocument.Pages[pageNumber], outputPath);
+            Console.WriteLine($"Saved page {pageNumber} to {outputPath}");
         }
     }
 }

@@ -1,9 +1,9 @@
-// Convert PDF Pages to JPEG Images at 300 DPI
+// Convert PDF Pages to High-Resolution JPEG Images
 //
-// Shows how to load a PDF with Aspose.Pdf, set a 300 DPI resolution, and convert each page to a
-// JPEG file using JpegDevice.
+// Demonstrates loading a PDF with Aspose.Pdf, configuring a 300 DPI JpegDevice, and converting each
+// page to a separate JPEG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,37 +14,46 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "JpegPages";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "OutputImages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
         // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document
-        Document pdfDocument = new Document(inputPdf);
-
-        // Configure the desired resolution (300 DPI) and quality (0‑100)
-        Resolution resolution = new Resolution(300);
-        // JpegDevice constructor accepts both resolution and quality; there is no "Quality" property.
-        JpegDevice jpegDevice = new JpegDevice(resolution, 90);
-
-        // Convert each page to a JPEG image
-        for (int pageNumber = 1; pageNumber <= pdfDocument.Pages.Count; pageNumber++)
+        try
         {
-            string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
-            using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
+            // Load the PDF document (Document implements IDisposable)
+            using (Document pdfDocument = new Document(inputPdfPath))
             {
-                jpegDevice.Process(pdfDocument.Pages[pageNumber], imageStream);
-            }
-            Console.WriteLine($"Page {pageNumber} saved as JPEG: {outputPath}");
-        }
+                // Create a JPEG device with 300 DPI resolution and 100% quality.
+                // JpegDevice does NOT implement IDisposable, so we instantiate it once and reuse.
+                JpegDevice jpegDevice = new JpegDevice(new Resolution(300), 100);
 
-        Console.WriteLine("All pages have been converted to JPEG images.");
+                int pageCount = pdfDocument.Pages.Count;
+
+                for (int pageNumber = 1; pageNumber <= pageCount; pageNumber++)
+                {
+                    string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.jpg");
+
+                    // Render the current page to a JPEG file.
+                    using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                    {
+                        jpegDevice.Process(pdfDocument.Pages[pageNumber], outStream);
+                    }
+                }
+            }
+
+            Console.WriteLine($"All pages have been converted to JPEG images in '{outputFolder}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"An error occurred during conversion: {ex.Message}");
+        }
     }
 }

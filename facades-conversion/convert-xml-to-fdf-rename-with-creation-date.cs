@@ -3,7 +3,7 @@
 // Demonstrates using Aspose.Pdf's FormDataConverter to transform an XML file into an FDF file and
 // then renames the output file to include the original XML's creation timestamp.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,6 +13,7 @@ class Program
 {
     static void Main()
     {
+        // Paths for the input XML and the intermediate FDF file
         const string xmlPath = "input.xml";
         const string fdfPath = "output.fdf";
 
@@ -22,7 +23,7 @@ class Program
             return;
         }
 
-        // Convert the XML file to an FDF file using FormDataConverter.
+        // Convert XML to FDF using FormDataConverter
         // ConvertXmlToFdf is a static method, so call it on the type directly.
         using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Open, FileAccess.Read))
         using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Create, FileAccess.Write))
@@ -30,20 +31,21 @@ class Program
             FormDataConverter.ConvertXmlToFdf(xmlStream, fdfStream);
         }
 
-        // Retrieve the creation date of the original XML file.
+        // Retrieve the creation date of the original XML file
         DateTime creationDate = File.GetCreationTime(xmlPath);
-        string timestamp = creationDate.ToString("yyyyMMdd_HHmmss");
+        string dateSuffix = creationDate.ToString("yyyyMMdd_HHmmss");
 
-        // Build a new filename that includes the creation timestamp.
+        // Build the new filename that includes the creation date
         string directory = Path.GetDirectoryName(fdfPath) ?? string.Empty;
-        string newFileName = $"output_{timestamp}.fdf";
-        string newFilePath = Path.Combine(directory, newFileName);
+        string baseName = Path.GetFileNameWithoutExtension(fdfPath);
+        string newFileName = $"{baseName}_{dateSuffix}.fdf";
+        string newPath = Path.Combine(directory, newFileName);
 
-        // Rename (move) the generated FDF file to the new name.
+        // Rename (move) the FDF file to the new name
         try
         {
-            File.Move(fdfPath, newFilePath);
-            Console.WriteLine($"FDF file renamed to: {newFilePath}");
+            File.Move(fdfPath, newPath);
+            Console.WriteLine($"FDF file created and renamed to: {newPath}");
         }
         catch (Exception ex)
         {

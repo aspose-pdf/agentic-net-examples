@@ -1,9 +1,9 @@
-// Convert PDF Pages to PNG Starting from Page 4
+// Convert PDF from Page 4 to PNG Images
 //
-// Shows how to load a PDF with Aspose.Pdf.Facades.PdfConverter, set the start page to 4, and
-// convert all subsequent pages to PNG images.
+// Demonstrates loading a PDF with Aspose.Pdf.Facades.PdfConverter, setting the start page to 4, and
+// converting each page from page 4 to the end into separate PNG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,8 +15,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "Pages";
+        const string inputPdf  = "input.pdf";
+        const string outputDir = "ConvertedPages";
 
         if (!File.Exists(inputPdf))
         {
@@ -26,41 +26,39 @@ class Program
 
         Directory.CreateDirectory(outputDir);
 
+        // PdfConverter does not implement IDisposable, so we manage its lifetime manually.
+        PdfConverter converter = new PdfConverter();
         try
         {
-            // PdfConverter implements IDisposable, so wrap it in a using block
-            using (PdfConverter converter = new PdfConverter())
+            // Load the PDF document.
+            converter.BindPdf(inputPdf);
+
+            // Set the page range: start at page 4, end at the last page.
+            converter.StartPage = 4;
+            converter.EndPage   = converter.PageCount; // last page
+
+            // Optional: set the resolution for the rasterized images.
+            converter.Resolution = new Resolution(150);
+
+            // Prepare the conversion.
+            converter.DoConvert();
+
+            // Extract each page as a PNG image.
+            int pageNumber = converter.StartPage;
+            while (converter.HasNextImage())
             {
-                // Load the PDF document
-                converter.BindPdf(inputPdf);
-
-                // Set the conversion range: start at page 4, end at the last page
-                converter.StartPage = 4;
-                converter.EndPage   = converter.PageCount; // convert to the end
-
-                // Optional: set resolution (dpi) for the rasterized images
-                converter.Resolution = new Resolution(150);
-
-                // Prepare the conversion
-                converter.DoConvert();
-
-                // Iterate over the generated images and save each as PNG
-                int page = converter.StartPage;
-                while (converter.HasNextImage())
-                {
-                    string outPath = Path.Combine(outputDir, $"page_{page}.png");
-                    converter.GetNextImage(outPath, ImageFormat.Png);
-                    Console.WriteLine($"Saved page {page} as {outPath}");
-                    page++;
-                }
-
-                // Release resources explicitly (optional, Dispose will also close)
-                converter.Close();
+                string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.png");
+                converter.GetNextImage(outPath, ImageFormat.Png);
+                Console.WriteLine($"Saved page {pageNumber} as PNG → {outPath}");
+                pageNumber++;
             }
         }
-        catch (Exception ex)
+        finally
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Release any resources held by the converter.
+            converter.Close();
         }
+
+        Console.WriteLine("PDF to PNG conversion completed.");
     }
 }

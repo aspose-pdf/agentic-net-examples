@@ -1,82 +1,81 @@
-// Convert PDF Pages to GIF Images Using PdfConverter and GifDevice
+// Convert PDF Pages to GIF Using PdfConverter
 //
-// The example loads a PDF, binds it to a PdfConverter, and converts each page to a separate GIF
-// file using GifDevice, generating unique filenames to avoid overwriting existing files.
+// Demonstrates loading a PDF with PdfConverter, converting each page to a temporary TIFF, and then
+// saving it as a uniquely named GIF to avoid overwriting files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Drawing;
+using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Devices; // Added for Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputDirectory = "ConvertedGifs";
+        const string inputPath = "input.pdf";
+        const string outputDir = "GifPages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure the output folder exists
-        Directory.CreateDirectory(outputDirectory);
+        Directory.CreateDirectory(outputDir);
 
         try
         {
-            // Load the PDF document (needed to obtain page count)
-            using (Document pdfDocument = new Document(inputPdfPath))
+            // PdfConverter implements IDisposable; wrap in using for deterministic disposal
+            using (PdfConverter converter = new PdfConverter())
             {
-                // ------------------------------------------------------------
-                // OPTIONAL: Demonstrate the use of PdfConverter – it is required
-                // by the task description, even though the actual image export
-                // is performed with a device class (GifDevice).
-                // ------------------------------------------------------------
-                // PdfConverter does NOT implement IDisposable, so do NOT wrap it
-                // in a using statement.
-                PdfConverter converter = new PdfConverter();
-                converter.BindPdf(pdfDocument);
-                // Set the range of pages to be processed – here we process all.
-                converter.StartPage = 1;
-                converter.EndPage   = pdfDocument.Pages.Count;
-                // Resolution influences the quality of the generated images.
+                // Bind the source PDF document
+                converter.BindPdf(inputPath);
+
+                // Set a reasonable resolution for image conversion (e.g., 150 DPI)
                 converter.Resolution = new Resolution(150);
-                // The DoConvert call prepares the internal image collection.
-                // It is not strictly required for GifDevice, but keeps the
-                // PdfConverter usage explicit as requested.
-                converter.DoConvert();
 
-                // ------------------------------------------------------------
-                // Convert each page to a separate GIF file using GifDevice.
-                // ------------------------------------------------------------
-                var resolution = new Resolution(150);
-                // GifDevice is a concrete device and does NOT implement IDisposable.
-                var gifDevice = new GifDevice(resolution);
+                // Retrieve total number of pages
+                int pageCount = converter.PageCount;
 
-                for (int pageNumber = 1; pageNumber <= pdfDocument.Pages.Count; pageNumber++)
+                // Convert each page to a GIF image with a unique filename
+                for (int page = 1; page <= pageCount; page++)
                 {
-                    // Generate a unique filename to avoid overwriting existing files
-                    string uniqueFileName = $"output_{Guid.NewGuid():N}.gif";
-                    string outputPath = Path.Combine(outputDirectory, uniqueFileName);
+                    // Configure the converter to process a single page
+                    converter.StartPage = page;
+                    converter.EndPage   = page;
 
-                    using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+                    // Prepare the conversion
+                    converter.DoConvert();
+
+                    // Save the page as a temporary TIFF (PdfConverter only supports TIFF directly)
+                    string tempTiffPath = Path.Combine(outputDir, $"temp_page_{page}.tiff");
+                    converter.SaveAsTIFF(tempTiffPath);
+
+                    // Load the TIFF, then re‑save it as GIF with a unique name
+                    using (Image img = Image.FromFile(tempTiffPath))
                     {
-                        // The Process method expects a Page object and a stream.
-                        gifDevice.Process(pdfDocument.Pages[pageNumber], outStream);
+                        string uniqueFileName = $"page_{page}_{Guid.NewGuid():N}.gif";
+                        string outputPath = Path.Combine(outputDir, uniqueFileName);
+                        img.Save(outputPath, ImageFormat.Gif);
+                        Console.WriteLine($"Saved GIF: {outputPath}");
                     }
 
-                    Console.WriteLine($"Page {pageNumber} converted to GIF: {outputPath}");
+                    // Clean up the temporary TIFF file
+                    if (File.Exists(tempTiffPath))
+                        File.Delete(tempTiffPath);
                 }
+
+                // Release resources held by the converter
+                converter.Close();
             }
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }
