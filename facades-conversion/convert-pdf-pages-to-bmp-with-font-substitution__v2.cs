@@ -1,23 +1,23 @@
-// Convert PDF Pages 2-3 to BMP Images with Font Substitution
+// Convert PDF Pages 2‑3 to BMP Images with Font Substitution
 //
-// Loads a PDF, sets up a font substitution, binds the document with PdfConverter, configures
-// resolution, and renders pages 2 and 3 to BMP images using BmpDevice.
+// Demonstrates loading a PDF, configuring font substitution, binding it to a PdfConverter, and
+// converting pages 2 and 3 to BMP images using a specified resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text;               // FontRepository, SimpleFontSubstitution
-using Aspose.Pdf.Devices;            // Resolution, BmpDevice
+using Aspose.Pdf.Text;
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputFolder = "Images";
+        const string outputDir = "Images";
 
         if (!File.Exists(inputPdf))
         {
@@ -26,43 +26,40 @@ class Program
         }
 
         // Ensure output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // Configure font substitution (example: replace missing Arial with Helvetica)
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Helvetica"));
+        // Configure font substitution (replace missing fonts with Arial)
+        // Use SimpleFontSubstitution which is available in all supported versions.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("MissingFont", "Arial"));
 
-        // Load the PDF document (needed for BmpDevice rendering)
+        // Load the PDF document (needed for page count and device processing)
         Document pdfDocument = new Document(inputPdf);
 
-        // Create and configure PdfConverter (Facades API)
-        using (PdfConverter converter = new PdfConverter())
+        // Initialize the PdfConverter facade and bind the document
+        PdfConverter converter = new PdfConverter();
+        converter.BindPdf(pdfDocument);
+
+        // Set the page range we are interested in (pages 2‑3)
+        converter.StartPage = 2;
+        converter.EndPage   = 3;
+        // Set a reasonable resolution for image conversion
+        converter.Resolution = new Resolution(150);
+        // Perform the conversion preparation step (required before using device classes)
+        converter.DoConvert();
+
+        // Convert the selected pages to BMP images using BmpDevice (cross‑platform, no System.Drawing)
+        for (int pageNumber = converter.StartPage; pageNumber <= converter.EndPage; pageNumber++)
         {
-            // Bind the source PDF document
-            converter.BindPdf(inputPdf);
-
-            // NOTE: In recent Aspose.Pdf versions the CoordinateType property is not required/available.
-            // The default coordinate type for rasterisation is CropBox, which satisfies the requirement.
-
-            // Set the resolution for rasterisation (default is 96 DPI)
-            converter.Resolution = new Resolution(150);
-
-            // Convert pages 2 and 3 to BMP images using BmpDevice
-            for (int pageNumber = 2; pageNumber <= 3; pageNumber++)
+            string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.bmp");
+            using (FileStream fs = new FileStream(outputPath, FileMode.Create))
             {
-                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.bmp");
-
-                // BmpDevice uses the same resolution as the converter
-                using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
-                {
-                    BmpDevice bmpDevice = new BmpDevice(converter.Resolution);
-                    bmpDevice.Process(pdfDocument.Pages[pageNumber], outStream);
-                }
-
-                Console.WriteLine($"Page {pageNumber} saved as {outputPath}");
+                // BmpDevice respects the resolution set on the converter
+                BmpDevice bmpDevice = new BmpDevice(converter.Resolution);
+                bmpDevice.Process(pdfDocument.Pages[pageNumber], fs);
             }
-
-            // Release any resources held by the converter
-            converter.Close();
         }
+
+        // Release resources held by the converter
+        converter.Close();
     }
 }

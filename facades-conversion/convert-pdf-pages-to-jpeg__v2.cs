@@ -1,13 +1,14 @@
-// Convert PDF Pages to JPEG Images
+// Convert PDF Pages to JPEG Images with PdfConverter
 //
-// Demonstrates loading a PDF with Aspose.Pdf, creating a JpegDevice using default settings, and
-// converting each page of the document to separate JPEG image files.
+// Shows how to load a PDF using PdfConverter, bind it, and convert every page to a JPEG image with
+// the default configuration.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Drawing.Imaging;
+using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
 
 class Program
@@ -15,29 +16,43 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputDir = "Images";
+        const string outputFolder = "PageImages";
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document
-        Document pdfDocument = new Document(inputPdf);
-
-        // JpegDevice does NOT implement IDisposable, so instantiate it directly
-        JpegDevice jpegDevice = new JpegDevice(); // default configuration (300 DPI)
-
-        // Convert each page to a JPEG image
-        for (int i = 1; i <= pdfDocument.Pages.Count; i++)
+        // Use a using block so the converter is disposed automatically
+        using (var converter = new PdfConverter())
         {
-            string outPath = Path.Combine(outputDir, $"Page_{i}.jpg");
-            jpegDevice.Process(pdfDocument.Pages[i], outPath);
-        }
+            // Bind the source PDF document
+            converter.BindPdf(inputPdf);
 
-        Console.WriteLine($"Conversion complete. JPEG images saved to '{outputDir}'.");
+            // Convert all pages (PdfConverter uses 1‑based indexing)
+            converter.StartPage = 1;
+            converter.EndPage   = converter.PageCount; // PageCount is read‑only after binding
+
+            // Optional: set a custom resolution (default is 96 DPI). Omitted for default behaviour.
+            // converter.Resolution = new Resolution(150);
+
+            // Prepare the conversion – no arguments are required
+            converter.DoConvert();
+
+            int pageNumber = converter.StartPage;
+            while (converter.HasNextImage())
+            {
+                string imagePath = Path.Combine(outputFolder, $"page_{pageNumber}.jpg");
+                // Write the current page as a JPEG image using the default settings
+                converter.GetNextImage(imagePath, ImageFormat.Jpeg);
+                pageNumber++;
+            }
+
+            // Explicitly close the converter (optional because of the using block)
+            converter.Close();
+        }
     }
 }

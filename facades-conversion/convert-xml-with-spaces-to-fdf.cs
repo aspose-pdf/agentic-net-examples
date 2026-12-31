@@ -1,56 +1,36 @@
-// Convert XML Form Data with Spaces to FDF using Form Facade
+// Convert XML to FDF with Spaces in File Path
 //
-// Demonstrates how to handle file names containing spaces and use the Form facade to import XML
-// form data and export it as an FDF file.
+// Demonstrates using Aspose.Pdf.Facades.FormDataConverter to convert an XML file whose name
+// contains spaces into an FDF file, handling file paths safely.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        // XML file name contains spaces; use a literal string.
-        string xmlFileName = "sample data.xml";
-        // Desired FDF output file name (also may contain spaces).
-        string fdfFileName = "output data.fdf";
+        // Paths to the XML input and FDF output. Filenames contain spaces.
+        string xmlPath = Path.Combine(Environment.CurrentDirectory, "input data.xml");
+        string fdfPath = Path.Combine(Environment.CurrentDirectory, "output data.fdf");
 
-        // Resolve full absolute paths – this avoids any issues with spaces in the path.
-        string xmlPath = Path.GetFullPath(xmlFileName);
-        string fdfPath = Path.GetFullPath(fdfFileName);
-
-        // Verify that the source XML exists before attempting conversion.
+        // Ensure the XML file exists before attempting conversion.
         if (!File.Exists(xmlPath))
         {
-            Console.Error.WriteLine($"Input XML not found: {xmlPath}");
+            Console.Error.WriteLine($"XML file not found: {xmlPath}");
             return;
         }
 
-        // Create a dummy PDF document (or load an existing template) to bind the form data.
-        // For the purpose of this example a new empty document is sufficient.
-        using (Document pdfDoc = new Document())
+        // ConvertXmlToFdf is a static method; call it on the type, not on an instance.
+        using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Open, FileAccess.Read))
+        using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Create, FileAccess.Write))
         {
-            // The Form facade works with streams, not file paths.
-            using (Form formFacade = new Form(pdfDoc))
-            {
-                // Import the XML data.
-                using (FileStream xmlStream = File.OpenRead(xmlPath))
-                {
-                    formFacade.ImportXml(xmlStream);
-                }
-
-                // Export the data as FDF.
-                using (FileStream fdfStream = File.Create(fdfPath))
-                {
-                    formFacade.ExportFdf(fdfStream);
-                }
-            }
+            FormDataConverter.ConvertXmlToFdf(xmlStream, fdfStream);
         }
 
-        Console.WriteLine($"Conversion successful. FDF saved to: {fdfPath}");
+        Console.WriteLine($"Conversion completed. FDF saved to: {fdfPath}");
     }
 }

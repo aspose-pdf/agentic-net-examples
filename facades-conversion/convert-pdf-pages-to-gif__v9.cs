@@ -1,73 +1,74 @@
-// Convert PDF Pages to GIF Images with Custom Font Support
+// Convert PDF to GIF Images with Custom Font Support
 //
-// Shows how to load a PDF, register a custom font, set a page range, and convert the selected pages
-// to GIF images using Aspose.Pdf's PdfConverter and GifDevice.
+// Demonstrates loading a PDF with PdfConverter, configuring page range and resolution, registering
+// a custom TrueType font, and converting each page to separate GIF images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Text; // FontRepository and SimpleFontSubstitution
+using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "GifPages";
+        const string inputPdfPath   = "input.pdf";
+        const string outputFolder   = "GifPages";
+        const string customFontPath = @"C:\Fonts\MyCustomFont.ttf";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // PdfConverter implements IDisposable – wrap in using for deterministic cleanup
+        using (var converter = new PdfConverter())
         {
-            // Register custom fonts via FontRepository.Substitutions before conversion
-            string customFontPath = "MyFont.ttf";
+            // Bind the source PDF file
+            converter.BindPdf(inputPdfPath);
+
+            // Configure page range BEFORE conversion starts (required by the API)
+            converter.StartPage = 1;
+            converter.EndPage   = converter.PageCount; // convert all pages
+
+            // Optional: set resolution for better image quality
+            converter.Resolution = new Resolution(150);
+
+            // Register custom font(s) that may be required during conversion.
+            // In recent Aspose.Pdf versions FontRepository.AddFont was removed.
+            // Use FontRepository.Substitutions with SimpleFontSubstitution instead.
             if (File.Exists(customFontPath))
             {
-                // Use the file name (without extension) as the font family name or a wildcard "*" for any missing font
-                string fontFamily = Path.GetFileNameWithoutExtension(customFontPath);
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution(fontFamily, customFontPath));
+                FontRepository.Substitutions.Add(
+                    new SimpleFontSubstitution("MyCustomFont", customFontPath));
             }
 
-            // Initialize the PdfConverter facade
-            using (PdfConverter converter = new PdfConverter())
+            // Prepare the conversion – DoConvert must be called after all properties are set.
+            converter.DoConvert();
+
+            // Loop through the generated images. HasNextImage/GetNextImage write one image per page.
+            int pageNumber = converter.StartPage;
+            while (converter.HasNextImage())
             {
-                // Bind the loaded document to the converter
-                converter.BindPdf(doc);
-
-                // Configure the page range BEFORE any conversion work
-                converter.StartPage = 1;
-                // Example: convert only the first 5 pages (or fewer if the document has less)
-                converter.EndPage = Math.Min(5, doc.Pages.Count);
-
-                // Optional: set the resolution for image conversion (150 DPI is a good default)
-                converter.Resolution = new Resolution(150);
-
-                // Convert each page in the selected range to a GIF image using GifDevice
-                for (int pageNum = converter.StartPage; pageNum <= converter.EndPage; pageNum++)
-                {
-                    // GifDevice works with a Stream; it does not rely on System.Drawing
-                    var gifDevice = new GifDevice(converter.Resolution);
-                    string outPath = Path.Combine(outputDir, $"Page_{pageNum}.gif");
-
-                    using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
-                    {
-                        gifDevice.Process(doc.Pages[pageNum], outStream);
-                    }
-
-                    Console.WriteLine($"Saved GIF: {outPath}");
-                }
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.gif");
+                converter.GetNextImage(outputPath, ImageFormat.Gif);
+                Console.WriteLine($"Saved page {pageNumber} as GIF → {outputPath}");
+                pageNumber++;
             }
+
+            // Release resources explicitly (optional – using will also call Dispose)
+            converter.Close();
         }
+
+        Console.WriteLine("Conversion completed.");
     }
 }

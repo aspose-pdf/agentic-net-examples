@@ -1,47 +1,55 @@
-// Convert PDF Page to BMP with Form Fields Rendered
+// Convert PDF Page to BMP with Form Fields
 //
-// Demonstrates loading a PDF, binding it to PdfConverter, setting Production form presentation
-// mode, and converting page 3 to a BMP image with form fields rendered.
+// Loads a PDF, verifies that page 3 exists, and converts that page to a BMP image while rendering
+// any form fields using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputBmp = "page3.bmp";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        // Load the PDF document. Form fields are rendered by default; no FormPresentationMode is required.
+        Document pdfDocument = new Document(inputPdf);
+        try
         {
-            // Bind the document to PdfConverter (required step)
-            PdfConverter converter = new PdfConverter();
-            converter.BindPdf(doc);
+            // Verify that page 3 exists (pages are 1‑based).
+            if (pdfDocument.Pages.Count < 3)
+            {
+                Console.Error.WriteLine("The document contains fewer than 3 pages.");
+                return;
+            }
 
-            // Ensure form fields are rendered in Production mode
-            converter.FormPresentationMode = FormPresentationMode.Production;
+            // Create a BMP device. Devices are concrete but do NOT implement IDisposable, so do NOT wrap them in a using block.
+            var resolution = new Resolution(150); // 150 DPI – adjust as needed
+            BmpDevice bmpDevice = new BmpDevice(resolution);
 
-            // Convert page 3 to BMP image.
-            // Use the constructor that accepts a Resolution – the Resolution property is read‑only.
-            BmpDevice bmpDevice = new BmpDevice(new Resolution(300));
-
-            // Process the specific page (pages are 1‑based)
-            bmpDevice.Process(doc.Pages[3], outputBmp);
+            // Convert only page 3 to BMP. Dispose only the stream (and the Document in the finally block).
+            using (FileStream outStream = new FileStream(outputBmp, FileMode.Create, FileAccess.Write))
+            {
+                bmpDevice.Process(pdfDocument.Pages[3], outStream);
+            }
+        }
+        finally
+        {
+            // Ensure the Document is disposed.
+            pdfDocument.Dispose();
         }
 
-        Console.WriteLine($"Page 3 saved as BMP to '{outputBmp}'.");
+        Console.WriteLine($"Page 3 has been converted to BMP and saved as '{outputBmp}'.");
     }
 }

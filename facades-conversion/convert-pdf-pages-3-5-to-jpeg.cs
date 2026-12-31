@@ -1,13 +1,13 @@
-// Convert PDF Pages 3-5 to JPEG Images
+// Convert PDF Page Range to JPEG Images
 //
-// Shows how to load a PDF with PdfConverter, set a page range (pages 3 to 5), and convert each
-// selected page to a JPEG image saved in a folder.
+// Demonstrates loading a PDF, binding it to PdfConverter, configuring a page range (pages 3‑5), and
+// converting each selected page to a JPEG file with a specific resolution and quality.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
 
@@ -15,45 +15,44 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "Images";
+        const string inputPath = "input.pdf";
+        const string outputDir = "OutputImages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // PdfConverter implements IDisposable – wrap it in a using block
-        using (PdfConverter converter = new PdfConverter())
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document pdfDoc = new Document(inputPath))
         {
-            // Bind the source PDF document
-            converter.BindPdf(inputPdfPath);
+            // Initialize the PdfConverter facade and bind the document
+            PdfConverter converter = new PdfConverter();
+            converter.BindPdf(pdfDoc);
 
             // Configure the page range to convert (pages are 1‑based)
             converter.StartPage = 3;
             converter.EndPage   = 5;
 
-            // Optional: set rasterization resolution
-            converter.Resolution = new Resolution(150);
+            // Create a JPEG device with desired resolution and quality via constructor
+            JpegDevice jpegDevice = new JpegDevice(new Resolution(150), 90);
 
-            // Prepare the conversion
-            converter.DoConvert();
-
-            // Loop through the selected pages and save each as a JPEG image
-            int pageNumber = converter.StartPage;
-            while (converter.HasNextImage())
+            // Iterate over the selected pages and render each to a JPEG file
+            for (int pageNum = converter.StartPage; pageNum <= converter.EndPage; pageNum++)
             {
-                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.jpg");
-                // Save the current page as JPEG
-                converter.GetNextImage(outputPath, ImageFormat.Jpeg);
-                Console.WriteLine($"Saved page {pageNumber} as JPEG: {outputPath}");
-                pageNumber++;
+                string outPath = Path.Combine(outputDir, $"page_{pageNum}.jpg");
+                using (FileStream outStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                {
+                    // Render the specific page to the output stream
+                    jpegDevice.Process(pdfDoc.Pages[pageNum], outStream);
+                }
+                Console.WriteLine($"Saved page {pageNum} as JPEG to {outPath}");
             }
 
+            // Release resources held by the converter
             converter.Close();
         }
     }

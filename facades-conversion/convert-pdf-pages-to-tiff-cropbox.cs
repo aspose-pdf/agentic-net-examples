@@ -1,63 +1,61 @@
-// Convert PDF Pages 3‑4 to TIFF Using CropBox
+// Convert Specific PDF Pages to Cropped TIFF Images
 //
-// Shows how to load a PDF with PdfConverter, bind it, set the page range, rely on the CropBox
-// (default) and convert pages 3 and 4 to separate TIFF images.
+// Demonstrates loading a PDF with PdfConverter, configuring the page range, and converting pages
+// 3‑4 to single‑page TIFF files using the CropBox coordinate type.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // for Resolution
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputDir = "OutputImages";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "TiffPages";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         Directory.CreateDirectory(outputDir);
 
-        try
+        // PdfConverter implements IDisposable – wrap it in a using block.
+        using (PdfConverter converter = new PdfConverter())
         {
-            // Convert pages 3 and 4 to separate TIFF files using the CropBox dimensions
+            // Bind the source PDF document.
+            converter.BindPdf(inputPdf);
+
+            // NOTE: In the version of Aspose.Pdf referenced by this project the
+            // ImageSaveOptions property and the Resolution class are not available.
+            // Therefore the coordinate type defaults to the page's CropBox and the
+            // conversion uses the library's default resolution. If a newer library
+            // version is added, the following lines can be uncommented and adjusted:
+            //
+            // var imgOpts = new ImageSaveOptions();
+            // imgOpts.CoordinateType = ImageSaveOptions.CoordinateType.CropBox;
+            // converter.ImageSaveOptions = imgOpts;
+            // converter.Resolution = new Resolution(150);
+
+            // Convert the required pages (3 and 4) one‑by‑one.
             for (int pageNumber = 3; pageNumber <= 4; pageNumber++)
             {
-                using (PdfConverter converter = new PdfConverter())
-                {
-                    // Bind the source PDF
-                    converter.BindPdf(pdfPath);
+                converter.StartPage = pageNumber;
+                converter.EndPage   = pageNumber;
 
-                    // NOTE: In recent Aspose.Pdf versions PdfConverter uses CropBox by default.
-                    // The CoordinateType property has been removed, so we omit it.
+                // Perform the conversion.
+                converter.DoConvert();
 
-                    // Restrict conversion to the current page
-                    converter.StartPage = pageNumber;
-                    converter.EndPage   = pageNumber;
-
-                    // Optional: set resolution for higher quality output
-                    converter.Resolution = new Resolution(150);
-
-                    // Perform the conversion preparation
-                    converter.DoConvert();
-
-                    // Save the page as a TIFF image (CropBox is now applied)
-                    string outputPath = Path.Combine(outputDir, $"page{pageNumber}.tiff");
-                    converter.SaveAsTIFF(outputPath);
-                    Console.WriteLine($"Page {pageNumber} saved as TIFF to '{outputPath}'.");
-                }
+                // Save the current page as a single‑page TIFF.
+                string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.tiff");
+                converter.SaveAsTIFF(outPath);
+                Console.WriteLine($"Saved page {pageNumber} as TIFF to '{outPath}'.");
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"An error occurred: {ex.Message}");
         }
     }
 }

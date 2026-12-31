@@ -1,9 +1,9 @@
-// Import FDF Data into PDF Using FormDataConverter
+// Import FDF Data into PDF Using Form Facade
 //
-// Demonstrates how to bind a PDF template, open an FDF file from a read‑only directory with
-// FileAccess.Read, import the form data using Aspose.Pdf.Facades.Form, and save the filled PDF.
+// Demonstrates how to bind a PDF template, import FDF data from a read‑only file using a FileStream
+// with FileAccess.Read, and save the resulting PDF with Aspose.Pdf's Form facade.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,47 +13,38 @@ class Program
 {
     static void Main()
     {
-        // Paths – adjust as needed
-        const string pdfTemplatePath = "template.pdf";      // PDF that contains the form fields
-        const string fdfInputPath    = "readonly_dir/data.fdf"; // FDF file located in a read‑only folder
-        const string outputPdfPath   = "filled_output.pdf";
+        const string templatePdfPath = "template.pdf";
+        const string fdfPath = @"C:\ReadOnlyDir\data.fdf";
+        const string outputPdfPath = "output.pdf";
 
-        // Verify files exist
-        if (!File.Exists(pdfTemplatePath))
+        if (!File.Exists(templatePdfPath))
         {
-            Console.Error.WriteLine($"PDF template not found: {pdfTemplatePath}");
-            return;
-        }
-        if (!File.Exists(fdfInputPath))
-        {
-            Console.Error.WriteLine($"FDF file not found: {fdfInputPath}");
+            Console.Error.WriteLine($"Template PDF not found: {templatePdfPath}");
             return;
         }
 
-        try
+        if (!File.Exists(fdfPath))
         {
-            // Form implements IDisposable – wrap in using for deterministic disposal
-            using (Form form = new Form())
+            Console.Error.WriteLine($"FDF file not found: {fdfPath}");
+            return;
+        }
+
+        // Use the Form facade – it provides BindPdf, ImportFdf and Save methods.
+        using (var form = new Form())
+        {
+            // Bind the PDF template.
+            form.BindPdf(templatePdfPath);
+
+            // Open the FDF file in read‑only mode and import its data.
+            using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
-                // Bind the PDF that contains the form fields
-                form.BindPdf(pdfTemplatePath);
-
-                // Open the FDF file in read‑only mode (FileAccess.Read)
-                using (FileStream fdfStream = new FileStream(fdfInputPath, FileMode.Open, FileAccess.Read))
-                {
-                    // Import the FDF data into the bound PDF
-                    form.ImportFdf(fdfStream);
-                }
-
-                // Save the resulting PDF with the imported data
-                form.Save(outputPdfPath);
+                form.ImportFdf(fdfStream);
             }
 
-            Console.WriteLine($"FDF data successfully merged into PDF: {outputPdfPath}");
+            // Save the resulting PDF.
+            form.Save(outputPdfPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
-        }
+
+        Console.WriteLine($"FDF data applied and saved to '{outputPdfPath}'.");
     }
 }

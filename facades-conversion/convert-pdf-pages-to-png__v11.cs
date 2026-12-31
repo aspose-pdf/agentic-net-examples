@@ -1,72 +1,70 @@
-// Convert PDF Pages to PNG with Custom Font and Page Range
+// Convert PDF Pages to PNG with Custom Font
 //
-// Demonstrates loading a PDF, registering a custom TrueType font, selecting pages 2‑5, setting a
-// 150 dpi resolution, and converting each page to PNG images using Aspose.Pdf.
+// Demonstrates loading a PDF, registering a custom TrueType font, configuring PdfConverter to
+// convert pages 2‑5 at 150 DPI, and saving each page as a PNG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Devices; // for Resolution
+using Aspose.Pdf.Text;   // for FontRepository, SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputFolder = "PngPages";
-        const string customFontPath = "MyFont.ttf"; // path to a custom TrueType font
+        const string pdfPath        = "input.pdf";
+        const string outputFolder   = "PngPages";
+        const string customFontPath = "customfont.ttf";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        // Ensure output directory exists
+        if (!File.Exists(customFontPath))
+        {
+            Console.Error.WriteLine($"Font not found: {customFontPath}");
+            return;
+        }
+
         Directory.CreateDirectory(outputFolder);
 
-        try
+        // Load the PDF document
+        Document pdfDocument = new Document(pdfPath);
+
+        // Register the custom TrueType font so that the converter can use it.
+        // In recent Aspose.PDF versions the AddFont method was removed; use a substitution instead.
+        // The first argument is the font name that may appear in the PDF (use the file name without extension).
+        string fontName = Path.GetFileNameWithoutExtension(customFontPath);
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution(fontName, customFontPath));
+
+        // Configure the PdfConverter
+        using (PdfConverter converter = new PdfConverter())
         {
-            // Register custom font if it exists (required before loading the document)
-            if (File.Exists(customFontPath))
+            converter.BindPdf(pdfDocument);
+            converter.StartPage = 2;               // 1‑based page index
+            converter.EndPage   = 5;
+            converter.Resolution = new Resolution(150); // DPI
+
+            // Prepare the conversion
+            converter.DoConvert();
+
+            // Export each page in the selected range as a PNG file
+            for (int page = converter.StartPage; page <= converter.EndPage; page++)
             {
-                // In recent Aspose.Pdf versions fonts are added via substitution collection
-                // The wildcard "*" substitutes any missing font with the provided TrueType file.
-                FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", customFontPath));
+                string outPath = Path.Combine(outputFolder, $"Page_{page}.png");
+                // GetNextImage infers the format from the file extension
+                converter.GetNextImage(outPath);
+                Console.WriteLine($"Saved page {page} as PNG → {outPath}");
             }
 
-            // Load the PDF document
-            Document pdfDocument = new Document(pdfPath);
-
-            // Define the page range and resolution
-            const int startPage = 2; // 1‑based index
-            const int endPage = 5;
-            const int dpi = 150;
-
-            // Convert each page in the range to a PNG image
-            for (int pageNumber = startPage; pageNumber <= endPage && pageNumber <= pdfDocument.Pages.Count; pageNumber++)
-            {
-                string outPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
-
-                // PngDevice handles PNG conversion and accepts a Resolution struct
-                using (var imageStream = new FileStream(outPath, FileMode.Create, FileAccess.Write))
-                {
-                    var pngDevice = new PngDevice(new Resolution(dpi));
-                    // CompressionLevel property was removed in newer versions; default compression is used.
-                    pngDevice.Process(pdfDocument.Pages[pageNumber], imageStream);
-                }
-
-                Console.WriteLine($"Saved page {pageNumber} as PNG to '{outPath}'.");
-            }
+            // Release resources held by the converter
+            converter.Close();
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"An error occurred: {ex.Message}");
-        }
-
-        Console.WriteLine("Conversion completed.");
     }
 }

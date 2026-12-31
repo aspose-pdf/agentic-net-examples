@@ -1,53 +1,61 @@
 // Convert PDF Pages to JPEG Starting from Page 2
 //
-// Demonstrates how to use Aspose.Pdf.Facades.PdfConverter to load a PDF, start conversion from page
-// 2, and save each subsequent page as a JPEG image with default settings.
+// Shows how to load a PDF with Aspose.Pdf.Facades.PdfConverter, set the start page to 2, and
+// convert each subsequent page to a JPEG image using default settings.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
 using System.Drawing.Imaging;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "Images";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "Images";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        using (var converter = new PdfConverter())
+        // PdfConverter implements IDisposable – wrap in using for deterministic disposal
+        using (PdfConverter converter = new PdfConverter())
         {
-            // Bind the source PDF document
-            converter.BindPdf(inputPath);
+            // Load the PDF document
+            converter.BindPdf(inputPdfPath);
 
-            // Convert from page 2 to the last page (EndPage left unset)
+            // Set the first page to convert (pages are 1‑based). Start from page 2.
             converter.StartPage = 2;
+            // EndPage defaults to the last page, no need to set it explicitly.
 
-            // Prepare the conversion – no arguments are required
+            // Optional: set a resolution (default is 96 DPI). Adjust if needed.
+            converter.Resolution = new Resolution(150);
+
+            // Prepare the conversion. DoConvert takes no arguments.
             converter.DoConvert();
 
+            // Loop through the selected page range and save each page as a JPEG image.
             int pageNumber = converter.StartPage;
             while (converter.HasNextImage())
             {
-                string outPath = Path.Combine(outputDir, $"page_{pageNumber}.jpg");
-                // Write the current page as JPEG using the default settings
-                converter.GetNextImage(outPath, ImageFormat.Jpeg);
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.jpg");
+                // GetNextImage writes the image to the specified path using the given format.
+                converter.GetNextImage(outputPath, ImageFormat.Jpeg);
+                Console.WriteLine($"Saved page {pageNumber} as JPEG to '{outputPath}'.");
                 pageNumber++;
             }
 
+            // Release the PDF document from the converter
             converter.Close();
         }
-
-        Console.WriteLine("PDF pages converted to JPEG images successfully.");
     }
 }

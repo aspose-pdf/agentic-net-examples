@@ -1,59 +1,52 @@
 // Convert PDF Pages to PNG Images with PdfConverter
 //
-// Loads a PDF, binds it to a PdfConverter, sets a page range and resolution, and converts each page
-// to a PNG image saved in a specified folder.
+// Demonstrates loading a PDF, setting a page range and resolution, and converting the selected
+// pages to PNG images using Aspose.Pdf's PdfConverter.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // for Resolution and GetNextImage overload
+using Aspose.Pdf.Devices; // for Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "Images";
+        const string inputPdf = "input.pdf";
+        const string outputFolder = "OutputImages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document pdfDoc = new Document(inputPdfPath))
-        // Create and configure the PdfConverter (also disposable)
+        // PdfConverter implements IDisposable – wrap it in a using block.
         using (PdfConverter converter = new PdfConverter())
         {
-            // Bind the loaded PDF to the converter
-            converter.BindPdf(pdfDoc);
+            // Bind the source PDF file.
+            converter.BindPdf(inputPdf);
 
-            // Set conversion range and resolution (Resolution object, not int)
-            converter.StartPage = 1;               // first page to convert
-            converter.EndPage   = 5;               // last page to convert
+            // Set conversion range and resolution.
+            converter.StartPage = 1;
+            converter.EndPage   = 5;
             converter.Resolution = new Resolution(200); // DPI
 
-            // Prepare the conversion
+            // Prepare the conversion.
             converter.DoConvert();
 
-            // Iterate over the specified page range and save each page as a PNG image
-            for (int pageNum = converter.StartPage; pageNum <= converter.EndPage; pageNum++)
+            // Convert each page to a PNG image.
+            for (int page = converter.StartPage; page <= converter.EndPage; page++)
             {
-                string outputPath = Path.Combine(outputFolder, $"Page_{pageNum}.png");
-                // GetNextImage(string) infers the image format from the file extension (PNG here)
-                converter.GetNextImage(outputPath);
-                Console.WriteLine($"Saved page {pageNum} as PNG to '{outputPath}'.");
+                string outPath = Path.Combine(outputFolder, $"Page_{page}.png");
+                // GetNextImage infers the image format from the file extension.
+                converter.GetNextImage(outPath);
+                Console.WriteLine($"Saved page {page} as PNG → {outPath}");
             }
-
-            // Unbind the PDF (optional, as disposing will clean up)
-            converter.Close();
         }
     }
 }

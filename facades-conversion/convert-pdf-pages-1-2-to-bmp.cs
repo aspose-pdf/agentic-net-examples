@@ -1,53 +1,68 @@
-// Convert PDF Pages 1-2 to BMP Images
+// Convert First Two PDF Pages to BMP Images
 //
 // Demonstrates loading a PDF with PdfConverter, limiting conversion to pages 1‑2, and saving each
 // page as a BMP image using default conversion parameters.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
-using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "OutputImages";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "BmpPages";
 
-        if (!File.Exists(inputPath))
+        // Verify input file exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
+        // Ensure output directory exists
         Directory.CreateDirectory(outputDir);
 
-        using (var converter = new PdfConverter())
+        // PdfConverter does not implement IDisposable in all versions, manage manually
+        var converter = new PdfConverter();
+        try
         {
             // Bind the PDF document
-            converter.BindPdf(inputPath);
+            converter.BindPdf(inputPdf);
 
-            // Define the page range (pages 1‑2) and optional resolution
-            converter.StartPage = 1;
-            converter.EndPage   = 2;
-            converter.Resolution = new Resolution(150); // DPI – adjust as needed
+            // Define the page range: pages 1 through 2
+            converter.StartPage = 1;   // first page (default is 1)
+            converter.EndPage   = 2;   // stop after page 2
 
-            // Prepare the conversion
+            // Optional: set resolution (default is 96 DPI). Adjust as needed.
+            converter.Resolution = new Resolution(150);
+
+            // Prepare the conversion – this must be called before retrieving images
             converter.DoConvert();
 
-            int pageNumber = converter.StartPage;
+            // Retrieve each image sequentially
+            int page = converter.StartPage;
             while (converter.HasNextImage())
             {
-                string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.bmp");
-                converter.GetNextImage(outPath, ImageFormat.Bmp);
-                Console.WriteLine($"Saved page {pageNumber} as BMP to '{outPath}'.");
-                pageNumber++;
+                string outputPath = Path.Combine(outputDir, $"Page_{page}.bmp");
+                // GetNextImage writes the image file using the specified format
+                converter.GetNextImage(outputPath, ImageFormat.Bmp);
+                Console.WriteLine($"Page {page} saved as BMP: {outputPath}");
+                page++;
             }
-
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+        }
+        finally
+        {
+            // Release any resources held by the converter
             converter.Close();
         }
     }

@@ -1,12 +1,13 @@
-// Convert PDF Pages 1‑4 to TIFF Images
+// Convert PDF Pages 1-4 to TIFF using PdfConverter
 //
-// Demonstrates loading a PDF with PdfConverter, setting a 120 DPI resolution, and converting pages
-// 1‑4 into separate TIFF files.
+// Shows how to load a PDF, bind it to PdfConverter, set a page range and 120 DPI resolution, and
+// convert the first four pages into a multi‑page TIFF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices; // for Resolution
 
@@ -23,32 +24,39 @@ class Program
             return;
         }
 
+        // Ensure output folder exists
         Directory.CreateDirectory(outputDir);
 
-        // Initialize PdfConverter facade
-        using (PdfConverter converter = new PdfConverter())
+        try
         {
-            // Load and bind the PDF document
-            converter.BindPdf(inputPdf);
-
-            // Set resolution to 120 DPI (Aspose.Pdf.Devices.Resolution)
-            converter.Resolution = new Resolution(120);
-
-            // Convert pages 1‑4 to separate TIFF files
-            for (int page = 1; page <= 4; page++)
+            // Load the PDF document
+            using (Document doc = new Document(inputPdf))
             {
-                converter.StartPage = page;
-                converter.EndPage   = page;
+                // Bind the document to PdfConverter
+                using (PdfConverter converter = new PdfConverter())
+                {
+                    converter.BindPdf(doc);
 
-                // Perform the conversion for the selected page range
-                converter.DoConvert();
+                    // Set the page range (1‑4 or fewer if the document is shorter)
+                    converter.StartPage = 1;
+                    converter.EndPage   = Math.Min(4, doc.Pages.Count);
 
-                string outPath = Path.Combine(outputDir, $"Page_{page}.tiff");
-                // Save the converted page as a TIFF image
-                converter.SaveAsTIFF(outPath);
+                    // Set rendering resolution (DPI)
+                    converter.Resolution = new Resolution(120);
+
+                    // Perform the conversion
+                    converter.DoConvert();
+
+                    // Save the selected pages as a multi‑page TIFF file
+                    string outPath = Path.Combine(outputDir, "Pages_1_to_4.tiff");
+                    converter.SaveAsTIFF(outPath);
+                    Console.WriteLine($"Saved pages 1‑{converter.EndPage} as TIFF → {outPath}");
+                }
             }
         }
-
-        Console.WriteLine("Pages 1‑4 have been converted to TIFF images.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

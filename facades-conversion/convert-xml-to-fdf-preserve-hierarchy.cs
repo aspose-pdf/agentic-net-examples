@@ -1,9 +1,9 @@
-// Convert XML to FDF While Preserving Folder Hierarchy
+// Convert Nested XML Files to FDF While Preserving Folder Structure
 //
-// Demonstrates recursive conversion of XML form data files to FDF using Aspose.Pdf's
-// FormDataConverter, mirroring the input directory structure in the output folder.
+// Demonstrates how to recursively convert XML files to FDF using Aspose.Pdf's FormDataConverter
+// while maintaining the original directory hierarchy in a parallel output tree.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -11,59 +11,57 @@ using Aspose.Pdf.Facades;
 
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
-        // Base directory of the executable – makes the sample runnable anywhere
-        string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+        // Input root directory containing nested XML files
+        const string inputRoot = @"C:\InputXml";
+        // Output root directory where the parallel FDF tree will be created
+        const string outputRoot = @"C:\OutputFdf";
 
-        // Resolve input and output roots (allow overrides via command‑line arguments)
-        string inputRoot = args.Length > 0 && !string.IsNullOrWhiteSpace(args[0])
-            ? args[0]
-            : Path.Combine(baseDir, "InputXml");
-        string outputRoot = args.Length > 1 && !string.IsNullOrWhiteSpace(args[1])
-            ? args[1]
-            : Path.Combine(baseDir, "OutputFdf");
-
-        // Validate the input directory – if it does not exist, give a clear message and stop.
         if (!Directory.Exists(inputRoot))
         {
-            Console.Error.WriteLine($"[Error] Input directory not found: '{inputRoot}'." +
-                                    "\nPlace XML files in this folder or pass a valid path as the first argument.");
+            Console.Error.WriteLine($"Input directory does not exist: {inputRoot}");
             return;
         }
 
-        // Ensure the output root exists (create it if necessary)
+        // Ensure the output root exists
         Directory.CreateDirectory(outputRoot);
 
-        try
+        // Enumerate all XML files recursively
+        foreach (string xmlPath in Directory.EnumerateFiles(inputRoot, "*.xml", SearchOption.AllDirectories))
         {
-            // Recursively enumerate all XML files in the input tree
-            foreach (string xmlFilePath in Directory.GetFiles(inputRoot, "*.xml", SearchOption.AllDirectories))
+            try
             {
-                // Compute the path of the XML file relative to the input root
-                string relativePath = Path.GetRelativePath(inputRoot, xmlFilePath);
+                // Compute the relative path of the XML file with respect to the input root
+                string relativePath = Path.GetRelativePath(inputRoot, xmlPath);
+                // Change the extension to .fdf
+                string fdfRelativePath = Path.ChangeExtension(relativePath, ".fdf");
+                // Build the full output path preserving the folder hierarchy
+                string fdfPath = Path.Combine(outputRoot, fdfRelativePath);
 
-                // Determine the directory in the output tree that mirrors the input hierarchy
-                string outputDir = Path.Combine(outputRoot, Path.GetDirectoryName(relativePath) ?? string.Empty);
-                Directory.CreateDirectory(outputDir);
+                // Ensure the target directory exists (Path.GetDirectoryName can return null for root paths)
+                string? targetDir = Path.GetDirectoryName(fdfPath);
+                if (string.IsNullOrEmpty(targetDir))
+                {
+                    targetDir = outputRoot;
+                }
+                Directory.CreateDirectory(targetDir);
 
-                // Build the output FDF file name (same name, .fdf extension)
-                string fdfFileName = Path.ChangeExtension(Path.GetFileName(relativePath), ".fdf");
-                string fdfFilePath = Path.Combine(outputDir, fdfFileName);
-
-                // Perform the conversion from XML to FDF – the API expects streams, not file paths
-                using (FileStream xmlStream = new FileStream(xmlFilePath, FileMode.Open, FileAccess.Read))
-                using (FileStream fdfStream = new FileStream(fdfFilePath, FileMode.Create, FileAccess.Write))
+                // Convert the XML file to FDF using the static method overloads
+                using (FileStream xmlStream = File.OpenRead(xmlPath))
+                using (FileStream fdfStream = File.Create(fdfPath))
                 {
                     FormDataConverter.ConvertXmlToFdf(xmlStream, fdfStream);
                 }
 
-                Console.WriteLine($"Converted: '{xmlFilePath}' → '{fdfFilePath}'");
+                Console.WriteLine($"Converted: {xmlPath} -> {fdfPath}");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error processing '{xmlPath}': {ex.Message}");
             }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"[Unhandled Exception] {ex.GetType().Name}: {ex.Message}");
-        }
+
+        Console.WriteLine("Conversion completed.");
     }
 }

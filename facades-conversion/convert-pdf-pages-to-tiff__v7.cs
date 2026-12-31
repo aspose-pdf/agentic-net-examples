@@ -1,15 +1,15 @@
-// Convert PDF Pages to TIFF Images with PdfConverter
+// Convert PDF Pages to TIFF Images Using PdfConverter
 //
-// Demonstrates loading a PDF, configuring PdfConverter (including page range, coordinate type, and
-// resolution), and converting each page to a separate TIFF image.
+// Shows how to load a PDF once, bind it to PdfConverter, set page range and resolution, and convert
+// each page into a separate TIFF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // Resolution is here
+using Aspose.Pdf.Devices; // Resolution is still needed
 
 class Program
 {
@@ -26,45 +26,45 @@ class Program
 
         Directory.CreateDirectory(outputDir);
 
-        // Load the document once to obtain the page count
-        Document pdfDoc = new Document(inputPdf);
-        int pageCount = pdfDoc.Pages.Count;
-
-        // PdfConverter implements IDisposable – wrap it in a using block
-        using (PdfConverter converter = new PdfConverter())
+        try
         {
-            // Bind the PDF document
-            converter.BindPdf(inputPdf);
+            // Load the PDF once to obtain the total page count
+            Document pdfDoc = new Document(inputPdf);
+            int totalPages = pdfDoc.Pages.Count;
 
-            // Define the overall page range (all pages)
-            converter.StartPage = 1;
-            converter.EndPage   = pageCount;
-
-            // Set the coordinate type AFTER defining StartPage as required.
-            // PdfConverter uses PageCoordinateType, not the non‑existent CoordinateType enum.
-            converter.CoordinateType = PageCoordinateType.CropBox;
-
-            // Set desired resolution (DPI) for the output images
-            converter.Resolution = new Resolution(150);
-
-            // Convert each page individually and save as a separate TIFF file
-            for (int page = converter.StartPage; page <= converter.EndPage; page++)
+            // Convert each page individually using PdfConverter (cross‑platform API)
+            for (int page = 1; page <= totalPages; page++)
             {
-                // Restrict conversion to the current page only
+                // PdfConverter does not implement IDisposable, so we just instantiate it
+                PdfConverter converter = new PdfConverter();
+
+                // Bind the already‑loaded Document (avoids re‑reading the file)
+                converter.BindPdf(pdfDoc);
+
+                // Define the page range – a single page per iteration
                 converter.StartPage = page;
                 converter.EndPage   = page;
 
-                // Perform the conversion for the current page
+                // NOTE: In recent Aspose.Pdf versions the CoordinateType property is either removed
+                // or its enum is no longer exposed. The conversion works correctly without setting it.
+                // If a specific coordinate system is required, use TiffSettings with a TiffDevice
+                // instead of PdfConverter.
+
+                // Set the desired resolution (DPI). Adjust as needed.
+                converter.Resolution = new Resolution(150);
+
+                // Perform the conversion
                 converter.DoConvert();
 
-                // Save the converted page as a TIFF image
+                // Save the result as a single‑page TIFF file
                 string outPath = Path.Combine(outputDir, $"Page_{page}.tiff");
                 converter.SaveAsTIFF(outPath);
-                Console.WriteLine($"Saved TIFF: {outPath}");
+                Console.WriteLine($"Saved page {page} as TIFF to '{outPath}'.");
             }
-
-            // Release resources associated with the converter
-            converter.Close();
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"An error occurred: {ex.Message}");
         }
     }
 }

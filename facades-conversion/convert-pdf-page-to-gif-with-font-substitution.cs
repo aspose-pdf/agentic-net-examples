@@ -1,52 +1,63 @@
 // Convert PDF Page to GIF with Font Substitution
 //
-// Demonstrates loading a PDF, applying a font substitution, binding it with PdfConverter, and
-// rendering page 6 as a GIF image.
+// Demonstrates mapping missing fonts via FontRepository.Substitutions, loading a PDF, and rendering
+// a specific page (page 6) to a GIF image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Imaging;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Text;               // FontRepository resides here
+using Aspose.Pdf.Devices;            // Image conversion devices
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputGif = "page6.gif";
+        const string inputPdfPath  = "input.pdf";
+        const string outputGifPath = "page6.gif";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Map missing fonts to substitute fonts before any rendering occurs.
+        // Map missing fonts to substitutes before the document is loaded.
+        // Use FontRepository.Substitutions with SimpleFontSubstitution – works across Aspose.Pdf versions.
         FontRepository.Substitutions.Add(new SimpleFontSubstitution("TimesNewRomanPSMT", "Arial"));
 
-        // Load the PDF document.
-        using (Document doc = new Document(inputPdf))
+        // Load the PDF.
+        using (Document pdfDoc = new Document(inputPdfPath))
         {
-            // Bind the document to a PdfConverter to force the font substitution to be applied.
-            using (PdfConverter converter = new PdfConverter())
+            // Ensure the requested page exists.
+            const int targetPageNumber = 6;
+            if (pdfDoc.Pages.Count < targetPageNumber)
             {
-                converter.BindPdf(doc);
-                // Ensure substitution takes effect before rendering.
-                converter.DoConvert();
+                Console.Error.WriteLine($"PDF has only {pdfDoc.Pages.Count} pages; cannot render page {targetPageNumber}.");
+                return;
             }
 
-            // Convert page 6 (1‑based index) to a GIF image using the substituted fonts.
-            var resolution = new Resolution(150); // DPI – adjust as needed.
-            var gifDevice = new GifDevice(resolution); // Image devices are not IDisposable; instantiate directly.
+            // Render the page to a PNG stream using a device class (cross‑platform).
+            using (MemoryStream pngStream = new MemoryStream())
+            {
+                // Resolution can be adjusted – 150 DPI is a good default.
+                var pngDevice = new PngDevice(new Resolution(150));
+                pngDevice.Process(pdfDoc.Pages[targetPageNumber], pngStream);
+                pngStream.Position = 0;
 
-            // Render the specific page to a GIF file.
-            gifDevice.Process(doc.Pages[6], outputGif);
+                // Convert the PNG stream to a GIF using System.Drawing (Windows only).
+                // Fully qualify the ambiguous Image and ImageFormat types.
+                using (System.Drawing.Image sysImg = System.Drawing.Image.FromStream(pngStream))
+                {
+                    sysImg.Save(outputGifPath, System.Drawing.Imaging.ImageFormat.Gif);
+                }
+            }
+
+            Console.WriteLine($"Page {targetPageNumber} saved as GIF to '{outputGifPath}'.");
         }
-
-        Console.WriteLine($"Page 6 saved as GIF to '{outputGif}'.");
     }
 }

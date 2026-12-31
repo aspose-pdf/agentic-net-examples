@@ -1,74 +1,64 @@
-// Convert PDF Pages to Separate TIFF Images with PdfConverter
+// Convert PDF Pages to TIFF Images with PdfConverter
 //
-// Demonstrates loading a PDF using PdfConverter, configuring conversion settings, and saving each
-// page as an individual TIFF file named after the source PDF.
+// Shows how to load a PDF, bind it to Aspose.Pdf.Facades.PdfConverter, set a resolution, and
+// convert each page into a separate TIFF file named after the source PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Devices; // Added for Resolution
 
 class Program
 {
     static void Main()
     {
-        // Path to the source PDF
-        const string pdfPath = "source.pdf";
+        const string inputPdfPath = "input.pdf";
 
-        // Verify the PDF exists
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Prepare output directory (same folder as PDF)
-        string outputDir = Path.GetDirectoryName(Path.GetFullPath(pdfPath));
-        if (string.IsNullOrEmpty(outputDir))
-            outputDir = Directory.GetCurrentDirectory();
-
         // Base name without extension, used for output file naming
-        string baseName = Path.GetFileNameWithoutExtension(pdfPath);
+        string baseName = Path.GetFileNameWithoutExtension(inputPdfPath);
 
         try
         {
-            // PdfConverter implements IDisposable – wrap in using for deterministic cleanup
+            // Load the PDF document
+            using (Document pdfDoc = new Document(inputPdfPath))
             using (PdfConverter converter = new PdfConverter())
             {
-                // Bind the PDF document to the converter (accepts file path or Document)
-                converter.BindPdf(pdfPath);
+                // Bind the PDF document to the converter
+                converter.BindPdf(pdfDoc);
 
-                // Configure conversion settings
-                converter.StartPage = 1;                                 // first page to convert
-                converter.EndPage = converter.PageCount;                // last page to convert (all pages)
-                converter.Resolution = new Resolution(150);            // DPI – adjust as needed
-                converter.CoordinateType = PageCoordinateType.CropBox; // optional, use CropBox
+                // Set a common resolution for all pages (e.g., 150 DPI)
+                converter.Resolution = new Resolution(150);
 
-                // Prepare the conversion (no arguments)
-                converter.DoConvert();
-
-                // Loop through each generated image and save it as a separate TIFF file
-                int pageNumber = converter.StartPage;
-                while (converter.HasNextImage())
+                // Iterate using 1‑based page indexing (Aspose.Pdf rule)
+                for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
                 {
-                    string outputPath = Path.Combine(outputDir, $"{baseName}_page_{pageNumber}.tiff");
-                    // GetNextImage writes the image directly to the supplied path using the specified format
-                    converter.GetNextImage(outputPath, ImageFormat.Tiff);
-                    Console.WriteLine($"Saved page {pageNumber} as '{outputPath}'.");
-                    pageNumber++;
-                }
+                    // Convert a single page
+                    converter.StartPage = pageNumber;
+                    converter.EndPage   = pageNumber;
+                    converter.DoConvert();
 
-                // Release any internal resources (optional, as using will call Dispose)
-                converter.Close();
+                    // Build the output file name: <base>_page_<n>.tiff
+                    string outputPath = $"{baseName}_page_{pageNumber}.tiff";
+
+                    // Save the converted page as a TIFF image
+                    converter.SaveAsTIFF(outputPath);
+
+                    Console.WriteLine($"Saved page {pageNumber} as '{outputPath}'.");
+                }
             }
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

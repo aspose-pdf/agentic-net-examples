@@ -1,9 +1,9 @@
-// Convert PDF Pages to BMP Images
+// Convert PDF Pages to BMP Images with Aspose.Pdf
 //
-// Shows how to load a PDF with Aspose.Pdf, set a resolution, and convert each page to a BMP file
-// saved in a dedicated output folder.
+// Demonstrates loading a PDF document, configuring a BMP device, and converting each page to a BMP
+// file saved in a dedicated output folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,36 +14,34 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputDir = "output_images";
+        const string inputPdfPath = "input.pdf";
+        const string imagesFolder = "output_images";
 
-        // Verify the source PDF exists
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Create the subdirectory where BMP images will be stored
-        Directory.CreateDirectory(outputDir);
+        // Ensure the subdirectory exists for the BMP images
+        Directory.CreateDirectory(imagesFolder);
 
-        // Load the PDF document (Document implements IDisposable, so we can use a using block)
-        using (Document pdfDocument = new Document(pdfPath))
+        // Load the PDF document
+        Document pdfDocument = new Document(inputPdfPath);
+
+        // Configure the BMP device – resolution is set via the constructor
+        var bmpDevice = new BmpDevice(new Resolution(300)); // 300 DPI
+
+        // Convert each page to a BMP image and save to the target folder
+        for (int pageNumber = 1; pageNumber <= pdfDocument.Pages.Count; pageNumber++)
         {
-            // Define the resolution for the output images (e.g., 150 DPI)
-            Resolution resolution = new Resolution(150);
-
-            // BmpDevice is a concrete device but does NOT implement IDisposable – do NOT wrap it in a using statement
-            BmpDevice bmpDevice = new BmpDevice(resolution);
-
-            // Convert each page to a BMP image
-            for (int pageNumber = 1; pageNumber <= pdfDocument.Pages.Count; pageNumber++)
+            string outputPath = Path.Combine(imagesFolder, $"page_{pageNumber}.bmp");
+            using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
             {
-                string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.bmp");
-                bmpDevice.Process(pdfDocument.Pages[pageNumber], outputPath);
+                bmpDevice.Process(pdfDocument.Pages[pageNumber], outStream);
             }
         }
 
-        Console.WriteLine($"Conversion complete. BMP images saved to: {outputDir}");
+        Console.WriteLine($"Conversion completed. BMP images saved to '{imagesFolder}'.");
     }
 }

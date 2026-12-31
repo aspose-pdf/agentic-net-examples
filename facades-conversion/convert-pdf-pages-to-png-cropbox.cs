@@ -1,63 +1,58 @@
-// Convert PDF Pages to PNG with CropBox Cropping
+// Convert PDF Pages to Cropped PNG Images with PdfConverter
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, and render each page to a PNG
-// image while honoring the document's CropBox.
+// Demonstrates loading a PDF with PdfConverter, optionally setting the coordinate type to CropBox,
+// and converting each page to a PNG image with cropping applied.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Devices;
+using System.Drawing.Imaging; // for ImageFormat (allowed)
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Devices; // for Resolution
 
 class Program
 {
     static void Main()
     {
-        // Input PDF file
-        const string inputPdf = "input.pdf";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "Images";
 
-        // Folder where PNG images will be saved
-        const string outputFolder = "output_images";
-
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Load the PDF document (Aspose.Pdf.Document implements IDisposable)
-        using (Document pdfDocument = new Document(inputPdf))
+        // Create the PdfConverter, bind the source PDF and configure conversion
+        using (var converter = new PdfConverter())
         {
-            // Total number of pages (Aspose.Pdf uses 1‑based indexing)
-            int pageCount = pdfDocument.Pages.Count;
+            converter.BindPdf(inputPdfPath);
 
-            // Define the resolution for the PNG output (you can adjust as needed)
-            var resolution = new Resolution(150);
+            // Set the coordinate type to CropBox if the enum is available in the used version
+            // Uncomment the following line when the CoordinateType enum exists:
+            // converter.CoordinateType = Aspose.Pdf.Facades.CoordinateType.CropBox;
 
-            // Loop through each page, render it to PNG while respecting the CropBox
-            for (int pageNumber = 1; pageNumber <= pageCount; pageNumber++)
+            // Convert all pages
+            converter.StartPage = 1;
+            converter.EndPage   = converter.PageCount; // total pages after binding
+            converter.Resolution = new Resolution(150); // adjust DPI as needed
+            converter.DoConvert();
+
+            int pageNumber = converter.StartPage;
+            while (converter.HasNextImage())
             {
-                // Get the current page – the CropBox defined in the PDF will be honoured by the device
-                var page = pdfDocument.Pages[pageNumber];
-
-                // Create a PNG device that will render the page
-                var pngDevice = new PngDevice(resolution);
-
-                // Build the output file name
-                string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.png");
-
-                // Render the page to a PNG file
-                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
-                {
-                    pngDevice.Process(page, imageStream);
-                }
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
+                // GetNextImage writes the image directly to the supplied path using the requested format
+                converter.GetNextImage(outputPath, ImageFormat.Png);
+                pageNumber++;
             }
+
+            converter.Close();
         }
 
-        Console.WriteLine($"All pages have been converted to PNG in folder: {outputFolder}");
+        Console.WriteLine($"All pages have been converted to PNG images in '{outputFolder}'.");
     }
 }

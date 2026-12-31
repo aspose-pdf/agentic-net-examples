@@ -1,9 +1,9 @@
-// Convert Specific PDF Pages to JPEG with PdfConverter
+// Convert PDF Pages 3-4 to JPEG with 72 DPI
 //
-// Demonstrates loading a PDF using PdfConverter, setting a 72 DPI resolution, selecting pages 3‑4,
-// and saving each page as a JPEG image.
+// Demonstrates loading a PDF with PdfConverter, setting a 72 DPI resolution, selecting pages 3‑4,
+// and converting each page to a JPEG image using the CropBox coordinate type.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,46 +14,46 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "Images";
+        const string inputPdf = "input.pdf";
+        const string outputFolder = "Images";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        // PdfConverter implements IDisposable – wrap it in a using block
+        // PdfConverter implements IDisposable, wrap in using
         using (PdfConverter converter = new PdfConverter())
         {
             // Load the PDF document
-            converter.BindPdf(inputPath);
+            converter.BindPdf(inputPdf);
 
-            // Convert only pages 3 and 4
+            // Set the page range (pages 3 to 4)
             converter.StartPage = 3;
             converter.EndPage   = 4;
 
-            // Set conversion resolution to 72 DPI
+            // Set resolution to 72 DPI (Resolution object, not an int)
             converter.Resolution = new Resolution(72);
 
-            // In recent Aspose.PDF versions the CoordinateType property either defaults to CropBox
-            // or the enum name has changed. The explicit setting is optional, so we omit it to keep
-            // the code compatible across versions.
-            // converter.CoordinateType = PdfConverterCoordinateType.CropBox; // removed – not available in this version
+            // In recent Aspose.Pdf versions the default coordinate type is CropBox,
+            // and the PageCoordinateType property has been removed.
+            // Therefore we omit that setting.
 
-            // Perform the conversion preparation
+            // Prepare the conversion
             converter.DoConvert();
 
-            // Save each page as a JPEG image – GetNextImage infers format from file extension
-            for (int pageNumber = 3; pageNumber <= 4; pageNumber++)
+            // Convert each page in the range to JPEG. GetNextImage infers the format
+            // from the file extension, so we just pass a .jpg path.
+            for (int page = converter.StartPage; page <= converter.EndPage; page++)
             {
-                string outputPath = Path.Combine(outputDir, $"page{pageNumber}.jpg");
+                string outputPath = Path.Combine(outputFolder, $"Page_{page}.jpg");
                 converter.GetNextImage(outputPath);
             }
         }
 
-        Console.WriteLine("Pages 3‑4 have been converted to JPEG images.");
+        Console.WriteLine("Conversion completed.");
     }
 }

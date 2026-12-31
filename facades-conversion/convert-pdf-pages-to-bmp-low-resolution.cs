@@ -1,14 +1,14 @@
 // Convert PDF Pages to BMP Images with Low Resolution
 //
-// Demonstrates how to load a PDF with PdfConverter, set a low 72 DPI resolution, and export each
-// page as a BMP image.
+// Demonstrates how to load a PDF with PdfConverter, set a 72 DPI resolution, and rasterize each
+// page to a BMP image file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // for Resolution
+using Aspose.Pdf.Devices;
 
 class Program
 {
@@ -23,31 +23,29 @@ class Program
             return;
         }
 
-        // Ensure output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // PdfConverter implements IDisposable – wrap in using for deterministic cleanup
+        // PdfConverter implements IDisposable – wrap it in a using block.
         using (PdfConverter converter = new PdfConverter())
         {
-            // Bind the PDF document to the converter
+            // Bind the source PDF file.
             converter.BindPdf(inputPdfPath);
 
-            // Convert all pages
-            converter.StartPage = 1;
-            converter.EndPage   = converter.PageCount; // total pages after binding
-
-            // Set low resolution (72 DPI) for image conversion
+            // Set a low resolution (72 DPI) for the rasterization.
             converter.Resolution = new Resolution(72);
 
-            // Prepare the conversion
+            // Perform the conversion preparation.
             converter.DoConvert();
 
-            // Export each page as a BMP image. GetNextImage infers the format from the file extension.
-            for (int pageNumber = converter.StartPage; pageNumber <= converter.EndPage; pageNumber++)
+            int pageNumber = 1;
+            // Retrieve each page as an image until no more pages are available.
+            while (converter.HasNextImage())
             {
                 string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.bmp");
+                // Save the rasterized page directly as BMP.
                 converter.GetNextImage(outputPath);
-                Console.WriteLine($"Page {pageNumber} saved as BMP: {outputPath}");
+                Console.WriteLine($"Saved BMP: {outputPath}");
+                pageNumber++;
             }
         }
 

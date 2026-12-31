@@ -1,9 +1,9 @@
-// Batch Convert XML Form Data to FDF
+// Batch Convert XML Form Data to FDF Files
 //
-// Shows how to iterate over XML files in a folder and convert each to an FDF file using
-// Aspose.Pdf's FormDataConverter static method.
+// Shows how to iterate through a directory of XML form data files and convert each one to an FDF
+// file using Aspose.Pdf's FormDataConverter.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,8 +13,8 @@ class Program
 {
     static void Main()
     {
-        // Path to the folder containing XML files (relative to the executable)
-        string inputFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "XmlInputs");
+        // Folder containing the XML files (relative to the executable directory)
+        string inputFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "XmlBatch");
 
         if (!Directory.Exists(inputFolder))
         {
@@ -22,28 +22,27 @@ class Program
             return;
         }
 
-        // Get all XML files in the folder (non‑recursive)
+        // Retrieve all XML files in the folder
         string[] xmlFiles = Directory.GetFiles(inputFolder, "*.xml", SearchOption.TopDirectoryOnly);
-
         if (xmlFiles.Length == 0)
         {
             Console.WriteLine("No XML files found to convert.");
             return;
         }
 
-        // No need to instantiate FormDataConverter – its ConvertXmlToFdf method is static
+        // Process each XML file
         foreach (string xmlPath in xmlFiles)
         {
-            // Build the output FDF file path (same name, .fdf extension)
-            string fdfPath = Path.ChangeExtension(xmlPath, ".fdf");
-
             try
             {
-                // Open the source XML and destination FDF as streams; streams are disposable
+                // Output FDF file path (same name, .fdf extension)
+                string fdfPath = Path.ChangeExtension(xmlPath, ".fdf");
+
+                // Open streams for the source XML and the target FDF
                 using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Open, FileAccess.Read))
                 using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Create, FileAccess.Write))
                 {
-                    // Convert the XML form data to FDF format using the static overload
+                    // Convert the XML stream to an FDF stream – the method is static
                     FormDataConverter.ConvertXmlToFdf(xmlStream, fdfStream);
                 }
 
@@ -54,7 +53,5 @@ class Program
                 Console.Error.WriteLine($"Error converting '{xmlPath}': {ex.Message}");
             }
         }
-
-        Console.WriteLine("Batch conversion completed.");
     }
 }

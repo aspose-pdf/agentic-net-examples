@@ -1,76 +1,64 @@
-// Convert PDF Pages 1-3 to JPEG with Font Substitution
+// Convert PDF Pages to JPEG with Font Substitution and 300 DPI
 //
-// Demonstrates loading a PDF with PdfConverter, registering a font substitution, setting 300 DPI
+// Demonstrates loading a PDF with PdfConverter, registering font substitutions, setting a 300 DPI
 // resolution, and converting pages 1‑3 to JPEG images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Text; // required for FontRepository and SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath   = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputDir = "Images";
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
-
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        try
+        Directory.CreateDirectory(outputDir);
+
+        // PdfConverter implements IDisposable – wrap it in a using block.
+        using (PdfConverter converter = new PdfConverter())
         {
-            // Register a font substitution (replace missing Times New Roman)
-            // The first argument is the missing font name, the second is the substitute font name.
-            FontRepository.Substitutions.Add(new SimpleFontSubstitution("TimesNewRomanPSMT", "Times New Roman"));
+            // Load the source PDF.
+            converter.BindPdf(inputPdf);
 
-            using (PdfConverter converter = new PdfConverter())
+            // Register font substitutions (original font name -> substitute font name).
+            // FontRepository and SimpleFontSubstitution live in Aspose.Pdf.Text.
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Helvetica"));
+            FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Helvetica"));
+            // Add more substitutions as needed.
+
+            // Set the rendering resolution to 300 DPI.
+            converter.Resolution = new Resolution(300);
+
+            // Convert only pages 1 through 3.
+            converter.StartPage = 1;
+            converter.EndPage   = 3;
+
+            // Perform the conversion.
+            converter.DoConvert();
+
+            // Save each converted page as a JPEG image.
+            for (int pageNumber = 1; pageNumber <= 3; pageNumber++)
             {
-                // Bind the PDF document
-                converter.BindPdf(pdfPath);
-
-                // Configure conversion settings
-                converter.StartPage   = 1;                     // first page to convert
-                converter.EndPage     = 3;                     // last page to convert
-                converter.Resolution  = new Resolution(300);   // 300 DPI
-                // (optional) you can set the coordinate type if needed
-                // converter.CoordinateType = PageCoordinateType.CropBox;
-
-                // Prepare the conversion
-                converter.DoConvert();
-
-                // Export each page as a JPEG image
-                int pageNumber = converter.StartPage;
-                while (converter.HasNextImage())
-                {
-                    string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
-                    converter.GetNextImage(outPath, ImageFormat.Jpeg);
-                    Console.WriteLine($"Saved page {pageNumber} as JPEG to {outPath}");
-                    pageNumber++;
-                }
-
-                // Release internal resources
-                converter.Close();
+                string outputPath = Path.Combine(outputDir, $"page{pageNumber}.jpg");
+                // GetNextImage(string) infers the image format from the file extension.
+                converter.GetNextImage(outputPath);
+                Console.WriteLine($"Page {pageNumber} saved as {outputPath}");
             }
         }
-        // Image conversion relies on GDI+ and is Windows‑only; handle platform issues gracefully
-        catch (TypeInitializationException)
-        {
-            Console.WriteLine("Image conversion requires Windows GDI+. Skipped on this platform.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine("Conversion completed.");
     }
 }

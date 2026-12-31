@@ -1,52 +1,48 @@
-// Convert PDF Page 7 to GIF with 72 DPI
+// Convert PDF Page 7 to GIF with CropBox at 72 DPI
 //
-// Shows how to bind a PDF, select page 7, set a 72 DPI resolution, and export the page as a GIF
-// image using PdfConverter.
+// Loads a PDF, sets a custom CropBox on page 7, and converts that page to a GIF image using a 72
+// DPI resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
 using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "page7.gif";
+        const string inputPdf = "input.pdf";
+        const string outputGif = "page7.gif";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Bind the PDF to the converter
-        PdfConverter converter = new PdfConverter();
-        converter.BindPdf(inputPath);
+        // Load the PDF document.
+        Document pdfDocument = new Document(inputPdf);
 
-        // Convert only page 7
-        converter.StartPage = 7;
-        converter.EndPage   = 7;
+        // Verify that page 7 exists.
+        if (pdfDocument.Pages.Count < 7)
+        {
+            Console.Error.WriteLine("The PDF does not contain page 7.");
+            return;
+        }
 
-        // Set resolution to 72 DPI (Resolution is a struct from Aspose.Pdf.Devices)
-        converter.Resolution = new Resolution(72);
+        // Define the crop area (points, 1/72 inch) and assign it to the page's CropBox.
+        // Rectangle(left, bottom, right, top)
+        pdfDocument.Pages[7].CropBox = new Aspose.Pdf.Rectangle(0, 0, 200, 200);
 
-        // NOTE: PdfConverter does not expose a direct CropBox property.
-        // If a specific crop rectangle is required, you would need to use a
-        // device class (e.g., GifDevice) with TiffSettings/CoordinateType, or
-        // modify the PDF page before conversion. The current version of the
-        // API therefore omits the CropBox setting.
+        // Create a GIF device with the required DPI. Devices are not IDisposable, so no using block.
+        GifDevice gifDevice = new GifDevice(new Resolution(72));
 
-        // Convert the selected page to an image. GetNextImage infers the
-        // image format from the file extension, so a .gif extension produces a GIF.
-        converter.GetNextImage(outputPath);
+        // Convert only page 7 and save it as a GIF image.
+        gifDevice.Process(pdfDocument.Pages[7], outputGif);
 
-        // Release resources
-        converter.Close();
-
-        Console.WriteLine($"Page 7 saved as GIF to '{outputPath}'.");
+        Console.WriteLine($"Page 7 saved as GIF to '{outputGif}'.");
     }
 }

@@ -1,9 +1,9 @@
 // Convert XML to FDF and Archive the Result
 //
-// Demonstrates using FormDataConverter to transform an XML file into an FDF file and then move the
-// generated file to an archive folder.
+// Shows how to use Aspose.Pdf's FormDataConverter to convert an XML file to an FDF file and then
+// move the generated FDF into an archive folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,47 +13,51 @@ class Program
 {
     static void Main()
     {
-        // Paths for source XML, generated FDF and archive folder
-        const string xmlPath = "data.xml";
-        const string fdfPath = "output.fdf";
-        const string archiveFolder = "Archive";
+        // Paths configuration
+        const string xmlInputPath = "input.xml";   // XML data to be converted
+        const string fdfTempPath = "output.fdf";   // Temporary FDF file location
+        const string archiveFolder = "Archive";    // Folder where the FDF will be stored
 
-        // Verify that the source XML file exists before attempting conversion
-        if (!File.Exists(xmlPath))
+        // Validate input XML existence
+        if (!File.Exists(xmlInputPath))
         {
-            Console.WriteLine($"Error: XML file not found at '{Path.GetFullPath(xmlPath)}'." );
-            Console.WriteLine("Please ensure the file exists or provide a valid path.");
+            Console.Error.WriteLine($"XML file not found: {xmlInputPath}");
             return;
         }
 
         // Ensure the archive directory exists
         Directory.CreateDirectory(archiveFolder);
 
-        // Convert the XML file to an FDF file using FormDataConverter
-        // The method is static, so we call it directly on the type.
-        using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Open, FileAccess.Read))
-        using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Create, FileAccess.Write))
+        try
         {
-            FormDataConverter.ConvertXmlToFdf(xmlStream, fdfStream);
-        }
+            // Convert the XML file to an FDF file using the static API method
+            using (FileStream xmlStream = new FileStream(xmlInputPath, FileMode.Open, FileAccess.Read))
+            using (FileStream fdfStream = new FileStream(fdfTempPath, FileMode.Create, FileAccess.Write))
+            {
+                // ConvertXmlToFdf is a static method – call it on the type, not on an instance
+                FormDataConverter.ConvertXmlToFdf(xmlStream, fdfStream);
+            }
 
-        // Verify that the FDF file was actually created before moving it
-        if (!File.Exists(fdfPath))
+            // Verify that the FDF file was created
+            if (!File.Exists(fdfTempPath))
+            {
+                Console.Error.WriteLine("Conversion failed: FDF file was not created.");
+                return;
+            }
+
+            // Build the destination path inside the archive folder
+            string archivedFdfPath = Path.Combine(archiveFolder, Path.GetFileName(fdfTempPath));
+
+            // Move the FDF file to the archive folder (overwrites if a file with the same name exists)
+            if (File.Exists(archivedFdfPath))
+                File.Delete(archivedFdfPath);
+            File.Move(fdfTempPath, archivedFdfPath);
+
+            Console.WriteLine($"XML successfully converted to FDF and archived at: {archivedFdfPath}");
+        }
+        catch (Exception ex)
         {
-            Console.WriteLine($"Error: Failed to create FDF file at '{Path.GetFullPath(fdfPath)}'.");
-            return;
+            Console.Error.WriteLine($"Error during conversion or archiving: {ex.Message}");
         }
-
-        // Move the generated FDF file to the archive folder
-        string destinationPath = Path.Combine(archiveFolder, Path.GetFileName(fdfPath));
-
-        // If a file with the same name already exists in the archive, replace it
-        if (File.Exists(destinationPath))
-        {
-            File.Delete(destinationPath);
-        }
-
-        File.Move(fdfPath, destinationPath);
-        Console.WriteLine($"FDF file successfully archived to '{destinationPath}'.");
     }
 }

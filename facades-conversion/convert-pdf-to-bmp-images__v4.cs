@@ -1,65 +1,70 @@
 // Convert PDF Pages to BMP Images
 //
-// Loads a PDF, binds it to a PdfConverter, sets conversion parameters, iterates through pages to
-// save each as a BMP file, and closes the converter.
+// Demonstrates loading a PDF, binding it to Aspose.Pdf.Facades.PdfConverter, and converting each
+// page to a BMP image file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
+using System.Drawing;
 using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string pdfPath   = "input.pdf";
         const string outputDir = "BmpPages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
         Directory.CreateDirectory(outputDir);
 
+        // Create the PdfConverter facade
+        PdfConverter converter = new PdfConverter();
+
         try
         {
-            // Load PDF document
-            using var doc = new Document(inputPdf);
+            // Bind the PDF document to the converter
+            converter.BindPdf(pdfPath);
 
-            // Initialize the converter and bind the document
-            using var converter = new PdfConverter();
-            converter.BindPdf(doc);
-
-            // Configure conversion parameters
-            converter.StartPage = 1;
-            converter.EndPage = doc.Pages.Count;
-            converter.Resolution = new Resolution(150); // DPI – adjust as needed
-
-            // Prepare the conversion
+            // Prepare for conversion
             converter.DoConvert();
 
-            // Export each page as a BMP image
-            int pageNumber = converter.StartPage;
-            while (converter.HasNextImage())
+            // Convert each page to a BMP image
+            for (int page = 1; page <= converter.PageCount; page++)
             {
-                string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.bmp");
-                converter.GetNextImage(outPath, ImageFormat.Bmp);
-                Console.WriteLine($"Saved {outPath}");
-                pageNumber++;
-            }
+                // GetNextImage now requires a destination stream (and optionally an ImageFormat)
+                using (var ms = new MemoryStream())
+                {
+                    // Write the image of the current page into the memory stream as BMP
+                    converter.GetNextImage(ms, ImageFormat.Bmp);
+                    ms.Position = 0;
 
-            // Finalize the conversion process
-            converter.Close();
+                    using (Image img = Image.FromStream(ms))
+                    {
+                        string outPath = Path.Combine(outputDir, $"page_{page}.bmp");
+                        img.Save(outPath, ImageFormat.Bmp);
+                        Console.WriteLine($"Saved {outPath}");
+                    }
+                }
+            }
         }
-        catch (Exception ex)
+        catch (TypeInitializationException)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // GDI+ is required for image conversion; this exception occurs on non‑Windows platforms
+            Console.WriteLine("Image conversion requires GDI+ and is only supported on Windows.");
+        }
+        finally
+        {
+            // Finalize the converter
+            converter.Close();
         }
     }
 }

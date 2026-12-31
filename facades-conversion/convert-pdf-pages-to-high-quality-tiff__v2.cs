@@ -1,71 +1,52 @@
-// Convert PDF Pages to High-Quality TIFF Images
+// Convert PDF to High-Quality Multi-Page TIFF using PdfConverter
 //
-// Demonstrates loading a PDF with PdfConverter, setting a 200 DPI resolution, and converting each
-// page to separate high‑quality TIFF files.
+// Demonstrates loading a PDF with PdfConverter, setting a 200 DPI resolution, and converting all
+// pages into a high-quality multi-page TIFF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // Resolution class resides here
+using Aspose.Pdf.Devices; // Resolution struct
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "TiffPages";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "TiffPages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        try
+        // PdfConverter implements IDisposable – ensure deterministic disposal
+        using (PdfConverter converter = new PdfConverter())
         {
-            // PdfConverter implements IDisposable – wrap it in a using block.
-            using (PdfConverter converter = new PdfConverter())
-            {
-                // Bind the source PDF document.
-                converter.BindPdf(inputPdfPath);
+            // Load and bind the PDF document
+            converter.BindPdf(inputPdf);
 
-                // Set the desired resolution (DPI) for the output images.
-                // This will affect all pages converted thereafter.
-                converter.Resolution = new Resolution(200);
+            // Convert the whole document (all pages)
+            converter.StartPage = 1;
+            converter.EndPage   = converter.PageCount; // all pages
 
-                // Get total page count after binding.
-                int totalPages = converter.PageCount;
+            // Set the desired resolution (200 DPI)
+            converter.Resolution = new Resolution(200);
 
-                // Convert each page individually to a separate TIFF file.
-                for (int pageNumber = 1; pageNumber <= totalPages; pageNumber++)
-                {
-                    // Define the range – only the current page.
-                    converter.StartPage = pageNumber;
-                    converter.EndPage   = pageNumber;
+            // Perform the conversion
+            converter.DoConvert();
 
-                    // Perform the conversion for the selected page.
-                    converter.DoConvert();
-
-                    string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.tiff");
-
-                    // Save the converted page as a TIFF image.
-                    // PdfConverter.SaveAsTIFF writes the selected pages (here only one) to the file.
-                    converter.SaveAsTIFF(outputPath);
-
-                    Console.WriteLine($"Page {pageNumber} saved as TIFF: {outputPath}");
-                }
-            }
-
-            Console.WriteLine("All pages have been successfully converted to TIFF images.");
+            // Save all pages as a high‑quality multi‑page TIFF file
+            string outPath = Path.Combine(outputDir, "AllPages.tiff");
+            converter.SaveAsTIFF(outPath);
+            Console.WriteLine($"All pages saved as {outPath}");
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
-        }
+
+        Console.WriteLine("Conversion completed.");
     }
 }

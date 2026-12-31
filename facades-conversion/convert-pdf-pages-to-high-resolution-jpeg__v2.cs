@@ -1,25 +1,23 @@
 // Convert PDF Pages to High-Resolution JPEG with Font Substitution
 //
-// Demonstrates loading a PDF, configuring font substitution, setting a 300 DPI resolution, and
-// converting the first two pages to JPEG images using Aspose.Pdf.
+// Loads a PDF, configures a font substitution, sets a 300 DPI resolution, and converts the first
+// two pages to JPEG images using the PdfConverter facade.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Text;               // Font substitution classes
+using Aspose.Pdf.Devices;            // Resolution struct
 
 class Program
 {
     static void Main()
     {
-        // Input PDF file
         const string inputPdf = "input.pdf";
-
-        // Output directory for JPEG images
-        const string outputDir = "JpegPages";
+        const string outputFolder = "Images";
 
         if (!File.Exists(inputPdf))
         {
@@ -27,26 +25,40 @@ class Program
             return;
         }
 
-        // Ensure output folder exists
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists.
+        Directory.CreateDirectory(outputFolder);
 
-        // Configure font substitutions (example: replace missing "MyFont" with "Arial")
-        FontRepository.Substitutions.Add(new SimpleFontSubstitution("MyFont", "Arial"));
+        // Configure font substitution: if "Times New Roman" is missing, use "Arial".
+        // SimpleFontSubstitution takes the source font name and the substitute font name.
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Times New Roman", "Arial"));
 
-        // Load the PDF document
-        Document pdfDocument = new Document(inputPdf);
+        // Load the PDF document.
+        Document pdfDoc = new Document(inputPdf);
 
-        // Create a JPEG device with 300 DPI resolution and 100% quality (quality set via constructor)
-        JpegDevice jpegDevice = new JpegDevice(new Resolution(300), 100);
+        // Initialise the PdfConverter facade.
+        PdfConverter converter = new PdfConverter();
+        converter.BindPdf(pdfDoc);
 
-        // Convert pages 1 and 2 to JPEG images with high‑resolution settings
-        for (int pageNumber = 1; pageNumber <= 2 && pageNumber <= pdfDocument.Pages.Count; pageNumber++)
+        // Convert only pages 1 and 2.
+        converter.StartPage = 1;
+        converter.EndPage   = Math.Min(2, pdfDoc.Pages.Count);
+
+        // Set a high resolution (300 DPI) for rasterisation.
+        converter.Resolution = new Resolution(300);
+
+        // Perform the conversion.
+        converter.DoConvert();
+
+        // Save each converted page as a high‑quality JPEG.
+        for (int page = converter.StartPage; page <= converter.EndPage; page++)
         {
-            string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
-            jpegDevice.Process(pdfDocument.Pages[pageNumber], outputPath);
-            Console.WriteLine($"Page {pageNumber} saved as JPEG: {outputPath}");
+            string outPath = Path.Combine(outputFolder, $"Page_{page}.jpg");
+            // GetNextImage infers the image format from the file extension.
+            converter.GetNextImage(outPath);
+            Console.WriteLine($"Saved page {page} as JPEG to '{outPath}'.");
         }
 
-        Console.WriteLine("Conversion completed.");
+        // Release resources held by the converter.
+        converter.Close();
     }
 }

@@ -1,12 +1,13 @@
-// Convert PDF Pages to JPEG Images Using PdfConverter
+// Convert PDF Pages to JPEG Images with PdfConverter
 //
-// Shows how to load a PDF with Aspose.Pdf.Facades.PdfConverter, bind it, convert each page to a
-// JPEG image, and ensure resources are released by calling Close.
+// Shows how to bind a PDF using PdfConverter, set conversion parameters, and export each page as a
+// JPEG image, ensuring resources are released.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
 using System.Drawing.Imaging;
@@ -18,44 +19,43 @@ class Program
         const string pdfPath = "input.pdf";
         const string outputDir = "Images";
 
+        // Verify source PDF exists
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
+        // Ensure output directory exists
         Directory.CreateDirectory(outputDir);
 
-        // PdfConverter does not implement IDisposable, so we manage its lifetime manually.
-        var converter = new PdfConverter();
-
-        try
+        // PdfConverter implements IDisposable in recent Aspose.Pdf versions, so we can use a using block.
+        using (PdfConverter converter = new PdfConverter())
         {
-            // Bind the PDF document to the converter.
+            // Bind the PDF document
             converter.BindPdf(pdfPath);
 
-            // Configure the conversion range and resolution.
+            // Configure conversion parameters
             converter.StartPage = 1;
             converter.EndPage = converter.PageCount; // convert all pages
-            converter.Resolution = new Resolution(150); // DPI – adjust as needed
+            converter.Resolution = new Resolution(150); // DPI
+            // PageCoordinateType lives in the Aspose.Pdf namespace
+            converter.CoordinateType = PageCoordinateType.CropBox; // optional, choose CropBox or MediaBox
 
-            // Prepare the conversion.
+            // Prepare the conversion
             converter.DoConvert();
 
-            // Iterate through the generated images.
-            int pageNumber = converter.StartPage;
+            // Export each page as a JPEG image
+            int page = converter.StartPage;
             while (converter.HasNextImage())
             {
-                string imagePath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
-                // GetNextImage writes the current page as the specified image format.
-                converter.GetNextImage(imagePath, ImageFormat.Jpeg);
-                Console.WriteLine($"Saved page {pageNumber} as JPEG: {imagePath}");
-                pageNumber++;
+                string outPath = Path.Combine(outputDir, $"Page_{page}.jpg");
+                converter.GetNextImage(outPath, ImageFormat.Jpeg);
+                Console.WriteLine($"Saved page {page} → {outPath}");
+                page++;
             }
-        }
-        finally
-        {
-            // Ensure resources are released.
+
+            // Explicitly release resources (also handled by using)
             converter.Close();
         }
     }

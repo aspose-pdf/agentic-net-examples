@@ -1,81 +1,60 @@
-// Convert PDF to High-Resolution PNG with Custom Fonts
+// Convert PDF to High-Resolution PNG with Custom Font Support
 //
-// Demonstrates loading a PDF using PdfConverter, registering custom TrueType/OpenType fonts,
-// setting a 300 DPI resolution, and converting all pages to PNG images.
+// Loads a PDF, registers a custom TrueType font, sets a 300 DPI resolution, and converts each page
+// to a PNG image using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // for Resolution
-using Aspose.Pdf; // for Document, etc.
-using Aspose.Pdf.Text; // for FontRepository and SimpleFontSubstitution
+using Aspose.Pdf;
+using Aspose.Pdf.Text;
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "Images";
-        const string fontsFolder = "CustomFonts"; // folder containing .ttf/.otf files
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "Images";
+        const string customFontPath = "MyCustomFont.ttf";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            return;
+        }
+
+        if (!File.Exists(customFontPath))
+        {
+            Console.Error.WriteLine($"Custom font not found: {customFontPath}");
             return;
         }
 
         // Ensure output directory exists
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        try
+        // Register the custom font using the modern substitution API
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("MyCustomFont", customFontPath));
+
+        // Load the PDF document
+        Document pdfDocument = new Document(inputPdfPath);
+
+        // Define a 300 DPI resolution for the output images
+        Resolution resolution = new Resolution(300);
+
+        // Convert each page to a PNG image using PngDevice (high‑DPI aware)
+        for (int pageNumber = 1; pageNumber <= pdfDocument.Pages.Count; pageNumber++)
         {
-            // PdfConverter implements IDisposable – wrap in using for deterministic cleanup
-            using (PdfConverter converter = new PdfConverter())
+            string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.png");
+            using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
             {
-                // Register custom fonts if the folder exists
-                if (Directory.Exists(fontsFolder))
-                {
-                    // Register each font file as a substitution. The wildcard "*" can be used to map any missing font
-                    // to a specific file, but here we map the font name (file name without extension) to its file path.
-                    foreach (string fontPath in Directory.GetFiles(fontsFolder, "*.*", SearchOption.TopDirectoryOnly))
-                    {
-                        string ext = Path.GetExtension(fontPath).ToLowerInvariant();
-                        if (ext == ".ttf" || ext == ".otf")
-                        {
-                            string fontName = Path.GetFileNameWithoutExtension(fontPath);
-                            FontRepository.Substitutions.Add(new SimpleFontSubstitution(fontName, fontPath));
-                        }
-                    }
-                }
-
-                // Load the source PDF
-                converter.BindPdf(inputPdf);
-
-                // Set the page range to convert (all pages)
-                converter.StartPage = 1;
-                converter.EndPage = converter.PageCount; // all pages
-
-                // Set high‑resolution output (300 DPI)
-                converter.Resolution = new Resolution(300);
-
-                // Perform the conversion – this prepares the internal image stream
-                converter.DoConvert();
-
-                // Extract each page as a PNG image. GetNextImage infers the format from the file extension.
-                for (int pageNumber = 1; pageNumber <= converter.PageCount; pageNumber++)
-                {
-                    string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.png");
-                    converter.GetNextImage(outPath); // format derived from ".png"
-                }
+                var pngDevice = new PngDevice(resolution);
+                pngDevice.Process(pdfDocument.Pages[pageNumber], outStream);
             }
+            Console.WriteLine($"Saved page {pageNumber} as PNG: {outputPath}");
+        }
 
-            Console.WriteLine($"All pages have been converted to PNG in '{Path.GetFullPath(outputDir)}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
-        }
+        Console.WriteLine("All pages have been converted to PNG images.");
     }
 }

@@ -1,45 +1,52 @@
-// Convert PDF Pages to JPEG with Sequential Filenames
+// Convert PDF Pages to JPEG Images with Sequential Filenames
 //
-// Shows how to load a PDF using Aspose.Pdf, convert each page to a JPEG image with JpegDevice, and
-// save the images using a two‑digit sequential index.
+// Demonstrates loading a PDF with Aspose.Pdf, iterating through each page, and converting each page
+// to a JPEG file saved with a two‑digit sequential suffix (01, 02, …).
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Devices; // JpegDevice lives here
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPattern = "page_{0}.jpg"; // {0} will be replaced by a two‑digit index
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "Images";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPdf))
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputFolder);
+
+        // Load the PDF document
+        using (Aspose.Pdf.Document pdfDoc = new Aspose.Pdf.Document(inputPdfPath))
         {
-            // Configure JPEG conversion options via the constructor (quality is passed here)
-            var jpegDevice = new JpegDevice(new Resolution(300), 90);
-
-            // Pages are 1‑based in Aspose.Pdf
-            for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber++)
+            // Iterate over all pages (1‑based indexing)
+            for (int pageNumber = 1; pageNumber <= pdfDoc.Pages.Count; pageNumber++)
             {
-                // Build output file name with a sequential suffix starting at 01
-                string outputPath = string.Format(outputPattern, pageNumber.ToString("D2"));
+                // Build output file name with a two‑digit sequential suffix (01, 02, …)
+                string outputFileName = $"page_{pageNumber:D2}.jpg";
+                string outputPath = Path.Combine(outputFolder, outputFileName);
 
-                // Convert the current page to JPEG and save it directly
-                jpegDevice.Process(doc.Pages[pageNumber], outputPath);
+                // Configure JPEG device (resolution can be adjusted as needed)
+                Aspose.Pdf.Devices.JpegDevice jpegDevice = new Aspose.Pdf.Devices.JpegDevice(
+                    new Aspose.Pdf.Devices.Resolution(300));
 
-                Console.WriteLine($"Saved page {pageNumber} as {outputPath}");
+                // Convert the specific page to JPEG and save
+                jpegDevice.Process(pdfDoc.Pages[pageNumber], outputPath);
+
+                Console.WriteLine($"Saved page {pageNumber} as {outputFileName}");
             }
         }
+
+        Console.WriteLine("Conversion completed.");
     }
 }

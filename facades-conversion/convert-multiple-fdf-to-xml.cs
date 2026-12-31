@@ -1,9 +1,9 @@
 // Convert Multiple FDF Files to XML Using FormDataConverter
 //
-// Demonstrates how to batch‑convert all FDF files in a directory to XML files with matching
-// filenames using Aspose.Pdf's FormDataConverter.
+// Demonstrates how to batch‑convert all FDF files in a folder to XML files with matching names
+// using Aspose.Pdf's FormDataConverter static method.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,24 +27,37 @@ class Program
         // Ensure the output directory exists
         Directory.CreateDirectory(outputDirectory);
 
-        // Retrieve all .fdf files in the input directory (non‑recursive)
+        // Retrieve all FDF files in the input directory (non‑recursive)
         string[] fdfFiles = Directory.GetFiles(inputDirectory, "*.fdf", SearchOption.TopDirectoryOnly);
+        if (fdfFiles.Length == 0)
+        {
+            Console.WriteLine("No FDF files found to convert.");
+            return;
+        }
 
+        // No need to instantiate FormDataConverter – ConvertFdfToXml is a static method
         foreach (string fdfPath in fdfFiles)
         {
-            // Build the output XML path with the same base filename
-            string baseName = Path.GetFileNameWithoutExtension(fdfPath);
-            string xmlPath = Path.Combine(outputDirectory, baseName + ".xml");
+            // Build the matching XML output path (same filename, .xml extension)
+            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(fdfPath);
+            string xmlPath = Path.Combine(outputDirectory, fileNameWithoutExt + ".xml");
 
-            // ConvertFdfToXml expects streams, so open the files accordingly.
-            using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Open, FileAccess.Read))
-            using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
+            try
             {
-                // ConvertFdfToXml is a static method – call it via the type name.
-                FormDataConverter.ConvertFdfToXml(fdfStream, xmlStream);
-            }
+                // Convert using streams because ConvertFdfToXml expects Stream arguments
+                using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Open, FileAccess.Read))
+                using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
+                {
+                    // Call the static method directly on the type
+                    FormDataConverter.ConvertFdfToXml(fdfStream, xmlStream);
+                }
 
-            Console.WriteLine($"Converted '{fdfPath}' to '{xmlPath}'.");
+                Console.WriteLine($"Converted: '{fdfPath}' → '{xmlPath}'");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error converting '{fdfPath}': {ex.Message}");
+            }
         }
     }
 }

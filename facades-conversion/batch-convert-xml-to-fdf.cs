@@ -1,12 +1,13 @@
 // Batch Convert XML to FDF Using FormDataConverter
 //
-// Demonstrates how to iterate over XML files in a folder and convert each one to an FDF file with
+// Shows how to iterate through a directory of XML files and convert each one to an FDF file with
 // the same base name using Aspose.Pdf's FormDataConverter.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -17,6 +18,7 @@ class Program
         // Directory where the generated FDF files will be placed
         const string outputDirectory = "FdfOutputs";
 
+        // Verify input directory exists
         if (!Directory.Exists(inputDirectory))
         {
             Console.Error.WriteLine($"Input directory not found: {inputDirectory}");
@@ -29,24 +31,25 @@ class Program
         // Process each XML file in the input directory
         foreach (string xmlFilePath in Directory.GetFiles(inputDirectory, "*.xml"))
         {
+            // Build the corresponding FDF file path with the same base name
             string baseName = Path.GetFileNameWithoutExtension(xmlFilePath);
             string fdfFilePath = Path.Combine(outputDirectory, baseName + ".fdf");
 
             try
             {
-                // Open the XML source and the target FDF stream
-                using (FileStream xmlStream = new FileStream(xmlFilePath, FileMode.Open, FileAccess.Read))
-                using (FileStream fdfStream = new FileStream(fdfFilePath, FileMode.Create, FileAccess.Write))
+                // Convert the XML file to FDF using stream overloads
+                using (FileStream xmlStream = File.OpenRead(xmlFilePath))
+                using (FileStream fdfStream = File.Create(fdfFilePath))
                 {
-                    // Convert XML to FDF using the static method
-                    Aspose.Pdf.Facades.FormDataConverter.ConvertXmlToFdf(xmlStream, fdfStream);
+                    // ConvertXmlToFdf is a static method; call it via the type name
+                    FormDataConverter.ConvertXmlToFdf(xmlStream, fdfStream);
                 }
-
-                Console.WriteLine($"Converted: {xmlFilePath} → {fdfFilePath}");
+                Console.WriteLine($"Converted: {xmlFilePath} -> {fdfFilePath}");
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"Failed to convert '{xmlFilePath}': {ex.Message}");
+                // Report any conversion errors but continue processing remaining files
+                Console.Error.WriteLine($"Error converting '{xmlFilePath}': {ex.Message}");
             }
         }
     }

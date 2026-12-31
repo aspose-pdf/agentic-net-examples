@@ -1,13 +1,12 @@
-// Convert PDF Page 6 to TIFF with CropBox and 72 DPI
+// Convert PDF Page 6 to TIFF at 72 DPI
 //
-// Demonstrates loading a PDF, setting a 72 DPI resolution, using the CropBox coordinate type, and
-// converting only page 6 to a TIFF image via the PdfConverter facade.
+// Shows how to load a PDF with PdfConverter, set a 72 DPI resolution, select page 6, and save it as
+// a TIFF image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
 
@@ -15,37 +14,36 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "page6.tiff";
+        const string inputPdf = "input.pdf";
+        const string outputTiff = "page6.tiff";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        // PdfConverter implements IDisposable, so wrap it in a using block.
+        using (PdfConverter converter = new PdfConverter())
         {
-            // Initialize the PdfConverter facade
-            PdfConverter converter = new PdfConverter();
-            converter.BindPdf(pdfDoc);
+            // Load the PDF document.
+            converter.BindPdf(inputPdf);
 
-            // Set conversion resolution to 72 DPI
-            converter.Resolution = new Resolution(72);
-
-            // Use the CropBox as the coordinate reference (PageCoordinateType enum)
-            converter.CoordinateType = PageCoordinateType.CropBox;
-
-            // Convert only page 6
+            // Convert only page 6.
             converter.StartPage = 6;
             converter.EndPage   = 6;
 
-            // Perform conversion and save the result as a TIFF image
-            converter.DoConvert();               // optional, ensures conversion is performed
-            converter.SaveAsTIFF(outputPath);
+            // Set conversion resolution to 72 DPI.
+            converter.Resolution = new Resolution(72);
+
+            // Perform the conversion.
+            converter.DoConvert();
+
+            // Save the resulting page(s) as a TIFF image.
+            // Since we limited the conversion to a single page, the file will contain only page 6.
+            converter.SaveAsTIFF(outputTiff);
         }
 
-        Console.WriteLine($"Page 6 saved as TIFF to '{outputPath}'.");
+        Console.WriteLine($"Page 6 saved as TIFF to '{outputTiff}'.");
     }
 }

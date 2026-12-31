@@ -1,55 +1,70 @@
-// Convert PDF Page to GIF with Low Resolution and Font Substitution
+// Convert PDF Page to GIF with Low DPI and Font Substitution
 //
-// Loads a PDF, substitutes missing fonts, sets a low 72 DPI resolution using PdfConverter, and
-// converts page 5 to a GIF image.
+// Demonstrates loading a PDF, applying a font substitution, converting page 5 to a low‑resolution
+// (72 DPI) image using PdfConverter, and saving it as a GIF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;               // System.Drawing.Image, Bitmap
+using System.Drawing.Imaging;      // ImageFormat
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text;
-using Aspose.Pdf.Devices;
+using Aspose.Pdf.Devices;          // Resolution
+using Aspose.Pdf.Text;             // SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputGif = "page5.gif";
+        const string inputPath = "input.pdf";
+        const string outputPath = "page5.gif";
+        const string tempTiffPath = "page5.tiff";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Substitute missing fonts (e.g., Times New Roman -> Arial)
-        FontRepository.Substitutions.Add(
-            new SimpleFontSubstitution("Times New Roman", "Arial"));
+        // Font substitution – replace missing Helvetica with Arial
+        FontRepository.Substitutions.Add(new SimpleFontSubstitution("Helvetica", "Arial"));
 
-        // Load the PDF document.
-        Document pdfDocument = new Document(inputPdf);
-
-        // Use PdfConverter to set the desired resolution and page range.
+        // Convert page 5 to an image using PdfConverter (cross‑platform workflow)
         using (PdfConverter converter = new PdfConverter())
         {
-            converter.BindPdf(pdfDocument);
-            converter.StartPage = 5;          // convert only page 5
+            // Load the PDF document
+            converter.BindPdf(inputPath);
+
+            // Convert only page 5
+            converter.StartPage = 5;
             converter.EndPage   = 5;
-            converter.Resolution = new Resolution(72); // low DPI (72)
+
+            // Low resolution (72 DPI)
+            converter.Resolution = new Resolution(72);
+
+            // Perform the conversion
             converter.DoConvert();
 
-            // PdfConverter cannot write GIF directly; use GifDevice on the same page.
-            // The device respects the same resolution that was set on the converter.
-            using (FileStream outStream = new FileStream(outputGif, FileMode.Create))
-            {
-                GifDevice gifDevice = new GifDevice(new Resolution(72));
-                gifDevice.Process(pdfDocument.Pages[5], outStream);
-            }
+            // Save the result as a single‑page TIFF (the only page we asked for)
+            converter.SaveAsTIFF(tempTiffPath);
         }
 
-        Console.WriteLine($"Page 5 has been saved as GIF to '{outputGif}'.");
+        // Load the generated TIFF and re‑save it as GIF
+        using (System.Drawing.Image tiffImage = System.Drawing.Image.FromFile(tempTiffPath))
+        {
+            // Ensure we work with the first frame only (TIFF may contain multiple frames)
+            var frame = new System.Drawing.Bitmap(tiffImage);
+            frame.Save(outputPath, ImageFormat.Gif);
+        }
+
+        // Clean up the temporary TIFF file
+        if (File.Exists(tempTiffPath))
+        {
+            File.Delete(tempTiffPath);
+        }
+
+        Console.WriteLine($"Page 5 has been saved as GIF to '{outputPath}'.");
     }
 }

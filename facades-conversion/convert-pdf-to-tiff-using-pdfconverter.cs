@@ -1,63 +1,50 @@
-// Convert PDF Pages to TIFF Images using PdfConverter
+// Convert PDF Pages to TIFF Images with PdfConverter
 //
-// Shows how to bind a PDF with PdfConverter, set conversion options, and extract each page as an
-// individual TIFF file.
+// Demonstrates loading a PDF with Aspose.Pdf.Facades.PdfConverter, binding it, starting conversion,
+// and extracting each page as a TIFF file using ImageFormat.Tiff.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging; // ImageFormat enum lives here
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputDir = "TiffPages";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "TiffPages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
         try
         {
-            // PdfConverter implements IDisposable; ensure proper disposal
+            // PdfConverter implements IDisposable, so wrap it in a using block.
             using (PdfConverter converter = new PdfConverter())
             {
-                // Bind the source PDF file
-                converter.BindPdf(inputPdf);
+                // Bind the source PDF document.
+                converter.BindPdf(inputPdfPath);
 
-                // Set conversion range and resolution (optional but recommended)
-                converter.StartPage = 1;                     // first page to convert
-                converter.EndPage   = int.MaxValue;          // convert all pages
-                converter.Resolution = new Resolution(150); // DPI – adjust as needed
-
-                // Prepare the conversion – replaces the removed StartConvert/EndConvert methods
+                // Start the conversion process.
                 converter.DoConvert();
 
-                int pageNumber = 1;
-                while (true)
+                int pageIndex = 1;
+                // Retrieve each page as a TIFF image.
+                while (converter.HasNextImage())
                 {
-                    string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.tiff");
-                    try
-                    {
-                        // In newer Aspose.Pdf versions GetNextImage(string) saves the image directly.
-                        converter.GetNextImage(outPath);
-                    }
-                    catch
-                    {
-                        // No more pages to convert.
-                        break;
-                    }
-
-                    Console.WriteLine($"Saved page {pageNumber} as TIFF: {outPath}");
-                    pageNumber++;
+                    string outputPath = Path.Combine(outputFolder, $"Page_{pageIndex}.tiff");
+                    // GetNextImage expects a System.Drawing.Imaging.ImageFormat value.
+                    converter.GetNextImage(outputPath, ImageFormat.Tiff);
+                    Console.WriteLine($"Saved TIFF: {outputPath}");
+                    pageIndex++;
                 }
             }
         }

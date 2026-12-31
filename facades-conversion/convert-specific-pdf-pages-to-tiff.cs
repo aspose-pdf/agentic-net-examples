@@ -1,58 +1,61 @@
-// Convert Specific PDF Pages to TIFF with Custom Font Substitution
+// Convert Specific PDF Pages to TIFF with Font Substitution
 //
-// Demonstrates loading a PDF, adding a custom font substitution rule, binding it to PdfConverter,
-// and converting pages 4‑5 to separate TIFF images.
+// Shows how to add a custom font substitution rule, bind a PDF document, and convert pages 4 and 5
+// into separate TIFF images using PdfConverter.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // for Resolution
 using Aspose.Pdf.Text;
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
+        const string inputPdf = "input.pdf";
+        const string outputFolder = "TiffPages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Add a custom font substitution rule before binding the PDF.
-        // Use SimpleFontSubstitution as the collection expects this type.
+        Directory.CreateDirectory(outputFolder);
+
+        // Add a custom font substitution rule (replace "MyCustomFont" with "Arial")
         FontRepository.Substitutions.Add(new SimpleFontSubstitution("MyCustomFont", "Arial"));
 
-        // Load the PDF document.
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document once
+        Document pdfDoc = new Document(inputPdf);
+
+        // Convert pages 4 and 5 to separate TIFF images
+        for (int pageNumber = 4; pageNumber <= 5; pageNumber++)
         {
-            // Initialize the PdfConverter (facade) and bind the document.
             using (PdfConverter converter = new PdfConverter())
             {
+                // Bind the PDF document
                 converter.BindPdf(pdfDoc);
 
-                // Convert pages 4 and 5 to separate TIFF files.
-                for (int pageNumber = 4; pageNumber <= 5; pageNumber++)
-                {
-                    string outputTiffPath = $"page_{pageNumber}.tiff";
+                // Define the page range (single page)
+                converter.StartPage = pageNumber;
+                converter.EndPage   = pageNumber;
 
-                    // Configure the converter for a single page.
-                    converter.StartPage = pageNumber;
-                    converter.EndPage   = pageNumber;
-                    // Optional: set resolution (e.g., 150 DPI).
-                    converter.Resolution = new Resolution(150);
+                // Set desired resolution (e.g., 300 DPI)
+                converter.Resolution = new Resolution(300);
 
-                    // Perform the conversion and save the result as TIFF.
-                    converter.DoConvert();
-                    converter.SaveAsTIFF(outputTiffPath);
+                // Prepare conversion
+                converter.DoConvert();
 
-                    Console.WriteLine($"Page {pageNumber} saved as {outputTiffPath}");
-                }
+                // Save the current page as a TIFF file
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNumber}.tiff");
+                converter.SaveAsTIFF(outputPath);
+
+                Console.WriteLine($"Saved page {pageNumber} as TIFF to '{outputPath}'.");
             }
         }
     }

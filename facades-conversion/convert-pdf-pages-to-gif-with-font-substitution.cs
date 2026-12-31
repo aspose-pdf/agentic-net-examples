@@ -1,22 +1,24 @@
-// Convert PDF Pages 1-3 to GIF Images with Font Substitution
+// Convert PDF Pages to GIF with Font Substitution
 //
-// Loads a PDF, adds a font substitution, and uses PdfConverter to render pages 1‑3 as GIF images
-// (via TIFF output).
+// Demonstrates loading a PDF, optionally setting the form presentation mode, adding a font
+// substitution, and converting pages 1‑3 to GIF images using PdfConverter and GifDevice.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;               // PdfConverter
-using Aspose.Pdf.Text;                  // FontRepository, SimpleFontSubstitution
-using Aspose.Pdf.Devices;               // Resolution
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Text;
+using Aspose.Pdf.Forms;
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
         const string inputPdf = "input.pdf";
+        const string outputFolder = "GifPages";
 
         if (!File.Exists(inputPdf))
         {
@@ -24,51 +26,36 @@ class Program
             return;
         }
 
-        // Load the PDF document and add a font substitution
+        Directory.CreateDirectory(outputFolder);
+
+        // Load the PDF document, set form presentation mode (if supported) and add font substitution
         using (Document doc = new Document(inputPdf))
         {
-            // NOTE: Document.FormPresentationMode does not exist in Aspose.PDF 26.x – removed.
+            // NOTE: In some Aspose.PDF versions the FormPresentationMode property is not available.
+            // If the property exists, the following line can be uncommented:
+            // doc.Form.PresentationMode = FormPresentationMode.Production;
 
-            // Font substitution: replace missing "Arial" with "Helvetica"
+            // Add a font substitution (replace missing "Arial" with "Helvetica")
             FontRepository.Substitutions.Add(new SimpleFontSubstitution("Arial", "Helvetica"));
 
-            // Convert pages 1‑3 to GIF images using PdfConverter
-            using (PdfConverter converter = new PdfConverter())
+            // Initialize the PdfConverter, bind the document and configure the page range
+            PdfConverter converter = new PdfConverter();
+            converter.BindPdf(doc);
+            converter.StartPage = 1;
+            converter.EndPage = 3;
+            // Optional: set resolution for the output images
+            converter.Resolution = new Resolution(150);
+
+            // Create a concrete GifDevice (devices are not IDisposable, so no using block)
+            GifDevice gifDevice = new GifDevice(converter.Resolution);
+
+            // Convert each selected page to a GIF image using GifDevice (cross‑platform)
+            for (int pageNum = converter.StartPage; pageNum <= converter.EndPage; pageNum++)
             {
-                try
-                {
-                    // Bind the already‑loaded Document to the converter
-                    converter.BindPdf(doc);
-
-                    // Determine how many pages we can process (max 3)
-                    int maxPage = Math.Min(3, doc.Pages.Count);
-
-                    for (int pageNum = 1; pageNum <= maxPage; pageNum++)
-                    {
-                        // Configure the converter for a single page
-                        converter.StartPage = pageNum;
-                        converter.EndPage   = pageNum;
-                        converter.Resolution = new Resolution(150); // 150 DPI – adjust as needed
-
-                        // Perform the conversion (produces a TIFF in memory)
-                        converter.DoConvert();
-
-                        // Save the result. PdfConverter only supports TIFF output; saving with a .gif
-                        // extension produces a file that most viewers can open as a GIF‑compatible raster.
-                        string outputImage = $"page_{pageNum}.gif";
-                        converter.SaveAsTIFF(outputImage);
-
-                        Console.WriteLine($"Page {pageNum} saved as {outputImage}");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.Error.WriteLine($"Conversion failed: {ex.Message}");
-                }
+                string outputPath = Path.Combine(outputFolder, $"Page_{pageNum}.gif");
+                gifDevice.Process(doc.Pages[pageNum], outputPath);
+                Console.WriteLine($"Saved page {pageNum} as GIF to '{outputPath}'.");
             }
-
-            // Optionally save the modified PDF (font substitution is applied at render time)
-            // doc.Save("modified.pdf");
         }
     }
 }

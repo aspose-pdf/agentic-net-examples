@@ -1,55 +1,55 @@
 // Convert Specific PDF Page to GIF using PdfConverter
 //
-// Shows how to load a PDF with PdfConverter, limit conversion to page 2, and save that page as a
-// GIF image.
+// Demonstrates loading a PDF with PdfConverter, restricting conversion to a single page, and saving
+// that page as a GIF image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
 using System.Drawing.Imaging;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string gifPath = "page2.gif";
+        const string inputPdf  = "input.pdf";
+        const string outputGif = "page2.gif";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // PdfConverter handles PDF to image conversion in a cross‑platform way.
-        var converter = new PdfConverter();
-        try
+        // PdfConverter implements IDisposable, so wrap it in a using block.
+        using (PdfConverter converter = new PdfConverter())
         {
-            // Bind the source PDF.
-            converter.BindPdf(pdfPath);
+            // Bind the source PDF document.
+            converter.BindPdf(inputPdf);
 
             // Restrict conversion to page 2 only.
             converter.StartPage = 2;
             converter.EndPage   = 2;
 
-            // Optional: set resolution for better quality.
-            converter.Resolution = new Aspose.Pdf.Devices.Resolution(150);
+            // Optional: set the resolution for the rasterized image.
+            converter.Resolution = new Resolution(150);
 
             // Prepare the conversion.
             converter.DoConvert();
 
-            // Convert the selected page to a GIF image.
-            // GetNextImage writes the image to the supplied path using the specified format.
-            converter.GetNextImage(gifPath, ImageFormat.Gif);
+            // Write the single page to a GIF image.
+            if (converter.HasNextImage())
+            {
+                converter.GetNextImage(outputGif, ImageFormat.Gif);
+            }
 
-            Console.WriteLine($"Page 2 saved as GIF to '{gifPath}'.");
-        }
-        finally
-        {
-            // Release any resources held by the converter.
+            // Close the converter to release any internal resources.
             converter.Close();
         }
+
+        Console.WriteLine($"Page 2 has been saved as GIF to '{outputGif}'.");
     }
 }

@@ -1,77 +1,87 @@
-// Convert PDF Pages 1-7 to PNG with Custom Font Support
+// Convert PDF Pages 1-7 to PNG with Custom Fonts
 //
-// Demonstrates loading a PDF with PdfConverter, setting a page range (1‑7), registering a custom
-// TrueType font, and converting each page to a PNG image.
+// Loads a PDF, registers custom TrueType fonts, binds the document to a PdfConverter, sets the page
+// range to 1‑7, and converts each page to a PNG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
 using Aspose.Pdf;
-using Aspose.Pdf.Text; // FontRepository and SimpleFontSubstitution
+using Aspose.Pdf.Devices;
+using Aspose.Pdf.Facades; // <-- added for PdfConverter
+using Aspose.Pdf.Text; // for FontRepository and SimpleFontSubstitution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "Pages";
-        const string customFontPath = "MyFont.ttf"; // path to a custom TrueType font
+        // Input PDF path
+        const string pdfPath = "input.pdf";
 
-        if (!File.Exists(inputPdfPath))
+        // Directory where PNG images will be saved
+        const string outputDir = "PagesAsPng";
+
+        // Custom font files to be used during conversion
+        string[] customFontFiles = new[]
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            @"C:\Fonts\MyFont-Regular.ttf",
+            @"C:\Fonts\MyFont-Bold.ttf"
+        };
+
+        if (!File.Exists(pdfPath))
+        {
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        try
+        // Register custom fonts using FontRepository.Substitutions (AddFontFile was removed in recent versions)
+        foreach (string fontPath in customFontFiles)
         {
-            // PdfConverter implements IDisposable – wrap it in a using block
-            using (PdfConverter converter = new PdfConverter())
+            if (File.Exists(fontPath))
             {
-                // Bind the source PDF document
-                converter.BindPdf(inputPdfPath);
+                // The wildcard "*" substitutes any missing font with the provided file.
+                // If you need a specific substitution, replace "*" with the exact font name used in the PDF.
+                FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", fontPath));
+            }
+            else
+            {
+                Console.Error.WriteLine($"Warning: Font file not found: {fontPath}");
+            }
+        }
 
-                // Set the page range to convert (pages 1 through 7)
-                converter.StartPage = 1;
-                converter.EndPage   = 7;
+        // Load the PDF document
+        Document pdfDocument = new Document(pdfPath);
 
-                // Optional: set resolution (higher value = better quality)
-                converter.Resolution = new Resolution(150);
+        // Define the page range (1‑through‑7). Guard against PDFs with fewer pages.
+        int startPage = 1;
+        int endPage = Math.Min(7, pdfDocument.Pages.Count);
 
-                // Register custom fonts if the file exists
-                if (File.Exists(customFontPath))
-                {
-                    // Use a substitution so the custom font is used when a matching font name is requested
-                    // "*" means the substitution applies to any missing font name.
-                    FontRepository.Substitutions.Add(new SimpleFontSubstitution("*", customFontPath));
-                }
+        // Bind the document to a PdfConverter – this is required for the task description.
+        PdfConverter converter = new PdfConverter(); // <-- corrected constructor
+        converter.BindPdf(pdfDocument);
+        converter.StartPage = startPage;
+        converter.EndPage = endPage;
 
-                // Prepare the conversion – this populates the internal image queue
-                converter.DoConvert();
+        // Convert each page in the range to a PNG image.
+        for (int pageNumber = startPage; pageNumber <= endPage; pageNumber++)
+        {
+            string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.png");
 
-                // Export each page in the selected range as a PNG image
-                int pageNumber = converter.StartPage;
-                while (converter.HasNextImage())
-                {
-                    string outputPath = Path.Combine(outputFolder, $"page_{pageNumber}.png");
-                    converter.GetNextImage(outputPath, ImageFormat.Png);
-                    Console.WriteLine($"Page {pageNumber} saved as PNG: {outputPath}");
-                    pageNumber++;
-                }
+            using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+            {
+                // Create a PNG device – devices are concrete classes and do NOT implement IDisposable.
+                var pngDevice = new PngDevice(new Resolution(150));
+
+                // Render the specific page to PNG.
+                pngDevice.Process(pdfDocument.Pages[pageNumber], fs);
             }
 
-            Console.WriteLine("Conversion completed successfully.");
+            Console.WriteLine($"Saved page {pageNumber} as PNG: {outputPath}");
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
-        }
+
+        Console.WriteLine("Conversion completed.");
     }
 }

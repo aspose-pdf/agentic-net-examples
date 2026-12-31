@@ -1,58 +1,62 @@
-// Convert PDF Pages to PNG Images Using PdfConverter
+// Convert PDF Pages to PNG Images with PdfConverter
 //
-// Shows how to load a PDF with Aspose.Pdf.Facades.PdfConverter, convert each page to an in‑memory
-// image, and save the pages as separate PNG files.
+// Demonstrates loading a PDF with Aspose.Pdf.Facades.PdfConverter, converting each page to an
+// image, and saving the pages as PNG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using System.Drawing.Imaging;
+using Aspose.Pdf.Devices; // for Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputDir = "Pages";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         Directory.CreateDirectory(outputDir);
 
-        // PdfConverter implements IDisposable, ensure proper disposal
-        using (PdfConverter converter = new PdfConverter())
+        try
         {
-            // Load and bind the PDF document
-            converter.BindPdf(inputPath);
-
-            // Perform the conversion to images (keeps images in memory for GetNextImage)
-            converter.DoConvert();
-
-            int pageNumber = 1;
-            // Iterate through each generated image
-            while (converter.HasNextImage())
+            // PdfConverter implements IDisposable; ensure deterministic disposal
+            using (PdfConverter converter = new PdfConverter())
             {
-                string outPath = Path.Combine(outputDir, $"Page_{pageNumber}.png");
+                // Load and bind the PDF document
+                converter.BindPdf(inputPdf);
 
-                // GetNextImage requires a destination stream (and optionally an ImageFormat).
-                // We write the image directly to a MemoryStream and then persist the bytes.
-                using (var ms = new MemoryStream())
+                // Optional: limit pages and set resolution (adjust as needed)
+                converter.StartPage = 1;
+                // converter.EndPage = converter.GetPageCount(); // uncomment if you need to set an explicit end page
+                converter.Resolution = new Resolution(150); // Aspose.Pdf.Devices.Resolution
+
+                // Prepare the converter for image extraction
+                converter.DoConvert();
+
+                int pageNumber = 1;
+                // Iterate over each generated image and save directly to PNG files
+                while (converter.HasNextImage())
                 {
-                    // Write the next page image as PNG into the memory stream.
-                    converter.GetNextImage(ms, ImageFormat.Png);
-                    // Persist the PNG data to disk.
-                    File.WriteAllBytes(outPath, ms.ToArray());
+                    string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.png");
+                    // GetNextImage(string path) saves the current page image to the specified file
+                    converter.GetNextImage(outputPath);
+                    pageNumber++;
                 }
-
-                Console.WriteLine($"Saved page {pageNumber} as PNG.");
-                pageNumber++;
             }
+
+            Console.WriteLine("PDF pages have been converted to PNG images.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"An error occurred: {ex.Message}");
         }
     }
 }

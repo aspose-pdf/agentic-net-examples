@@ -1,10 +1,9 @@
 // Convert FDF to XML with FormDataConverter
 //
-// Demonstrates how to read an FDF file and convert its contents to XML using Aspose.Pdf's
-// FormDataConverter with FileStream handling, supporting file names that contain underscores and
-// hyphens.
+// Demonstrates how to use Aspose.Pdf's FormDataConverter to convert an FDF file to XML using
+// FileStream paths that contain underscores and hyphens.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,32 +13,34 @@ class Program
 {
     static void Main()
     {
-        // Paths may contain underscores, hyphens, etc.
-        const string fdfPath = "input_form-data.fdf";
-        const string xmlPath = "output_form-data.xml";
+        // Paths may contain underscores and hyphens – they are valid file name characters.
+        const string inputFdfPath  = @"C:\Data\form_data_2023-08_fdf.fdf";
+        const string outputXmlPath = @"C:\Data\converted_form-data.xml";
 
-        if (!File.Exists(fdfPath))
+        // Verify that the input FDF file exists.
+        if (!File.Exists(inputFdfPath))
         {
-            Console.Error.WriteLine($"FDF file not found: {fdfPath}");
+            Console.Error.WriteLine($"Input FDF file not found: {inputFdfPath}");
             return;
         }
 
         try
         {
-            // Open the FDF file for reading
-            using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Open, FileAccess.Read))
-            // Open (or create) the XML file for writing
-            using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
+            // Open the FDF file for reading and the XML file for writing using FileStream.
+            // Only the streams need deterministic disposal; FormDataConverter is not disposable.
+            using (FileStream fdfStream = new FileStream(inputFdfPath, FileMode.Open, FileAccess.Read))
+            using (FileStream xmlStream = new FileStream(outputXmlPath, FileMode.Create, FileAccess.Write))
             {
-                // Convert the FDF content to XML using the static method
+                // Convert the FDF content to XML. The method is static, so call it via the type name.
                 FormDataConverter.ConvertFdfToXml(fdfStream, xmlStream);
             }
 
-            Console.WriteLine($"Successfully converted FDF to XML: {xmlPath}");
+            Console.WriteLine($"FDF successfully converted to XML: {outputXmlPath}");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during conversion: {ex.Message}");
+            // Handle any errors that may occur during conversion.
+            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
         }
     }
 }

@@ -1,72 +1,60 @@
 // Convert PDF Pages 6-10 to BMP Images
 //
-// Demonstrates loading a PDF with PdfConverter, selecting pages 6 through 10, and converting each
+// Shows how to load a PDF with PdfConverter, set a page range (pages 6 to 10), and convert each
 // page to BMP images using the default resolution.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
-using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
+using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputDir = "BmpPages";
 
-        // Verify input file exists
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure output directory exists
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        // Create a PdfConverter instance (Facades API)
-        PdfConverter converter = new PdfConverter();
-
-        // Bind the PDF document to the converter
-        converter.BindPdf(inputPath);
-
-        // Define the page range to convert (1‑based indexing)
-        converter.StartPage = 6;
-        converter.EndPage   = 10;
-        // Use default resolution – no explicit call required
-
-        // Prepare the internal image iterator
-        converter.DoConvert();
-
-        // Iterate over the selected pages and save each as BMP
-        for (int page = converter.StartPage; page <= converter.EndPage; page++)
+        // Use PdfConverter facade to convert pages to BMP images
+        using (var converter = new PdfConverter())
         {
-            using (MemoryStream imgStream = new MemoryStream())
+            // Bind the PDF document
+            converter.BindPdf(inputPdf);
+
+            // Set the page range to convert (pages 6‑10 inclusive)
+            converter.StartPage = 6;
+            converter.EndPage   = 10;
+
+            // Use the default resolution (72 DPI). If a different resolution is required, set:
+            // converter.Resolution = new Resolution(150);
+
+            // Prepare the conversion – this must be called before retrieving images
+            converter.DoConvert();
+
+            // Iterate through the generated images. HasNextImage/GetNextImage write one image per page.
+            int page = converter.StartPage;
+            while (converter.HasNextImage())
             {
-                // GetNextImage writes the rendered page image into the supplied stream
-                converter.GetNextImage(imgStream);
-
-                // If the stream is empty, no more images are available (safety check)
-                if (imgStream.Length == 0)
-                    break;
-
-                imgStream.Position = 0; // reset for reading
-                using (Image img = Image.FromStream(imgStream))
-                {
-                    string outPath = Path.Combine(outputDir, $"Page_{page}.bmp");
-                    img.Save(outPath, ImageFormat.Bmp);
-                    Console.WriteLine($"Saved page {page} as BMP to '{outPath}'.");
-                }
+                string outPath = Path.Combine(outputDir, $"Page_{page}.bmp");
+                // Save the current page as a BMP image
+                converter.GetNextImage(outPath, ImageFormat.Bmp);
+                Console.WriteLine($"Saved page {page} as BMP to '{outPath}'.");
+                page++;
             }
+
+            // Release resources held by the converter
+            converter.Close();
         }
-
-        // Release resources held by the converter
-        converter.Close();
-
-        Console.WriteLine($"Conversion completed. BMP files are located in '{outputDir}'.");
     }
 }

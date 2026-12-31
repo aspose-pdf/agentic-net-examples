@@ -1,74 +1,60 @@
-// Convert PDF Pages to BMP Images using PdfConverter
+// Convert PDF Pages to BMP Images
 //
-// Demonstrates loading a PDF with PdfConverter, initializing conversion, and extracting each page
-// as a BMP image saved to disk.
+// Loads a PDF file, uses Aspose.Pdf.Facades.PdfConverter to iterate through each page and saves
+// every page as a BMP image file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades conversion), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades conversion), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
+using System.Drawing;
+using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "ExtractedImages";
+        const string inputPdf = "input.pdf";
+        const string outputFolder = "BmpPages";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
         Directory.CreateDirectory(outputFolder);
 
-        // Initialize the PdfConverter
-        PdfConverter converter = new PdfConverter();
-
-        // Bind the PDF document
-        converter.BindPdf(inputPdfPath);
-
-        // Prepare for conversion (required before calling GetNextImage)
-        converter.DoConvert();
-
-        int imageIndex = 1;
-
-        // Loop through all generated images
-        while (converter.HasNextImage())
-        {
-            // Store the image in memory first
-            using (MemoryStream imageStream = new MemoryStream())
-            {
-                // Get the next image as BMP
-                converter.GetNextImage(imageStream, ImageFormat.Bmp);
-
-                // Reset stream position before reading
-                imageStream.Position = 0;
-
-                // Save the BMP to a file
-                string outputPath = Path.Combine(outputFolder, $"page_{imageIndex}.bmp");
-                using (FileStream file = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-                {
-                    imageStream.CopyTo(file);
-                }
-
-                Console.WriteLine($"Saved image {imageIndex} to '{outputPath}'.");
-                imageIndex++;
-            }
-        }
-
-        // Release resources if the API provides a Close method
         try
         {
-            converter.Close();
+            // PdfConverter implements IDisposable, so wrap it in a using block
+            using (PdfConverter converter = new PdfConverter())
+            {
+                // Load the PDF document
+                converter.BindPdf(inputPdf);
+                // Initialize the conversion process
+                converter.DoConvert();
+
+                int pageNumber = 1;
+                // Loop while there are more pages to convert
+                while (converter.HasNextImage())
+                {
+                    // Get the next page as a BMP image written to a memory stream
+                    using (var ms = new MemoryStream())
+                    {
+                        converter.GetNextImage(ms, ImageFormat.Bmp);
+                        string outPath = Path.Combine(outputFolder, $"page_{pageNumber}.bmp");
+                        File.WriteAllBytes(outPath, ms.ToArray());
+                        Console.WriteLine($"Saved page {pageNumber} as BMP to '{outPath}'.");
+                    }
+                    pageNumber++;
+                }
+            }
         }
-        catch
+        catch (Exception ex)
         {
-            // Close may not exist in some versions; ignore if unavailable
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }
