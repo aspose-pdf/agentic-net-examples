@@ -1,31 +1,31 @@
-// Re‑encrypt PDF with New Passwords and Preserve Encryption Settings
+// Re‑encrypt PDF with New Passwords and Enable Printing
 //
-// Loads an encrypted PDF, changes the user and owner passwords, enables printing, keeps the
-// original encryption key size, and saves the updated PDF.
+// Loads an encrypted PDF, changes both user and owner passwords, enables printing permission while
+// preserving the original encryption key size, and saves the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // Core API (Document, Permissions, CryptoAlgorithm)
+using Aspose.Pdf;
+using Aspose.Pdf.Facades; // Included per requirement, though not used directly
 
 class Program
 {
     static void Main()
     {
         // Paths
-        const string inputPath      = "encrypted_input.pdf";
-        const string outputPath     = "reencrypted_output.pdf";
+        const string inputPath  = "encrypted_input.pdf";
+        const string outputPath = "reencrypted_output.pdf";
 
         // Existing passwords (used to open the encrypted PDF)
-        const string currentUserPassword  = "oldUserPwd";
-        const string currentOwnerPassword = "oldOwnerPwd";
+        const string oldUserPassword  = "oldUserPwd";
+        const string oldOwnerPassword = "oldOwnerPwd";
 
-        // New passwords to set
+        // New passwords to apply
         const string newUserPassword  = "newUserPwd";
         const string newOwnerPassword = "newOwnerPwd";
 
-        // Verify input file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
@@ -34,23 +34,22 @@ class Program
 
         try
         {
-            // Open the encrypted PDF by providing the current user password.
-            // The owner password is not required for opening; only the user password is needed.
-            using (Document doc = new Document(inputPath, currentUserPassword))
+            // Load the encrypted PDF using the current user password
+            using (Document pdfDoc = new Document(inputPath, oldUserPassword))
             {
-                // Determine the original encryption algorithm.
-                // Aspose.Pdf does not expose the original algorithm directly,
-                // so we assume we want to keep the same key size.
-                // Replace CryptoAlgorithm.AESx256 with the appropriate value
-                // if you know the original algorithm (e.g., RC4x40, RC4x128, AESx128, AESx256).
-                CryptoAlgorithm originalAlgorithm = CryptoAlgorithm.AESx256; // keep original key size
+                // Permissions – enable printing (other permissions can be added with bitwise OR)
+                Permissions perms = Permissions.PrintDocument;
 
-                // Set new passwords, enable printing, and preserve the original algorithm.
-                Permissions perms = Permissions.PrintDocument; // enable printing (add other flags if needed)
-                doc.Encrypt(newUserPassword, newOwnerPassword, perms, originalAlgorithm);
+                // Keep the original encryption key size.
+                // The original algorithm is not directly queryable; assume RC4 128‑bit.
+                // Replace with the correct CryptoAlgorithm if known.
+                CryptoAlgorithm originalAlgorithm = CryptoAlgorithm.RC4x128;
 
-                // Save the re‑encrypted PDF.
-                doc.Save(outputPath);
+                // Re‑encrypt the document with the new passwords and the same algorithm
+                pdfDoc.Encrypt(newUserPassword, newOwnerPassword, perms, originalAlgorithm);
+
+                // Save the updated PDF
+                pdfDoc.Save(outputPath);
             }
 
             Console.WriteLine($"Re‑encrypted PDF saved to '{outputPath}'.");

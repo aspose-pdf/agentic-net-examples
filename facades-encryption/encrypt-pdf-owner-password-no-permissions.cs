@@ -1,9 +1,9 @@
 // Encrypt PDF with Owner Password and No Permissions
 //
-// Demonstrates loading a PDF, applying encryption with only an owner password, disabling all
+// Demonstrates loading a PDF, applying encryption with an owner password while forbidding all
 // permissions, and saving the encrypted document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,30 +14,31 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "encrypted.pdf";
-        const string ownerPassword = "ownerSecret";
+        const string inputPath = "input.pdf";
+        const string outputPath = "encrypted.pdf";
+        const string ownerPassword = "owner123";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document
-        Document doc = new Document(inputPdf);
+        try
+        {
+            // Load the source PDF document
+            Document doc = new Document(inputPath);
 
-        // Encrypt the document: no user password, only owner password,
-        // and forbid all permissions (no flags set)
-        doc.Encrypt(
-            userPassword: null,
-            ownerPassword: ownerPassword,
-            permissions: (Permissions)0,
-            cryptoAlgorithm: CryptoAlgorithm.AESx256);
+            // No user password, set the owner password and forbid all permissions
+            Permissions noPermissions = (Permissions)0; // equivalent to "no permissions"
+            doc.Encrypt(string.Empty, ownerPassword, noPermissions, CryptoAlgorithm.AESx128);
 
-        // Save the encrypted PDF
-        doc.Save(outputPdf);
-
-        Console.WriteLine($"Encrypted PDF saved to '{outputPdf}'.");
+            // Save the encrypted PDF
+            doc.Save(outputPath);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

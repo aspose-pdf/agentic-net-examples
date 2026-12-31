@@ -1,13 +1,13 @@
-// Change PDF Password and Disable Printing with 256‑bit Encryption
+// Change PDF Passwords and Disable Printing with 256‑Bit AES
 //
-// Loads an encrypted PDF, binds it to PdfFileSecurity, changes the user password, disables printing
-// via DocumentPrivilege, applies 256‑bit encryption, and saves the updated file.
+// Loads an encrypted PDF, re‑encrypts it with new user and owner passwords using 256‑bit AES, and
+// disables printing by setting appropriate permissions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
 
 class Program
 {
@@ -15,11 +15,10 @@ class Program
     {
         const string inputPath = "encrypted_input.pdf";
         const string outputPath = "changed_password.pdf";
-        const string currentUserPassword = "oldUser";
-        const string currentOwnerPassword = "oldOwner";
-        const string newUserPassword = "newUser";
-        // Note: PdfFileSecurity.ChangePassword overload does not accept a new owner password.
-        // The owner password will be set to the same value as the new user password.
+        const string currentUserPwd = "oldUserPassword";
+        const string currentOwnerPwd = "oldOwnerPassword"; // not needed for loading, but kept for clarity
+        const string newUserPwd = "newUserPassword";
+        const string newOwnerPwd = "newOwnerPassword";
 
         if (!File.Exists(inputPath))
         {
@@ -27,26 +26,25 @@ class Program
             return;
         }
 
-        // Bind the encrypted PDF (no‑password overload)
-        PdfFileSecurity security = new PdfFileSecurity();
-        security.BindPdf(inputPath);
+        // Load the encrypted PDF using the current user password.
+        // The Document constructor accepts the user password; the owner password is not required for opening.
+        Document doc = new Document(inputPath, currentUserPwd);
 
-        // Use a predefined privilege that disables printing (and all other actions).
-        // If you need finer control, start from DocumentPrivilege.AllowAll and modify the
-        // properties, but the class does not expose a public parameter‑less constructor.
-        DocumentPrivilege privilege = DocumentPrivilege.ForbidAll;
+        // Define permissions that *do not* include printing.
+        // Permissions enum replaces the old DocumentPrivilege class.
+        Permissions perms = Permissions.ModifyContent |
+                             Permissions.ExtractContent |
+                             Permissions.ModifyTextAnnotations |
+                             Permissions.FillForm |
+                             Permissions.ExtractContentWithDisabilities |
+                             Permissions.AssembleDocument |
+                             Permissions.PrintingQuality; // PrintDocument flag is omitted => printing is forbidden.
 
-        // Change the user password, apply the privilege and request 256‑bit encryption.
-        security.ChangePassword(
-            currentUserPassword,
-            currentOwnerPassword,
-            newUserPassword,
-            privilege,
-            KeySize.x256);
+        // Re‑encrypt the document with the new passwords, 256‑bit AES encryption.
+        // CryptoAlgorithm.AESx256 corresponds to the former CryptoAlgorithm.AES.
+        doc.Encrypt(newUserPwd, newOwnerPwd, perms, CryptoAlgorithm.AESx256);
 
-        // Save the updated PDF
-        security.Save(outputPath);
-
-        Console.WriteLine($"Password changed and saved to '{outputPath}'.");
+        // Save the updated PDF.
+        doc.Save(outputPath);
     }
 }

@@ -1,9 +1,9 @@
 // Encrypt PDF with Print‑Only Permission
 //
-// Demonstrates loading a PDF, applying AES‑256 encryption with user and owner passwords,
-// restricting permissions to printing only, and saving the encrypted document.
+// Demonstrates loading a PDF, applying user and owner passwords with AES‑256 encryption while
+// allowing only printing, and saving the encrypted document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,14 +24,14 @@ class Program
             return;
         }
 
-        // Load the source PDF document
+        // Load the PDF document
         Document doc = new Document(inputPath);
 
-        // Define the permissions – allow printing only
+        // Define permissions: allow printing only
         Permissions permissions = Permissions.PrintDocument;
 
         // Encrypt the document with both user and owner passwords
-        // Using AES‑256 encryption (you can switch to AES‑128 if required)
+        // Using AES‑256 encryption (you can switch to AESx128 or RC4 if needed)
         doc.Encrypt(userPassword, ownerPassword, permissions, CryptoAlgorithm.AESx256);
 
         // Save the encrypted PDF

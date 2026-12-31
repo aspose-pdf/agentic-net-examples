@@ -1,13 +1,14 @@
-// Re‑encrypt PDF with New Owner Password using 256‑bit AES
+// Change Owner Password and Re‑encrypt PDF with 256‑bit AES
 //
-// Demonstrates loading an already encrypted PDF, binding it to PdfFileSecurity, changing the owner
-// password, applying 256‑bit AES encryption, and saving the re‑encrypted document.
+// Demonstrates how to bind an encrypted PDF, change its owner password while keeping the user
+// password, and re‑encrypt the document using 256‑bit AES encryption.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades; // PdfFileSecurity, DocumentPrivilege, KeySize, Algorithm
+using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -15,44 +16,39 @@ class Program
     {
         const string inputPath = "encrypted_input.pdf";
         const string outputPath = "reencrypted_output.pdf";
-
-        // Existing passwords for the encrypted PDF
-        const string userPassword = "user123";
-        // Old owner password is not required for re‑encryption; kept for reference only
-        // const string oldOwnerPassword = "oldOwner123";
-
-        // New owner password to be set
-        const string newOwnerPassword = "newOwner456";
+        const string userPassword = "user123";        // existing user password (will stay the same)
+        const string currentOwnerPassword = "owner123"; // current owner password – for demo we assume we know it
+        const string newOwnerPassword = "newOwner456"; // new owner password
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // Bind the encrypted PDF – BindPdf takes only the file path (no password).
+        var security = new PdfFileSecurity();
+        security.BindPdf(inputPath);
+
+        // Change the owner password while keeping the same user password.
+        // Overload: ChangePassword(string ownerPassword, string newUserPassword, string newOwnerPassword,
+        //                           DocumentPrivilege privilege, KeySize keySize, Algorithm algorithm)
+        bool changed = security.ChangePassword(
+            currentOwnerPassword,   // current owner password
+            userPassword,           // new (or same) user password
+            newOwnerPassword,       // new owner password
+            DocumentPrivilege.AllowAll, // preserve all permissions
+            KeySize.x256,
+            Algorithm.AES);
+
+        if (!changed)
         {
-            // Bind the encrypted PDF (no password needed for BindPdf overload)
-            var security = new PdfFileSecurity();
-            security.BindPdf(inputPath);
-
-            // Re‑encrypt the PDF with the same user password, a new owner password,
-            // 256‑bit AES encryption.
-            security.EncryptFile(
-                userPassword,
-                newOwnerPassword,
-                DocumentPrivilege.ForbidAll, // adjust privileges as needed
-                KeySize.x256,
-                Algorithm.AES);
-
-            // Save the newly encrypted PDF
-            security.Save(outputPath);
-
-            Console.WriteLine($"PDF re‑encrypted and saved to '{outputPath}'.");
+            Console.Error.WriteLine("Failed to change the password or re‑encrypt the PDF.");
+            return;
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        // Save the re‑encrypted PDF.
+        security.Save(outputPath);
+        Console.WriteLine($"Re‑encrypted PDF saved to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Change PDF User Password and Enable Printing
+// Change PDF User Password and Enable Printing Permission
 //
-// The example loads an encrypted PDF with the current user password, re‑encrypts it using a new
-// user password while granting the PrintDocument permission, and saves the updated file.
+// Loads an encrypted PDF, changes its user password, sets the printing permission, and saves the
+// updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,8 +15,8 @@ class Program
     {
         const string inputPath = "encrypted_input.pdf";
         const string outputPath = "updated_output.pdf";
-        const string currentUserPassword = "oldPass";
-        const string newUserPassword = "newPass";
+        const string oldUserPassword = "oldUserPassword";
+        const string newUserPassword = "newUserPassword";
 
         if (!File.Exists(inputPath))
         {
@@ -24,31 +24,19 @@ class Program
             return;
         }
 
-        try
-        {
-            // Load the encrypted PDF using the existing user password
-            Document doc = new Document(inputPath, currentUserPassword);
+        // Load the encrypted PDF using the existing user password
+        Document pdfDoc = new Document(inputPath, oldUserPassword);
 
-            // Define the permissions you want to allow – in this case printing
-            Permissions permissions = Permissions.PrintDocument;
+        // Define the permissions you want to allow – in this case, printing
+        Permissions allowedPermissions = Permissions.PrintDocument;
 
-            // Re‑encrypt the document with the new user password and the desired permissions.
-            // Owner password is left empty (you can set a strong owner password if required).
-            // AES‑256 is used for strong encryption.
-            doc.Encrypt(newUserPassword, "", permissions, CryptoAlgorithm.AESx256);
+        // Re‑encrypt the document with the new user password and the desired permissions.
+        // An empty owner password is used here; you can supply a custom one if needed.
+        pdfDoc.Encrypt(newUserPassword, string.Empty, allowedPermissions, CryptoAlgorithm.AESx256);
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+        // Save the updated PDF
+        pdfDoc.Save(outputPath);
 
-            Console.WriteLine($"PDF saved to '{outputPath}' with new password and printing allowed.");
-        }
-        catch (InvalidPasswordException ex)
-        {
-            Console.Error.WriteLine($"Invalid password: {ex.Message}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
     }
 }

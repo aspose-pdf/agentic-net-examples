@@ -1,24 +1,22 @@
-// Change User Password of Encrypted PDF
+// Update User Password of Encrypted PDF
 //
-// Demonstrates loading an encrypted PDF, binding it to PdfFileSecurity, updating only the user
-// password while preserving the owner password, and saving the result.
+// Shows how to load an encrypted PDF, keep the existing owner password and permissions, change only
+// the user password, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath      = "encrypted_input.pdf";
-        const string outputPath     = "encrypted_output.pdf";
-        const string oldUserPassword = "user123";
-        const string ownerPassword   = "owner123";
-        const string newUserPassword = "newUser123";
+        const string inputPath = "encrypted_input.pdf";
+        const string outputPath = "updated_user_password.pdf";
+        const string currentUserPassword = "oldUserPassword";
+        const string newUserPassword = "newUserPassword";
 
         if (!File.Exists(inputPath))
         {
@@ -28,17 +26,26 @@ class Program
 
         try
         {
-            // Load the encrypted PDF
-            PdfFileSecurity security = new PdfFileSecurity();
-            security.BindPdf(inputPath);
+            // Load the encrypted PDF using the current user password.
+            // The Document constructor that accepts a password will decrypt the file for us.
+            var doc = new Document(inputPath, currentUserPassword);
 
-            // Change only the user password; keep the owner password unchanged
-            security.ChangePassword(oldUserPassword, ownerPassword, newUserPassword);
+            // Preserve the existing owner password and permissions.
+            // Passing null for the owner password tells Aspose.PDF to keep the current owner password unchanged.
+            // The Permissions mask can be obtained from the already‑opened document via the Permissions property.
+            Permissions existingPermissions = (Permissions)doc.Permissions;
 
-            // Save the updated PDF
-            security.Save(outputPath);
+            // Re‑encrypt the document with the new user password while leaving the owner password untouched.
+            doc.Encrypt(newUserPassword, null, existingPermissions, CryptoAlgorithm.AESx128);
 
-            Console.WriteLine($"User password updated. Saved to '{outputPath}'.");
+            // Save the updated PDF.
+            doc.Save(outputPath);
+
+            Console.WriteLine($"User password updated and saved to '{outputPath}'.");
+        }
+        catch (InvalidPasswordException ex)
+        {
+            Console.Error.WriteLine($"Invalid password: {ex.Message}");
         }
         catch (Exception ex)
         {

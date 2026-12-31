@@ -1,10 +1,10 @@
-// Re‑encrypt PDF with RC4 128‑bit preserving passwords
+// Re‑encrypt PDF with 128‑bit RC4 while preserving passwords
 //
-// The example loads an existing encrypted PDF using a user password, re‑applies encryption with the
-// RC4 128‑bit algorithm while keeping the original user and owner passwords and permissions, and
-// saves the newly encrypted file.
+// The example loads an existing password‑protected PDF, re‑applies encryption using 128‑bit RC4
+// with the same user and owner passwords, sets specific permissions, and saves the newly encrypted
+// file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -21,22 +21,23 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the encrypted PDF with the user password
-        using (Document doc = new Document(inputPath, userPassword))
-        {
-            // Preserve original permissions (cast from int to Permissions enum)
-            Permissions perms = (Permissions)doc.Permissions;
+        // Load the encrypted PDF using the user password
+        Document pdfDoc = new Document(inputPath, userPassword);
 
-            // Re‑encrypt using RC4 128‑bit algorithm while keeping the same passwords
-            doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.RC4x128);
+        // Define the permissions you want to keep (use only flags that exist in the current Aspose.Pdf version)
+        Permissions perms = Permissions.PrintDocument |
+                             Permissions.ModifyContent |
+                             Permissions.ExtractContent;
 
-            // Save the re‑encrypted PDF
-            doc.Save(outputPath);
-        }
+        // Re‑encrypt the document with 128‑bit RC4 while preserving the same passwords
+        pdfDoc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.RC4x128);
+
+        // Save the re‑encrypted PDF
+        pdfDoc.Save(outputPath);
 
         Console.WriteLine($"Re‑encrypted PDF saved to '{outputPath}'.");
     }

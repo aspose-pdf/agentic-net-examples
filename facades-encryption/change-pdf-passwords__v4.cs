@@ -1,9 +1,9 @@
-// Change PDF Passwords with Aspose.Pdf
+// Change PDF Passwords Using Aspose.Pdf
 //
-// Demonstrates opening an encrypted PDF using the owner password, changing both user and owner
-// passwords via Document.ChangePasswords, and saving the re‑encrypted PDF.
+// Demonstrates opening an encrypted PDF with the owner password, changing its user and owner
+// passwords, and saving the re‑protected document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,11 +13,11 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "encrypted_input.pdf";
-        const string outputPath = "reencrypted_output.pdf";
-        const string ownerPassword = "owner123";
-        const string newUserPassword = "newUser456";
-        const string newOwnerPassword = "newOwner456";
+        const string inputPath   = "encrypted_input.pdf";
+        const string outputPath  = "reprotected_output.pdf";
+        const string oldOwnerPwd = "oldOwnerPassword";   // owner password of the source file
+        const string newUserPwd  = "newUserPassword";    // password you want to set for users
+        const string newOwnerPwd = "newOwnerPassword";   // password you want to set for the owner
 
         if (!File.Exists(inputPath))
         {
@@ -27,16 +27,20 @@ class Program
 
         try
         {
-            // Load the encrypted PDF using the owner password directly (no LoadOptions needed)
-            using (Document doc = new Document(inputPath, ownerPassword))
+            // Load the encrypted PDF using the known owner password.
+            // The Document constructor that accepts (string filePath, string password) works for both
+            // user and owner passwords; providing the owner password gives full access.
+            using (Document doc = new Document(inputPath, oldOwnerPwd))
             {
-                // Change both user and owner passwords. The third argument is the permission (owner) password – null if not used.
-                doc.ChangePasswords(newUserPassword, newOwnerPassword, null);
-                // Save the PDF with the new passwords
+                // Change passwords. The overload requires three arguments – user, owner and permission passwords.
+                // If you do not need a separate permission password, pass an empty string.
+                doc.ChangePasswords(newUserPwd, newOwnerPwd, string.Empty);
+
+                // Save the re‑protected PDF.
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Passwords changed and saved to '{outputPath}'.");
+            Console.WriteLine($"Password change completed. Saved to '{outputPath}'.");
         }
         catch (InvalidPasswordException ex)
         {

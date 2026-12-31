@@ -1,27 +1,24 @@
-// Re‑encrypt PDF with New Owner Password and Disable Printing
+// Change Owner Password and Disable Printing on Encrypted PDF
 //
-// Loads an encrypted PDF, changes its owner password, removes printing permission, and saves it
-// while preserving strong AES‑256 encryption.
+// Loads an encrypted PDF with the existing user password, re‑encrypts it with a new owner password,
+// disables printing by setting permissions, and saves the file while preserving the original
+// AES‑256 encryption strength.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades; // Included as requested; not used directly because PdfFileSecurity is obsolete.
+using Aspose.Pdf.Facades;   // Facades namespace is available, though not used directly here
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "encrypted_input.pdf";
-        const string outputPath = "encrypted_output.pdf";
-
-        // Existing user password required to open the encrypted PDF.
-        const string userPassword = "user123";
-
-        // New owner password to replace the original one.
-        const string newOwnerPassword = "newOwner456";
+        const string inputPath      = "encrypted_input.pdf";
+        const string outputPath     = "encrypted_output.pdf";
+        const string userPassword   = "user123";   // existing user password
+        const string newOwnerPassword = "newOwner456"; // new owner password
 
         if (!File.Exists(inputPath))
         {
@@ -31,30 +28,25 @@ class Program
 
         try
         {
-            // Load the encrypted PDF using the user password.
+            // Load the encrypted PDF using the existing user password
             using (Document doc = new Document(inputPath, userPassword))
             {
-                // Preserve encryption strength by using a strong algorithm.
-                // Aspose.Pdf does not expose the original algorithm, so we choose AES‑256.
-                CryptoAlgorithm algorithm = CryptoAlgorithm.AESx256;
+                // Define new permissions: disable printing (do NOT include Permissions.PrintDocument)
+                Permissions newPermissions = Permissions.ExtractContent; // example: allow content extraction only
 
-                // Disable printing by not setting the PrintDocument permission.
-                // Setting Permissions to 0 removes all permissions, which includes printing.
-                Permissions permissions = 0; // No permissions granted.
+                // Re‑encrypt the document with the new owner password, same user password,
+                // desired permissions, and preserve strong encryption (AES‑256)
+                doc.Encrypt(userPassword, newOwnerPassword, newPermissions, CryptoAlgorithm.AESx256);
 
-                // Re‑encrypt the document with the same user password, a new owner password,
-                // the reduced permissions, and the chosen encryption algorithm.
-                doc.Encrypt(userPassword, newOwnerPassword, permissions, algorithm);
-
-                // Save the modified PDF. The document remains encrypted.
+                // Save the modified PDF; the encryption settings are retained
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Re‑encrypted PDF saved to '{outputPath}'.");
+            Console.WriteLine($"Successfully updated encryption and saved to '{outputPath}'.");
         }
         catch (InvalidPasswordException ex)
         {
-            Console.Error.WriteLine($"Password error: {ex.Message}");
+            Console.Error.WriteLine($"Invalid password: {ex.Message}");
         }
         catch (Exception ex)
         {

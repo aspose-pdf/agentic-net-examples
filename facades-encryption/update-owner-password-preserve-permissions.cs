@@ -1,10 +1,10 @@
-// Update Owner Password of Encrypted PDF While Preserving Permissions
+// Change Owner Password of Encrypted PDF While Preserving Permissions
 //
 // Loads an encrypted PDF using the existing user password, retrieves the current permissions,
 // re‑encrypts the document with a new owner password while keeping the original permissions
-// (including printing), and saves the updated file.
+// unchanged, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,10 +14,10 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "encrypted_input.pdf";
-        const string outputPath = "updated_owner.pdf";
-        const string userPassword = "user123";      // existing user password
-        const string newOwnerPassword = "newOwner456"; // new owner password
+        const string inputPath        = "encrypted_input.pdf";
+        const string outputPath       = "owner_changed.pdf";
+        const string userPassword     = "user123";
+        const string newOwnerPassword = "newOwner456";
 
         if (!File.Exists(inputPath))
         {
@@ -27,25 +27,20 @@ class Program
 
         try
         {
-            // Load the encrypted PDF using the current user password
+            // Load the encrypted PDF using the existing user password
             Document pdfDoc = new Document(inputPath, userPassword);
 
-            // Preserve the existing permissions (including printing permission)
-            // pdfDoc.Permissions returns an int, so cast it to the Permissions enum
+            // Preserve the current permissions (printing, etc.)
             Permissions currentPermissions = (Permissions)pdfDoc.Permissions;
 
-            // Re‑encrypt the document with the same user password, a new owner password,
-            // and the previously‑retrieved permissions. The same encryption algorithm
-            // (AES‑128) is used; adjust if your source PDF uses a different algorithm.
+            // Re‑encrypt the document with the same user password, a new owner password
+            // and the original permissions so printing rights stay unchanged.
             pdfDoc.Encrypt(userPassword, newOwnerPassword, currentPermissions, CryptoAlgorithm.AESx128);
 
             // Save the updated PDF
             pdfDoc.Save(outputPath);
+
             Console.WriteLine($"Owner password updated and saved to '{outputPath}'.");
-        }
-        catch (InvalidPasswordException ex)
-        {
-            Console.Error.WriteLine($"Invalid password: {ex.Message}");
         }
         catch (Exception ex)
         {

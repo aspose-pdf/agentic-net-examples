@@ -1,53 +1,44 @@
-// Encrypt PDF with User and Owner Passwords (AES‑128)
+// Encrypt PDF with User and Owner Password using AES‑128
 //
-// The example loads a PDF, checks whether it already has an edit password, then encrypts the
-// document with a user password "u5" and an owner password "o5" using AES‑128 encryption, and saves
-// the result.
+// Loads a PDF, checks if it has an edit (owner) password, then encrypts the document with user
+// password "u5" and owner password "o5" using AES‑128 encryption and saves the output.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades; // Needed for PdfFileInfo
+using Aspose.Pdf.Facades; // required as per task specification
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "editPwdAES.pdf";
 
-        // Verify that the source file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Retrieve PDF file information, including edit‑password status
+        // Check if the PDF has an edit (owner) password
         PdfFileInfo fileInfo = new PdfFileInfo(inputPath);
         Console.WriteLine($"Has edit password: {fileInfo.HasEditPassword}");
-        fileInfo.Close(); // Release file handle
 
-        // Load the PDF document (core API)
-        Document pdfDoc = new Document(inputPath);
+        // Load, encrypt, and save the PDF
+        using (Document doc = new Document(inputPath))
+        {
+            // Define permissions (example: allow printing and content extraction)
+            Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
 
-        // Define permissions for the encrypted document.
-        Permissions permissions = Permissions.PrintDocument |
-                                   Permissions.ModifyContent |
-                                   Permissions.ExtractContent |
-                                   Permissions.ModifyTextAnnotations |
-                                   Permissions.FillForm |
-                                   Permissions.ExtractContentWithDisabilities |
-                                   Permissions.AssembleDocument |
-                                   Permissions.PrintingQuality;
+            // Encrypt with user password "u5", owner password "o5", using AES 128-bit
+            doc.Encrypt("u5", "o5", perms, CryptoAlgorithm.AESx128);
 
-        // Encrypt the PDF using AES‑128 with the specified user and owner passwords
-        pdfDoc.Encrypt("u5", "o5", permissions, CryptoAlgorithm.AESx128);
-
-        // Save the encrypted PDF
-        pdfDoc.Save(outputPath);
+            // Save the encrypted PDF
+            doc.Save(outputPath);
+        }
 
         Console.WriteLine($"Encrypted PDF saved as '{outputPath}'.");
     }
