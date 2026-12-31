@@ -1,9 +1,9 @@
 // Decrypt Encrypted PDF and Save to Folder
 //
-// The example checks if a PDF is encrypted, decrypts it using the owner password with
-// Aspose.Pdf.Facades, and saves the decrypted file to a specified output folder.
+// Shows how to detect if a PDF is encrypted, decrypt it using the owner password with
+// Aspose.Pdf.Facades, and write the decrypted file to a new directory.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades decryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades decryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,9 +15,8 @@ class Program
     static void Main()
     {
         const string inputPath = "encrypted.pdf";
-        const string password = "userPassword"; // owner password
-        const string outputFolder = "Decrypted";
-        const string outputFileName = "decrypted.pdf";
+        const string password = "user123"; // owner password
+        const string outputDir = "Decrypted";
 
         if (!File.Exists(inputPath))
         {
@@ -25,33 +24,25 @@ class Program
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
-        string outputPath = Path.Combine(outputFolder, outputFileName);
+        Directory.CreateDirectory(outputDir);
+        string outputPath = Path.Combine(outputDir, Path.GetFileName(inputPath));
 
-        // Check encryption status using PdfFileInfo (recommended API)
+        // Determine encryption status via PdfFileInfo
         var fileInfo = new PdfFileInfo(inputPath);
-        if (!fileInfo.IsEncrypted)
+        if (fileInfo.IsEncrypted)
         {
-            // Not encrypted – simply copy the file
-            File.Copy(inputPath, outputPath, true);
-            Console.WriteLine("File was not encrypted; copied to output.");
-            return;
-        }
-
-        // Decrypt the encrypted PDF using PdfFileSecurity
-        try
-        {
+            // Decrypt using PdfFileSecurity (owner password only)
             using var security = new PdfFileSecurity();
-            security.BindPdf(inputPath);               // bind the source PDF
-            security.DecryptFile(password);            // decrypt with the owner password
-            security.Save(outputPath);                  // save the decrypted PDF
-
-            Console.WriteLine($"Decrypted PDF saved to: {outputPath}");
+            security.BindPdf(inputPath);
+            security.DecryptFile(password);
+            security.Save(outputPath);
+            Console.WriteLine($"Decrypted PDF saved to '{outputPath}'.");
         }
-        catch (Exception ex)
+        else
         {
-            Console.Error.WriteLine($"Decryption failed: {ex.Message}");
+            // Not encrypted – just copy the file
+            File.Copy(inputPath, outputPath, true);
+            Console.WriteLine($"File was not encrypted. Copied to '{outputPath}'.");
         }
     }
 }
