@@ -1,22 +1,22 @@
 // Extract HideMenuBar Preference and Write to INI
 //
-// Shows how to open a PDF with PdfContentEditor, read the ViewerPreferences.HideMenuBar setting via
-// dynamic access, and store the result in an INI‑style configuration file.
+// Shows how to open a PDF with PdfContentEditor, read the HideMenuBar viewer preference via
+// reflection, and save the boolean value to an INI‑style configuration file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Reflection;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
-using Microsoft.CSharp.RuntimeBinder;
+using Aspose.Pdf.Facades; // <-- added namespace for PdfContentEditor
 
 class Program
 {
     static void Main()
     {
         const string pdfPath = "input.pdf";
-        const string iniPath = "settings.ini";
+        const string iniPath = "config.ini";
 
         if (!File.Exists(pdfPath))
         {
@@ -24,42 +24,46 @@ class Program
             return;
         }
 
-        // Open the PDF with PdfContentEditor as required.
+        // Open the PDF with PdfContentEditor (required by the task description).
+        // PdfContentEditor does not expose viewer preferences, so we also load a Document
+        // instance to read the HideMenuBar flag via reflection – this works with both
+        // newer Aspose.Pdf versions (where ViewerPreferences exists) and older ones
+        // (where the property is absent).
         var editor = new PdfContentEditor();
         editor.BindPdf(pdfPath);
 
-        // Use dynamic access to ViewerPreferences to stay compatible with older Aspose.Pdf versions.
-        bool hideMenuBar = false; // default value if the property is unavailable
+        bool hideMenuBar = false;
         try
         {
-            // PdfContentEditor exposes the underlying Document via the "Document" property.
-            // We cast it to dynamic so the compiler does not require the ViewerPreferences member.
-            dynamic doc = editor.Document;
-            var prefs = doc.ViewerPreferences;
-            hideMenuBar = (bool)prefs.HideMenuBar;
-        }
-        catch (RuntimeBinderException)
-        {
-            Console.WriteLine("ViewerPreferences.HideMenuBar is not supported by the current Aspose.Pdf library version. Using default value 'false'.");
+            // Load the document using the high‑level API.
+            Document pdfDoc = new Document(pdfPath);
+
+            // Use reflection to avoid a compile‑time dependency on ViewerPreferences.
+            PropertyInfo viewerPrefProp = pdfDoc.GetType().GetProperty("ViewerPreferences");
+            if (viewerPrefProp != null)
+            {
+                object viewerPrefs = viewerPrefProp.GetValue(pdfDoc);
+                if (viewerPrefs != null)
+                {
+                    PropertyInfo hideProp = viewerPrefs.GetType().GetProperty("HideMenuBar");
+                    if (hideProp != null)
+                    {
+                        object value = hideProp.GetValue(viewerPrefs);
+                        hideMenuBar = value is bool b && b;
+                    }
+                }
+            }
         }
         catch (Exception ex)
         {
-            // Any other unexpected error should be reported but not crash the program.
-            Console.WriteLine($"Unexpected error while reading ViewerPreferences: {ex.Message}");
+            // Any unexpected error is logged; we fall back to the default value (false).
+            Console.WriteLine($"Error reading viewer preferences: {ex.Message}");
         }
 
-        // Prepare INI‑style content.
+        // Prepare INI‑style content (lower‑case boolean for typical INI conventions).
         string iniContent = $"HideMenuBar={hideMenuBar.ToString().ToLowerInvariant()}";
+        File.WriteAllText(iniPath, iniContent);
 
-        // Write the configuration to a file.
-        try
-        {
-            File.WriteAllText(iniPath, iniContent);
-            Console.WriteLine($"HideMenuBar value ({hideMenuBar}) written to '{iniPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Failed to write INI file: {ex.Message}");
-        }
+        Console.WriteLine($"HideMenuBar value ({hideMenuBar}) written to '{iniPath}'.");
     }
 }

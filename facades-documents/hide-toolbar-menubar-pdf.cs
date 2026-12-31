@@ -1,71 +1,58 @@
-// Hide Toolbar and Menubar in PDF
+// Hide Toolbar and Menubar in PDF with PdfContentEditor
 //
-// Demonstrates how to create a PDF, add a page with text, and use PdfContentEditor to hide the
-// viewer toolbar and menubar before saving the final document.
+// Demonstrates how to create a PDF, add a blank page, and use PdfContentEditor to hide the viewer's
+// toolbar and menubar before saving the file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        // Paths for intermediate and final PDF files
-        const string tempPdfPath = "temp.pdf";
-        const string outputPdfPath = "ToolbarMenubarHidden.pdf";
+        // Paths for the intermediate and final PDF files
+        const string tempPath = "temp.pdf";
+        const string outputPath = "ToolbarMenubarHidden.pdf";
 
         // -----------------------------------------------------------------
-        // 1. Create a new PDF document, add a page, and write simple text.
-        //    Document implements IDisposable, so wrap it in a using block.
+        // 1. Create a new PDF document and add a blank page
         // -----------------------------------------------------------------
         using (Document doc = new Document())
         {
-            // Add a blank page (pages are 1‑based)
-            Page page = doc.Pages.Add();
+            // Add a single blank page
+            doc.Pages.Add();
 
-            // Optional: add a text fragment so the page is not empty
-            TextFragment tf = new TextFragment("Sample page with hidden toolbar and menubar.");
-            tf.Position = new Position(100, 700);
-            page.Paragraphs.Add(tf);
-
-            // Save the document to a temporary file that will be processed
-            // by PdfContentEditor.
-            doc.Save(tempPdfPath);
+            // Save the document to a temporary file – PdfContentEditor works with file paths
+            doc.Save(tempPath);
         }
 
         // -----------------------------------------------------------------
-        // 2. Use PdfContentEditor (a Facades class) to modify viewer preferences.
-        //    PdfContentEditor does NOT implement IDisposable, so no using block.
+        // 2. Hide toolbar and menubar using PdfContentEditor
         // -----------------------------------------------------------------
         PdfContentEditor editor = new PdfContentEditor();
-        editor.BindPdf(tempPdfPath);
 
-        // Hide the toolbar and the menubar in PDF viewers.
-        // ChangeViewerPreference accepts a single ViewerPreference argument;
-        // combine the required flags with a bitwise OR.
+        // Load the temporary PDF
+        editor.BindPdf(tempPath);
+
+        // Change viewer preferences to hide both toolbar and menubar
+        // Combine the two flags with a bitwise OR
         editor.ChangeViewerPreference(ViewerPreference.HideToolbar | ViewerPreference.HideMenubar);
 
-        // Save the modified PDF to the final output file.
-        editor.Save(outputPdfPath);
+        // Save the modified PDF to the final output file
+        editor.Save(outputPath);
 
         // -----------------------------------------------------------------
-        // 3. Clean up the temporary file.
+        // 3. Clean up the temporary file
         // -----------------------------------------------------------------
-        try
+        if (File.Exists(tempPath))
         {
-            if (File.Exists(tempPdfPath))
-                File.Delete(tempPdfPath);
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Failed to delete temporary file: {ex.Message}");
+            File.Delete(tempPath);
         }
 
-        Console.WriteLine($"PDF created with hidden toolbar and menubar: {outputPdfPath}");
+        Console.WriteLine($"PDF saved with hidden toolbar and menubar: {outputPath}");
     }
 }

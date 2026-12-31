@@ -1,67 +1,88 @@
-// Extract PDF Viewer Preferences to YAML
+// Extract PDF Viewer Preferences and Save to YAML
 //
-// Loads a PDF using Aspose.Pdf, reads the CenterWindow, FitWindow, and DisplayDocTitle viewer
-// preference flags, and writes them to a YAML file.
+// Loads a PDF with PdfContentEditor, reads the CenterWindow, FitWindow, and DisplayDocTitle viewer
+// preference flags via reflection, and writes the values to a YAML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
+using System.Reflection;
 using Aspose.Pdf;
-using Microsoft.CSharp.RuntimeBinder; // Required for RuntimeBinderException when using dynamic
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string inputPdf  = "input.pdf";
         const string outputYaml = "viewer_preferences.yaml";
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
+        // Load the PDF using PdfContentEditor as required by the task.
+        PdfContentEditor editor = new PdfContentEditor();
+        editor.BindPdf(inputPdf);
+
+        // Use Document to access viewer preferences via reflection.
+        // The ViewerPreferences property may not exist in older Aspose.Pdf versions,
+        // so we guard against its absence at runtime.
+        bool centerWindow = false;
+        bool fitWindow = false;
+        bool displayDocTitle = false;
+
+        using (Document doc = new Document(inputPdf))
+        {
+            PropertyInfo vpProperty = typeof(Document).GetProperty("ViewerPreferences", BindingFlags.Instance | BindingFlags.Public);
+            if (vpProperty != null)
+            {
+                object vpInstance = vpProperty.GetValue(doc);
+                if (vpInstance != null)
+                {
+                    Type vpType = vpInstance.GetType();
+
+                    PropertyInfo centerProp = vpType.GetProperty("CenterWindow", BindingFlags.Instance | BindingFlags.Public);
+                    PropertyInfo fitProp = vpType.GetProperty("FitWindow", BindingFlags.Instance | BindingFlags.Public);
+                    PropertyInfo titleProp = vpType.GetProperty("DisplayDocTitle", BindingFlags.Instance | BindingFlags.Public);
+
+                    if (centerProp != null && centerProp.PropertyType == typeof(bool))
+                        centerWindow = (bool)centerProp.GetValue(vpInstance);
+
+                    if (fitProp != null && fitProp.PropertyType == typeof(bool))
+                        fitWindow = (bool)fitProp.GetValue(vpInstance);
+
+                    if (titleProp != null && titleProp.PropertyType == typeof(bool))
+                        displayDocTitle = (bool)titleProp.GetValue(vpInstance);
+                }
+            }
+            else
+            {
+                // ViewerPreferences property not available in this Aspose.Pdf version.
+                // Flags remain at their default false values.
+            }
+        }
+
+        // Build YAML content.
+        StringBuilder yaml = new StringBuilder();
+        yaml.AppendLine("ViewerPreferences:");
+        yaml.AppendLine($"  CenterWindow: {centerWindow.ToString().ToLower()}");
+        yaml.AppendLine($"  FitWindow: {fitWindow.ToString().ToLower()}");
+        yaml.AppendLine($"  DisplayDocTitle: {displayDocTitle.ToString().ToLower()}");
+
+        // Write YAML to file.
         try
         {
-            // Load the PDF document
-            Document pdfDocument = new Document(inputPdf);
-
-            // ViewerPreferences were added in later Aspose.Pdf versions. To keep the code
-            // compatible with older versions we access the property via dynamic and handle
-            // the possible RuntimeBinderException.
-            bool centerWindow = false;
-            bool fitWindow = false;
-            bool displayDocTitle = false;
-
-            dynamic docDyn = pdfDocument;
-            try
-            {
-                var prefs = docDyn.ViewerPreferences; // runtime access
-                centerWindow = prefs.CenterWindow;
-                fitWindow = prefs.FitWindow;
-                displayDocTitle = prefs.DisplayDocTitle;
-            }
-            catch (RuntimeBinderException)
-            {
-                Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version. Defaulting flags to false.");
-            }
-
-            // Build a simple YAML representation (lower‑case booleans for readability)
-            string yamlContent =
-                $"CenterWindow: {centerWindow.ToString().ToLower()}\n" +
-                $"FitWindow: {fitWindow.ToString().ToLower()}\n" +
-                $"DisplayDocTitle: {displayDocTitle.ToString().ToLower()}\n";
-
-            // Write YAML to the output file
-            File.WriteAllText(outputYaml, yamlContent);
-
-            Console.WriteLine($"Viewer preferences extracted to '{outputYaml}'.");
+            File.WriteAllText(outputYaml, yaml.ToString());
+            Console.WriteLine($"Viewer preferences written to '{outputYaml}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Failed to write YAML file: {ex.Message}");
         }
     }
 }

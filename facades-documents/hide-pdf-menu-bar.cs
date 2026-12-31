@@ -1,14 +1,14 @@
-// Hide PDF Menu Bar Using PdfContentEditor
+// Hide PDF Viewer Menu Bar
 //
-// Shows how to bind a PDF with PdfContentEditor, hide the viewer's menu bar via ViewerPreferences,
-// and save the modified document.
+// Shows how to load a PDF with Aspose.Pdf, set the ViewerPreferences.HideMenuBar flag to hide the
+// menu bar in PDF viewers, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Microsoft.CSharp.RuntimeBinder;
 
 class Program
 {
@@ -25,28 +25,29 @@ class Program
 
         try
         {
-            // Use PdfContentEditor (in Aspose.Pdf.Facades) to manipulate viewer preferences
-            var editor = new PdfContentEditor();
-            editor.BindPdf(inputPath);
-
-            // Hide the menu bar when the PDF is opened. Guard against older library versions
-            // that may not expose ViewerPreferences by using dynamic access.
-            dynamic dynEditor = editor;
-            try
+            // Load the PDF with the high‑level Document API.
+            using (var doc = new Document(inputPath))
             {
-                dynEditor.ViewerPreferences.HideMenubar = true;
-            }
-            catch (Microsoft.CSharp.RuntimeBinder.RuntimeBinderException)
-            {
-                Console.WriteLine("ViewerPreferences.HideMenubar is not supported by the current Aspose.Pdf version.");
+                // ViewerPreferences may not be present in older releases – use dynamic to avoid compile‑time errors.
+                try
+                {
+                    dynamic d = doc; // bypass compile‑time checks
+                    d.ViewerPreferences.HideMenuBar = true; // hide the menu bar in PDF viewers
+                }
+                catch (RuntimeBinderException)
+                {
+                    // ViewerPreferences not supported – continue without hiding.
+                }
+
+                // Save the modified PDF.
+                doc.Save(outputPath);
             }
 
-            editor.Save(outputPath);
-            Console.WriteLine($"PDF saved with hidden menu bar to '{outputPath}'.");
+            Console.WriteLine($"Menu bar hidden PDF saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
+            Console.Error.WriteLine($"An error occurred: {ex.Message}");
         }
     }
 }

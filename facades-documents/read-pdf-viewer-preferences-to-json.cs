@@ -1,14 +1,13 @@
-// Read PDF Viewer Preferences and Export to JSON
+// Extract PDF Viewer Preferences and Save to JSON
 //
-// Loads a PDF using PdfContentEditor, extracts the CenterWindow, FitWindow, and DisplayDocTitle
-// viewer preferences, and saves them as a formatted JSON file.
+// Demonstrates how to read the CenterWindow, FitWindow, and DisplayDocTitle viewer‑preference
+// settings from a PDF using PdfContentEditor and write them to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text.Json;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Microsoft.CSharp.RuntimeBinder;
 
@@ -16,57 +15,44 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputJsonPath = "viewerPreferences.json";
+        const string inputPdf = "input.pdf";
+        const string outputJson = "pdf_viewer_settings.json";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
+        // Use PdfContentEditor (facade) to access viewer‑preference properties.
+        // PdfContentEditor provides a ViewerPreferences member in recent Aspose.Pdf versions.
+        var editor = new PdfContentEditor();
+        editor.BindPdf(inputPdf);
+
+        // Access ViewerPreferences via dynamic to stay compatible with older library versions.
+        dynamic dynEditor = editor;
         try
         {
-            // Use PdfContentEditor (Aspose.Pdf.Facades) to load the PDF.
-            // The editor gives access to the underlying Document instance.
-            var editor = new PdfContentEditor();
-            editor.BindPdf(inputPdfPath);
-
-            // Access ViewerPreferences via dynamic to stay compatible with older Aspose.Pdf versions.
-            bool centerWindow = false;
-            bool fitWindow = false;
-            bool displayDocTitle = false;
-
-            try
+            var prefs = dynEditor.ViewerPreferences;
+            var settings = new
             {
-                dynamic doc = editor.Document; // underlying Aspose.Pdf.Document
-                var prefs = doc.ViewerPreferences;
-                centerWindow = (bool)prefs.CenterWindow;
-                fitWindow = (bool)prefs.FitWindow;
-                displayDocTitle = (bool)prefs.DisplayDocTitle;
-            }
-            catch (RuntimeBinderException)
-            {
-                // ViewerPreferences property is not available in the referenced Aspose.Pdf version.
-                // Keep default values (false) and inform the user.
-                Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version. Defaulting to false.");
-            }
-
-            var preferences = new
-            {
-                CenterWindow = centerWindow,
-                FitWindow = fitWindow,
-                DisplayDocTitle = displayDocTitle
+                CenterWindow   = prefs.CenterWindow,
+                FitWindow      = prefs.FitWindow,
+                DisplayDocTitle = prefs.DisplayDocTitle
             };
 
-            var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(preferences, jsonOptions);
-            File.WriteAllText(outputJsonPath, json);
-            Console.WriteLine($"Viewer preferences saved to '{outputJsonPath}'.");
+            string json = JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(outputJson, json);
+            Console.WriteLine($"Viewer preferences saved to '{outputJson}'.");
         }
-        catch (Exception ex)
+        catch (RuntimeBinderException)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // The current Aspose.Pdf version does not expose ViewerPreferences.
+            Console.Error.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
+            // Write a default JSON so the output file always exists.
+            var defaultSettings = new { CenterWindow = false, FitWindow = false, DisplayDocTitle = false };
+            string json = JsonSerializer.Serialize(defaultSettings, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(outputJson, json);
         }
     }
 }

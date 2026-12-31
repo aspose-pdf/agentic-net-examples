@@ -1,56 +1,65 @@
-// Read PDF FitWindow Viewer Preference and Save to Text
+// Read PDF FitWindow Viewer Preference and Save to Text File
 //
-// The example opens a PDF with Aspose.Pdf, reads the ViewerPreferences.FitWindow flag (using
-// dynamic for version compatibility), and writes the result to a plain‑text file.
+// Demonstrates how to open a PDF with Aspose.Pdf, read the FitWindow viewer preference (using
+// dynamic for version compatibility), and write the result to a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 using Microsoft.CSharp.RuntimeBinder; // needed for RuntimeBinderException
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "fitwindow.txt";
+        const string pdfPath = "input.pdf";
+        const string outputTxtPath = "fitwindow.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF directly with Aspose.Pdf.Document. PdfContentEditor is not required for reading ViewerPreferences.
-        using (Document doc = new Document(inputPdf))
+        // PdfContentEditor is a facade for editing PDF content.
+        // It does NOT implement IDisposable, so we do NOT wrap it in a using block.
+        PdfContentEditor editor = new PdfContentEditor();
+        editor.BindPdf(pdfPath);
+
+        // The ViewerPreferences property was introduced in later versions of Aspose.Pdf.
+        // To keep the source compatible with older versions we access it via dynamic and
+        // handle the possible RuntimeBinderException at runtime.
+        bool fitWindow = false;
+        try
         {
-            bool fitWindow = false;
-
-            // ViewerPreferences was introduced in later versions of Aspose.Pdf.
-            // To keep the code compatible with older versions we access it via dynamic and handle the possible RuntimeBinderException.
-            try
-            {
-                dynamic dynDoc = doc;
-                var prefs = dynDoc.ViewerPreferences; // may throw at runtime if the property does not exist
-                if (prefs != null)
-                {
-                    fitWindow = prefs.FitWindow;
-                }
-            }
-            catch (RuntimeBinderException)
-            {
-                // The current Aspose.Pdf version does not support ViewerPreferences.
-                // Default to false and continue.
-                fitWindow = false;
-            }
-
-            // Write the flag value to a plain‑text file.
-            string result = $"FitWindow: {fitWindow}";
-            File.WriteAllText(outputTxt, result);
+            dynamic docDyn = new Document(pdfPath);
+            var prefs = docDyn.ViewerPreferences; // may not exist in older assemblies
+            fitWindow = prefs.FitWindow;
+        }
+        catch (RuntimeBinderException)
+        {
+            Console.WriteLine("ViewerPreferences property is not available in the current Aspose.Pdf version. Assuming FitWindow = false.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Unexpected error while reading FitWindow flag: {ex.Message}");
         }
 
-        Console.WriteLine($"FitWindow flag saved to '{outputTxt}'.");
+        // Write the result to a plain‑text file.
+        try
+        {
+            File.WriteAllText(outputTxtPath, $"FitWindow: {fitWindow}");
+            Console.WriteLine($"FitWindow flag written to '{outputTxtPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error writing output file: {ex.Message}");
+        }
+
+        // No need to call any save on the editor because we only read information.
+        // If you had made modifications, you would call editor.Save(...).
     }
 }

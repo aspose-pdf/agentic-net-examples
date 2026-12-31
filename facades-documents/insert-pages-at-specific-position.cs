@@ -1,24 +1,23 @@
-// Insert Pages from Another PDF at Specific Position
+// Insert Page from External PDF at Specific Position
 //
-// Shows how to insert page(s) from an external PDF into a target PDF at a given 1‑based position
-// using Aspose.Pdf.
+// Demonstrates how to insert a page from another PDF file into a source PDF at a given page index
+// using Aspose.Pdf.Facades.PdfFileEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string sourcePath = "source.pdf";   // original PDF
+        const string sourcePath = "source.pdf";   // Original PDF
         const string insertPath = "insert.pdf";   // PDF containing the page(s) to insert
-        const string outputPath = "output.pdf";   // result PDF
-        const int insertPosition = 5;              // 1‑based position where the new page(s) will be placed
+        const string outputPath = "output.pdf";   // Resulting PDF
 
-        // Verify that the required files exist
+        // Verify that the input files exist
         if (!File.Exists(sourcePath))
         {
             Console.Error.WriteLine($"Source file not found: {sourcePath}");
@@ -30,21 +29,18 @@ class Program
             return;
         }
 
+        // PdfFileEditor does NOT implement IDisposable; do NOT wrap it in a using block
+        var editor = new PdfFileEditor();
+
         try
         {
-            // Load the target document (the one we will modify)
-            Document targetDoc = new Document(sourcePath);
-            // Load the document that provides the page(s) to insert
-            Document insertDoc = new Document(insertPath);
-
-            // Insert the pages from insertDoc into targetDoc at the specified 1‑based position.
-            // The overload takes the position and a PageCollection (sourceDoc.Pages).
-            targetDoc.Pages.Insert(insertPosition, insertDoc.Pages);
-
-            // Save the resulting PDF
-            targetDoc.Save(outputPath);
-
-            Console.WriteLine($"Page(s) inserted successfully. Output saved to '{outputPath}'.");
+            // Insert the first page of insertPath into sourcePath at position 5.
+            // The overload requires startPage and endPage (both inclusive).
+            // If insert.pdf contains only one page, use 1,1. For multiple pages adjust accordingly.
+            bool success = editor.Insert(sourcePath, 5, insertPath, 1, 1, outputPath);
+            Console.WriteLine(success
+                ? $"Insertion completed. Output saved to '{outputPath}'."
+                : "Insertion failed without throwing an exception.");
         }
         catch (Exception ex)
         {

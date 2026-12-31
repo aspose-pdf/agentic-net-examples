@@ -1,92 +1,77 @@
-// Export PDF Viewer Preferences to XML
+// Export PDF Viewer Preferences to XML using PdfContentEditor
 //
-// Loads a PDF with Aspose.Pdf, reads its ViewerPreferences (using dynamic for version safety), and
-// writes each preference and its value to an XML file.
+// Shows how to bind a PDF with PdfContentEditor, retrieve its ViewerPreferences via dynamic access,
+// and write each preference as an XML element.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Xml.Linq;
+using System.Xml;
+using System.Reflection;
 using Aspose.Pdf;
-using Microsoft.CSharp.RuntimeBinder;
+using Aspose.Pdf.Facades;
+using Microsoft.CSharp.RuntimeBinder; // for RuntimeBinderException
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputXmlPath = "viewer_preferences.xml";
+        const string inputPdf = "input.pdf";
+        const string outputXml = "viewer_preferences.xml";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document using the high‑level Aspose.Pdf API.
-        Document pdfDoc = new Document(inputPdfPath);
+        // Bind the PDF using PdfContentEditor (facade API)
+        var editor = new PdfContentEditor();
+        editor.BindPdf(inputPdf);
 
-        // ViewerPreferences were introduced in later versions of Aspose.Pdf.
-        // To keep the code compatible with older versions we access the property
-        // via dynamic and handle the possible RuntimeBinderException.
-        dynamic dynDoc = pdfDoc;
-        dynamic prefs;
+        // Access the underlying Document via dynamic to stay compatible with older Aspose.Pdf versions
+        dynamic docDynamic = editor.Document;
+        object viewerPrefs = null;
         try
         {
-            prefs = dynDoc.ViewerPreferences;
+            // This will succeed only if the current Aspose.Pdf version exposes ViewerPreferences
+            viewerPrefs = docDynamic.ViewerPreferences;
         }
         catch (RuntimeBinderException)
         {
             Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
-            return;
         }
 
-        // Build an XML document that lists each preference and its current value.
-        // All members are accessed dynamically – if a particular property does not exist
-        // the runtime will throw, so we guard each access with a helper.
-        XDocument xmlDoc = new XDocument(
-            new XElement("ViewerPreferences",
-                CreateElement("HideToolbar", GetProperty(prefs, "HideToolbar")),
-                CreateElement("HideMenubar", GetProperty(prefs, "HideMenubar")),
-                CreateElement("HideWindowUI", GetProperty(prefs, "HideWindowUI")),
-                CreateElement("FitWindow", GetProperty(prefs, "FitWindow")),
-                CreateElement("CenterWindow", GetProperty(prefs, "CenterWindow")),
-                CreateElement("DisplayDocTitle", GetProperty(prefs, "DisplayDocTitle")),
-                CreateElement("NonFullScreenPageMode", GetProperty(prefs, "NonFullScreenPageMode")?.ToString() ?? "None"),
-                CreateElement("Direction", GetProperty(prefs, "Direction")?.ToString() ?? "None"),
-                CreateElement("PrintScaling", GetProperty(prefs, "PrintScaling")?.ToString() ?? "None"),
-                CreateElement("Duplex", GetProperty(prefs, "Duplex")?.ToString() ?? "None"),
-                CreateElement("PickTrayByPDFSize", GetProperty(prefs, "PickTrayByPDFSize")),
-                CreateElement("PrintPageRange", GetProperty(prefs, "PrintPageRange")),
-                CreateElement("PageLayout", GetProperty(prefs, "PageLayout")?.ToString() ?? "None"),
-                CreateElement("PageMode", GetProperty(prefs, "PageMode")?.ToString() ?? "None")
-            )
-        );
+        // Prepare XML document
+        var xmlDoc = new XmlDocument();
+        var root = xmlDoc.CreateElement("ViewerPreferences");
+        xmlDoc.AppendChild(root);
 
-        // Save the XML document.
-        xmlDoc.Save(outputXmlPath);
-        Console.WriteLine($"Viewer preferences exported to '{outputXmlPath}'.");
-    }
-
-    // Helper that safely reads a property from a dynamic object.
-    private static object GetProperty(dynamic obj, string name)
-    {
-        try
+        if (viewerPrefs != null)
         {
-            return ((object)obj).GetType().GetProperty(name)?.GetValue(obj, null) ??
-                   ((IDictionary<string, object>)obj)[name]; // fallback for ExpandoObject‑like objects
-        }
-        catch
-        {
-            // Property not present – return null so the XML can use a default value.
-            return null;
-        }
-    }
+            // Use reflection to enumerate all public instance properties of the ViewerPreferences object
+            PropertyInfo[] properties = viewerPrefs.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance);
+            foreach (PropertyInfo prop in properties)
+            {
+                object value = prop.GetValue(viewerPrefs, null);
+                string valueString = value != null ? value.ToString() : string.Empty;
 
-    // Helper to create an XElement with a string representation of the value (or empty string).
-    private static XElement CreateElement(string elementName, object value)
-    {
-        return new XElement(elementName, value?.ToString() ?? string.Empty);
+                var prefElement = xmlDoc.CreateElement(prop.Name);
+                prefElement.InnerText = valueString;
+                root.AppendChild(prefElement);
+            }
+        }
+        else
+        {
+            // No preferences available – create a placeholder element
+            var note = xmlDoc.CreateElement("Note");
+            note.InnerText = "ViewerPreferences not available in this Aspose.Pdf version.";
+            root.AppendChild(note);
+        }
+
+        // Save the XML file
+        xmlDoc.Save(outputXml);
+        Console.WriteLine($"Viewer preferences exported to '{outputXml}'.");
     }
 }

@@ -1,67 +1,68 @@
-// Export PDF Viewer Preferences to JSON
+// Export PDF Viewer Preferences (HideMenuBar, HideToolbar) to JSON
 //
-// Opens a PDF with PdfContentEditor, reads the HideMenuBar and HideToolbar viewer preferences, and
-// writes them to a formatted JSON file.
+// Shows how to open a PDF with PdfContentEditor, read the HideMenuBar and HideToolbar viewer
+// preferences, and write them to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Microsoft.CSharp.RuntimeBinder; // Required for RuntimeBinderException when using dynamic
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputJson = "viewerPrefs.json";
+        const string inputPdf = "input.pdf";
+        const string outputJson = "viewerPreferences.json";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Open the PDF with PdfContentEditor (facade API)
-        PdfContentEditor editor = new PdfContentEditor();
-        editor.BindPdf(inputPath);
-
-        // Default values (in case the ViewerPreferences property is unavailable)
-        bool hideMenuBar = false;
-        bool hideToolbar = false;
-
-        try
+        // Load the PDF using PdfContentEditor (facade API)
+        using (PdfContentEditor editor = new PdfContentEditor())
         {
-            // Load the same file as a Document to read viewer preferences.
-            // The ViewerPreferences property exists only in newer Aspose.Pdf versions.
-            // Guard the usage with a compile‑time symbol to keep the code compatible
-            // with older library versions where the property is absent.
-#if ASPOSE_PDF_HAS_VIEWERPREFERENCES
-            using (Document doc = new Document(inputPath))
+            editor.BindPdf(inputPdf);
+
+            // Access the underlying Document via dynamic to stay compatible with older Aspose.Pdf versions
+            dynamic docDyn = editor.Document;
+            bool hideMenuBar = false;
+            bool hideToolbar = false;
+
+            try
             {
-                hideMenuBar = doc.ViewerPreferences.HideMenuBar;
-                hideToolbar = doc.ViewerPreferences.HideToolbar;
+                var prefs = docDyn.ViewerPreferences; // May not exist in older versions
+                hideMenuBar = (bool)prefs.HideMenuBar;
+                hideToolbar = (bool)prefs.HideToolbar;
             }
-#endif
+            catch (RuntimeBinderException)
+            {
+                Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version. Defaulting to false.");
+            }
+            catch (Exception ex)
+            {
+                // Any other unexpected exception should be reported but not crash the program
+                Console.WriteLine($"Unexpected error while reading viewer preferences: {ex.Message}");
+            }
+
+            // Prepare a JSON array with the two preferences
+            var preferencesArray = new[]
+            {
+                new { HideMenuBar = hideMenuBar, HideToolbar = hideToolbar }
+            };
+
+            string json = JsonSerializer.Serialize(preferencesArray, new JsonSerializerOptions { WriteIndented = true });
+
+            // Write the JSON to the output file
+            File.WriteAllText(outputJson, json);
+
+            Console.WriteLine($"Viewer preferences exported to '{outputJson}'.");
         }
-        catch (Exception ex)
-        {
-            // Any runtime issue (e.g., corrupted PDF) is reported, but defaults remain.
-            Console.Error.WriteLine($"Error reading viewer preferences: {ex.Message}");
-        }
-
-        // Build a JSON array with the two preferences.
-        var prefs = new[]
-        {
-            new { Preference = "HideMenuBar", Value = hideMenuBar },
-            new { Preference = "HideToolbar", Value = hideToolbar }
-        };
-
-        string json = JsonSerializer.Serialize(prefs, new JsonSerializerOptions { WriteIndented = true });
-        File.WriteAllText(outputJson, json);
-
-        Console.WriteLine($"Viewer preferences exported to '{outputJson}'.");
     }
 }

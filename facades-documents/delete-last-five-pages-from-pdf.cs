@@ -1,12 +1,13 @@
 // Delete Last Five Pages from PDF
 //
-// Demonstrates how to remove the final five pages of a PDF using Aspose.Pdf's PdfFileEditor.Delete
-// method, handling documents with fewer than five pages gracefully.
+// Shows how to remove the last five pages of a PDF document using Aspose.Pdf's PdfFileEditor.Delete
+// method.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -14,7 +15,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,36 +24,30 @@ class Program
             return;
         }
 
-        // Obtain total page count using Document (wrapped in using for proper disposal)
-        int pageCount;
+        // Determine total page count using Document (must be disposed)
+        int totalPages;
         using (Document doc = new Document(inputPath))
         {
-            pageCount = doc.Pages.Count;
+            totalPages = doc.Pages.Count;
         }
 
-        // If the document has fewer than 5 pages, nothing to delete
-        if (pageCount < 5)
+        if (totalPages < 5)
         {
-            Console.WriteLine("Document has fewer than 5 pages; no pages were deleted.");
-            // Optionally copy the original file to the output location
-            File.Copy(inputPath, outputPath, true);
+            Console.Error.WriteLine("Document has fewer than 5 pages; nothing to delete.");
             return;
         }
 
-        // Determine the page numbers of the last five pages (Aspose.Pdf uses 1‑based indexing)
-        int[] pagesToDelete = new int[5];
-        for (int i = 0; i < 5; i++)
-        {
-            pagesToDelete[i] = pageCount - i;
-        }
+        // Build array of the last five page numbers (1‑based indexing)
+        int[] pagesToDelete = Enumerable.Range(totalPages - 4, 5).ToArray();
 
-        // PdfFileEditor does NOT implement IDisposable; instantiate normally
+        // PdfFileEditor does NOT implement IDisposable; do NOT wrap in using
         PdfFileEditor editor = new PdfFileEditor();
-        // NOTE: In Aspose.Pdf 26.x the Delete method signature is
-        // Delete(string inputPath, int[] pages, string outputPath)
-        // so the page array must be the second argument.
+
+        // Delete specified pages and save to outputPath
+        // Correct signature: Delete(string inputFile, int[] pages, string outputFile)
         editor.Delete(inputPath, pagesToDelete, outputPath);
 
-        Console.WriteLine($"Deleted pages {string.Join(", ", pagesToDelete)}. Saved result to '{outputPath}'.");
+        Console.WriteLine($"Deleted pages {string.Join(", ", pagesToDelete)} from '{inputPath}'.");
+        Console.WriteLine($"Result saved to '{outputPath}'.");
     }
 }

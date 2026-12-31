@@ -1,16 +1,14 @@
-// Extract PDF Viewer Preferences and Write to Text File
+// Retrieve PDF Viewer Preferences and Save to Text File
 //
-// Demonstrates how to bind a PDF with PdfContentEditor, retrieve its ViewerPreferences via dynamic
-// access, and save the preferences to a text file.
+// Loads a PDF, attempts to read its ViewerPreferences using dynamic binding for version
+// compatibility, and writes the retrieved information (or an error message) to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Reflection;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
-using Microsoft.CSharp.RuntimeBinder; // needed for RuntimeBinderException
+using Microsoft.CSharp.RuntimeBinder;
 
 class Program
 {
@@ -25,46 +23,30 @@ class Program
             return;
         }
 
-        // 1. Create a PdfContentEditor and bind the PDF (required by the task description).
-        // PdfContentEditor does NOT implement IDisposable – do NOT wrap in using.
-        PdfContentEditor editor = new PdfContentEditor();
-        editor.BindPdf(pdfPath);
+        // Load the PDF document. The high‑level Document API is used because PdfContentEditor does not expose viewer preferences.
+        var doc = new Document(pdfPath);
 
-        // 2. Load the same PDF with Document. The ViewerPreferences property exists only in newer
-        //    versions of Aspose.Pdf. To keep the code compilable with older versions we access it
-        //    via dynamic and handle the possible RuntimeBinderException.
-        Document doc = new Document(pdfPath);
-        object viewerPrefs = null;
+        string prefsText;
+
+        // Access ViewerPreferences via dynamic to keep the code compatible with older Aspose.Pdf versions.
+        // If the property does not exist, a RuntimeBinderException is thrown and we fall back to a friendly message.
         try
         {
-            // Dynamic access bypasses compile‑time member checking.
             dynamic dynDoc = doc;
-            viewerPrefs = dynDoc.ViewerPreferences;
+            var viewerPrefs = dynDoc.ViewerPreferences; // May not exist in older versions.
+            prefsText = viewerPrefs != null ? viewerPrefs.ToString() : "ViewerPreferences is null.";
         }
         catch (RuntimeBinderException)
         {
-            Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
+            prefsText = "ViewerPreferences property is not supported by the current Aspose.Pdf library version.";
         }
-
-        // 3. Write the preferences (if any) to a text file.
-        using (StreamWriter writer = new StreamWriter(outPath, false))
+        catch (Exception ex)
         {
-            if (viewerPrefs != null)
-            {
-                Type prefsType = viewerPrefs.GetType();
-                PropertyInfo[] props = prefsType.GetProperties(BindingFlags.Public | BindingFlags.Instance);
-                foreach (PropertyInfo prop in props)
-                {
-                    object value = prop.GetValue(viewerPrefs, null);
-                    writer.WriteLine($"{prop.Name} = {value}");
-                }
-            }
-            else
-            {
-                writer.WriteLine("ViewerPreferences not available in this Aspose.Pdf version.");
-            }
+            prefsText = $"Error retrieving viewer preferences: {ex.Message}";
         }
 
+        // Write the preferences (or fallback message) to a text file.
+        File.WriteAllText(outPath, prefsText);
         Console.WriteLine($"Viewer preferences written to '{outPath}'.");
     }
 }

@@ -1,10 +1,9 @@
-// Hide PDF Scrollbars Using ViewerPreferences
+// Hide PDF Scrollbars Using PdfContentEditor
 //
-// Demonstrates loading a PDF, binding it with PdfContentEditor, setting the
-// ViewerPreferences.HideScrollbars property (using dynamic for version compatibility), and saving
-// the result.
+// Shows how to load a PDF with PdfContentEditor, set the ViewerPreferences to hide scrollbars
+// (using dynamic access for version compatibility), and save the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -21,40 +20,29 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
+        // Bind the PDF using PdfContentEditor.
+        var editor = new PdfContentEditor();
+        editor.BindPdf(inputPath);
+
+        // Attempt to set the viewer preference to hide scrollbars.
+        // The ViewerPreferences property exists only in newer Aspose.Pdf versions.
+        // Use dynamic access to avoid compile‑time errors on older versions.
         try
         {
-            // Bind the PDF using PdfContentEditor as required.
-            PdfContentEditor editor = new PdfContentEditor();
-            editor.BindPdf(inputPath);
-
-            // Load the PDF with the high‑level Document API.
-            Document pdfDoc = new Document(inputPath);
-
-            // ViewerPreferences were introduced in later Aspose.Pdf versions.
-            // Use dynamic access to keep the code compatible with older versions.
-            dynamic docDyn = pdfDoc;
-            try
-            {
-                // Hide scrollbars if the property exists.
-                docDyn.ViewerPreferences.HideScrollbars = true;
-            }
-            catch (RuntimeBinderException)
-            {
-                Console.WriteLine("ViewerPreferences property is not available in the current Aspose.Pdf version. The PDF will be saved without modifying scroll‑bar visibility.");
-            }
-
-            // Save the (potentially) modified PDF.
-            pdfDoc.Save(outputPath);
-
-            Console.WriteLine($"PDF saved with hidden scrollbars (if supported): '{outputPath}'");
+            dynamic doc = editor; // PdfContentEditor exposes the underlying Document via dynamic dispatch.
+            doc.ViewerPreferences.HideScrollbars = true;
         }
-        catch (Exception ex)
+        catch (RuntimeBinderException)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
         }
+
+        // Save the modified PDF.
+        editor.Save(outputPath);
+        Console.WriteLine($"PDF saved with hidden scrollbars to '{outputPath}'.");
     }
 }

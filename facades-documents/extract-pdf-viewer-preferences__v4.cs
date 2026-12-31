@@ -1,98 +1,79 @@
-// Extract PDF Viewer Preferences and Save to Text Files
+// Export PDF Viewer Preferences to Separate Text Files
 //
-// Demonstrates how to open a PDF with PdfContentEditor, retrieve its viewer preferences (handling
-// both new and legacy Aspose.Pdf versions), and write each setting to separate text files.
+// Opens a PDF with Aspose.Pdf, retrieves all ViewerPreferences settings via dynamic access and
+// reflection, and saves each setting into its own .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Reflection;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Microsoft.CSharp.RuntimeBinder; // for RuntimeBinderException (optional, but helps clarity)
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string inputPath = "input.pdf";
+        const string outputDir = "ViewerPreferences";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Use PdfContentEditor (Facade) which provides GetViewerPreference() in recent versions.
-        var editor = new PdfContentEditor();
-        editor.BindPdf(inputPdf);
+        Directory.CreateDirectory(outputDir);
 
-        // The return type of GetViewerPreference() differs between Aspose.Pdf versions:
-        //   * Newer versions return Aspose.Pdf.Facades.ViewerPreference
-        //   * Older versions return an int (bit‑mask).
-        // To compile against any version we retrieve the value via reflection and handle both cases.
-        object prefObj = null;
+        // Load the PDF document. Use dynamic to access ViewerPreferences only if the runtime library supports it.
+        Document pdfDoc = new Document(inputPath);
+        dynamic doc = pdfDoc; // cast to dynamic to bypass compile‑time checks
+        object prefsObj = null;
         try
         {
-            // Try the strongly‑typed call first – works when the method exists with the expected signature.
-            prefObj = editor.GetViewerPreference();
+            prefsObj = doc.ViewerPreferences; // may throw RuntimeBinderException on older Aspose.Pdf versions
         }
-        catch (MissingMethodException)
+        catch (RuntimeBinderException)
         {
-            // Fallback: invoke the method via reflection to avoid compile‑time binding errors.
-            try
-            {
-                MethodInfo mi = typeof(PdfContentEditor).GetMethod("GetViewerPreference", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
-                if (mi != null)
-                {
-                    prefObj = mi.Invoke(editor, null);
-                }
-                else
-                {
-                    Console.WriteLine("GetViewerPreference method not found in the loaded Aspose.Pdf assembly.");
-                    return;
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error invoking GetViewerPreference via reflection: {ex.Message}");
-                return;
-            }
+            Console.WriteLine("ViewerPreferences property is not available in the referenced Aspose.Pdf version.");
+            return; // nothing to export
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Unexpected error while retrieving viewer preferences: {ex.Message}");
+            Console.WriteLine($"Unexpected error while accessing ViewerPreferences: {ex.Message}");
             return;
         }
 
-        if (prefObj == null)
+        // At this point prefsObj is a ViewerPreferences instance. Use reflection to read its public properties.
+        var prefsType = prefsObj.GetType();
+        var properties = prefsType.GetProperties();
+        foreach (var prop in properties)
         {
-            Console.WriteLine("Viewer preferences could not be retrieved.");
-            return;
-        }
-
-        // If the returned object is a ViewerPreference, enumerate its public instance properties.
-        if (prefObj is ViewerPreference vp)
-        {
-            PropertyInfo[] properties = typeof(ViewerPreference).GetProperties(BindingFlags.Public | BindingFlags.Instance);
-            foreach (PropertyInfo prop in properties)
+            try
             {
-                object value = prop.GetValue(vp);
+                var value = prop.GetValue(prefsObj, null);
                 string fileName = $"{prop.Name}.txt";
-                File.WriteAllText(fileName, value?.ToString() ?? "null");
+                WritePreference(Path.Combine(outputDir, fileName), value);
             }
-            Console.WriteLine("Viewer preferences have been saved to individual text files.");
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Failed to read property '{prop.Name}': {ex.Message}");
+            }
         }
-        // If the returned object is an int (old API), just write that integer value to a file.
-        else if (prefObj is int intValue)
+
+        Console.WriteLine("Viewer preferences have been saved to individual text files.");
+    }
+
+    // Helper method to write a single preference value to a file
+    static void WritePreference(string filePath, object value)
+    {
+        try
         {
-            string fileName = "ViewerPreferenceInt.txt";
-            File.WriteAllText(fileName, intValue.ToString());
-            Console.WriteLine("Viewer preference (int) has been saved to ViewerPreferenceInt.txt.");
+            File.WriteAllText(filePath, value?.ToString() ?? string.Empty);
         }
-        else
+        catch (Exception ex)
         {
-            Console.WriteLine($"Unsupported viewer preference type: {prefObj.GetType().FullName}");
+            Console.Error.WriteLine($"Failed to write '{filePath}': {ex.Message}");
         }
     }
 }

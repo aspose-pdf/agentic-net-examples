@@ -1,70 +1,81 @@
 // Generate Viewer Preferences Report from PDF
 //
-// Opens a PDF with Aspose.Pdf, retrieves the ViewerPreferences settings (using dynamic access with
-// a fallback for older library versions), and writes a formatted plain‑text report summarizing each
-// preference.
+// Opens a PDF with Aspose.Pdf, reads its ViewerPreferences (if supported), and writes a formatted
+// plain‑text summary report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Reflection;
+using System.Text;
 using Aspose.Pdf;
+using Microsoft.CSharp.RuntimeBinder; // for RuntimeBinderException
 
 class Program
 {
     static void Main()
     {
-        // Input PDF file
-        const string inputPdfPath = "input.pdf";
-        // Output plain‑text report
-        const string reportPath = "viewer_preferences_report.txt";
+        const string inputPdf = "input.pdf";
+        const string reportTxt = "viewer_preferences_report.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document using the high‑level API (Document)
-        Document pdfDoc = new Document(inputPdfPath);
-
-        // Try to obtain ViewerPreferences via dynamic access – works on newer versions
-        // and falls back gracefully on older versions where the property does not exist.
-        object prefs = null;
-        try
+        // Load the PDF. Document implements IDisposable, so we use a using block.
+        using (Document pdfDoc = new Document(inputPdf))
         {
-            dynamic dynDoc = pdfDoc;
-            prefs = dynDoc.ViewerPreferences; // May throw RuntimeBinderException if missing
-        }
-        catch (Microsoft.CSharp.RuntimeBinder.RuntimeBinderException)
-        {
-            Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
-        }
-
-        // Write a formatted report
-        using (StreamWriter writer = new StreamWriter(reportPath))
-        {
-            writer.WriteLine($"Viewer Preferences Report for \"{Path.GetFileName(inputPdfPath)}\"");
-            writer.WriteLine(new string('=', 60));
-            writer.WriteLine();
-
-            if (prefs != null)
+            // ViewerPreferences was added in later Aspose.Pdf releases. To keep the code
+            // compatible with older versions we access it via dynamic and handle the case
+            // where the property does not exist at runtime.
+            dynamic doc = pdfDoc;
+            object prefsObj = null;
+            try
             {
-                // Use reflection to list all public instance properties of the ViewerPreferences object
-                PropertyInfo[] properties = prefs.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance);
-                foreach (PropertyInfo prop in properties)
-                {
-                    object value = prop.GetValue(prefs);
-                    writer.WriteLine($"{prop.Name}: {value}");
-                }
+                prefsObj = doc.ViewerPreferences; // will succeed only on newer libraries
+            }
+            catch (RuntimeBinderException)
+            {
+                // Property not available – we will generate a report indicating the lack of support.
+            }
+
+            // Build a plain‑text report
+            var sb = new StringBuilder();
+            sb.AppendLine("Viewer Preferences Report");
+            sb.AppendLine($"Source PDF: {Path.GetFileName(inputPdf)}");
+            sb.AppendLine(new string('=', 30));
+
+            if (prefsObj != null)
+            {
+                // The object is of type Aspose.Pdf.ViewerPreferences. We can use dynamic again
+                // to read its members without a compile‑time dependency on the exact type.
+                dynamic prefs = prefsObj;
+                sb.AppendLine($"HideToolbar          : {prefs.HideToolbar}");
+                sb.AppendLine($"HideMenubar          : {prefs.HideMenubar}");
+                sb.AppendLine($"HideWindowUI         : {prefs.HideWindowUI}");
+                sb.AppendLine($"FitWindow            : {prefs.FitWindow}");
+                sb.AppendLine($"CenterWindow         : {prefs.CenterWindow}");
+                sb.AppendLine($"DisplayDocTitle      : {prefs.DisplayDocTitle}");
+                sb.AppendLine($"NonFullScreenPageMode: {prefs.NonFullScreenPageMode}");
+                sb.AppendLine($"Direction            : {prefs.Direction}");
+                sb.AppendLine($"PrintScaling         : {prefs.PrintScaling}");
+                sb.AppendLine($"Duplex               : {prefs.Duplex}");
+                sb.AppendLine($"PickTrayByPDFSize    : {prefs.PickTrayByPDFSize}");
+                sb.AppendLine($"PrintPageRange       : {prefs.PrintPageRange}");
+                sb.AppendLine($"PrintPageMode        : {prefs.PrintPageMode}");
             }
             else
             {
-                writer.WriteLine("ViewerPreferences information is unavailable for this PDF or library version.");
+                sb.AppendLine("ViewerPreferences property is not available in the referenced Aspose.Pdf version.");
+                sb.AppendLine("Upgrade the Aspose.Pdf NuGet package to a version that includes ViewerPreferences (e.g., 20.9 or later) to obtain detailed preferences.");
             }
+
+            // Write report to file
+            File.WriteAllText(reportTxt, sb.ToString());
         }
 
-        Console.WriteLine($"Report generated: {reportPath}");
+        Console.WriteLine($"Viewer preferences report written to '{reportTxt}'.");
     }
 }
