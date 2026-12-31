@@ -1,9 +1,9 @@
 // Extract Images from PDF using PdfExtractor
 //
-// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF and save
-// them as PNG files in a folder.
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to iterate through all images in a PDF
+// and save each one to a specified folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,36 +13,37 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "PdfImages";
+        const string pdfPath = "input.pdf";
+        const string outputFolder = "PdfImages";
 
-        // Verify the source PDF exists
-        if (!File.Exists(inputPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Ensure the output folder exists
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // Create the extractor (PdfExtractor does not implement IDisposable in older versions)
-        var extractor = new PdfExtractor();
-
-        // Load the PDF document
-        extractor.BindPdf(inputPath);
-
-        // Perform the image extraction operation (default extracts all images)
-        extractor.ExtractImage();
-
-        int imageIndex = 1;
-        // Iterate through all extracted images
-        while (extractor.HasNextImage())
+        // PdfExtractor implements IDisposable, so wrap it in a using block
+        using (PdfExtractor extractor = new PdfExtractor())
         {
-            string imagePath = Path.Combine(outputDir, $"Image_{imageIndex}.png");
-            extractor.GetNextImage(imagePath);
-            Console.WriteLine($"Saved image {imageIndex} to {imagePath}");
-            imageIndex++;
+            // Load the PDF document
+            extractor.BindPdf(pdfPath);
+
+            // Prepare the extractor to retrieve images
+            extractor.ExtractImage();
+
+            int imageCounter = 1;
+            // Iterate through all images in the PDF
+            while (extractor.HasNextImage())
+            {
+                string imagePath = Path.Combine(outputFolder, $"Image_{imageCounter}.png");
+                // Save the current image to the specified file
+                extractor.GetNextImage(imagePath);
+                Console.WriteLine($"Saved image {imageCounter} to '{imagePath}'");
+                imageCounter++;
+            }
         }
 
         Console.WriteLine("Image extraction completed.");

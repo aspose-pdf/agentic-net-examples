@@ -1,25 +1,24 @@
-// Extract Embedded Attachments from PDF
+// Extract PDF Attachments and Save to Folder
 //
-// Shows how to open a PDF with Aspose.Pdf, enumerate its embedded files, and save each attachment
-// to an output directory.
+// Demonstrates how to load a PDF with Aspose.Pdf, enumerate its embedded files, and write each
+// attachment to an output directory.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades; // Included as per requirement
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        string outputDir = Path.Combine("Output", "Attachments");
+        const string inputPdf = "input.pdf";
+        const string outputDir = "Output/Attachments";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
@@ -28,31 +27,37 @@ class Program
 
         try
         {
-            // Load the PDF document (Document implements IDisposable)
-            using (Aspose.Pdf.Document pdfDoc = new Aspose.Pdf.Document(inputPath))
+            // Load the PDF document
+            using (Document doc = new Document(inputPdf))
             {
-                // Check for embedded files (attachments)
-                if (pdfDoc.EmbeddedFiles != null && pdfDoc.EmbeddedFiles.Count > 0)
-                {
-                    foreach (Aspose.Pdf.FileSpecification fileSpec in pdfDoc.EmbeddedFiles)
-                    {
-                        // Get the attachment name; fallback if missing
-                        string fileName = string.IsNullOrEmpty(fileSpec.Name) ? "attachment.bin" : fileSpec.Name;
-                        string outPath = Path.Combine(outputDir, fileName);
-
-                        // Save the attachment content to disk
-                        using (System.IO.Stream contentStream = fileSpec.Contents)
-                        using (System.IO.FileStream fs = new System.IO.FileStream(outPath, System.IO.FileMode.Create, System.IO.FileAccess.Write))
-                        {
-                            contentStream.CopyTo(fs);
-                        }
-
-                        Console.WriteLine($"Saved attachment: {outPath}");
-                    }
-                }
-                else
+                // The EmbeddedFiles collection holds all attached files (PDF portfolio)
+                if (doc.EmbeddedFiles == null || doc.EmbeddedFiles.Count == 0)
                 {
                     Console.WriteLine("No attachments found in the PDF.");
+                    return;
+                }
+
+                int i = 1;
+                foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
+                {
+                    // Use the original name if present; otherwise generate a fallback name
+                    string attachmentName = !string.IsNullOrEmpty(fileSpec.Name)
+                        ? fileSpec.Name
+                        : $"attachment_{i}";
+
+                    string outputPath = Path.Combine(outputDir, attachmentName);
+
+                    // Ensure the stream is positioned at the beginning before copying
+                    if (fileSpec.Contents.CanSeek)
+                        fileSpec.Contents.Position = 0;
+
+                    using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                    {
+                        fileSpec.Contents.CopyTo(outStream);
+                    }
+
+                    Console.WriteLine($"Saved attachment {i}/{doc.EmbeddedFiles.Count}: {outputPath}");
+                    i++;
                 }
             }
         }

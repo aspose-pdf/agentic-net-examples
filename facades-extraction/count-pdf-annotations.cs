@@ -1,9 +1,9 @@
 // Count PDF Annotations and Write to Text File
 //
-// Loads a PDF, iterates through all pages to count the total number of annotations, and writes the
-// count to a text file.
+// Loads a PDF, iterates through its pages to count all annotations, and writes the total count to a
+// text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,27 +22,21 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document using Aspose.Pdf.Document (PdfExtractor does not expose annotation extraction)
+        Document pdfDoc = new Document(inputPdf);
+
+        // Count all annotations present in the document
+        int count = 0;
+        foreach (Page page in pdfDoc.Pages)
         {
-            // Load the PDF document
-            Document doc = new Document(inputPdf);
-
-            // Count annotations across all pages
-            int totalAnnotations = 0;
-            foreach (Page page in doc.Pages)
-            {
-                totalAnnotations += page.Annotations?.Count ?? 0;
-            }
-
-            // Write the count to a text file
-            File.WriteAllText(outputTxt, totalAnnotations.ToString());
-
-            Console.WriteLine($"Total annotations extracted: {totalAnnotations}");
-            Console.WriteLine($"Count written to {outputTxt}");
+            // The Annotations collection may be null for pages without annotations
+            count += page.Annotations?.Count ?? 0;
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        // Write the count to a text file
+        File.WriteAllText(outputTxt, count.ToString());
+
+        Console.WriteLine($"Total annotations extracted: {count}");
+        Console.WriteLine($"Count written to '{outputTxt}'.");
     }
 }

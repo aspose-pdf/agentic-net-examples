@@ -1,9 +1,9 @@
-// Extract Images from PDF to PNG
+// Extract Images from PDF to PNG using PdfExtractor
 //
-// Shows how to use Aspose.Pdf's PdfExtractor to iterate over images in a PDF, load each image into
-// a memory stream, and save it as a PNG file.
+// Demonstrates how to use Aspose.Pdf's PdfExtractor to iterate through all images in a PDF,
+// retrieve each into a memory stream, and save them as PNG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,59 +13,60 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf  = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputDir = "ExtractedImages";
 
+        // Verify input file exists
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
+        // Ensure output directory exists
         Directory.CreateDirectory(outputDir);
 
         try
         {
-            // PdfExtractor implements IDisposable – wrap it in a using block
+            // PdfExtractor implements IDisposable – wrap in using for deterministic cleanup
             using (PdfExtractor extractor = new PdfExtractor())
             {
-                // Bind the source PDF file
+                // Bind the PDF document to the extractor
                 extractor.BindPdf(inputPdf);
 
-                // Enable image extraction
+                // Prepare extractor to retrieve images
                 extractor.ExtractImage();
 
                 int imageIndex = 1;
 
-                // Iterate over all images in the document
+                // Iterate over all images in the PDF
                 while (extractor.HasNextImage())
                 {
-                    // Retrieve the current image into a memory stream
-                    using (MemoryStream imageStream = new MemoryStream())
+                    // Retrieve each image into a memory stream
+                    using (MemoryStream ms = new MemoryStream())
                     {
-                        extractor.GetNextImage(imageStream);
+                        extractor.GetNextImage(ms);
+                        ms.Position = 0; // Reset stream position before writing
 
-                        // Reset stream position before reading
-                        imageStream.Position = 0;
+                        // Define output PNG file path
+                        string outPath = Path.Combine(outputDir, $"Image_{imageIndex}.png");
 
-                        // Define the output PNG file name
-                        string outputPath = Path.Combine(outputDir, $"image_{imageIndex}.png");
+                        // Write the memory stream to a PNG file
+                        using (FileStream file = new FileStream(outPath, FileMode.Create, FileAccess.Write))
+                        {
+                            ms.CopyTo(file);
+                        }
 
-                        // Write the image bytes to the PNG file
-                        File.WriteAllBytes(outputPath, imageStream.ToArray());
-
-                        Console.WriteLine($"Saved image {imageIndex} to '{outputPath}'");
-                        imageIndex++;
+                        Console.WriteLine($"Saved image {imageIndex} to {outPath}");
                     }
+
+                    imageIndex++;
                 }
             }
-
-            Console.WriteLine("Image extraction completed.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during extraction: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

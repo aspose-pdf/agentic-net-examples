@@ -1,69 +1,66 @@
-// Extract Images from PDF and Generate an Image Catalog
+// Extract Images from PDF and Generate Catalog
 //
-// Demonstrates how to use Aspose.Pdf's PdfExtractor to extract all images from a PDF file, save
-// them to a directory, and produce a text catalog listing each image file name.
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF, save
+// them to a folder, and write their file names to an ImageCatalog.txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging; // for ImageFormat
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string imagesDir = "ExtractedImages";
+        const string inputPdf   = "input.pdf";
+        const string outputDir  = "ExtractedImages";
         const string catalogPath = "ImageCatalog.txt";
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(imagesDir);
+        // Ensure the directory for extracted images exists
+        Directory.CreateDirectory(outputDir);
 
         // PdfExtractor implements IDisposable, so wrap it in a using block
         using (PdfExtractor extractor = new PdfExtractor())
         {
-            // Bind the source PDF
+            // Load the PDF document
             extractor.BindPdf(inputPdf);
-            // Optional: extract images defined in resources (more reliable for some PDFs)
-            // NOTE: The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
-            // The default behavior extracts all images, so we omit this setting.
-            // extractor.ExtractImageMode = ExtractImageMode.DefinedInResources;
 
-            // Enable image extraction
+            // The ExtractImageMode property is not available in all versions of Aspose.Pdf.Facades.
+            // Removing this assignment keeps the code compatible. ExtractImage() extracts all images by default.
             extractor.ExtractImage();
 
-            // Prepare the catalog file
+            // Create (or overwrite) the catalog file
             using (StreamWriter catalogWriter = new StreamWriter(catalogPath, false))
             {
-                int imageIndex = 1;
-
-                // Iterate over all extracted images
+                int index = 1;
+                // Iterate through all extracted images
                 while (extractor.HasNextImage())
                 {
-                    // Since PdfExtractor does not expose the original image name, use a deterministic name
-                    string imageFileName = $"Image_{imageIndex}.png"; // default to PNG
-                    string imagePath = Path.Combine(imagesDir, imageFileName);
+                    // Define a file name for each image
+                    string imageFileName = $"image_{index}.png";
 
-                    // Save the current image to disk (using a stream)
-                    using (FileStream imgStream = new FileStream(imagePath, FileMode.Create, FileAccess.Write))
-                    {
-                        extractor.GetNextImage(imgStream);
-                    }
+                    // Full path where the image will be saved
+                    string imagePath = Path.Combine(outputDir, imageFileName);
 
-                    // Record the file name in the catalog
+                    // Save the extracted image to disk (specify the desired format)
+                    extractor.GetNextImage(imagePath, ImageFormat.Png);
+
+                    // Record the image file name in the catalog
                     catalogWriter.WriteLine(imageFileName);
-                    imageIndex++;
+
+                    index++;
                 }
             }
         }
 
-        Console.WriteLine($"Images extracted to '{imagesDir}'. Catalog written to '{catalogPath}'.");
+        Console.WriteLine($"Images extracted to '{outputDir}'. Catalog written to '{catalogPath}'.");
     }
 }

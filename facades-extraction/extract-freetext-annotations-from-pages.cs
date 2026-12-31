@@ -1,9 +1,9 @@
-// Extract FreeText Annotations from Specific PDF Pages
+// Extract FreeText Annotations from PDF Pages 2‑4
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate pages 2‑4, extract the contents of FreeText
-// annotations, and save them to a text file.
+// Demonstrates how to load a PDF with Aspose.Pdf, iterate pages 2 to 4, extract the contents of
+// FreeText annotations, and write them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,53 +14,44 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "FreeText_2_4.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "FreeText_2_4.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document
-        Document pdfDocument = new Document(inputPdf);
+        // Load the PDF document using Aspose.Pdf.Document (the core API)
+        Document pdfDocument = new Document(inputPath);
 
-        // Open the output text file
-        using (StreamWriter writer = new StreamWriter(outputTxt, false))
+        // Ensure the requested page range is within the document bounds
+        int startPage = 2; // 1‑based index as required by Aspose.Pdf
+        int endPage   = 4;
+        endPage = Math.Min(endPage, pdfDocument.Pages.Count);
+
+        // Open the output file for writing the extracted FreeText annotation contents
+        using (StreamWriter writer = new StreamWriter(outputPath, false))
         {
-            // Iterate over the required page range (pages are 1‑based)
-            for (int pageNumber = 2; pageNumber <= 4; pageNumber++)
+            // Iterate over the desired pages
+            for (int pageNumber = startPage; pageNumber <= endPage; pageNumber++)
             {
-                // Ensure the page exists
-                if (pageNumber > pdfDocument.Pages.Count)
-                    continue;
-
                 Page page = pdfDocument.Pages[pageNumber];
-                bool pageHeaderWritten = false;
 
-                // Scan all annotations on the page and pick FreeText ones
+                // Each page may contain a collection of annotations
                 foreach (Annotation annotation in page.Annotations)
                 {
+                    // We are interested only in FreeText annotations
                     if (annotation is FreeTextAnnotation freeText)
                     {
-                        if (!pageHeaderWritten)
-                        {
-                            writer.WriteLine($"--- Page {pageNumber} ---");
-                            pageHeaderWritten = true;
-                        }
                         // The textual content of a FreeText annotation is stored in the "Contents" property
                         writer.WriteLine(freeText.Contents);
                     }
                 }
-
-                if (pageHeaderWritten)
-                {
-                    writer.WriteLine(); // blank line between pages
-                }
             }
         }
 
-        Console.WriteLine($"FreeText annotations from pages 2‑4 saved to '{outputTxt}'.");
+        Console.WriteLine($"FreeText annotations from pages {startPage}-{endPage} saved to '{outputPath}'.");
     }
 }

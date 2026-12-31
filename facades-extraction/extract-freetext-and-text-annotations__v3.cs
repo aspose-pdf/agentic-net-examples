@@ -1,13 +1,12 @@
 // Extract FreeText and Text Annotations from PDF
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through all pages, retrieve the contents of
-// FreeText and Text annotations, and save them to a text file.
+// Loads a PDF, iterates through all pages and extracts the contents of FreeText and Text
+// (sticky‑note) annotations, writing them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -20,36 +19,46 @@ class Program
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document.
-        Document pdfDocument = new Document(inputPdf);
-
-        var sb = new StringBuilder();
-
-        // Iterate through all pages and collect FreeText and Text annotation contents.
-        foreach (Page page in pdfDocument.Pages)
+        try
         {
-            foreach (Annotation annotation in page.Annotations)
+            // Load the PDF document
+            Document pdfDoc = new Document(inputPdf);
+
+            using (StreamWriter writer = new StreamWriter(outputTxt, false))
             {
-                switch (annotation)
+                // Iterate through all pages
+                for (int pageIdx = 1; pageIdx <= pdfDoc.Pages.Count; pageIdx++)
                 {
-                    case TextAnnotation textAnno:
-                        if (!string.IsNullOrEmpty(textAnno.Contents))
-                            sb.AppendLine(textAnno.Contents);
-                        break;
-                    case FreeTextAnnotation freeTextAnno:
-                        if (!string.IsNullOrEmpty(freeTextAnno.Contents))
-                            sb.AppendLine(freeTextAnno.Contents);
-                        break;
+                    var page = pdfDoc.Pages[pageIdx];
+
+                    // Iterate through all annotations on the current page
+                    foreach (Annotation annot in page.Annotations)
+                    {
+                        // FreeText annotation
+                        if (annot is FreeTextAnnotation freeText)
+                        {
+                            string content = freeText.Contents ?? string.Empty;
+                            writer.WriteLine($"[FreeText] {content}");
+                        }
+                        // Text (sticky‑note) annotation
+                        else if (annot is TextAnnotation textAnnot)
+                        {
+                            string content = textAnnot.Contents ?? string.Empty;
+                            writer.WriteLine($"[Text] {content}");
+                        }
+                    }
                 }
             }
-        }
 
-        // Write the collected annotation texts to the output file.
-        File.WriteAllText(outputTxt, sb.ToString());
-        Console.WriteLine($"Annotations extracted to '{outputTxt}'.");
+            Console.WriteLine($"Annotations extracted to '{outputTxt}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

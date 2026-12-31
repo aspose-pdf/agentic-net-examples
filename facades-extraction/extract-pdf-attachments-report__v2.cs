@@ -1,68 +1,84 @@
-// Extract PDF Attachments and Generate a Report
+// Extract PDF Attachments and Create a Report
 //
-// Demonstrates how to use Aspose.Pdf to extract embedded files from a PDF, save them to a folder,
-// and create a text report indicating the extraction status of each attachment.
+// Demonstrates how to extract embedded files from a PDF using Aspose.Pdf and generate a text report
+// that records each file's extraction status.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf; // Core Aspose.Pdf namespace for handling embedded files
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string attachmentsFolder = "Attachments";
+        const string pdfPath = "input.pdf";
+        const string outputFolder = "ExtractedAttachments";
         const string reportPath = "AttachmentsReport.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
         // Ensure the output folder exists
-        Directory.CreateDirectory(attachmentsFolder);
+        Directory.CreateDirectory(outputFolder);
 
-        // Prepare the report writer
-        using (StreamWriter reportWriter = new StreamWriter(reportPath, false))
+        // Load the PDF document. Attachments are accessed via the EmbeddedFiles collection.
+        using (Document pdfDocument = new Document(pdfPath))
         {
-            // Load the PDF document – embedded files are accessed via Document.EmbeddedFiles
-            using (Document pdfDocument = new Document(inputPdfPath))
+            var embeddedFiles = pdfDocument.EmbeddedFiles;
+            int attachmentCount = embeddedFiles?.Count ?? 0;
+
+            // Prepare the report writer
+            using (StreamWriter reportWriter = new StreamWriter(reportPath, false))
             {
-                var embeddedFiles = pdfDocument.EmbeddedFiles;
-                int attachmentCount = embeddedFiles != null ? embeddedFiles.Count : 0;
-
-                reportWriter.WriteLine($"Total attachments found: {attachmentCount}");
-                reportWriter.WriteLine();
-
-                // Iterate over each embedded file and save it to disk
-                for (int i = 0; i < attachmentCount; i++)
+                if (attachmentCount == 0)
                 {
-                    FileSpecification fileSpec = embeddedFiles[i];
-                    string attachmentFileName = fileSpec.Name; // original file name
-                    string outputFilePath = Path.Combine(attachmentsFolder, attachmentFileName);
+                    reportWriter.WriteLine("No attachments found in the PDF.");
+                    Console.WriteLine("No attachments to extract.");
+                }
+                else
+                {
+                    reportWriter.WriteLine($"Found {attachmentCount} attachment(s):");
 
-                    try
+                    // Iterate over the EmbeddedFiles collection (0‑based indexing)
+                    for (int i = 0; i < attachmentCount; i++)
                     {
-                        // Ensure the stream is positioned at the beginning
-                        if (fileSpec.Contents.CanSeek)
-                            fileSpec.Contents.Position = 0;
+                        FileSpecification fileSpec = embeddedFiles[i];
+                        // The file name is stored in the Name property of FileSpecification
+                        string fileName = fileSpec.Name ?? $"attachment_{i}";
+                        string destPath = Path.Combine(outputFolder, fileName);
 
-                        // Write the contents to the output file
-                        using (FileStream outStream = new FileStream(outputFilePath, FileMode.Create, FileAccess.Write))
+                        try
                         {
-                            fileSpec.Contents.CopyTo(outStream);
-                        }
+                            // Ensure the content stream is positioned at the beginning
+                            if (fileSpec.Contents != null)
+                            {
+                                if (fileSpec.Contents.CanSeek)
+                                    fileSpec.Contents.Position = 0;
 
-                        reportWriter.WriteLine($"{attachmentFileName} - Extracted successfully");
-                    }
-                    catch (Exception ex)
-                    {
-                        // If saving fails, log the error
-                        reportWriter.WriteLine($"{attachmentFileName} - Extraction failed: {ex.Message}");
+                                // Write the stream to disk
+                                using (FileStream outStream = new FileStream(destPath, FileMode.Create, FileAccess.Write))
+                                {
+                                    fileSpec.Contents.CopyTo(outStream);
+                                }
+                            }
+                            else
+                            {
+                                // If Contents is null, create an empty file to keep the report consistent
+                                File.Create(destPath).Dispose();
+                            }
+
+                            reportWriter.WriteLine($"{fileName} - Extracted successfully.");
+                        }
+                        catch (Exception ex)
+                        {
+                            // Record failure but continue processing other attachments
+                            reportWriter.WriteLine($"{fileName} - Extraction failed: {ex.Message}");
+                        }
                     }
                 }
             }

@@ -1,9 +1,9 @@
 // Extract Specific Pages from PDF
 //
-// Shows how to extract selected pages (1, 5, 9, 13) from a PDF using
-// Aspose.Pdf.Facades.PdfFileEditor and save them to a new PDF file.
+// Demonstrates how to extract selected pages (1, 5, 9, 13) from an existing PDF file and save them
+// as a new PDF using Aspose.Pdf's PdfFileEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,27 +16,29 @@ class Program
         const string sourcePath = "source.pdf";
         const string outputPath = "custom_pages.pdf";
 
+        // Verify source file exists
         if (!File.Exists(sourcePath))
         {
             Console.Error.WriteLine($"Source file not found: {sourcePath}");
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable; instantiate directly.
-        PdfFileEditor editor = new PdfFileEditor();
-
-        // Pages to extract (1‑based indexing)
-        int[] pagesToExtract = new int[] { 1, 5, 9, 13 };
-
         try
         {
-            // Correct parameter order: source file, page numbers array, output file
+            // PdfFileEditor does NOT implement IDisposable – instantiate normally
+            PdfFileEditor editor = new PdfFileEditor();
+
+            // Pages are 1‑based; specify the pages to extract
+            int[] pagesToExtract = new int[] { 1, 5, 9, 13 };
+
+            // Correct argument order: source file, pages array, output file
             editor.Extract(sourcePath, pagesToExtract, outputPath);
+
             Console.WriteLine($"Pages extracted successfully to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Extraction failed: {ex.Message}");
+            Console.Error.WriteLine($"Error during extraction: {ex.Message}");
         }
     }
 }

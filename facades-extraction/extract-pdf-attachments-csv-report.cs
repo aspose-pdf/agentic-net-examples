@@ -1,90 +1,76 @@
 // Extract PDF Attachments and Generate CSV Report
 //
-// Demonstrates how to bind a PDF with Aspose.Pdf, extract all embedded file attachments, save them
-// to disk, and create a CSV file that lists each attachment's name and size.
+// Loads a PDF, iterates over its embedded files, determines each attachment's size, and writes a
+// CSV file listing attachment names and sizes.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string attachmentsDir = "Attachments";
+        const string inputPdfPath = "input.pdf";          // PDF containing embedded files
         const string csvReportPath = "attachments_report.csv";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(attachmentsDir);
-
-        // Load the PDF document
-        Document doc = new Document(pdfPath);
-
-        using (StreamWriter csvWriter = new StreamWriter(csvReportPath, false, Encoding.UTF8))
+        try
         {
-            // CSV header
-            csvWriter.WriteLine("AttachmentName,SizeBytes");
-
-            // Iterate over embedded files (attachments)
-            foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
+            // Load the PDF document. Embedded files are accessed via Document.EmbeddedFiles.
+            using (var doc = new Document(inputPdfPath))
             {
-                // Attachment name
-                string name = fileSpec.Name;
+                // Create CSV report
+                using (var writer = new StreamWriter(csvReportPath, false))
+                {
+                    writer.WriteLine("AttachmentName,SizeBytes"); // header
 
-                // Determine size – prefer Params.Size, otherwise compute from the stream
-                long size = 0;
-                if (fileSpec.Params != null && fileSpec.Params.Size > 0)
-                {
-                    size = fileSpec.Params.Size;
-                }
-                else if (fileSpec.Contents != null)
-                {
-                    if (fileSpec.Contents.CanSeek)
+                    // Iterate over all embedded files (FileSpecification objects)
+                    foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
                     {
-                        size = fileSpec.Contents.Length;
-                    }
-                    else
-                    {
-                        // Non‑seekable stream – copy to a MemoryStream to get length
-                        using (MemoryStream ms = new MemoryStream())
+                        // File name (fallback to empty string if null)
+                        string name = fileSpec.Name ?? string.Empty;
+
+                        // Determine the size of the embedded file
+                        long size;
+                        if (fileSpec.Contents != null && fileSpec.Contents.CanSeek)
                         {
-                            fileSpec.Contents.CopyTo(ms);
-                            size = ms.Length;
-                            ms.Position = 0;
-                            // Reset the original stream position for later copy (if possible)
-                            if (fileSpec.Contents.CanSeek)
-                                fileSpec.Contents.Position = 0;
+                            // Stream supports seeking – we can read Length directly
+                            size = fileSpec.Contents.Length;
                         }
+                        else if (fileSpec.Contents != null)
+                        {
+                            // Stream does not support Length – copy to a MemoryStream first
+                            using (var ms = new MemoryStream())
+                            {
+                                fileSpec.Contents.CopyTo(ms);
+                                size = ms.Length;
+                            }
+                        }
+                        else
+                        {
+                            size = 0; // No content
+                        }
+
+                        // Escape double quotes for CSV safety and wrap the name in quotes
+                        string safeName = name.Replace("\"", "\"\"");
+                        writer.WriteLine($"\"{safeName}\",{size}");
                     }
                 }
 
-                // Save attachment to the output folder using the Contents stream
-                string destPath = Path.Combine(attachmentsDir, name);
-                using (FileStream outStream = new FileStream(destPath, FileMode.Create, FileAccess.Write))
-                {
-                    if (fileSpec.Contents != null)
-                    {
-                        if (fileSpec.Contents.CanSeek)
-                            fileSpec.Contents.Position = 0;
-                        fileSpec.Contents.CopyTo(outStream);
-                    }
-                }
-
-                // Escape commas in the name for CSV compliance
-                string escapedName = name.Contains(",") ? $"\"{name}\"" : name;
-                csvWriter.WriteLine($"{escapedName},{size}");
+                Console.WriteLine($"CSV report generated at '{csvReportPath}'.");
             }
         }
-
-        Console.WriteLine($"Attachment extraction completed. CSV report saved to '{csvReportPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

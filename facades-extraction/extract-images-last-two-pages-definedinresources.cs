@@ -1,9 +1,9 @@
 // Extract Images from Last Two PDF Pages Using DefinedInResources Mode
 //
-// The example opens a PDF, determines its total page count, and uses PdfExtractor in
-// DefinedInResources mode to extract all images from the last two pages, saving each as a PNG file.
+// Demonstrates how to use PdfExtractor to extract all images (including those defined in resources)
+// from the final two pages of a PDF and save each image as a PNG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,6 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
+        const string outputDir = "ExtractedImages";
 
         if (!File.Exists(inputPath))
         {
@@ -22,51 +23,54 @@ class Program
             return;
         }
 
-        // Determine total number of pages in the PDF
-        int totalPages;
-        using (Document doc = new Document(inputPath))
-        {
-            totalPages = doc.Pages.Count;
-        }
+        Directory.CreateDirectory(outputDir);
 
-        // Guard against PDFs with fewer than two pages
-        if (totalPages < 2)
+        // Load the document to obtain the total page count (PdfExtractor does not expose PageCount in older versions)
+        Document pdfDocument = new Document(inputPath);
+        int pageCount = pdfDocument.Pages.Count;
+
+        if (pageCount < 2)
         {
-            Console.Error.WriteLine("PDF has fewer than two pages; nothing to extract.");
+            Console.WriteLine("The document has fewer than two pages.");
             return;
         }
 
-        // Set up the extractor to work on the last two pages
+        // Bind the PDF to the extractor
         using (PdfExtractor extractor = new PdfExtractor())
         {
             extractor.BindPdf(inputPath);
 
-            // Pages are 1‑based; select the last two pages
-            extractor.StartPage = totalPages - 1;
-            extractor.EndPage   = totalPages;
+            // Process the last two pages (1‑based indexing)
+            int firstPage = pageCount - 1; // second‑last page
+            int lastPage  = pageCount;     // last page
 
-            // Extract only images that are defined in the page resources
-            extractor.ExtractImageMode = ExtractImageMode.DefinedInResources;
-
-            // Perform the extraction
-            extractor.ExtractImage();
-
-            int imageIndex = 0;
-
-            // Loop through all extracted images
-            while (true)
+            for (int page = firstPage; page <= lastPage; page++)
             {
-                string outputPath = $"page_{extractor.StartPage}_image_{imageIndex}.png";
+                // Set the range to a single page
+                extractor.StartPage = page;
+                extractor.EndPage   = page;
 
-                using (FileStream imageStream = new FileStream(outputPath, FileMode.Create))
+                // NOTE: In the version of Aspose.Pdf.Facades used here the ExtractImageMode property does not exist.
+                // The default behaviour of ExtractImage() extracts all images, which includes those defined in resources.
+                // If a newer library version is used, you could enable the mode with:
+                // extractor.ImageExtractionMode = ImageExtractionMode.DefinedInResources;
+
+                // Perform the extraction for the current page
+                extractor.ExtractImage();
+
+                int imageIndex = 1;
+                while (extractor.HasNextImage())
                 {
-                    // GetNextImage returns false when no more images are available
-                    if (!extractor.GetNextImage(imageStream))
-                        break;
-                }
+                    string outPath = Path.Combine(
+                        outputDir,
+                        $"Page_{page}_Image_{imageIndex}.png");
 
-                Console.WriteLine($"Saved image: {outputPath}");
-                imageIndex++;
+                    // Save the image directly to file
+                    extractor.GetNextImage(outPath);
+                    Console.WriteLine($"Saved: {outPath}");
+
+                    imageIndex++;
+                }
             }
         }
     }

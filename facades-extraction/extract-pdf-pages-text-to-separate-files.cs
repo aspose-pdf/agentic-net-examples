@@ -1,52 +1,70 @@
-// Extract PDF Pages Text to Separate Files
+// Extract Text from Each PDF Page to Separate Files
 //
-// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to iterate through each page of a PDF,
-// extract its text, and save the content into sequentially named .txt files.
+// Shows how to use Aspose.Pdf.Facades.PdfExtractor to iterate over PDF pages, extract the text of
+// each page, and save it to sequential Page_{index}.txt files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "ExtractedPages";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "ExtractedText";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         Directory.CreateDirectory(outputDir);
 
-        using (PdfExtractor extractor = new PdfExtractor())
+        try
         {
-            extractor.BindPdf(inputPath);
-            extractor.ExtractText(); // enable text extraction
-
-            int pageIndex = 1;
-            while (extractor.HasNextPageText())
+            // PdfExtractor implements IDisposable, so wrap it in a using block
+            using (PdfExtractor extractor = new PdfExtractor())
             {
-                using (MemoryStream ms = new MemoryStream())
-                {
-                    // Write the current page's text into the memory stream.
-                    extractor.GetNextPageText(ms);
-                    // Convert the stream bytes to a string (UTF‑8 is the default for Aspose).
-                    string pageText = Encoding.UTF8.GetString(ms.ToArray());
+                // Load the PDF document
+                extractor.BindPdf(inputPdf);
 
-                    string outPath = Path.Combine(outputDir, $"Page_{pageIndex}.txt");
-                    File.WriteAllText(outPath, pageText ?? string.Empty);
+                // Prepare the extractor to retrieve text
+                extractor.ExtractText();
+
+                int pageIndex = 1;
+                // Iterate over each page that contains text
+                while (extractor.HasNextPageText())
+                {
+                    // Extract the text of the current page into a memory stream
+                    using (MemoryStream textStream = new MemoryStream())
+                    {
+                        // GetNextPageText writes the page text to the provided stream
+                        extractor.GetNextPageText(textStream);
+                        textStream.Position = 0;
+                        using (StreamReader reader = new StreamReader(textStream))
+                        {
+                            string pageText = reader.ReadToEnd();
+
+                            // Define the output file name for this page
+                            string outPath = Path.Combine(outputDir, $"Page_{pageIndex}.txt");
+
+                            // Write the extracted text to the file
+                            File.WriteAllText(outPath, pageText);
+
+                            Console.WriteLine($"Saved page {pageIndex} text to {outPath}");
+                        }
+                    }
+                    pageIndex++;
                 }
-                pageIndex++;
             }
         }
-
-        Console.WriteLine("Text extraction completed.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

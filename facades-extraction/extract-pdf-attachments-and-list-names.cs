@@ -1,61 +1,63 @@
-// Extract PDF Attachments and List Their Original Names
+// Extract PDF Attachments and Write Filenames
 //
-// Shows how to extract embedded files from a PDF using PdfExtractor and then write each
-// attachment's original filename to a text file.
+// Loads a PDF, extracts all embedded file attachments to a folder, and records each attachment's
+// original filename in a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Facades; // kept for task context, not required for extraction
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
+        const string inputPath = "input.pdf";
         const string attachmentsFolder = "Attachments";
-        const string namesFilePath = "AttachmentNames.txt";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Ensure the output folder exists
+        // Ensure output directory exists
         Directory.CreateDirectory(attachmentsFolder);
 
-        try
-        {
-            // Extract attachments using PdfExtractor (it implements IDisposable)
-            using (PdfExtractor extractor = new PdfExtractor())
-            {
-                extractor.BindPdf(pdfPath);
-                extractor.ExtractAttachment(attachmentsFolder);
-            }
+        // List to hold attachment filenames
+        List<string> attachmentNames = new List<string>();
 
-            // Retrieve the original attachment names via the Document API (the newer way)
-            using (Document doc = new Document(pdfPath))
+        // Load PDF document and enumerate embedded files (attachments)
+        using (Document doc = new Document(inputPath))
+        {
+            foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
             {
-                using (StreamWriter writer = new StreamWriter(namesFilePath, false))
+                // Original filename of the attachment
+                string fileName = fileSpec.Name;
+
+                // Save the attachment to the output folder using the Contents stream
+                string outputFilePath = Path.Combine(attachmentsFolder, fileName);
+                using (FileStream outStream = new FileStream(outputFilePath, FileMode.Create, FileAccess.Write))
                 {
-                    // Document.EmbeddedFiles contains FileSpecification objects
-                    foreach (FileSpecification fileSpec in doc.EmbeddedFiles)
-                    {
-                        // The Name property holds the original filename stored in the PDF
-                        writer.WriteLine(fileSpec.Name);
-                    }
+                    // Ensure the stream is at the beginning
+                    if (fileSpec.Contents.CanSeek)
+                        fileSpec.Contents.Position = 0;
+                    fileSpec.Contents.CopyTo(outStream);
                 }
-            }
 
-            Console.WriteLine($"Attachments extracted to '{attachmentsFolder}'.");
-            Console.WriteLine($"Attachment names written to '{namesFilePath}'.");
+                // Record the filename
+                attachmentNames.Add(fileName);
+            }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        // Write all attachment names to AttachmentNames.txt
+        string namesFilePath = Path.Combine(attachmentsFolder, "AttachmentNames.txt");
+        File.WriteAllLines(namesFilePath, attachmentNames);
+
+        Console.WriteLine($"Extracted {attachmentNames.Count} attachment(s).");
+        Console.WriteLine($"Names written to: {namesFilePath}");
     }
 }

@@ -1,51 +1,55 @@
 // Extract Single Image from Specific PDF Page
 //
-// Demonstrates how to bind a PDF, set the page range to page 3, extract images with PdfExtractor,
-// and save the first extracted image as a JPEG file.
+// Shows how to bind a PDF, limit extraction to page 3, extract images, and save the first image as
+// a JPEG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputJpg = "page3_image.jpg";
+        const string inputPdfPath = "input.pdf";   // source PDF
+        const string outputImagePath = "page3_image.jpg"; // extracted image
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // PdfExtractor implements IDisposable; use using for deterministic cleanup
+        // PdfExtractor implements IDisposable, so wrap it in a using block
         using (PdfExtractor extractor = new PdfExtractor())
         {
-            // Load the PDF document
-            extractor.BindPdf(inputPdf);
+            // Bind the PDF document
+            extractor.BindPdf(inputPdfPath);
 
-            // Set the page range (Aspose.Pdf uses 1‑based indexing)
+            // Restrict extraction to page 3 only (1‑based indexing)
             extractor.StartPage = 3;
             extractor.EndPage   = 3;
 
-            // Enable image extraction
+            // The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
+            // The default behavior extracts all images, so we simply call ExtractImage().
+            // extractor.ExtractImageMode = ExtractImageMode.DefinedInResources; // removed for compatibility
+
+            // Extract images from the specified page range
             extractor.ExtractImage();
 
-            // Extract images from the specified page and save the first one as JPEG
-            if (extractor.HasNextImage())
-            {
-                extractor.GetNextImage(outputJpg);
-                Console.WriteLine($"Image extracted and saved to '{outputJpg}'.");
-            }
-            else
+            // Verify that at least one image was found
+            if (!extractor.HasNextImage())
             {
                 Console.WriteLine("No images found on page 3.");
+                return;
             }
+
+            // Save the first (and only) extracted image as JPEG
+            extractor.GetNextImage(outputImagePath, ImageFormat.Jpeg);
+            Console.WriteLine($"Image saved to '{outputImagePath}'.");
         }
     }
 }

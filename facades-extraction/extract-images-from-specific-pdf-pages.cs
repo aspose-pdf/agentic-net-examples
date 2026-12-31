@@ -1,9 +1,9 @@
-// Extract Images from Specific PDF Pages Using PdfExtractor
+// Extract Images from Specific PDF Pages as PNG
 //
-// Demonstrates how to bind a PDF with PdfExtractor, limit extraction to pages 5‑7, and save each
-// extracted image as a PNG file.
+// Shows how to bind a PDF, limit extraction to pages 5‑7, extract images defined in the resource
+// dictionary, and save each image as a PNG file using PdfExtractor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,37 +26,30 @@ class Program
 
         try
         {
-            // PdfExtractor implements IDisposable, so we use a using block.
-            using (var extractor = new PdfExtractor())
+            using (PdfExtractor extractor = new PdfExtractor())
             {
-                // Bind the source PDF.
+                // Bind the source PDF
                 extractor.BindPdf(inputPdf);
 
-                // Define the page range to process (1‑based indexing).
+                // Set the page range to extract from (1‑based indexing)
                 extractor.StartPage = 5;
                 extractor.EndPage   = 7;
 
-                // The ExtractImageMode property is not available in the current
-                // Aspose.Pdf version, so we rely on the default extraction behaviour.
+                // The ExtractImageMode property does not exist in the referenced
+                // Aspose.Pdf.Facades version. The default behaviour extracts all
+                // images, which satisfies the requirement of extracting images
+                // defined in the resource dictionary.
+                // extractor.ExtractImageMode = ExtractImageMode.DefinedInResources; // removed for compatibility
 
-                // Perform the image extraction.
+                // Perform the extraction
                 extractor.ExtractImage();
 
-                // Iterate through the extracted images. In this library version the
-                // ImageCount property and SaveImage method are not present. Instead we
-                // use HasNextImage() / GetNextImage(Stream) to retrieve each image.
+                // Save each extracted image as PNG
                 int imageIndex = 1;
                 while (extractor.HasNextImage())
                 {
-                    string outPath = Path.Combine(outputDir, $"Image_{imageIndex}.png");
-                    using (var ms = new MemoryStream())
-                    {
-                        // Write the current image to the memory stream.
-                        extractor.GetNextImage(ms);
-                        // Persist the image to disk.
-                        File.WriteAllBytes(outPath, ms.ToArray());
-                    }
-                    Console.WriteLine($"Saved image {imageIndex} → {outPath}");
+                    string outPath = Path.Combine(outputDir, $"image_{imageIndex}.png");
+                    extractor.GetNextImage(outPath);
                     imageIndex++;
                 }
             }

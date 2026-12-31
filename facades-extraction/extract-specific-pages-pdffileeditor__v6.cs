@@ -1,9 +1,9 @@
-// Extract Specific Pages from PDF with PdfFileEditor
+// Extract Specific Pages from PDF
 //
-// Demonstrates how to extract selected pages (5, 15, 25, 35) from a source PDF and save them as a
-// new document using Aspose.Pdf.Facades.PdfFileEditor.
+// Demonstrates how to extract selected pages (5, 15, 25, 35) from a source PDF using Aspose.Pdf's
+// PdfFileEditor and save them to a new file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,28 +16,28 @@ class Program
         const string sourcePath = "source.pdf";
         const string outputPath = "spaced_pages.pdf";
 
-        // Verify the source file exists
         if (!File.Exists(sourcePath))
         {
             Console.Error.WriteLine($"Source file not found: {sourcePath}");
             return;
         }
 
-        // Pages to extract (1‑based indexing)
-        int[] pagesToExtract = new int[] { 5, 15, 25, 35 };
-
-        // PdfFileEditor does NOT implement IDisposable; do NOT wrap in using
-        PdfFileEditor editor = new PdfFileEditor();
-
         try
         {
-            // Correct argument order: source file, pages array, destination file
+            // PdfFileEditor does not implement IDisposable; instantiate directly.
+            PdfFileEditor editor = new PdfFileEditor();
+
+            // Pages to extract (1‑based indexing).
+            int[] pagesToExtract = new int[] { 5, 15, 25, 35 };
+
+            // Correct argument order: source file, pages array, destination file.
             editor.Extract(sourcePath, pagesToExtract, outputPath);
-            Console.WriteLine($"Pages {string.Join(", ", pagesToExtract)} extracted to '{outputPath}'.");
+
+            Console.WriteLine($"Pages extracted to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during extraction: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

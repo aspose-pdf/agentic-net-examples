@@ -1,9 +1,9 @@
-// Extract Specific Pages from PDF
+// Extract PDF Pages to Stream Using PdfFileEditor
 //
-// Shows how to extract pages 7 through 14 from an existing PDF and save them as a new PDF file
-// using Aspose.Pdf.Facades.PdfFileEditor.
+// Demonstrates how to extract pages 7 through 14 from a PDF using Aspose.Pdf.Facades.PdfFileEditor
+// and save the result to a new PDF stream.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,12 +22,16 @@ class Program
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable, so it is not wrapped in a using block.
-        PdfFileEditor editor = new PdfFileEditor();
+        // Open the source PDF as a stream and create the destination stream
+        using (FileStream sourceStream = File.OpenRead(inputPath))
+        using (FileStream destStream = File.Create(outputPath))
+        {
+            // PdfFileEditor does NOT implement IDisposable, so we just instantiate it
+            PdfFileEditor editor = new PdfFileEditor();
 
-        // Correct overload: Extract(string sourcePdfPath, int startPage, int endPage, string outputPdfPath)
-        // Extract pages 7 through 14 (inclusive) and save to the specified output file.
-        editor.Extract(inputPath, 7, 14, outputPath);
+            // Extract pages 7 through 14 (inclusive) from the source stream into the destination stream
+            editor.Extract(sourceStream, 7, 14, destStream);
+        }
 
         Console.WriteLine($"Pages 7‑14 extracted to '{outputPath}'.");
     }

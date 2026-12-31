@@ -1,9 +1,9 @@
-// Extract Specific Pages from PDF using PdfFileEditor
+// Extract Specific Pages from PDF
 //
-// Demonstrates how to extract selected pages (1, 11, 21, 31) from an existing PDF and save them as
-// a new document using Aspose.Pdf.Facades.PdfFileEditor.
+// Demonstrates how to extract selected pages (1, 11, 21, 31) from a PDF using Aspose.Pdf's
+// PdfFileEditor and save them as a new document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,27 +15,30 @@ class Program
     {
         const string inputPath  = "input.pdf";
         const string outputPath = "quarterly_pages.pdf";
-        int[] pagesToExtract = new int[] { 1, 11, 21, 31 };
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPath}");
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable; instantiate directly.
-        PdfFileEditor editor = new PdfFileEditor();
-
         try
         {
-            // Extract the specified pages and save to a new PDF.
-            // NOTE: The correct overload order is (sourcePath, pagesArray, outputPath).
+            // PdfFileEditor does NOT implement IDisposable – do NOT use a using block
+            PdfFileEditor editor = new PdfFileEditor();
+
+            // Pages to extract (1‑based indexing as required by Aspose.Pdf)
+            int[] pagesToExtract = new int[] { 1, 11, 21, 31 };
+
+            // Extract the specified pages and save to the output file
             editor.Extract(inputPath, pagesToExtract, outputPath);
-            Console.WriteLine($"Pages extracted successfully to '{outputPath}'.");
+
+            Console.WriteLine($"Extracted pages saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Extraction failed: {ex.Message}");
+            Console.Error.WriteLine($"Error during extraction: {ex.Message}");
         }
     }
 }

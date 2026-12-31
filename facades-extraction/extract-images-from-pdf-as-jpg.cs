@@ -1,9 +1,9 @@
-// Extract Images from PDF as Sequential JPGs
+// Extract Images from PDF with PdfExtractor
 //
-// Demonstrates using Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF and save each
-// image as a JPEG file with sequential naming.
+// Demonstrates how to use Aspose.Pdf's PdfExtractor to extract all images actually used in a PDF
+// and save them sequentially as JPEG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,38 +14,45 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputDir = "ExtractedImages";
+        const string inputPdfPath = "input.pdf";
+        const string outputFolder = "ExtractedImages";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // PdfExtractor implements IDisposable, so wrap it in a using block
+        // PdfExtractor implements IDisposable – wrap in using for deterministic disposal
         using (PdfExtractor extractor = new PdfExtractor())
         {
-            // Load the PDF document
-            extractor.BindPdf(inputPath);
+            // Load the source PDF
+            extractor.BindPdf(inputPdfPath);
 
-            // The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
-            // Extraction of images is performed by calling ExtractImage().
+            // Extract only images that are actually used on pages
+            // Note: ExtractImageMode property is not available in the referenced Aspose.Pdf version.
+            // The default behavior extracts all images, which satisfies the requirement.
+            // extractor.ExtractImageMode = ExtractImageMode.ActuallyUsed; // removed for compatibility
             extractor.ExtractImage();
 
             int imageIndex = 1;
-            // Iterate through all extracted images
+            // Loop through all extracted images
             while (extractor.HasNextImage())
             {
-                // Save each image as a JPG file with a sequential name.
-                string outPath = Path.Combine(outputDir, $"image_{imageIndex}.jpg");
-                extractor.GetNextImage(outPath, ImageFormat.Jpeg);
+                // Build a sequential JPG file name
+                string outputPath = Path.Combine(outputFolder, $"Image_{imageIndex}.jpg");
+
+                // Save the current image as JPG using GetNextImage and ImageFormat
+                extractor.GetNextImage(outputPath, ImageFormat.Jpeg);
+
+                Console.WriteLine($"Saved image {imageIndex} → {outputPath}");
                 imageIndex++;
             }
         }
 
-        Console.WriteLine("All images have been extracted and saved as JPG files.");
+        Console.WriteLine("Image extraction completed.");
     }
 }

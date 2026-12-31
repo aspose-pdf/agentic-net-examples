@@ -1,14 +1,15 @@
-// Detect Text and Images in PDF and Save Results to CSV
+// Detect Text and Images in PDF and Export Results to CSV
 //
-// The example loads a PDF, uses Aspose.Pdf.Facades.PdfExtractor to determine whether the document
-// contains any text and/or images, and writes the detection results to a CSV file.
+// Loads a PDF, checks each page for the presence of text fragments and images, and writes the
+// results (page number, has text, has image) to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
-using Aspose.Pdf.Facades;
+using System.Linq;
+using Aspose.Pdf;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -23,53 +24,36 @@ class Program
             return;
         }
 
-        bool containsText = false;
-        bool containsImages = false;
+        // Load the PDF document using the high‑level Aspose.Pdf API.
+        var pdfDocument = new Document(inputPdfPath);
+        int pageCount = pdfDocument.Pages.Count;
 
-        // Use PdfExtractor to analyze the PDF
-        using (PdfExtractor extractor = new PdfExtractor())
+        using (var csvWriter = new StreamWriter(outputCsvPath))
         {
-            extractor.BindPdf(inputPdfPath);
+            // Write CSV header.
+            csvWriter.WriteLine("PageNumber,HasText,HasImage");
 
-            // ----- Text detection -----
-            extractor.ExtractText();
-            string extractedText;
-            using (MemoryStream textStream = new MemoryStream())
+            // Iterate through each page and check for text and images.
+            for (int pageNumber = 1; pageNumber <= pageCount; pageNumber++)
             {
-                // GetText writes the extracted text into the provided stream
-                extractor.GetText(textStream);
-                extractedText = Encoding.UTF8.GetString(textStream.ToArray());
-            }
-            containsText = !string.IsNullOrWhiteSpace(extractedText);
+                var page = pdfDocument.Pages[pageNumber];
 
-            // ----- Image detection -----
-            extractor.ExtractImage();
-            int imageCount = 0;
-            while (extractor.HasNextImage())
-            {
-                // Retrieve each image into a memory stream just to advance the iterator
-                using (MemoryStream imgStream = new MemoryStream())
-                {
-                    extractor.GetNextImage(imgStream);
-                }
-                imageCount++;
+                // ----- Text detection -----
+                // A page may contain many different paragraph types; we look for any TextFragment
+                // that holds non‑empty text.
+                bool hasText = page.Paragraphs
+                                   .OfType<TextFragment>()
+                                   .Any(tf => !string.IsNullOrWhiteSpace(tf.Text));
+
+                // ----- Image detection -----
+                // Images are stored in the page resources collection.
+                bool hasImage = page.Resources.Images.Count > 0;
+
+                // Write result for the current page.
+                csvWriter.WriteLine($"{pageNumber},{hasText},{hasImage}");
             }
-            containsImages = imageCount > 0;
         }
 
-        // Write the detection results to a CSV file
-        try
-        {
-            using (StreamWriter writer = new StreamWriter(outputCsvPath, false))
-            {
-                writer.WriteLine("ContainsText,ContainsImages");
-                writer.WriteLine($"{containsText},{containsImages}");
-            }
-            Console.WriteLine($"Detection results saved to '{outputCsvPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error writing CSV: {ex.Message}");
-        }
+        Console.WriteLine($"Extraction completed. CSV saved to '{outputCsvPath}'.");
     }
 }

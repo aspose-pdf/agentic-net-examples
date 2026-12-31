@@ -1,14 +1,13 @@
 // Extract Text and Images from PDF using PdfExtractor
 //
-// Demonstrates loading a PDF, extracting its text and all images with
-// Aspose.Pdf.Facades.PdfExtractor, and writing the results and a summary file to disk.
+// Demonstrates loading a PDF with Aspose.Pdf.Facades.PdfExtractor, extracting all text to a .txt
+// file and saving each embedded image as separate PNG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
-using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -16,75 +15,56 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputFolder = "ExtractionResult";
-        // These cannot be const because they are computed at runtime
-        string textOutput = Path.Combine(outputFolder, "text.txt");
-        string summaryFile = Path.Combine(outputFolder, "summary.txt");
+        const string outputText = "extracted.txt";
+        const string imagesFolder = "Images";
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        // Ensure the images output directory exists
+        Directory.CreateDirectory(imagesFolder);
 
-        try
+        // PdfExtractor implements IDisposable, so wrap it in a using block
+        using (PdfExtractor extractor = new PdfExtractor())
         {
-            using (PdfExtractor extractor = new PdfExtractor())
+            // Load the PDF document
+            extractor.BindPdf(inputPdf);
+
+            // ----------- Extract Text -----------
+            extractor.ExtractText();
+            string extractedText;
+            using (MemoryStream textStream = new MemoryStream())
             {
-                // Load the PDF document
-                extractor.BindPdf(inputPdf);
-
-                // ----------- Extract Text -----------
-                extractor.ExtractText(); // populate internal text buffer
-                string extractedText;
-                using (MemoryStream textStream = new MemoryStream())
+                // GetText writes the extracted text into the provided stream
+                extractor.GetText(textStream);
+                textStream.Position = 0;
+                using (StreamReader reader = new StreamReader(textStream, Encoding.UTF8))
                 {
-                    // GetText writes the extracted text into the provided stream
-                    extractor.GetText(textStream);
-                    textStream.Position = 0;
-                    using (StreamReader reader = new StreamReader(textStream, Encoding.UTF8))
-                    {
-                        extractedText = reader.ReadToEnd();
-                    }
-                }
-                File.WriteAllText(textOutput, extractedText);
-
-                // ----------- Extract Images -----------
-                // The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
-                // Image extraction is performed by calling ExtractImage() which extracts all images by default.
-                extractor.ExtractImage();
-                int imageCount = 0;
-                while (extractor.HasNextImage())
-                {
-                    imageCount++;
-                    string imagePath = Path.Combine(outputFolder, $"image_{imageCount}.png");
-                    // Save the next image to the specified path using PNG format
-                    extractor.GetNextImage(imagePath, ImageFormat.Png);
-                }
-
-                // ----------- Write Summary -----------
-                using (StreamWriter sw = new StreamWriter(summaryFile))
-                {
-                    sw.WriteLine($"Extracted from: {inputPdf}");
-                    sw.WriteLine($"Text length: {extractedText.Length}");
-                    sw.WriteLine($"Images extracted: {imageCount}");
-                    sw.WriteLine($"Text file: {textOutput}");
-                    sw.WriteLine("Image files:");
-                    for (int i = 1; i <= imageCount; i++)
-                    {
-                        sw.WriteLine($"  image_{i}.png");
-                    }
+                    extractedText = reader.ReadToEnd();
                 }
             }
+            // Write the extracted text to a file
+            File.WriteAllText(outputText, extractedText);
 
-            Console.WriteLine($"Extraction completed. Results are in '{outputFolder}'.");
+            // ----------- Extract Images -----------
+            extractor.ExtractImage();
+            int imageIndex = 1;
+            while (extractor.HasNextImage())
+            {
+                string imagePath = Path.Combine(imagesFolder, $"Image_{imageIndex}.png");
+                using (FileStream imgStream = new FileStream(imagePath, FileMode.Create, FileAccess.Write))
+                {
+                    // GetNextImage writes the current image into the provided stream
+                    extractor.GetNextImage(imgStream);
+                }
+                imageIndex++;
+            }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Text extraction completed: {outputText}");
+        Console.WriteLine($"Image extraction completed: {imagesFolder}");
     }
 }

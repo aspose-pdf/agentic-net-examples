@@ -1,9 +1,9 @@
-// Extract Page Range from PDF Using Streams
+// Extract Page Range 5-10 from PDF
 //
-// Shows how to extract pages 5‑10 from a PDF file with Aspose.Pdf.Facades.PdfFileEditor using the
-// stream‑based Extract overload and save the result to a new PDF stream.
+// Demonstrates how to extract pages 5 through 10 from a PDF file using
+// Aspose.Pdf.Facades.PdfFileEditor and save the result to a new PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,27 +13,22 @@ class Program
 {
     static void Main()
     {
-        // Path to the source PDF file
-        const string sourcePdfPath = "source.pdf";
-        // Path for the extracted page range
-        const string outputPdfPath = "stream_range5_10.pdf";
+        const string inputPath  = "input.pdf";          // source PDF file
+        const string outputPath = "stream_range5_10.pdf"; // destination file for pages 5‑10
 
-        // Verify the source file exists
-        if (!File.Exists(sourcePdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {sourcePdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Use the stream‑based overload of PdfFileEditor.Extract
-        using (FileStream input = File.OpenRead(sourcePdfPath))
-        using (FileStream output = File.Create(outputPdfPath))
-        {
-            PdfFileEditor editor = new PdfFileEditor();
-            // Correct overload: (Stream input, int startPage, int endPage, Stream output)
-            editor.Extract(input, 5, 10, output);
-        }
+        // PdfFileEditor does NOT implement IDisposable – no using block needed
+        PdfFileEditor editor = new PdfFileEditor();
 
-        Console.WriteLine($"Pages 5‑10 have been extracted to '{outputPdfPath}'.");
+        // Extract pages 5 through 10 using the overload:
+        // Extract(string sourcePath, int startPage, int endPage, string outputPath)
+        editor.Extract(inputPath, 5, 10, outputPath);
+
+        Console.WriteLine($"Pages 5‑10 extracted to '{outputPath}'.");
     }
 }

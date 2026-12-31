@@ -1,9 +1,9 @@
 // Extract Full Text from PDF using PdfExtractor
 //
-// Shows how to bind a PDF file to Aspose.Pdf.Facades.PdfExtractor, extract all document text, and
-// save it as a UTF‑8 text file.
+// Demonstrates how to bind a PDF file to a PdfExtractor, extract all textual content, and save it
+// to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,40 +14,42 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "FullText.txt";
+        const string pdfPath = "input.pdf";
+        const string txtPath = "FullText.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // PdfExtractor implements IDisposable, so wrap it in a using block
-        using (PdfExtractor extractor = new PdfExtractor())
+        try
         {
-            // Bind the PDF document to the extractor
-            extractor.BindPdf(inputPdf);
+            // Create the extractor and bind the PDF file
+            var extractor = new PdfExtractor();
+            extractor.BindPdf(pdfPath);
 
             // Extract all text from the document
             extractor.ExtractText();
 
-            // GetText has no parameter‑less overload – write the text to a stream
-            string text;
-            using (MemoryStream ms = new MemoryStream())
+            // Get the extracted text via a stream (GetText has no parameter‑less overload)
+            string fullText;
+            using (var ms = new MemoryStream())
             {
-                extractor.GetText(ms); // writes extracted text into the stream
+                extractor.GetText(ms); // writes text into the stream
                 ms.Position = 0;       // rewind for reading
-                using (StreamReader reader = new StreamReader(ms, Encoding.UTF8))
-                {
-                    text = reader.ReadToEnd();
-                }
+                using var reader = new StreamReader(ms, Encoding.UTF8);
+                fullText = reader.ReadToEnd();
             }
 
-            // Save the extracted text to a file
-            File.WriteAllText(outputTxt, text, Encoding.UTF8);
-        }
+            // Write the text to the output file
+            File.WriteAllText(txtPath, fullText);
 
-        Console.WriteLine($"Full document text extracted to '{outputTxt}'.");
+            Console.WriteLine($"Text extracted to '{txtPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during extraction: {ex.Message}");
+        }
     }
 }

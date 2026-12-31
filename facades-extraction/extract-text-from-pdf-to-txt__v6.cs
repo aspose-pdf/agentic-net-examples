@@ -1,13 +1,12 @@
 // Extract Text from PDF to TXT using PdfExtractor
 //
-// Shows how to load a PDF with Aspose.Pdf.Facades.PdfExtractor, extract its text using UTF‑8
-// encoding, and write the extracted content to a .txt file.
+// Demonstrates loading a PDF with Aspose.Pdf.Facades.PdfExtractor, extracting its text, and saving
+// the result to a .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -19,35 +18,42 @@ class Program
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         try
         {
-            // PdfExtractor implements IDisposable; wrap it in a using block for deterministic disposal
-            using (var extractor = new PdfExtractor())
+            // PdfExtractor implements IDisposable, so wrap it in a using block
+            using (PdfExtractor extractor = new PdfExtractor())
             {
                 // Load the PDF document
                 extractor.BindPdf(inputPdf);
 
-                // Extract all text using UTF‑8 encoding. This method does NOT write to a file.
-                extractor.ExtractText(Encoding.UTF8);
+                // Extract text from the entire document
+                extractor.ExtractText();
 
-                // Retrieve the extracted text into a memory stream, then write it to a .txt file.
-                using (var ms = new MemoryStream())
+                // Get the extracted text via a stream (GetText has no parameter‑less overload)
+                string text;
+                using (MemoryStream ms = new MemoryStream())
                 {
-                    extractor.GetText(ms); // writes the text into the stream
-                    string text = Encoding.UTF8.GetString(ms.ToArray());
-                    File.WriteAllText(outputTxt, text, Encoding.UTF8);
+                    extractor.GetText(ms); // writes text into the stream
+                    ms.Position = 0;       // rewind for reading
+                    using (StreamReader reader = new StreamReader(ms))
+                    {
+                        text = reader.ReadToEnd();
+                    }
                 }
+
+                // Write the text to a .txt file
+                File.WriteAllText(outputTxt, text);
             }
 
             Console.WriteLine($"Text successfully extracted to '{outputTxt}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Extraction failed: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

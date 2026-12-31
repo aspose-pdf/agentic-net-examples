@@ -1,54 +1,61 @@
-// Extract Images from PDF using PdfExtractor
+// Extract Images from PDF with PdfExtractor
 //
-// Demonstrates how to load a PDF file, extract all embedded images with Aspose.Pdf's PdfExtractor,
-// and save each image as a PNG file to a designated folder.
+// Demonstrates how to load a PDF file, extract all embedded images using Aspose.Pdf's PdfExtractor,
+// and save each image to a designated folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputFolder = "ImagesExtracted";
+        const string pdfPath = "input.pdf";
+        const string outputDir = "ImagesExtracted";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        // Create the output folder if it does not exist
+        Directory.CreateDirectory(outputDir);
 
-        // PdfExtractor implements IDisposable, so wrap it in a using block
-        using (PdfExtractor extractor = new PdfExtractor())
+        try
         {
-            // Bind the source PDF file
-            extractor.BindPdf(inputPdf);
-
-            // Optional: extract images defined in resources as well
-            // extractor.ExtractImageMode = ExtractImageMode.DefinedInResources;
-
-            // Extract all images from the PDF
-            extractor.ExtractImage();
-
-            int imageIndex = 1;
-            while (extractor.HasNextImage())
+            // PdfExtractor implements IDisposable, so wrap it in a using block
+            using (PdfExtractor extractor = new PdfExtractor())
             {
-                string imagePath = Path.Combine(outputFolder, $"image_{imageIndex}.png");
-                // Save the next image to the file system (PNG format)
-                extractor.GetNextImage(imagePath, ImageFormat.Png);
-                Console.WriteLine($"Saved image {imageIndex} to '{imagePath}'.");
-                imageIndex++;
+                // Load the PDF document
+                extractor.BindPdf(pdfPath);
+
+                // Extract all images from the document
+                extractor.ExtractImage();
+
+                int imageIndex = 1;
+                // Iterate through each extracted image
+                while (extractor.HasNextImage())
+                {
+                    string imagePath = Path.Combine(outputDir, $"Image_{imageIndex}.png");
+                    // Save the current image to the specified file
+                    extractor.GetNextImage(imagePath);
+                    Console.WriteLine($"Saved image {imageIndex} to {imagePath}");
+                    imageIndex++;
+                }
+
+                if (imageIndex == 1)
+                {
+                    Console.WriteLine("No images were found in the PDF.");
+                }
             }
         }
-
-        Console.WriteLine("Image extraction completed.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error extracting images: {ex.Message}");
+        }
     }
 }

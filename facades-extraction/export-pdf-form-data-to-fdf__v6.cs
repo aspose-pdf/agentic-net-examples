@@ -3,7 +3,7 @@
 // Demonstrates how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form and export the
 // form data to an FDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,19 +22,26 @@ class Program
             return;
         }
 
-        // Form implements IDisposable; wrap in using for deterministic disposal
-        using (Form form = new Form())
+        try
         {
-            // Bind the PDF that contains the form fields
-            form.BindPdf(pdfPath);
-
-            // Export the form data to an FDF file – ExportFdf expects a Stream, not a file path
-            using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Create, FileAccess.Write))
+            // Form implements IDisposable, so wrap it in a using block
+            using (Form form = new Form())
             {
-                form.ExportFdf(fdfStream);
-            }
-        }
+                // Bind the source PDF containing the form fields
+                form.BindPdf(pdfPath);
 
-        Console.WriteLine($"FDF exported to '{fdfPath}'.");
+                // Export the form data to an FDF file – ExportFdf expects a Stream
+                using (FileStream fdfStream = File.Create(fdfPath))
+                {
+                    form.ExportFdf(fdfStream);
+                }
+            }
+
+            Console.WriteLine($"FDF exported successfully to '{fdfPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

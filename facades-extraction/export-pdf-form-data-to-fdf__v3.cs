@@ -1,9 +1,9 @@
-// Export PDF Form Data to FDF using Aspose.Pdf Form Facade
+// Export PDF Form Data to FDF using Aspose.Pdf.Facades.Form
 //
-// Demonstrates how to bind an interactive PDF form with Aspose.Pdf.Facades.Form and export its data
-// to an FDF file.
+// Demonstrates how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form and export the
+// form data to an FDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,25 +18,26 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {pdfPath}");
             return;
         }
 
         try
         {
-            // Form facade does not implement IDisposable in older versions, so we instantiate it directly.
-            Form form = new Form();
-
-            // Bind the PDF that contains the interactive form.
-            form.BindPdf(pdfPath);
-
-            // Export the form data to an FDF file. ExportFdf expects a Stream, not a file path.
-            using (FileStream fdfStream = File.Create(fdfPath))
+            // Form implements IDisposable, so wrap it in a using block.
+            using (Form form = new Form())
             {
-                form.ExportFdf(fdfStream);
+                // Bind the PDF that contains the form fields.
+                form.BindPdf(pdfPath);
+
+                // Export the form data to an FDF file. ExportFdf expects a Stream, not a file path.
+                using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Create, FileAccess.Write))
+                {
+                    form.ExportFdf(fdfStream);
+                }
             }
 
-            Console.WriteLine($"FDF exported to '{fdfPath}'.");
+            Console.WriteLine($"FDF file generated: {fdfPath}");
         }
         catch (Exception ex)
         {

@@ -1,12 +1,13 @@
-// Extract FreeText Annotations from PDF
+// Extract FreeText Annotations to Text File
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through all pages, locate FreeText annotations,
-// and write their text contents to a .txt file.
+// Loads a PDF, iterates through all pages to collect the contents of FreeText annotations, and
+// writes the collected text to a .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -14,35 +15,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "FreeText.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "FreeText.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document (the Facades PdfExtractor does not expose annotation APIs)
-        Document pdfDocument = new Document(inputPath);
+        // Load the PDF document.
+        Document pdfDocument = new Document(inputPdf);
 
-        using (StreamWriter writer = new StreamWriter(outputPath, false))
+        StringBuilder freeTextContents = new StringBuilder();
+
+        // Iterate through all pages and collect FreeText annotation contents.
+        foreach (Page page in pdfDocument.Pages)
         {
-            // Iterate through all pages and their annotations
-            foreach (Page page in pdfDocument.Pages)
+            foreach (Annotation annotation in page.Annotations)
             {
-                foreach (Annotation annotation in page.Annotations)
+                if (annotation is FreeTextAnnotation freeText && !string.IsNullOrEmpty(freeText.Contents))
                 {
-                    if (annotation is FreeTextAnnotation freeText)
-                    {
-                        // The visible text of a FreeText annotation is stored in the Contents property
-                        string text = freeText.Contents ?? string.Empty;
-                        writer.WriteLine(text);
-                    }
+                    freeTextContents.AppendLine(freeText.Contents);
                 }
             }
         }
 
-        Console.WriteLine($"FreeText annotation contents saved to '{outputPath}'.");
+        // Write the collected FreeText annotation contents to the output file.
+        File.WriteAllText(outputTxt, freeTextContents.ToString());
+
+        Console.WriteLine($"FreeText annotation contents saved to '{outputTxt}'.");
     }
 }

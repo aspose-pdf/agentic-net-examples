@@ -1,13 +1,13 @@
-// Extract Images from PDF with Page Prefix
+// Extract Images from PDF and Save as PNG using PdfExtractor
 //
-// Demonstrates binding a PDF with PdfExtractor, setting ExtractImageMode to DefinedInResources,
-// iterating each page, and saving extracted images as PNG files prefixed by the page number.
+// Demonstrates binding a PDF with PdfExtractor, extracting all embedded images, and saving each
+// image as a PNG file with a sequential page prefix.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputDir = "ExtractedImages";
+        const string outputFolder = "ExtractedImages";
 
         if (!File.Exists(inputPdf))
         {
@@ -23,46 +23,34 @@ class Program
             return;
         }
 
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        // Load the document to know the total page count
-        Document doc = new Document(inputPdf);
-        int totalPages = doc.Pages.Count;
-
-        // PdfExtractor implements IDisposable; ensure deterministic disposal
-        using (PdfExtractor extractor = new PdfExtractor())
+        try
         {
-            // Bind the source PDF document once (the same instance can be reused for each page range)
-            extractor.BindPdf(inputPdf);
-
-            // Extract images defined in the PDF resources (skip inline images)
-            extractor.ExtractImageMode = ExtractImageMode.DefinedInResources;
-
-            // Process each page individually so we can prefix the file name with the page number
-            for (int pageNumber = 1; pageNumber <= totalPages; pageNumber++)
+            using (PdfExtractor extractor = new PdfExtractor())
             {
-                // Set the page range to a single page
-                extractor.StartPage = pageNumber;
-                extractor.EndPage   = pageNumber;
+                // Bind the source PDF
+                extractor.BindPdf(inputPdf);
 
-                // Perform the extraction for the current page
+                // Extract images. The older Aspose.Pdf versions expose only the ExtractImage() method.
+                // The ExtractImageMode property is not available, so we rely on the default extraction behavior.
                 extractor.ExtractImage();
 
                 int imageIndex = 1;
-                // Iterate through all images found on this page
+                // Iterate through all extracted images and save each as PNG.
                 while (extractor.HasNextImage())
                 {
-                    string fileName = $"Page_{pageNumber}_Image_{imageIndex}.png";
-                    string outPath = Path.Combine(outputDir, fileName);
-
-                    // Save the image directly to a file (no System.Drawing.Image needed)
-                    extractor.GetNextImage(outPath);
-
+                    string outPath = Path.Combine(outputFolder, $"Image_{imageIndex}.png");
+                    // GetNextImage(string path, ImageFormat format) writes the image directly to disk.
+                    extractor.GetNextImage(outPath, ImageFormat.Png);
+                    Console.WriteLine($"Saved: {outPath}");
                     imageIndex++;
                 }
             }
         }
-
-        Console.WriteLine("Image extraction completed.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

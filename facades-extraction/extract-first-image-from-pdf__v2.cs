@@ -1,54 +1,49 @@
-// Extract First Image from PDF using PdfExtractor
+// Extract First Image from PDF and Save as PNG
 //
-// Demonstrates how to load a PDF, extract the first image on the first page with Aspose.Pdf's
-// PdfExtractor, and save it as a PNG file.
+// Demonstrates loading a PDF with PdfExtractor, extracting images, and saving the first image as a
+// PNG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using System.Drawing.Imaging;
+using System.Drawing.Imaging; // ImageFormat.Png, etc.
 
 class Program
 {
     static void Main()
     {
         const string pdfPath = "input.pdf";
-        const string imagePath = "FirstImage.png";
+        const string outputImagePath = "FirstImage.png";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Use PdfExtractor to extract images. The modern API provides HasNextImage() and GetNextImage()
-        // instead of the removed GetImageCount() / GetImage() methods.
+        // PdfExtractor implements IDisposable, so wrap it in a using block
         using (PdfExtractor extractor = new PdfExtractor())
         {
-            // Bind the PDF document.
+            // Bind the source PDF
             extractor.BindPdf(pdfPath);
 
-            // (Optional) Restrict extraction to the first page only.
-            extractor.StartPage = 1;
-            extractor.EndPage   = 1;
-
-            // Extract images from the bound PDF.
+            // The ExtractImageMode property does not exist in the referenced Aspose.Pdf version.
+            // Image extraction is performed by calling ExtractImage(), which extracts all images by default.
             extractor.ExtractImage();
 
-            // Check if any image was found.
+            // Verify that at least one image was found
             if (!extractor.HasNextImage())
             {
                 Console.WriteLine("No images found in the PDF.");
                 return;
             }
 
-            // Save the first extracted image as PNG.
-            // GetNextImage can write directly to a file and accepts an ImageFormat.
-            extractor.GetNextImage(imagePath, ImageFormat.Png);
+            // Save the first image as PNG
+            extractor.GetNextImage(outputImagePath, ImageFormat.Png);
         }
 
-        Console.WriteLine($"First image extracted and saved to '{imagePath}'.");
+        Console.WriteLine($"First image saved to '{outputImagePath}'.");
     }
 }

@@ -1,82 +1,42 @@
-// Extract Specific Pages from PDF Stream
+// Extract Specific Pages from PDF to Stream
 //
-// Shows how to read a PDF from a stream, keep only pages 3, 8, and 12, and save the result to a new
-// PDF using Aspose.Pdf's PdfFileEditor.
+// Shows how to extract pages 3, 8, and 12 from a PDF using Aspose.Pdf.Facades.PdfFileEditor and
+// write the result to a new PDF stream.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Collections.Generic;
-using System.Linq;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        // Path to the output PDF that will contain only pages 3, 8 and 12
-        const string outputPath = "stream_specific.pdf";
+        const string inputPath  = "input.pdf";          // source PDF file
+        const string outputPath = "stream_specific.pdf"; // destination PDF file
 
-        // Example: obtain the source PDF as a stream (could be from a file, network, etc.)
-        // Here we simply read an existing file into a MemoryStream for demonstration.
-        const string sourcePdfFile = "input.pdf";
-        if (!File.Exists(sourcePdfFile))
+        // Verify the source file exists
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {sourcePdfFile}");
+            Console.Error.WriteLine($"Source file not found: {inputPath}");
             return;
         }
 
-        using (FileStream sourceFileStream = File.OpenRead(sourcePdfFile))
-        using (MemoryStream pdfStream = new MemoryStream())
+        // Pages to extract – Aspose.Pdf uses 1‑based page numbers
+        int[] pagesToExtract = new int[] { 3, 8, 12 };
+
+        // Open the source PDF as a read‑only stream and the target as a write stream
+        using (FileStream inputStream  = File.OpenRead(inputPath))
+        using (FileStream outputStream = File.Create(outputPath))
         {
-            sourceFileStream.CopyTo(pdfStream);
-            pdfStream.Position = 0; // reset to beginning
+            // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly
+            PdfFileEditor editor = new PdfFileEditor();
 
-            // Write the stream to a temporary file because PdfFileEditor works with file paths
-            string tempPath = Path.GetTempFileName();
-            try
-            {
-                File.WriteAllBytes(tempPath, pdfStream.ToArray());
-
-                // Load the temporary PDF with Document to determine total page count
-                using (Document doc = new Document(tempPath))
-                {
-                    int totalPages = doc.Pages.Count;
-
-                    // Pages we want to keep (1‑based indexing)
-                    HashSet<int> pagesToKeep = new HashSet<int> { 3, 8, 12 };
-
-                    // Build a list of pages to delete (all pages except the ones we keep)
-                    List<int> pagesToDelete = new List<int>();
-                    for (int i = 1; i <= totalPages; i++)
-                    {
-                        if (!pagesToKeep.Contains(i))
-                            pagesToDelete.Add(i);
-                    }
-
-                    // If there are no pages to delete, simply copy the temp file to the output
-                    if (pagesToDelete.Count == 0)
-                    {
-                        File.Copy(tempPath, outputPath, overwrite: true);
-                    }
-                    else
-                    {
-                        // Use PdfFileEditor.Delete(sourcePath, pagesArray, outputPath)
-                        PdfFileEditor editor = new PdfFileEditor();
-                        editor.Delete(tempPath, pagesToDelete.ToArray(), outputPath);
-                    }
-                }
-
-                Console.WriteLine($"Extracted pages saved to '{outputPath}'.");
-            }
-            finally
-            {
-                // Clean up the temporary file
-                if (File.Exists(tempPath))
-                    File.Delete(tempPath);
-            }
+            // Extract the specified pages from the input stream into the output stream
+            editor.Extract(inputStream, pagesToExtract, outputStream);
         }
+
+        Console.WriteLine($"Pages 3, 8, and 12 have been extracted to '{outputPath}'.");
     }
 }

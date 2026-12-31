@@ -1,9 +1,9 @@
-// Export PDF Form Fields to FDF using Aspose.Pdf.Facades
+// Export PDF Form Data to FDF
 //
-// Demonstrates how to bind a PDF containing an interactive form and export its fields to an FDF
-// file using the Aspose.Pdf.Facades.Form class.
+// Shows how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form and export the form
+// data to an FDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,35 +16,26 @@ class Program
         const string pdfPath = "FormH.pdf";
         const string fdfPath = "FormH_form.fdf";
 
+        // Verify input PDF exists
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {pdfPath}");
             return;
         }
 
-        // Form does not implement IDisposable, so we manage its lifetime manually.
-        Form form = new Form();
-        try
+        // Form implements IDisposable, so wrap it in a using block
+        using (Form form = new Form())
         {
-            // Bind the PDF that contains the interactive form.
+            // Bind the PDF that contains the form fields
             form.BindPdf(pdfPath);
 
-            // Export the form fields to an FDF file. ExportFdf expects a Stream, not a file path.
-            using (FileStream fdfStream = File.Create(fdfPath))
+            // Export the form data to an FDF file – ExportFdf expects a Stream
+            using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Create, FileAccess.Write))
             {
                 form.ExportFdf(fdfStream);
             }
+        }
 
-            Console.WriteLine($"FDF file generated: {fdfPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
-        finally
-        {
-            // Release any resources held by the Form object.
-            form.Close();
-        }
+        Console.WriteLine($"FDF file generated: {fdfPath}");
     }
 }

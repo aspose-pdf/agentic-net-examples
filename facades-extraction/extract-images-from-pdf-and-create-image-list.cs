@@ -1,65 +1,68 @@
 // Extract Images from PDF and Generate Image List
 //
 // Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF, save
-// them as PNG files, and record each filename and format in a text list.
+// them as PNG files, and record each filename with its format in a text list.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
+using System.Drawing.Imaging; // for ImageFormat
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string imagesFolder = "Images";
-        const string listFilePath = "ImageList.txt";
+        const string inputPdf   = "input.pdf";
+        const string imagesDir  = "Images";
+        const string listPath   = "ImageList.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output folder exists
-        Directory.CreateDirectory(imagesFolder);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(imagesDir);
 
-        // Use PdfExtractor to extract images
+        // Initialize the PdfExtractor (it implements IDisposable, so we can use a using block)
         using (PdfExtractor extractor = new PdfExtractor())
         {
             // Bind the source PDF
-            extractor.BindPdf(inputPdfPath);
+            extractor.BindPdf(inputPdf);
 
-            // The ExtractImageMode property does not exist in the current Aspose.Pdf.Facades version.
-            // Calling ExtractImage() extracts all images by default.
+            // The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
+            // Image extraction works with the default settings, so we simply call ExtractImage().
             extractor.ExtractImage();
 
-            // Open the list file for writing
-            using (StreamWriter listWriter = new StreamWriter(listFilePath, false))
+            // Prepare the list file
+            using (StreamWriter listWriter = new StreamWriter(listPath, false))
             {
                 int imageIndex = 1;
-                // Iterate through all extracted images
+
+                // Loop through all extracted images
                 while (extractor.HasNextImage())
                 {
-                    // Build a file name – we store everything as PNG for simplicity
+                    // Build a unique filename for each image (using PNG as the output format)
                     string imageFileName = $"image_{imageIndex}.png";
-                    string imagePath = Path.Combine(imagesFolder, imageFileName);
+                    string imagePath = Path.Combine(imagesDir, imageFileName);
 
-                    // Save the current image to disk (PNG format)
+                    // Save the next image – GetNextImage requires an ImageFormat argument
                     extractor.GetNextImage(imagePath, ImageFormat.Png);
 
-                    // Record the file name and format in the list file
-                    listWriter.WriteLine($"{imageFileName} PNG");
+                    // Determine the format from the file extension (PNG in this case)
+                    string format = Path.GetExtension(imagePath).TrimStart('.').ToUpperInvariant();
+
+                    // Write entry to the list file: "filename.ext - FORMAT"
+                    listWriter.WriteLine($"{Path.GetFileName(imagePath)} - {format}");
 
                     imageIndex++;
                 }
             }
         }
 
-        Console.WriteLine($"Images extracted to '{imagesFolder}'.");
-        Console.WriteLine($"Image list written to '{listFilePath}'.");
+        Console.WriteLine($"Image extraction complete. List saved to '{listPath}'.");
     }
 }

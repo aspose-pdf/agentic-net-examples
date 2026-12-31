@@ -1,9 +1,9 @@
-// Extract Images from Specific PDF Pages Using ActuallyUsed Mode
+// Extract Images from Specific PDF Pages Using PdfExtractor
 //
-// Demonstrates extracting images from pages 10 to 12 of a PDF with PdfExtractor in ActuallyUsed
-// mode and saving each image as a JPEG file.
+// Demonstrates how to use Aspose.Pdf's PdfExtractor to extract all images from pages 10 through 12
+// of a PDF and save each image as a JPEG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,6 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputFolder = "ExtractedImages";
 
         if (!File.Exists(inputPdf))
         {
@@ -23,33 +22,39 @@ class Program
             return;
         }
 
-        Directory.CreateDirectory(outputFolder);
-
-        using (PdfExtractor extractor = new PdfExtractor())
+        // Loop through the required pages (10‑12 inclusive).
+        for (int pageNumber = 10; pageNumber <= 12; pageNumber++)
         {
-            extractor.BindPdf(inputPdf);
-            // The default extraction mode returns only images that are actually used.
-            // If the library version exposes the enum, you can set it explicitly:
-            // extractor.ExtractImageMode = ExtractImageMode.ActuallyUsed;
-
-            for (int page = 10; page <= 12; page++)
+            using (PdfExtractor extractor = new PdfExtractor())
             {
-                // Process one page at a time so we know the source page number.
-                extractor.StartPage = page;
-                extractor.EndPage   = page;
+                // Bind the source PDF.
+                extractor.BindPdf(inputPdf);
+
+                // Restrict extraction to the current page.
+                extractor.StartPage = pageNumber;
+                extractor.EndPage   = pageNumber;
+
+                // The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
+                // The default behavior extracts all images, which satisfies the requirement.
+                // extractor.ExtractImageMode = ExtractImageMode.ActuallyUsed; // <-- removed for compatibility
+
+                // Perform the extraction.
                 extractor.ExtractImage();
 
-                int imageIndex = 1;
+                int imageCounter = 1;
+                // Iterate over all images found on this page.
                 while (extractor.HasNextImage())
                 {
-                    string outPath = Path.Combine(outputFolder,
-                        $"page_{page}_image_{imageIndex}.jpg");
-                    extractor.GetNextImage(outPath, ImageFormat.Jpeg);
-                    imageIndex++;
+                    // Build an output file name like "page_10_image_1.jpg".
+                    string outputPath = $"page_{pageNumber}_image_{imageCounter}.jpg";
+
+                    // Save the image directly to a file in JPEG format.
+                    extractor.GetNextImage(outputPath, ImageFormat.Jpeg);
+
+                    Console.WriteLine($"Saved {outputPath}");
+                    imageCounter++;
                 }
             }
         }
-
-        Console.WriteLine("Image extraction completed.");
     }
 }

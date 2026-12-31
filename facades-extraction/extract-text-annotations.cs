@@ -1,13 +1,13 @@
-// Extract Text Annotations from PDF
+// Extract Text Annotations from PDF to Text File
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate through its pages, filter only Text
-// (sticky‑note) annotations, and save their contents to a plain‑text file.
+// Shows how to load a PDF with Aspose.Pdf, iterate through each page, collect only Text (sticky
+// note) annotations, and save their contents to a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Collections.Generic;
+using System.Text;
 using Aspose.Pdf;
 using Aspose.Pdf.Annotations;
 
@@ -15,36 +15,38 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "TextOnly.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "TextOnly.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document.
-        Document doc = new Document(inputPdf);
+        // Load the PDF document
+        Document pdfDocument = new Document(inputPath);
 
-        var textAnnotations = new List<string>();
-
-        // Iterate through all pages (Aspose.Pdf pages are 1‑based).
-        for (int pageNumber = 1; pageNumber <= doc.Pages.Count; pageNumber++)
+        // Collect text from only Text annotations (sticky notes)
+        StringBuilder sb = new StringBuilder();
+        foreach (Page page in pdfDocument.Pages)
         {
-            Page page = doc.Pages[pageNumber];
-            foreach (Annotation annot in page.Annotations)
+            foreach (Annotation annotation in page.Annotations)
             {
-                // Keep only Text (sticky‑note) annotations that have contents.
-                if (annot.AnnotationType == AnnotationType.Text && !string.IsNullOrEmpty(annot.Contents))
+                // Text annotations are represented by the TextAnnotation class
+                if (annotation is TextAnnotation textAnnotation)
                 {
-                    textAnnotations.Add(annot.Contents);
+                    // The Contents property holds the user‑entered text
+                    if (!string.IsNullOrEmpty(textAnnotation.Contents))
+                    {
+                        sb.AppendLine(textAnnotation.Contents);
+                    }
                 }
             }
         }
 
-        // Write the collected annotation texts to a plain‑text file.
-        File.WriteAllLines(outputTxt, textAnnotations);
-        Console.WriteLine($"Extracted {textAnnotations.Count} text annotation(s) to '{outputTxt}'.");
+        // Save the extracted annotation text to a file
+        File.WriteAllText(outputPath, sb.ToString());
+        Console.WriteLine($"Text annotations saved to '{outputPath}'.");
     }
 }
