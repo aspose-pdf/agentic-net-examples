@@ -1,9 +1,9 @@
-// Export PDF Form Data to XML using Aspose.Pdf
+// Export PDF Form Data to XML using Aspose.Pdf.Facades.Form
 //
 // Demonstrates how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form and export the
 // form data to an XML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,31 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "FormC.pdf";
-        const string xmlPath = "FormC_form.xml";
+        const string inputPdf = "FormC.pdf";
+        const string outputXml = "FormC_form.xml";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        try
+        // Use a using‑statement to ensure the Form object is disposed correctly.
+        using (Form form = new Form())
         {
-            // Form implements IDisposable, so use a using block.
-            using (Form form = new Form())
-            {
-                // Bind the PDF that contains the form fields.
-                form.BindPdf(pdfPath);
+            // Bind the PDF that contains the form fields.
+            form.BindPdf(inputPdf);
 
-                // ExportXml expects a Stream, not a file path.
-                using (FileStream xmlStream = File.Create(xmlPath))
-                {
-                    form.ExportXml(xmlStream);
-                }
+            // ExportXml expects a Stream, not a file path.
+            using (FileStream xmlStream = File.Create(outputXml))
+            {
+                form.ExportXml(xmlStream);
             }
 
-            Console.WriteLine($"Form data exported to '{xmlPath}'.");
+            // Explicit Close is optional because Dispose will be called, but kept for clarity.
+            form.Close();
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Form data exported to '{outputXml}'.");
     }
 }

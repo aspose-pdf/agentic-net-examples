@@ -1,14 +1,13 @@
-// Extract PDF Text Per Page and Combine into Single File
+// Extract Per‑Page PDF Text and Combine into One File
 //
-// Shows how to use Aspose.Pdf's PdfExtractor to extract text from each page of a PDF, save each
-// page as a separate .txt file, and then concatenate all pages into one combined text file.
+// Shows how to use Aspose.Pdf.Facades.PdfExtractor to extract text from each PDF page, save each
+// page as a separate .txt file, and then concatenate all pages into a single text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -16,62 +15,71 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputFolder = "PageTexts";
-        const string combinedFile = "CombinedPages.txt";
+        const string outputDir = "PageTexts";
+        const string combinedPath = "CombinedPages.txt";
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the folder for per‑page text files exists
-        Directory.CreateDirectory(outputFolder);
+        // Ensure the directory for per‑page text files exists
+        Directory.CreateDirectory(outputDir);
 
-        // Get total page count using Document (PdfExtractor does not expose PageCount)
-        int totalPages = new Document(inputPdf).Pages.Count;
+        // Get total page count using PdfFileInfo (PdfExtractor has no GetPageCount)
+        int pageCount;
+        using (var info = new PdfFileInfo(inputPdf))
+        {
+            pageCount = info.NumberOfPages;
+        }
 
-        // Extract text per page using PdfExtractor (IDisposable)
+        // Extract text from each page using PdfExtractor
         using (PdfExtractor extractor = new PdfExtractor())
         {
-            extractor.BindPdf(inputPdf);
+            extractor.BindPdf(inputPdf); // Load the PDF
 
-            for (int page = 1; page <= totalPages; page++)
+            for (int i = 1; i <= pageCount; i++)
             {
-                // Set the range to a single page
-                extractor.StartPage = page;
-                extractor.EndPage   = page;
+                // Set the page range to a single page
+                extractor.StartPage = i;
+                extractor.EndPage   = i;
+
+                // Prepare text extraction for the selected page
                 extractor.ExtractText();
 
-                // GetText writes the extracted text to a stream – read it back as a string
+                // Get the extracted text for the current page via a stream (GetText has no parameter‑less overload)
                 string pageText;
-                using (MemoryStream ms = new MemoryStream())
+                using (var ms = new MemoryStream())
                 {
-                    extractor.GetText(ms); // writes text to the stream
-                    pageText = Encoding.UTF8.GetString(ms.ToArray());
+                    extractor.GetText(ms); // write text to the stream
+                    ms.Position = 0;       // rewind
+                    using (var reader = new StreamReader(ms, Encoding.UTF8))
+                    {
+                        pageText = reader.ReadToEnd();
+                    }
                 }
 
-                string pageFile = Path.Combine(outputFolder, $"Page_{page}.txt");
-                File.WriteAllText(pageFile, pageText ?? string.Empty);
+                // Save the page text to an individual file
+                string pageFile = Path.Combine(outputDir, $"Page_{i}.txt");
+                File.WriteAllText(pageFile, pageText);
             }
         }
 
         // Concatenate all per‑page text files into a single file
-        using (StreamWriter writer = new StreamWriter(combinedFile, false))
+        using (StreamWriter writer = new StreamWriter(combinedPath, false))
         {
-            for (int page = 1; page <= totalPages; page++)
+            for (int page = 1; ; page++)
             {
-                string pageFile = Path.Combine(outputFolder, $"Page_{page}.txt");
+                string pageFile = Path.Combine(outputDir, $"Page_{page}.txt");
                 if (!File.Exists(pageFile))
-                    continue; // safety, should not happen
+                    break; // No more page files
 
                 string content = File.ReadAllText(pageFile);
                 writer.WriteLine(content);
-                // Optional separator between pages
-                writer.WriteLine($"\n--- End of Page {page} ---\n");
             }
         }
 
-        Console.WriteLine($"All pages extracted and combined into '{combinedFile}'.");
+        Console.WriteLine($"Combined text saved to '{combinedPath}'.");
     }
 }

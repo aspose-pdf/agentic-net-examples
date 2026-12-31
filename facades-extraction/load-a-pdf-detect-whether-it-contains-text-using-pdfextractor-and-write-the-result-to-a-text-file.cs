@@ -1,6 +1,9 @@
-// Load A Pdf Detect Whether It Contains Text Using Pdfextractor And Write The Result To A Text File
+// Detect Text Presence in PDF Using PdfExtractor
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Loads a PDF, extracts its text with Aspose.Pdf.Facades.PdfExtractor, determines if any text
+// exists, and writes the result to a text file.
+//
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,29 +19,39 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // PdfExtractor works directly with a file path; no Document object is needed.
-        var extractor = new PdfExtractor();
-        extractor.BindPdf(inputPdfPath);
-        extractor.ExtractText();
-
-        // GetText has no parameter‑less overload. Provide a stream, then read the text.
-        string extractedText;
-        using (var ms = new MemoryStream())
+        // PdfExtractor implements IDisposable, so wrap it in a using block.
+        using (PdfExtractor extractor = new PdfExtractor())
         {
-            extractor.GetText(ms); // writes extracted text into the stream
-            ms.Position = 0;       // rewind for reading
-            using var reader = new StreamReader(ms, Encoding.UTF8);
-            extractedText = reader.ReadToEnd();
+            // Bind the PDF document to the extractor.
+            extractor.BindPdf(inputPdfPath);
+
+            // Extract text from the document.
+            extractor.ExtractText();
+
+            // Get the extracted text via a stream (GetText has no parameter‑less overload).
+            string extractedText;
+            using (MemoryStream textStream = new MemoryStream())
+            {
+                extractor.GetText(textStream); // write text to the stream
+                textStream.Position = 0;       // rewind for reading
+                using (StreamReader reader = new StreamReader(textStream, Encoding.UTF8))
+                {
+                    extractedText = reader.ReadToEnd();
+                }
+            }
+
+            // Determine whether any text was found.
+            bool containsText = !string.IsNullOrWhiteSpace(extractedText);
+
+            // Write the result to a text file.
+            string result = $"Contains text: {(containsText ? "Yes" : "No")}";
+            File.WriteAllText(outputTxtPath, result);
+
+            Console.WriteLine($"Analysis complete. Result written to '{outputTxtPath}'.");
         }
-
-        bool containsText = !string.IsNullOrWhiteSpace(extractedText);
-        string resultLine = $"Contains text: {(containsText ? "Yes" : "No")}";
-        File.WriteAllText(outputTxtPath, resultLine);
-
-        Console.WriteLine($"Analysis complete. Result written to '{outputTxtPath}'.");
     }
 }

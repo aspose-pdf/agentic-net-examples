@@ -1,9 +1,9 @@
 // Extract Specific Pages from PDF using PdfFileEditor
 //
 // Demonstrates how to extract pages 13, 26, and 39 from a PDF by loading it into a memory stream
-// and using Aspose.Pdf.Facades.PdfFileEditor.Extract to write the result to a new file.
+// and using Aspose.Pdf.Facades.PdfFileEditor to write the selected pages to a new file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,8 +13,8 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";          // source PDF file
-        const string outputPath = "odd_multiple.pdf"; // result file
+        const string inputPath = "input.pdf";
+        const string outputPath = "odd_multiple.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -22,26 +22,22 @@ class Program
             return;
         }
 
-        // Load the source PDF into a memory stream
-        using (FileStream inputFile = File.OpenRead(inputPath))
-        using (MemoryStream sourceStream = new MemoryStream())
-        {
-            inputFile.CopyTo(sourceStream);
-            sourceStream.Position = 0; // reset to beginning
+        // Load the source PDF into a memory stream.
+        using var sourceStream = new MemoryStream(File.ReadAllBytes(inputPath));
+        // Destination stream will receive the extracted pages.
+        using var destStream = new MemoryStream();
 
-            // Prepare the output stream where the extracted pages will be written
-            using (FileStream outputFile = File.Create(outputPath))
-            {
-                // Aspose.Pdf uses 1‑based page numbers
-                int[] pagesToExtract = new int[] { 13, 26, 39 };
+        // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly.
+        PdfFileEditor editor = new PdfFileEditor();
 
-                // PdfFileEditor does NOT implement IDisposable; instantiate directly
-                PdfFileEditor editor = new PdfFileEditor();
+        // Pages are 1‑based in Aspose.Pdf.
+        int[] pagesToExtract = new[] { 13, 26, 39 };
 
-                // Correct overload: Extract(Stream input, int[] pages, Stream output)
-                editor.Extract(sourceStream, pagesToExtract, outputFile);
-            }
-        }
+        // Use the overload that works with streams: Extract(Stream source, int[] pages, Stream destination).
+        editor.Extract(sourceStream, pagesToExtract, destStream);
+
+        // Write the extracted pages to the output file.
+        File.WriteAllBytes(outputPath, destStream.ToArray());
 
         Console.WriteLine($"Pages 13, 26, 39 have been extracted to '{outputPath}'.");
     }

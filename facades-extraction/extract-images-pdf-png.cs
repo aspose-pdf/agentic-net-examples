@@ -1,55 +1,54 @@
-// Extract Images from PDF as PNG using PdfExtractor
+// Extract Images from PDF and Save as PNG
 //
-// Demonstrates how to use Aspose.Pdf's PdfExtractor to extract all images from a PDF and save them
-// as PNG files.
+// Demonstrates how to use Aspose.Pdf's PdfExtractor to extract all images defined in a PDF's
+// resources and save each image as a PNG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging; // ImageFormat.Png
 using Aspose.Pdf.Facades;
-using System.Drawing.Imaging;
+using Aspose.Pdf; // ExtractImageMode enum
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string outputDir = "ExtractedImages";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
-        // PdfExtractor implements IDisposable – use a using block for deterministic cleanup
+        // PdfExtractor implements IDisposable, so wrap it in a using block
         using (PdfExtractor extractor = new PdfExtractor())
         {
-            // Load the source PDF
-            extractor.BindPdf(pdfPath);
+            // Bind the source PDF document
+            extractor.BindPdf(inputPdf);
 
-            // The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
-            // Image extraction is performed by default when calling ExtractImage(), so the line is omitted.
-            // extractor.ExtractImageMode = ExtractImageMode.DefinedInResources; // removed for compatibility
+            // Extract only images that are defined in the PDF resources
+            extractor.ExtractImageMode = ExtractImageMode.DefinedInResources;
 
-            // Perform the extraction for all pages
+            // Perform the extraction
             extractor.ExtractImage();
 
             int imageIndex = 1;
             // Iterate through all extracted images
             while (extractor.HasNextImage())
             {
-                string outPath = Path.Combine(outputDir, $"Image_{imageIndex}.png");
-                // Save each image as PNG
+                string outPath = Path.Combine(outputDir, $"image_{imageIndex}.png");
+                // Save the next image directly to a PNG file
                 extractor.GetNextImage(outPath, ImageFormat.Png);
+                Console.WriteLine($"Saved image {imageIndex} to '{outPath}'");
                 imageIndex++;
             }
         }
-
-        Console.WriteLine("All images have been extracted and saved as PNG files.");
     }
 }

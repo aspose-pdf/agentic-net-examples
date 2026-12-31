@@ -1,63 +1,103 @@
-// Extract Images from PDF and Generate Image Manifest
+// Extract Images from PDF and Generate an Image Manifest
 //
-// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a PDF, save
-// them as PNG files, and create a manifest file that lists each image name and its format.
+// Demonstrates how to use Aspose.Pdf's PdfExtractor to pull all images from a PDF, save them with
+// proper extensions, and create a manifest file listing each image's format.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
-using System.Drawing.Imaging;
+using System.Drawing;               // needed for Image and ImageFormat
+using System.Drawing.Imaging;      // needed for ImageFormat detection
+using Aspose.Pdf.Facades;          // PdfExtractor resides here
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string imagesFolder = "ExtractedImages";
-        const string manifestPath = "ImageManifest.txt";
+        const string inputPdf   = "input.pdf";
+        const string outputDir  = "ExtractedImages";
+        const string manifest   = "ImageManifest.txt";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
         // Ensure the output directory exists
-        Directory.CreateDirectory(imagesFolder);
+        Directory.CreateDirectory(outputDir);
 
         // PdfExtractor implements IDisposable, so wrap it in a using block
         using (PdfExtractor extractor = new PdfExtractor())
         {
             // Bind the source PDF
-            extractor.BindPdf(pdfPath);
+            extractor.BindPdf(inputPdf);
 
-            // The ExtractImageMode property is not available in this version of Aspose.Pdf.Facades.
-            // Images are extracted by default when calling ExtractImage().
+            // Enable image extraction (extract images defined in resources)
+            // Note: ExtractImageMode property is not available in the referenced Aspose.Pdf version.
+            // The default behavior extracts all images, so we simply call ExtractImage().
             extractor.ExtractImage();
 
-            int index = 1;
-            using (StreamWriter manifest = new StreamWriter(manifestPath, false))
+            using (StreamWriter manifestWriter = new StreamWriter(manifest, false))
             {
-                // Iterate through all extracted images
+                int imageIndex = 1;
+                // Iterate over all extracted images using the iterator pattern
                 while (extractor.HasNextImage())
                 {
-                    string imageFileName = $"image{index}.png"; // you can change the extension / format as needed
-                    string outPath = Path.Combine(imagesFolder, imageFileName);
+                    // Get the raw image bytes into a memory stream (preserves original format)
+                    using (MemoryStream rawStream = new MemoryStream())
+                    {
+                        extractor.GetNextImage(rawStream);
+                        rawStream.Position = 0;
 
-                    // Save the image – here we choose PNG format via ImageFormat
-                    extractor.GetNextImage(outPath, ImageFormat.Png);
+                        // Load the image to discover its format
+                        using (Image img = Image.FromStream(rawStream))
+                        {
+                            string formatName = img.RawFormat.ToString().ToLowerInvariant();
+                            string extension   = GetExtensionFromFormat(formatName);
+                            string finalPath    = Path.Combine(outputDir, $"image_{imageIndex}{extension}");
 
-                    // Write entry to manifest: "image1.png: PNG"
-                    manifest.WriteLine($"{imageFileName}: PNG");
-                    index++;
+                            // Write the raw bytes to the correctly‑named file
+                            rawStream.Position = 0; // reset before copying
+                            using (FileStream fs = new FileStream(finalPath, FileMode.Create, FileAccess.Write))
+                            {
+                                rawStream.CopyTo(fs);
+                            }
+
+                            // Record the image in the manifest
+                            manifestWriter.WriteLine($"Image {imageIndex}: {formatName} ({extension})");
+                        }
+                    }
+                    imageIndex++;
                 }
             }
 
-            int imageCount = index - 1;
-            Console.WriteLine($"Extracted {imageCount} images to '{imagesFolder}'.");
-            Console.WriteLine($"Image manifest written to '{manifestPath}'.");
+            Console.WriteLine($"Images extracted to '{outputDir}'.");
+            Console.WriteLine($"Manifest written to '{manifest}'.");
+        }
+    }
+
+    // Helper to map ImageFormat string to a typical file extension
+    static string GetExtensionFromFormat(string format)
+    {
+        switch (format)
+        {
+            case "jpeg":
+            case "jpg":
+                return ".jpg";
+            case "png":
+                return ".png";
+            case "gif":
+                return ".gif";
+            case "tiff":
+                return ".tif";
+            case "bmp":
+                return ".bmp";
+            case "ico":
+                return ".ico";
+            default:
+                return ".bin";
         }
     }
 }

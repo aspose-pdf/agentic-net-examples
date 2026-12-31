@@ -1,9 +1,9 @@
-// Extract Page Range from PDF using PdfFileEditor
+// Extract Pages 30‑40 from PDF
 //
-// Demonstrates how to extract consecutive pages (30‑40) from an existing PDF file and save them as
-// a new PDF using Aspose.Pdf.Facades.PdfFileEditor.
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to extract a consecutive page range
+// (pages 30 to 40) from an existing PDF and save it as a new document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,30 +15,17 @@ class Program
     {
         const string sourcePath = "document.pdf";
         const string outputPath = "range30_40.pdf";
-        const int startPage = 30; // inclusive
-        const int endPage   = 40; // inclusive
 
-        // Verify source file exists
         if (!File.Exists(sourcePath))
         {
             Console.Error.WriteLine($"Source file not found: {sourcePath}");
             return;
         }
 
-        try
-        {
-            // PdfFileEditor does NOT implement IDisposable – do NOT use a using block
-            PdfFileEditor editor = new PdfFileEditor();
+        // PdfFileEditor does NOT implement IDisposable; instantiate it directly.
+        PdfFileEditor editor = new PdfFileEditor();
+        editor.Extract(sourcePath, 30, 40, outputPath);
 
-            // Extract pages 30‑40 (1‑based indexing) to a new PDF
-            // Correct overload: Extract(string sourceFile, int startPage, int endPage, string outputFile)
-            editor.Extract(sourcePath, startPage, endPage, outputPath);
-
-            Console.WriteLine($"Pages {startPage}-{endPage} extracted to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during extraction: {ex.Message}");
-        }
+        Console.WriteLine($"Pages 30‑40 extracted to '{outputPath}'.");
     }
 }

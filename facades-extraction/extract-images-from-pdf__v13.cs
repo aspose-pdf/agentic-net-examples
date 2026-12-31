@@ -1,63 +1,55 @@
 // Extract Images from PDF using PdfExtractor
 //
-// Demonstrates how to use Aspose.Pdf's PdfExtractor to pull all images from a PDF and save them as
-// PNG files in a designated folder.
+// Shows how to use Aspose.Pdf's PdfExtractor to extract all images from a PDF document and save
+// them as PNG files in a specified folder.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing.Imaging; // for ImageFormat
 using Aspose.Pdf.Facades;
-using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string imagesFolder = "Images";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output folder exists
+        // Ensure the output directory exists
         Directory.CreateDirectory(imagesFolder);
 
-        try
+        // PdfExtractor implements IDisposable, so wrap it in a using block
+        using (PdfExtractor extractor = new PdfExtractor())
         {
-            // PdfExtractor implements IDisposable – wrap in using for deterministic disposal
-            using (PdfExtractor extractor = new PdfExtractor())
+            // Load the PDF document
+            extractor.BindPdf(inputPdf);
+
+            // The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
+            // It can be omitted because ExtractImage() extracts all images by default.
+            // extractor.ExtractImageMode = ExtractImageMode.DefinedInResources; // <-- removed for compatibility
+
+            // Extract all images from the document
+            extractor.ExtractImage();
+
+            // Save each extracted image to the Images folder
+            int index = 1;
+            while (extractor.HasNextImage())
             {
-                // Bind the source PDF
-                extractor.BindPdf(inputPdfPath);
-
-                // The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
-                // The default behavior extracts all images, so we simply call ExtractImage().
-                extractor.ExtractImage();
-
-                int index = 1;
-                // Iterate through the extracted images
-                while (extractor.HasNextImage())
-                {
-                    string imagePath = Path.Combine(imagesFolder, $"Image_{index}.png");
-                    // Save the current image as PNG
-                    extractor.GetNextImage(imagePath, ImageFormat.Png);
-                    Console.WriteLine($"Saved image {index} to '{imagePath}'");
-                    index++;
-                }
-
-                if (index == 1)
-                {
-                    Console.WriteLine("No images were found in the PDF.");
-                }
+                string imagePath = Path.Combine(imagesFolder, $"Image_{index}.png");
+                extractor.GetNextImage(imagePath, ImageFormat.Png);
+                Console.WriteLine($"Saved image {index} to '{imagePath}'");
+                index++;
             }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during image extraction: {ex.Message}");
-        }
+
+        Console.WriteLine("Image extraction completed.");
     }
 }

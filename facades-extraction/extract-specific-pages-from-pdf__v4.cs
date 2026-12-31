@@ -1,9 +1,9 @@
-// Extract Specific Pages from PDF
+// Extract Pages 2‑8 from PDF using PdfFileEditor
 //
-// Shows how to extract pages 2 through 8 from a source PDF using Aspose.Pdf.Facades.PdfFileEditor
-// and save the extracted segment as a new PDF file.
+// Shows how to extract a specific page range from an existing PDF file and save it as a new PDF
+// using Aspose.Pdf.Facades.PdfFileEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,25 +13,28 @@ class Program
 {
     static void Main()
     {
-        const string sourcePath = "source.pdf";
-        const string outputPath = "segment_2_8.pdf";
+        const string sourcePath   = "source.pdf";
+        const string outputPath   = "segment_2_8.pdf";
+        const int    startPage    = 2;   // inclusive
+        const int    endPage      = 8;   // inclusive
 
-        // Verify the source file exists
+        // Verify source file exists
         if (!File.Exists(sourcePath))
         {
             Console.Error.WriteLine($"Source file not found: {sourcePath}");
             return;
         }
 
-        // PdfFileEditor does NOT implement IDisposable; do NOT wrap it in a using block
-        PdfFileEditor editor = new PdfFileEditor();
-
         try
         {
-            // Extract pages 2 through 8 (inclusive) from the source PDF
-            // Correct overload: Extract(string sourceFile, int startPage, int endPage, string outputFile)
-            editor.Extract(sourcePath, 2, 8, outputPath);
-            Console.WriteLine($"Pages 2‑8 extracted to '{outputPath}'.");
+            // PdfFileEditor does NOT implement IDisposable – do NOT wrap in using
+            PdfFileEditor editor = new PdfFileEditor();
+
+            // Extract pages 2‑8 (1‑based indexing) to a new PDF file
+            // Correct argument order: source, startPage, endPage, output
+            editor.Extract(sourcePath, startPage, endPage, outputPath);
+
+            Console.WriteLine($"Pages {startPage}-{endPage} extracted to '{outputPath}'.");
         }
         catch (Exception ex)
         {

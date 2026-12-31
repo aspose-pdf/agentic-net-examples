@@ -1,9 +1,9 @@
-// Extract Page Range from PDF
+// Extract Page Range from PDF using PdfFileEditor
 //
-// Shows how to extract pages 1 through 5 from an existing PDF using
-// Aspose.Pdf.Facades.PdfFileEditor and save the result to a new file.
+// Shows how to extract pages 1 through 5 from an existing PDF file and save them as a new PDF using
+// Aspose.Pdf.Facades.PdfFileEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,26 +13,26 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "range_output.pdf";
+        const int startPage = 1;
+        const int endPage = 5;
 
-        // Verify the source file exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
         try
         {
-            // PdfFileEditor does NOT implement IDisposable – do NOT wrap in using
+            // PdfFileEditor does NOT implement IDisposable, so no using block.
             PdfFileEditor editor = new PdfFileEditor();
 
-            // Extract pages 1 through 5 (inclusive) from the source PDF
-            // Correct overload: Extract(string sourcePdfPath, int startPage, int endPage, string outputPdfPath)
-            editor.Extract(inputPath, 1, 5, outputPath);
+            // Correct overload: Extract(sourceFile, startPage, endPage, outputFile)
+            editor.Extract(inputPath, startPage, endPage, outputPath);
 
-            Console.WriteLine($"Pages 1‑5 extracted to '{outputPath}'.");
+            Console.WriteLine($"Pages {startPage}-{endPage} extracted to '{outputPath}'.");
         }
         catch (Exception ex)
         {

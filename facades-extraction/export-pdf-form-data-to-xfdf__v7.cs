@@ -1,9 +1,9 @@
-// Export PDF Form Data to XFDF using Aspose.Pdf.Facades.Form
+// Export PDF Form to XFDF using Aspose.Pdf.Facades.Form
 //
-// Demonstrates how to bind a PDF containing form fields and export the form data to an XFDF file
-// using the Aspose.Pdf.Facades.Form class.
+// Demonstrates how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form and export the
+// form data to an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,28 +13,36 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "FormH.pdf";
-        const string xfdfPath = "FormH_form.xfdf";
+        const string inputPdf = "FormH.pdf";
+        const string outputXfdf = "FormH_form.xfdf";
 
-        if (!File.Exists(pdfPath))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Form implements IDisposable, so wrap it in a using block for deterministic cleanup.
-        using (Form form = new Form())
+        // Form implements IDisposable – use a using block
+        using (var form = new Form())
         {
-            // Bind the PDF that contains the form fields.
-            form.BindPdf(pdfPath);
-
-            // Export the form data to XFDF format using a FileStream (ExportXfdf expects a Stream).
-            using (FileStream xfdfStream = new FileStream(xfdfPath, FileMode.Create, FileAccess.Write))
+            try
             {
-                form.ExportXfdf(xfdfStream);
+                // Bind the PDF that contains the form fields
+                form.BindPdf(inputPdf);
+
+                // ExportXfdf expects a Stream, not a file path
+                using (var outStream = File.Create(outputXfdf))
+                {
+                    form.ExportXfdf(outStream);
+                }
+
+                Console.WriteLine($"XFDF file created: {outputXfdf}");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error: {ex.Message}");
             }
         }
-
-        Console.WriteLine($"XFDF file created: {xfdfPath}");
     }
 }

@@ -1,9 +1,9 @@
 // Export PDF Form Data to FDF using Aspose.Pdf.Facades.Form
 //
-// Demonstrates how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form and export the
-// filled form data to an FDF file.
+// Demonstrates how to bind an interactive PDF form and export its data to an FDF file using the
+// Aspose.Pdf.Facades.Form class.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,32 +16,26 @@ class Program
         const string pdfPath = "FormE.pdf";
         const string fdfPath = "FormE_form.fdf";
 
+        // Verify the source PDF exists
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        try
+        // Form implements IDisposable – use a using block for deterministic cleanup
+        using (var form = new Form())
         {
-            // Form implements IDisposable, so wrap it in a using block.
-            using (Aspose.Pdf.Facades.Form form = new Aspose.Pdf.Facades.Form())
-            {
-                // Bind the PDF document that contains the form fields.
-                form.BindPdf(pdfPath);
+            // Bind the PDF that contains the interactive form
+            form.BindPdf(pdfPath);
 
-                // Export the form data to an FDF file. ExportFdf expects a Stream, not a file path.
-                using (FileStream fdfStream = File.Create(fdfPath))
-                {
-                    form.ExportFdf(fdfStream);
-                }
+            // Export the form data to an FDF file – ExportFdf expects a Stream, not a file path
+            using (FileStream fdfStream = new FileStream(fdfPath, FileMode.Create, FileAccess.Write))
+            {
+                form.ExportFdf(fdfStream);
             }
 
-            Console.WriteLine($"FDF file generated: {fdfPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.WriteLine($"FDF file generated at '{fdfPath}'.");
         }
     }
 }

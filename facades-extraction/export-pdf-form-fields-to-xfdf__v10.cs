@@ -1,9 +1,9 @@
-// Export PDF Form Fields to XFDF
+// Export PDF Form to XFDF using Aspose.Pdf.Facades.Form
 //
-// Demonstrates how to bind a PDF containing an interactive form using Aspose.Pdf.Facades.Form and
-// export its fields and values to an XFDF file.
+// Demonstrates loading a PDF with form fields via Aspose.Pdf.Facades.Form and exporting the form
+// data to an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,29 +13,34 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "FormA.pdf";
+        const string pdfPath  = "FormA.pdf";
         const string xfdfPath = "FormA_form.xfdf";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Form implements IDisposable; using ensures proper resource cleanup
-        using (Form form = new Form())
+        try
         {
-            // Load the PDF that contains the interactive form
-            form.BindPdf(pdfPath);
-
-            // Export the form fields and values to an XFDF file.
-            // ExportXfdf expects a Stream, so we open a FileStream for writing.
-            using (FileStream xfdfStream = new FileStream(xfdfPath, FileMode.Create, FileAccess.Write))
+            // Form implements IDisposable, so we can safely use a using block.
+            using (Form form = new Form())
             {
-                form.ExportXfdf(xfdfStream);
-            }
-        }
+                form.BindPdf(pdfPath); // Load the PDF containing the form fields
 
-        Console.WriteLine($"XFDF file created at '{xfdfPath}'.");
+                // ExportXfdf expects a Stream, not a file path.
+                using (FileStream xfdfStream = new FileStream(xfdfPath, FileMode.Create, FileAccess.Write))
+                {
+                    form.ExportXfdf(xfdfStream);
+                }
+            }
+
+            Console.WriteLine($"XFDF exported to '{xfdfPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

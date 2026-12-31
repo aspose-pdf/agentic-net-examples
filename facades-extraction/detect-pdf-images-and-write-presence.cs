@@ -1,9 +1,9 @@
-// Detect Images in a PDF and Write Presence Result
+// Detect Images in PDF and Write Presence Result
 //
-// Loads a PDF, uses Aspose.Pdf's PdfExtractor to check if any images are present, and writes the
-// detection result to a text file.
+// Loads a PDF, uses Aspose.Pdf.Facades.PdfExtractor to check if any images are present, and writes
+// a simple text result indicating the presence or absence of images.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,43 +13,45 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "image_presence.txt";
+        // Paths – adjust as needed
+        const string inputPdfPath = "input.pdf";
+        const string outputResultPath = "image_presence.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        bool hasImage = false;
-
-        // PdfExtractor implements IDisposable; ensure deterministic disposal
+        // PdfExtractor implements IDisposable, so wrap it in a using block
         using (PdfExtractor extractor = new PdfExtractor())
         {
-            // Load the PDF document
-            extractor.BindPdf(inputPdf);
-            // Enable image extraction – in recent Aspose.Pdf versions this is a method, not a property
+            // Bind the PDF document to the extractor
+            extractor.BindPdf(inputPdfPath);
+
+            // Prepare the extractor to work with images
             extractor.ExtractImage();
 
-            // Check if any image exists
+            bool imageFound = false;
+
+            // Iterate through all extracted images; stop as soon as one is found
             while (extractor.HasNextImage())
             {
-                hasImage = true;
-                break; // No need to continue after first detection
+                imageFound = true;
+                // GetNextImage requires a destination (stream or file path).
+                // We use a MemoryStream because we only need to advance the pointer.
+                using (var ms = new MemoryStream())
+                {
+                    extractor.GetNextImage(ms);
+                }
+                break; // we only need to know that at least one image exists
             }
+
+            // Write the detection result to the output file
+            string resultText = imageFound ? "Images present" : "No images found";
+            File.WriteAllText(outputResultPath, resultText);
         }
 
-        // Write the detection result to a text file
-        try
-        {
-            string result = hasImage ? "Images found" : "No images found";
-            File.WriteAllText(outputTxt, result);
-            Console.WriteLine($"Result written to {outputTxt}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Failed to write output: {ex.Message}");
-        }
+        Console.WriteLine($"Image detection result written to '{outputResultPath}'.");
     }
 }

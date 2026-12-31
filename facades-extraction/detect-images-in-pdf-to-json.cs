@@ -1,9 +1,9 @@
-// Detect Images in PDF and Output Result to JSON
+// Detect Images in PDF Using PdfExtractor
 //
-// Loads a PDF, uses PdfExtractor to determine whether the document contains any images, and writes
-// the detection result to a JSON file.
+// Loads a PDF, uses Aspose.Pdf's PdfExtractor to check whether the document contains any images,
+// and writes the detection result to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,38 +19,28 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        bool containsImages;
+        bool hasImages;
 
-        // Use PdfExtractor (which implements IDisposable) inside a using block
+        // Ensure the PdfExtractor is disposed correctly.
         using (PdfExtractor extractor = new PdfExtractor())
         {
-            // Load the PDF document
             extractor.BindPdf(inputPdfPath);
-
-            // The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
-            // Image extraction is performed by calling ExtractImage(), which extracts all images by default.
-            // extractor.ExtractImageMode = ExtractImageMode.DefinedInResources; // removed for compatibility
-
-            // Extract images from the whole document (or set StartPage/EndPage if you need a range)
+            // The ExtractImageMode property does not exist in recent Aspose.Pdf versions.
+            // Calling ExtractImage() extracts all images by default.
             extractor.ExtractImage();
 
-            // Determine whether any images were found. HasNextImage() returns true if at least one image is available.
-            containsImages = extractor.HasNextImage();
+            // HasNextImage() returns true if at least one image was extracted.
+            hasImages = extractor.HasNextImage();
         }
 
-        // Create an anonymous object to hold the result
-        var result = new { ContainsImages = containsImages };
-
-        // Serialize the result to JSON with indentation
+        var result = new { hasImages };
         string json = JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true });
-
-        // Write JSON to the output file
         File.WriteAllText(outputJsonPath, json);
 
-        Console.WriteLine($"Image detection completed. Result written to '{outputJsonPath}'.");
+        Console.WriteLine($"Detection result saved to '{outputJsonPath}'.");
     }
 }

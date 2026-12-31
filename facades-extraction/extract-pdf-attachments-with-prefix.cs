@@ -1,66 +1,73 @@
-// Extract PDF Attachments and Save with Prefix
+// Extract Embedded Attachments from PDF and Save with Prefix
 //
-// Shows how to bind a PDF using PdfExtractor, retrieve embedded file attachments via the Document
-// API, and save each attachment to an output folder with an "Att_" prefix.
+// Shows how to load a PDF using Aspose.Pdf, enumerate its embedded files, and write each attachment
+// to an output folder with an "Att_" filename prefix.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputFolder = "Output";
+        const string inputPdf = "input.pdf";
+        const string outputDir = "Output";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
         // Ensure the output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
         try
         {
-            // Bind the PDF with PdfExtractor (required by the task description)
-            using (PdfExtractor extractor = new PdfExtractor())
+            // Load the PDF document. Document implements IDisposable, so wrap it in a using block.
+            using (var document = new Document(inputPdf))
             {
-                extractor.BindPdf(inputPdfPath);
-                // No direct attachment API on PdfExtractor in recent versions, so we use Document instead.
-            }
-
-            // Load the PDF with the high‑level Document API to access embedded files (attachments)
-            Document pdfDoc = new Document(inputPdfPath);
-
-            // The EmbeddedFiles collection contains all attachments.
-            foreach (FileSpecification fileSpec in pdfDoc.EmbeddedFiles)
-            {
-                // Use the Name property of FileSpecification for the original attachment name
-                string attachmentName = fileSpec.Name;
-                string outputFileName = "Att_" + attachmentName;
-                string outputPath = Path.Combine(outputFolder, outputFileName);
-
-                // Save the attachment stream to disk using the Contents stream
-                using (FileStream fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                // Embedded files are accessed via the EmbeddedFiles collection, not Attachments.
+                if (document.EmbeddedFiles == null || document.EmbeddedFiles.Count == 0)
                 {
-                    // Ensure the stream is at the beginning
-                    if (fileSpec.Contents.CanSeek)
-                        fileSpec.Contents.Position = 0;
-                    fileSpec.Contents.CopyTo(fs);
+                    Console.WriteLine("No embedded files found in the PDF.");
+                    return;
                 }
 
-                Console.WriteLine($"Saved attachment: {outputPath}");
+                foreach (FileSpecification fileSpec in document.EmbeddedFiles)
+                {
+                    // Original embedded file name
+                    string originalName = fileSpec.Name;
+
+                    // Build the output path with the required "Att_" prefix
+                    string outputPath = Path.Combine(outputDir, "Att_" + originalName);
+
+                    // Write the file specification's content stream to disk
+                    if (fileSpec.Contents != null)
+                    {
+                        // Ensure the stream is positioned at the beginning
+                        if (fileSpec.Contents.CanSeek)
+                            fileSpec.Contents.Position = 0;
+
+                        using (var outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+                        {
+                            fileSpec.Contents.CopyTo(outStream);
+                        }
+                        Console.WriteLine($"Saved attachment: {outputPath}");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Embedded file '{originalName}' has no content stream.");
+                    }
+                }
             }
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during extraction: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

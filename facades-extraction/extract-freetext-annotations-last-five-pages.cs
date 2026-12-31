@@ -1,9 +1,9 @@
-// Extract FreeText Annotations from Last Five PDF Pages
+// Extract FreeText Annotations from the Last Five PDF Pages
 //
-// Demonstrates loading a PDF with Aspose.Pdf, iterating over the last five pages, collecting
-// FreeText annotation contents, and writing them to a text file.
+// Shows how to load a PDF with Aspose.Pdf, iterate over the last five pages, collect FreeText
+// annotation contents, and write them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,43 +15,50 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "LastFiveFreeText.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "LastFiveFreeText.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         try
         {
-            // Load the PDF document
-            Document pdfDocument = new Document(inputPath);
-            int totalPages = pdfDocument.Pages.Count;
-
-            // Determine the range for the last five pages (or fewer if the document is short)
-            int startPage = Math.Max(1, totalPages - 4);
-
-            StringBuilder sb = new StringBuilder();
-
-            // Iterate through the selected page range and collect FreeText annotation contents
-            for (int pageNumber = startPage; pageNumber <= totalPages; pageNumber++)
+            // Load the document to access pages and annotations.
+            using (Document doc = new Document(inputPdf))
             {
-                var page = pdfDocument.Pages[pageNumber];
-                foreach (var annotation in page.Annotations)
+                int totalPages = doc.Pages.Count;
+
+                // Determine the range for the last five pages (1‑based indexing).
+                int startPage = Math.Max(1, totalPages - 4);
+                int endPage   = totalPages;
+
+                StringBuilder sb = new StringBuilder();
+
+                // Iterate over the selected pages.
+                for (int pageNum = startPage; pageNum <= endPage; pageNum++)
                 {
-                    if (annotation is FreeTextAnnotation freeText && !string.IsNullOrEmpty(freeText.Contents))
+                    Page page = doc.Pages[pageNum];
+
+                    // Examine each annotation on the page.
+                    foreach (Annotation annotation in page.Annotations)
                     {
-                        sb.AppendLine(freeText.Contents);
+                        // Filter FreeText annotations.
+                        if (annotation is FreeTextAnnotation freeText)
+                        {
+                            // Append page number and annotation contents to the output.
+                            sb.AppendLine($"Page {pageNum}: {freeText.Contents}");
+                        }
                     }
                 }
+
+                // Write all collected FreeText annotation texts to the text file.
+                File.WriteAllText(outputTxt, sb.ToString());
             }
 
-            // Write the collected annotation texts to the output file
-            File.WriteAllText(outputPath, sb.ToString(), Encoding.UTF8);
-
-            Console.WriteLine($"FreeText annotations from the last five pages saved to '{outputPath}'.");
+            Console.WriteLine($"FreeText annotations from the last five pages saved to '{outputTxt}'.");
         }
         catch (Exception ex)
         {

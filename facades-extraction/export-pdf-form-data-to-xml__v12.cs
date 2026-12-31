@@ -1,9 +1,9 @@
-// Export PDF Form Data to XML using Aspose.Pdf.Facades.Form
+// Export PDF Form Data to XML using Aspose.Pdf Form Facade
 //
-// Demonstrates how to bind a PDF containing an interactive form and export its fields and values to
-// an XML file using the Aspose.Pdf.Facades.Form class.
+// Demonstrates how to bind a PDF containing AcroForm fields with Aspose.Pdf.Facades.Form and export
+// the form data to an XML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,29 +13,29 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "FormE.pdf";
-        const string xmlPath = "FormE_form.xml";
+        const string inputPdf = "FormE.pdf";
+        const string outputXml = "FormE_form.xml";
 
         // Verify the source PDF exists
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPdf}");
             return;
         }
 
-        // Form implements IDisposable – use a using block for deterministic cleanup
+        // Form facade handles AcroForm operations. It implements IDisposable.
         using (Form form = new Form())
         {
-            // Bind the PDF that contains the interactive form
-            form.BindPdf(pdfPath);
+            // Bind the PDF containing the form fields
+            form.BindPdf(inputPdf);
 
-            // Export the form fields and values to an XML file via a stream
-            using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
+            // Export the form data to an XML file – ExportXml expects a Stream.
+            using (FileStream xmlStream = File.Create(outputXml))
             {
                 form.ExportXml(xmlStream);
             }
         }
 
-        Console.WriteLine($"Form data exported to '{xmlPath}'.");
+        Console.WriteLine($"Form data exported successfully to '{outputXml}'.");
     }
 }

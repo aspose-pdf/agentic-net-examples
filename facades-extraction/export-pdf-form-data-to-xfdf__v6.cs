@@ -1,9 +1,9 @@
-// Export PDF Form Data to XFDF using Aspose.Pdf.Facades.Form
+// Export PDF Form Data to XFDF
 //
-// Demonstrates how to bind a PDF containing form fields and export the form data to an XFDF file
-// using the Aspose.Pdf.Facades.Form class.
+// Demonstrates how to bind a PDF containing form fields using Aspose.Pdf.Facades.Form and export
+// the filled form data to an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,19 +22,19 @@ class Program
             return;
         }
 
-        // Form implements IDisposable, so wrap it in a using block for deterministic cleanup.
+        // Form implements IDisposable, so wrap it in a using block.
         using (Form form = new Form())
         {
-            // Bind the source PDF that contains the form fields.
+            // Bind the PDF that contains the form fields.
             form.BindPdf(pdfPath);
 
-            // Export the form data to XFDF format. ExportXfdf expects a Stream, not a file path.
-            using (FileStream xfdfStream = File.Create(xfdfPath))
+            // Export the form data to XFDF using a stream overload.
+            using (FileStream xfdfStream = new FileStream(xfdfPath, FileMode.Create, FileAccess.Write))
             {
                 form.ExportXfdf(xfdfStream);
             }
         }
 
-        Console.WriteLine($"XFDF file created: {xfdfPath}");
+        Console.WriteLine($"XFDF exported to '{xfdfPath}'.");
     }
 }

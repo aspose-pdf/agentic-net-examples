@@ -1,9 +1,9 @@
-// Export PDF Form Data to XML using Aspose.Pdf.Facades.Form
+// Export PDF Form Data to XML
 //
-// Demonstrates how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form and export the
-// form data to an XML file.
+// Shows how to bind a PDF that contains an interactive form and export the form fields to an XML
+// file using Aspose.Pdf.Facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,20 +18,21 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
         try
         {
-            // Form implements IDisposable, so wrap it in a using block
+            // Form implements IDisposable, so wrap it in a using block.
             using (Form form = new Form())
             {
-                // Bind the PDF containing the form fields
+                // Bind the PDF that contains the interactive form.
                 form.BindPdf(pdfPath);
 
-                // Export the form data to an XML file – ExportXml expects a Stream, not a file path
-                using (FileStream xmlStream = File.Create(xmlPath))
+                // ExportXml expects a Stream, not a file path.
+                // Create a FileStream for the output XML file and pass it to ExportXml.
+                using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
                 {
                     form.ExportXml(xmlStream);
                 }

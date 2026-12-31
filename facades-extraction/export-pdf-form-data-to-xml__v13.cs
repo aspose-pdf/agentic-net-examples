@@ -1,9 +1,9 @@
-// Export PDF Form Data to XML using Aspose.Pdf
+// Export PDF Form Data to XML
 //
-// Demonstrates how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form and export the
-// form data to an XML file.
+// Shows how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form and export the form
+// data to an XML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "FormF.pdf";
-        const string outputXml = "FormF_form.xml";
+        const string pdfPath = "FormF.pdf";
+        const string xmlPath = "FormF_form.xml";
 
-        if (!File.Exists(inputPdf))
+        // Verify the source PDF exists
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Source PDF not found: {pdfPath}");
             return;
         }
 
         try
         {
-            // Form implements IDisposable, so wrap it in a using block
-            using (Form form = new Form())
-            {
-                // Bind the PDF containing the form fields
-                form.BindPdf(inputPdf);
+            // Form facade does not implement IDisposable, so no using block is needed for it
+            var form = new Form();
 
-                // Export the form data to an XML file – ExportXml expects a Stream, not a file path
-                using (FileStream xmlStream = File.Create(outputXml))
-                {
-                    form.ExportXml(xmlStream);
-                }
+            // Bind the PDF document that contains the form fields
+            form.BindPdf(pdfPath);
+
+            // Export the form data to an XML file – ExportXml expects a Stream, not a file path
+            using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
+            {
+                form.ExportXml(xmlStream);
             }
 
-            Console.WriteLine($"Form data exported to '{outputXml}'.");
+            Console.WriteLine($"Form data exported to XML: {xmlPath}");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Error during export: {ex.Message}");
         }
     }
 }

@@ -1,71 +1,65 @@
-// Extract Embedded Attachments from PDF and Create Index
+// Extract PDF Attachments and Create an Index File
 //
-// Loads a PDF, extracts all embedded files to a folder, and generates an AttachmentsIndex.txt
-// listing each attachment name.
+// Demonstrates how to use Aspose.Pdf to extract all embedded attachments from a PDF, save them to a
+// folder, and generate a text file that lists each attachment name.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
-using Aspose.Pdf; // Document, FileSpecification, EmbeddedFiles
+using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string attachmentsFolder = "Attachments";
-        const string indexFileName = "AttachmentsIndex.txt";
+        const string inputPdf   = "input.pdf";          // source PDF
+        const string outputDir  = "Attachments";       // folder for extracted files
+        const string indexFile  = "AttachmentsIndex.txt";
 
-        if (!File.Exists(inputPdfPath))
+        // Verify source PDF exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Ensure the output folder exists
-        Directory.CreateDirectory(attachmentsFolder);
-        string indexFilePath = Path.Combine(attachmentsFolder, indexFileName);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputDir);
 
         try
         {
-            // Load the PDF document – this gives access to the EmbeddedFiles collection
-            using (Document pdfDocument = new Document(inputPdfPath))
+            // Extract all embedded attachments using PdfExtractor
+            using (PdfExtractor extractor = new PdfExtractor())
             {
-                var embeddedFiles = pdfDocument.EmbeddedFiles;
-                int fileCount = embeddedFiles?.Count ?? 0;
+                extractor.BindPdf(inputPdf);
+                extractor.ExtractAttachment(outputDir);
+            }
 
-                // Create/overwrite the index file
-                using (StreamWriter indexWriter = new StreamWriter(indexFilePath, false))
+            // Retrieve attachment names via the Document API (EmbeddedFileCollection is 1‑based)
+            Document doc = new Document(inputPdf);
+            var embedded = doc.EmbeddedFiles;
+            List<string> attachmentNames = new List<string>();
+            for (int i = 1; i <= embedded.Count; i++)
+            {
+                FileSpecification fileSpec = embedded[i];
+                if (fileSpec != null && !string.IsNullOrEmpty(fileSpec.Name))
                 {
-                    for (int i = 0; i < fileCount; i++)
-                    {
-                        // Each item is a FileSpecification object representing an embedded file
-                        FileSpecification fileSpec = embeddedFiles[i];
-                        string fileName = fileSpec.Name;
-
-                        // Write the name to the index file
-                        indexWriter.WriteLine(fileName);
-
-                        // Save the embedded file to the output folder
-                        string outputPath = Path.Combine(attachmentsFolder, fileName);
-                        using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-                        {
-                            // Ensure the content stream is positioned at the beginning
-                            if (fileSpec.Contents.CanSeek)
-                                fileSpec.Contents.Position = 0;
-                            fileSpec.Contents.CopyTo(outStream);
-                        }
-                    }
+                    attachmentNames.Add(fileSpec.Name);
                 }
             }
 
-            Console.WriteLine($"Attachments extracted to '{attachmentsFolder}'.");
-            Console.WriteLine($"Index file created at '{indexFilePath}'.");
+            // Write the list of attachment names to AttachmentsIndex.txt inside the output folder
+            string indexPath = Path.Combine(outputDir, indexFile);
+            File.WriteAllLines(indexPath, attachmentNames);
+
+            Console.WriteLine("All attachments extracted and index file created successfully.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during extraction: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

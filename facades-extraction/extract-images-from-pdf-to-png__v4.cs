@@ -1,14 +1,14 @@
-// Extract Images from PDF and Save as PNG
+// Extract All Images from PDF as PNG using PdfExtractor
 //
-// Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfExtractor, extract all images without
-// specifying a page range, and save each image as a PNG file.
+// Demonstrates how to bind a PDF with PdfExtractor, extract images from all pages using the default
+// mode, and save each image as a PNG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
+using System.Drawing.Imaging;
 
 class Program
 {
@@ -19,35 +19,36 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
+        // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
 
         try
         {
-            // PdfExtractor implements IDisposable, so wrap it in a using block
+            // PdfExtractor implements IDisposable – wrap it in a using block
             using (PdfExtractor extractor = new PdfExtractor())
             {
-                // Bind the source PDF document
+                // Bind the PDF document to the extractor
                 extractor.BindPdf(pdfPath);
 
-                // Extract images from all pages (default mode, no page range specified)
+                // No page range is set – images will be extracted from all pages
+                // Use the default extraction mode (no need to set ExtractImageMode explicitly)
                 extractor.ExtractImage();
 
                 int imageIndex = 1;
-                // Iterate through all extracted images and save each as PNG
+                // Iterate through all extracted images
                 while (extractor.HasNextImage())
                 {
                     string outPath = Path.Combine(outputDir, $"Image_{imageIndex}.png");
-                    // Save the next image directly to file in PNG format
+                    // Save the current image as PNG
                     extractor.GetNextImage(outPath, ImageFormat.Png);
+                    Console.WriteLine($"Saved image {imageIndex} to {outPath}");
                     imageIndex++;
                 }
             }
-
-            Console.WriteLine($"Extraction complete. Images saved to '{outputDir}'.");
         }
         catch (Exception ex)
         {

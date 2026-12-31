@@ -1,9 +1,9 @@
-// Detect Images in a PDF Using PdfExtractor
+// Detect Images in PDF and Write Result to File
 //
-// Loads a PDF file, checks whether it contains any images using Aspose.Pdf.Facades.PdfExtractor,
-// and writes the boolean result (true/false) to a text file.
+// Loads a PDF with Aspose.Pdf.Facades.PdfExtractor, extracts images, checks for any image using
+// HasNextImage, and writes the true/false outcome to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,37 +13,31 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputTxtPath = "hasImages.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "has_images.txt";
 
-        // Verify the input PDF exists
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        bool containsImage = false;
-
-        // PdfExtractor implements IDisposable – wrap it in a using block
-        using (PdfExtractor extractor = new PdfExtractor())
+        try
         {
-            // Load the PDF document
-            extractor.BindPdf(inputPdfPath);
-
-            // Check for the presence of at least one image
-            // HasNextImage() returns true while there are more images to read
-            while (extractor.HasNextImage())
+            using (PdfExtractor extractor = new PdfExtractor())
             {
-                containsImage = true;
-                // No need to extract the image; we can stop after the first detection
-                break;
+                extractor.BindPdf(inputPdf);
+                extractor.ExtractImage();
+
+                bool hasImage = extractor.HasNextImage();
+
+                File.WriteAllText(outputTxt, hasImage.ToString().ToLowerInvariant());
+                Console.WriteLine($"Image presence written to '{outputTxt}'.");
             }
         }
-
-        // Write the result ("true" or "false") to the output text file
-        File.WriteAllText(outputTxtPath, containsImage.ToString().ToLower());
-
-        Console.WriteLine($"Image detection result written to '{outputTxtPath}': {containsImage}");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,14 +1,14 @@
-// Extract PDF Attachments and Write Metadata
+// Extract PDF Attachments and Write Their Metadata
 //
-// Demonstrates how to bind a PDF with PdfExtractor, extract embedded attachments to a folder, and
-// record each attachment's metadata (name, description, dates, size) into a text file.
+// Demonstrates how to bind a PDF with PdfExtractor, extract embedded files to a folder, and record
+// attachment details such as name, description, MIME type, and size into a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;          // PdfExtractor
-using Aspose.Pdf;                // Document, FileSpecification
+using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -28,8 +28,9 @@ class Program
         Directory.CreateDirectory(outputDir);
 
         // ---------------------------------------------------------------------
-        // 1. Extract attachments using PdfExtractor (the API that is guaranteed to
-        //    exist across Aspose.Pdf versions).
+        // 1. Extract attachments using PdfExtractor (the class that actually writes
+        //    the files to disk). PdfExtractor is disposable, so we wrap it in a
+        //    using block.
         // ---------------------------------------------------------------------
         using (PdfExtractor extractor = new PdfExtractor())
         {
@@ -38,47 +39,30 @@ class Program
         }
 
         // ---------------------------------------------------------------------
-        // 2. Retrieve attachment metadata.  The older PdfExtractor API does not
-        //    expose GetAttachmentCount / GetAttachmentInfo, therefore we fall
-        //    back to the Document model which always provides the EmbeddedFiles
-        //    collection.
+        // 2. Retrieve attachment metadata. The newer Aspose.Pdf versions expose
+        //    attachment information through the Document.EmbeddedFiles collection
+        //    rather than through PdfExtractor methods such as GetAttachmentCount
+        //    or GetAttachmentInfo (which were removed in recent releases).
         // ---------------------------------------------------------------------
-        Document pdfDoc = new Document(pdfPath);
-        int attachmentCount = pdfDoc.EmbeddedFiles.Count;
+        var pdfDocument = new Document(pdfPath);
+        var embeddedFiles = pdfDocument.EmbeddedFiles; // collection of FileSpecification objects
 
-        using (StreamWriter writer = new StreamWriter(metadataFile, false))
+        using (var writer = new StreamWriter(metadataFile, false))
         {
-            writer.WriteLine($"PDF: {Path.GetFileName(pdfPath)}");
-            writer.WriteLine($"Total Attachments: {attachmentCount}");
+            writer.WriteLine($"Attachment count: {embeddedFiles.Count}");
             writer.WriteLine();
 
-            for (int i = 0; i < attachmentCount; i++)
+            for (int i = 0; i < embeddedFiles.Count; i++)
             {
-                // The collection returns a FileSpecification object that contains
-                // the same information that AttachmentInfo would have provided.
-                var spec = pdfDoc.EmbeddedFiles[i];
-
-                // CreationDate is not directly exposed – we output N/A.
-                string creationDate = "N/A";
-
-                // Modification date handling – Params may be null and ModDate is a
-                // non‑nullable DateTime. We need to guard against a missing Params
-                // object and against the default DateTime value.
-                string modificationDate = "N/A";
-                if (spec.Params != null && spec.Params.ModDate != default(DateTime))
-                {
-                    modificationDate = spec.Params.ModDate.ToString();
-                }
-
-                // Size can be obtained from Params.Size; if not available we fall back to the stream length.
-                long size = spec.Params?.Size ?? (spec.Contents?.Length ?? 0);
-
+                var fileSpec = embeddedFiles[i]; // FileSpecification
                 writer.WriteLine($"Attachment #{i + 1}");
-                writer.WriteLine($"  Name               : {spec.Name}");
-                writer.WriteLine($"  Description        : {spec.Description}");
-                writer.WriteLine($"  Creation Date      : {creationDate}");
-                writer.WriteLine($"  Modification Date  : {modificationDate}");
-                writer.WriteLine($"  Size (bytes)       : {size}");
+                writer.WriteLine($"  Name        : {fileSpec.Name}");
+                writer.WriteLine($"  Description : {fileSpec.Description}");
+                // MIME type property is named MIMEType (capital "MIME")
+                writer.WriteLine($"  MIME Type   : {fileSpec.MIMEType}");
+                // Size is available via the Params.Size property; fall back to 0 if Params is null
+                long size = fileSpec.Params != null ? fileSpec.Params.Size : 0;
+                writer.WriteLine($"  Size (bytes): {size}");
                 writer.WriteLine();
             }
         }

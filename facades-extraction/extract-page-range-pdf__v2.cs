@@ -1,9 +1,9 @@
-// Extract Specific Page Range from PDF
+// Extract Pages 22‑28 from PDF
 //
-// Shows how to extract pages 22 through 28 from a source PDF using Aspose.Pdf.Facades.PdfFileEditor
-// and save the result as a new PDF file.
+// Shows how to use Aspose.Pdf.Facades.PdfFileEditor to extract a consecutive page range (22‑28)
+// from an existing PDF and save it as a new document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,13 +23,20 @@ class Program
             return;
         }
 
-        // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly
-        PdfFileEditor editor = new PdfFileEditor();
+        try
+        {
+            // PdfFileEditor does NOT implement IDisposable; instantiate normally
+            PdfFileEditor editor = new PdfFileEditor();
 
-        // Extract pages 22 through 28 (inclusive) from the source PDF
-        // Correct overload: Extract(string sourceFile, int startPage, int endPage, string outputFile)
-        editor.Extract(sourcePath, 22, 28, outputPath);
+            // Extract pages 22 through 28 (inclusive) from the source PDF
+            // Correct signature: Extract(string sourceFile, int startPage, int endPage, string outputFile)
+            editor.Extract(sourcePath, 22, 28, outputPath);
 
-        Console.WriteLine($"Pages 22‑28 have been extracted to '{outputPath}'.");
+            Console.WriteLine($"Pages 22‑28 extracted to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during extraction: {ex.Message}");
+        }
     }
 }

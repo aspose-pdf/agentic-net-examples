@@ -1,9 +1,9 @@
-// Extract FreeText and Text Annotations from a PDF
+// Extract FreeText and Text Annotations to a New PDF
 //
-// Demonstrates how to load a PDF with Aspose.Pdf, filter annotations by type (FreeText and Text),
-// and write their details to a text file.
+// Demonstrates how to filter FreeText and Text annotations from a source PDF and copy them into a
+// new PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,42 +14,48 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "extracted_annotations.txt";
+        const string inputPdf = "input.pdf";
+        const string outputPdf = "extracted_annotations.pdf";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Define the annotation types we want to extract: FreeText and Text
-        AnnotationType[] targetTypes = new[]
-        {
-            AnnotationType.FreeText,
-            AnnotationType.Text
-        };
+        // Load the source document.
+        var srcDoc = new Document(inputPdf);
 
-        // Load the document to access page annotations
-        using (Document doc = new Document(inputPath))
-        using (StreamWriter writer = new StreamWriter(outputPath))
+        // Create a new document that will contain only the selected annotations.
+        var outDoc = new Document();
+        // Ensure at least one page exists – Aspose.Pdf requires a page before adding annotations.
+        outDoc.Pages.Add();
+
+        // Define the annotation types we are interested in.
+        AnnotationType[] wantedTypes = new[] { AnnotationType.FreeText, AnnotationType.Text };
+
+        // Iterate through all pages of the source document.
+        for (int pageIdx = 1; pageIdx <= srcDoc.Pages.Count; pageIdx++)
         {
-            // Iterate through all pages (Aspose.Pdf uses 1‑based indexing)
-            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            var srcPage = srcDoc.Pages[pageIdx];
+
+            // Add missing pages to the output document so the page numbers match.
+            while (outDoc.Pages.Count < pageIdx)
+                outDoc.Pages.Add();
+
+            foreach (Annotation ann in srcPage.Annotations)
             {
-                // Access annotations directly from the page object
-                Page page = doc.Pages[pageNum];
-                foreach (Annotation ann in page.Annotations)
-                {
-                    // Filter only the desired annotation types
-                    if (Array.IndexOf(targetTypes, ann.AnnotationType) >= 0)
-                    {
-                        writer.WriteLine($"Page {pageNum}, Type: {ann.AnnotationType}, Contents: {ann.Contents}");
-                    }
-                }
+                // Keep only the desired annotation types.
+                if (Array.IndexOf(wantedTypes, ann.AnnotationType) < 0)
+                    continue;
+
+                // Clone the annotation because an annotation instance belongs to a single document.
+                Annotation cloned = (Annotation)ann.Clone();
+                outDoc.Pages[pageIdx].Annotations.Add(cloned);
             }
         }
 
-        Console.WriteLine($"Selected annotations have been saved to '{outputPath}'.");
+        outDoc.Save(outputPdf);
+        Console.WriteLine($"Annotations of type FreeText and Text saved to '{outputPdf}'.");
     }
 }

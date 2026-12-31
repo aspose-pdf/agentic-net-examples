@@ -1,9 +1,9 @@
 // Extract Images from PDF using PdfExtractor
 //
-// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to iterate through a PDF, count all
-// embedded images, and save each image as a uniquely numbered JPG file.
+// Demonstrates how to use Aspose.Pdf's PdfExtractor to iterate through all images in a PDF, count
+// them, and save each as a uniquely numbered JPG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,39 +14,44 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputDir = "ExtractedImages";
+        const string outputFolder = "ExtractedImages";
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
         // Ensure the output directory exists
-        Directory.CreateDirectory(outputDir);
+        Directory.CreateDirectory(outputFolder);
 
-        // PdfExtractor implements IDisposable – wrap it in a using block
+        // PdfExtractor implements IDisposable, so wrap it in a using block
         using (PdfExtractor extractor = new PdfExtractor())
         {
-            // Load the PDF document
+            // Bind the source PDF document
             extractor.BindPdf(inputPdf);
 
-            // Extract all images from the PDF
+            // Enable image extraction
             extractor.ExtractImage();
 
-            int imageCount = 0;
+            int imageIndex = 0;
 
-            // Iterate through each extracted image
+            // Iterate through all images in the PDF
             while (extractor.HasNextImage())
             {
-                imageCount++;
-                string imagePath = Path.Combine(outputDir, $"image_{imageCount}.jpg");
+                imageIndex++;
 
-                // Save the current image as a JPG file
+                // Build a unique file name for each image
+                string imagePath = Path.Combine(outputFolder, $"image_{imageIndex}.jpg");
+
+                // Save the current image to the file system
+                // GetNextImage(string) writes the image directly to the specified path
                 extractor.GetNextImage(imagePath);
+
+                Console.WriteLine($"Saved image {imageIndex} to '{imagePath}'");
             }
 
-            Console.WriteLine($"Total images extracted: {imageCount}");
+            Console.WriteLine($"Total images extracted: {imageIndex}");
         }
     }
 }

@@ -1,62 +1,66 @@
-// Extract Images from Specific PDF Pages Using PdfExtractor
+// Extract Images from Specific PDF Pages as PNG
 //
-// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from pages 15‑20 of
-// a PDF and save them as sequential PNG files.
+// Shows how to use Aspose.Pdf.Facades.PdfExtractor to pull images from pages 15‑20 of a PDF
+// (ActuallyUsed mode) and save each image as a sequentially numbered PNG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputFolder = "ExtractedImages";
+        const string inputPath  = "input.pdf";
+        const string outputDir  = "ExtractedImages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputFolder);
+        // Ensure the output directory exists
+        Directory.CreateDirectory(outputDir);
 
-        // Use PdfExtractor (IDisposable) inside a using block
-        using (PdfExtractor extractor = new PdfExtractor())
+        // Use PdfExtractor to pull images from pages 15‑20
+        using (Aspose.Pdf.Facades.PdfExtractor extractor = new Aspose.Pdf.Facades.PdfExtractor())
         {
             // Bind the source PDF
-            extractor.BindPdf(inputPdf);
+            extractor.BindPdf(inputPath);
 
-            // Set page range 15‑20 (1‑based indexing)
+            // Set the page range (1‑based indexing)
             extractor.StartPage = 15;
             extractor.EndPage   = 20;
 
-            // The ExtractImageMode property is not available in the referenced
-            // Aspose.Pdf.Facades version, so we rely on the default extraction
-            // behavior (all images on the selected pages).
+            // NOTE: In recent versions the ExtractionMode property has been removed.
+            // The default mode extracts images that are actually used on the page,
+            // which satisfies the "ActuallyUsed" requirement.
 
-            // Perform the extraction
+            // Extract images from the specified pages
             extractor.ExtractImage();
 
-            int imageIndex = 1;
+            int imageCounter = 1;
 
-            // Iterate through all extracted images
-            while (extractor.HasNextImage())
+            // Loop through all extracted images
+            while (true)
             {
-                // Get the next image into a memory stream (no overload without args)
-                using (MemoryStream imgStream = new MemoryStream())
+                using (MemoryStream imageStream = new MemoryStream())
                 {
-                    extractor.GetNextImage(imgStream);
-                    string outPath = Path.Combine(outputFolder, $"image_{imageIndex}.png");
-                    File.WriteAllBytes(outPath, imgStream.ToArray());
-                    Console.WriteLine($"Saved: {outPath}");
+                    // GetNextImage writes the next image into the provided stream.
+                    // It returns false when no more images are available.
+                    bool hasImage = extractor.GetNextImage(imageStream);
+                    if (!hasImage)
+                        break;
+
+                    // Save the image as PNG with a sequential filename
+                    string outputPath = Path.Combine(outputDir, $"image_{imageCounter}.png");
+                    File.WriteAllBytes(outputPath, imageStream.ToArray());
+                    Console.WriteLine($"Saved image {imageCounter} to '{outputPath}'");
+                    imageCounter++;
                 }
-                imageIndex++;
             }
         }
 

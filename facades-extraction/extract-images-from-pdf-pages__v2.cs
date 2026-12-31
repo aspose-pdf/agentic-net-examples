@@ -1,59 +1,63 @@
-// Extract Images from PDF Pages Using PdfExtractor
+// Extract Images from Specific PDF Pages
 //
-// Demonstrates how to bind a PDF, set a page range, extract images, and save each image as a JPEG
-// file using Aspose.Pdf.Facades.PdfExtractor.
+// Demonstrates how to bind a PDF, limit extraction to pages 1‑3, extract all images, and save each
+// image as a JPG file using Aspose.Pdf's PdfExtractor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputDir = "ExtractedImages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         Directory.CreateDirectory(outputDir);
 
-        // PdfExtractor implements IDisposable – wrap it in a using block.
-        using (PdfExtractor extractor = new PdfExtractor())
+        try
         {
-            // Bind the source PDF file.
-            extractor.BindPdf(inputPdf);
-
-            // Define the page range (1‑based indexing).
-            extractor.StartPage = 1;
-            extractor.EndPage   = 3;
-
-            // The ExtractImageMode property does not exist in the referenced
-            // Aspose.Pdf.Facades version. Image extraction works with the default
-            // behavior, so the line is removed.
-            // extractor.ExtractImageMode = ExtractImageMode.DefinedInResources;
-
-            // Extract images from the specified pages.
-            extractor.ExtractImage();
-
-            int imageIndex = 1;
-            while (extractor.HasNextImage())
+            // PdfExtractor implements IDisposable – wrap in using for deterministic disposal
+            using (PdfExtractor extractor = new PdfExtractor())
             {
-                string outPath = Path.Combine(outputDir, $"Image_{imageIndex}.jpg");
-                // Save the next image as JPEG.
-                extractor.GetNextImage(outPath, ImageFormat.Jpeg);
-                Console.WriteLine($"Saved image {imageIndex} → {outPath}");
-                imageIndex++;
+                // Bind the source PDF file
+                extractor.BindPdf(inputPath);
+
+                // Set the page range (Aspose.Pdf uses 1‑based indexing)
+                extractor.StartPage = 1;
+                extractor.EndPage   = 3;
+
+                // The ExtractImageMode property does not exist in the referenced version of Aspose.Pdf.
+                // Image extraction is performed by calling ExtractImage() which extracts all images by default.
+                // Therefore the line that set ExtractImageMode has been removed.
+
+                // Extract images from the specified pages
+                extractor.ExtractImage();
+
+                int imageIndex = 1;
+                // Iterate through all extracted images
+                while (extractor.HasNextImage())
+                {
+                    string outPath = Path.Combine(outputDir, $"Image_{imageIndex}.jpg");
+                    // GetNextImage writes the image directly to the file system
+                    extractor.GetNextImage(outPath);
+                    Console.WriteLine($"Saved image {imageIndex} → {outPath}");
+                    imageIndex++;
+                }
             }
         }
-
-        Console.WriteLine("Image extraction completed.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

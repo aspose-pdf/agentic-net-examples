@@ -1,60 +1,61 @@
-// Extract Annotation Text from Specific PDF Pages
+// Extract Annotations from Specific PDF Pages
 //
-// Shows how to load a PDF with Aspose.Pdf, iterate over pages 10‑15, collect the Contents of each
-// annotation, and write the collected text to a .txt file.
+// Shows how to load a PDF with Aspose.Pdf, iterate pages 10‑15, read each annotation's Contents,
+// and write them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "Pages10_15.txt";
+        const string pdfPath = "input.pdf";
+        const string outputPath = "Pages10_15.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document.
-        var document = new Document(inputPdf);
-
-        // Ensure the requested page range exists.
-        int startPage = 10;
-        int endPage   = 15;
-        if (startPage > document.Pages.Count)
+        try
         {
-            Console.Error.WriteLine("Start page is beyond the document page count.");
-            return;
-        }
-        endPage = Math.Min(endPage, document.Pages.Count);
+            // Load the PDF document using the high‑level Document API (PdfExtractor no longer supports annotation extraction)
+            Document pdfDocument = new Document(pdfPath);
 
-        var sb = new StringBuilder();
-
-        // Iterate over the required pages and collect annotation contents.
-        for (int pageNumber = startPage; pageNumber <= endPage; pageNumber++)
-        {
-            var page = document.Pages[pageNumber]; // Pages collection is 1‑based.
-            foreach (var annotation in page.Annotations)
+            // Ensure the requested page range is within the document bounds
+            int startPage = 10;
+            int endPage   = 15;
+            if (startPage > pdfDocument.Pages.Count)
             {
-                // Most annotation types expose the Contents property.
-                string content = annotation.Contents;
-                if (!string.IsNullOrEmpty(content))
+                Console.Error.WriteLine("Start page is beyond the number of pages in the document.");
+                return;
+            }
+            endPage = Math.Min(endPage, pdfDocument.Pages.Count);
+
+            using (StreamWriter writer = new StreamWriter(outputPath, false))
+            {
+                // Iterate through the required pages and write each annotation's Contents to the text file
+                for (int pageNumber = startPage; pageNumber <= endPage; pageNumber++)
                 {
-                    sb.AppendLine(content);
+                    var page = pdfDocument.Pages[pageNumber];
+                    foreach (var annotation in page.Annotations)
+                    {
+                        string content = annotation?.Contents ?? string.Empty;
+                        writer.WriteLine(content);
+                    }
                 }
             }
-        }
 
-        // Write the collected annotation texts to the output file.
-        File.WriteAllText(outputTxt, sb.ToString());
-        Console.WriteLine($"Annotations from pages {startPage}‑{endPage} saved to '{outputTxt}'.");
+            Console.WriteLine($"Annotations from pages {startPage}-{endPage} saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

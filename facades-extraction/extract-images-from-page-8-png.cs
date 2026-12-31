@@ -1,57 +1,49 @@
 // Extract Images from Page 8 as PNG
 //
-// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images from a single PDF
-// page (page 8) and save them as PNG files.
+// Demonstrates how to use Aspose.Pdf.Facades.PdfExtractor to extract all images used on page 8 of a
+// PDF and save them as PNG files.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing.Imaging;
 using Aspose.Pdf.Facades;
+using System.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputFolder = "ExtractedImages";
+        const string pdfPath = "input.pdf";
+        const string outputDir = "ExtractedImages";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Ensure output directory exists
-        Directory.CreateDirectory(outputFolder);
+        Directory.CreateDirectory(outputDir);
 
-        // PdfExtractor implements IDisposable, so wrap it in a using block
+        // Extract images from page 8 using the default extraction mode (all used images are extracted)
         using (PdfExtractor extractor = new PdfExtractor())
         {
-            // Bind the source PDF
-            extractor.BindPdf(inputPdf);
-
-            // Restrict extraction to page 8 only (1‑based index)
+            extractor.BindPdf(pdfPath);
+            // set the page range – page numbers are 1‑based
             extractor.StartPage = 8;
             extractor.EndPage   = 8;
 
-            // The ExtractImageMode property is not available in the referenced Aspose.Pdf version.
-            // The default extraction extracts all images on the selected pages, which satisfies the requirement.
-            // extractor.ExtractImageMode = ExtractImageMode.ActuallyUsed; // <-- removed for compatibility
-
-            // Start image extraction
+            // Enable image extraction. The ExtractImageMode enum/property is not available in the
+            // referenced Aspose.Pdf.Facades version, so we rely on the default behavior.
             extractor.ExtractImage();
 
-            int imageIndex = 1;
-            // Loop through all extracted images
+            int imgCount = 1;
             while (extractor.HasNextImage())
             {
-                string imagePath = Path.Combine(outputFolder, $"page8_image_{imageIndex}.png");
-                // Save the current image as PNG (ImageFormat determines the format)
-                extractor.GetNextImage(imagePath, ImageFormat.Png);
-                Console.WriteLine($"Saved image: {imagePath}");
-                imageIndex++;
+                string outPath = Path.Combine(outputDir, $"Page8_Image{imgCount}.png");
+                // GetNextImage writes the image directly to a file; specify PNG format
+                extractor.GetNextImage(outPath, ImageFormat.Png);
+                imgCount++;
             }
         }
 

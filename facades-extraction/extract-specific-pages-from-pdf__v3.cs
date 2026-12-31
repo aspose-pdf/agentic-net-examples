@@ -1,9 +1,9 @@
 // Extract Specific Pages from PDF
 //
-// Demonstrates how to extract pages 11, 22, and 33 from a PDF file using Aspose.Pdf's PdfFileEditor
-// and save them to a new PDF document.
+// Shows how to extract selected pages (11, 22, 33) from a source PDF using
+// Aspose.Pdf.Facades.PdfFileEditor and save them to a new PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,10 +22,10 @@ class Program
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable; instantiate directly.
+        // PdfFileEditor does NOT implement IDisposable; instantiate directly.
         PdfFileEditor editor = new PdfFileEditor();
 
-        // Pages to extract (1‑based indexing as required by Aspose.Pdf).
+        // Pages are 1‑based. Extract pages 11, 22, and 33.
         int[] pagesToExtract = new int[] { 11, 22, 33 };
 
         try
@@ -36,7 +36,7 @@ class Program
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during extraction: {ex.Message}");
+            Console.Error.WriteLine($"Extraction failed: {ex.Message}");
         }
     }
 }

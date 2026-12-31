@@ -1,9 +1,9 @@
-// Extract PDF Text to File Using PdfExtractor
+// Extract PDF Text to a TXT File with PdfExtractor
 //
-// Shows how to bind a PDF with Aspose.Pdf.Facades.PdfExtractor, extract its textual content,
-// retrieve the text via GetText into a memory stream, and write the result to a plain‑text file.
+// Shows how to use Aspose.Pdf.Facades.PdfExtractor to extract all textual content from a PDF
+// document and write it to a plain text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades extraction), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades extraction), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,39 +23,32 @@ class Program
             return;
         }
 
-        try
+        // PdfExtractor implements IDisposable, so wrap it in a using block.
+        using (PdfExtractor extractor = new PdfExtractor())
         {
-            // PdfExtractor implements IDisposable, so wrap it in a using block.
-            using (PdfExtractor extractor = new PdfExtractor())
+            // Bind the source PDF document.
+            extractor.BindPdf(inputPdfPath);
+
+            // Extract all textual content from the PDF.
+            extractor.ExtractText();
+
+            // Get the extracted text via a stream (GetText has no parameter‑less overload).
+            string allText;
+            using (MemoryStream textStream = new MemoryStream())
             {
-                // Bind the source PDF document.
-                extractor.BindPdf(inputPdfPath);
-
-                // Extract all textual content from the document.
-                extractor.ExtractText();
-
-                // GetText does not have a parameter‑less overload. Write the text to a
-                // MemoryStream, then read the stream back as a string.
-                string allText;
-                using (MemoryStream textStream = new MemoryStream())
+                extractor.GetText(textStream); // writes text to the stream
+                // Reset position to read from the beginning.
+                textStream.Position = 0;
+                using (StreamReader reader = new StreamReader(textStream, Encoding.UTF8))
                 {
-                    extractor.GetText(textStream); // writes text into the stream
-                    textStream.Position = 0;        // rewind for reading
-                    using (StreamReader reader = new StreamReader(textStream, Encoding.UTF8))
-                    {
-                        allText = reader.ReadToEnd();
-                    }
+                    allText = reader.ReadToEnd();
                 }
-
-                // Write the extracted text to a plain‑text file.
-                File.WriteAllText(outputTxtPath, allText);
             }
 
-            Console.WriteLine($"Text extracted to '{outputTxtPath}'.");
+            // Write the text to a .txt file.
+            File.WriteAllText(outputTxtPath, allText);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Text extracted to '{outputTxtPath}'.");
     }
 }
