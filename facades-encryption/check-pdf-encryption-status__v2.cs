@@ -1,9 +1,9 @@
-// Check PDF Encryption Status and Write to File
+// Check PDF Encryption Status
 //
-// Demonstrates how to bind a PDF to PdfFileInfo, determine if it is encrypted, and write the result
-// to a text file.
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades, bind it to PdfFileInfo, determine whether
+// the document is encrypted, and write the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,11 +18,11 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Bind the PDF file to PdfFileInfo to inspect its properties
+        // Bind the PDF to PdfFileInfo to inspect its properties
         PdfFileInfo fileInfo = new PdfFileInfo();
         fileInfo.BindPdf(pdfPath);
 
@@ -30,11 +30,14 @@ class Program
         string status = fileInfo.IsEncrypted ? "Encrypted" : "Not encrypted";
 
         // Write the result to a text file
-        using (StreamWriter writer = new StreamWriter(outputPath, false))
+        try
         {
-            writer.WriteLine(status);
+            File.WriteAllText(outputPath, status);
+            Console.WriteLine($"Encryption status written to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Encryption status written to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Failed to write output file: {ex.Message}");
+        }
     }
 }

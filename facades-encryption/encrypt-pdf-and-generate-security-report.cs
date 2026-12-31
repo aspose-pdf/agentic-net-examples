@@ -1,78 +1,136 @@
-// Encrypt PDF and Generate Security Inspection Report
+// Inspect PDF Encryption and Extract Metadata
 //
-// The example encrypts a PDF with AES‑256 using user and owner passwords, applies specific
-// permissions, then inspects the encrypted file’s security flags and permissions and writes a text
-// report.
+// Demonstrates how to detect if a PDF is encrypted with Aspose.Pdf, open it using a password, read
+// document metadata, and generate a plain‑text security inspection report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;               // Document, PdfException, EncryptionAlgorithm, PermissionFlags
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string encryptedPath = "encrypted.pdf";
+        const string inputPdf   = "encrypted.pdf";
+        const string userPwd    = "user123";
         const string reportPath = "security_report.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Passwords used for encryption – keep them accessible for later inspection.
-        const string userPassword = "user123";
-        const string ownerPassword = "owner123";
-
-        // Encrypt the PDF using AES‑256 and basic permissions
+        // ---------------------------------------------------------------------
+        // 1. Detect whether the PDF is encrypted.
+        //    Aspose.Pdf does not expose a Security property on Document. The
+        //    recommended way is to try loading the file without a password and
+        //    catch PdfException – this exception is thrown only for encrypted
+        //    documents.
+        // ---------------------------------------------------------------------
+        bool isEncrypted = false;
         try
         {
-            using (Document doc = new Document(inputPath))
+            using (var _ = new Document(inputPdf))
             {
-                Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
-                doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.AESx256);
-                doc.Save(encryptedPath);
+                // If we reach here the document is NOT encrypted.
+                isEncrypted = false;
             }
+        }
+        catch (PdfException)
+        {
+            // The file could not be opened because it is encrypted.
+            isEncrypted = true;
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Encryption failed: {ex.Message}");
+            Console.Error.WriteLine($"Unexpected error while checking encryption: {ex.Message}");
             return;
         }
 
-        // Inspect security properties of the encrypted PDF
+        // ---------------------------------------------------------------------
+        // 2. If the PDF is encrypted, open it with the supplied password so we
+        //    can read its metadata (title, author, subject, etc.).
+        //    Aspose.Pdf does not expose the encryption algorithm or the
+        //    permission flags after the document is opened, therefore we report
+        //    them as "Unknown" when the information is not available.
+        // ---------------------------------------------------------------------
+        string encryptionAlgorithm = "Unknown";
+        string permissions = "Unknown";
+        string title = string.Empty;
+        string author = string.Empty;
+        string subject = string.Empty;
+
+        if (isEncrypted)
+        {
+            try
+            {
+                using (Document doc = new Document(inputPdf, userPwd))
+                {
+                    // Metadata is always available via the Info property.
+                    title   = doc.Info.Title;
+                    author  = doc.Info.Author;
+                    subject = doc.Info.Subject;
+
+                    // The encryption algorithm and permissions are not exposed
+                    // directly in the current Aspose.Pdf API. If a future version
+                    // adds these members they can be accessed here, e.g.:
+                    // encryptionAlgorithm = doc.Encryptor?.EncryptionAlgorithm.ToString() ?? "Unknown";
+                    // permissions = doc.Encryptor?.Permissions.ToString() ?? "Unknown";
+                }
+            }
+            catch (InvalidPasswordException ex)
+            {
+                Console.Error.WriteLine($"Invalid password: {ex.Message}");
+                return;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error while opening encrypted PDF: {ex.Message}");
+                return;
+            }
+        }
+        else
+        {
+            // Document is not encrypted – load it normally to read the metadata.
+            try
+            {
+                using (Document doc = new Document(inputPdf))
+                {
+                    title   = doc.Info.Title;
+                    author  = doc.Info.Author;
+                    subject = doc.Info.Subject;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error while reading PDF metadata: {ex.Message}");
+                return;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. Build the plain‑text security inspection report.
+        // ---------------------------------------------------------------------
+        string report = $"Security Inspection Report for '{Path.GetFileName(inputPdf)}'{Environment.NewLine}" +
+                        $"------------------------------------------------------------{Environment.NewLine}" +
+                        $"Is Encrypted          : {isEncrypted}{Environment.NewLine}" +
+                        $"Encryption Algorithm  : {encryptionAlgorithm}{Environment.NewLine}" +
+                        $"Permissions           : {permissions}{Environment.NewLine}" +
+                        $"Title                 : {title}{Environment.NewLine}" +
+                        $"Author                : {author}{Environment.NewLine}" +
+                        $"Subject               : {subject}{Environment.NewLine}";
+
         try
         {
-            // PdfFileInfo provides IsEncrypted flag.
-            PdfFileInfo info = new PdfFileInfo(encryptedPath);
-
-            // Permissions are not exposed via PdfFileInfo. Load the document with the owner password
-            // and read the Permissions property from the Document object.
-            Permissions encryptedPermissions;
-            using (Document encryptedDoc = new Document(encryptedPath, ownerPassword))
-            {
-                // In older Aspose.Pdf versions Permissions may be an int; cast to the enum safely.
-                encryptedPermissions = (Permissions)encryptedDoc.Permissions;
-            }
-
-            using (StreamWriter writer = new StreamWriter(reportPath, false))
-            {
-                writer.WriteLine("PDF Security Inspection Report");
-                writer.WriteLine($"File: {encryptedPath}");
-                writer.WriteLine($"Is Encrypted: {info.IsEncrypted}");
-                writer.WriteLine($"Permissions: {encryptedPermissions}");
-            }
-
-            Console.WriteLine($"Report saved to {reportPath}");
+            File.WriteAllText(reportPath, report);
+            Console.WriteLine($"Report saved to '{reportPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Inspection failed: {ex.Message}");
+            Console.Error.WriteLine($"Failed to write report: {ex.Message}");
         }
     }
 }

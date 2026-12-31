@@ -1,9 +1,9 @@
-// Check PDF Encryption Status with Aspose.Pdf
+// Check PDF Encryption Status and Generate Summary
 //
-// Demonstrates how to load a PDF, bind it to a PdfFileInfo object, and determine whether the file
-// is encrypted, then output a plain‑text summary.
+// The example loads a PDF file, binds it to Aspose.Pdf.Facades.PdfFileInfo, checks whether the
+// document is encrypted, and creates a plain‑text summary of the encryption status.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,8 +13,8 @@ class Program
 {
     static void Main()
     {
-        // Path to the PDF file to be inspected
         const string pdfPath = "input.pdf";
+        const string summaryPath = "summary.txt";
 
         if (!File.Exists(pdfPath))
         {
@@ -22,32 +22,29 @@ class Program
             return;
         }
 
-        // PdfFileInfo provides file‑level information such as encryption status
+        // Bind the PDF file to PdfFileInfo to access its properties
         PdfFileInfo fileInfo = new PdfFileInfo();
-
-        // Bind the PDF file to the PdfFileInfo instance
         fileInfo.BindPdf(pdfPath);
 
-        // Determine whether the PDF is encrypted
+        // Check encryption status
         bool isEncrypted = fileInfo.IsEncrypted;
 
         // Build a plain‑text summary
-        string summary = $"PDF File: {Path.GetFileName(pdfPath)}{Environment.NewLine}" +
-                         $"Encrypted: {isEncrypted}{Environment.NewLine}";
+        string summary = $"File: {Path.GetFileName(pdfPath)}{Environment.NewLine}" +
+                         $"Encrypted: {(isEncrypted ? "Yes" : "No")}";
 
-        // Output the summary to the console
+        // Output summary to console
         Console.WriteLine(summary);
 
-        // Optionally, write the summary to a text file
-        const string outputTxt = "pdf_encryption_summary.txt";
+        // Optionally write the summary to a text file
         try
         {
-            File.WriteAllText(outputTxt, summary);
-            Console.WriteLine($"Summary written to '{outputTxt}'.");
+            File.WriteAllText(summaryPath, summary);
+            Console.WriteLine($"Summary written to {summaryPath}");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Failed to write summary file: {ex.Message}");
+            Console.Error.WriteLine($"Failed to write summary: {ex.Message}");
         }
     }
 }

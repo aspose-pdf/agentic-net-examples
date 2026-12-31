@@ -1,15 +1,13 @@
-// Encrypt PDF with RC4 and Enable Screen Reader Permission
+// Encrypt PDF with RC4 and Allow Screen Readers
 //
-// Loads a PDF, applies 128‑bit RC4 encryption with user and owner passwords, enables the
-// ExtractContentWithDisabilities permission (allow screen readers), and saves the encrypted
-// document.
+// Demonstrates how to encrypt a PDF using 128‑bit RC4, set user and owner passwords, and enable the
+// screen‑reader permission with Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Security;
 
 class Program
 {
@@ -27,16 +25,16 @@ class Program
         }
 
         // Load the PDF document
-        Document pdfDocument = new Document(inputPath);
+        Document doc = new Document(inputPath);
 
-        // Define permissions – allow screen readers (ExtractContentWithDisabilities)
+        // Define permissions – allow screen readers
         Permissions permissions = Permissions.ExtractContentWithDisabilities;
 
-        // Encrypt the document using 128‑bit RC4 algorithm
-        pdfDocument.Encrypt(userPassword, ownerPassword, permissions, CryptoAlgorithm.RC4x128);
+        // Apply RC4 encryption with a 128‑bit key
+        doc.Encrypt(userPassword, ownerPassword, permissions, CryptoAlgorithm.RC4x128);
 
         // Save the encrypted PDF
-        pdfDocument.Save(outputPath);
+        doc.Save(outputPath);
 
         Console.WriteLine($"Encrypted PDF saved to '{outputPath}'.");
     }

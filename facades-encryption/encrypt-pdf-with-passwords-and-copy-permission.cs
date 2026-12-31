@@ -1,10 +1,9 @@
-// Encrypt PDF with User/Owner Passwords and Copy Permission
+// Encrypt PDF with Passwords and Permissions
 //
-// The example loads an existing PDF, applies AES‑256 encryption with a user and owner password, and
-// restricts permissions to allow only content extraction (copy). The encrypted document is then
-// saved as a new file.
+// Demonstrates loading a PDF, applying password protection with user and owner passwords, granting
+// copy permission, and saving the encrypted document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -26,25 +25,18 @@ class Program
             return;
         }
 
-        try
-        {
-            // Load the PDF document
-            Document doc = new Document(inputPath);
+        // Load the PDF document.
+        Document doc = new Document(inputPath);
 
-            // Define the permissions – allow copying content only
-            Permissions permissions = Permissions.ExtractContent; // copy content
+        // Allow copying of content by granting the ExtractContent permission.
+        Permissions perms = Permissions.ExtractContent;
 
-            // Encrypt the document with user and owner passwords, the defined permissions and AES‑256 algorithm
-            doc.Encrypt(userPassword, ownerPassword, permissions, CryptoAlgorithm.AESx256);
+        // Encrypt the PDF with the specified passwords and permissions.
+        doc.Encrypt(userPassword, ownerPassword, perms, CryptoAlgorithm.AESx256);
 
-            // Save the encrypted PDF
-            doc.Save(outputPath);
+        // Save the encrypted PDF.
+        doc.Save(outputPath);
 
-            Console.WriteLine($"Encrypted PDF saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Encrypted PDF saved to '{outputPath}'.");
     }
 }

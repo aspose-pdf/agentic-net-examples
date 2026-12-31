@@ -1,23 +1,23 @@
 // Change Owner Password of Encrypted PDF
 //
-// Shows how to open an encrypted PDF with the existing user password, re‑encrypt it with a new
-// owner password while keeping the user password unchanged, and save the updated file.
+// Demonstrates loading an AES‑256 encrypted PDF with the existing user password, preserving its
+// permissions, and re‑encrypting it with a new owner password while keeping the user password
+// unchanged.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades; // Included as per requirement
 
 class Program
 {
     static void Main()
     {
         const string inputPath = "encrypted_input.pdf";
-        const string outputPath = "output.pdf";
-        const string userPassword = "user123";
-        const string newOwnerPassword = "newOwner456";
+        const string outputPath = "owner_changed.pdf";
+        const string userPassword = "user123";          // existing user password (unchanged)
+        const string newOwnerPassword = "newOwner456"; // new owner password
 
         if (!File.Exists(inputPath))
         {
@@ -27,20 +27,18 @@ class Program
 
         try
         {
-            // Load the encrypted PDF using the existing user password
-            using (Document doc = new Document(inputPath, userPassword))
-            {
-                // Define permissions (retain typical permissions)
-                Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
+            // Load the encrypted PDF using the known user password
+            Document pdfDoc = new Document(inputPath, userPassword);
 
-                // Re‑encrypt with the same user password and a new owner password
-                doc.Encrypt(userPassword, newOwnerPassword, perms, CryptoAlgorithm.AESx256);
+            // Preserve the current permissions (cast from int to Permissions enum)
+            Permissions currentPermissions = (Permissions)pdfDoc.Permissions;
 
-                // Save the updated PDF
-                doc.Save(outputPath);
-            }
+            // Re‑encrypt with the same user password and the new owner password.
+            // Keep the encryption algorithm as AES‑256 (most common and secure).
+            pdfDoc.Encrypt(userPassword, newOwnerPassword, currentPermissions, CryptoAlgorithm.AESx256);
 
-            Console.WriteLine($"Owner password changed and saved to '{outputPath}'.");
+            // Save the updated PDF
+            pdfDoc.Save(outputPath);
         }
         catch (InvalidPasswordException ex)
         {

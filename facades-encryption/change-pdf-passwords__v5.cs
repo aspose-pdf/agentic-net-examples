@@ -1,21 +1,23 @@
-// Change PDF Passwords Using PdfFileSecurity
+// Update PDF Passwords Using PdfFileSecurity
 //
-// Shows how to load an encrypted PDF, bind it to PdfFileSecurity, replace the user and owner
-// passwords while keeping default encryption settings, and save the updated PDF.
+// Shows how to bind to an encrypted PDF, decrypt it with the owner password, set new user and owner
+// passwords while keeping the default RC4 128‑bit encryption, and save the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath   = "encrypted_input.pdf";
-        const string outputPath  = "reprotected_output.pdf";
+        const string inputPath  = "encrypted_input.pdf";
+        const string outputPath = "encrypted_output.pdf";
         const string oldUserPwd  = "oldUserPassword";
+        const string oldOwnerPwd = "oldOwnerPassword";
         const string newUserPwd  = "newUserPassword";
         const string newOwnerPwd = "newOwnerPassword";
 
@@ -25,20 +27,23 @@ class Program
             return;
         }
 
-        // PdfFileSecurity does not implement IDisposable, so no using block is required.
-        PdfFileSecurity security = new PdfFileSecurity();
-
-        // Bind the encrypted PDF. The BindPdf method accepts only the file path.
+        // Bind the encrypted PDF (single‑argument overload).
+        var security = new PdfFileSecurity();
         security.BindPdf(inputPath);
 
-        // Change the passwords. ChangePassword expects three arguments:
-        //   1. The current (old) user password.
-        //   2. The new user password.
-        //   3. The new owner password.
-        // No encryption algorithm or key size is supplied, so the default settings are kept.
-        security.ChangePassword(oldUserPwd, newUserPwd, newOwnerPwd);
+        // Decrypt the document using the owner password (single‑argument overload).
+        security.DecryptFile(oldOwnerPwd);
 
-        // Save the PDF with the new passwords.
+        // Re‑encrypt the document with the new passwords.
+        // Keep the default encryption algorithm (RC4) and key size (128‑bit).
+        security.EncryptFile(
+            newUserPwd,
+            newOwnerPwd,
+            DocumentPrivilege.AllowAll, // grant all permissions
+            KeySize.x128,
+            Algorithm.RC4);
+
+        // Save the updated PDF.
         security.Save(outputPath);
 
         Console.WriteLine($"Passwords updated and saved to '{outputPath}'.");

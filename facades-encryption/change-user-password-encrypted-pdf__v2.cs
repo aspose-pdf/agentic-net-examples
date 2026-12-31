@@ -1,24 +1,23 @@
 // Change User Password of an Encrypted PDF
 //
-// Demonstrates how to verify PDF encryption, open an encrypted document with the current password,
-// re‑encrypt it with a new user password and owner password, and save the updated file.
+// Shows how to verify that a PDF is encrypted, open it with the existing user password, replace the
+// user password while keeping current permissions, and save the re‑protected document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades; // Facades namespace is available, though not required for this task
+using Aspose.Pdf.Facades; // <-- added for PdfFileInfo
 
 class Program
 {
     static void Main()
     {
-        const string inputPath      = "encrypted_input.pdf";
-        const string outputPath     = "reencrypted_output.pdf";
-        const string oldUserPassword = "oldPass";
-        const string newUserPassword = "newPass";
-        const string ownerPassword   = "ownerPass";
+        const string inputPath = "encrypted_input.pdf";
+        const string outputPath = "reprotected_output.pdf";
+        const string oldUserPassword = "oldUserPass";
+        const string newUserPassword = "newUserPass";
 
         if (!File.Exists(inputPath))
         {
@@ -26,24 +25,38 @@ class Program
             return;
         }
 
-        // Verify whether the PDF is encrypted
-        PdfFileInfo fileInfo = new PdfFileInfo(inputPath);
-        Console.WriteLine($"IsEncrypted: {fileInfo.IsEncrypted}");
-
-        // Load the encrypted PDF using the current user password
-        using (Document doc = new Document(inputPath, oldUserPassword))
+        try
         {
-            // Define desired permissions (adjust as needed)
-            Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
+            // Verify that the PDF is encrypted
+            PdfFileInfo fileInfo = new PdfFileInfo(inputPath);
+            if (!fileInfo.IsEncrypted)
+            {
+                Console.WriteLine("The PDF is not encrypted. No password change needed.");
+                return;
+            }
 
-            // Re‑encrypt the document with a new user password
-            // CryptoAlgorithm enum is in Aspose.Pdf namespace
-            doc.Encrypt(newUserPassword, ownerPassword, perms, CryptoAlgorithm.AESx256);
+            // Load the encrypted PDF using the current user password
+            Document pdfDoc = new Document(inputPath, oldUserPassword);
+
+            // Preserve the existing permissions (if any). PdfDocument.Permissions returns an int mask.
+            Permissions currentPermissions = (Permissions)pdfDoc.Permissions;
+
+            // Re‑encrypt the document with the new user password. Keep the owner password empty (or reuse the old one if known).
+            // AES‑128 is used here; you can switch to AES‑256 or another algorithm if required.
+            pdfDoc.Encrypt(newUserPassword, string.Empty, currentPermissions, CryptoAlgorithm.AESx128);
 
             // Save the updated PDF
-            doc.Save(outputPath);
-        }
+            pdfDoc.Save(outputPath);
 
-        Console.WriteLine($"User password changed and PDF saved to '{outputPath}'.");
+            Console.WriteLine($"User password changed and PDF saved to '{outputPath}'.");
+        }
+        catch (InvalidPasswordException ex)
+        {
+            Console.Error.WriteLine($"Invalid password: {ex.Message}");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

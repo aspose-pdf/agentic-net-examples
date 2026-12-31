@@ -1,23 +1,23 @@
-// Change Owner Password of Encrypted PDF
+// Re‑encrypt PDF with New Owner Password
 //
-// Loads an encrypted PDF, verifies its encryption status, then re‑encrypts it with the same user
-// password but a new owner password and saves the updated file.
+// Loads an encrypted PDF, checks its encryption status, re‑encrypts it using the existing user
+// password and a new owner password, and saves the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades; // PdfFileInfo resides here
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath        = "encrypted_input.pdf";
-        const string outputPath       = "reencrypted_output.pdf";
-        const string userPassword     = "user123";
-        const string newOwnerPassword = "newOwner456";
+        const string inputPath      = "encrypted_input.pdf";
+        const string outputPath     = "reprotected_output.pdf";
+        const string currentUserPwd = "user123";   // existing user password
+        const string newOwnerPwd    = "newOwner456"; // new owner password
 
         if (!File.Exists(inputPath))
         {
@@ -29,19 +29,20 @@ class Program
         PdfFileInfo fileInfo = new PdfFileInfo(inputPath);
         Console.WriteLine($"IsEncrypted: {fileInfo.IsEncrypted}");
 
-        // Load the encrypted PDF using the user password
-        using (Document doc = new Document(inputPath, userPassword))
+        // Load the encrypted PDF using the existing user password
+        using (Document pdfDoc = new Document(inputPath, currentUserPwd))
         {
-            // Example permissions: allow printing and content extraction
+            // Define permissions you want to keep (example: allow printing and content extraction)
             Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
 
-            // Re‑encrypt with the same user password but a new owner password
-            doc.Encrypt(userPassword, newOwnerPassword, perms, CryptoAlgorithm.AESx256);
+            // Re‑encrypt the document with the same user password and a new owner password
+            // Use RC4x128 as a valid CryptoAlgorithm (AESx256 is also acceptable)
+            pdfDoc.Encrypt(currentUserPwd, newOwnerPwd, perms, CryptoAlgorithm.RC4x128);
 
             // Save the updated PDF
-            doc.Save(outputPath);
+            pdfDoc.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Re‑encrypted PDF saved to '{outputPath}'.");
     }
 }

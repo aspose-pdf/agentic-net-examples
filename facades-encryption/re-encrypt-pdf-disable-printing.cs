@@ -1,24 +1,24 @@
-// Re‑encrypt PDF with New Passwords and Disable Printing
+// Change PDF Passwords and Disable Printing
 //
-// The example loads an already encrypted PDF using its current user password, applies new user and
-// owner passwords, disables printing by setting permissions, and saves the re‑secured document.
+// The example loads an encrypted PDF with the existing user password, re‑encrypts it using new user
+// and owner passwords while removing the print permission, and saves the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Security; // Required for Permissions enum
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "encrypted_input.pdf";
-        const string outputPath = "resecured_output.pdf";
-        const string currentUserPassword = "oldUserPass";
-        const string newUserPassword = "newUserPass";
-        const string newOwnerPassword = "newOwnerPass";
+        const string inputPath        = "encrypted_input.pdf";
+        const string outputPath       = "updated_security.pdf";
+        const string oldUserPassword  = "oldUser";
+        const string oldOwnerPassword = "oldOwner"; // not needed for opening, kept for reference
+        const string newUserPassword  = "newUser123";
+        const string newOwnerPassword = "newOwner123";
 
         if (!File.Exists(inputPath))
         {
@@ -28,17 +28,21 @@ class Program
 
         try
         {
-            // Load the encrypted PDF using the current user password.
-            Document pdfDoc = new Document(inputPath, currentUserPassword);
+            // Load the encrypted PDF using the existing user password
+            Document pdfDoc = new Document(inputPath, oldUserPassword);
 
-            // Define permissions – we want to disable printing.
-            // Using a cast to 0 gives a Permissions value with no flags set (i.e., all optional actions disabled).
-            Permissions permissions = (Permissions)0;
+            // Define the permissions you want to keep. Omit PrintDocument to disable printing.
+            Permissions allowedPermissions = Permissions.ModifyContent |
+                                             Permissions.ExtractContent |
+                                             Permissions.ModifyTextAnnotations |
+                                             Permissions.FillForm |
+                                             Permissions.AssembleDocument;
 
-            // Re‑encrypt the document with new user/owner passwords and the desired permissions.
-            pdfDoc.Encrypt(newUserPassword, newOwnerPassword, permissions, CryptoAlgorithm.AESx256);
+            // Re‑encrypt the document with new passwords and the defined permissions.
+            // AES‑256 is used here; you can switch to AESx128 or RC4 if required.
+            pdfDoc.Encrypt(newUserPassword, newOwnerPassword, allowedPermissions, CryptoAlgorithm.AESx256);
 
-            // Save the updated PDF.
+            // Save the updated PDF
             pdfDoc.Save(outputPath);
         }
         catch (Exception ex)

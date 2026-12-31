@@ -1,9 +1,9 @@
-// Re‑encrypt PDF with 256‑bit AES and Change Password
+// Change PDF User Password and Re‑encrypt with AES‑256
 //
-// Loads an existing password‑protected PDF, updates the user and owner passwords, applies 256‑bit
-// AES encryption with specified permissions, and saves the re‑encrypted document.
+// Loads an encrypted PDF, changes its user password, and re‑applies 256‑bit AES encryption with
+// specified permissions, then saves the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,11 +13,11 @@ class Program
 {
     static void Main()
     {
-        const string inputPath          = "encrypted_input.pdf";
-        const string outputPath         = "reencrypted_output.pdf";
-        const string currentUserPassword = "oldUserPassword";
-        const string newUserPassword    = "newUserPassword";
-        const string newOwnerPassword   = "newOwnerPassword";
+        const string inputPath      = "encrypted_input.pdf";
+        const string outputPath     = "reprotected_output.pdf";
+        const string oldPassword    = "oldPassword";   // current user password
+        const string newUserPassword = "newPassword"; // new user password
+        const string ownerPassword  = "ownerPassword"; // owner password (can be null if not needed)
 
         if (!File.Exists(inputPath))
         {
@@ -27,20 +27,20 @@ class Program
 
         try
         {
-            // Load the encrypted PDF using the existing user password
-            using (Document doc = new Document(inputPath, currentUserPassword))
+            // Load the encrypted PDF using the existing password
+            using (Document doc = new Document(inputPath, oldPassword))
             {
-                // Example permissions – adjust as needed
+                // Define desired permissions (example: allow printing and content extraction)
                 Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
 
-                // Apply new 256‑bit AES encryption with the new passwords
-                doc.Encrypt(newUserPassword, newOwnerPassword, perms, CryptoAlgorithm.AESx256);
+                // Re‑encrypt with AES 256‑bit algorithm and the new user password
+                doc.Encrypt(newUserPassword, ownerPassword, perms, CryptoAlgorithm.AESx256);
 
-                // Save the re‑encrypted PDF
+                // Save the updated PDF
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"Re‑encrypted PDF saved to '{outputPath}'.");
+            Console.WriteLine($"Password changed and PDF saved to '{outputPath}'.");
         }
         catch (InvalidPasswordException ex)
         {

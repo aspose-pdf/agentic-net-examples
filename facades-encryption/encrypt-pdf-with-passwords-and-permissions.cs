@@ -1,13 +1,14 @@
 // Encrypt PDF with User and Owner Passwords
 //
-// The example loads an existing PDF, applies AES‑256 encryption with a user and owner password,
-// grants all standard permissions, and saves the encrypted document.
+// Shows how to load a PDF, apply AES‑256 encryption with user and owner passwords, grant full
+// permissions, and save the encrypted document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Security;
 
 class Program
 {
@@ -24,32 +25,26 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Load the PDF document
-            Document pdfDoc = new Document(inputPath);
+            // Define the permissions you want to grant (full access in this example)
+            Permissions fullPermissions = Permissions.PrintDocument |
+                                          Permissions.ModifyContent |
+                                          Permissions.ExtractContent |
+                                          Permissions.ModifyTextAnnotations |
+                                          Permissions.FillForm |
+                                          Permissions.AssembleDocument |
+                                          Permissions.PrintingQuality;
 
-            // Combine all available permissions (since Permissions.All does not exist in this version)
-            Permissions allPermissions = Permissions.PrintDocument |
-                                         Permissions.ModifyContent |
-                                         Permissions.ExtractContent |
-                                         Permissions.ModifyTextAnnotations |
-                                         Permissions.FillForm |
-                                         Permissions.ExtractContentWithDisabilities |
-                                         Permissions.AssembleDocument |
-                                         Permissions.PrintingQuality;
-
-            // Apply AES‑256 encryption with the specified user and owner passwords
-            pdfDoc.Encrypt(userPassword, ownerPassword, allPermissions, CryptoAlgorithm.AESx256);
+            // Encrypt the document with the specified user/owner passwords and permissions.
+            // AES‑256 is used here; you can switch to another algorithm if required.
+            doc.Encrypt(userPassword, ownerPassword, fullPermissions, CryptoAlgorithm.AESx256);
 
             // Save the encrypted PDF
-            pdfDoc.Save(outputPath);
+            doc.Save(outputPath);
+        }
 
-            Console.WriteLine($"Encrypted PDF saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Encrypted PDF saved to '{outputPath}'.");
     }
 }

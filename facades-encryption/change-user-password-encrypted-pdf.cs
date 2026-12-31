@@ -1,14 +1,14 @@
-// Change User Password of Encrypted PDF
+// Change User Password of an Encrypted PDF
 //
-// Shows how to verify that a PDF is encrypted, open it with the existing user password, re‑encrypt
-// it with a new user password (keeping the owner password), and save the updated file.
+// Demonstrates how to verify that a PDF is encrypted, load it with the current user password,
+// re‑encrypt it with a new user password, and save the updated document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;                 // Document, CryptoAlgorithm, InvalidPasswordException
+using Aspose.Pdf.Facades;        // PdfFileInfo (used only for the IsEncrypted check)
 
 class Program
 {
@@ -16,37 +16,52 @@ class Program
     {
         const string inputPath = "encrypted_input.pdf";
         const string outputPath = "reencrypted_output.pdf";
-        const string oldUserPassword = "oldPass";
-        const string newUserPassword = "newPass";
-        const string ownerPassword = "ownerPass";
+        const string oldUserPassword = "oldUserPass";
+        const string newUserPassword = "newUserPass";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Verify that the PDF is encrypted
-        PdfFileInfo fileInfo = new PdfFileInfo(inputPath);
-        if (!fileInfo.IsEncrypted)
+        try
         {
-            Console.WriteLine("PDF is not encrypted; no password change required.");
-            return;
-        }
+            // Verify that the PDF is encrypted using PdfFileInfo (available in the Facades namespace)
+            PdfFileInfo info = new PdfFileInfo(inputPath);
+            if (!info.IsEncrypted)
+            {
+                Console.WriteLine("The PDF is not encrypted. No password change needed.");
+                return;
+            }
 
-        // Load the encrypted PDF using the existing user password
-        using (Document doc = new Document(inputPath, oldUserPassword))
+            // Load the encrypted document with the current user password
+            Document pdfDoc = new Document(inputPath, oldUserPassword);
+
+            // Build a permission set that represents "all permissions".
+            // Aspose.Pdf does not expose a Permissions.All member, so we combine all available flags.
+            Permissions allPermissions = Permissions.PrintDocument |
+                                          Permissions.ModifyContent |
+                                          Permissions.ExtractContent |
+                                          Permissions.ModifyTextAnnotations |
+                                          Permissions.FillForm |
+                                          Permissions.ExtractContentWithDisabilities |
+                                          Permissions.AssembleDocument |
+                                          Permissions.PrintingQuality;
+
+            // Re‑encrypt the document with the new user password. Owner password is left unchanged (null).
+            pdfDoc.Encrypt(newUserPassword, null, allPermissions, CryptoAlgorithm.AESx128);
+
+            // Save the newly encrypted PDF
+            pdfDoc.Save(outputPath);
+        }
+        catch (InvalidPasswordException ex)
         {
-            // Define desired permissions (keep existing or customize)
-            Permissions perms = Permissions.PrintDocument | Permissions.ExtractContent;
-
-            // Re‑encrypt with the new user password (owner password stays the same)
-            doc.Encrypt(newUserPassword, ownerPassword, perms, CryptoAlgorithm.AESx256);
-
-            // Save the PDF with the updated password
-            doc.Save(outputPath);
+            Console.Error.WriteLine($"Invalid password: {ex.Message}");
         }
-
-        Console.WriteLine($"User password changed and PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

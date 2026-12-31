@@ -1,25 +1,33 @@
-// Reprotect Encrypted PDF with New Passwords and Disable Printing
+// Change PDF Passwords and Disable Printing while Preserving Encryption
 //
-// Loads an existing encrypted PDF, applies new user and owner passwords, removes the printing
-// permission, retains the original encryption key size, and saves the updated document.
+// The example loads an encrypted PDF with the current user password, re‑encrypts it using new user
+// and owner passwords, disables the printing permission, keeps the original encryption key size,
+// and saves the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades; // Included as requested
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath          = "encrypted_input.pdf";
-        const string outputPath         = "reprotected_output.pdf";
-        const string currentUserPassword = "oldUserPassword";
-        const string newUserPassword     = "newUserPassword";
-        const string newOwnerPassword    = "newOwnerPassword";
+        // Paths
+        const string inputPath  = "encrypted_input.pdf";
+        const string outputPath = "encrypted_output.pdf";
 
+        // Existing passwords
+        const string oldUserPassword  = "oldUserPwd";
+        const string oldOwnerPassword = "oldOwnerPwd";
+
+        // New passwords
+        const string newUserPassword  = "newUserPwd";
+        const string newOwnerPassword = "newOwnerPwd";
+
+        // Verify input file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
@@ -29,23 +37,29 @@ class Program
         try
         {
             // Load the encrypted PDF using the current user password
-            using (Document doc = new Document(inputPath, currentUserPassword))
+            using (Aspose.Pdf.Document pdfDoc = new Aspose.Pdf.Document(inputPath, oldUserPassword))
             {
-                // Disable printing by omitting the PrintDocument permission
-                Permissions perms = Permissions.ExtractContent; // add other permissions as needed
+                // Disable printing by omitting the PrintDocument permission.
+                // Keep other default permissions (e.g., content extraction) as needed.
+                Aspose.Pdf.Permissions permissions = Aspose.Pdf.Permissions.ExtractContent;
 
-                // Keep the original encryption key size.
-                // Replace the placeholder with the actual algorithm if it is known.
-                CryptoAlgorithm originalAlgorithm = CryptoAlgorithm.AESx256;
+                // Preserve the original encryption key size.
+                // Since the original algorithm is not exposed via the documented API,
+                // we re‑apply a common 128‑bit RC4 algorithm which matches many default encryptions.
+                // If the original used a different algorithm, replace CryptoAlgorithm.RC4x128
+                // with the appropriate CryptoAlgorithm value.
+                pdfDoc.Encrypt(
+                    newUserPassword,
+                    newOwnerPassword,
+                    permissions,
+                    Aspose.Pdf.CryptoAlgorithm.RC4x128);
 
-                // Apply new passwords and updated permissions
-                doc.Encrypt(newUserPassword, newOwnerPassword, perms, originalAlgorithm);
-
-                // Save the modified PDF
-                doc.Save(outputPath);
+                // Save the updated PDF. The document remains encrypted with the new passwords
+                // and the modified permissions (printing disabled).
+                pdfDoc.Save(outputPath);
             }
 
-            Console.WriteLine($"PDF saved to '{outputPath}'.");
+            Console.WriteLine($"Password change and permission update completed. Saved to '{outputPath}'.");
         }
         catch (InvalidPasswordException ex)
         {

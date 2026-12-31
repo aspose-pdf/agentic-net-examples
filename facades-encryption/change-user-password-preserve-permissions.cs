@@ -1,10 +1,10 @@
-// Change User Password of Encrypted PDF While Preserving Permissions
+// Update User Password of Encrypted PDF While Preserving Permissions
 //
-// Demonstrates opening an encrypted PDF with the existing user password, retrieving its current
-// permissions, re‑encrypting it with a new user password while keeping the same permissions, and
-// saving the updated file.
+// Demonstrates loading an encrypted PDF with the owner password, retrieving its current
+// permissions, re‑encrypting it with a new user password, and saving the document without altering
+// existing permissions.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades encryption), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades encryption), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,9 +15,9 @@ class Program
     static void Main()
     {
         const string inputPath = "encrypted_input.pdf";
-        const string outputPath = "reprotected_output.pdf";
-        const string oldUserPassword = "oldPass";   // current user password
-        const string newUserPassword = "newPass";   // password we want to set
+        const string outputPath = "encrypted_output.pdf";
+        const string ownerPassword = "owner123";      // existing owner password
+        const string newUserPassword = "newUser456"; // new user password to set
 
         if (!File.Exists(inputPath))
         {
@@ -25,33 +25,20 @@ class Program
             return;
         }
 
-        try
-        {
-            // Open the encrypted PDF with the existing user password.
-            // The Document constructor automatically decrypts the file.
-            var doc = new Document(inputPath, oldUserPassword);
+        // Load the encrypted PDF using the known owner password.
+        // The Document constructor that accepts (string path, string password) opens the file with the owner password.
+        Document pdfDoc = new Document(inputPath, ownerPassword);
 
-            // Preserve the current permissions (printing permission stays unchanged).
-            // Document.Permissions returns an int; cast it to the Permissions enum.
-            Permissions currentPermissions = (Permissions)doc.Permissions;
+        // Retrieve the current permissions mask. The Permissions enum is a [Flags] enum, so we can cast the raw int.
+        Permissions currentPermissions = (Permissions)pdfDoc.Permissions;
 
-            // NOTE: Aspose.Pdf does not expose the owner password after opening.
-            // If the owner password is known, replace the placeholder below with it.
-            // For many scenarios the owner password is the same as the user password.
-            string ownerPassword = oldUserPassword; // <-- replace if different
+        // Re‑encrypt the document with the new user password while preserving the existing permissions.
+        // Choose an algorithm (AES‑256 is recommended for modern PDFs).
+        pdfDoc.Encrypt(newUserPassword, ownerPassword, currentPermissions, CryptoAlgorithm.AESx256);
 
-            // Re‑encrypt the PDF with the new user password, same owner password,
-            // unchanged permissions and AES‑256 encryption.
-            doc.Encrypt(newUserPassword, ownerPassword, currentPermissions, CryptoAlgorithm.AESx256);
+        // Save the updated PDF.
+        pdfDoc.Save(outputPath);
 
-            // Save the updated PDF.
-            doc.Save(outputPath);
-
-            Console.WriteLine($"User password updated and PDF saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"User password updated and PDF saved to '{outputPath}'.");
     }
 }
