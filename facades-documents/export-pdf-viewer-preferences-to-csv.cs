@@ -1,65 +1,63 @@
 // Export PDF Viewer Preferences to CSV
 //
-// Loads a PDF, accesses its ViewerPreferences via dynamic binding, and writes all boolean
-// viewer‑preference settings to a CSV file.
+// Loads a PDF with Aspose.Pdf, accesses the ViewerPreferences object, enumerates its boolean
+// properties via reflection, and writes the property names and values to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Linq;
 using System.Reflection;
+using System.Text;
 using Aspose.Pdf;
-using Microsoft.CSharp.RuntimeBinder;
 
 class Program
 {
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
-        const string csvOutputPath = "viewer_preferences.csv";
+        const string outputCsvPath = "viewer_preferences.csv";
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF using the high‑level Document API (PdfContentEditor does not expose viewer‑preference methods).
+        // Load the PDF using the high‑level Document API (available in all Aspose.Pdf versions)
         Document pdfDoc = new Document(inputPdfPath);
 
-        // ViewerPreferences was added in later Aspose.Pdf versions. Access it dynamically so the code compiles
-        // against older versions as well. If the property is missing we handle the RuntimeBinderException.
-        object viewerPrefs;
+        // Try to obtain the ViewerPreferences object. The property exists only in newer versions,
+        // so we use dynamic access wrapped in a try‑catch to keep the code compatible with older releases.
+        object preferencesObj;
         try
         {
-            dynamic dynDoc = pdfDoc; // cast to dynamic to bypass compile‑time checks
-            viewerPrefs = dynDoc.ViewerPreferences;
+            // "dynamic" bypasses compile‑time checking; if the property does not exist a RuntimeBinderException is thrown.
+            dynamic dynDoc = pdfDoc;
+            preferencesObj = dynDoc.ViewerPreferences;
         }
-        catch (RuntimeBinderException)
+        catch (Microsoft.CSharp.RuntimeBinder.RuntimeBinderException)
         {
             Console.Error.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
             return;
         }
 
-        // Prepare to write CSV.
-        using (StreamWriter writer = new StreamWriter(csvOutputPath, false))
-        {
-            // CSV header.
-            writer.WriteLine("Property,Value");
+        // Use reflection on the actual ViewerPreferences type to enumerate boolean properties.
+        Type prefsType = preferencesObj.GetType();
+        var boolProperties = prefsType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                                      .Where(p => p.PropertyType == typeof(bool));
 
-            // Reflect over all public instance properties of the ViewerPreferences object.
-            PropertyInfo[] props = viewerPrefs.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance);
-            foreach (PropertyInfo prop in props)
+        // Write property name and value to CSV.
+        using (StreamWriter writer = new StreamWriter(outputCsvPath, false, Encoding.UTF8))
+        {
+            foreach (PropertyInfo prop in boolProperties)
             {
-                // Only process boolean properties.
-                if (prop.PropertyType == typeof(bool))
-                {
-                    bool value = (bool)prop.GetValue(viewerPrefs);
-                    writer.WriteLine($"{prop.Name},{value}");
-                }
+                bool value = (bool)prop.GetValue(preferencesObj);
+                writer.WriteLine($"{prop.Name},{value}");
             }
         }
 
-        Console.WriteLine($"Viewer preferences exported to '{csvOutputPath}'.");
+        Console.WriteLine($"Viewer preferences exported to '{outputCsvPath}'.");
     }
 }

@@ -1,21 +1,22 @@
-// Read CenterWindow Viewer Preference from PDF using PdfContentEditor
+// Read CenterWindow Viewer Preference from PDF and Save to Text
 //
-// Demonstrates loading a PDF with PdfContentEditor, accessing the ViewerPreferences.CenterWindow
-// flag, and writing the result to a text file.
+// Demonstrates loading a PDF with PdfContentEditor, retrieving the CenterWindow viewer preference,
+// and writing the boolean value to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Microsoft.CSharp.RuntimeBinder;
 
 class Program
 {
     static void Main()
     {
         const string pdfPath = "input.pdf";
-        const string outputPath = "centerWindow.txt";
+        const string outputTxtPath = "centerWindow.txt";
 
         if (!File.Exists(pdfPath))
         {
@@ -23,32 +24,33 @@ class Program
             return;
         }
 
-        // Load the PDF with PdfContentEditor (high‑level facade).
-        var editor = new PdfContentEditor();
-        editor.BindPdf(pdfPath);
-
-        bool centerWindow = false;
-
-        // ViewerPreferences may not exist in older Aspose.Pdf versions.
-        // Use dynamic access to avoid compile‑time CS1061 and fall back gracefully.
         try
         {
-            dynamic doc = editor.Document; // underlying Document instance
-            var prefs = doc.ViewerPreferences; // may throw at runtime if not present
-            centerWindow = prefs?.CenterWindow ?? false;
-        }
-        catch (Microsoft.CSharp.RuntimeBinder.RuntimeBinderException)
-        {
-            Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version. Assuming false.");
+            // Load the PDF using PdfContentEditor as required.
+            var editor = new PdfContentEditor();
+            editor.BindPdf(pdfPath);
+
+            // Access ViewerPreferences via dynamic to stay compatible with older Aspose.Pdf versions.
+            bool centerWindow = false;
+            try
+            {
+                dynamic doc = editor.Document; // Document instance inside the editor
+                var prefs = doc.ViewerPreferences; // May not exist in older versions
+                centerWindow = prefs?.CenterWindow ?? false;
+            }
+            catch (RuntimeBinderException)
+            {
+                // ViewerPreferences (or CenterWindow) is not supported by the current library version.
+                Console.WriteLine("ViewerPreferences property is not available in this Aspose.Pdf version. Assuming CenterWindow = false.");
+            }
+
+            // Write the flag value to a text file.
+            File.WriteAllText(outputTxtPath, centerWindow.ToString());
+            Console.WriteLine($"CenterWindow flag ({centerWindow}) written to '{outputTxtPath}'.");
         }
         catch (Exception ex)
         {
-            // Unexpected errors should be reported but not crash the program.
-            Console.WriteLine($"Unexpected error while reading ViewerPreferences: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
-
-        // Write the flag value to a text file.
-        File.WriteAllText(outputPath, centerWindow.ToString());
-        Console.WriteLine($"CenterWindow flag ({centerWindow}) written to '{outputPath}'.");
     }
 }

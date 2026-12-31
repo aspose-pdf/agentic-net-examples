@@ -1,61 +1,65 @@
-// Using Pdfcontenteditor Read A Pdf Use Getviewerpreference To Get Viewerpreference And Write Each
-// Property To Se 51Dd6487
+// Extract PDF Viewer Preferences to JSON Files
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Loads a PDF with Aspose.Pdf, accesses its ViewerPreferences via dynamic binding, iterates over
+// each preference property, and writes each property's value as an indented JSON file in a
+// dedicated folder.
+//
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text.Json;
 using System.Reflection;
-using Aspose.Pdf.Facades; // PdfContentEditor and ViewerPreference are here
+using System.Text.Json;
+using Aspose.Pdf;
+using Microsoft.CSharp.RuntimeBinder;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPdf = "input.pdf";
+        const string outputFolder = "ViewerPreferenceJson";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // PdfContentEditor does NOT implement IDisposable – do NOT wrap in using
-        PdfContentEditor editor = new PdfContentEditor();
-        // Bind the PDF first – required before calling GetViewerPreference
-        editor.BindPdf(inputPath);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputFolder);
 
-        // Retrieve the viewer preference bit‑mask from the PDF
-        int prefMask = editor.GetViewerPreference();
+        // Load the PDF document.
+        Document doc = new Document(inputPdf);
 
-        // Directory to store the JSON files
-        string outputDir = "ViewerPreferences";
-        Directory.CreateDirectory(outputDir);
-
-        // Helper to write a single property to its own JSON file
-        void WriteJson<T>(string propName, T value)
+        // ViewerPreferences was added in newer Aspose.Pdf versions. To keep the code
+        // compatible with older versions we access it via dynamic and handle the case
+        // where the property does not exist.
+        dynamic dynDoc = doc;
+        object viewerPrefObj;
+        try
         {
-            var payload = new { Property = propName, Value = value };
-            string json = JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(Path.Combine(outputDir, $"{propName}.json"), json);
+            viewerPrefObj = dynDoc.ViewerPreferences; // runtime bind
+        }
+        catch (RuntimeBinderException)
+        {
+            Console.Error.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
+            return;
         }
 
-        // Write the raw integer mask (useful for debugging)
-        WriteJson(nameof(prefMask), prefMask);
+        // At this point we have an instance (runtime type) that holds the viewer preferences.
+        Type viewerPrefType = viewerPrefObj.GetType();
+        PropertyInfo[] properties = viewerPrefType.GetProperties(BindingFlags.Public | BindingFlags.Instance);
 
-        // ViewerPreference is a static class that only contains flag constants (int values).
-        // Iterate over all public static int fields and write whether each flag is set.
-        foreach (FieldInfo field in typeof(ViewerPreference).GetFields(BindingFlags.Public | BindingFlags.Static))
+        foreach (PropertyInfo prop in properties)
         {
-            if (field.FieldType != typeof(int))
-                continue;
-
-            int flagValue = (int)field.GetValue(null);
-            bool isSet = (prefMask & flagValue) != 0;
-            WriteJson(field.Name, isSet);
+            object value = prop.GetValue(viewerPrefObj);
+            string json = JsonSerializer.Serialize(value, new JsonSerializerOptions { WriteIndented = true });
+            string fileName = $"{prop.Name}.json";
+            string filePath = Path.Combine(outputFolder, fileName);
+            File.WriteAllText(filePath, json);
         }
 
-        Console.WriteLine($"Viewer preferences have been written to folder: {outputDir}");
+        Console.WriteLine($"ViewerPreference properties have been written to folder: {outputFolder}");
     }
 }

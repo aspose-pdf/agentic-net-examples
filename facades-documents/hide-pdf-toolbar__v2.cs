@@ -1,13 +1,12 @@
-// Hide PDF Toolbar Using PdfContentEditor
+// Remove Toolbar from PDF using PdfContentEditor
 //
-// Demonstrates how to load a PDF, bind it to a PdfContentEditor, hide the viewer toolbar via
-// ChangeViewerPreference, and save the result.
+// Shows how to load a PDF with Aspose.Pdf.Facades.PdfContentEditor, hide the viewer toolbar via
+// ChangeViewerPreference, and save the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -23,22 +22,18 @@ class Program
             return;
         }
 
-        // Load the PDF document; using ensures deterministic disposal.
-        using (Document doc = new Document(inputPath))
-        {
-            // PdfContentEditor does NOT implement IDisposable, so we instantiate it normally.
-            PdfContentEditor editor = new PdfContentEditor();
+        // PdfContentEditor does not implement IDisposable; instantiate directly.
+        PdfContentEditor editor = new PdfContentEditor();
 
-            // Bind the loaded document to the editor.
-            editor.BindPdf(doc);
+        // Bind the source PDF.
+        editor.BindPdf(inputPath);
 
-            // Hide the toolbar in the PDF viewer preferences.
-            // The ChangeViewerPreference method takes a single ViewerPreference enum value.
-            editor.ChangeViewerPreference(ViewerPreference.HideToolbar);
+        // Hide the toolbar via viewer preferences.
+        // The ChangeViewerPreference method accepts only the preference enum.
+        editor.ChangeViewerPreference(ViewerPreference.HideToolbar);
 
-            // Save the modified PDF.
-            editor.Save(outputPath);
-        }
+        // Save the modified PDF.
+        editor.Save(outputPath);
 
         Console.WriteLine($"PDF saved without toolbar to '{outputPath}'.");
     }

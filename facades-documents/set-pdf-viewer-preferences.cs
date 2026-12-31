@@ -1,45 +1,53 @@
-// Set PDF Viewer Preferences (Center Window & Hide Menu Bar)
+// Set PDF Viewer Preferences (Center Window & Hide Menu Bar) with PdfContentEditor
 //
-// Demonstrates loading a PDF with Aspose.Pdf, changing viewer preferences to center the window and
-// hide the menu bar, and saving the customized document.
+// Demonstrates how to bind a PDF with PdfContentEditor, modify its viewer preferences to center the
+// window and hide the menu bar, and save the customized document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 using Microsoft.CSharp.RuntimeBinder;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "source.pdf";
+        const string sourcePath = "source.pdf";
         const string outputPath = "customized.pdf";
 
-        if (!File.Exists(inputPath))
+        // Verify the source PDF exists
+        if (!File.Exists(sourcePath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {sourcePath}");
             return;
         }
 
-        // Load the PDF document
-        Document pdf = new Document(inputPath);
-
-        // Attempt to set viewer preferences if the current Aspose.Pdf version supports it
-        try
+        // PdfContentEditor implements IDisposable, so use a using block for deterministic cleanup
+        using (PdfContentEditor editor = new PdfContentEditor())
         {
-            dynamic doc = pdf;
-            doc.ViewerPreferences.CenterWindow = true;
-            doc.ViewerPreferences.HideMenuBar = true;
-        }
-        catch (RuntimeBinderException)
-        {
-            Console.WriteLine("ViewerPreferences property is not available in the referenced Aspose.Pdf version. Skipping this step.");
-        }
+            // Load the PDF to be edited
+            editor.BindPdf(sourcePath);
 
-        // Save the customized PDF
-        pdf.Save(outputPath);
+            // Set viewer preferences (CenterWindow and HideMenuBar) via the internal Document object.
+            // PdfContentEditor does not expose these properties directly, so we use dynamic binding.
+            try
+            {
+                dynamic doc = editor.Document; // internal Aspose.Pdf.Document instance
+                var prefs = doc.ViewerPreferences; // may be null in very old versions
+                prefs.CenterWindow = true;
+                prefs.HideMenuBar = true;
+            }
+            catch (RuntimeBinderException)
+            {
+                // ViewerPreferences not available – log and continue with defaults.
+                Console.Error.WriteLine("ViewerPreferences not supported in the current Aspose.Pdf version.");
+            }
+
+            // Save the customized PDF
+            editor.Save(outputPath);
+        }
 
         Console.WriteLine($"Customized PDF saved to '{outputPath}'.");
     }

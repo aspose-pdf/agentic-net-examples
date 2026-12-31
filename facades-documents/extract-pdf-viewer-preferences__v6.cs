@@ -1,63 +1,62 @@
-// Extract PDF Viewer Preferences and Save to Binary File
+// Extract and Serialize PDF Viewer Preferences
 //
-// Shows how to open a PDF with Aspose.Pdf, read the ViewerPreferences flag (using reflection for
-// version compatibility), and serialize the integer value to a binary file for later use.
+// Shows how to open a PDF with PdfContentEditor, retrieve the ViewerPreferences (using dynamic
+// fallback for different Aspose.Pdf versions), and serialize the preferences to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Reflection;
-using Aspose.Pdf;
+using System.Text.Json;
+using Aspose.Pdf.Facades;
+using Microsoft.CSharp.RuntimeBinder;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string binPath = "viewerPrefs.bin";
+        const string inputPdfPath = "input.pdf";
+        const string outputJsonPath = "viewerPrefs.json";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document.
-        using (Document doc = new Document(pdfPath))
-        {
-            int viewerPrefsValue = 0;
-            // Try to obtain the ViewerPreferences property via reflection.
-            PropertyInfo viewerPrefsProp = typeof(Document).GetProperty("ViewerPreferences", BindingFlags.Public | BindingFlags.Instance);
-            if (viewerPrefsProp != null)
-            {
-                try
-                {
-                    object value = viewerPrefsProp.GetValue(doc);
-                    if (value != null)
-                    {
-                        // The property is an enum; convert it to its underlying integer value.
-                        viewerPrefsValue = Convert.ToInt32(value);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.Error.WriteLine($"Failed to read ViewerPreferences: {ex.Message}");
-                }
-            }
-            else
-            {
-                Console.WriteLine("ViewerPreferences property is not available in the referenced Aspose.Pdf version. Saving default value 0.");
-            }
+        // PdfContentEditor does NOT implement IDisposable, so do NOT use a using block.
+        PdfContentEditor editor = new PdfContentEditor();
+        editor.BindPdf(inputPdfPath);
 
-            // Serialize the integer value to a binary file.
-            using (FileStream fs = new FileStream(binPath, FileMode.Create, FileAccess.Write))
-            using (BinaryWriter writer = new BinaryWriter(fs))
+        // Try to obtain ViewerPreferences via dynamic access – the property exists only in newer Aspose.Pdf versions.
+        object viewerPrefs = null;
+        try
+        {
+            dynamic dynEditor = editor;
+            viewerPrefs = dynEditor.ViewerPreferences; // may throw RuntimeBinderException
+        }
+        catch (RuntimeBinderException)
+        {
+            // Fallback: some versions expose ViewerPreferences on the underlying Document object.
+            try
             {
-                writer.Write(viewerPrefsValue);
+                dynamic dynDoc = editor.Document;
+                viewerPrefs = dynDoc?.ViewerPreferences;
             }
+            catch (RuntimeBinderException) { /* ignore */ }
         }
 
-        Console.WriteLine($"Viewer preferences saved to '{binPath}'.");
+        if (viewerPrefs == null)
+        {
+            Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
+            return;
+        }
+
+        // Serialize the ViewerPreferences object to a JSON file (binary formatter is obsolete).
+        var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+        string json = JsonSerializer.Serialize(viewerPrefs, jsonOptions);
+        File.WriteAllText(outputJsonPath, json);
+
+        Console.WriteLine($"Viewer preferences have been saved to '{outputJsonPath}'.");
     }
 }

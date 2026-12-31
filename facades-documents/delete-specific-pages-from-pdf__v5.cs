@@ -1,48 +1,36 @@
 // Delete Specific Pages from PDF
 //
-// Demonstrates how to remove a range of pages (15‑22) from an existing PDF using
-// Aspose.Pdf.Facades.PdfFileEditor and save the trimmed document.
+// Shows how to remove pages 15 through 22 from a PDF file using Aspose.Pdf.Facades.PdfFileEditor
+// and save the resulting trimmed document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "trimmed.pdf";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        try
-        {
-            // PdfFileEditor does NOT implement IDisposable – instantiate normally.
-            PdfFileEditor editor = new PdfFileEditor();
+        // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly
+        PdfFileEditor editor = new PdfFileEditor();
 
-            // Build an array of pages to delete (15 through 22 inclusive).
-            int startPage = 15;
-            int endPage   = 22;
-            int[] pagesToDelete = new int[endPage - startPage + 1];
-            for (int i = 0; i < pagesToDelete.Length; i++)
-                pagesToDelete[i] = startPage + i;
+        // Delete pages 15 through 22 (inclusive). The Delete overload expects the pages array as the second argument.
+        int[] pagesToDelete = Enumerable.Range(15, 8).ToArray(); // 15,16,17,18,19,20,21,22
+        editor.Delete(inputPath, pagesToDelete, outputPath);
 
-            // Delete the specified pages and save the result.
-            // Correct overload: Delete(string sourceFile, int[] pages, string outputFile)
-            editor.Delete(inputPath, pagesToDelete, outputPath);
-
-            Console.WriteLine($"Pages {startPage}‑{endPage} removed. Trimmed file saved as '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during page deletion: {ex.Message}");
-        }
+        Console.WriteLine($"Pages 15‑22 removed. Trimmed PDF saved to '{outputPath}'.");
     }
 }

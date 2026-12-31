@@ -1,62 +1,52 @@
-// Extract PDF Viewer Preferences and Save as JSON
+// Extract PDF Viewer Preferences to JSON
 //
-// Demonstrates how to bind a PDF with PdfContentEditor, retrieve its viewer preferences, and
-// serialize them to a JSON file.
+// Loads a PDF document, retrieves its ViewerPreferences, and writes the preferences to a formatted
+// JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using System.Text.Json;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "source.pdf";
-        const string outputJsonPath = "preferences.json";
+        const string sourcePath = "source.pdf";
+        const string jsonPath   = "preferences.json";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(sourcePath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {sourcePath}");
             return;
         }
 
-        // Create a PdfContentEditor and bind the source PDF.
-        PdfContentEditor editor = new PdfContentEditor();
-        editor.BindPdf(inputPdfPath);
+        // Load the PDF document using the high‑level API (Document).
+        Document pdfDoc = new Document(sourcePath);
 
-        // --------------------------------------------------------------------
-        // Retrieve viewer preferences.
-        // --------------------------------------------------------------------
-        // The ViewerPreferences property is available only in newer versions of
-        // Aspose.Pdf (e.g., 20.9+). If the referenced library is older, the
-        // property does not exist and the code would not compile.
-        // To keep the sample compilable across versions, the direct access is
-        // commented out. When using a version that supports ViewerPreferences,
-        // uncomment the lines below.
-        // --------------------------------------------------------------------
-        // Document doc = new Document(inputPdfPath);
-        // var viewerPrefs = doc.ViewerPreferences; // May be unavailable in older releases
-
-        // Placeholder object for viewer preferences when the property is not present.
-        // Replace with the actual ViewerPreferences object when the API is available.
-        var viewerPrefs = new
+        // Attempt to obtain ViewerPreferences. The property is available only in newer
+        // Aspose.Pdf versions, so we access it via dynamic to avoid compile‑time errors
+        // on older releases.
+        object viewerPrefs = null;
+        try
         {
-            // Example fields (populate as needed when ViewerPreferences is accessible)
-            // HideToolbar = false,
-            // CenterWindow = false,
-            // DisplayDocTitle = false,
-            // FitWindow = false,
-            // PrintScaling = "None"
-        };
+            dynamic dynDoc = pdfDoc;               // bypass compile‑time member check
+            viewerPrefs = dynDoc.ViewerPreferences; // may throw RuntimeBinderException
+        }
+        catch (Microsoft.CSharp.RuntimeBinder.RuntimeBinderException)
+        {
+            Console.Error.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
+            return;
+        }
 
-        // Serialize the preferences (or placeholder) to JSON.
-        string json = JsonSerializer.Serialize(viewerPrefs, new JsonSerializerOptions { WriteIndented = true });
-        File.WriteAllText(outputJsonPath, json);
+        // Serialize the preferences object (if any) to JSON with indentation.
+        var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+        string json = JsonSerializer.Serialize(viewerPrefs, jsonOptions);
 
-        Console.WriteLine($"Viewer preferences saved to '{outputJsonPath}'.");
+        // Write the JSON to the output file.
+        File.WriteAllText(jsonPath, json);
+        Console.WriteLine($"Viewer preferences saved to '{jsonPath}'.");
     }
 }

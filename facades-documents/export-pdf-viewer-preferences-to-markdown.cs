@@ -1,16 +1,14 @@
 // Export PDF Viewer Preferences to Markdown
 //
-// Loads a PDF, reads its ViewerPreferences (using reflection for version compatibility), and writes
-// each preference and its value into a markdown table.
+// Loads a PDF with Aspose.Pdf, obtains its ViewerPreferences via reflection, and writes each
+// preference name and value to a markdown file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using System.Reflection;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -21,60 +19,43 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF with the high‑level Document API – this class always exposes ViewerPreferences.
+        // Load the PDF using the high‑level Document API (ViewerPreferences is a member of Document)
         Document pdfDoc = new Document(inputPdfPath);
 
-        // The ViewerPreferences property exists from Aspose.Pdf 20.9 onward. To keep the code
-        // compatible with older versions we access it via reflection and fall back to an empty
-        // placeholder when it is not available.
-        object prefsObj = null;
-        try
+        // Try to obtain the ViewerPreferences object via reflection – it may not exist in older library versions
+        PropertyInfo viewerPrefProp = typeof(Document).GetProperty("ViewerPreferences", BindingFlags.Public | BindingFlags.Instance);
+        if (viewerPrefProp == null)
         {
-            PropertyInfo prefsProp = typeof(Document).GetProperty("ViewerPreferences", BindingFlags.Public | BindingFlags.Instance);
-            if (prefsProp != null)
-                prefsObj = prefsProp.GetValue(pdfDoc);
-        }
-        catch (Exception ex) when (ex is TargetInvocationException || ex is AmbiguousMatchException)
-        {
-            // Unexpected reflection failure – treat as not supported.
+            Console.Error.WriteLine("ViewerPreferences property is not available in the referenced Aspose.Pdf version.");
+            return;
         }
 
+        object prefsObj = viewerPrefProp.GetValue(pdfDoc);
         if (prefsObj == null)
         {
-            Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
-            // Create an empty anonymous object so the markdown generation loop still runs.
-            prefsObj = new { };
+            Console.Error.WriteLine("ViewerPreferences object could not be retrieved.");
+            return;
         }
-
-        // Build markdown content.
-        var md = new StringBuilder();
-        md.AppendLine("# PDF Viewer Preferences");
-        md.AppendLine();
-        md.AppendLine("| Preference | Value |");
-        md.AppendLine("|------------|-------|");
 
         Type prefsType = prefsObj.GetType();
-        PropertyInfo[] props = prefsType.GetProperties(BindingFlags.Public | BindingFlags.Instance);
-        if (props.Length == 0)
+        PropertyInfo[] properties = prefsType.GetProperties(BindingFlags.Public | BindingFlags.Instance);
+
+        using (StreamWriter writer = new StreamWriter(outputMdPath, false))
         {
-            md.AppendLine("| (none) | (none) |");
-        }
-        else
-        {
-            foreach (var prop in props)
+            writer.WriteLine("# PDF Viewer Preferences");
+            writer.WriteLine();
+
+            foreach (PropertyInfo prop in properties)
             {
                 object value = prop.GetValue(prefsObj, null);
-                string valueStr = value?.ToString() ?? "null";
-                md.AppendLine($"| {prop.Name} | {valueStr} |");
+                string displayValue = value?.ToString() ?? "null";
+                writer.WriteLine($"- **{prop.Name}**: {displayValue}");
             }
         }
-
-        // Write markdown to file.
-        File.WriteAllText(outputMdPath, md.ToString());
 
         Console.WriteLine($"Viewer preferences exported to '{outputMdPath}'.");
     }

@@ -1,15 +1,15 @@
-// Read PDF Viewer Preferences and Export to HTML
+// Generate HTML Report of PDF Viewer Preferences
 //
-// Loads a PDF with Aspose.Pdf, reads its ViewerPreferences settings via dynamic access, and creates
-// a simple HTML page that lists each preference value.
+// Loads a PDF using PdfContentEditor, accesses its ViewerPreferences (with dynamic fallback for
+// older Aspose.Pdf versions), and creates an HTML page that lists all viewer preference settings.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
-using System.Net;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 using Microsoft.CSharp.RuntimeBinder;
 
 class Program
@@ -25,59 +25,87 @@ class Program
             return;
         }
 
-        // Load the PDF using the high‑level Document API (available in all Aspose.Pdf versions)
-        Document pdfDoc = new Document(inputPdf);
+        // PdfContentEditor does NOT implement IDisposable – do NOT wrap in using.
+        PdfContentEditor editor = new PdfContentEditor();
+        editor.BindPdf(inputPdf);
 
-        // Access ViewerPreferences via dynamic to stay compatible with older library versions
-        dynamic prefs = null;
-        try
+        // The underlying Document is IDisposable – wrap it in using.
+        using (Document doc = editor.Document)
         {
-            prefs = ((dynamic)pdfDoc).ViewerPreferences;
+            // ViewerPreferences was added in later Aspose.Pdf versions. Use dynamic access
+            // so the code compiles against older versions as well.
+            dynamic vp = null;
+            bool hasViewerPreferences = false;
+            try
+            {
+                vp = ((dynamic)doc).ViewerPreferences;
+                hasViewerPreferences = true;
+            }
+            catch (RuntimeBinderException)
+            {
+                Console.WriteLine("ViewerPreferences property is not available in the current Aspose.Pdf library version.");
+            }
+
+            if (!hasViewerPreferences)
+            {
+                // Generate a minimal HTML indicating the lack of viewer preferences.
+                var minimalHtml = new StringBuilder();
+                minimalHtml.AppendLine("<!DOCTYPE html>");
+                minimalHtml.AppendLine("<html lang=\"en\"><head><meta charset=\"UTF-8\"><title>PDF Viewer Preferences</title></head><body>");
+                minimalHtml.AppendLine("<h2 style=\"text-align:center;\">Viewer Preferences not supported</h2>");
+                minimalHtml.AppendLine("</body></html>");
+                File.WriteAllText(outputHtml, minimalHtml.ToString(), Encoding.UTF8);
+                Console.WriteLine($"Viewer preferences HTML saved to '{outputHtml}'.");
+                return;
+            }
+
+            // Build HTML using the dynamic viewer preferences object.
+            StringBuilder html = new StringBuilder();
+            html.AppendLine("<!DOCTYPE html>");
+            html.AppendLine("<html lang=\"en\">");
+            html.AppendLine("<head>");
+            html.AppendLine("  <meta charset=\"UTF-8\">");
+            html.AppendLine("  <title>PDF Viewer Preferences</title>");
+            html.AppendLine("  <style>");
+            html.AppendLine("    table { border-collapse: collapse; width: 80%; margin: 20px auto; }");
+            html.AppendLine("    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }");
+            html.AppendLine("    th { background-color: #f2f2f2; }");
+            html.AppendLine("  </style>");
+            html.AppendLine("</head>");
+            html.AppendLine("<body>");
+            html.AppendLine("  <h2 style=\"text-align:center;\">PDF Viewer Preferences</h2>");
+            html.AppendLine("  <table>");
+            html.AppendLine("    <tr><th>Preference</th><th>Value</th></tr>");
+
+            // Boolean preferences
+            html.AppendLine($"    <tr><td>HideToolbar</td><td>{vp.HideToolbar}</td></tr>");
+            html.AppendLine($"    <tr><td>HideMenubar</td><td>{vp.HideMenubar}</td></tr>");
+            html.AppendLine($"    <tr><td>HideWindowUI</td><td>{vp.HideWindowUI}</td></tr>");
+            html.AppendLine($"    <tr><td>FitWindow</td><td>{vp.FitWindow}</td></tr>");
+            html.AppendLine($"    <tr><td>CenterWindow</td><td>{vp.CenterWindow}</td></tr>");
+            html.AppendLine($"    <tr><td>DisplayDocTitle</td><td>{vp.DisplayDocTitle}</td></tr>");
+            html.AppendLine($"    <tr><td>NonFullScreenPageMode</td><td>{vp.NonFullScreenPageMode}</td></tr>");
+            html.AppendLine($"    <tr><td>PickTrayByPDFSize</td><td>{vp.PickTrayByPDFSize}</td></tr>");
+            html.AppendLine($"    <tr><td>PrintPageRange</td><td>{vp.PrintPageRange}</td></tr>");
+
+            // Enum preferences
+            html.AppendLine($"    <tr><td>Direction</td><td>{vp.Direction}</td></tr>");
+            html.AppendLine($"    <tr><td>PrintScaling</td><td>{vp.PrintScaling}</td></tr>");
+            html.AppendLine($"    <tr><td>Duplex</td><td>{vp.Duplex}</td></tr>");
+
+            // Numeric range preferences (if enabled)
+            if (vp.PrintPageRange)
+            {
+                html.AppendLine($"    <tr><td>PrintPageRangeFrom</td><td>{vp.PrintPageRangeFrom}</td></tr>");
+                html.AppendLine($"    <tr><td>PrintPageRangeTo</td><td>{vp.PrintPageRangeTo}</td></tr>");
+            }
+
+            html.AppendLine("  </table>");
+            html.AppendLine("</body>");
+            html.AppendLine("</html>");
+
+            File.WriteAllText(outputHtml, html.ToString(), Encoding.UTF8);
+            Console.WriteLine($"Viewer preferences HTML saved to '{outputHtml}'.");
         }
-        catch (RuntimeBinderException)
-        {
-            Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
-            return;
-        }
-
-        // Build a simple HTML page that lists the preferences
-        StringBuilder html = new StringBuilder();
-        html.AppendLine("<!DOCTYPE html>");
-        html.AppendLine("<html lang=\"en\">");
-        html.AppendLine("<head><meta charset=\"UTF-8\"><title>Viewer Preferences</title></head>");
-        html.AppendLine("<body>");
-        html.AppendLine("<h1>PDF Viewer Preferences</h1>");
-        html.AppendLine("<table border=\"1\" cellpadding=\"5\" cellspacing=\"0\">");
-        html.AppendLine("<tr><th>Setting</th><th>Value</th></tr>");
-
-        // Helper to add a table row with HTML‑escaped values
-        void AddRow(string name, string value)
-        {
-            html.AppendLine($"<tr><td>{WebUtility.HtmlEncode(name)}</td><td>{WebUtility.HtmlEncode(value)}</td></tr>");
-        }
-
-        // Populate rows – all accesses are dynamic, so they compile even if a particular property is missing at runtime
-        AddRow("HideToolbar", prefs.HideToolbar?.ToString() ?? "null");
-        AddRow("HideMenubar", prefs.HideMenubar?.ToString() ?? "null");
-        AddRow("HideWindowUI", prefs.HideWindowUI?.ToString() ?? "null");
-        AddRow("FitWindow", prefs.FitWindow?.ToString() ?? "null");
-        AddRow("CenterWindow", prefs.CenterWindow?.ToString() ?? "null");
-        AddRow("DisplayDocTitle", prefs.DisplayDocTitle?.ToString() ?? "null");
-        AddRow("PrintScaling", prefs.PrintScaling?.ToString() ?? "null");
-        AddRow("Duplex", prefs.Duplex?.ToString() ?? "null");
-        AddRow("PickTrayByPDFSize", prefs.PickTrayByPDFSize?.ToString() ?? "null");
-        AddRow("PrintPageRange", prefs.PrintPageRange?.ToString() ?? "null");
-        AddRow("PrintPageMode", prefs.PrintPageMode?.ToString() ?? "null");
-        AddRow("PrintPageOrientation", prefs.PrintPageOrientation?.ToString() ?? "null");
-        AddRow("PrintPageScaling", prefs.PrintPageScaling?.ToString() ?? "null");
-
-        html.AppendLine("</table>");
-        html.AppendLine("</body>");
-        html.AppendLine("</html>");
-
-        // Write the HTML content to a file
-        File.WriteAllText(outputHtml, html.ToString());
-
-        Console.WriteLine($"Viewer preferences HTML saved to '{outputHtml}'.");
     }
 }

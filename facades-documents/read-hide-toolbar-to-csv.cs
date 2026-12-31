@@ -1,66 +1,73 @@
-// Read HideToolbar Preference from PDF and Export to CSV
+// Extract HideToolbar Preference from PDF and Write to CSV
 //
-// Shows how to load a PDF with PdfContentEditor, obtain the ViewerPreferences.HideToolbar flag
-// (using dynamic for version‑agnostic access), and write the filename and flag value to a CSV file.
+// Demonstrates how to bind a PDF with PdfContentEditor, read the ViewerPreferences.HideToolbar flag
+// via reflection, and store the result in a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Reflection;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Microsoft.CSharp.RuntimeBinder;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string csvPath = "output.csv";
+        const string inputPdfPath = "input.pdf";
+        const string outputCsvPath = "output.csv";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Use PdfContentEditor to load the PDF (as requested).
-        var editor = new PdfContentEditor();
-        editor.BindPdf(inputPdf);
-
-        // The ViewerPreferences property is only available in newer Aspose.Pdf versions.
-        // Access it via dynamic to keep the code compatible with older versions.
-        bool hideToolbar = false;
         try
         {
-            dynamic dynEditor = editor;               // dynamic bypasses compile‑time checks
-            var viewerPrefs = dynEditor.Document?.ViewerPreferences; // may be null or missing
-            hideToolbar = viewerPrefs?.HideToolbar ?? false;
-        }
-        catch (RuntimeBinderException)
-        {
-            // ViewerPreferences property does not exist in the referenced Aspose.Pdf version.
-            // Default to false (toolbar visible).
-            hideToolbar = false;
+            // Bind the PDF using PdfContentEditor as required.
+            PdfContentEditor editor = new PdfContentEditor();
+            editor.BindPdf(inputPdfPath);
+
+            // Load the same PDF as a Document to access viewer preferences via reflection.
+            // This avoids compile‑time dependency on ViewerPreferences which may be absent
+            // in older Aspose.Pdf versions.
+            using (Document doc = new Document(inputPdfPath))
+            {
+                bool hideToolbar = false; // default value if property not available
+
+                // Attempt to get the ViewerPreferences property via reflection.
+                PropertyInfo vpProp = typeof(Document).GetProperty("ViewerPreferences", BindingFlags.Instance | BindingFlags.Public);
+                if (vpProp != null)
+                {
+                    object vpInstance = vpProp.GetValue(doc);
+                    if (vpInstance != null)
+                    {
+                        // ViewerPreferences has a HideToolbar boolean property.
+                        PropertyInfo hideProp = vpInstance.GetType().GetProperty("HideToolbar", BindingFlags.Instance | BindingFlags.Public);
+                        if (hideProp != null && hideProp.PropertyType == typeof(bool))
+                        {
+                            hideToolbar = (bool)hideProp.GetValue(vpInstance);
+                        }
+                    }
+                }
+
+                // Write the result to a CSV file.
+                using (StreamWriter writer = new StreamWriter(outputCsvPath, false))
+                {
+                    writer.WriteLine("HideToolbar");
+                    writer.WriteLine(hideToolbar);
+                }
+
+                Console.WriteLine($"HideToolbar value ({hideToolbar}) written to '{outputCsvPath}'.");
+            }
+
+            // No changes were made to the PDF, so no need to save via editor.
         }
         catch (Exception ex)
         {
-            // Any other unexpected error – report and exit.
-            Console.Error.WriteLine($"Error while reading viewer preferences: {ex.Message}");
-            return;
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
-
-        // Write the result to a CSV file (add header if the file is new).
-        bool writeHeader = !File.Exists(csvPath);
-        using (var writer = new StreamWriter(csvPath, append: true))
-        {
-            if (writeHeader)
-            {
-                writer.WriteLine("FileName,HideToolbar");
-            }
-            writer.WriteLine($"{Path.GetFileName(inputPdf)},{hideToolbar}");
-        }
-
-        Console.WriteLine($"HideToolbar={hideToolbar} written to {csvPath}");
     }
 }

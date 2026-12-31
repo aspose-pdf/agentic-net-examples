@@ -1,55 +1,50 @@
 // Insert Page from One PDF into Another
 //
-// Demonstrates copying page 2 from a source PDF and inserting it into a target PDF using
-// Aspose.Pdf's Document and Pages.Insert, then saving the modified file.
+// Shows how to copy page 2 from a source PDF and insert it into a target PDF at a calculated
+// position using Aspose.Pdf.Facades.PdfFileEditor.Insert, then save the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        // Paths – adjust as needed
-        const string sourcePdfPath = "source.pdf";   // PDF that contains the page to copy (page 2)
-        const string targetPdfPath = "target.pdf";   // PDF into which the page will be inserted
-        const string outputPdfPath = "output.pdf";   // Resulting PDF
+        const string sourcePdf = "source.pdf";   // PDF that contains the page to copy (page 2)
+        const string targetPdf = "target.pdf";   // PDF into which the page will be inserted
+        const string outputPdf = "output.pdf";   // Resulting PDF after insertion
 
-        // Verify that source and target files exist
-        if (!File.Exists(sourcePdfPath))
+        // Verify that the input files exist
+        if (!File.Exists(sourcePdf))
         {
-            Console.Error.WriteLine($"Source file not found: {sourcePdfPath}");
+            Console.Error.WriteLine($"Source file not found: {sourcePdf}");
             return;
         }
-        if (!File.Exists(targetPdfPath))
+        if (!File.Exists(targetPdf))
         {
-            Console.Error.WriteLine($"Target file not found: {targetPdfPath}");
+            Console.Error.WriteLine($"Target file not found: {targetPdf}");
             return;
         }
 
-        // Copy the original target PDF to the output location.
-        // We will modify the copy so the original stays untouched.
-        File.Copy(targetPdfPath, outputPdfPath, true);
+        // Determine the position at which to insert the new page.
+        // Here we append the page after the last page of the target PDF.
+        int insertPosition;
+        using (Document targetDoc = new Document(targetPdf))
+        {
+            insertPosition = targetDoc.Pages.Count + 1; // 1‑based indexing
+        }
 
-        // Load the documents
-        Document targetDoc = new Document(outputPdfPath);
-        Document sourceDoc = new Document(sourcePdfPath);
+        // PdfFileEditor does NOT implement IDisposable; do NOT wrap it in a using block.
+        PdfFileEditor editor = new PdfFileEditor();
 
-        // Determine the position where the new page will be inserted.
-        // Here we insert after the last existing page (i.e., at the end of the document).
-        int insertPosition = targetDoc.Pages.Count + 1; // 1‑based indexing
+        // Insert page 2 from sourcePdf into targetPdf at the calculated position.
+        // The overload expects an int[] for the target page numbers, so we wrap insertPosition in an array.
+        editor.Insert(sourcePdf, 2, targetPdf, new[] { insertPosition }, outputPdf);
 
-        // Insert page 2 from the source PDF into the target PDF.
-        // Pages.Insert(pageNumber, sourcePage) inserts a single page.
-        // sourceDoc.Pages is 1‑based, so page 2 is sourceDoc.Pages[2].
-        targetDoc.Pages.Insert(insertPosition, sourceDoc.Pages[2]);
-
-        // Save the modified document back to the output path.
-        targetDoc.Save(outputPdfPath);
-
-        Console.WriteLine($"Page 2 from '{sourcePdfPath}' inserted into '{outputPdfPath}' at position {insertPosition}.");
+        Console.WriteLine($"Inserted page 2 from '{sourcePdf}' into '{targetPdf}' and saved as '{outputPdf}'.");
     }
 }

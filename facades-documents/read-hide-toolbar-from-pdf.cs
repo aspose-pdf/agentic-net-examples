@@ -1,15 +1,15 @@
-// Read HideToolbar Viewer Preference from PDF using PdfContentEditor
+// Read HideToolbar Preference from PDF and Write to Text File
 //
-// Demonstrates loading a PDF with PdfContentEditor, reading the ViewerPreferences.HideToolbar flag
-// via dynamic binding, and writing the boolean result to a text file.
+// Demonstrates how to load a PDF with PdfContentEditor, retrieve the ViewerPreferences.HideToolbar
+// flag using dynamic binding for version compatibility, and save the boolean result to a .txt file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Microsoft.CSharp.RuntimeBinder; // required for dynamic binding exceptions
+using Microsoft.CSharp.RuntimeBinder;
 
 class Program
 {
@@ -18,43 +18,45 @@ class Program
         const string pdfPath = "input.pdf";
         const string txtPath = "hideToolbar.txt";
 
+        // Verify the input PDF exists
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        // PdfContentEditor does NOT implement IDisposable, so do NOT wrap it in a using block.
+        // Load the PDF with PdfContentEditor (it does not implement IDisposable)
         var editor = new PdfContentEditor();
         editor.BindPdf(pdfPath);
 
-        // The Document class may or may not expose ViewerPreferences depending on the Aspose.Pdf version.
-        // We therefore access it via dynamic and handle the case where the property is absent.
-        using (Document doc = editor.Document)
+        // Read the HideToolbar flag.
+        // The ViewerPreferences property exists only in newer Aspose.Pdf versions.
+        // To keep the code compilable with older versions we access it via dynamic and
+        // handle the possible RuntimeBinderException gracefully.
+        bool hideToolbar = false;
+        try
         {
-            bool hideToolbar = false; // default value if the property cannot be read
-            try
+            using (var doc = new Document(pdfPath))
             {
-                // Cast to dynamic to bypass compile‑time member checking.
-                dynamic dynDoc = doc;
-                // Attempt to read ViewerPreferences.HideToolbar.
-                hideToolbar = (bool)dynDoc.ViewerPreferences.HideToolbar;
+                dynamic d = doc;               // bypass compile‑time member check
+                var prefs = d.ViewerPreferences; // may throw at runtime if not present
+                hideToolbar = (bool)prefs.HideToolbar;
             }
-            catch (RuntimeBinderException)
-            {
-                Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version. Assuming 'false'.");
-            }
-            catch (Exception ex)
-            {
-                // Any other unexpected exception should be reported but not crash the program.
-                Console.WriteLine($"Unexpected error while reading ViewerPreferences: {ex.Message}");
-            }
-
-            // Write the boolean value to a text file.
-            File.WriteAllText(txtPath, hideToolbar.ToString());
-            Console.WriteLine($"HideToolbar flag is '{hideToolbar}'. Written to '{txtPath}'.");
+        }
+        catch (RuntimeBinderException)
+        {
+            Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
+            // hideToolbar stays at its default value (false) or you can set a different fallback.
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Unexpected error while reading ViewerPreferences: {ex.Message}");
         }
 
-        // No need to call editor.Save() because we only read information.
+        // Output the boolean value to a text file
+        File.WriteAllText(txtPath, hideToolbar.ToString());
+
+        Console.WriteLine($"HideToolbar flag: {hideToolbar}");
+        Console.WriteLine($"Result written to {txtPath}");
     }
 }

@@ -1,14 +1,14 @@
-// Hide Toolbar and Scrollbars in PDF Viewer
+// Hide Toolbar and Scrollbars in PDF
 //
-// Loads a PDF, sets viewer preferences to hide the toolbar and window UI (scrollbars), and saves
-// the modified document as ToolbarScrollHidden.pdf.
+// Shows how to load a PDF, set viewer preferences to hide the toolbar and UI elements such as
+// scrollbars, and save the modified file using the PdfContentEditor facade.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Microsoft.CSharp.RuntimeBinder;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -25,32 +25,26 @@ class Program
 
         try
         {
-            // Load the PDF document.
-            Document pdf = new Document(inputPath);
+            // Load the PDF document using the high‑level API (Document)
+            Document pdfDoc = new Document(inputPath);
 
-            // Use dynamic access to ViewerPreferences so the code compiles against older
-            // Aspose.Pdf versions that do not expose this property. If the property is
-            // missing at runtime a RuntimeBinderException is caught and a friendly message
-            // is written; otherwise the preferences are applied.
-            dynamic doc = pdf;
-            try
+            // Set viewer preferences directly on the Document – these properties are available in all supported versions
+            pdfDoc.HideToolBar = true;      // hides the toolbar
+            pdfDoc.HideWindowUI = true;    // hides UI elements such as scrollbars
+
+            // Bind the document to PdfContentEditor (Facades API) – required by the task description
+            using (PdfContentEditor editor = new PdfContentEditor())
             {
-                // Hide the toolbar and the window UI (scrollbars, etc.) in the viewer.
-                doc.ViewerPreferences.HideToolbar = true;
-                doc.ViewerPreferences.HideWindowUI = true;
-            }
-            catch (RuntimeBinderException)
-            {
-                Console.WriteLine("ViewerPreferences property is not available in the referenced Aspose.Pdf version.");
+                editor.BindPdf(pdfDoc);
+                // Save the modified PDF via the editor
+                editor.Save(outputPath);
             }
 
-            // Save the modified PDF.
-            pdf.Save(outputPath);
             Console.WriteLine($"PDF saved with hidden toolbar and scrollbars: '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"An error occurred: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

@@ -1,19 +1,19 @@
-// Set PDF Viewer Preferences: Hide Side Panel and Center Window
+// Set PDF Viewer Preferences: No Page Mode and Center Window
 //
-// Shows how to load a PDF with Aspose.Pdf, configure viewer preferences to disable side panels
-// (PageMode.UseNone) and center the viewer window, then save the modified document.
+// Shows how to modify a PDF's viewer settings by disabling any page mode UI and centering the
+// viewer window using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf;               // Core API for PDF manipulation
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "source.pdf";
+        const string inputPath  = "source.pdf";
         const string outputPath = "fullscreencenter.pdf";
 
         if (!File.Exists(inputPath))
@@ -22,16 +22,17 @@ class Program
             return;
         }
 
-        // Load the PDF document.
-        Document pdf = new Document(inputPath);
+        // Load the PDF using the high‑level Document class (PdfContentEditor does not expose viewer settings)
+        using (Document doc = new Document(inputPath))
+        {
+            // Set viewer preferences: no page mode UI and center the window on screen
+            doc.PageMode = PageMode.UseNone;   // disables any page mode UI (e.g., bookmarks, thumbnails)
+            doc.CenterWindow = true;           // centers the PDF viewer window when opened
 
-        // Set viewer preferences: no side panel and center the window.
-        pdf.PageMode = PageMode.UseNone; // disables side panel
-        pdf.CenterWindow = true;         // centers the PDF viewer window
+            // Save the modified PDF
+            doc.Save(outputPath);
+        }
 
-        // Save the modified PDF.
-        pdf.Save(outputPath);
-
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with updated viewer settings to '{outputPath}'.");
     }
 }

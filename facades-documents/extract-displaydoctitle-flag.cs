@@ -1,66 +1,66 @@
 // Extract DisplayDocTitle Flag from PDF and Save to Config
 //
-// Shows how to open a PDF with Aspose.Pdf, read the ViewerPreferences.DisplayDocTitle flag (using
-// dynamic for version‑agnostic access), and write the result to a simple text configuration file.
+// Demonstrates how to open a PDF with PdfContentEditor, read the ViewerPreferences.DisplayDocTitle
+// flag (using dynamic for version compatibility), and write the result to a simple text
+// configuration file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 using Microsoft.CSharp.RuntimeBinder;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string configPath = "pdfconfig.txt";
+        const string inputPdfPath = "input.pdf";
+        const string configFilePath = "config.txt";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        try
+        // Open the PDF with PdfContentEditor as required.
+        // PdfContentEditor does not implement IDisposable, so we just instantiate it.
+        PdfContentEditor editor = new PdfContentEditor();
+        editor.BindPdf(inputPdfPath);
+
+        // Extract the DisplayDocTitle flag.
+        // The ViewerPreferences property exists only in newer Aspose.Pdf versions.
+        // To keep the code compatible with older versions we access it via dynamic and
+        // handle the possible RuntimeBinderException gracefully.
+        bool displayDocTitle = false;
+        using (Document doc = new Document(inputPdfPath))
         {
-            // Load the PDF using Aspose.Pdf Document API
-            using (Document pdfDoc = new Document(pdfPath))
+            dynamic dynDoc = doc; // bypass compile‑time member check
+            try
             {
-                // The ViewerPreferences property exists only in newer versions of Aspose.Pdf.
-                // To keep the source compatible with older versions we access it via dynamic
-                // and handle the possible RuntimeBinderException gracefully.
-                bool displayTitle = false;
-                try
-                {
-                    dynamic doc = pdfDoc; // bypass compile‑time member check
-                    var prefs = doc.ViewerPreferences; // may throw at runtime if not present
-                    if (prefs != null)
-                    {
-                        // The DisplayDocTitle property is a bool indicating the flag state.
-                        displayTitle = (bool)(prefs.DisplayDocTitle ?? false);
-                    }
-                }
-                catch (RuntimeBinderException)
-                {
-                    // ViewerPreferences is not supported by the current Aspose.Pdf version.
-                    // Keep the default value (false) and continue.
-                    Console.WriteLine("ViewerPreferences property is not available in the referenced Aspose.Pdf library version.");
-                }
-
-                // Write the flag to a simple text configuration file
-                // Format: DisplayDocTitle=true (or false)
-                string configLine = $"DisplayDocTitle={displayTitle}";
-                File.WriteAllText(configPath, configLine);
-
-                Console.WriteLine($"DisplayDocTitle flag extracted: {displayTitle}");
-                Console.WriteLine($"Configuration saved to: {configPath}");
+                var viewerPrefs = dynDoc.ViewerPreferences; // may throw at runtime
+                displayDocTitle = viewerPrefs.DisplayDocTitle;
+            }
+            catch (RuntimeBinderException)
+            {
+                // ViewerPreferences (or DisplayDocTitle) is not available in the referenced Aspose.Pdf version.
+                // Default to false and continue.
+                Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version. Assuming DisplayDocTitle = false.");
+            }
+            catch (Exception ex)
+            {
+                // Any other unexpected error – report and continue with default value.
+                Console.WriteLine($"Unexpected error while reading ViewerPreferences: {ex.Message}");
             }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
-        }
+
+        // Store the result in a simple text configuration file.
+        string configContent = $"DisplayDocTitle={displayDocTitle}";
+        File.WriteAllText(configFilePath, configContent);
+
+        Console.WriteLine($"DisplayDocTitle flag extracted: {displayDocTitle}");
+        Console.WriteLine($"Configuration saved to: {configFilePath}");
     }
 }

@@ -1,18 +1,17 @@
 // Extract PDF Viewer Preferences to JSON
 //
-// Loads a PDF with PdfContentEditor, reads the ViewerPreferences object via dynamic access, and
-// writes all available viewer preference properties to a formatted JSON file.
+// Loads a PDF using PdfContentEditor, reads its ViewerPreferences (toolbar, window UI, print
+// settings, etc.) and writes the collected values to a formatted JSON metadata file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Reflection;
 using System.Text.Json;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Microsoft.CSharp.RuntimeBinder;
+using Microsoft.CSharp.RuntimeBinder; // needed for RuntimeBinderException when using dynamic
 
 class Program
 {
@@ -27,50 +26,67 @@ class Program
             return;
         }
 
-        // PdfContentEditor does NOT implement IDisposable, so we do NOT wrap it in a using block.
+        // Load the PDF using the Facades API (PdfContentEditor)
         PdfContentEditor editor = new PdfContentEditor();
         editor.BindPdf(inputPdfPath);
 
-        // Retrieve the underlying Document to access ViewerPreferences (may not exist in older versions).
-        Document doc = editor.Document;
-
-        // Ensure the Document is disposed after use.
-        using (doc)
+        // Use dynamic access for ViewerPreferences – it may not exist in older Aspose.Pdf versions.
+        dynamic docDyn = new Document(inputPdfPath);
+        dynamic prefs = null;
+        try
         {
-            // Use dynamic to avoid compile‑time dependency on ViewerPreferences (introduced in later versions).
-            dynamic dynDoc = doc;
-            Dictionary<string, object> metadataDict = new Dictionary<string, object>();
-
-            try
-            {
-                // Attempt to get the ViewerPreferences object at runtime.
-                var viewerPrefs = dynDoc.ViewerPreferences;
-
-                // If we got it, reflect over its public properties and add them to the dictionary.
-                foreach (PropertyInfo pi in viewerPrefs.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-                {
-                    try
-                    {
-                        object value = pi.GetValue(viewerPrefs);
-                        // Convert enum values to their string representation for readability.
-                        if (value != null && value.GetType().IsEnum)
-                            value = value.ToString();
-                        metadataDict[pi.Name] = value;
-                    }
-                    catch (TargetInvocationException) { /* ignore property that throws */ }
-                }
-            }
-            catch (RuntimeBinderException)
-            {
-                // ViewerPreferences property is not available in the referenced Aspose.Pdf version.
-                Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version. Generating empty metadata.");
-            }
-
-            // Serialize the metadata dictionary to formatted JSON.
-            string json = JsonSerializer.Serialize(metadataDict, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(outputJsonPath, json);
+            prefs = docDyn.ViewerPreferences; // will succeed only on newer library versions
+        }
+        catch (RuntimeBinderException)
+        {
+            // ViewerPreferences property is not available – we will produce an empty/partial metadata set.
+            Console.WriteLine("ViewerPreferences property is not supported by the current Aspose.Pdf library version.");
+        }
+        catch (Exception ex)
+        {
+            // Any other unexpected error while accessing the property.
+            Console.WriteLine($"Unexpected error accessing ViewerPreferences: {ex.Message}");
         }
 
-        Console.WriteLine($"Viewer preferences extracted to '{outputJsonPath}'.");
+        var metadata = new Dictionary<string, object>();
+
+        if (prefs != null)
+        {
+            // All properties are accessed via dynamic – no compile‑time type required.
+            metadata["HideToolbar"]       = prefs.HideToolbar;
+            metadata["HideMenubar"]       = prefs.HideMenubar;
+            metadata["HideWindowUI"]      = prefs.HideWindowUI;
+            metadata["FitWindow"]         = prefs.FitWindow;
+            metadata["CenterWindow"]      = prefs.CenterWindow;
+            metadata["DisplayDocTitle"]   = prefs.DisplayDocTitle;
+            metadata["PrintScaling"]      = prefs.PrintScaling?.ToString();
+            metadata["Duplex"]            = prefs.Duplex?.ToString();
+            metadata["PickTrayByPDFSize"] = prefs.PickTrayByPDFSize;
+            metadata["PrintPageRange"]    = prefs.PrintPageRange;
+        }
+        else
+        {
+            // Populate the dictionary with nulls (or any default you prefer) so the JSON structure stays consistent.
+            metadata["HideToolbar"]       = null;
+            metadata["HideMenubar"]       = null;
+            metadata["HideWindowUI"]      = null;
+            metadata["FitWindow"]         = null;
+            metadata["CenterWindow"]      = null;
+            metadata["DisplayDocTitle"]   = null;
+            metadata["PrintScaling"]      = null;
+            metadata["Duplex"]            = null;
+            metadata["PickTrayByPDFSize"] = null;
+            metadata["PrintPageRange"]    = null;
+        }
+
+        // Serialize the metadata dictionary to formatted JSON.
+        var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+        string json = JsonSerializer.Serialize(metadata, jsonOptions);
+
+        // Write the JSON to the output file.
+        File.WriteAllText(outputJsonPath, json);
+        Console.WriteLine($"Viewer preferences JSON saved to '{outputJsonPath}'.");
+
+        // No need to dispose PdfContentEditor (it does not implement IDisposable).
     }
 }

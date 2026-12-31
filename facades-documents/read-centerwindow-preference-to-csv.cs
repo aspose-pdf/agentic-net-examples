@@ -1,67 +1,40 @@
-// Read CenterWindow Viewer Preference from PDF and Export to CSV
+// Read PDF CenterWindow Preference and Export to CSV
 //
-// Shows how to load a PDF with PdfContentEditor, retrieve the CenterWindow viewer preference (using
-// dynamic for version compatibility), and write the result to a CSV file.
+// Shows how to load a PDF with Aspose.Pdf, retrieve the CenterWindow viewer preference, and write
+// the result to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades documents), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades documents), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Microsoft.CSharp.RuntimeBinder; // Needed for RuntimeBinderException when using dynamic
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputCsvPath = "output.csv";
+        // Input PDF and output CSV paths
+        const string pdfPath = "input.pdf";
+        const string csvPath = "output.csv";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        // PdfContentEditor implements IDisposable, so we can use a using block.
-        using (PdfContentEditor editor = new PdfContentEditor())
+        // Load the PDF with the high‑level Document API to access viewer preferences
+        Document pdfDoc = new Document(pdfPath);
+        bool centerWindow = pdfDoc.CenterWindow;
+
+        // Write the result to a CSV file (FileName,CenterWindow)
+        using (StreamWriter writer = new StreamWriter(csvPath, false))
         {
-            // Load the PDF document.
-            editor.BindPdf(inputPdfPath);
-
-            // Retrieve the CenterWindow viewer preference.
-            // The ViewerPreferences property exists only in newer Aspose.Pdf versions.
-            // To keep the code compatible with older versions we access it via dynamic and
-            // handle the possible RuntimeBinderException gracefully.
-            bool centerWindow = false;
-            try
-            {
-                dynamic doc = editor.Document; // dynamic bypasses compile‑time checks
-                var prefs = doc.ViewerPreferences; // may throw at runtime if property missing
-                centerWindow = prefs.CenterWindow;
-            }
-            catch (RuntimeBinderException)
-            {
-                Console.WriteLine("ViewerPreferences property is not available in the current Aspose.Pdf library version. Assuming CenterWindow = false.");
-                // centerWindow remains false (default) or you could set a sentinel value.
-            }
-            catch (Exception ex)
-            {
-                // Unexpected errors while reading the preference.
-                Console.WriteLine($"Error retrieving CenterWindow setting: {ex.Message}");
-            }
-
-            // Write the result to a CSV file.
-            using (StreamWriter csvWriter = new StreamWriter(outputCsvPath, false))
-            {
-                // Header row.
-                csvWriter.WriteLine("FileName,CenterWindow");
-                // Data row.
-                csvWriter.WriteLine($"{Path.GetFileName(inputPdfPath)},{centerWindow}");
-            }
-
-            Console.WriteLine($"CenterWindow={centerWindow} written to {outputCsvPath}");
+            writer.WriteLine("FileName,CenterWindow");
+            writer.WriteLine($"{Path.GetFileName(pdfPath)},{centerWindow}");
         }
+
+        Console.WriteLine($"CenterWindow={centerWindow} written to {csvPath}");
     }
 }
